@@ -19,12 +19,20 @@
 | 11e | Computing: a circuit as a part, electric parts, lines that keep apart | Done |
 | 12a | Studio: a timeline with tracks and movements | Done |
 | 12b | Studio: curves for each property, and looking closer | Done |
-| 12c | Studio: sound and voice, with their wave | Next |
-| 12d | Studio: how it is arranged, live or as a video | |
+| 12c | Studio: sound and voice, with their wave | Done |
+| 12d | Studio: how it is arranged, live or as a video | Next |
 | 13 | UML, and diagrams from code | |
 | 14 | Pages, layers, exports and recording | |
 
 ## Works today
+- Sound in the timeline: mp3, wav, ogg, flac or m4a from a button or dropped on
+  the window, and the voice with the microphone while everything plays. Each one
+  shows its wave, and can be cut, moved, repeated, made softer at its ends or
+  silent. What is heard is what is seen: both go together.
+- A buzzer for circuits. It sounds while its line is on, with a tone or with the
+  note of a number, so a clock, a counter and a memory play a song.
+- A curve for each value of the timeline (opacity, size, place, turn and color),
+  and a bar with two handles to look closer.
 - Circuits that work: gates as the books draw them, with up to 32 inputs and 64
   bits, buttons, clocks, waves, tunnels and resistors. In a test, a line that
   carries something is thicker and has color, a loose one is dashed, and a bus

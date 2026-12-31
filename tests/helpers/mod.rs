@@ -5,6 +5,7 @@ pub mod bench;
 pub mod contrast;
 pub mod fake_files;
 pub mod fake_settings;
+pub mod fake_sound;
 pub mod fake_widgets;
 pub mod focus_ring_audit;
 pub mod logic_scenes;
@@ -15,6 +16,7 @@ pub mod sample_film;
 pub mod sample_library;
 pub mod sample_logic;
 pub mod sample_picture;
+pub mod sample_sound;
 pub mod source_files;
 
 pub use app_harness::{AppHarness, Scene, open_menu};

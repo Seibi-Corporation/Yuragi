@@ -11,6 +11,7 @@ use yuragi::features::settings::{AppSettings, Appearance, Motion, SettingsState}
 
 use super::fake_files::FakeFiles;
 use super::fake_settings::FakeSettings;
+use super::fake_sound::FakeSound;
 use super::fake_widgets::FakeWidgets;
 use super::sample_circuit::draw_circuit;
 use super::sample_diagram::draw_sample;
@@ -80,6 +81,7 @@ impl Scene {
                 let document = DocumentState::new(Box::new(files.clone()), Box::new(files));
                 let library = LibraryState::load(Box::new(widgets));
                 YuragiApp::new(&cc.egui_ctx, settings, document, library, self.environment)
+                    .with_sound(FakeSound::default().room())
             });
         if self.motion == Motion::Reduced {
             harness.run();

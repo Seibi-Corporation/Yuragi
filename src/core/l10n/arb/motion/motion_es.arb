@@ -102,5 +102,21 @@
   "motionFilmUnfold": "Valores de {name}",
   "motionFilmView": "Tramo a la vista",
   "motionFilmViewFrom": "Inicio del tramo",
-  "motionFilmViewTo": "Fin del tramo"
+  "motionFilmViewTo": "Fin del tramo",
+  "motionSoundAdd": "Agregar sonido",
+  "motionVoiceStart": "Grabar tu voz",
+  "motionVoiceStop": "Detener la grabación",
+  "motionVoiceName": "Voz",
+  "motionVoiceNow": "Grabando {time}",
+  "motionSoundRow": "Sonido {number}",
+  "motionSoundClip": "{name}, se oye de {from} a {to}",
+  "motionSoundTitle": "Sonido",
+  "motionSoundName": "Nombre del sonido",
+  "motionSoundVolume": "Volumen (%)",
+  "motionSoundComes": "Entra en (s)",
+  "motionSoundGoes": "Se apaga en (s)",
+  "motionSoundMute": "Silenciar",
+  "motionSoundUnmute": "Volver a oír",
+  "motionSoundCut": "Cortar en este momento",
+  "motionSoundRepeat": "Repetir después"
 }

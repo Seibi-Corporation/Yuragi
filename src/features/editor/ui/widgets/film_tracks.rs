@@ -1,14 +1,13 @@
-use egui::{
-    Align2, CursorIcon, EventFilter, Id, Key, Rect, Response, Role, Sense, Stroke, StrokeKind, Ui,
-    Vec2, WidgetInfo, pos2, vec2,
-};
+use egui::{Align2, Rect, Sense, Stroke, StrokeKind, Ui, Vec2, pos2, vec2};
 
-use super::super::super::data::models::{Clip, FilmGrip, FilmPiece, ObjectId, Recipe, Track};
+use super::super::super::data::models::{Clip, FilmPiece, ObjectId, Recipe, Track};
 use super::super::state::EditorState;
 use super::editor_names::{recipe_name, short_name};
 use super::film_curves::{FilmCurves, property_name};
 use super::film_panel::clock;
-use super::film_ruler::{FilmRuler, steps};
+use super::film_pieces::FilmPieces;
+use super::film_ruler::FilmRuler;
+use super::film_sounds::FilmSounds;
 use crate::core::l10n::YuragiTexts;
 use crate::core::theme::{
     YuragiBorders, YuragiCanvas, YuragiColors, YuragiIcons, YuragiRadius, YuragiSizes,
@@ -31,6 +30,7 @@ impl FilmTracks {
                 self.lines(ui, texts, state, &track);
             }
         }
+        FilmSounds { tracks: self }.show(ui, texts, state);
         if ui.input(|input| input.pointer.any_released()) && state.carried_piece().is_some() {
             state.leave_piece();
         }
@@ -62,7 +62,7 @@ impl FilmTracks {
 
     /// What is out of the stretch is not seen, but for a little room for the
     /// points and the rings at its ends.
-    fn in_times(&self, ui: &mut Ui, row: Rect) -> Ui {
+    pub fn in_times(&self, ui: &mut Ui, row: Rect) -> Ui {
         let mut inner = ui.new_child(egui::UiBuilder::new().max_rect(row));
         let room = self.ruler.area.expand(YuragiSpacing::GAP_16).x_range();
         let clip = Rect::from_x_y_ranges(room, ui.clip_rect().y_range());
@@ -95,14 +95,14 @@ impl FilmTracks {
         let bar = self.place(row, track.start, track.end, YuragiSpacing::GAP_4 / 2.0);
         let piece = FilmPiece::Bar(track.object);
         let words = texts.motion_film_bar(&name, &clock(track.start), &clock(track.end));
-        let response = interact(ui, bar, piece, &words, state);
+        let response = FilmPieces::interact(ui, bar, piece, &words, state);
         let is_selected = state.reel.selected == Some(piece);
         let edge = if is_selected { colors.selection } else { colors.border };
         let fill = if response.hovered() { colors.hover } else { colors.background };
         let thick = if is_selected { YuragiCanvas::CONNECTOR } else { YuragiBorders::THIN };
         let edge = Stroke::new(thick, edge);
         self.ruler.painter(ui).rect(bar, YuragiRadius::CONTROL, fill, edge, StrokeKind::Inside);
-        self.answer(ui, &response, bar, piece, state);
+        FilmPieces::answer(ui, &self.ruler, &response, bar, piece, state);
         YuragiFocusRing::show(ui, &response, YuragiRadius::CONTROL);
 
         for clip in &track.clips {
@@ -110,7 +110,8 @@ impl FilmTracks {
         }
     }
 
-    fn place(&self, row: Rect, start: f32, end: f32, gap: f32) -> Rect {
+    /// Where a stretch of time is in a row.
+    pub fn place(&self, row: Rect, start: f32, end: f32, gap: f32) -> Rect {
         let (left, right) = (self.ruler.x(start), self.ruler.x(end));
         // A very short one can still be taken.
         let right = right.max(left + YuragiSizes::FILM_EDGE);
@@ -137,7 +138,7 @@ impl FilmTracks {
         };
         let movement = if clip.goes_out { texts.motion_film_goes_out(&movement) } else { movement };
         let words = texts.motion_film_clip(&movement, name, &clock(clip.start), &clock(clip.end()));
-        let response = interact(ui, place, piece, &words, state);
+        let response = FilmPieces::interact(ui, place, piece, &words, state);
         let is_selected = state.reel.selected == Some(piece);
         let (fill, text) = if is_selected {
             (colors.accent.rest, colors.accent.text)
@@ -162,53 +163,8 @@ impl FilmTracks {
         let words = pos2(left + wide + YuragiSpacing::GAP_4, place.center().y);
         let font = YuragiTypography::CAPTION.font();
         painter.text(words, Align2::LEFT_CENTER, movement, font, text);
-        self.answer(ui, &response, place, piece, state);
+        FilmPieces::answer(ui, &self.ruler, &response, place, piece, state);
         YuragiFocusRing::show(ui, &response, YuragiRadius::CONTROL / 2.0);
-    }
-
-    /// A drag takes it, or one of its ends. The keys do the same.
-    fn answer(
-        &self,
-        ui: &Ui,
-        response: &Response,
-        place: Rect,
-        piece: FilmPiece,
-        state: &mut EditorState,
-    ) {
-        if response.hovered() || response.dragged() {
-            let grip = state.carried_piece().map(|(_, grip)| grip);
-            let place = grip.or_else(|| Some(grip_at(place, response.hover_pos()?.x)));
-            ui.set_cursor_icon(match place {
-                Some(FilmGrip::Whole) | None => CursorIcon::Grab,
-                Some(_) => CursorIcon::ResizeHorizontal,
-            });
-        }
-        if response.clicked() {
-            state.select_piece(Some(piece));
-        }
-        if response.gained_focus()
-            && let Some((start, _)) = state.diagram().film().span(piece)
-        {
-            state.reveal_moment(start);
-        }
-        let start = ui.input(|input| input.pointer.press_origin());
-        if response.drag_started()
-            && let Some(start) = start
-        {
-            state.select_piece(Some(piece));
-            state.take_piece(piece, grip_at(place, start.x));
-        }
-        if response.dragged()
-            && let (Some(start), Some(now)) = (start, response.interact_pointer_pos())
-        {
-            let scale = self.ruler.scale();
-            let is_free = ui.input(|input| input.modifiers.alt);
-            let near = if is_free { 0.0 } else { YuragiSizes::FILM_EDGE / scale };
-            state.carry_piece((now.x - start.x) / scale, near);
-        }
-        if response.has_focus() {
-            keys(ui, response, piece, state);
-        }
     }
 }
 
@@ -216,7 +172,7 @@ impl FilmTracks {
 const UNFOLD: f32 = YuragiSizes::CONTROL_SMALL + YuragiSpacing::GAP_8;
 
 /// A name in its column, in the middle of its row.
-fn in_names(ui: &mut Ui, place: Rect) -> Ui {
+pub fn in_names(ui: &mut Ui, place: Rect) -> Ui {
     let mut label = ui.new_child(egui::UiBuilder::new().max_rect(place).layout(*ui.layout()));
     label.set_clip_rect(place.intersect(ui.clip_rect()));
     label.add_space((place.height() - YuragiTypography::LABEL.line) / 2.0);
@@ -245,50 +201,5 @@ fn unfold(
         } else {
             state.reel.unfolded.insert(object);
         }
-    }
-}
-
-fn grip_at(place: Rect, x: f32) -> FilmGrip {
-    // In a small one, most of it is to take it whole.
-    let edge = YuragiSizes::FILM_EDGE.min(place.width() * YuragiSizes::FILM_EDGE_MOST);
-    if x < place.left() + edge {
-        FilmGrip::Start
-    } else if x > place.right() - edge {
-        FilmGrip::End
-    } else {
-        FilmGrip::Whole
-    }
-}
-
-fn interact(ui: &Ui, place: Rect, piece: FilmPiece, words: &str, state: &EditorState) -> Response {
-    let response = ui.interact(place, Id::unique(("yuragi_film", piece)), Sense::click_and_drag());
-    let is_selected = state.reel.selected == Some(piece);
-    response.widget_info(|| WidgetInfo::selected(Role::Button, true, is_selected, words));
-    response
-}
-
-/// The arrows take it. With Alt they move its end, and with Ctrl its start.
-fn keys(ui: &Ui, response: &Response, piece: FilmPiece, state: &mut EditorState) {
-    let filter = EventFilter { horizontal_arrows: true, ..Default::default() };
-    ui.memory_mut(|memory| memory.set_focus_lock_filter(response.id, filter));
-    let modifiers = ui.input(|input| input.modifiers);
-    if let Some(by) = steps(ui) {
-        let grip = match (modifiers.alt, modifiers.command) {
-            (true, _) => FilmGrip::End,
-            (_, true) => FilmGrip::Start,
-            _ => FilmGrip::Whole,
-        };
-        state.nudge_piece(piece, grip, by);
-    }
-    let (remove, repeat) = ui.input_mut(|input| {
-        let none = egui::Modifiers::NONE;
-        let remove =
-            input.consume_key(none, Key::Delete) || input.consume_key(none, Key::Backspace);
-        (remove, input.consume_key(egui::Modifiers::COMMAND, Key::D))
-    });
-    if remove {
-        state.remove_piece(piece);
-    } else if repeat {
-        state.repeat_piece(piece);
     }
 }

@@ -22,7 +22,7 @@ impl FilmFields {
 
     fn piece(ui: &mut Ui, texts: &YuragiTexts, state: &mut EditorState, library: &LibraryState) {
         let Some(piece) = state.reel.selected.filter(|_| state.reel.is_open) else { return };
-        let is_shown = state.selection().contains(piece.object());
+        let is_shown = piece.object().is_some_and(|object| state.selection().contains(object));
         let Some((start, end)) = state.diagram().film().span(piece).filter(|_| is_shown) else {
             return;
         };

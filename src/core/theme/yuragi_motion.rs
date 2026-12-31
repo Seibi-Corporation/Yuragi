@@ -29,6 +29,30 @@ impl YuragiMotion {
     pub const HUNDRED: f32 = 100.0;
     pub const FILM_FARTHEST: f32 = 10_000.0;
     pub const FILM_MOST_TURN: f32 = 3600.0;
+    /// How many stretches of a sound are measured in a second, to draw it, and
+    /// how long the softest edge of a cut is.
+    pub const SOUND_PEAKS: f32 = 200.0;
+    pub const SOUND_EDGE: f32 = 0.004;
+    /// The lowest and the highest tone that a person hears, how loud a buzzer
+    /// is, and how fast it comes and goes, to make no click.
+    pub const TONES: [f32; 2] = [20.0, 20_000.0];
+    /// The number that keyboards give to that A, and the halves of a tone that
+    /// go in the double.
+    pub const NOTE_A: f32 = 69.0;
+    pub const HALF_TONES: f32 = 12.0;
+    pub const BUZZER_LOUD: f32 = 0.22;
+    pub const BUZZER_EDGE: f32 = 0.008;
+    /// How many waves leave it in a second, to be seen.
+    pub const BUZZER_WAVES: f64 = 1.5;
+    /// The longest sound that fits, in seconds, and the largest file.
+    pub const SOUND_LONGEST: f32 = 900.0;
+    pub const SOUND_BYTES: u64 = 64 * 1024 * 1024;
+    /// Louder than this, a sound is pressed instead of broken.
+    pub const SOUND_SOFT: f32 = 0.8;
+    /// How far the picture can be from the sound before it jumps to it, and how
+    /// much of a smaller distance goes away in each picture.
+    pub const SOUND_APART: f32 = 0.25;
+    pub const SOUND_PULL: f32 = 0.08;
     /// The shortest stretch of a timeline that fills the panel, and how much a
     /// turn of the wheel looks closer.
     pub const FILM_LEAST_VIEW: f32 = 0.5;

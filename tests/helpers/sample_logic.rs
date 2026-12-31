@@ -168,3 +168,24 @@ pub fn draw_gates(state: &mut EditorState) {
     }
     state.select([]);
 }
+
+/// A song kept in a memory: a clock counts, and a buzzer sounds each number.
+/// The switch turns it on.
+pub fn draw_song(state: &mut EditorState) -> [ObjectId; 3] {
+    const SONG: [u64; 16] = [69, 69, 71, 74, 69, 69, 71, 74, 69, 71, 72, 71, 69, 71, 69, 65];
+    let clock = Chip { hertz: 4.0, ..Chip::new(ChipKind::Clock) };
+    let clock = state.add_chip(clock, pos2(0.0, 160.0));
+    let counter = Chip { bits: 4, ..Chip::new(ChipKind::Counter) };
+    let counter = state.add_chip(counter, pos2(180.0, 100.0));
+    let rom = Chip { bits: 8, choice: 4, ..Chip::new(ChipKind::Rom) };
+    let rom = state.add_chip(rom, pos2(420.0, 100.0));
+    state.set_cells(rom, SONG.to_vec());
+    let switch = state.add_shape(ShapeKind::Switch, pos2(440.0, -20.0));
+    let switch = named(state, switch, "Sonar");
+    let buzzer = gate(state, ChipKind::Buzzer, 700.0, 20.0);
+    wire(state, clock, counter, PinId::CLOCK);
+    wire(state, counter, rom, PinId::ADDRESS);
+    wire(state, rom, buzzer, PinId::SECOND);
+    wire(state, switch, buzzer, PinId::FIRST);
+    [switch, buzzer, rom]
+}

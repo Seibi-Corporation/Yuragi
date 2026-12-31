@@ -93,6 +93,10 @@ impl YuragiCanvas {
     pub const DIP_KEY: [f32; 2] = [24.0, 48.0];
     pub const KEY: [f32; 2] = [32.0, 32.0];
     pub const KEYBOARD: [f32; 2] = [112.0, 48.0];
+    /// A buzzer with room for its waves, and how much of it is its box.
+    pub const BUZZER: [f32; 2] = [72.0, 72.0];
+    pub const BUZZER_BODY: f32 = 0.6;
+    pub const BUZZER_HOLE: f32 = 0.25;
     pub const RGB_LIGHT: [f32; 2] = [64.0, 64.0];
     /// At each side of a digit, from its width.
     pub const DIGIT_GAP: f32 = 0.12;

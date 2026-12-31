@@ -34,6 +34,7 @@ pub enum Notice {
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Wanted {
     Picture,
+    Sound,
     /// Widgets that somebody shared, and the ones to share.
     BringWidgets,
     ShareWidgets,
@@ -225,6 +226,7 @@ impl DocumentState {
         self.waiting = Some(Waiting::Other(wanted));
         match wanted {
             Wanted::Picture => self.chooser.choose_to_open(ctx, FileKind::Picture),
+            Wanted::Sound => self.chooser.choose_to_open(ctx, FileKind::Sound),
             Wanted::BringWidgets => self.chooser.choose_to_open(ctx, FileKind::Library),
             Wanted::ShareWidgets => self.chooser.choose_to_save(ctx, FileKind::Library, name),
         }

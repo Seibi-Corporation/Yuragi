@@ -11,7 +11,7 @@ use super::super::models::{
     Animation, Background, Chip, ChipKind, Connector, Diagram, Drawing, Film, Looks, ObjectId,
     OwnAnimation, OwnId, Picture, Pin, Rule, Script, Shape, ShapeKind, WorkDraft,
 };
-use super::PictureReader;
+use super::{PictureReader, SoundsFile};
 use crate::core::errors::Failure;
 use crate::core::theme::YuragiSwatch;
 
@@ -42,6 +42,8 @@ pub struct DiagramFile {
     /// How it goes along the time.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     film: Option<Film>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    sounds: Option<SoundsFile>,
     /// Each photo once, in base 64.
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pictures: Vec<String>,
@@ -139,6 +141,7 @@ impl DiagramFile {
             rules: Vec::new(),
             scripts: diagram.scripts().to_vec(),
             animations: diagram.animations().clone(),
+            sounds: SoundsFile::from_film(diagram.film()),
             film: Some(diagram.film().clone()).filter(|film| *film != Film::default()),
             pictures: pictures.iter().map(|one| BASE64_STANDARD.encode(one.bytes())).collect(),
         }
@@ -176,7 +179,11 @@ impl DiagramFile {
         let pictures: Vec<_> = pictures.collect();
         let shapes = self.shapes.into_iter().map(|shape| shape.check(&pictures));
         let shapes: Option<Vec<Shape>> = shapes.collect();
-        let film = self.film;
+        let mut film = self.film;
+        if let Some(sounds) = self.sounds {
+            let clips = sounds.into_clips().ok_or(Failure::Unreadable)?;
+            film.get_or_insert_default().sounds = clips;
+        }
         let diagram = shapes
             .and_then(|shapes| {
                 Diagram::from_parts(

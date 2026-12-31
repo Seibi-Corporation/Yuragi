@@ -60,6 +60,7 @@ pub const fn chip_name(kind: ChipKind, texts: &YuragiTexts) -> &'static str {
         ChipKind::Digits => texts.chips_digits,
         ChipKind::LedBar => texts.chips_led_bar,
         ChipKind::Rgb => texts.chips_rgb,
+        ChipKind::Buzzer => texts.chips_buzzer,
         ChipKind::Matrix => texts.chips_matrix,
         ChipKind::TextScreen => texts.chips_text_screen,
         ChipKind::Dip => texts.chips_dip,

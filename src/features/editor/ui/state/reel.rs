@@ -8,6 +8,7 @@ use egui::Context;
 use super::super::super::data::models::{
     Animation, Clip, Film, FilmGrip, FilmPiece, ObjectId, OwnAnimation, OwnId, Pose, Recipe,
 };
+use super::super::super::data::services::Tone;
 use super::{Change, EditorState};
 use crate::core::theme::YuragiMotion;
 
@@ -30,6 +31,7 @@ pub struct Reel {
 
 impl EditorState {
     pub fn toggle_film(&mut self) {
+        self.finish_voice();
         self.reel.is_open = !self.reel.is_open;
         self.reel.is_playing = false;
         self.reel.selected = None;
@@ -37,6 +39,7 @@ impl EditorState {
 
     /// Plays from here, or from the start when it was at the end.
     pub fn play_film(&mut self, is_playing: bool) {
+        self.finish_voice();
         let is_at_end = self.reel.time >= self.diagram.film().seconds - Film::FRAME;
         if is_playing && is_at_end {
             self.reel.time = 0.0;
@@ -46,6 +49,7 @@ impl EditorState {
 
     /// Goes to a moment, and stops there.
     pub fn go_to(&mut self, time: f32) {
+        self.finish_voice();
         self.reel.is_playing = false;
         self.reel.time = Film::on_frame(time).clamp(0.0, self.diagram.film().seconds);
     }
@@ -55,6 +59,10 @@ impl EditorState {
         if !self.reel.is_open || self.player.is_some() {
             self.stage.film = None;
             self.stage.tints.clear();
+            match &self.player {
+                Some(player) => self.room.buzz(&Tone::of(player)),
+                None => self.room.hush(),
+            }
             return;
         }
         let film = self.diagram.film();
@@ -63,13 +71,16 @@ impl EditorState {
             let passed = ctx.input(|input| input.stable_dt).min(YuragiMotion::FILM_CLIP);
             self.reel.time += passed;
             if self.reel.time >= film.seconds {
-                self.reel.is_playing = self.reel.repeats;
+                // While a voice is recorded, it does not start again.
+                let repeats = self.reel.repeats && self.room.voice().is_none();
+                self.reel.is_playing = repeats;
                 let again = self.reel.time % film.seconds;
-                self.reel.time = if self.reel.repeats { again } else { film.seconds };
+                self.reel.time = if repeats { again } else { film.seconds };
             }
             ctx.request_repaint();
         }
         self.reel.time = self.reel.time.min(film.seconds);
+        self.follow_sound(ctx);
         let time = self.reel.time;
         if self.reel.is_playing {
             self.follow_time();
@@ -146,7 +157,7 @@ impl EditorState {
 
     pub fn select_piece(&mut self, piece: Option<FilmPiece>) {
         if let Some(piece) = piece {
-            self.select([piece.object()]);
+            self.select(piece.object());
         }
         self.reel.selected = piece;
     }

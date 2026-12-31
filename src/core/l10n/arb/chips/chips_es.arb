@@ -154,5 +154,8 @@
   "chipsDrawnHint": "Solo se dibuja: no hace nada con las señales.",
   "chipsMakePart": "Hacer una pieza",
   "chipsMakePartHint": "Sus interruptores y túneles serán sus entradas, y sus lámparas y sondas sus salidas.",
-  "chipsTakeOut": "Sacar el circuito"
+  "chipsTakeOut": "Sacar el circuito",
+  "chipsBuzzer": "Zumbador",
+  "chipsTone": "Tono (Hz)",
+  "chipsBuzzerHint": "Suena mientras su línea está encendida. La que se llama note recibe un número: 69 es un la, y cada uno más es medio tono más agudo."
 }

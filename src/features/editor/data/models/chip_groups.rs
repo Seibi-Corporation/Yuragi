@@ -55,7 +55,7 @@ impl ChipKind {
         Self::Stack,
     ];
 
-    pub const DEVICES: [Self; 9] = [
+    pub const DEVICES: [Self; 10] = [
         Self::Digits,
         Self::Segments,
         Self::LedBar,
@@ -65,6 +65,7 @@ impl ChipKind {
         Self::Dip,
         Self::Keypad,
         Self::Keyboard,
+        Self::Buzzer,
     ];
     pub const COMPUTER: [Self; 2] = [Self::Cpu, Self::Block];
     pub const ELECTRIC: [Self; 9] = [

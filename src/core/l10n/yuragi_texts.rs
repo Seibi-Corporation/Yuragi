@@ -399,6 +399,12 @@ pub struct YuragiTexts {
     pub chips_make_part_hint: &'static str,
     /// Puts the circuit of a part back in the diagram
     pub chips_take_out: &'static str,
+    /// A part that sounds
+    pub chips_buzzer: &'static str,
+    /// How high a buzzer sounds
+    pub chips_tone: &'static str,
+    /// How a buzzer works
+    pub chips_buzzer_hint: &'static str,
     /// Goes back to the start screen
     pub editor_home: &'static str,
     /// Takes back the last change
@@ -809,6 +815,14 @@ pub struct YuragiTexts {
     pub error_too_new: &'static str,
     /// A photo or a drawing could not be read
     pub error_not_picture: &'static str,
+    /// A sound that cannot be read
+    pub error_not_sound: &'static str,
+    /// A sound over the limit
+    pub error_sound_too_long: &'static str,
+    /// The sound cannot come out
+    pub error_no_speaker: &'static str,
+    /// The voice cannot be recorded
+    pub error_no_microphone: &'static str,
     /// DEV ONLY: title of the gallery
     pub gallery_title: &'static str,
     /// DEV ONLY: line under the title
@@ -1111,6 +1125,38 @@ pub struct YuragiTexts {
     pub motion_film_view_from: &'static str,
     /// The handle of the end of what is seen
     pub motion_film_view_to: &'static str,
+    /// Opens a file of sound
+    pub motion_sound_add: &'static str,
+    /// Starts to record with the microphone
+    pub motion_voice_start: &'static str,
+    /// Stops the microphone
+    pub motion_voice_stop: &'static str,
+    /// The name of what the microphone heard
+    pub motion_voice_name: &'static str,
+    /// How long the recording is
+    motion_voice_now_template: &'static str,
+    /// The name of a row of sounds
+    motion_sound_row_template: &'static str,
+    /// A sound of the timeline, for who hears the screen
+    motion_sound_clip_template: &'static str,
+    /// Title of what can be set in a sound
+    pub motion_sound_title: &'static str,
+    /// Field with the name of a sound
+    pub motion_sound_name: &'static str,
+    /// How loud a sound is
+    pub motion_sound_volume: &'static str,
+    /// How long a sound takes to come in
+    pub motion_sound_comes: &'static str,
+    /// How long a sound takes to go away
+    pub motion_sound_goes: &'static str,
+    /// Makes a sound silent
+    pub motion_sound_mute: &'static str,
+    /// Gives back its volume to a sound
+    pub motion_sound_unmute: &'static str,
+    /// Cuts a sound in two
+    pub motion_sound_cut: &'static str,
+    /// Puts the same sound right after
+    pub motion_sound_repeat: &'static str,
     /// Name of the theme selector
     pub settings_theme: &'static str,
     /// Follows the light or dark mode of the computer
@@ -1377,6 +1423,9 @@ impl YuragiTexts {
         chips_make_part: "Make a part of it",
         chips_make_part_hint: "Its switches and tunnels become its inputs, and its lamps and probes its outputs.",
         chips_take_out: "Take the circuit out",
+        chips_buzzer: "Buzzer",
+        chips_tone: "Tone (Hz)",
+        chips_buzzer_hint: "It sounds while its line is on. The one called note takes a number: 69 is an A, and each one more is half a tone higher.",
         editor_home: "Home",
         editor_undo: "Undo",
         editor_redo: "Redo",
@@ -1582,6 +1631,10 @@ impl YuragiTexts {
         error_unreadable: "This file is not from Yuragi, or it is damaged.",
         error_too_new: "This file was made with a newer Yuragi. Update the app to open it.",
         error_not_picture: "This picture could not be read. Yuragi understands PNG, JPG, WebP, GIF, BMP and SVG.",
+        error_not_sound: "That file is not a sound that Yuragi knows. Try with mp3, wav, ogg, flac or m4a.",
+        error_sound_too_long: "That sound is too long. The longest one is 15 minutes.",
+        error_no_speaker: "There are no speakers to play the sound. The timeline goes on without it.",
+        error_no_microphone: "Yuragi cannot hear the microphone. Check that it is plugged in, and that your system lets apps use it.",
         gallery_title: "Gallery",
         gallery_intro: "Every piece of the interface, to try it by hand.",
         gallery_brand: "Logo",
@@ -1733,6 +1786,22 @@ impl YuragiTexts {
         motion_film_view: "Stretch in view",
         motion_film_view_from: "Start of the stretch",
         motion_film_view_to: "End of the stretch",
+        motion_sound_add: "Add a sound",
+        motion_voice_start: "Record your voice",
+        motion_voice_stop: "Stop recording",
+        motion_voice_name: "Voice",
+        motion_voice_now_template: "Recording {time}",
+        motion_sound_row_template: "Sound {number}",
+        motion_sound_clip_template: "{name}, is heard from {from} to {to}",
+        motion_sound_title: "Sound",
+        motion_sound_name: "Name of the sound",
+        motion_sound_volume: "Volume (%)",
+        motion_sound_comes: "Fades in over (s)",
+        motion_sound_goes: "Fades out in (s)",
+        motion_sound_mute: "Mute",
+        motion_sound_unmute: "Hear it again",
+        motion_sound_cut: "Cut at this moment",
+        motion_sound_repeat: "Repeat after",
         settings_theme: "Theme",
         settings_theme_system: "System",
         settings_theme_light: "Light",
@@ -1966,6 +2035,9 @@ impl YuragiTexts {
         chips_make_part: "Hacer una pieza",
         chips_make_part_hint: "Sus interruptores y túneles serán sus entradas, y sus lámparas y sondas sus salidas.",
         chips_take_out: "Sacar el circuito",
+        chips_buzzer: "Zumbador",
+        chips_tone: "Tono (Hz)",
+        chips_buzzer_hint: "Suena mientras su línea está encendida. La que se llama note recibe un número: 69 es un la, y cada uno más es medio tono más agudo.",
         editor_home: "Inicio",
         editor_undo: "Deshacer",
         editor_redo: "Rehacer",
@@ -2171,6 +2243,10 @@ impl YuragiTexts {
         error_unreadable: "Este archivo no es de Yuragi o está dañado.",
         error_too_new: "Este archivo se hizo con una versión más nueva de Yuragi. Actualiza la app para abrirlo.",
         error_not_picture: "No se pudo leer esta imagen. Yuragi entiende PNG, JPG, WebP, GIF, BMP y SVG.",
+        error_not_sound: "Ese archivo no es un sonido que Yuragi conozca. Prueba con mp3, wav, ogg, flac o m4a.",
+        error_sound_too_long: "Ese sonido es muy largo. El más largo es de 15 minutos.",
+        error_no_speaker: "No hay bocinas para tocar el sonido. La línea de tiempo sigue sin él.",
+        error_no_microphone: "Yuragi no puede oír el micrófono. Revisa que esté conectado y que tu sistema deje usarlo a las aplicaciones.",
         gallery_title: "Galería",
         gallery_intro: "Todas las piezas de la interfaz, para probarlas a mano.",
         gallery_brand: "Logo",
@@ -2322,6 +2398,22 @@ impl YuragiTexts {
         motion_film_view: "Tramo a la vista",
         motion_film_view_from: "Inicio del tramo",
         motion_film_view_to: "Fin del tramo",
+        motion_sound_add: "Agregar sonido",
+        motion_voice_start: "Grabar tu voz",
+        motion_voice_stop: "Detener la grabación",
+        motion_voice_name: "Voz",
+        motion_voice_now_template: "Grabando {time}",
+        motion_sound_row_template: "Sonido {number}",
+        motion_sound_clip_template: "{name}, se oye de {from} a {to}",
+        motion_sound_title: "Sonido",
+        motion_sound_name: "Nombre del sonido",
+        motion_sound_volume: "Volumen (%)",
+        motion_sound_comes: "Entra en (s)",
+        motion_sound_goes: "Se apaga en (s)",
+        motion_sound_mute: "Silenciar",
+        motion_sound_unmute: "Volver a oír",
+        motion_sound_cut: "Cortar en este momento",
+        motion_sound_repeat: "Repetir después",
         settings_theme: "Tema",
         settings_theme_system: "Sistema",
         settings_theme_light: "Claro",
@@ -2744,6 +2836,24 @@ impl YuragiTexts {
     #[must_use]
     pub fn motion_film_unfold(&self, name: &str) -> String {
         self.motion_film_unfold_template.replace("{name}", name)
+    }
+
+    /// How long the recording is
+    #[must_use]
+    pub fn motion_voice_now(&self, time: &str) -> String {
+        self.motion_voice_now_template.replace("{time}", time)
+    }
+
+    /// The name of a row of sounds
+    #[must_use]
+    pub fn motion_sound_row(&self, number: &str) -> String {
+        self.motion_sound_row_template.replace("{number}", number)
+    }
+
+    /// A sound of the timeline, for who hears the screen
+    #[must_use]
+    pub fn motion_sound_clip(&self, name: &str, from: &str, to: &str) -> String {
+        self.motion_sound_clip_template.replace("{name}", name).replace("{from}", from).replace("{to}", to)
     }
 
     /// Name of the button of a shortcut

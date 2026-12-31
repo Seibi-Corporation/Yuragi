@@ -35,6 +35,7 @@ impl Chip {
             ChipKind::TextScreen => {
                 vec![into(Id::FIRST, "d", LETTER), into(Id::WRITE, "we", 1), clock(), clear()]
             }
+            ChipKind::Buzzer => vec![into(Id::FIRST, "", 1), into(Id::SECOND, "note", LETTER)],
             ChipKind::Dip => vec![out(Id::OUT, "", bits)],
             ChipKind::Keypad => {
                 vec![out(Id::OUT, "", Self::PORT_BITS), out(Id::OUT_B, "", 1)]

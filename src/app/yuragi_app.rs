@@ -9,7 +9,7 @@ use crate::core::shortcuts::{YuragiAction, YuragiKeys};
 use crate::core::theme::{YuragiBrand, YuragiMotion, YuragiTypography};
 use crate::features::editor::{
     DocumentAction, DocumentState, EditorAction, EditorScreen, EditorState, LibraryAction,
-    LibraryPage, LibraryState, Workshop,
+    LibraryPage, LibraryState, SoundRoom, Workshop,
 };
 use crate::features::gallery::{GalleryAction, GalleryScreen};
 use crate::features::settings::{Motion, SettingsMenu, SettingsState, ShortcutsEditor};
@@ -52,6 +52,13 @@ impl YuragiApp {
             app.screen = AppScreen::Editor;
         }
         app
+    }
+
+    /// Gives it the speakers and the microphone. Without them it is silent.
+    #[must_use]
+    pub fn with_sound(mut self, room: SoundRoom) -> Self {
+        self.editor.state_mut().room = room;
+        self
     }
 
     #[must_use]
@@ -116,6 +123,12 @@ impl YuragiApp {
                     return;
                 }
             }
+            Some(FileKind::Sound) => {
+                self.editor.drop_sound(ctx, path);
+                if self.screen == AppScreen::Workshop {
+                    return;
+                }
+            }
             _ => {
                 self.editor.request(ctx, DocumentAction::OpenFile(path));
                 if self.editor.workshop().is_some() {
@@ -131,6 +144,7 @@ impl YuragiApp {
             return;
         }
         if self.screen != AppScreen::Library {
+            self.editor.state_mut().quiet();
             self.before_library = self.screen;
             self.screen = AppScreen::Library;
         }
@@ -163,7 +177,10 @@ impl YuragiApp {
                 }
             }
             AppScreen::Editor => match self.editor.show(ui, texts, settings) {
-                Some(EditorAction::Leave) => self.screen = AppScreen::Welcome,
+                Some(EditorAction::Leave) => {
+                    self.editor.state_mut().quiet();
+                    self.screen = AppScreen::Welcome;
+                }
                 Some(EditorAction::OpenLibrary) => self.open_library(),
                 None => {}
             },

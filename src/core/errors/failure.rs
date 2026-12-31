@@ -12,6 +12,12 @@ pub enum Failure {
     TooNew,
     /// It is not a photo, or it is damaged.
     NotPicture,
+    /// It is not a sound, or it is one that the app does not know.
+    NotSound,
+    SoundTooLong,
+    NoSpeaker,
+    /// There is none, or the system does not let the app use it.
+    NoMicrophone,
 }
 
 impl Failure {
@@ -22,6 +28,10 @@ impl Failure {
             Self::Unreadable => texts.error_unreadable,
             Self::TooNew => texts.error_too_new,
             Self::NotPicture => texts.error_not_picture,
+            Self::NotSound => texts.error_not_sound,
+            Self::SoundTooLong => texts.error_sound_too_long,
+            Self::NoSpeaker => texts.error_no_speaker,
+            Self::NoMicrophone => texts.error_no_microphone,
         }
     }
 }

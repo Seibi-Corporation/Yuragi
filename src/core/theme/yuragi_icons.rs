@@ -267,6 +267,8 @@ impl YuragiIcons {
         Self::SETTINGS,
         Self::EXPAND,
         Self::FOLDED,
+        Self::SOUND,
+        Self::MICROPHONE,
         Self::STOP,
         Self::THEME,
         Self::LANGUAGE,

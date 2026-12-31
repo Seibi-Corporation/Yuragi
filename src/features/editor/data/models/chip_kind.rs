@@ -87,6 +87,8 @@ pub enum ChipKind {
     Keypad,
     /// What is typed waits until somebody takes it.
     Keyboard,
+    /// It sounds while its line is on.
+    Buzzer,
     /// Follows a program.
     Cpu,
     /// It lets the signal through while its gate is on, or while it is off.

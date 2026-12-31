@@ -10,7 +10,8 @@ says what works today, and [LANGUAGE.md](LANGUAGE.md) how to write animations.
 
 ## Run it
 
-You need Rust 1.95 or newer.
+You need Rust 1.95 or newer. On Linux, also the headers of ALSA, for the sound:
+`sudo apt install libasound2-dev`.
 
 ```sh
 cargo run

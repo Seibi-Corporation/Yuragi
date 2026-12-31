@@ -189,9 +189,9 @@ fn a_circuit_with_a_memory_shows_its_ring() {
 
 #[test]
 fn every_device_shows_its_ring() {
-    // 21 of the bars and the panel, 20 to add, 22 of the processor and the 11
+    // 21 of the bars and the panel, 21 to add, 22 of the processor and the 12
     // parts.
-    walk(Scene::open_devices, 74);
+    walk(Scene::open_devices, 76);
 }
 
 #[test]
@@ -220,9 +220,9 @@ fn every_row_of_a_truth_table_shows_its_ring() {
 
 #[test]
 fn every_electric_part_shows_its_ring() {
-    // 21 of the bars and the panel, 20 to add, 20 of the transistor and the 10
+    // 21 of the bars and the panel, 21 to add, 20 of the transistor and the 10
     // parts.
-    walk(Scene::open_electric, 71);
+    walk(Scene::open_electric, 72);
 }
 
 #[test]
@@ -240,19 +240,26 @@ fn a_circuit_that_is_selected_shows_its_ring() {
 
 #[test]
 fn every_piece_of_the_timeline_shows_its_ring() {
-    // The timeline has 8 of its own, 3 bars and 7 movements. The fields of the
+    // The timeline has 10 of its own, 3 bars and 7 movements. The fields of the
     // one that is selected are 9, and the ones of this moment 6.
-    walk(Scene::open_film, 97);
+    walk(Scene::open_film, 99);
 }
 
 #[test]
 fn every_point_of_a_curve_shows_its_ring() {
-    // The timeline has 8 of its own, a bar, what unfolds it and 15 points.
-    walk(Scene::open_film_curves, 95);
+    // The timeline has 10 of its own, a bar, what unfolds it and 15 points.
+    walk(Scene::open_film_curves, 97);
 }
 
 #[test]
 fn an_empty_timeline_shows_its_ring() {
-    // The timeline has 5 of its own: 3 of the time and 2 to add.
-    walk(Scene::open_empty_film, 64);
+    // The timeline has 7 of its own: 3 of the time, 2 of the sound and 2 to add.
+    walk(Scene::open_empty_film, 66);
+}
+
+#[test]
+fn every_sound_of_the_timeline_shows_its_ring() {
+    // The timeline has 10 of its own, 3 bars, 7 movements and 3 sounds. The
+    // fields of the one that is selected are 10.
+    walk(Scene::open_sounds, 69);
 }

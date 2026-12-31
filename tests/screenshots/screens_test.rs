@@ -272,6 +272,11 @@ fn editor_film() {
 }
 
 #[test]
+fn film_sounds_shows() {
+    every_scene("editor_sounds", Scene::open_sounds);
+}
+
+#[test]
 fn film_curves_shows() {
     every_scene("editor_film_curves", Scene::open_film_curves);
 }

@@ -9,9 +9,7 @@ use crate::core::l10n::YuragiTexts;
 use crate::core::theme::{
     YuragiColors, YuragiIcons, YuragiMotion, YuragiSizes, YuragiSpacing, YuragiTypography,
 };
-use crate::core::widgets::{
-    YuragiButton, YuragiButtonVariant, YuragiChoice, YuragiIconButton, YuragiSelect, YuragiText,
-};
+use crate::core::widgets::{YuragiChoice, YuragiIconButton, YuragiSelect, YuragiText};
 
 /// The timeline of the diagram: a track for each object, with its movements.
 pub struct FilmPanel;
@@ -24,8 +22,9 @@ impl FilmPanel {
         let unfolded = film.tracks.iter().filter(|one| state.reel.unfolded.contains(&one.object));
         let lines: usize = unfolded.map(|track| track.lines.len()).sum();
         let count = |rows: usize| f32::from(u16::try_from(rows).unwrap_or(u16::MAX));
-        let rows = count(film.tracks.len().max(1)) * YuragiSizes::FILM_ROW
-            + count(lines) * YuragiSizes::FILM_LINE;
+        let sounds = film.sound_rows().len() + usize::from(state.room.voice().is_some());
+        let rows = count(film.tracks.len().max(usize::from(sounds == 0))) * YuragiSizes::FILM_ROW
+            + count(lines + sounds) * YuragiSizes::FILM_LINE;
         let least = YuragiSizes::CONTROL
             + YuragiSizes::FILM_RULER
             + YuragiSpacing::GAP_16 * 2.0
@@ -38,7 +37,7 @@ impl FilmPanel {
     pub fn show(ui: &mut Ui, texts: &YuragiTexts, state: &mut EditorState, library: &LibraryState) {
         header(ui, texts, state, library);
         ui.add_space(YuragiSpacing::GAP_4);
-        if state.diagram().film().is_empty() {
+        if state.diagram().film().is_empty() && state.room.voice().is_none() {
             let muted = YuragiColors::of(ui.ctx()).muted;
             YuragiText::body(texts.motion_film_empty).color(muted).show(ui);
             return;
@@ -129,6 +128,7 @@ fn header(ui: &mut Ui, texts: &YuragiTexts, state: &mut EditorState, library: &L
         if repeat.selected(state.reel.repeats).show(ui).clicked() {
             state.reel.repeats = !state.reel.repeats;
         }
+        sounds(ui, texts, state);
         let [now, all] = [state.reel.time, state.diagram().film().seconds].map(clock);
         let times = texts.motion_film_times(&now, &all);
         YuragiText::new(&times, YuragiTypography::LABEL).show(ui);
@@ -138,13 +138,30 @@ fn header(ui: &mut Ui, texts: &YuragiTexts, state: &mut EditorState, library: &L
         let film = state.diagram().film();
         let is_new = state.selected_shapes().any(|shape| film.track(shape.id).is_none());
         if is_new {
-            let add = YuragiButton::new(texts.motion_film_add, YuragiButtonVariant::Secondary);
-            if add.compact().show(ui).clicked() {
+            let add = YuragiIconButton::new(YuragiIcons::PLUS, texts.motion_film_add);
+            if add.show(ui).clicked() {
                 state.add_to_film();
             }
         }
         add_clip(ui, texts, state, library);
     });
+}
+
+/// To bring a sound, and to record a voice.
+fn sounds(ui: &mut Ui, texts: &YuragiTexts, state: &mut EditorState) {
+    if YuragiIconButton::new(YuragiIcons::SOUND, texts.motion_sound_add).show(ui).clicked() {
+        state.room.want();
+    }
+    let is_live = state.room.voice().is_some();
+    let words = if is_live { texts.motion_voice_stop } else { texts.motion_voice_start };
+    let icon = if is_live { YuragiIcons::STOP } else { YuragiIcons::MICROPHONE };
+    if YuragiIconButton::new(icon, words).selected(is_live).show(ui).clicked() {
+        if is_live {
+            state.finish_voice();
+        } else {
+            state.record_voice(texts.motion_voice_name);
+        }
+    }
 }
 
 /// A list that adds what is chosen, and goes back to its name.

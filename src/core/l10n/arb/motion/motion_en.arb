@@ -553,5 +553,90 @@
   "motionFilmViewTo": "End of the stretch",
   "@motionFilmViewTo": {
     "description": "The handle of the end of what is seen"
+  },
+  "motionSoundAdd": "Add a sound",
+  "@motionSoundAdd": {
+    "description": "Opens a file of sound"
+  },
+  "motionVoiceStart": "Record your voice",
+  "@motionVoiceStart": {
+    "description": "Starts to record with the microphone"
+  },
+  "motionVoiceStop": "Stop recording",
+  "@motionVoiceStop": {
+    "description": "Stops the microphone"
+  },
+  "motionVoiceName": "Voice",
+  "@motionVoiceName": {
+    "description": "The name of what the microphone heard"
+  },
+  "motionVoiceNow": "Recording {time}",
+  "@motionVoiceNow": {
+    "description": "How long the recording is",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "motionSoundRow": "Sound {number}",
+  "@motionSoundRow": {
+    "description": "The name of a row of sounds",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "motionSoundClip": "{name}, is heard from {from} to {to}",
+  "@motionSoundClip": {
+    "description": "A sound of the timeline, for who hears the screen",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "motionSoundTitle": "Sound",
+  "@motionSoundTitle": {
+    "description": "Title of what can be set in a sound"
+  },
+  "motionSoundName": "Name of the sound",
+  "@motionSoundName": {
+    "description": "Field with the name of a sound"
+  },
+  "motionSoundVolume": "Volume (%)",
+  "@motionSoundVolume": {
+    "description": "How loud a sound is"
+  },
+  "motionSoundComes": "Fades in over (s)",
+  "@motionSoundComes": {
+    "description": "How long a sound takes to come in"
+  },
+  "motionSoundGoes": "Fades out in (s)",
+  "@motionSoundGoes": {
+    "description": "How long a sound takes to go away"
+  },
+  "motionSoundMute": "Mute",
+  "@motionSoundMute": {
+    "description": "Makes a sound silent"
+  },
+  "motionSoundUnmute": "Hear it again",
+  "@motionSoundUnmute": {
+    "description": "Gives back its volume to a sound"
+  },
+  "motionSoundCut": "Cut at this moment",
+  "@motionSoundCut": {
+    "description": "Cuts a sound in two"
+  },
+  "motionSoundRepeat": "Repeat after",
+  "@motionSoundRepeat": {
+    "description": "Puts the same sound right after"
   }
 }

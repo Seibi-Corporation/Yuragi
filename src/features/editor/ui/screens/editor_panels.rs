@@ -3,7 +3,8 @@ use egui::{CentralPanel, Context, Frame, Panel, Stroke, Ui};
 use super::super::state::{EditorState, Habits, LibraryState};
 use super::super::widgets::{
     AnimationEditor, BackgroundPanel, BlocksPanel, Canvas, CurveEditor, DropHint, FilmPanel,
-    Inspector, PartsPanel, PlayBar, PlayCanvas, ShapesPanel, Shortcuts, TimesPanel, TruthWindow,
+    Inspector, PartsPanel, PlayBar, PlayCanvas, ShapesPanel, Shortcuts, SoundFields, TimesPanel,
+    TruthWindow,
 };
 use crate::core::l10n::YuragiTexts;
 use crate::core::shortcuts::{YuragiAction, YuragiKeys};
@@ -124,7 +125,8 @@ impl EditorPanels {
             return;
         }
         let shows_selection = !state.selection().is_empty();
-        if !shows_selection && side == Side::Nothing {
+        let shows_sound = state.shows_sound();
+        if !shows_selection && !shows_sound && side == Side::Nothing {
             return;
         }
         Panel::right("editor_inspector")
@@ -134,6 +136,7 @@ impl EditorPanels {
             .frame(self.frame.inner_margin(YuragiSpacing::GAP_12))
             .show(ui, |ui| match side {
                 _ if shows_selection => Inspector::show(ui, texts, state, library),
+                _ if shows_sound => SoundFields::show(ui, texts, state),
                 Side::Parts => PartsPanel::show(ui, texts, state),
                 Side::Background | Side::Nothing => BackgroundPanel::show(ui, texts, state),
             });

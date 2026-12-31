@@ -22,6 +22,7 @@ pub enum FileKind {
     /// Widgets to share.
     Library,
     Picture,
+    Sound,
 }
 
 impl FileKind {
@@ -32,6 +33,7 @@ impl FileKind {
             Self::Diagram => &[FileNames::DIAGRAM],
             Self::Library => &[FileNames::LIBRARY],
             Self::Picture => &FileNames::PICTURES,
+            Self::Sound => &FileNames::SOUNDS,
         }
     }
 
@@ -39,7 +41,7 @@ impl FileKind {
     #[must_use]
     pub fn of(path: &Path) -> Option<Self> {
         let ending = path.extension()?.to_str()?.to_lowercase();
-        let kinds = [Self::Diagram, Self::Library, Self::Picture];
+        let kinds = [Self::Diagram, Self::Library, Self::Picture, Self::Sound];
         kinds.into_iter().find(|kind| kind.endings().contains(&ending.as_str()))
     }
 

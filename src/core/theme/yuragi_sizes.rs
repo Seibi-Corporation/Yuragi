@@ -78,6 +78,9 @@ impl YuragiSizes {
     pub const FILM_EDGE_MOST: f32 = 0.25;
     /// The row of a value, with room for its curve.
     pub const FILM_LINE: f32 = 60.0;
+    /// The lines of a wave: how far apart they are, and how thick.
+    pub const WAVE_STEP: f32 = 3.0;
+    pub const WAVE_LINE: f32 = 2.0;
     /// The bar that says what stretch is seen, and its handles.
     pub const FILM_ZOOM: f32 = 24.0;
     pub const FILM_HANDLE: f32 = 12.0;

@@ -119,6 +119,7 @@ fn is_scrolled_away(harness: &AppHarness, rect: Rect) -> bool {
         });
         clips.chain(points).chain([FilmPiece::Bar(track.object)])
     });
+    let pieces = pieces.chain(film.sounds.iter().map(|clip| FilmPiece::Sound(clip.id)));
     let ids = pieces.map(|piece| egui::Id::unique(("yuragi_film", piece)));
     let mut responses = ids.filter_map(|id| harness.ctx.read_response(id));
     responses.any(|one| {

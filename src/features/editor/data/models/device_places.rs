@@ -21,6 +21,7 @@ impl DevicePlaces {
             ChipKind::Dip => ([bits, 1], YuragiCanvas::DIP_KEY),
             ChipKind::Keypad => ([4, usize::from(Chip::KEYS) / 4], YuragiCanvas::KEY),
             ChipKind::Keyboard => ([1, 1], YuragiCanvas::KEYBOARD),
+            ChipKind::Buzzer => ([1, 1], YuragiCanvas::BUZZER),
             _ => ([1, 1], YuragiCanvas::RGB_LIGHT),
         };
         (count, size.into())
@@ -30,7 +31,9 @@ impl DevicePlaces {
     fn names(chip: &Chip) -> [f32; 2] {
         let room = YuragiCanvas::DEVICE_NAMES;
         match chip.kind {
-            ChipKind::Rgb | ChipKind::Matrix | ChipKind::TextScreen => [room, 0.0],
+            ChipKind::Rgb | ChipKind::Matrix | ChipKind::TextScreen | ChipKind::Buzzer => {
+                [room, 0.0]
+            }
             ChipKind::Keyboard => [room, room],
             _ => [0.0, 0.0],
         }

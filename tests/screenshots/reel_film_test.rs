@@ -1,11 +1,13 @@
 //! The timeline: `cargo test --test yuragi_tests film_of_reel -- --ignored`.
 
 use egui::{Pos2, pos2};
-use yuragi::features::editor::{Diagram, FilmPiece, FilmProperty, ObjectId, Recipe};
+use yuragi::features::editor::{Diagram, FilmPiece, FilmProperty, ObjectId, Recipe, SoundReader};
 use yuragi::features::settings::Appearance;
 
 use super::movement_film_test::Film;
+use crate::helpers::fake_sound::FakeSound;
 use crate::helpers::sample_film::{draw_curves, draw_film};
+use crate::helpers::sample_sound::koto;
 
 /// Where a piece is at this part of its width.
 fn piece(film: &Film, piece: FilmPiece, along: f32) -> Pos2 {
@@ -103,4 +105,57 @@ fn film_of_curves() {
     film.wait(10);
     film.harness.state_mut().editor_mut().play_film(true);
     film.wait(155);
+}
+
+/// `cargo test --test yuragi_tests film_of_sounds -- --ignored`.
+#[test]
+#[ignore = "it only makes the pictures of a video"]
+fn film_of_sounds() {
+    const RATE: u32 = 24_000;
+    let mut film = Film::new("sounds", Appearance::Light);
+    let editor = film.harness.state_mut().editor_mut();
+    editor.replace(Diagram::default());
+    draw_film(editor);
+    editor.toggle_film();
+    film.wait(4);
+    film.harness.state_mut().editor_mut().fit_all();
+    film.wait(24);
+    // The music comes in, and it is made softer at its end.
+    let music = SoundReader::from_voice(&koto(5.0, 220.0, RATE), RATE);
+    film.harness.state_mut().editor_mut().add_sound("Koto".to_owned(), music, 0.0);
+    film.wait(26);
+    for step in 1..=24_u8 {
+        let goes = f32::from(step) / 20.0;
+        film.harness.state_mut().editor_mut().change_sound(|clip| clip.goes = goes);
+        film.wait(1);
+    }
+    film.wait(12);
+    // A voice over it, while everything plays.
+    film.harness.state_mut().editor_mut().go_to(1.0);
+    film.wait(8);
+    film.harness.state_mut().editor_mut().record_voice("Voz");
+    *film.sound.voice.borrow_mut() = Vec::new();
+    let voice = koto(2.4, 440.0, FakeSound::RATE);
+    for part in voice.chunks(FakeSound::RATE as usize / 30) {
+        film.sound.voice.borrow_mut().extend(part);
+        film.wait(1);
+    }
+    film.harness.state_mut().editor_mut().finish_voice();
+    film.wait(24);
+    // It is cut in two, and its second part goes a little later.
+    film.harness.state_mut().editor_mut().go_to(2.2);
+    film.wait(10);
+    film.harness.state_mut().editor_mut().cut_sound();
+    film.wait(12);
+    let second = film.harness.state().editor().reel.selected.unwrap();
+    let from = piece(&film, second, 0.5);
+    drag(&mut film, from, from + egui::vec2(120.0, 0.0));
+    let editor = film.harness.state_mut().editor_mut();
+    editor.select([]);
+    editor.reel.selected = None;
+    editor.go_to(0.0);
+    film.wait(14);
+    film.harness.state_mut().editor_mut().play_film(true);
+    film.wait(160);
+    film.save_sound();
 }

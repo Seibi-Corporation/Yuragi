@@ -10,13 +10,16 @@ pub enum FilmPiece {
     Clip(ObjectId, u32),
     /// The value of a property at a moment.
     Point(ObjectId, FilmProperty, u32),
+    Sound(u32),
 }
 
 impl FilmPiece {
+    /// Whose it is. A sound is of nobody.
     #[must_use]
-    pub const fn object(self) -> ObjectId {
+    pub const fn object(self) -> Option<ObjectId> {
         match self {
-            Self::Bar(object) | Self::Clip(object, _) | Self::Point(object, ..) => object,
+            Self::Bar(object) | Self::Clip(object, _) | Self::Point(object, ..) => Some(object),
+            Self::Sound(_) => None,
         }
     }
 }
@@ -33,8 +36,12 @@ impl Film {
     /// When a piece starts and ends.
     #[must_use]
     pub fn span(&self, piece: FilmPiece) -> Option<(f32, f32)> {
-        let track = self.track(piece.object())?;
+        if let FilmPiece::Sound(id) = piece {
+            return self.sound(id).map(|clip| (clip.start, clip.end()));
+        }
+        let track = self.track(piece.object()?)?;
         match piece {
+            FilmPiece::Sound(_) => None,
             FilmPiece::Bar(_) => Some((track.start, track.end)),
             FilmPiece::Clip(_, id) => track.clip(id).map(|clip| (clip.start, clip.end())),
             FilmPiece::Point(_, property, id) => {
@@ -50,11 +57,16 @@ impl Film {
             self.carry_point((object, property, id), by);
             return;
         }
+        if let FilmPiece::Sound(id) = piece {
+            self.carry_sound(id, grip, by);
+            return;
+        }
+        let Some(object) = piece.object() else { return };
         let Some((start, end)) = self.span(piece) else { return };
         let (long, before) = (end - start, start);
         let (least, most) = match piece {
             FilmPiece::Bar(_) => (Self::FRAME, Self::LONGEST),
-            FilmPiece::Clip(..) | FilmPiece::Point(..) => (Animation::SHORTEST, Animation::LONGEST),
+            _ => (Animation::SHORTEST, Animation::LONGEST),
         };
         let (start, end) = match grip {
             FilmGrip::Whole => {
@@ -70,8 +82,8 @@ impl Film {
                 (start, end.clamp(start + least, (start + most).min(Self::LONGEST)))
             }
         };
-        let was = self.track(piece.object()).map_or(0.0, |track| track.start);
-        let Some(track) = self.track_mut(piece.object()) else { return };
+        let was = self.track(object).map_or(0.0, |track| track.start);
+        let Some(track) = self.track_mut(object) else { return };
         match piece {
             FilmPiece::Bar(_) => {
                 (track.start, track.end) = (start, end);
@@ -84,7 +96,7 @@ impl Film {
                     }
                 }
             }
-            FilmPiece::Point(..) => {}
+            FilmPiece::Point(..) | FilmPiece::Sound(_) => {}
             FilmPiece::Clip(_, id) => {
                 // The one that brings the object in goes with the start of its
                 // bar, or the object would be seen before it comes.
@@ -143,6 +155,8 @@ impl Film {
                 places.extend(others.flat_map(|clip| [clip.start, clip.end()]));
             }
         }
+        let others = self.sounds.iter().filter(|clip| piece != FilmPiece::Sound(clip.id));
+        places.extend(others.flat_map(|clip| [clip.start, clip.end()]));
         let edges: &[f32] = match grip {
             FilmGrip::Whole => &[start, end],
             FilmGrip::Start => &[start],
@@ -162,6 +176,7 @@ impl Film {
                     track.clips.retain(|clip| clip.id != id);
                 }
             }
+            FilmPiece::Sound(id) => self.sounds.retain(|clip| clip.id != id),
             // Without points, the property is as always.
             FilmPiece::Point(object, property, id) => {
                 if let Some(track) = self.track_mut(object) {
@@ -176,6 +191,9 @@ impl Film {
 
     /// Puts the same movement right after itself. Returns the new one.
     pub fn repeat(&mut self, piece: FilmPiece) -> Option<FilmPiece> {
+        if let FilmPiece::Sound(id) = piece {
+            return self.repeat_sound(id).map(FilmPiece::Sound);
+        }
         let FilmPiece::Clip(object, id) = piece else { return None };
         let clip = self.track(object)?.clip(id)?.clone();
         let new = self.add_clip(object, clip.animation, clip.end())?;

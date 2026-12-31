@@ -48,6 +48,7 @@ impl ChipKind {
                     | Self::Segments
                     | Self::TextScreen
                     | Self::Keypad
+                    | Self::Buzzer
                     | Self::Keyboard
                     | Self::Block
                     | Self::Own
@@ -195,6 +196,7 @@ impl ChipKind {
                 | Self::Dip
                 | Self::Keypad
                 | Self::Keyboard
+                | Self::Buzzer
         )
     }
 

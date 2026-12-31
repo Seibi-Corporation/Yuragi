@@ -97,6 +97,12 @@ impl EditorScreen {
         canvas.arrivals.bring(ctx, PictureSource::File(path), place);
     }
 
+    /// A sound goes to the timeline, at the moment that is seen.
+    pub fn drop_sound(&mut self, ctx: &Context, path: PathBuf) {
+        let time = self.state.reel.time;
+        self.state.room.bring(ctx, path, time);
+    }
+
     /// The page of the widgets, in the place of the canvas. A widget that is
     /// used goes to the diagram.
     pub fn show_library(
@@ -127,6 +133,7 @@ impl EditorScreen {
             Some((Wanted::Picture, path)) => {
                 self.canvas().arrivals.bring(ctx, PictureSource::File(path), None);
             }
+            Some((Wanted::Sound, path)) => self.drop_sound(ctx, path),
             Some((Wanted::BringWidgets, path)) => self.library.bring(&path),
             Some((Wanted::ShareWidgets, path)) => {
                 let shown = self.library.found(&self.page.search, self.page.group.as_deref());
@@ -136,6 +143,12 @@ impl EditorScreen {
         }
         if let Some(failure) = self.canvas().receive_pictures() {
             self.document.fail(failure);
+        }
+        if let Some(failure) = self.state.receive_sounds() {
+            self.document.fail(failure);
+        }
+        if self.state.room.take_wish() {
+            self.document.ask(ctx, Wanted::Sound, "");
         }
         if self.canvas().arrivals.take_wish() {
             self.document.ask(ctx, Wanted::Picture, "");

@@ -10,10 +10,11 @@ use yuragi::core::l10n::AppLanguage;
 use yuragi::core::motion::YuragiCurve;
 use yuragi::core::theme::YuragiSwatch;
 use yuragi::features::editor::{
-    Animation, BlockKind, CurveTarget, Effect, Event, Recipe, ShapeKind, Slot,
+    Animation, BlockKind, CurveTarget, Effect, Event, Recipe, ShapeKind, Slot, SoundReader,
 };
 use yuragi::features::settings::{Appearance, Motion};
 
+use crate::helpers::fake_sound::FakeSound;
 use crate::helpers::{AppHarness, Scene};
 
 /// A person at work, with a camera on them.
@@ -23,29 +24,46 @@ pub struct Film {
     pictures: u32,
     pointer: Pos2,
     modifiers: Modifiers,
+    /// The speakers, and what came out of them until now.
+    pub sound: FakeSound,
+    heard: Vec<f32>,
 }
 
 impl Film {
+    const RATE: u32 = 24_000;
+
     pub fn new(name: &str, appearance: Appearance) -> Self {
         let folder = PathBuf::from("build/films").join(name);
         let _ = fs::remove_dir_all(&folder);
         fs::create_dir_all(&folder).unwrap();
         let (size, language) = (vec2(1280.0, 720.0), AppLanguage::Spanish);
-        let harness =
+        let mut harness =
             Scene { size, appearance, language, motion: Motion::Full, ..Scene::default() }
                 .open_editor();
+        let sound = FakeSound::default();
+        harness.state_mut().editor_mut().room = sound.room();
         Self {
             harness,
             folder,
             pictures: 0,
             pointer: pos2(640.0, 560.0),
             modifiers: Modifiers::NONE,
+            sound,
+            heard: Vec::new(),
         }
+    }
+
+    /// Leaves what was heard beside the pictures.
+    pub fn save_sound(&self) {
+        let sound = SoundReader::from_voice(&self.heard, Self::RATE);
+        fs::write(self.folder.join("sound.wav"), sound.bytes()).unwrap();
     }
 
     fn step(&mut self) {
         self.harness.hover_at(self.pointer);
         self.harness.step();
+        let one = Self::RATE as usize / 30;
+        self.heard.extend(self.sound.hear_at(one, Self::RATE));
         let mut picture = self.harness.render().unwrap();
         // The harness has no arrow of its own: a dot takes its place.
         for y in -9_i32..=9 {

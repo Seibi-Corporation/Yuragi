@@ -5,9 +5,9 @@ use std::path::PathBuf;
 
 use yuragi::app::{self, YuragiApp};
 use yuragi::core::config::AppEnvironment;
-use yuragi::core::platform::{AppPaths, NativeFileChooser};
+use yuragi::core::platform::{AppPaths, NativeFileChooser, NativeMicrophone, NativeSpeaker};
 use yuragi::features::editor::{
-    DocumentState, FileDiagramRepository, FileWidgetRepository, LibraryState,
+    DocumentState, FileDiagramRepository, FileWidgetRepository, LibraryState, SoundRoom,
 };
 use yuragi::features::settings::{FileSettingsRepository, SettingsState};
 
@@ -22,6 +22,8 @@ fn main() -> eframe::Result {
     let file = std::env::args_os().nth(1).map(PathBuf::from);
     app::run(|ctx| {
         let mut app = YuragiApp::new(ctx, settings, document, library, AppEnvironment::current());
+        let microphone = Box::new(NativeMicrophone::default());
+        app = app.with_sound(SoundRoom::new(Box::new(NativeSpeaker::default()), microphone));
         if let Some(file) = file {
             app.open_file(ctx, file);
         }

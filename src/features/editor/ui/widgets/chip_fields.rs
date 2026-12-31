@@ -43,7 +43,14 @@ impl ChipFields {
                 .decimals(2)
                 .show(ui, &mut chip.hertz);
         }
-        if chip.kind == ChipKind::Wave {
+        if chip.kind == ChipKind::Buzzer {
+            let [least, most] = Chip::TONES;
+            let mut tone = chip.value as f32;
+            let field = YuragiNumberField::new(texts.chips_tone, width).least(least).most(most);
+            field.show(ui, &mut tone);
+            chip.value = tone.round() as u64;
+        }
+        if matches!(chip.kind, ChipKind::Wave | ChipKind::Buzzer) {
             let waves =
                 WaveForm::ALL.map(|value| YuragiChoice { value, label: wave_name(value, texts) });
             if let Some(wave) = YuragiSelect::new(texts.chips_form, &waves).show(ui, chip.wave) {
@@ -76,6 +83,7 @@ impl ChipFields {
                 }
                 hint(ui, texts.chips_tunnel_hint);
             }
+            ChipKind::Buzzer => hint(ui, texts.chips_buzzer_hint),
             ChipKind::Alu => hint(ui, texts.chips_alu_hint),
             kind if kind.is_drawn_only() => hint(ui, texts.chips_drawn_hint),
             ChipKind::Own => {

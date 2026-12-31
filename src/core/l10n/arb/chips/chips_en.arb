@@ -712,5 +712,17 @@
   "chipsTakeOut": "Take the circuit out",
   "@chipsTakeOut": {
     "description": "Puts the circuit of a part back in the diagram"
+  },
+  "chipsBuzzer": "Buzzer",
+  "@chipsBuzzer": {
+    "description": "A part that sounds"
+  },
+  "chipsTone": "Tone (Hz)",
+  "@chipsTone": {
+    "description": "How high a buzzer sounds"
+  },
+  "chipsBuzzerHint": "It sounds while its line is on. The one called note takes a number: 69 is an A, and each one more is half a tone higher.",
+  "@chipsBuzzerHint": {
+    "description": "How a buzzer works"
   }
 }

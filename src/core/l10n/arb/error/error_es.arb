@@ -4,5 +4,9 @@
   "errorStorage": "No se pudo guardar en esta computadora. Lo que ves sigue aquí hasta que cierres Yuragi.",
   "errorUnreadable": "Este archivo no es de Yuragi o está dañado.",
   "errorTooNew": "Este archivo se hizo con una versión más nueva de Yuragi. Actualiza la app para abrirlo.",
-  "errorNotPicture": "No se pudo leer esta imagen. Yuragi entiende PNG, JPG, WebP, GIF, BMP y SVG."
+  "errorNotPicture": "No se pudo leer esta imagen. Yuragi entiende PNG, JPG, WebP, GIF, BMP y SVG.",
+  "errorNotSound": "Ese archivo no es un sonido que Yuragi conozca. Prueba con mp3, wav, ogg, flac o m4a.",
+  "errorSoundTooLong": "Ese sonido es muy largo. El más largo es de 15 minutos.",
+  "errorNoSpeaker": "No hay bocinas para tocar el sonido. La línea de tiempo sigue sin él.",
+  "errorNoMicrophone": "Yuragi no puede oír el micrófono. Revisa que esté conectado y que tu sistema deje usarlo a las aplicaciones."
 }

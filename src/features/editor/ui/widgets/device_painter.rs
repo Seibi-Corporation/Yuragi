@@ -5,7 +5,7 @@ use super::super::super::data::services::{Assembler, Devices, DigitShape, Player
 use super::chip_names::letters;
 use super::chip_painter::ChipPainter;
 use crate::core::theme::{
-    YuragiCanvas, YuragiColors, YuragiRadius, YuragiSpacing, YuragiTypography,
+    YuragiCanvas, YuragiColors, YuragiMotion, YuragiRadius, YuragiSpacing, YuragiTypography,
 };
 
 /// The screens, the keys and the processor. Without a player everything is off.
@@ -41,6 +41,7 @@ impl<'a> DevicePainter<'a> {
             }
             ChipKind::LedBar | ChipKind::Matrix => device.lights(),
             ChipKind::Rgb => device.rgb(),
+            ChipKind::Buzzer => device.buzzer(),
             ChipKind::TextScreen => device.letters(),
             ChipKind::Dip | ChipKind::Keypad => device.keys(),
             ChipKind::Keyboard => device.keyboard(),
@@ -129,6 +130,29 @@ impl<'a> DevicePainter<'a> {
         };
         let line = Stroke::new(YuragiCanvas::OUTLINE * self.zoom.max(0.5), self.colors.text);
         self.painter.circle(self.screen.center(), self.screen.height() / 2.0, color, line);
+    }
+
+    /// A round box with a hole. The waves leave it while it sounds.
+    fn buzzer(&self) {
+        let center = self.screen.center();
+        let most = self.screen.size().min_elem() / 2.0;
+        let line = Stroke::new(YuragiCanvas::OUTLINE * self.zoom.max(0.5), self.colors.text);
+        let body = most * YuragiCanvas::BUZZER_BODY;
+        let is_on = self.value(PinId::FIRST) == Some(1);
+        if is_on {
+            let ctx = self.painter.ctx();
+            // Still, for who wants less motion.
+            let time = if YuragiMotion::is_reduced(ctx) { 0.5 } else { ctx.input(|one| one.time) };
+            for wave in [0.0, 0.5] {
+                let along = (time * YuragiMotion::BUZZER_WAVES + wave).fract() as f32;
+                let color = self.colors.selection.gamma_multiply(1.0 - along);
+                let radius = egui::lerp(body..=most, along);
+                self.painter.circle_stroke(center, radius, Stroke::new(line.width, color));
+            }
+            ctx.request_repaint();
+        }
+        self.painter.circle(center, body, self.colors.surface, line);
+        self.painter.circle_filled(center, body * YuragiCanvas::BUZZER_HOLE, self.light(is_on));
     }
 
     fn letters(&self) {

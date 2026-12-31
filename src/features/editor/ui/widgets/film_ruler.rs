@@ -1,5 +1,6 @@
 use egui::{
-    Align2, CursorIcon, EventFilter, Id, Key, Rect, Sense, Stroke, Ui, WidgetInfo, pos2, vec2,
+    Align2, CursorIcon, EventFilter, Id, Key, Rangef, Rect, Sense, Stroke, Ui, WidgetInfo, pos2,
+    vec2,
 };
 
 use super::super::super::data::models::Film;
@@ -91,11 +92,32 @@ impl FilmRuler {
         YuragiFocusRing::show(ui, &response, YuragiRadius::CONTROL);
     }
 
+    /// How far a place is from the first moment, that can be out of view.
+    pub fn x_from_start(&self, x: f32) -> f32 {
+        x - self.x(0.0)
+    }
+
     /// Paints only in the stretch: a piece that goes on is cut there.
     pub fn painter(&self, ui: &Ui) -> egui::Painter {
         let seen = self.area.expand(1.0).x_range();
         let clip = Rect::from_x_y_ranges(seen, ui.clip_rect().y_range());
         ui.painter().with_clip_rect(clip.intersect(ui.clip_rect()))
+    }
+
+    /// Where the ring of the piece with the focus is, from top to bottom.
+    fn gaps(&self, ui: &Ui, x: f32) -> Vec<Rangef> {
+        let focused = ui.memory(egui::Memory::focused);
+        let piece = focused.and_then(|id| ui.ctx().read_response(id)).map(|one| one.rect);
+        let is_under = |piece: &Rect| {
+            let is_crossed = piece.expand(RING_ROOM).x_range().contains(x);
+            is_crossed && piece.top() > self.area.bottom() - RING_ROOM
+        };
+        let Some(piece) = piece.filter(is_under) else { return Vec::new() };
+        let ring = piece.expand(RING_ROOM).y_range();
+        if piece.width() < YuragiSizes::FILM_ROW {
+            return vec![ring];
+        }
+        vec![Rangef::new(ring.min, piece.top()), Rangef::new(piece.bottom(), ring.max)]
     }
 
     /// The line of the moment, over everything.
@@ -111,23 +133,23 @@ impl FilmRuler {
             vec2(YuragiSizes::FILM_EDGE, YuragiSizes::FILM_EDGE * 2.0),
         );
         let line = Stroke::new(YuragiCanvas::CONNECTOR, color);
-        // It opens for the ring of a point, or it would cross it.
-        let focused = ui.memory(egui::Memory::focused);
-        let ring = focused
-            .and_then(|id| ui.ctx().read_response(id))
-            .map(|one| one.rect.expand(YuragiBorders::FOCUS_BAND));
-        let ring = ring.filter(|ring| {
-            let is_point = ring.width() < YuragiSizes::FILM_ROW;
-            is_point && ring.x_range().contains(x) && ring.top() > self.area.bottom()
-        });
-        let end = ring.map_or(bottom, |ring| ring.top().min(bottom));
-        ui.painter().vline(x, knob.bottom()..=end, line);
-        if let Some(ring) = ring.filter(|ring| ring.bottom() < bottom) {
-            ui.painter().vline(x, ring.bottom()..=bottom, line);
+        // It opens for the ring of a piece, or it would cross it.
+        let mut from = knob.bottom();
+        for gap in self.gaps(ui, x) {
+            if gap.min > from && gap.min < bottom {
+                ui.painter().vline(x, from..=gap.min, line);
+            }
+            from = from.max(gap.max);
+        }
+        if from < bottom {
+            ui.painter().vline(x, from..=bottom, line);
         }
         ui.painter().rect_filled(knob, YuragiSizes::FILM_EDGE / 2.0, color);
     }
 }
+
+/// The ring of a piece, and a little of what is beside it.
+const RING_ROOM: f32 = YuragiBorders::FOCUS_BAND + YuragiBorders::FOCUS_OFFSET;
 
 /// How far the arrows ask to go: one picture, or ten with Shift.
 pub fn steps(ui: &Ui) -> Option<f32> {

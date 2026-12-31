@@ -3,7 +3,7 @@ use std::collections::{BTreeMap, HashMap, HashSet};
 use egui::Vec2;
 use serde::{Deserialize, Serialize};
 
-use super::{Animation, FilmLine, ObjectId, OwnAnimation, OwnId, Pose};
+use super::{Animation, FilmLine, ObjectId, OwnAnimation, OwnId, Pose, SoundClip};
 use crate::core::theme::YuragiMotion;
 
 /// A movement in its place of the timeline.
@@ -71,11 +71,14 @@ pub struct Film {
     pub seconds: f32,
     #[serde(default)]
     pub tracks: Vec<Track>,
+    /// The file keeps them apart, each sound once.
+    #[serde(skip)]
+    pub sounds: Vec<SoundClip>,
 }
 
 impl Default for Film {
     fn default() -> Self {
-        Self { seconds: YuragiMotion::FILM_SECONDS, tracks: Vec::new() }
+        Self { seconds: YuragiMotion::FILM_SECONDS, tracks: Vec::new(), sounds: Vec::new() }
     }
 }
 
@@ -87,7 +90,7 @@ impl Film {
 
     #[must_use]
     pub const fn is_empty(&self) -> bool {
-        self.tracks.is_empty()
+        self.tracks.is_empty() && self.sounds.is_empty()
     }
 
     #[must_use]
@@ -185,6 +188,7 @@ impl Film {
     ) -> bool {
         let mut seen = HashSet::new();
         (Self::FRAME..=Self::LONGEST).contains(&self.seconds)
+            && self.has_right_sounds()
             && self.tracks.iter().all(|track| {
                 let mut ids = HashSet::new();
                 is_shape(track.object)

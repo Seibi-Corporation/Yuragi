@@ -1,5 +1,6 @@
 mod animation_editor_test;
 mod blocks_panel_test;
+mod buzzer_test;
 mod camera_test;
 mod canvas_keyboard_test;
 mod canvas_pointer_test;
@@ -18,6 +19,7 @@ mod file_diagram_repository_test;
 mod file_widget_repository_test;
 mod files_test;
 mod film_lines_test;
+mod film_sounds_test;
 mod film_test;
 mod fluid_test;
 mod formula_test;

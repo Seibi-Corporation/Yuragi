@@ -102,6 +102,9 @@ impl Chip {
     pub const MOST_INPUTS: u8 = 32;
     /// The words of the largest memory.
     pub const MOST_CELLS: usize = 1 << 16;
+    /// The A that orchestras tune with, and what a person can hear.
+    pub const TONE: u64 = 440;
+    pub const TONES: [f32; 2] = YuragiMotion::TONES;
     pub const FASTEST: f32 = YuragiMotion::CLOCK_FASTEST;
     pub const SLOWEST: f32 = YuragiMotion::CLOCK_SLOWEST;
 
@@ -125,8 +128,12 @@ impl Chip {
             inputs: if kind.has_parts() { 4 } else { 2 },
             bits,
             hertz: 1.0,
-            wave: WaveForm::Sine,
-            value: 1,
+            wave: if matches!(kind, ChipKind::Buzzer) {
+                WaveForm::Triangle
+            } else {
+                WaveForm::Sine
+            },
+            value: if matches!(kind, ChipKind::Buzzer) { Self::TONE } else { 1 },
             choice,
             wide: 16,
             shift: ShiftWay::Left,

@@ -15,5 +15,21 @@
   "errorNotPicture": "This picture could not be read. Yuragi understands PNG, JPG, WebP, GIF, BMP and SVG.",
   "@errorNotPicture": {
     "description": "A photo or a drawing could not be read"
+  },
+  "errorNotSound": "That file is not a sound that Yuragi knows. Try with mp3, wav, ogg, flac or m4a.",
+  "@errorNotSound": {
+    "description": "A sound that cannot be read"
+  },
+  "errorSoundTooLong": "That sound is too long. The longest one is 15 minutes.",
+  "@errorSoundTooLong": {
+    "description": "A sound over the limit"
+  },
+  "errorNoSpeaker": "There are no speakers to play the sound. The timeline goes on without it.",
+  "@errorNoSpeaker": {
+    "description": "The sound cannot come out"
+  },
+  "errorNoMicrophone": "Yuragi cannot hear the microphone. Check that it is plugged in, and that your system lets apps use it.",
+  "@errorNoMicrophone": {
+    "description": "The voice cannot be recorded"
   }
 }
