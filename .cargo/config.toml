@@ -1,0 +1,4 @@
+[env]
+# The tests draw on a software graphics card, and Mesa on x86 crashed with
+# several windows drawing at the same time.
+RUST_TEST_THREADS = "1"
