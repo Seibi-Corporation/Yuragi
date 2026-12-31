@@ -62,6 +62,18 @@ impl Pose {
         Self { scale: self.scale.max(Vec2::ZERO), opacity: self.opacity.clamp(0.0, 1.0), ..self }
     }
 
+    /// The nearest one that a shape can have.
+    #[must_use]
+    pub fn within_limits(self) -> Self {
+        let far = Vec2::splat(Self::FARTHEST);
+        Self {
+            offset: self.offset.clamp(-far, far),
+            scale: self.scale.clamp(Vec2::ZERO, Vec2::splat(Self::LARGEST)),
+            turn: self.turn.clamp(-Self::MOST_TURN, Self::MOST_TURN),
+            opacity: self.opacity.clamp(0.0, 1.0),
+        }
+    }
+
     #[must_use]
     pub fn is_right(self) -> bool {
         let far = [self.offset.x, self.offset.y].iter().all(|far| far.abs() <= Self::FARTHEST);

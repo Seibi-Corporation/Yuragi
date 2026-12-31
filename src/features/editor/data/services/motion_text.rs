@@ -1,4 +1,5 @@
-use super::super::models::{OwnAnimation, Pose, Step};
+use super::super::models::{Formula, OwnAnimation, Pose, Step};
+use super::formula_text::FormulaText;
 use super::motion_words::{MotionWord, MotionWords};
 use crate::core::l10n::YuragiTexts;
 use crate::core::motion::YuragiCurve;
@@ -22,6 +23,12 @@ pub enum MotionProblemKind {
     Order,
     TooMany,
     Empty,
+    /// In a formula.
+    Unexpected(String),
+    NotClosed,
+    Unfinished,
+    /// A function with other count of numbers.
+    Takes(String, usize),
 }
 
 /// The short language of the animations. Each line is a moment, and says only
@@ -31,11 +38,15 @@ pub struct MotionText;
 
 impl MotionText {
     #[must_use]
-    pub fn write(steps: &[Step], texts: &YuragiTexts) -> String {
+    pub fn write(animation: &OwnAnimation, texts: &YuragiTexts) -> String {
         let words = MotionWords::of(texts);
         let mut last = Pose::STILL;
         let mut text = String::new();
-        for step in steps {
+        if animation.repeats > 1 {
+            text.push_str(&join(words.word(MotionWord::Repeat), &animation.repeats.to_string()));
+            text.push('\n');
+        }
+        for step in &animation.steps {
             text.push_str(&number(step.at * YuragiCanvas::LEVEL_FULL));
             text.push('%');
             text.push(':');
@@ -57,36 +68,71 @@ impl MotionText {
             text.push('\n');
             last = step.pose;
         }
+        for formula in &animation.formulas {
+            text.push_str(&FormulaText::write(formula, &words));
+            text.push('\n');
+        }
         text
     }
 
-    pub fn read(text: &str) -> Result<Vec<Step>, Vec<MotionProblem>> {
-        let mut steps: Vec<Step> = Vec::new();
+    /// The animation has no name yet.
+    pub fn read(text: &str) -> Result<OwnAnimation, Vec<MotionProblem>> {
+        let mut animation = OwnAnimation::default();
         let mut problems = Vec::new();
         for (index, line) in text.lines().enumerate() {
             let line = line.split('#').next().unwrap_or_default().trim();
             if line.is_empty() {
                 continue;
             }
-            let last = steps.last().map_or(Pose::STILL, |step| step.pose);
-            let kind = match read_line(line, last) {
-                Ok(step) if steps.last().is_some_and(|last| last.at >= step.at) => {
-                    MotionProblemKind::Order
-                }
-                Ok(_) if steps.len() == OwnAnimation::MOST_STEPS => MotionProblemKind::TooMany,
-                Ok(step) => {
-                    steps.push(step);
-                    continue;
-                }
-                Err(kind) => kind,
-            };
-            problems.push(MotionProblem { line: index + 1, kind });
+            if let Err(kind) = add_line(line, &mut animation) {
+                problems.push(MotionProblem { line: index + 1, kind });
+            }
         }
-        if steps.is_empty() && problems.is_empty() {
+        if animation.steps.is_empty() && animation.formulas.is_empty() && problems.is_empty() {
             problems.push(MotionProblem { line: 1, kind: MotionProblemKind::Empty });
         }
-        if problems.is_empty() { Ok(steps) } else { Err(problems) }
+        if problems.is_empty() { Ok(animation) } else { Err(problems) }
     }
+}
+
+fn add_line(line: &str, animation: &mut OwnAnimation) -> Result<(), MotionProblemKind> {
+    let mut words = line.split_whitespace();
+    let first = words.next().unwrap_or_default();
+    if MotionWords::find(first) == Some(MotionWord::Repeat) {
+        let missing = || MotionProblemKind::NoNumber(first.to_owned());
+        let repeats: u8 = words.next().and_then(|part| part.parse().ok()).ok_or_else(missing)?;
+        if !(1..=OwnAnimation::MOST_REPEATS).contains(&repeats) {
+            return Err(MotionProblemKind::TooFar(first.to_owned()));
+        }
+        animation.repeats = repeats;
+        return Ok(());
+    }
+    // `always: y = 5`, or only `y = 5`.
+    let formula = match line.split_once(':') {
+        Some((word, rest)) if MotionWords::find(word.trim()) == Some(MotionWord::Always) => {
+            Some(rest)
+        }
+        None if line.contains('=') => Some(line),
+        _ => None,
+    };
+    if let Some(formula) = formula {
+        let formula = FormulaText::read(formula, &animation.formulas)?;
+        if animation.formulas.len() == Formula::MOST {
+            return Err(MotionProblemKind::TooMany);
+        }
+        animation.formulas.push(formula);
+        return Ok(());
+    }
+    let last = animation.steps.last();
+    let step = read_line(line, last.map_or(Pose::STILL, |step| step.pose))?;
+    if last.is_some_and(|last| last.at >= step.at) {
+        return Err(MotionProblemKind::Order);
+    }
+    if animation.steps.len() == OwnAnimation::MOST_STEPS {
+        return Err(MotionProblemKind::TooMany);
+    }
+    animation.steps.push(step);
+    Ok(())
 }
 
 fn read_line(line: &str, last: Pose) -> Result<Step, MotionProblemKind> {
@@ -147,7 +193,7 @@ fn read_line(line: &str, last: Pose) -> Result<Step, MotionProblemKind> {
 }
 
 /// A number with or without its sign: `30%`, `5°`, `1.5`.
-fn read_number(part: &str) -> Option<f32> {
+pub fn read_number(part: &str) -> Option<f32> {
     let number: f32 = part.trim_end_matches(['%', '°', 'º']).parse().ok()?;
     number.is_finite().then_some(number)
 }
@@ -199,7 +245,7 @@ fn curve(curve: YuragiCurve, words: &MotionWords) -> String {
 }
 
 /// At most two digits after the point, and none to spare.
-fn number(value: f32) -> String {
+pub fn number(value: f32) -> String {
     let hundred = YuragiCanvas::LEVEL_FULL;
     let rounded = (value * hundred).round() / hundred;
     // Zero has no sign for a person.

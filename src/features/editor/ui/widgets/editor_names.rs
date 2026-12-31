@@ -112,6 +112,10 @@ pub fn problem_text(problem: &MotionProblem, texts: &YuragiTexts) -> String {
         MotionProblemKind::TooFar(word) => texts.motion_too_far(line, word),
         MotionProblemKind::Order => texts.motion_order(line),
         MotionProblemKind::TooMany => texts.motion_too_many(line),
+        MotionProblemKind::Unexpected(word) => texts.motion_unexpected(line, word),
+        MotionProblemKind::NotClosed => texts.motion_not_closed(line),
+        MotionProblemKind::Unfinished => texts.motion_unfinished(line),
+        MotionProblemKind::Takes(word, count) => texts.motion_takes(line, word, &count.to_string()),
         MotionProblemKind::Empty => texts.motion_empty.to_owned(),
     }
 }

@@ -94,8 +94,8 @@ fn every_control_of_the_curves_shows_its_ring() {
 #[test]
 fn every_control_of_the_animations_shows_its_ring() {
     // 2 lists, 6 points, 7 numbers and a curve, 2 buttons, the name, the
-    // seconds, the code, save and cancel.
-    walk(Scene::open_animation, 23);
+    // seconds, the times, the code, save and cancel.
+    walk(Scene::open_animation, 24);
 }
 
 #[test]

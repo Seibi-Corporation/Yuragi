@@ -1,3 +1,4 @@
+use super::super::models::{MotionFunction, MotionProperty};
 use crate::core::l10n::{AppLanguage, YuragiTexts};
 use crate::core::motion::YuragiCurve;
 
@@ -18,10 +19,12 @@ pub enum MotionWord {
     Soft,
     Past,
     Windup,
+    Repeat,
+    Always,
 }
 
 impl MotionWord {
-    const ALL: [Self; 14] = [
+    const ALL: [Self; 16] = [
         Self::X,
         Self::Y,
         Self::Width,
@@ -36,9 +39,25 @@ impl MotionWord {
         Self::Soft,
         Self::Past,
         Self::Windup,
+        Self::Repeat,
+        Self::Always,
     ];
     pub const CURVES: [Self; 6] =
         [Self::Constant, Self::In, Self::Out, Self::Soft, Self::Past, Self::Windup];
+
+    #[must_use]
+    pub const fn property(self) -> Option<MotionProperty> {
+        Some(match self {
+            Self::X => MotionProperty::X,
+            Self::Y => MotionProperty::Y,
+            Self::Width => MotionProperty::Width,
+            Self::Height => MotionProperty::Height,
+            Self::Size => MotionProperty::Size,
+            Self::Turn => MotionProperty::Turn,
+            Self::Opacity => MotionProperty::Opacity,
+            _ => return None,
+        })
+    }
 
     #[must_use]
     pub const fn curve(self) -> Option<YuragiCurve> {
@@ -81,7 +100,50 @@ impl<'a> MotionWords<'a> {
             MotionWord::Soft => texts.motion_soft,
             MotionWord::Past => texts.motion_past,
             MotionWord::Windup => texts.motion_windup,
+            MotionWord::Repeat => texts.motion_repeat,
+            MotionWord::Always => texts.motion_always,
         }
+    }
+
+    #[must_use]
+    pub const fn property(&self, property: MotionProperty) -> &'static str {
+        self.word(match property {
+            MotionProperty::X => MotionWord::X,
+            MotionProperty::Y => MotionWord::Y,
+            MotionProperty::Width => MotionWord::Width,
+            MotionProperty::Height => MotionWord::Height,
+            MotionProperty::Size => MotionWord::Size,
+            MotionProperty::Turn => MotionWord::Turn,
+            MotionProperty::Opacity => MotionWord::Opacity,
+        })
+    }
+
+    /// The ones of mathematics are the same in every language.
+    #[must_use]
+    pub const fn function(&self, function: MotionFunction) -> &'static str {
+        let texts = self.0;
+        match function {
+            MotionFunction::Sin => "sin",
+            MotionFunction::Cos => "cos",
+            MotionFunction::Abs => "abs",
+            MotionFunction::Min => "min",
+            MotionFunction::Max => "max",
+            MotionFunction::Sqrt => texts.motion_sqrt,
+            MotionFunction::Floor => texts.motion_floor,
+            MotionFunction::Noise => texts.motion_noise,
+            MotionFunction::Rest => texts.motion_rest,
+            MotionFunction::Clamp => texts.motion_clamp,
+            MotionFunction::If => texts.motion_if,
+        }
+    }
+
+    #[must_use]
+    pub fn find_function(word: &str) -> Option<MotionFunction> {
+        let word = plain(word);
+        AppLanguage::ALL.into_iter().find_map(|language| {
+            let words = MotionWords::of(language.texts());
+            MotionFunction::ALL.into_iter().find(|one| plain(words.function(*one)) == word)
+        })
     }
 
     /// The meaning of a word in any language, without minding capitals and
@@ -110,7 +172,7 @@ fn every_word() -> impl Iterator<Item = (MotionWord, &'static str)> {
     })
 }
 
-fn plain(word: &str) -> String {
+pub fn plain(word: &str) -> String {
     let accents = [('á', 'a'), ('é', 'e'), ('í', 'i'), ('ó', 'o'), ('ú', 'u'), ('ñ', 'n')];
     let letters = word.to_lowercase();
     let letters = letters.chars().map(|letter| {

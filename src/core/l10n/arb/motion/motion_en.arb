@@ -207,7 +207,7 @@
   "@motionCode": {
     "description": "The field with the language of the animations"
   },
-  "motionCodeHint": "Words: x, y, width, height, size, turn, opacity, curve. What a line does not say stays the same.",
+  "motionCodeHint": "Words: x, y, width, height, size, turn, opacity, curve. What a line does not say stays the same. Advanced: repeat 3, and formulas as y = 10 * sin(t * 360), where t goes from 0 to 1.",
   "@motionCodeHint": {
     "description": "Help of the language"
   },
@@ -230,5 +230,86 @@
   "motionProposed": "My animation",
   "@motionProposed": {
     "description": "The first name of a new animation. The next ones have a number"
+  },
+  "motionRepeat": "repeat",
+  "@motionRepeat": {
+    "description": "Word of the language of animations. One word, no spaces: repeat 3"
+  },
+  "motionAlways": "always",
+  "@motionAlways": {
+    "description": "Word of the language of animations. One word, no spaces, before a formula"
+  },
+  "motionSqrt": "sqrt",
+  "@motionSqrt": {
+    "description": "Word of the language of animations. One word, no spaces: the square root"
+  },
+  "motionFloor": "floor",
+  "@motionFloor": {
+    "description": "Word of the language of animations. One word, no spaces: without its decimals"
+  },
+  "motionNoise": "noise",
+  "@motionNoise": {
+    "description": "Word of the language of animations. One word, no spaces: goes up and down with no order"
+  },
+  "motionRest": "mod",
+  "@motionRest": {
+    "description": "Word of the language of animations. One word, no spaces: what is left of a division"
+  },
+  "motionClamp": "clamp",
+  "@motionClamp": {
+    "description": "Word of the language of animations. One word, no spaces: a number between two others"
+  },
+  "motionIf": "if",
+  "@motionIf": {
+    "description": "Word of the language of animations. One word, no spaces: chooses between two numbers"
+  },
+  "motionRepeats": "Times",
+  "@motionRepeats": {
+    "description": "Field: how many times the steps go"
+  },
+  "motionUnexpected": "Line {line}: “{word}” does not go there.",
+  "@motionUnexpected": {
+    "description": "A mistake in a formula",
+    "placeholders": {
+      "line": {
+        "type": "String"
+      },
+      "word": {
+        "type": "String"
+      }
+    }
+  },
+  "motionNotClosed": "Line {line}: a parenthesis is missing.",
+  "@motionNotClosed": {
+    "description": "A mistake in a formula",
+    "placeholders": {
+      "line": {
+        "type": "String"
+      }
+    }
+  },
+  "motionUnfinished": "Line {line}: the formula is not finished.",
+  "@motionUnfinished": {
+    "description": "A mistake in a formula",
+    "placeholders": {
+      "line": {
+        "type": "String"
+      }
+    }
+  },
+  "motionTakes": "Line {line}: “{word}” takes {count} numbers.",
+  "@motionTakes": {
+    "description": "A mistake in a formula",
+    "placeholders": {
+      "line": {
+        "type": "String"
+      },
+      "word": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
   }
 }

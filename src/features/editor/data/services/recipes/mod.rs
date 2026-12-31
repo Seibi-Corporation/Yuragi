@@ -13,7 +13,7 @@ mod slide;
 mod spin;
 mod steps;
 
-pub use steps::steps_of;
+pub use steps::copy_of;
 
 use egui::Vec2;
 

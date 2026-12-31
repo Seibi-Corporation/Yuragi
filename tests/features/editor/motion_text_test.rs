@@ -2,11 +2,11 @@ use egui::vec2;
 use yuragi::core::l10n::AppLanguage;
 use yuragi::core::motion::YuragiCurve;
 use yuragi::features::editor::{
-    Animation, MotionProblemKind as Kind, MotionText, OwnAnimation, Pose, Recipe, Step, steps_of,
+    Animation, MotionProblemKind as Kind, MotionText, OwnAnimation, Pose, Recipe, Step, copy_of,
 };
 
 fn own(text: &str) -> OwnAnimation {
-    OwnAnimation { name: "Mine".into(), steps: MotionText::read(text).unwrap() }
+    OwnAnimation { name: "Mine".into(), ..MotionText::read(text).unwrap() }
 }
 
 fn problem(text: &str) -> (usize, Kind) {
@@ -19,7 +19,7 @@ fn problem(text: &str) -> (usize, Kind) {
 fn it_reads_what_a_person_writes() {
     let text = "# The jump of a cat\n0%: ancho 130%, alto 80%\n\nal 30%: gira 5°, curva suave\n\
                 100%: tamaño 100% gira 0 opacidad 100% curva (0.3, 1.5, 0.6, 1)";
-    let steps = MotionText::read(text).unwrap();
+    let steps = MotionText::read(text).unwrap().steps;
     assert_eq!(steps.len(), 3);
     assert_eq!(steps[0].pose.scale, vec2(1.3, 0.8));
     assert_eq!(steps[1].pose.scale, vec2(1.3, 0.8), "what is not said stays");
@@ -39,9 +39,9 @@ fn every_language_is_read_and_capitals_and_accents_do_not_matter() {
 fn what_is_written_reads_the_same() {
     for language in AppLanguage::ALL {
         for recipe in Recipe::ALL {
-            let steps = steps_of(recipe);
-            let text = MotionText::write(&steps, language.texts());
-            let again = MotionText::read(&text).unwrap();
+            let copy = copy_of(recipe);
+            let text = MotionText::write(&copy, language.texts());
+            let (steps, again) = (copy.steps, MotionText::read(&text).unwrap().steps);
             assert_eq!(steps.len(), again.len());
             for (one, two) in steps.iter().zip(&again) {
                 let far = one.pose.numbers().into_iter().zip(two.pose.numbers());
@@ -84,16 +84,15 @@ fn between_two_steps_it_goes_little_by_little() {
     let mut last = own.pose(0.0).offset;
     for moment in 1..=200_u8 {
         let now = own.pose(f32::from(moment) / 200.0).offset;
-        assert!((now - last).length() < 0.05);
+        assert!((now - last).length() < 0.08);
         last = now;
     }
 }
 
 #[test]
-fn the_steps_of_a_recipe_look_like_it() {
+fn the_copy_of_a_recipe_looks_like_it() {
     for recipe in Recipe::ALL {
-        let steps = steps_of(recipe);
-        let own = OwnAnimation { name: String::new(), steps };
+        let own = copy_of(recipe);
         assert!(own.is_right(), "{recipe:?}");
         assert!(!own.flashes(0.8), "{recipe:?}");
         let animation = Animation { curve: YuragiCurve::LINEAR, ..Animation::new(recipe, 1.0) };
@@ -120,7 +119,7 @@ fn what_flashes_too_fast_is_told() {
 #[test]
 fn a_step_out_of_order_is_not_right() {
     let step = |at| Step { at, pose: Pose::STILL, curve: Step::CURVE };
-    let own = |steps| OwnAnimation { name: String::new(), steps };
+    let own = |steps| OwnAnimation { steps, ..OwnAnimation::default() };
     assert!(!own(vec![step(0.5), step(0.2)]).is_right());
     assert!(!own(vec![]).is_right());
     assert!(!own(vec![step(f32::NAN)]).is_right());

@@ -4,7 +4,7 @@ use egui_kittest::kittest::{NodeT as _, Queryable as _};
 use yuragi::core::l10n::{AppLanguage, YuragiTexts};
 use yuragi::features::editor::{
     AnimationEditing, CurveTarget, DiagramFile, EditorState, Effect, MotionText, OwnAnimation,
-    Recipe, ShapeKind, steps_of,
+    Recipe, ShapeKind, copy_of,
 };
 
 use crate::helpers::{AppHarness, Scene};
@@ -18,7 +18,7 @@ fn editing(harness: &AppHarness) -> &AnimationEditing {
 }
 
 fn own(name: &str, code: &str) -> OwnAnimation {
-    OwnAnimation { name: name.into(), steps: MotionText::read(code).unwrap() }
+    OwnAnimation { name: name.into(), ..MotionText::read(code).unwrap() }
 }
 
 #[test]
@@ -47,7 +47,7 @@ fn the_points_the_fields_and_the_code_say_the_same() {
 #[test]
 fn it_is_saved_used_and_undone() {
     let mut harness = Scene::default().open_animation();
-    assert_eq!(editing(&harness).animation.steps, steps_of(Recipe::Drop), "a copy to change");
+    assert_eq!(editing(&harness).animation.steps, copy_of(Recipe::Drop).steps, "a copy to change");
     assert_eq!(editing(&harness).animation.name, texts().motion_proposed);
     let editor = harness.state_mut().editor_mut();
     editor.animation_editing_mut().unwrap().animation.name.clear();

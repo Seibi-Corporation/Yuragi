@@ -1,7 +1,7 @@
 use egui::{Context, Ui};
 
 use super::super::super::data::models::{OwnAnimation, Recipe};
-use super::super::super::data::services::steps_of;
+use super::super::super::data::services::copy_of;
 use super::super::state::{AnimationEditing, EditorState, LibraryState};
 use super::animation_preview::AnimationPreview;
 use super::editor_names::{problem_text, recipe_name};
@@ -130,10 +130,7 @@ fn start(ui: &mut Ui, texts: &YuragiTexts, editing: &mut AnimationEditing, kept:
             let select = YuragiSelect::new(texts.motion_which, &choices);
             if let Some(picked) = select.show(ui, chosen) {
                 let other = picked.and_then(|index| kept.get(index)).cloned();
-                let other = other.unwrap_or_else(|| OwnAnimation {
-                    name: String::new(),
-                    steps: steps_of(Recipe::Pop),
-                });
+                let other = other.unwrap_or_else(|| copy_of(Recipe::Pop));
                 editing.load(other, texts);
             }
         });
@@ -146,7 +143,7 @@ fn start(ui: &mut Ui, texts: &YuragiTexts, editing: &mut AnimationEditing, kept:
             let select = YuragiSelect::new(texts.motion_start, &choices);
             if let Some(Some(recipe)) = select.show(ui, None) {
                 let name = editing.animation.name.clone();
-                editing.load(OwnAnimation { name, steps: steps_of(recipe) }, texts);
+                editing.load(OwnAnimation { name, ..copy_of(recipe) }, texts);
             }
         });
     });
@@ -154,17 +151,25 @@ fn start(ui: &mut Ui, texts: &YuragiTexts, editing: &mut AnimationEditing, kept:
 
 fn code(ui: &mut Ui, texts: &YuragiTexts, editing: &mut AnimationEditing, rows: usize) {
     ui.spacing_mut().item_spacing.y = YuragiSpacing::GAP_8;
-    let half = (ui.available_width() - YuragiSpacing::GAP_8) / 2.0;
+    let quarter = (ui.available_width() - 2.0 * YuragiSpacing::GAP_8) / f32::from(4_u8);
     ui.horizontal_top(|ui| {
+        ui.spacing_mut().item_spacing.x = YuragiSpacing::GAP_8;
         ui.vertical(|ui| {
-            ui.set_width(half);
+            ui.set_width(2.0 * quarter);
             YuragiTextField::new(texts.motion_name).show(ui, &mut editing.animation.name);
         });
-        YuragiNumberField::new(texts.editor_seconds, half)
+        YuragiNumberField::new(texts.editor_seconds, quarter)
             .least(YuragiMotion::SHORTEST)
             .most(YuragiMotion::LONGEST)
             .decimals(2)
             .show(ui, &mut editing.seconds);
+        let mut repeats = f32::from(editing.animation.repeats);
+        let field = YuragiNumberField::new(texts.motion_repeats, quarter)
+            .least(1.0)
+            .most(f32::from(OwnAnimation::MOST_REPEATS));
+        if field.show(ui, &mut repeats).changed() {
+            editing.set_repeats(whole(repeats), texts);
+        }
     });
     let mut written = editing.code().to_owned();
     if YuragiTextField::new(texts.motion_code).rows(rows).show(ui, &mut written).changed() {
@@ -178,4 +183,9 @@ fn code(ui: &mut Ui, texts: &YuragiTexts, editing: &mut AnimationEditing, rows: 
     } else {
         YuragiText::new(texts.motion_code_hint, YuragiTypography::CAPTION).color(muted).show(ui);
     }
+}
+
+#[expect(clippy::cast_possible_truncation, clippy::cast_sign_loss, reason = "a small number")]
+const fn whole(number: f32) -> u8 {
+    number.round() as u8
 }

@@ -429,6 +429,32 @@ pub struct YuragiTexts {
     pub motion_edit: &'static str,
     /// The first name of a new animation. The next ones have a number
     pub motion_proposed: &'static str,
+    /// Word of the language of animations. One word, no spaces: repeat 3
+    pub motion_repeat: &'static str,
+    /// Word of the language of animations. One word, no spaces, before a formula
+    pub motion_always: &'static str,
+    /// Word of the language of animations. One word, no spaces: the square root
+    pub motion_sqrt: &'static str,
+    /// Word of the language of animations. One word, no spaces: without its decimals
+    pub motion_floor: &'static str,
+    /// Word of the language of animations. One word, no spaces: goes up and down with no order
+    pub motion_noise: &'static str,
+    /// Word of the language of animations. One word, no spaces: what is left of a division
+    pub motion_rest: &'static str,
+    /// Word of the language of animations. One word, no spaces: a number between two others
+    pub motion_clamp: &'static str,
+    /// Word of the language of animations. One word, no spaces: chooses between two numbers
+    pub motion_if: &'static str,
+    /// Field: how many times the steps go
+    pub motion_repeats: &'static str,
+    /// A mistake in a formula
+    motion_unexpected_template: &'static str,
+    /// A mistake in a formula
+    motion_not_closed_template: &'static str,
+    /// A mistake in a formula
+    motion_unfinished_template: &'static str,
+    /// A mistake in a formula
+    motion_takes_template: &'static str,
     /// Name of the theme selector
     pub settings_theme: &'static str,
     /// Follows the light or dark mode of the computer
@@ -704,12 +730,25 @@ impl YuragiTexts {
         motion_remove: "Remove step",
         motion_point_template: "Step at {moment} %",
         motion_code: "Code",
-        motion_code_hint: "Words: x, y, width, height, size, turn, opacity, curve. What a line does not say stays the same.",
+        motion_code_hint: "Words: x, y, width, height, size, turn, opacity, curve. What a line does not say stays the same. Advanced: repeat 3, and formulas as y = 10 * sin(t * 360), where t goes from 0 to 1.",
         motion_flashes: "It flashes more than 3 times in a second, and that can hurt some people. Give it more time.",
         motion_save: "Save animation",
         motion_delete: "Delete",
         motion_edit: "Edit steps",
         motion_proposed: "My animation",
+        motion_repeat: "repeat",
+        motion_always: "always",
+        motion_sqrt: "sqrt",
+        motion_floor: "floor",
+        motion_noise: "noise",
+        motion_rest: "mod",
+        motion_clamp: "clamp",
+        motion_if: "if",
+        motion_repeats: "Times",
+        motion_unexpected_template: "Line {line}: “{word}” does not go there.",
+        motion_not_closed_template: "Line {line}: a parenthesis is missing.",
+        motion_unfinished_template: "Line {line}: the formula is not finished.",
+        motion_takes_template: "Line {line}: “{word}” takes {count} numbers.",
         settings_theme: "Theme",
         settings_theme_system: "System",
         settings_theme_light: "Light",
@@ -952,12 +991,25 @@ impl YuragiTexts {
         motion_remove: "Quitar momento",
         motion_point_template: "Momento al {moment} %",
         motion_code: "Código",
-        motion_code_hint: "Palabras: x, y, ancho, alto, tamaño, gira, opacidad, curva. Lo que una línea no dice se queda igual.",
+        motion_code_hint: "Palabras: x, y, ancho, alto, tamaño, gira, opacidad, curva. Lo que una línea no dice se queda igual. Avanzado: repite 3, y fórmulas como y = 10 * sin(t * 360), donde t va de 0 a 1.",
         motion_flashes: "Parpadea más de 3 veces por segundo y puede hacerle daño a algunas personas. Dale más tiempo.",
         motion_save: "Guardar animación",
         motion_delete: "Eliminar",
         motion_edit: "Editar momentos",
         motion_proposed: "Mi animación",
+        motion_repeat: "repite",
+        motion_always: "siempre",
+        motion_sqrt: "raiz",
+        motion_floor: "entero",
+        motion_noise: "azar",
+        motion_rest: "resto",
+        motion_clamp: "entre",
+        motion_if: "si",
+        motion_repeats: "Veces",
+        motion_unexpected_template: "Línea {line}: «{word}» no va ahí.",
+        motion_not_closed_template: "Línea {line}: falta un paréntesis.",
+        motion_unfinished_template: "Línea {line}: la fórmula no está terminada.",
+        motion_takes_template: "Línea {line}: «{word}» lleva {count} números.",
         settings_theme: "Tema",
         settings_theme_system: "Sistema",
         settings_theme_light: "Claro",
@@ -1104,6 +1156,30 @@ impl YuragiTexts {
     #[must_use]
     pub fn motion_point(&self, moment: &str) -> String {
         self.motion_point_template.replace("{moment}", moment)
+    }
+
+    /// A mistake in a formula
+    #[must_use]
+    pub fn motion_unexpected(&self, line: &str, word: &str) -> String {
+        self.motion_unexpected_template.replace("{line}", line).replace("{word}", word)
+    }
+
+    /// A mistake in a formula
+    #[must_use]
+    pub fn motion_not_closed(&self, line: &str) -> String {
+        self.motion_not_closed_template.replace("{line}", line)
+    }
+
+    /// A mistake in a formula
+    #[must_use]
+    pub fn motion_unfinished(&self, line: &str) -> String {
+        self.motion_unfinished_template.replace("{line}", line)
+    }
+
+    /// A mistake in a formula
+    #[must_use]
+    pub fn motion_takes(&self, line: &str, word: &str, count: &str) -> String {
+        self.motion_takes_template.replace("{line}", line).replace("{word}", word).replace("{count}", count)
     }
 
     /// Name of the button of a shortcut

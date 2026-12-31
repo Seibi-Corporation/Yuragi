@@ -1,11 +1,11 @@
 //! The recipes written in the language of animations, to start one from them.
 
-use super::super::super::models::{Recipe, Step};
+use super::super::super::models::{OwnAnimation, Recipe};
 use super::super::MotionText;
 
-/// The steps of a recipe. The ones that tremble have their main moments.
+/// A recipe as an animation of a person, to change it. The ones that tremble have their main moments.
 #[must_use]
-pub fn steps_of(recipe: Recipe) -> Vec<Step> {
+pub fn copy_of(recipe: Recipe) -> OwnAnimation {
     let text = match recipe {
         Recipe::Fade => "0%: opacity 0%\n100%: opacity 100%, curve constant",
         Recipe::Pop => "0%: size 40%, opacity 0%\n45%: size 110%, opacity 100%\n100%: size 100%",

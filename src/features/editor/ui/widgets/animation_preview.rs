@@ -27,18 +27,25 @@ impl AnimationPreview {
         );
         let painter = ui.painter().with_clip_rect(area.shrink(YuragiBorders::THIN));
         // Small enough to see where it goes.
-        let far = editing.animation.steps.iter().map(|step| {
-            let reach = step.pose.scale.max_elem() / 2.0;
-            step.pose.offset.abs() + Vec2::splat(reach)
+        let animation = &editing.animation;
+        // Along the way too: a formula can go farther than the steps.
+        const LOOKS: u8 = 60;
+        let looks = (0..=LOOKS).map(|look| f32::from(look) / f32::from(LOOKS));
+        let far = looks.map(|moment| {
+            let pose = animation.pose(moment);
+            pose.offset.abs() + pose.scale / 2.0
         });
         let far = far.fold(Vec2::splat(1.0), Vec2::max);
         let side = (size / 2.0 / far).min_elem().max(YuragiSizes::ICON) - YuragiBorders::THICK;
         let frame = Rect::from_center_size(area.center(), Vec2::splat(side));
         let shape = Shape::sample(ShapeKind::Rounded, frame, YuragiSwatch::Vermilion);
         if YuragiMotion::is_reduced(ui.ctx()) {
-            for step in &editing.animation.steps {
-                let opacity = step.pose.opacity.max(YuragiMotion::FLASH) / 2.0;
-                paint_pose(&painter, &shape, frame, 1.0, Pose { opacity, ..step.pose });
+            let quarters = (0..4_u8).map(|quarter| f32::from(quarter) / f32::from(4_u8));
+            let steps = animation.steps.iter().map(|step| step.at);
+            for moment in steps.chain(quarters.filter(|_| !animation.formulas.is_empty())) {
+                let pose = animation.pose(moment);
+                let opacity = pose.opacity.max(YuragiMotion::FLASH) / 2.0;
+                paint_pose(&painter, &shape, frame, 1.0, Pose { opacity, ..pose });
             }
             let chosen = editing.step();
             if let Some(step) = chosen {
@@ -49,7 +56,7 @@ impl AnimationPreview {
         let whole = f64::from(editing.seconds + YuragiMotion::REST);
         let time = ui.input(|input| input.time).rem_euclid(whole) / f64::from(editing.seconds);
         let now = small(time).min(1.0);
-        paint_pose(&painter, &shape, frame, 1.0, editing.animation.pose(now));
+        paint_pose(&painter, &shape, frame, 1.0, animation.pose(now));
         ui.ctx().request_repaint();
         now
     }

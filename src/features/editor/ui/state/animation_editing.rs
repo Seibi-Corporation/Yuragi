@@ -1,5 +1,5 @@
 use super::super::super::data::models::{Animation, Effect, ObjectId, OwnAnimation, Recipe, Step};
-use super::super::super::data::services::{MotionProblem, MotionText, steps_of};
+use super::super::super::data::services::{MotionProblem, MotionText, copy_of};
 use super::{Change, CurveTarget, EditorState};
 use crate::core::l10n::YuragiTexts;
 use crate::core::motion::YuragiCurve;
@@ -25,7 +25,7 @@ pub struct AnimationEditing {
 impl AnimationEditing {
     #[must_use]
     pub fn new(animation: OwnAnimation, texts: &YuragiTexts) -> Self {
-        let code = MotionText::write(&animation.steps, texts);
+        let code = MotionText::write(&animation, texts);
         let seconds = YuragiMotion::NORMAL;
         Self {
             animation,
@@ -87,8 +87,9 @@ impl AnimationEditing {
     /// What the person wrote. While it has mistakes, the steps stay.
     pub fn set_code(&mut self, code: String) {
         match MotionText::read(&code) {
-            Ok(steps) => {
-                self.animation.steps = steps;
+            Ok(read) => {
+                let name = std::mem::take(&mut self.animation.name);
+                self.animation = OwnAnimation { name, ..read };
                 self.problems.clear();
                 self.choose(self.chosen);
             }
@@ -129,6 +130,9 @@ impl AnimationEditing {
 
     fn room(&self) -> Option<(usize, f32)> {
         let steps = &self.animation.steps;
+        if steps.is_empty() {
+            return Some((0, 0.0));
+        }
         let here = steps.get(self.chosen)?.at;
         let after = steps.get(self.chosen + 1).map_or(1.0, |step| step.at);
         let before = self.chosen.checked_sub(1).and_then(|index| steps.get(index));
@@ -145,7 +149,9 @@ impl AnimationEditing {
 
     #[must_use]
     pub const fn can_remove(&self) -> bool {
-        self.animation.steps.len() > 1
+        // With formulas it can go without steps.
+        let least = if self.animation.formulas.is_empty() { 1 } else { 0 };
+        self.animation.steps.len() > least
     }
 
     pub fn remove_step(&mut self, texts: &YuragiTexts) {
@@ -161,8 +167,13 @@ impl AnimationEditing {
         !self.animation.name.trim().is_empty() && self.problems.is_empty()
     }
 
+    pub fn set_repeats(&mut self, repeats: u8, texts: &YuragiTexts) {
+        self.animation.repeats = repeats.clamp(1, OwnAnimation::MOST_REPEATS);
+        self.write(texts);
+    }
+
     fn write(&mut self, texts: &YuragiTexts) {
-        self.code = MotionText::write(&self.animation.steps, texts);
+        self.code = MotionText::write(&self.animation, texts);
         self.problems.clear();
     }
 }
@@ -185,10 +196,8 @@ impl EditorState {
     pub fn edit_animation(&mut self, target: Option<CurveTarget>, texts: &YuragiTexts) {
         let used = target.and_then(|target| self.animation_of(target));
         let own = used.and_then(|used| self.diagram.animations().get(&used.own()?).cloned());
-        let own = own.unwrap_or_else(|| OwnAnimation {
-            name: String::new(),
-            steps: steps_of(used.map_or(Recipe::Pop, |used| used.recipe)),
-        });
+        let recipe = used.map_or(Recipe::Pop, |used| used.recipe);
+        let own = own.unwrap_or_else(|| copy_of(recipe));
         let seconds = used.map_or(YuragiMotion::NORMAL, |used| used.seconds);
         let editing = AnimationEditing::new(own, texts);
         self.animation_editing = Some(AnimationEditing { seconds, target, ..editing });
