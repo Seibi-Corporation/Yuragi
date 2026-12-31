@@ -5,8 +5,10 @@ use egui::{
 use super::super::super::data::models::ObjectId;
 use super::super::state::EditorState;
 use super::canvas_overlay::{gesture, guides, new_object, pattern};
+use super::cube_painter::CubePainter;
 use super::{
-    canvas_connectors, canvas_handles, canvas_shapes, canvas_text, pen_canvas, points_handles,
+    canvas_connectors, canvas_handles, canvas_shapes, canvas_text, cube_canvas, pen_canvas,
+    points_handles,
 };
 use crate::core::l10n::YuragiTexts;
 use crate::core::theme::{
@@ -43,11 +45,14 @@ impl Canvas {
         ui.painter().rect_filled(view, 0.0, colors.background);
         pattern(ui.painter(), &state.camera, state.diagram().background.pattern, colors.grid);
         let connector = canvas_connectors::show(ui, texts, state);
-        let shape = canvas_shapes::show(ui, texts, state, panning);
+        CubePainter::look(ui.ctx(), state.scene());
+        // A brush goes over everything.
+        let is_brushing = state.cube_brush().is_some();
+        let shape = canvas_shapes::show(ui, texts, state, panning || is_brushing);
         if let Some(points) = state.points() {
             points_handles::show(ui, texts, state, points.id);
         } else {
-            canvas_handles::show(ui, state, panning);
+            canvas_handles::show(ui, state, panning || is_brushing);
         }
         // After every shape, or the ones on top would cover it.
         if let Some(focused) = shape.or(connector) {
@@ -62,6 +67,8 @@ impl Canvas {
 
         if state.pen().is_some() && !panning {
             pen_canvas::show(ui, texts, state);
+        } else if is_brushing && !panning {
+            cube_canvas::show(ui, state);
         } else if !panning {
             select_box(ui, background, state);
         }

@@ -1,0 +1,180 @@
+{
+  "@@locale": "en",
+  "cubesStone": "Stone",
+  "@cubesStone": {
+    "description": "Name of a block with energy"
+  },
+  "cubesPlanks": "Planks",
+  "@cubesPlanks": {
+    "description": "Name of a block with energy"
+  },
+  "cubesGlass": "Glass",
+  "@cubesGlass": {
+    "description": "Name of a block with energy"
+  },
+  "cubesObsidian": "Obsidian",
+  "@cubesObsidian": {
+    "description": "Name of a block with energy"
+  },
+  "cubesLever": "Lever",
+  "@cubesLever": {
+    "description": "Name of a block with energy"
+  },
+  "cubesStoneButton": "Stone button",
+  "@cubesStoneButton": {
+    "description": "Name of a block with energy"
+  },
+  "cubesWoodButton": "Wooden button",
+  "@cubesWoodButton": {
+    "description": "Name of a block with energy"
+  },
+  "cubesPlate": "Pressure plate",
+  "@cubesPlate": {
+    "description": "Name of a block with energy"
+  },
+  "cubesCore": "Energy block",
+  "@cubesCore": {
+    "description": "Name of a block with energy"
+  },
+  "cubesTorch": "Energy torch",
+  "@cubesTorch": {
+    "description": "Name of a block with energy"
+  },
+  "cubesDust": "Energy dust",
+  "@cubesDust": {
+    "description": "Name of a block with energy"
+  },
+  "cubesRepeater": "Repeater",
+  "@cubesRepeater": {
+    "description": "Name of a block with energy"
+  },
+  "cubesComparator": "Comparator",
+  "@cubesComparator": {
+    "description": "Name of a block with energy"
+  },
+  "cubesObserver": "Observer",
+  "@cubesObserver": {
+    "description": "Name of a block with energy"
+  },
+  "cubesLamp": "Lamp",
+  "@cubesLamp": {
+    "description": "Name of a block with energy"
+  },
+  "cubesPiston": "Piston",
+  "@cubesPiston": {
+    "description": "Name of a block with energy"
+  },
+  "cubesStickyPiston": "Sticky piston",
+  "@cubesStickyPiston": {
+    "description": "Name of a block with energy"
+  },
+  "cubesNote": "Note (half tones)",
+  "@cubesNote": {
+    "description": "How high the note of a block is"
+  },
+  "cubesDoor": "Door",
+  "@cubesDoor": {
+    "description": "Name of a block with energy"
+  },
+  "cubesBomb": "Dynamite",
+  "@cubesBomb": {
+    "description": "Name of a block with energy"
+  },
+  "cubesPanel": "Energy blocks",
+  "@cubesPanel": {
+    "description": "Group of the panel with the blocks that work with energy"
+  },
+  "cubesSources": "They give energy",
+  "@cubesSources": {
+    "description": "Title of a group of blocks"
+  },
+  "cubesLines": "They carry it",
+  "@cubesLines": {
+    "description": "Title of a group of blocks"
+  },
+  "cubesMachines": "They use it",
+  "@cubesMachines": {
+    "description": "Title of a group of blocks"
+  },
+  "cubesPlain": "To build",
+  "@cubesPlain": {
+    "description": "Title of a group of blocks"
+  },
+  "cubesTurn": "Turn",
+  "@cubesTurn": {
+    "description": "Button that turns a block"
+  },
+  "cubesDelay": "Delay (tenths of a second)",
+  "@cubesDelay": {
+    "description": "How long a repeater takes"
+  },
+  "cubesSubtracts": "Subtract the sides",
+  "@cubesSubtracts": {
+    "description": "A comparator takes away what comes from its sides"
+  },
+  "cubesErase": "Eraser",
+  "@cubesErase": {
+    "description": "Tool that takes blocks out"
+  },
+  "cubesBrush": "Click or drag on the sheet to put them. R turns, Esc ends.",
+  "@cubesBrush": {
+    "description": "How to put blocks with the brush"
+  },
+  "cubesCompares": "Compare",
+  "@cubesCompares": {
+    "description": "A comparator lets what comes from behind go on if it is the largest"
+  },
+  "cubesDoes": "What it does",
+  "@cubesDoes": {
+    "description": "Name of the choice of a comparator"
+  },
+  "cubesTextures": "Textures",
+  "@cubesTextures": {
+    "description": "A title in the panel of the blocks with energy"
+  },
+  "cubesTexturesChoose": "Use a pack",
+  "@cubesTexturesChoose": {
+    "description": "A button that chooses a file of textures for the blocks"
+  },
+  "cubesTexturesBack": "Back to Yuragi",
+  "@cubesTexturesBack": {
+    "description": "A button that goes back to the textures of the app"
+  },
+  "cubesTexturesHint": "A .zip pack or a game you own. They stay on your computer.",
+  "@cubesTexturesHint": {
+    "description": "What the button for the textures accepts"
+  },
+  "cubesTexturesReady": "{count} textures ready for the blocks.",
+  "@cubesTexturesReady": {
+    "description": "After a pack of textures was read",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "cubesNoTextures": "That file has no block textures that Yuragi can use.",
+  "@cubesNoTextures": {
+    "description": "The file that was chosen has no textures"
+  },
+  "cubesMachineDoor": "Secret door",
+  "@cubesMachineDoor": {
+    "description": "A ready machine: pistons that open a wall"
+  },
+  "cubesMachineClock": "Light clock",
+  "@cubesMachineClock": {
+    "description": "A ready machine: lamps that turn on one after another"
+  },
+  "cubesMachineMusic": "Music box",
+  "@cubesMachineMusic": {
+    "description": "A ready machine that plays notes"
+  },
+  "cubesMachineBlast": "Chain of dynamite",
+  "@cubesMachineBlast": {
+    "description": "A ready machine where one bomb lights the next"
+  },
+  "cubesNoteBlock": "Note block",
+  "@cubesNoteBlock": {
+    "description": "The name of the block that plays a note"
+  }
+}

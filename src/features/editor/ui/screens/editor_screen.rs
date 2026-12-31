@@ -9,8 +9,8 @@ use super::super::state::{
     Workshop,
 };
 use super::super::widgets::{
-    DocumentKeys, DocumentToast, EditorToolbar, FilmCamera, FilmOrder, LessonGuide, SaveQuestion,
-    ShowCanvas, StatusBar,
+    CubePainter, DocumentKeys, DocumentToast, EditorToolbar, FilmCamera, FilmOrder, LessonGuide,
+    SaveQuestion, ShowCanvas, StatusBar,
 };
 use super::editor_panels::{EditorPanels, Side};
 use super::library_screen::LibraryScreen;
@@ -167,10 +167,12 @@ impl EditorScreen {
                     texts,
                     size: VideoSize::FULL,
                     quality: state.video.quality,
+                    pack: CubePainter::pack(ctx),
                 };
                 state.video.start(FilmCamera::start(ctx, order, path));
             }
             Some((Wanted::BringWidgets, path)) => self.library.bring(&path),
+            Some((Wanted::Textures, path)) => self.library.bring_textures(&path),
             Some((Wanted::ShareWidgets, path)) => {
                 let shown = self.library.found(&self.page.search, self.page.group.as_deref());
                 self.library.share(&path, &shown);
@@ -191,6 +193,10 @@ impl EditorScreen {
             let name = name.as_deref().unwrap_or(texts.video_save_name);
             self.document.ask(ctx, Wanted::Video, name);
         }
+        if self.library.textures.take_wish() {
+            self.document.ask(ctx, Wanted::Textures, "");
+        }
+        CubePainter::use_pack(ctx, self.library.textures.pack());
         if self.canvas().arrivals.take_wish() {
             self.document.ask(ctx, Wanted::Picture, "");
         }

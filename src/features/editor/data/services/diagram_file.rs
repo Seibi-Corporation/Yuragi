@@ -8,15 +8,16 @@ use egui::{Rect, pos2, vec2};
 use serde::{Deserialize, Serialize};
 
 use super::super::models::{
-    Animation, Background, Chip, ChipKind, Connector, Diagram, Drawing, Film, Looks, ObjectId,
-    OwnAnimation, OwnId, Picture, Pin, Rule, Script, Shape, ShapeKind, Texture, WorkDraft,
+    Animation, Background, Chip, ChipKind, Connector, Cube, Diagram, Drawing, Film, Looks,
+    ObjectId, OwnAnimation, OwnId, Picture, Pin, Rule, Script, Shape, ShapeKind, Texture,
+    WorkDraft,
 };
 use super::{PictureReader, SoundsFile};
 use crate::core::errors::Failure;
 use crate::core::theme::YuragiSwatch;
 
 /// Goes up when an older app could not understand the file.
-const VERSION: u32 = 5;
+const VERSION: u32 = 6;
 
 /// A diagram as it is written in a file. It is apart from the models, so these
 /// can change and old files still open.
@@ -91,6 +92,8 @@ struct ShapeEntry {
     inner: Option<Box<DiagramFile>>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     chip: Option<Chip>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    cube: Option<Cube>,
 }
 
 /// Most shapes have no level, and their files need not say so.
@@ -133,6 +136,7 @@ impl DiagramFile {
             inner: shape.inner.as_ref().map(|inner| Box::new(Self::from_diagram(inner))),
             pins: if shape.chip.is_some() { Vec::new() } else { shape.pins.clone() },
             chip: shape.chip,
+            cube: shape.cube,
         });
         let shapes = shapes.collect();
         Self {
@@ -243,6 +247,8 @@ impl ShapeEntry {
             && self.pins.iter().all(Pin::is_right)
             && self.chip.is_some() == (self.kind == ShapeKind::Chip)
             && self.chip.is_none_or(|chip| chip.is_right())
+            && self.cube.is_some() == (self.kind == ShapeKind::Cube)
+            && self.cube.is_none_or(Cube::is_right)
             && self.cells.len() <= Chip::MOST_CELLS
             && self.code.len() <= Chip::MOST_CELLS
             && self.group.is_none_or(|group| group < u32::MAX / 2);
@@ -264,6 +270,7 @@ impl ShapeEntry {
             pins: own_pins.unwrap_or_else(|| self.chip.map_or(self.pins, |chip| chip.pins())),
             inner,
             chip: self.chip,
+            cube: self.cube,
             cells: self.cells,
             code: self.code,
         })

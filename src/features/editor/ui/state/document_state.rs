@@ -1,11 +1,11 @@
-use std::path::{Path, PathBuf};
+use std::path::PathBuf;
 use std::time::Duration;
 
 use egui::Context;
 
 use super::super::super::data::models::{Diagram, Lesson, WorkDraft};
 use super::super::super::data::repositories::DiagramRepository;
-use super::EditorState;
+use super::{EditorState, Wanted};
 use crate::core::errors::Failure;
 use crate::core::platform::{Chosen, FileChooser, FileKind};
 use crate::core::widgets::YuragiDialogAnswer;
@@ -32,18 +32,6 @@ pub enum Notice {
     Recovered,
 }
 
-/// A file that is for another part of the editor.
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub enum Wanted {
-    Picture,
-    Sound,
-    /// Widgets that somebody shared, and the ones to share.
-    BringWidgets,
-    ShareWidgets,
-    /// Where the video goes.
-    Video,
-}
-
 /// Why the window of files is open.
 #[derive(Debug, Clone, PartialEq, Eq)]
 enum Waiting {
@@ -60,7 +48,7 @@ pub struct DocumentState {
     path: Option<PathBuf>,
     /// The diagram as it is in the file.
     saved: Diagram,
-    /// The diagram as it is in the draft, and when it was written.
+    /// The one in the draft, and when it was written.
     drafted: Option<Diagram>,
     drafted_at: f64,
     waiting: Option<Waiting>,
@@ -92,8 +80,7 @@ impl DocumentState {
     /// The name of the file without its ending, if it has one.
     #[must_use]
     pub fn name(&self) -> Option<String> {
-        let name = self.path.as_deref().and_then(Path::file_stem)?;
-        Some(name.to_string_lossy().into_owned())
+        Some(self.path.as_deref()?.file_stem()?.to_string_lossy().into_owned())
     }
 
     #[must_use]
@@ -223,22 +210,19 @@ impl DocumentState {
 
     /// The file and the screen are the same now.
     fn settle(&mut self, diagram: Diagram, path: Option<PathBuf>) {
-        self.saved = diagram;
-        self.path = path;
-        self.notice = None;
-        self.drafted = None;
+        (self.saved, self.path) = (diagram, path);
+        (self.notice, self.drafted) = (None, None);
         self.repository.forget_draft();
     }
 
     /// Asks for a file that is not the diagram. `update` gives it back.
     pub fn ask(&mut self, ctx: &Context, wanted: Wanted, name: &str) {
         self.waiting = Some(Waiting::Other(wanted));
-        match wanted {
-            Wanted::Picture => self.chooser.choose_to_open(ctx, FileKind::Picture),
-            Wanted::Sound => self.chooser.choose_to_open(ctx, FileKind::Sound),
-            Wanted::BringWidgets => self.chooser.choose_to_open(ctx, FileKind::Library),
-            Wanted::ShareWidgets => self.chooser.choose_to_save(ctx, FileKind::Library, name),
-            Wanted::Video => self.chooser.choose_to_save(ctx, FileKind::Video, name),
+        let (kind, is_new) = wanted.kind();
+        if is_new {
+            self.chooser.choose_to_save(ctx, kind, name);
+        } else {
+            self.chooser.choose_to_open(ctx, kind);
         }
     }
 
@@ -255,8 +239,8 @@ impl DocumentState {
         state: &mut EditorState,
         untitled: &str,
     ) -> Option<(Wanted, PathBuf)> {
-        let mut found = None;
         untitled.clone_into(&mut self.untitled);
+        let mut found = None;
         if let Some(chosen) = self.chooser.answer() {
             match (self.waiting.take(), chosen) {
                 (Some(Waiting::Open), Chosen::File(path)) => {

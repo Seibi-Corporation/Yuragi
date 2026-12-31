@@ -8,7 +8,7 @@ use super::canvas::object_id;
 use super::chip_names::letters;
 use super::chip_painter::ChipPainter;
 use super::editor_names::shape_name;
-use super::play_canvas::Used;
+use super::used::Used;
 use crate::core::l10n::YuragiTexts;
 
 /// What the person did, and the key with the keyboard.

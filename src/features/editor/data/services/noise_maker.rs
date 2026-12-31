@@ -40,6 +40,22 @@ impl NoiseMaker {
         let samples: Vec<_> = samples.into_iter().map(|one| one / loudest * 0.7).collect();
         SoundReader::from_voice(&samples, Self::RATE)
     }
+
+    /// A note of a block, as a small music box. The one in the middle is the A
+    /// that orchestras tune with.
+    #[must_use]
+    pub fn note(step: u8) -> Sound {
+        let hertz = 440.0 * 2.0_f32.powf((f32::from(step) - 12.0) / 12.0);
+        let rate = Self::RATE as f32;
+        let samples = (0..(1.1 * rate) as usize).map(|index| {
+            let time = index as f32 / rate;
+            let edge = (time / 0.004).min((1.1 - time) / 0.05).clamp(0.0, 1.0);
+            let wave = |times: f32| (time * hertz * times * TAU).sin();
+            let body = wave(1.0) + 0.35 * wave(2.0) + 0.12 * wave(4.0) * (-time * 14.0).exp();
+            body * (-time * 4.5).exp() * edge * 0.5
+        });
+        SoundReader::from_voice(&samples.collect::<Vec<_>>(), Self::RATE)
+    }
 }
 
 /// What a sound remembers from one sample to the next.

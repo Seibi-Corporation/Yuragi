@@ -23,6 +23,12 @@ impl SoundRoom {
         self.play(&sound, volume);
     }
 
+    /// A note of a block, so many half tones over the first one.
+    pub fn play_note(&mut self, step: u8, volume: f32) {
+        let sound = self.notes.entry(step).or_insert_with(|| NoiseMaker::note(step)).clone();
+        self.play(&sound, volume);
+    }
+
     /// Nothing goes on, so the speakers rest, after what is still heard ends.
     pub fn settle(&mut self) {
         let is_heard = self.is_on && self.tape.lock().is_ok_and(|tape| !tape.shots.is_empty());

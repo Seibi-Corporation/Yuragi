@@ -15,6 +15,8 @@ pub enum Change {
     Knot(ObjectId, KnotId),
     Name(ObjectId),
     Chip(ObjectId),
+    /// Everything that a brush does without being lifted.
+    Brush,
     Pin(ObjectId, u32),
     StateName(u32),
     Words(ObjectId),

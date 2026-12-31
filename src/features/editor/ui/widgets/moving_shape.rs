@@ -8,6 +8,7 @@ use super::super::super::data::services::Outline;
 use super::super::state::{Camera, Moment, Stage};
 use super::canvas_text::{lay_out, paint_text};
 use super::chip_painter::ChipPainter;
+use super::cube_painter::CubePainter;
 use super::drawing_painter::{DrawingPainter, Look};
 use super::liquid_shape::LiquidShape;
 use super::photo_painter::{PhotoPainter, fan};
@@ -69,6 +70,7 @@ pub fn paint_in(painter: &Painter, shape: &Shape, frame: Rect, zoom: f32, has_wo
         let under = Outline::of(shape.kind, frame, zoom);
         painter.add(fan(under.points(), Mesh::default(), |_| (WHITE_UV, colors.fill)));
         TexturePainter::paint(painter, shape, frame, zoom);
+        CubePainter::arm(painter, shape, frame);
     }
     let colors = uncovered(shape, colors);
     ShapePainter::paint(painter, shape.kind, frame, colors, outline, zoom, shape.level);
@@ -168,6 +170,11 @@ pub fn uncovered(shape: &Shape, colors: YuragiSwatchColors) -> YuragiSwatchColor
 
 /// The colors under a photo: nothing fills it, and only a figure has a line.
 pub fn look(shape: &Shape, colors: YuragiSwatchColors) -> YuragiSwatchColors {
+    if shape.cube.is_some() {
+        // Its texture is all there is.
+        let nothing = Color32::TRANSPARENT;
+        return YuragiSwatchColors { fill: nothing, outline: nothing, ..colors };
+    }
     if shape.picture.is_none() {
         return colors;
     }

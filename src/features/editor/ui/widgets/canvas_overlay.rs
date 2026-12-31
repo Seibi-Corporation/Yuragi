@@ -2,12 +2,14 @@
 
 use egui::{Context, LayerId, Order, Painter, Pos2, Rect, Stroke, StrokeKind, Ui};
 
-use super::super::super::data::models::{Diagram, Pattern, ShapeKind, Side};
+use super::super::super::data::models::{Cube, Diagram, Pattern, Shape, ShapeKind, Side};
 use super::super::super::data::services::{ConnectorRoute, Lanes};
 use super::super::state::{Camera, EditorState, Gesture, NewObject};
 use super::canvas_text::paint_text;
 use super::chip_painter::ChipPainter;
 use super::connector_painter::{ConnectorPainter, paint_route};
+use super::cube_canvas::sample;
+use super::cube_painter::CubePainter;
 use super::drawing_painter::DrawingPainter;
 use super::moving_shape::{look, uncovered};
 use super::photo_painter::PhotoPainter;
@@ -144,6 +146,15 @@ pub fn new_object(ctx: &Context, state: &EditorState) {
             content.set_chip(id, *chip);
             content
         }
+        NewObject::Cube(cube) => {
+            let mut content = Diagram::default();
+            let frame = Rect::from_min_size(egui::Pos2::ZERO, Cube::size());
+            let id = content.add(ShapeKind::Cube, frame, YuragiSwatch::default());
+            if let Some(shape) = content.shape_mut(id) {
+                *shape = Shape { id, ..sample(*cube, frame) };
+            }
+            content
+        }
         NewObject::Shape(kind) | NewObject::Filled(kind, _) => {
             let mut content = Diagram::default();
             let frame = Rect::from_min_size(egui::Pos2::ZERO, kind.size());
@@ -172,6 +183,7 @@ pub fn picture_with_words(painter: &Painter, content: &Diagram, place: Rect, the
 
 /// The same, without its words.
 pub fn picture(painter: &Painter, content: &Diagram, place: Rect, theme: YuragiTheme) {
+    CubePainter::look(painter.ctx(), content);
     let Some(bounds) = content.bounds() else { return };
     let camera = Camera::picture(place, bounds);
     let lanes = Lanes::of(content, |shape| shape.frame);

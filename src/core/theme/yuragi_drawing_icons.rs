@@ -3,6 +3,15 @@ use super::{YuragiIcon, YuragiIcons};
 
 /// The icons to draw, to put figures together, and of what is kept.
 impl YuragiIcons {
+    pub const ERASER: YuragiIcon = icon(
+        "eraser",
+        &[
+            &[(4.0, 14.0), (13.0, 5.0), (20.0, 12.0), (12.0, 20.0), (9.0, 20.0), (4.0, 14.0)],
+            &[(8.5, 9.5), (15.5, 16.5)],
+            &[(9.0, 20.0), (20.0, 20.0)],
+        ],
+        &[],
+    );
     pub const PICTURE: YuragiIcon = icon(
         "picture",
         &[

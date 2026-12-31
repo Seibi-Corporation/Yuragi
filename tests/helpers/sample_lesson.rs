@@ -9,6 +9,8 @@ impl Scene {
         let texts = self.language.texts();
         let mut harness = self.open();
         harness.get_by_label(texts.learn_title).click();
+        // The arrow of the mouse would cover what comes under it.
+        harness.event(egui::Event::PointerGone);
         harness.run();
         harness
     }

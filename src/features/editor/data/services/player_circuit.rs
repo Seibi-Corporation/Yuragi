@@ -91,6 +91,7 @@ impl Player {
 
     /// Something that is held down, or let go.
     pub fn hold(&mut self, id: ObjectId, is_down: bool) {
+        self.hold_cube(id, is_down);
         if let Some(circuit) = &mut self.circuit {
             circuit.press(id, is_down);
             self.run_circuit();

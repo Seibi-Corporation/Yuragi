@@ -25,6 +25,8 @@ pub enum FileKind {
     Sound,
     /// Only to save.
     Video,
+    /// A pack of textures for the blocks.
+    Textures,
 }
 
 impl FileKind {
@@ -37,6 +39,7 @@ impl FileKind {
             Self::Picture => &FileNames::PICTURES,
             Self::Sound => &FileNames::SOUNDS,
             Self::Video => &[FileNames::VIDEO],
+            Self::Textures => &FileNames::TEXTURES,
         }
     }
 
@@ -44,7 +47,7 @@ impl FileKind {
     #[must_use]
     pub fn of(path: &Path) -> Option<Self> {
         let ending = path.extension()?.to_str()?.to_lowercase();
-        let kinds = [Self::Diagram, Self::Library, Self::Picture, Self::Sound];
+        let kinds = [Self::Diagram, Self::Library, Self::Picture, Self::Sound, Self::Textures];
         kinds.into_iter().find(|kind| kind.endings().contains(&ending.as_str()))
     }
 

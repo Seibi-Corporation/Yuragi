@@ -1,12 +1,13 @@
-use egui::{Response, ScrollArea, Ui};
+use egui::{PointerButton, Response, ScrollArea, Ui};
 
-use super::super::super::data::models::{Chip, ChipKind, ShapeKind};
-use super::super::state::{EditorState, LibraryState, NewObject, PanelGroup};
+use super::super::super::data::models::{Chip, ChipKind, Cube, CubeKind, ShapeKind};
+use super::super::state::{CubeBrush, EditorState, LibraryState, NewObject, PanelGroup};
 use super::chip_names::chip_name;
+use super::cube_names::cube_name;
 use super::editor_names::kind_name;
 use super::panel_tile::PanelTile;
 use crate::core::l10n::YuragiTexts;
-use crate::core::theme::{YuragiIcons, YuragiSpacing, YuragiTypography};
+use crate::core::theme::{YuragiColors, YuragiIcons, YuragiSpacing, YuragiTypography};
 use crate::core::widgets::{YuragiChoice, YuragiSelect, YuragiText};
 
 /// What can be added, with a click or dragged to a place: the widgets of the
@@ -40,6 +41,7 @@ impl ShapesPanel {
                 YuragiChoice { value: PanelGroup::Sums, label: texts.chips_panel_sums },
                 YuragiChoice { value: PanelGroup::Memory, label: texts.chips_panel_memory },
                 YuragiChoice { value: PanelGroup::Devices, label: texts.chips_panel_devices },
+                YuragiChoice { value: PanelGroup::Cubes, label: texts.cubes_panel },
             ];
             let select = YuragiSelect::new(texts.chips_panel, &groups);
             if let Some(group) = select.show(ui, state.panel) {
@@ -48,6 +50,10 @@ impl ShapesPanel {
             ui.add_space(YuragiSpacing::GAP_8);
             if state.panel == PanelGroup::Uml {
                 uml(ui, texts, state);
+                return opens;
+            }
+            if state.panel == PanelGroup::Cubes {
+                cubes(ui, texts, state, library);
                 return opens;
             }
             if state.panel != PanelGroup::Shapes {
@@ -108,9 +114,54 @@ fn uml(ui: &mut Ui, texts: &YuragiTexts, state: &mut EditorState) {
     ui.add_space(YuragiSpacing::GAP_4);
 }
 
+/// The blocks with energy. A click takes the brush, and the keyboard puts one
+/// beside the others.
+fn cubes(ui: &mut Ui, texts: &YuragiTexts, state: &mut EditorState, library: &mut LibraryState) {
+    let muted = YuragiColors::of(ui.ctx()).muted;
+    YuragiText::new(texts.cubes_brush, YuragiTypography::CAPTION).color(muted).show(ui);
+    ui.add_space(YuragiSpacing::GAP_8);
+    if PanelTile::icon(ui, YuragiIcons::ERASER, texts.cubes_erase).clicked() {
+        state.take_brush(CubeBrush::Erase);
+    }
+    let groups: [(&str, &[CubeKind]); 4] = [
+        (texts.cubes_sources, &CubeKind::SOURCES),
+        (texts.cubes_lines, &CubeKind::LINES),
+        (texts.cubes_machines, &CubeKind::MACHINES),
+        (texts.cubes_plain, &CubeKind::PLAIN),
+    ];
+    for (title, kinds) in groups {
+        YuragiText::new(title, YuragiTypography::LABEL).show(ui);
+        for kind in kinds {
+            let taken = match state.cube_brush() {
+                Some(CubeBrush::Put(cube)) if cube.kind == *kind => Some(cube),
+                _ => None,
+            };
+            let cube = taken.unwrap_or_else(|| Cube::new(*kind));
+            let response = PanelTile::cube(ui, cube, cube_name(*kind, texts), taken.is_some());
+            if response.clicked_by(PointerButton::Primary) {
+                state.take_brush(CubeBrush::Put(cube));
+            } else {
+                answer(ui, &response, state, || NewObject::Cube(cube));
+            }
+        }
+        ui.add_space(YuragiSpacing::GAP_12);
+    }
+    YuragiText::new(texts.cubes_textures, YuragiTypography::LABEL).show(ui);
+    if PanelTile::icon(ui, YuragiIcons::PICTURE, texts.cubes_textures_choose).clicked() {
+        library.textures.want();
+    }
+    if library.textures.pack().is_some()
+        && PanelTile::icon(ui, YuragiIcons::UNDO, texts.cubes_textures_back).clicked()
+    {
+        library.textures.forget();
+    }
+    YuragiText::new(texts.cubes_textures_hint, YuragiTypography::CAPTION).color(muted).show(ui);
+    ui.add_space(YuragiSpacing::GAP_4);
+}
+
 fn chips(ui: &mut Ui, texts: &YuragiTexts, state: &mut EditorState) {
     let groups: &[(&str, &[ChipKind])] = match state.panel {
-        PanelGroup::Shapes | PanelGroup::Uml => &[],
+        PanelGroup::Shapes | PanelGroup::Uml | PanelGroup::Cubes => &[],
         PanelGroup::Logic => &[
             (texts.chips_gates, &ChipKind::GATES),
             (texts.chips_sources, &ChipKind::SOURCES),

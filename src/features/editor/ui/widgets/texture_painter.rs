@@ -7,6 +7,7 @@ use egui::{
 
 use super::super::super::data::models::{Shape, ShapeKind, Skin, Texture};
 use super::super::super::data::services::{Outline, SkinMaker};
+use super::cube_painter::CubePainter;
 use super::photo_cache::PhotoCache;
 use super::photo_painter::fan;
 use crate::core::theme::{YuragiCanvas, YuragiTheme};
@@ -26,6 +27,11 @@ pub struct Cover {
 impl Cover {
     /// Nothing when it has none, or when its photo is not here yet.
     pub fn of(painter: &Painter, shape: &Shape, frame: Rect, zoom: f32) -> Option<Self> {
+        if shape.cube.is_some() {
+            let id = CubePainter::texture(painter.ctx(), shape)?.id();
+            let color = YuragiCanvas::PICTURE_TINT;
+            return Some(Self { id, color, corner: frame.min, tile: frame.size() });
+        }
         let Texture { skin, size } = shape.texture?;
         let size = size / Texture::USUAL * zoom;
         let ctx = painter.ctx();
@@ -64,6 +70,9 @@ impl TexturePainter {
 
     /// Only what is all fill has a texture.
     pub fn covers(shape: &Shape) -> bool {
+        if shape.cube.is_some() {
+            return true;
+        }
         let is_photo = shape.kind == ShapeKind::Picture;
         let is_repeated = shape.texture.is_some_and(|texture| texture.skin == Skin::Photo);
         shape.texture.is_some()

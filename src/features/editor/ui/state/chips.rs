@@ -18,6 +18,7 @@ pub enum PanelGroup {
     Sums,
     Memory,
     Devices,
+    Cubes,
 }
 
 /// It counts, so something is seen from the start.

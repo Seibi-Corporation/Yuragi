@@ -64,5 +64,5 @@ fn a_file_that_makes_no_sense_is_refused() {
 
 #[test]
 fn a_file_of_a_later_version_says_so() {
-    assert_eq!(read(r#"{"version":6}"#), Err(Failure::TooNew));
+    assert_eq!(read(r#"{"version":7}"#), Err(Failure::TooNew));
 }

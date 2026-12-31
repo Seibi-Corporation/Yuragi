@@ -50,14 +50,6 @@ impl YuragiIcons {
         ],
         &[],
     );
-    pub const GALLERY: YuragiIcon = icon(
-        "gallery",
-        &[
-            &[(4.0, 4.0), (10.0, 4.0), (10.0, 10.0), (4.0, 10.0), (4.0, 4.0)],
-            &[(14.0, 14.0), (20.0, 14.0), (20.0, 20.0), (14.0, 20.0), (14.0, 14.0)],
-        ],
-        &[(17.0, 7.0, 3.0), (7.0, 17.0, 3.0)],
-    );
     pub const INFO: YuragiIcon = icon(
         "info",
         &[&[(12.0, 11.0), (12.0, 16.5)], &[(12.0, 7.5), (12.0, 7.6)]],
@@ -279,6 +271,7 @@ impl YuragiIcons {
         Self::ANIMATION,
         Self::KEYBOARD,
         Self::LEARN,
+        Self::ERASER,
         Self::CURVE,
         Self::BLOCKS,
         Self::PICTURE,

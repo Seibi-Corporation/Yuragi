@@ -1,11 +1,11 @@
 use egui::{Context, Rect};
 
 use super::super::super::data::models::{Diagram, Noise, ObjectId, Shape};
-use super::super::super::data::services::{Arrange, Guide, Player, TruthTable};
+use super::super::super::data::services::{Arrange, Guide, Player, TruthTable, to_cells};
 use super::{
-    AnimationEditing, Arrivals, BlocksTable, Camera, Change, CurveEditing, FromText, Gesture, Held,
-    History, Learning, PanelGroup, Parade, Pen, PointsEditing, Reel, Selection, Show, SoundRoom,
-    Stage, Studio, TextDraft, VideoDesk,
+    AnimationEditing, Arrivals, BlocksTable, Camera, Change, CubeBrush, CurveEditing, FromText,
+    Gesture, Held, History, Learning, PanelGroup, Parade, Pen, PointsEditing, Reel, Selection,
+    Show, SoundRoom, Stage, Studio, TextDraft, VideoDesk,
 };
 
 use super::from_text::LastText;
@@ -48,6 +48,7 @@ pub struct EditorState {
     /// The speakers and the microphone.
     pub room: SoundRoom,
     pub(super) learning: Option<Learning>,
+    pub(super) cube_brush: Option<CubeBrush>,
     /// The video of the timeline.
     pub video: VideoDesk,
     /// What moves by itself now.
@@ -202,6 +203,7 @@ impl EditorState {
         let before = self.diagram.clone();
         let result = edit(&mut self.diagram);
         self.diagram.carry_states(&before);
+        to_cells(&mut self.diagram);
         if self.diagram != before {
             self.stage.follow_change(&before, &self.diagram);
             self.history.record(before, change);

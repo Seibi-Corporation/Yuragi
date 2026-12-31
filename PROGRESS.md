@@ -25,8 +25,8 @@
 | 13b | Movements on demand: many more, and all that a widget has goes with it | Done |
 | 13e | The video as a file: MP4 at 1080p and 30 pictures a second, with sound | Done |
 | 13g | To learn the app: tooltips that move, lessons and videos with a voice | Done |
-| 13f | Blocks with energy: a system apart, with its own textures, or the ones of a person | Next |
-| 13c | Movements that explain computing, and examples ready to use | |
+| 13f | Blocks with energy: a system apart, with its own textures, or the ones of a person | Done |
+| 13c | Movements that explain computing, and examples ready to use | Next |
 | 13d | A computer from scratch: many more parts, in a tree of the library | |
 | 14 | Pages, layers, exports and recording | |
 
@@ -276,10 +276,15 @@ A system apart, in its own group of the library, in blocks and pixels.
   torch that turns the signal around, block that is always on, observer.
 - What carries it: dust with 15 levels, that loses one in each block, repeater
   with its delay, comparator.
-- What uses it: lamp, piston, sticky piston, block of notes, door, trap door, a
-  block that explodes.
-- Its own textures, drawn for the app. A person can load their own pack from a
-  folder of their computer. It stays there and never goes to the repository.
+- What uses it: lamp, piston, sticky piston, block of notes, door,
+  and dynamite.
+- A brush puts them in cells, with a drag. R turns, Esc ends, and there is an
+  eraser. The keyboard adds them without a brush.
+- Four machines ready in the library: a secret door, a light clock, a music box
+  and a chain of dynamite.
+- Its own textures, drawn for the app. A person can use their own pack (`.zip`,
+  `.mcpack` or a `.jar` of a game they own). It stays in their computer, and never
+  goes in a diagram, in a shared file or in the repository.
 
 **Batch 13c, movements that explain computing**
 

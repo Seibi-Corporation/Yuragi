@@ -6,7 +6,9 @@ use std::time::Duration;
 use egui::{Color32, Context, Pos2, RawInput, Rect, Vec2, ViewportId};
 
 use super::super::super::data::models::{Diagram, Picture, Skin};
+use super::super::super::data::services::CubePack;
 use super::super::state::{EditorState, SoundRoom, VideoProgress, VideoWork};
+use super::cube_painter::CubePainter;
 use super::photo_cache::PhotoCache;
 use super::play_canvas::PlayCanvas;
 use crate::core::constants::FileNames;
@@ -24,6 +26,8 @@ pub struct FilmOrder {
     pub texts: &'static YuragiTexts,
     pub size: VideoSize,
     pub quality: VideoQuality,
+    /// The textures of the blocks, when they are not the ones of the app.
+    pub pack: Option<Arc<CubePack>>,
 }
 
 /// Plays the timeline apart, as when it is presented, and looks at it picture
@@ -62,6 +66,7 @@ impl FilmCamera {
         let ctx = Context::default();
         YuragiTypography::install(&ctx);
         order.theme.apply(&ctx);
+        CubePainter::use_pack(&ctx, order.pack.clone());
         let photos = order.diagram.shapes().iter().filter_map(|shape| {
             let repeats = shape.texture.is_some_and(|texture| texture.skin == Skin::Photo);
             Some((shape.picture.clone()?, repeats))

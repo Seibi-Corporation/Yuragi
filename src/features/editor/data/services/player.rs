@@ -6,9 +6,11 @@ use super::super::models::{
     Animation, BlockKind, Condition, Diagram, Effect, Event, Noise, ObjectId, Shape, ShapeKind,
 };
 use super::circuit::Circuit;
+use super::cubes::World;
 use super::script_run::{Run, Step};
 use super::traces::Traces;
 use crate::core::motion::YuragiCurve;
+use crate::core::theme::YuragiMotion;
 
 /// How many times one object can change by one action. Two switches that turn
 /// each other on and off would never end.
@@ -34,6 +36,9 @@ pub struct Player {
     /// The movements that began and nobody has shown yet.
     pub(super) cues: Vec<Cue>,
     pub(super) circuit: Option<Circuit>,
+    /// The blocks with energy, and how far their clock is.
+    pub(super) world: Option<World>,
+    pub(super) cube_clock: u64,
     /// The ones that are dragged, and when they last answered to it.
     pub(super) dragged: BTreeMap<ObjectId, f64>,
 }
@@ -46,6 +51,13 @@ pub enum Cue {
         noise: Noise,
         volume: f32,
     },
+    /// It is already gone, and it goes out like this.
+    Leave {
+        was: Box<Shape>,
+        animation: Animation,
+    },
+    /// A block plays it, so many half tones over the first one.
+    Note(u8),
     /// It was seen here, and it already is in its new place.
     Move {
         id: ObjectId,
@@ -78,6 +90,8 @@ impl Player {
             hidden: BTreeSet::new(),
             cues: Vec::new(),
             circuit: Circuit::of(diagram),
+            world: World::of(diagram),
+            cube_clock: 0,
             dragged: BTreeMap::new(),
         };
         for shape in diagram.shapes() {
@@ -95,6 +109,7 @@ impl Player {
         player.run_circuit();
         player.answer(objects.iter().map(|(id, _)| (*id, Event::Started)).collect());
         player.run_circuit();
+        player.show_cubes();
         player
     }
 
@@ -118,9 +133,11 @@ impl Player {
     pub fn is_usable(&self, shape: &Shape) -> bool {
         let is_control =
             matches!(shape.kind, ShapeKind::Switch | ShapeKind::Button | ShapeKind::Slider);
+        let is_cube = shape.cube.is_some_and(|cube| cube.kind.is_usable());
         let is_pressed = shape.chip.is_some_and(|chip| chip.kind.is_pressed());
         is_control
             || is_pressed
+            || is_cube
             || self.is_movable(shape.id)
             || self.diagram.scripts_of(shape.id).any(|script| script.when == Event::Pressed)
     }
@@ -131,6 +148,7 @@ impl Player {
         let Some(kind) = self.diagram.shape(id).map(|shape| shape.kind) else { return };
         let mut happened = vec![(id, Event::Pressed)];
         match kind {
+            ShapeKind::Cube => self.press_cube(id),
             ShapeKind::Switch => happened.extend(self.toggle(id)),
             ShapeKind::Button if self.is_in_circuit(id) => happened.extend(self.toggle(id)),
             ShapeKind::Button => {
@@ -142,6 +160,7 @@ impl Player {
         }
         self.answer(happened);
         self.run_circuit();
+        self.show_cubes();
     }
 
     /// The person moved a slider.
@@ -149,6 +168,7 @@ impl Player {
         let happened = self.set_level(id, level);
         self.answer(happened);
         self.run_circuit();
+        self.show_cubes();
     }
 
     /// Follows everything that comes from what happened, until it is quiet.
@@ -196,6 +216,7 @@ impl Player {
             self.answer(happened);
         }
         self.run_clocks(self.now);
+        self.run_cubes();
     }
 
     /// How long until the next piece. `None` when nothing is going on.
@@ -206,7 +227,10 @@ impl Player {
         }
         let wakes = self.runs.iter().map(|run| (run.wakes - self.now).max(0.0));
         let clock = self.circuit.as_ref().and_then(Circuit::rests);
-        let rests = wakes.chain(clock).min_by(f64::total_cmp);
+        let is_busy = self.world.as_ref().is_some_and(World::is_busy);
+        let next = (self.cube_clock + 1) as f64 / YuragiMotion::CUBE_TICKS - self.now;
+        let cubes = is_busy.then_some(next.max(0.0));
+        let rests = wakes.chain(clock).chain(cubes).min_by(f64::total_cmp);
         rests.map(|rests| rests / f64::from(self.pace))
     }
 

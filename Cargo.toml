@@ -47,11 +47,13 @@ cpal = "0.18"
 openh264 = "0.9.11"
 rusty_aac = { version = "2.3.1", default-features = false }
 symphonia = { version = "0.6", default-features = false, features = ["aac", "adpcm", "flac", "isomp4", "mp3", "ogg", "pcm", "vorbis", "wav"] }
+zip = { version = "9.10.1", default-features = false, features = ["deflate"] }
 
 [dev-dependencies]
 egui_kittest = { version = "0.38", features = ["eframe", "wgpu"] }
 merge_arb = { path = "tools/merge_arb" }
 tempfile = "3"
+zip = { version = "9.10.1", default-features = false, features = ["deflate"] }
 
 [target.'cfg(windows)'.build-dependencies]
 winresource = "0.1"

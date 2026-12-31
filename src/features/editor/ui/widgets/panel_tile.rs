@@ -1,13 +1,18 @@
 use egui::text::{LayoutJob, TextWrapping};
-use egui::{Align2, Rect, Response, Role, Sense, Ui, UiBuilder, Vec2, WidgetInfo, pos2, vec2};
+use egui::{
+    Align2, Rect, Response, Role, Sense, Stroke, StrokeKind, Ui, UiBuilder, Vec2, WidgetInfo, pos2,
+    vec2,
+};
 
-use super::super::super::data::models::{Chip, Shape, ShapeKind, Widget};
+use super::super::super::data::models::{Chip, Cube, Shape, ShapeKind, Widget};
 use super::canvas_overlay::picture;
 use super::chip_painter::ChipPainter;
+use super::cube_canvas::sample;
+use super::moving_shape::paint_in;
 use super::shape_painter::ShapePainter;
 use crate::core::theme::{
-    YuragiCanvas, YuragiColors, YuragiIcon, YuragiIcons, YuragiRadius, YuragiSizes, YuragiSpacing,
-    YuragiSwatch, YuragiTheme, YuragiTypography,
+    YuragiBorders, YuragiCanvas, YuragiColors, YuragiIcon, YuragiIcons, YuragiRadius, YuragiSizes,
+    YuragiSpacing, YuragiSwatch, YuragiTheme, YuragiTypography,
 };
 use crate::core::widgets::{
     YuragiFade, YuragiFocusRing, YuragiIconButton, YuragiIconView, YuragiSpot, YuragiTooltip,
@@ -76,6 +81,21 @@ impl PanelTile {
         shape.chip = Some(chip);
         shape.pins = chip.pins();
         ChipPainter::paint(ui.painter(), &shape, place, zoom);
+        response
+    }
+
+    /// A block with energy, that can be the one of the brush.
+    pub fn cube(ui: &mut Ui, cube: Cube, name: &str, is_on: bool) -> Response {
+        let (response, room) = frame(ui, name);
+        let side = room.height().min(room.width()) - 2.0 * YuragiSpacing::GAP_8;
+        let place = Rect::from_center_size(room.center(), Vec2::splat(side));
+        paint_in(ui.painter(), &sample(cube, place), place, 1.0, false);
+        if is_on {
+            let line = Stroke::new(YuragiBorders::THICK, YuragiColors::of(ui.ctx()).selection);
+            let radius = YuragiRadius::CONTROL;
+            ui.painter().rect_stroke(response.rect, radius, line, StrokeKind::Inside);
+            response.widget_info(|| WidgetInfo::selected(Role::Button, true, true, name));
+        }
         response
     }
 

@@ -74,6 +74,7 @@ impl Outline {
                 | ShapeKind::Triangle
                 | ShapeKind::Hexagon
                 | ShapeKind::Picture
+                | ShapeKind::Cube
         )
     }
 

@@ -5,6 +5,7 @@ use super::super::super::data::models::{
 };
 use super::super::super::data::services::{MotionProblem, MotionProblemKind};
 use super::chip_names::chip_name;
+use super::cube_names::cube_name;
 use crate::core::l10n::YuragiTexts;
 use crate::core::motion::YuragiCurve;
 use crate::core::theme::{YuragiBackdrop, YuragiSwatch};
@@ -22,6 +23,7 @@ pub const fn kind_name(kind: ShapeKind, texts: &YuragiTexts) -> &'static str {
         ShapeKind::Picture => texts.editor_picture,
         ShapeKind::Drawing => texts.editor_drawing,
         ShapeKind::Chip => texts.chips_panel_logic,
+        ShapeKind::Cube => texts.cubes_panel,
         ShapeKind::Switch => texts.editor_switch,
         ShapeKind::Button => texts.editor_button,
         ShapeKind::Slider => texts.editor_slider,
@@ -58,6 +60,9 @@ pub const fn backdrop_name(backdrop: YuragiBackdrop, texts: &YuragiTexts) -> &'s
 
 /// What a shape is. A photo is one with any cut.
 pub const fn figure_name(shape: &Shape, texts: &YuragiTexts) -> &'static str {
+    if let Some(cube) = &shape.cube {
+        return cube_name(cube.kind, texts);
+    }
     if let Some(chip) = &shape.chip {
         return chip_name(chip.kind, texts);
     }

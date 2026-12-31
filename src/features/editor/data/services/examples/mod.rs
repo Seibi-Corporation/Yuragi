@@ -1,5 +1,6 @@
 //! Widgets ready to use, to open and to change. One in each file.
 
+mod energy;
 mod lever;
 mod making;
 
@@ -10,15 +11,23 @@ use crate::core::l10n::YuragiTexts;
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Example {
     Lever,
+    Door,
+    Clock,
+    Music,
+    Blast,
 }
 
 impl Example {
-    pub const ALL: [Self; 1] = [Self::Lever];
+    pub const ALL: [Self; 5] = [Self::Lever, Self::Door, Self::Clock, Self::Music, Self::Blast];
 
     #[must_use]
     pub const fn name(self, texts: &YuragiTexts) -> &'static str {
         match self {
             Self::Lever => texts.library_lever,
+            Self::Door => texts.cubes_machine_door,
+            Self::Clock => texts.cubes_machine_clock,
+            Self::Music => texts.cubes_machine_music,
+            Self::Blast => texts.cubes_machine_blast,
         }
     }
 
@@ -26,12 +35,20 @@ impl Example {
     pub fn content(self) -> Diagram {
         match self {
             Self::Lever => lever::draw(),
+            Self::Door => energy::door(),
+            Self::Clock => energy::clock(),
+            Self::Music => energy::music(),
+            Self::Blast => energy::blast(),
         }
     }
 
     #[must_use]
     pub fn widget(self, texts: &YuragiTexts) -> Widget {
-        let (name, group) = (self.name(texts).to_owned(), texts.library_examples.to_owned());
+        let group = match self {
+            Self::Lever => texts.library_examples,
+            _ => texts.cubes_panel,
+        };
+        let (name, group) = (self.name(texts).to_owned(), group.to_owned());
         Widget { name, group, content: self.content() }
     }
 }

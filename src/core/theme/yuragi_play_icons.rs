@@ -3,6 +3,14 @@ use super::{YuragiIcon, YuragiIcons};
 
 /// The icons of a circuit while it is used.
 impl YuragiIcons {
+    pub const GALLERY: YuragiIcon = icon(
+        "gallery",
+        &[
+            &[(4.0, 4.0), (10.0, 4.0), (10.0, 10.0), (4.0, 10.0), (4.0, 4.0)],
+            &[(14.0, 14.0), (20.0, 14.0), (20.0, 20.0), (14.0, 20.0), (14.0, 14.0)],
+        ],
+        &[(17.0, 7.0, 3.0), (7.0, 17.0, 3.0)],
+    );
     pub const EXPAND: YuragiIcon = icon("expand", &[&[(6.0, 9.0), (12.0, 15.0), (18.0, 9.0)]], &[]);
     pub const LEARN: YuragiIcon = icon(
         "learn",

@@ -2,7 +2,7 @@
 
 use yuragi::core::l10n::AppLanguage;
 use yuragi::features::editor::{
-    Cue, EditorState, Example, FileWidgetRepository, LibraryState, Player,
+    CubeKind, Cue, Diagram, EditorState, Example, FileWidgetRepository, LibraryState, Player,
 };
 
 fn play(player: &mut Player, clock: &mut f64, seconds: f64) -> Vec<Cue> {
@@ -48,4 +48,81 @@ fn the_examples_come_once() {
         library.bring_examples(texts);
         assert_eq!(library.widgets().len(), Example::ALL.len());
     }
+}
+
+fn start(example: Example) -> (Player, f64) {
+    let mut state = EditorState::default();
+    state
+        .camera
+        .set_view(egui::Rect::from_min_size(egui::pos2(0.0, 0.0), egui::vec2(911.0, 607.0)));
+    state.use_widget(&example.content());
+    let mut player = Player::start(state.diagram());
+    player.go_on(0.0);
+    (player, 0.0)
+}
+
+fn press(player: &mut Player, wanted: CubeKind) {
+    let is_it = |kind: CubeKind| kind == wanted;
+    let shapes = player.diagram().shapes().iter();
+    let id = shapes.filter(|shape| is_it(shape.cube.unwrap().kind)).map(|shape| shape.id).next();
+    player.press(id.unwrap());
+}
+
+/// How far each stone is from the first of its row.
+fn stones(diagram: &Diagram) -> Vec<f32> {
+    let shapes = diagram.shapes().iter();
+    let stones = shapes.filter(|shape| shape.cube.unwrap().kind == CubeKind::Stone);
+    stones.map(|shape| shape.frame.min.x).collect()
+}
+
+#[test]
+fn the_secret_door_closes_alone_and_the_lever_opens_it() {
+    let (mut player, mut clock) = start(Example::Door);
+    let open = stones(player.diagram());
+    play(&mut player, &mut clock, 1.0);
+    let closed = stones(player.diagram());
+    for row in 0..3 {
+        assert_eq!(closed[row * 2] - open[row * 2], 48.0);
+        assert_eq!(closed[row * 2 + 1] - closed[row * 2], 48.0, "there is no way through");
+    }
+    press(&mut player, CubeKind::Lever);
+    play(&mut player, &mut clock, 1.0);
+    assert_eq!(stones(player.diagram()), open);
+}
+
+#[test]
+fn the_clock_never_stops_and_the_music_plays_its_notes_in_order() {
+    let (mut player, mut clock) = start(Example::Clock);
+    let lit = |player: &Player| -> Vec<bool> {
+        let lamps = player.diagram().shapes().iter();
+        let lamps = lamps.filter(|shape| shape.cube.unwrap().kind == CubeKind::Lamp);
+        lamps.map(|lamp| lamp.level > 0.0).collect()
+    };
+    let mut seen = std::collections::BTreeSet::new();
+    play(&mut player, &mut clock, 10.0);
+    for _ in 0..40 {
+        play(&mut player, &mut clock, 0.1);
+        seen.insert(lit(&player));
+    }
+    assert!(seen.len() >= 6, "the light goes around: {seen:?}");
+
+    let (mut player, mut clock) = start(Example::Music);
+    press(&mut player, CubeKind::StoneButton);
+    let cues = play(&mut player, &mut clock, 6.0);
+    let notes = cues.into_iter().filter_map(|cue| match cue {
+        Cue::Note(note) => Some(note),
+        _ => None,
+    });
+    assert_eq!(notes.collect::<Vec<_>>(), [7, 14, 11, 19, 16, 23, 14, 19]);
+}
+
+#[test]
+fn the_dynamite_takes_the_wall_and_leaves_the_floor() {
+    let (mut player, mut clock) = start(Example::Blast);
+    press(&mut player, CubeKind::Lever);
+    play(&mut player, &mut clock, 8.0);
+    let left = player.diagram().shapes().iter().filter(|shape| !player.is_hidden(shape.id));
+    let left: Vec<_> = left.map(|shape| shape.cube.unwrap().kind).collect();
+    assert!(left.iter().all(|kind| *kind != CubeKind::Planks && *kind != CubeKind::Bomb));
+    assert_eq!(left.iter().filter(|kind| **kind == CubeKind::Obsidian).count(), 8);
 }

@@ -413,6 +413,92 @@ pub struct YuragiTexts {
     pub chips_tone: &'static str,
     /// How a buzzer works
     pub chips_buzzer_hint: &'static str,
+    /// Name of a block with energy
+    pub cubes_stone: &'static str,
+    /// Name of a block with energy
+    pub cubes_planks: &'static str,
+    /// Name of a block with energy
+    pub cubes_glass: &'static str,
+    /// Name of a block with energy
+    pub cubes_obsidian: &'static str,
+    /// Name of a block with energy
+    pub cubes_lever: &'static str,
+    /// Name of a block with energy
+    pub cubes_stone_button: &'static str,
+    /// Name of a block with energy
+    pub cubes_wood_button: &'static str,
+    /// Name of a block with energy
+    pub cubes_plate: &'static str,
+    /// Name of a block with energy
+    pub cubes_core: &'static str,
+    /// Name of a block with energy
+    pub cubes_torch: &'static str,
+    /// Name of a block with energy
+    pub cubes_dust: &'static str,
+    /// Name of a block with energy
+    pub cubes_repeater: &'static str,
+    /// Name of a block with energy
+    pub cubes_comparator: &'static str,
+    /// Name of a block with energy
+    pub cubes_observer: &'static str,
+    /// Name of a block with energy
+    pub cubes_lamp: &'static str,
+    /// Name of a block with energy
+    pub cubes_piston: &'static str,
+    /// Name of a block with energy
+    pub cubes_sticky_piston: &'static str,
+    /// How high the note of a block is
+    pub cubes_note: &'static str,
+    /// Name of a block with energy
+    pub cubes_door: &'static str,
+    /// Name of a block with energy
+    pub cubes_bomb: &'static str,
+    /// Group of the panel with the blocks that work with energy
+    pub cubes_panel: &'static str,
+    /// Title of a group of blocks
+    pub cubes_sources: &'static str,
+    /// Title of a group of blocks
+    pub cubes_lines: &'static str,
+    /// Title of a group of blocks
+    pub cubes_machines: &'static str,
+    /// Title of a group of blocks
+    pub cubes_plain: &'static str,
+    /// Button that turns a block
+    pub cubes_turn: &'static str,
+    /// How long a repeater takes
+    pub cubes_delay: &'static str,
+    /// A comparator takes away what comes from its sides
+    pub cubes_subtracts: &'static str,
+    /// Tool that takes blocks out
+    pub cubes_erase: &'static str,
+    /// How to put blocks with the brush
+    pub cubes_brush: &'static str,
+    /// A comparator lets what comes from behind go on if it is the largest
+    pub cubes_compares: &'static str,
+    /// Name of the choice of a comparator
+    pub cubes_does: &'static str,
+    /// A title in the panel of the blocks with energy
+    pub cubes_textures: &'static str,
+    /// A button that chooses a file of textures for the blocks
+    pub cubes_textures_choose: &'static str,
+    /// A button that goes back to the textures of the app
+    pub cubes_textures_back: &'static str,
+    /// What the button for the textures accepts
+    pub cubes_textures_hint: &'static str,
+    /// After a pack of textures was read
+    cubes_textures_ready_template: &'static str,
+    /// The file that was chosen has no textures
+    pub cubes_no_textures: &'static str,
+    /// A ready machine: pistons that open a wall
+    pub cubes_machine_door: &'static str,
+    /// A ready machine: lamps that turn on one after another
+    pub cubes_machine_clock: &'static str,
+    /// A ready machine that plays notes
+    pub cubes_machine_music: &'static str,
+    /// A ready machine where one bomb lights the next
+    pub cubes_machine_blast: &'static str,
+    /// The name of the block that plays a note
+    pub cubes_note_block: &'static str,
     /// Goes back to the start screen
     pub editor_home: &'static str,
     /// Takes back the last change
@@ -2076,6 +2162,49 @@ impl YuragiTexts {
         chips_buzzer: "Buzzer",
         chips_tone: "Tone (Hz)",
         chips_buzzer_hint: "It sounds while its line is on. The one called note takes a number: 69 is an A, and each one more is half a tone higher.",
+        cubes_stone: "Stone",
+        cubes_planks: "Planks",
+        cubes_glass: "Glass",
+        cubes_obsidian: "Obsidian",
+        cubes_lever: "Lever",
+        cubes_stone_button: "Stone button",
+        cubes_wood_button: "Wooden button",
+        cubes_plate: "Pressure plate",
+        cubes_core: "Energy block",
+        cubes_torch: "Energy torch",
+        cubes_dust: "Energy dust",
+        cubes_repeater: "Repeater",
+        cubes_comparator: "Comparator",
+        cubes_observer: "Observer",
+        cubes_lamp: "Lamp",
+        cubes_piston: "Piston",
+        cubes_sticky_piston: "Sticky piston",
+        cubes_note: "Note (half tones)",
+        cubes_door: "Door",
+        cubes_bomb: "Dynamite",
+        cubes_panel: "Energy blocks",
+        cubes_sources: "They give energy",
+        cubes_lines: "They carry it",
+        cubes_machines: "They use it",
+        cubes_plain: "To build",
+        cubes_turn: "Turn",
+        cubes_delay: "Delay (tenths of a second)",
+        cubes_subtracts: "Subtract the sides",
+        cubes_erase: "Eraser",
+        cubes_brush: "Click or drag on the sheet to put them. R turns, Esc ends.",
+        cubes_compares: "Compare",
+        cubes_does: "What it does",
+        cubes_textures: "Textures",
+        cubes_textures_choose: "Use a pack",
+        cubes_textures_back: "Back to Yuragi",
+        cubes_textures_hint: "A .zip pack or a game you own. They stay on your computer.",
+        cubes_textures_ready_template: "{count} textures ready for the blocks.",
+        cubes_no_textures: "That file has no block textures that Yuragi can use.",
+        cubes_machine_door: "Secret door",
+        cubes_machine_clock: "Light clock",
+        cubes_machine_music: "Music box",
+        cubes_machine_blast: "Chain of dynamite",
+        cubes_note_block: "Note block",
         editor_home: "Home",
         editor_undo: "Undo",
         editor_redo: "Redo",
@@ -3011,6 +3140,49 @@ impl YuragiTexts {
         chips_buzzer: "Zumbador",
         chips_tone: "Tono (Hz)",
         chips_buzzer_hint: "Suena mientras su línea está encendida. La que se llama note recibe un número: 69 es un la, y cada uno más es medio tono más agudo.",
+        cubes_stone: "Piedra",
+        cubes_planks: "Tablas",
+        cubes_glass: "Vidrio",
+        cubes_obsidian: "Obsidiana",
+        cubes_lever: "Palanca",
+        cubes_stone_button: "Botón de piedra",
+        cubes_wood_button: "Botón de madera",
+        cubes_plate: "Placa de presión",
+        cubes_core: "Bloque de energía",
+        cubes_torch: "Antorcha de energía",
+        cubes_dust: "Polvo de energía",
+        cubes_repeater: "Repetidor",
+        cubes_comparator: "Comparador",
+        cubes_observer: "Observador",
+        cubes_lamp: "Lámpara",
+        cubes_piston: "Pistón",
+        cubes_sticky_piston: "Pistón pegajoso",
+        cubes_note: "Nota (semitonos)",
+        cubes_door: "Puerta",
+        cubes_bomb: "Dinamita",
+        cubes_panel: "Bloques con energía",
+        cubes_sources: "Dan energía",
+        cubes_lines: "La llevan",
+        cubes_machines: "La usan",
+        cubes_plain: "Para construir",
+        cubes_turn: "Girar",
+        cubes_delay: "Retardo (décimas de segundo)",
+        cubes_subtracts: "Restar los lados",
+        cubes_erase: "Borrador",
+        cubes_brush: "Haz clic o arrastra en la hoja para ponerlos. R gira, Esc termina.",
+        cubes_compares: "Comparar",
+        cubes_does: "Qué hace",
+        cubes_textures: "Texturas",
+        cubes_textures_choose: "Usar un paquete",
+        cubes_textures_back: "Las de Yuragi",
+        cubes_textures_hint: "Un paquete .zip o un juego tuyo. Se quedan en tu computadora.",
+        cubes_textures_ready_template: "{count} texturas listas para los bloques.",
+        cubes_no_textures: "Ese archivo no tiene texturas de bloques que Yuragi pueda usar.",
+        cubes_machine_door: "Puerta secreta",
+        cubes_machine_clock: "Reloj de luces",
+        cubes_machine_music: "Caja de música",
+        cubes_machine_blast: "Dinamita en cadena",
+        cubes_note_block: "Bloque de nota",
         editor_home: "Inicio",
         editor_undo: "Deshacer",
         editor_redo: "Rehacer",
@@ -3846,6 +4018,12 @@ impl YuragiTexts {
     #[must_use]
     pub fn chips_table_cell(&self, name: &str, value: &str) -> String {
         self.chips_table_cell_template.replace("{name}", name).replace("{value}", value)
+    }
+
+    /// After a pack of textures was read
+    #[must_use]
+    pub fn cubes_textures_ready(&self, count: &str) -> String {
+        self.cubes_textures_ready_template.replace("{count}", count)
     }
 
     /// The current zoom

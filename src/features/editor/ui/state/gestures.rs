@@ -3,8 +3,8 @@
 
 use egui::{Pos2, Rect, Vec2, vec2};
 
-use super::super::super::data::models::{Chip, Contour, Diagram, End, ObjectId, ShapeKind};
-use super::super::super::data::services::Snapping;
+use super::super::super::data::models::{Chip, Contour, Cube, Diagram, End, ObjectId, ShapeKind};
+use super::super::super::data::services::{Snapping, to_cells};
 use super::{EditorState, KnotId, KnotPart};
 use crate::core::theme::YuragiCanvas;
 
@@ -36,6 +36,7 @@ pub enum NewObject {
     Filled(ShapeKind, &'static str),
     Widget(Diagram),
     Chip(Chip),
+    Cube(Cube),
 }
 
 /// A drag that has not ended.
@@ -151,6 +152,14 @@ impl EditorState {
             return;
         };
         let reach = YuragiCanvas::SNAP_REACH / self.camera.zoom();
+        if let Some(by) = self.by_cells(frames, by) {
+            for (id, frame) in frames {
+                if let Some(shape) = self.diagram.shape_mut(*id) {
+                    shape.frame = frame.translate(by);
+                }
+            }
+            return;
+        }
         let snapping = if free {
             Snapping::default()
         } else {
@@ -189,6 +198,7 @@ impl EditorState {
         }
         if let Some(before) = &self.before_gesture {
             self.diagram.carry_states(before);
+            to_cells(&mut self.diagram);
         }
         if let Some(before) = self.before_gesture.take()
             && before != self.diagram
@@ -214,6 +224,9 @@ impl EditorState {
             NewObject::Widget(content) => self.add_widget(content, center),
             NewObject::Chip(chip) => {
                 self.add_chip(*chip, center);
+            }
+            NewObject::Cube(cube) => {
+                self.add_cube(*cube, center);
             }
         }
     }

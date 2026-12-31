@@ -94,6 +94,7 @@ impl EditorState {
 
     /// Moves the selection a little, as the arrow keys do.
     pub fn nudge(&mut self, by: Vec2) {
+        let by = self.step_of(by);
         let ids = self.selection.ids().to_vec();
         self.change(Some(Change::Nudge(ids.clone())), |diagram| {
             for id in ids {

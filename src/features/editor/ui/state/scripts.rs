@@ -1,6 +1,8 @@
 //! What the objects do, and the test that makes them do it.
 
-use super::super::super::data::models::{Animation, BlockKind, Effect, Event, ObjectId, Slot};
+use super::super::super::data::models::{
+    Animation, BlockKind, Effect, Event, Noise, ObjectId, Slot,
+};
 use super::super::super::data::services::{Cue, Player};
 use super::{Change, EditorState};
 use crate::core::theme::YuragiSwatch;
@@ -50,6 +52,8 @@ impl EditorState {
         for cue in cues {
             if let Cue::Sound { noise, volume } = cue {
                 self.hear(noise, volume);
+            } else if let Cue::Note(step) = cue {
+                self.room.play_note(step, Noise::VOLUME);
             } else {
                 self.stage.follow(cue, &self.diagram);
             }

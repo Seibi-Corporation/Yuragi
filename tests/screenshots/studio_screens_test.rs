@@ -12,6 +12,11 @@ fn editor_film() {
 }
 
 #[test]
+fn cubes_shows() {
+    every_scene("editor_cubes", Scene::open_cubes);
+}
+
+#[test]
 fn uml_shows() {
     every_scene("editor_uml", Scene::open_uml);
 }

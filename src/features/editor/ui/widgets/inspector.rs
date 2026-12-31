@@ -6,6 +6,7 @@ use super::animation_fields::AnimationFields;
 use super::arrange_fields::ArrangeFields;
 use super::chip_fields::ChipFields;
 use super::connector_fields::ConnectorFields;
+use super::cube_fields::CubeFields;
 use super::editor_names::{figure_name, kind_name, swatch_name};
 use super::figure_fields::FigureFields;
 use super::film_fields::FilmFields;
@@ -48,23 +49,33 @@ impl Inspector {
                 ConnectorFields::show(ui, texts, state, &one);
             }
             if let Some(shape) = &single {
-                frame(ui, texts, state, shape);
+                // The blocks are in their cell, always with the same size.
+                if shape.cube.is_none() {
+                    frame(ui, texts, state, shape);
+                }
                 level(ui, texts, state, shape);
                 cut(ui, texts, state, shape);
                 FigureFields::points(ui, texts, state, shape);
                 ChipFields::show(ui, texts, state, shape);
+                CubeFields::show(ui, texts, state, shape);
                 ui.add_space(YuragiSpacing::GAP_12);
             }
             if state.selected_shapes().next().is_some() {
                 WidgetFields::asked(ui, texts, state);
-                // A photo alone has nothing to paint.
-                if state.selected_shapes().any(|shape| shape.kind != ShapeKind::Picture) {
+                // The blocks bring their own look, and a photo alone has
+                // nothing to paint.
+                let has_look = |shape: &Shape| shape.cube.is_none();
+                let is_plain = state.selected_shapes().any(has_look);
+                let is_photo = |shape: &Shape| shape.kind == ShapeKind::Picture;
+                if state.selected_shapes().any(|shape| has_look(shape) && !is_photo(shape)) {
                     swatches(ui, texts, state);
                 }
-                TextureFields::show(ui, texts, state);
+                if is_plain {
+                    TextureFields::show(ui, texts, state);
+                }
                 FigureFields::combine(ui, texts, state);
                 groups(ui, texts, state);
-                if state.selected_shapes().nth(1).is_some() {
+                if is_plain && state.selected_shapes().nth(1).is_some() {
                     ui.add_space(YuragiSpacing::GAP_16);
                     ArrangeFields::show(ui, texts, state);
                 }
@@ -80,7 +91,7 @@ impl Inspector {
                 ui.add_space(YuragiSpacing::GAP_16);
                 WidgetFields::part(ui, texts, state, shape);
                 ui.add_space(YuragiSpacing::GAP_16);
-                if shape.chip.is_none() {
+                if shape.chip.is_none() && shape.cube.is_none() {
                     PinFields::show(ui, texts, state, shape);
                     ui.add_space(YuragiSpacing::GAP_16);
                 }

@@ -5,40 +5,28 @@ use egui::{
     WidgetInfo,
 };
 
-use super::super::super::data::models::{ChipKind, Diagram, ObjectId, Shape, ShapeKind};
+use super::super::super::data::models::{ChipKind, Diagram, Shape, ShapeKind};
 use super::super::super::data::services::{Devices, Lanes, Player};
 use super::super::state::{Camera, EditorState, Stage};
 use super::canvas::{navigate, object_id};
 use super::canvas_overlay::pattern;
 use super::chip_names::spoken_reading;
 use super::connector_painter::ConnectorPainter;
+use super::cube_painter::CubePainter;
 use super::device_keys;
 use super::editor_names::shape_name;
 use super::fork_painter::ForkPainter;
 use super::in_view::InView;
-use super::moving_shape::paint_moving;
+use super::moving_shape::{paint_leaving, paint_moving};
 use super::part_painter::knob_radius;
 use super::signal_painter;
+use super::used::Used;
 use crate::core::l10n::YuragiTexts;
 use crate::core::theme::{YuragiCanvas, YuragiColors, YuragiRadius};
 use crate::core::widgets::YuragiFocusRing;
 
 /// The diagram while it is used: its parts answer to who presses them.
 pub struct PlayCanvas;
-
-/// What the person did in this frame.
-pub enum Used {
-    Pressed(ObjectId),
-    Slid(ObjectId, f32),
-    Held(ObjectId, bool),
-    /// The keys of a device that are down now, one in each bit.
-    Keys(ObjectId, u64),
-    Typed(ObjectId, Vec<u8>),
-    /// It was taken this far, and if the person let go of it.
-    Dragged(ObjectId, Vec2, bool),
-    /// The keyboard went to a part, that can be out of view.
-    Reached(Rect),
-}
 
 impl PlayCanvas {
     pub fn show(ui: &mut Ui, texts: &YuragiTexts, state: &mut EditorState) {
@@ -63,23 +51,8 @@ impl PlayCanvas {
         if let Some(Used::Reached(frame)) = used {
             state.camera.glide(|camera| camera.reveal(frame));
         }
-        if let Some(player) = state.player_mut() {
-            match used {
-                Some(Used::Pressed(id)) => player.press(id),
-                Some(Used::Slid(id, level)) => player.slide(id, level),
-                Some(Used::Held(id, is_down)) => player.hold(id, is_down),
-                Some(Used::Keys(id, keys)) => player.set_keys(id, keys),
-                Some(Used::Dragged(id, by, is_over)) => {
-                    if by != Vec2::ZERO {
-                        player.drag(id, by);
-                    }
-                    if is_over {
-                        player.drop_it(id);
-                    }
-                }
-                Some(Used::Typed(id, letters)) => player.type_in(id, &letters),
-                Some(Used::Reached(_)) | None => {}
-            }
+        if let (Some(used), Some(player)) = (used, state.player_mut()) {
+            used.go(player);
         }
         state.follow_cues();
     }
@@ -97,6 +70,7 @@ fn draw(
     ui.painter().rect_filled(camera.view(), 0.0, colors.background);
     pattern(ui.painter(), camera, diagram.background.pattern, colors.grid);
     let area = InView::area(camera);
+    CubePainter::look(ui.ctx(), diagram);
     connectors(ui, player, diagram, camera, stage, area);
     let mut used = None;
     let mut focused = None;
@@ -128,6 +102,9 @@ fn draw(
                 focused = Some(response);
             }
         }
+    }
+    for (shape, pose) in stage.leaving() {
+        paint_leaving(ui.painter(), shape, camera, pose);
     }
     if let Some(focused) = focused {
         YuragiFocusRing::show_over_drawing(
@@ -186,7 +163,9 @@ fn part(ui: &Ui, texts: &YuragiTexts, shape: &Shape, frame: Rect, is_movable: bo
     let name = shape_name(shape, texts);
     response.widget_info(|| match shape.kind {
         ShapeKind::Slider => WidgetInfo::slider(true, f64::from(shape.level), &name),
-        ShapeKind::Switch => WidgetInfo::selected(Role::Switch, true, shape.is_on(), &name),
+        ShapeKind::Switch | ShapeKind::Cube => {
+            WidgetInfo::selected(Role::Switch, true, shape.is_on(), &name)
+        }
         _ => WidgetInfo::labeled(Role::Button, true, &name),
     });
     if response.hovered() {
@@ -225,11 +204,18 @@ fn drag(ui: &Ui, response: &Response, shape: &Shape, camera: &Camera) -> Option<
 
 /// A button that is on only while it is held, with the pointer or the keyboard.
 fn hold(ui: &Ui, response: &Response, shape: &Shape, player: &Player) -> Option<Used> {
-    shape.chip.filter(|chip| chip.kind.is_pressed())?;
+    let is_plate = Player::is_held_cube(shape);
+    if !is_plate {
+        shape.chip.filter(|chip| chip.kind.is_pressed())?;
+    }
     let by_keys = response.has_focus()
         && ui.input(|input| input.key_down(Key::Space) || input.key_down(Key::Enter));
     let is_down = response.is_pointer_button_down_on() || by_keys;
-    let was = player.circuit().is_some_and(|circuit| circuit.is_pressed(shape.id));
+    let was = if is_plate {
+        player.world().and_then(|world| world.get(shape.id)).is_some_and(|one| one.is_held)
+    } else {
+        player.circuit().is_some_and(|circuit| circuit.is_pressed(shape.id))
+    };
     // The table can press it too, and that stays until something is let go.
     let is_let_go = ui.input(|input| {
         let keys = [Key::Space, Key::Enter].into_iter().any(|key| input.key_released(key));

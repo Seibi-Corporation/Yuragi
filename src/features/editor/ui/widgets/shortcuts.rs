@@ -35,7 +35,9 @@ impl Shortcuts {
             state.camera.glide(Camera::reset_zoom);
         }
         if ui.input_mut(|input| input.consume_shortcut(&YuragiShortcuts::CANCEL)) {
-            if state.gesture().is_some() {
+            if state.cube_brush().is_some() {
+                state.leave_brush();
+            } else if state.gesture().is_some() {
                 state.cancel_gesture();
             } else if state.points().is_some() {
                 state.stop_points();
@@ -65,9 +67,17 @@ impl Shortcuts {
         });
         if on_canvas {
             arrows(ui, state);
-            write(ui, state);
+            if !turn(ui, state) {
+                write(ui, state);
+            }
         }
     }
+}
+
+/// The blocks with energy turn with a letter.
+fn turn(ui: &Ui, state: &mut EditorState) -> bool {
+    let is_pressed = ui.input(|input| input.key_pressed(Key::R) && input.modifiers.is_none());
+    is_pressed && state.turn_cubes()
 }
 
 /// The keys that wait: with a drag or a click they do something else.

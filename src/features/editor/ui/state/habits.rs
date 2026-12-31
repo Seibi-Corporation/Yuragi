@@ -69,6 +69,11 @@ pub struct Leave(Act);
 
 impl Leave {
     #[must_use]
+    pub const fn of(animation: Animation) -> Self {
+        Self(Act::Animate(animation, None))
+    }
+
+    #[must_use]
     pub const fn seconds(&self) -> f32 {
         self.0.seconds()
     }

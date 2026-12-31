@@ -35,6 +35,13 @@ impl YuragiMotion {
     /// how long the softest edge of a cut is.
     pub const SOUND_PEAKS: f32 = 200.0;
     pub const SOUND_EDGE: f32 = 0.004;
+    /// How many times the blocks with energy go on in a second.
+    pub const CUBE_TICKS: f64 = 10.0;
+    /// How long the head of a piston takes to go out.
+    pub const PISTON: f32 = 0.12;
+    /// How long what explodes is seen, and how loud the blocks work.
+    pub const BLAST: f32 = 0.7;
+    pub const CUBE_VOLUME: f32 = 35.0;
     /// How long the ring of a lesson takes to open.
     pub const GUIDE: f32 = 1.4;
     /// How long the small film of a tool is, and how many times it is seen.

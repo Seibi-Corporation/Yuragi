@@ -3,6 +3,7 @@ use super::super::super::data::models::{
 };
 use super::super::super::data::repositories::WidgetRepository;
 use super::super::super::data::services::Example;
+use super::TextureShelf;
 use crate::core::errors::Failure;
 use crate::core::l10n::YuragiTexts;
 use crate::core::motion::YuragiCurve;
@@ -16,6 +17,8 @@ pub enum LibraryNotice {
     /// How many came from a file, and how many went to one.
     Brought(usize),
     Shared(usize),
+    /// How many textures a pack has for the blocks.
+    Textures(usize),
     Failed(Failure),
 }
 
@@ -34,6 +37,7 @@ pub struct LibraryState {
     unread: Option<Failure>,
     pub(super) notice: Option<LibraryNotice>,
     draft: NameDraft,
+    pub textures: TextureShelf,
 }
 
 impl LibraryState {
@@ -43,7 +47,14 @@ impl LibraryState {
             Ok(library) => (library, None),
             Err(failure) => (Library::default(), Some(failure)),
         };
-        Self { repository, library, unread, notice: None, draft: NameDraft::default() }
+        Self {
+            repository,
+            library,
+            unread,
+            notice: None,
+            draft: NameDraft::default(),
+            textures: TextureShelf::default(),
+        }
     }
 
     #[must_use]

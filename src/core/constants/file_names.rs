@@ -10,6 +10,10 @@ impl FileNames {
     pub const LIBRARY: &'static str = "yuragilib";
     pub const PICTURES: [&'static str; 7] = ["png", "jpg", "jpeg", "webp", "gif", "bmp", "svg"];
     pub const SOUNDS: [&'static str; 6] = ["mp3", "wav", "ogg", "flac", "m4a", "aac"];
+    /// A pack of textures, or a game that has them inside.
+    pub const TEXTURES: [&'static str; 3] = ["zip", "mcpack", "jar"];
+    /// The folder of the ones that a person uses.
+    pub const TEXTURES_FOLDER: &'static str = "textures";
     pub const VIDEO: &'static str = "mp4";
     /// The one of a file that is not complete yet.
     pub const UNDONE: &'static str = "part";

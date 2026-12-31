@@ -3,7 +3,7 @@ use std::sync::Arc;
 use egui::{Rect, Vec2};
 use serde::{Deserialize, Serialize};
 
-use super::{Animation, Chip, Diagram, Drawing, Looks, Picture, Pin, Texture};
+use super::{Animation, Chip, Cube, Diagram, Drawing, Looks, Picture, Pin, Texture};
 use crate::core::theme::{YuragiCanvas, YuragiSwatch};
 
 /// The number of an object, which never changes nor repeats in its diagram.
@@ -47,6 +47,8 @@ pub enum ShapeKind {
     /// The time of somebody, from top to bottom.
     Lifeline,
     Hexagon,
+    /// A block with energy.
+    Cube,
 }
 
 impl ShapeKind {
@@ -94,6 +96,7 @@ impl ShapeKind {
             Self::Actor => YuragiCanvas::ACTOR,
             Self::Start | Self::Finish => YuragiCanvas::STATE_DOT,
             Self::Lifeline => YuragiCanvas::LIFELINE,
+            Self::Cube => [YuragiCanvas::CUBE; 2],
             _ => YuragiCanvas::SHAPE,
         };
         size.into()
@@ -167,6 +170,8 @@ pub struct Shape {
     pub inner: Option<Arc<Diagram>>,
     /// What it is when it works with signals.
     pub chip: Option<Chip>,
+    /// What it is when it is a block with energy.
+    pub cube: Option<Cube>,
 }
 
 impl Shape {
@@ -193,6 +198,7 @@ impl Shape {
             code: String::new(),
             inner: None,
             chip: None,
+            cube: None,
         }
     }
 
@@ -217,6 +223,7 @@ impl Shape {
                 | ShapeKind::Start
                 | ShapeKind::Finish
                 | ShapeKind::Lifeline
+                | ShapeKind::Cube
         );
         speaks || self.picture.is_some() || self.has_chip_below()
     }
@@ -240,6 +247,7 @@ impl Shape {
         self.texture = other.texture;
         self.drawing.clone_from(&other.drawing);
         self.chip = other.chip;
+        self.cube = other.cube;
         self.pins.clone_from(&other.pins);
         self.cells.clone_from(&other.cells);
         self.code.clone_from(&other.code);

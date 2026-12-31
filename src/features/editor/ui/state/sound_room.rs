@@ -82,6 +82,7 @@ pub struct SoundRoom {
     wanted_by: Option<ObjectId>,
     /// The sounds of the app that were already used.
     pub(super) ready: BTreeMap<ReadyNoise, Sound>,
+    pub(super) notes: BTreeMap<u8, Sound>,
     failure: Option<Failure>,
 }
 

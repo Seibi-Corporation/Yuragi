@@ -7,7 +7,8 @@ use yuragi::app::{self, YuragiApp};
 use yuragi::core::config::AppEnvironment;
 use yuragi::core::platform::{AppPaths, NativeFileChooser, NativeMicrophone, NativeSpeaker};
 use yuragi::features::editor::{
-    DocumentState, FileDiagramRepository, FileWidgetRepository, LibraryState, SoundRoom,
+    DocumentState, FileDiagramRepository, FileTextureRepository, FileWidgetRepository,
+    LibraryState, SoundRoom, TextureShelf,
 };
 use yuragi::features::settings::{FileSettingsRepository, SettingsState};
 
@@ -17,7 +18,9 @@ fn main() -> eframe::Result {
     let diagrams = FileDiagramRepository::new(AppPaths::draft_file());
     let document = DocumentState::new(Box::new(diagrams), Box::new(NativeFileChooser::default()));
     let widgets = FileWidgetRepository::new(AppPaths::widgets_file());
-    let library = LibraryState::load(Box::new(widgets));
+    let mut library = LibraryState::load(Box::new(widgets));
+    let textures = FileTextureRepository::new(AppPaths::textures_folder());
+    library.textures = TextureShelf::load(Box::new(textures));
     // The file that was double-clicked in a folder.
     let file = std::env::args_os().nth(1).map(PathBuf::from);
     app::run(|ctx| {

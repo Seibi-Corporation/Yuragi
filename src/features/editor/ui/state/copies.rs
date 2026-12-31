@@ -3,7 +3,7 @@
 use egui::{Pos2, Rect, Vec2};
 
 use super::super::super::data::models::{Background, Diagram};
-use super::super::super::data::services::Snapping;
+use super::super::super::data::services::{Snapping, cell_at, corner_of};
 use super::EditorState;
 use crate::core::theme::YuragiCanvas;
 
@@ -22,7 +22,9 @@ impl EditorState {
 
     /// Pastes a step away. Pasting again goes one step further.
     pub fn paste(&mut self) {
-        let step = Vec2::splat(YuragiCanvas::COPY_STEP);
+        let has_cubes = self.clipboard.shapes().iter().any(|shape| shape.cube.is_some());
+        let step = if has_cubes { YuragiCanvas::CUBE } else { YuragiCanvas::COPY_STEP };
+        let step = Vec2::splat(step);
         let ids: Vec<_> = self.clipboard.shapes().iter().map(|shape| shape.id).collect();
         for id in ids {
             if let Some(shape) = self.clipboard.shape_mut(id) {
@@ -51,8 +53,12 @@ impl EditorState {
         let corner = center - bounds.size() / 2.0;
         let corner = Pos2::new(Snapping::on_grid(corner.x), Snapping::on_grid(corner.y));
         let place = self.free_place(Rect::from_min_size(corner, bounds.size()), None);
+        let mut by = place.min - bounds.min;
+        if content.shapes().iter().any(|shape| shape.cube.is_some()) {
+            by = corner_of(cell_at(by.to_pos2())).to_vec2();
+        }
         let ids = self.change(None, |diagram| {
-            let ids = diagram.insert(content, place.min - bounds.min);
+            let ids = diagram.insert(content, by);
             if ids.len() > 1 {
                 diagram.group(&ids);
             }

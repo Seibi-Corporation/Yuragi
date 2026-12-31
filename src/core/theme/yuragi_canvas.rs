@@ -138,6 +138,8 @@ impl YuragiCanvas {
     pub const SHAPE_MIN: f32 = 24.0;
     /// How far a free place is looked for, in times the size of what comes.
     pub const PLACE_RINGS: u8 = 6;
+    /// The side of a block with energy.
+    pub const CUBE: f32 = 48.0;
     /// Between a shape and the connected one that a click creates.
     pub const NEIGHBOR_GAP: f32 = 72.0;
     /// How far a copy lands from the original.

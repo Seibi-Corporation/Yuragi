@@ -26,7 +26,9 @@ pub fn show(ui: &Ui, state: &mut EditorState, panning: bool) {
     if is_playing || panning || state.draft().is_some() || state.stage.is_acting() {
         return;
     }
-    if let Some(shape) = state.single_shape().filter(|shape| is_in_place(state, shape)).cloned() {
+    // The cubes have always the same size.
+    let sized = state.single_shape().filter(|shape| shape.cube.is_none());
+    if let Some(shape) = sized.filter(|shape| is_in_place(state, shape)).cloned() {
         grips(ui, state, &shape);
     }
     let dotted = with_dots(ui, state);

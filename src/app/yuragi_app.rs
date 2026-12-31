@@ -119,6 +119,10 @@ impl YuragiApp {
                 self.editor.library_mut().bring(&path);
                 return;
             }
+            Some(FileKind::Textures) => {
+                self.editor.library_mut().bring_textures(&path);
+                return;
+            }
             Some(FileKind::Picture) => {
                 self.editor.drop_picture(ctx, path);
                 if self.screen == AppScreen::Workshop {

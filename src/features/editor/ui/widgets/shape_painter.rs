@@ -27,7 +27,7 @@ impl ShapePainter {
             painter.add(Drawing::convex_polygon(points, colors.fill, stroke));
         };
         match kind {
-            ShapeKind::Rectangle => {
+            ShapeKind::Rectangle | ShapeKind::Cube => {
                 painter.rect(frame, 0.0, colors.fill, stroke, StrokeKind::Middle);
             }
             ShapeKind::Rounded => {
