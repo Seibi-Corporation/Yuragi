@@ -1,0 +1,7 @@
+{
+  "@@locale": "en",
+  "errorStorage": "Your settings could not be saved. They work until you close Yuragi.",
+  "@errorStorage": {
+    "description": "A choice could not be written to disk"
+  }
+}

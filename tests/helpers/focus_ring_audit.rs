@@ -1,0 +1,107 @@
+//! Walks every control with the Tab key and reads the pixels of its ring.
+
+use std::collections::BTreeSet;
+
+use egui::accesskit::Role;
+use egui::emath::GuiRounding as _;
+use egui::{Color32, Key, Pos2, Rect, pos2};
+use egui_kittest::kittest::{NodeT as _, Queryable as _};
+use image::RgbaImage;
+use yuragi::core::theme::{YuragiBorders, YuragiColors, YuragiRadius};
+
+use super::AppHarness;
+use super::contrast::contrast;
+
+const GRAPHIC: f32 = 3.0;
+const CONTROLS: [Role; 2] = [Role::Button, Role::RadioButton];
+/// More than any screen has: the walk must end by itself.
+const MOST_CONTROLS: usize = 200;
+
+/// Visits every control once and returns their names, in order. Panics when a
+/// ring is missing, cut, covered, hard to see or over another control.
+pub fn audit(harness: &mut AppHarness, title: &str) -> Vec<String> {
+    let mut names = Vec::new();
+    let mut seen = BTreeSet::new();
+    for _ in 0..MOST_CONTROLS {
+        harness.key_press(Key::Tab);
+        harness.run();
+        let Some((name, rect)) = focused(harness) else { continue };
+        if !seen.insert(name.clone()) {
+            return names;
+        }
+        check(harness, &format!("{title}, {name}"), rect);
+        names.push(name);
+    }
+    panic!("{title}: the Tab key never came back to the start");
+}
+
+pub fn focused(harness: &AppHarness) -> Option<(String, Rect)> {
+    harness.query_all_by(|node| node.is_focused()).find_map(|node| {
+        let label = node.accesskit_node().label()?;
+        Some((label, node.rect()))
+    })
+}
+
+/// How many pixels of the ring color there are around a control.
+pub fn ring_pixels(harness: &mut AppHarness, rect: Rect) -> usize {
+    let color = YuragiColors::of(&harness.ctx).focus_ring;
+    let picture = harness.render().unwrap();
+    let scale = harness.ctx.pixels_per_point();
+    line(rect, scale).filter(|(point, _)| near(pixel(&picture, *point, scale), color)).count()
+}
+
+fn check(harness: &mut AppHarness, title: &str, rect: Rect) {
+    let window = harness.ctx.content_rect();
+    let outside = rect.expand(YuragiBorders::FOCUS_OUTSET);
+    assert!(window.contains_rect(outside), "{title}: the ring is cut at {outside:?}");
+
+    for node in harness.query_all_by(|node| CONTROLS.contains(&node.role())) {
+        let other = node.rect();
+        let is_itself = other.center().distance(rect.center()) < 1.0;
+        let contains_it = other.contains_rect(rect);
+        assert!(
+            is_itself || contains_it || !other.intersects(outside.shrink(0.1)),
+            "{title}: the ring is over {:?}",
+            node.accesskit_node().label()
+        );
+    }
+
+    let color = YuragiColors::of(&harness.ctx).focus_ring;
+    let picture = harness.render().unwrap();
+    let scale = harness.ctx.pixels_per_point();
+    for (point, outward) in line(rect, scale) {
+        let found = pixel(&picture, point, scale);
+        assert!(near(found, color), "{title}: no ring at {point:?}, there is {found:?}");
+        let beside = pixel(&picture, point + outward * 2.5, scale);
+        let ratio = contrast(found, beside);
+        assert!(ratio >= GRAPHIC, "{title}: the ring has {ratio:.2} beside {beside:?}");
+    }
+}
+
+/// Points in the middle of the ring, every few pixels along its straight
+/// sides, each with the way out.
+fn line(rect: Rect, scale: f32) -> impl Iterator<Item = (Pos2, egui::Vec2)> {
+    let rect = rect.round_to_pixels(scale);
+    let ring = rect.expand(YuragiBorders::FOCUS_OFFSET + YuragiBorders::FOCUS_RING / 2.0);
+    let corner = YuragiRadius::CONTROL + YuragiBorders::FOCUS_OUTSET;
+    let steps =
+        |from: f32, to: f32| (0..=8).map(move |step| egui::lerp(from..=to, step as f32 / 8.0));
+    let across = steps(ring.left() + corner, ring.right() - corner).flat_map(move |x| {
+        [(pos2(x, ring.top()), -egui::Vec2::Y), (pos2(x, ring.bottom()), egui::Vec2::Y)]
+    });
+    let down = steps(ring.top() + corner, ring.bottom() - corner).flat_map(move |y| {
+        [(pos2(ring.left(), y), -egui::Vec2::X), (pos2(ring.right(), y), egui::Vec2::X)]
+    });
+    across.chain(down)
+}
+
+fn pixel(picture: &RgbaImage, point: Pos2, scale: f32) -> Color32 {
+    let at = |value: f32, most: u32| ((value * scale) as u32).min(most - 1);
+    let [r, g, b, _] =
+        picture.get_pixel(at(point.x, picture.width()), at(point.y, picture.height())).0;
+    Color32::from_rgb(r, g, b)
+}
+
+fn near(a: Color32, b: Color32) -> bool {
+    a.to_array().iter().zip(b.to_array()).all(|(a, b)| a.abs_diff(b) <= 40)
+}

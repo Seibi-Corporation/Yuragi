@@ -1,0 +1,9 @@
+//! Shared code that knows no feature.
+
+pub mod config;
+pub mod constants;
+pub mod errors;
+pub mod l10n;
+pub mod platform;
+pub mod theme;
+pub mod widgets;

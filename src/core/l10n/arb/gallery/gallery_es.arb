@@ -1,0 +1,22 @@
+{
+  "@@locale": "es",
+  "@@x-template": "gallery_en.arb",
+  "galleryTitle": "Galería",
+  "galleryIntro": "Todas las piezas de la interfaz, para probarlas a mano.",
+  "galleryBrand": "Logo",
+  "galleryButtons": "Botones",
+  "galleryIcons": "Iconos",
+  "galleryTypography": "Estilos de texto",
+  "galleryNotices": "Avisos",
+  "gallerySave": "Guardar",
+  "galleryAnimate": "Animar",
+  "galleryCancel": "Cancelar",
+  "galleryLearn": "Saber más",
+  "galleryDelete": "Eliminar",
+  "galleryUnavailable": "No disponible",
+  "galleryLastPressed": "Último presionado: {name}",
+  "galleryNoticeInfo": "Mantén Ctrl + A y arrastra para estirar un objeto.",
+  "galleryNoticeSuccess": "Tu widget se guardó.",
+  "galleryNoticeWarning": "Este texto cuesta leerse. Usa un color más oscuro.",
+  "galleryNoticeError": "El archivo no se abrió."
+}

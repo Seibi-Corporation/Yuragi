@@ -1,0 +1,49 @@
+use egui::Ui;
+
+use crate::core::l10n::YuragiTexts;
+use crate::core::theme::{YuragiColors, YuragiIcons, YuragiSizes, YuragiSpacing, YuragiTypography};
+use crate::core::widgets::{YuragiButton, YuragiButtonVariant, YuragiLogo, YuragiPage, YuragiText};
+
+/// What the person asked for. The app decides where it leads.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum WelcomeAction {
+    OpenGallery,
+}
+
+pub struct WelcomeScreen;
+
+impl WelcomeScreen {
+    /// `settings` draws the theme and language controls, which are another
+    /// feature.
+    pub fn show(
+        ui: &mut Ui,
+        texts: &YuragiTexts,
+        has_gallery: bool,
+        settings: impl FnOnce(&mut Ui),
+    ) -> Option<WelcomeAction> {
+        YuragiPage::show(ui, "welcome", |ui| {
+            let mut action = None;
+            ui.add_space(YuragiSpacing::GAP_32);
+            YuragiLogo::horizontal(YuragiSizes::LOGO).show(ui);
+            ui.add_space(YuragiSpacing::GAP_48);
+            ui.scope(|ui| {
+                ui.set_max_width(ui.available_width().min(YuragiSizes::TEXT_MAX));
+                YuragiText::new(texts.welcome_title, YuragiTypography::TITLE_1).show(ui);
+                let muted = YuragiColors::of(ui.ctx()).muted;
+                YuragiText::body(texts.welcome_message).color(muted).show(ui);
+            });
+            ui.add_space(YuragiSpacing::GAP_24);
+            settings(ui);
+            if has_gallery {
+                ui.add_space(YuragiSpacing::GAP_32);
+                let open =
+                    YuragiButton::new(texts.welcome_open_gallery, YuragiButtonVariant::Primary)
+                        .icon(YuragiIcons::GALLERY);
+                if open.show(ui).clicked() {
+                    action = Some(WelcomeAction::OpenGallery);
+                }
+            }
+            action
+        })
+    }
+}

@@ -1,0 +1,7 @@
+{
+  "@@locale": "es",
+  "@@x-template": "welcome_en.arb",
+  "welcomeTitle": "Diagramas que se mueven y responden",
+  "welcomeMessage": "El lienzo viene en camino. Por ahora, elige cómo se ve y en qué idioma habla Yuragi.",
+  "welcomeOpenGallery": "Abrir la galería"
+}

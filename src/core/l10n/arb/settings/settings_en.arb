@@ -1,0 +1,35 @@
+{
+  "@@locale": "en",
+  "settingsTheme": "Theme",
+  "@settingsTheme": {
+    "description": "Name of the theme selector"
+  },
+  "settingsThemeSystem": "System",
+  "@settingsThemeSystem": {
+    "description": "Follows the light or dark mode of the computer"
+  },
+  "settingsThemeLight": "Light",
+  "@settingsThemeLight": {
+    "description": "Light theme"
+  },
+  "settingsThemeDark": "Dark",
+  "@settingsThemeDark": {
+    "description": "Dark theme"
+  },
+  "settingsThemeHighContrast": "High contrast",
+  "@settingsThemeHighContrast": {
+    "description": "Theme with the strongest contrast"
+  },
+  "settingsLanguage": "Language",
+  "@settingsLanguage": {
+    "description": "Name of the language selector"
+  },
+  "settingsLanguageEnglish": "English",
+  "@settingsLanguageEnglish": {
+    "description": "The English language, in English"
+  },
+  "settingsLanguageSpanish": "Español",
+  "@settingsLanguageSpanish": {
+    "description": "The Spanish language, in Spanish"
+  }
+}

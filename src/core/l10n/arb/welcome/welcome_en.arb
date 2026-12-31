@@ -1,0 +1,15 @@
+{
+  "@@locale": "en",
+  "welcomeTitle": "Diagrams that move and answer",
+  "@welcomeTitle": {
+    "description": "Main line of the start screen"
+  },
+  "welcomeMessage": "The canvas is on its way. For now, choose how Yuragi looks and speaks.",
+  "@welcomeMessage": {
+    "description": "Explains what can be done in this version"
+  },
+  "welcomeOpenGallery": "Open the gallery",
+  "@welcomeOpenGallery": {
+    "description": "DEV ONLY: opens the gallery of pieces"
+  }
+}

@@ -1,0 +1,5 @@
+{
+  "@@locale": "es",
+  "@@x-template": "error_en.arb",
+  "errorStorage": "No se pudieron guardar tus ajustes. Funcionan hasta que cierres Yuragi."
+}

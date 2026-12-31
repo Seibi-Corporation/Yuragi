@@ -1,0 +1,62 @@
+use egui::{Response, Role, Sense, StrokeKind, Ui, WidgetInfo, vec2};
+
+use super::yuragi_button_look::{YuragiButtonLook, YuragiButtonVariant};
+use crate::core::theme::{
+    YuragiColors, YuragiIcon, YuragiRadius, YuragiSizes, YuragiSpacing, YuragiTypography,
+};
+use crate::core::widgets::brand::YuragiIconView;
+use crate::core::widgets::interaction::YuragiFocusRing;
+
+/// A button with a word and, if it helps, an icon.
+#[must_use]
+pub struct YuragiButton<'a> {
+    label: &'a str,
+    variant: YuragiButtonVariant,
+    icon: Option<YuragiIcon>,
+    enabled: bool,
+}
+
+impl<'a> YuragiButton<'a> {
+    pub const fn new(label: &'a str, variant: YuragiButtonVariant) -> Self {
+        Self { label, variant, icon: None, enabled: true }
+    }
+
+    pub const fn icon(mut self, icon: YuragiIcon) -> Self {
+        self.icon = Some(icon);
+        self
+    }
+
+    pub const fn enabled(mut self, enabled: bool) -> Self {
+        self.enabled = enabled;
+        self
+    }
+
+    pub fn show(self, ui: &mut Ui) -> Response {
+        let enabled = self.enabled && ui.is_enabled();
+        let colors = YuragiColors::of(ui.ctx());
+        let galley = ui.painter().layout_no_wrap(
+            self.label.to_owned(),
+            YuragiTypography::LABEL.font(),
+            colors.text,
+        );
+        let icon_width = self.icon.map_or(0.0, |_| YuragiSizes::ICON + YuragiSpacing::GAP_8);
+        let content = icon_width + galley.size().x;
+        let size = vec2(content + 2.0 * YuragiSpacing::GAP_16, YuragiSizes::CONTROL);
+        let (rect, response) =
+            ui.allocate_exact_size(size, if enabled { Sense::click() } else { Sense::hover() });
+        response.widget_info(|| WidgetInfo::labeled(Role::Button, enabled, self.label));
+
+        let look = YuragiButtonLook::new(self.variant, &colors, &response, enabled);
+        ui.painter().rect(rect, YuragiRadius::CONTROL, look.fill, look.border, StrokeKind::Inside);
+        let start = rect.left_center() + vec2(YuragiSpacing::GAP_16, 0.0);
+        if let Some(icon) = self.icon {
+            let square = vec2(YuragiSizes::ICON, YuragiSizes::ICON);
+            let place = egui::Align2::LEFT_CENTER.anchor_size(start, square);
+            YuragiIconView::paint(ui.painter(), icon, place, look.text);
+        }
+        let text = start + vec2(icon_width, -galley.size().y / 2.0);
+        ui.painter().galley_with_override_text_color(text, galley, look.text);
+        YuragiFocusRing::show(ui, &response, YuragiRadius::CONTROL);
+        response
+    }
+}

@@ -1,0 +1,49 @@
+//! app -> features -> core, small files, and no crash on purpose.
+
+use crate::helpers::source_files::source_files;
+
+const LONGEST_FILE: usize = 300;
+
+#[test]
+fn core_knows_nothing_above_it() {
+    for file in source_files("src/core") {
+        for layer in ["crate::features", "crate::app"] {
+            assert!(!file.text.contains(layer), "{} uses {layer}", file.path);
+        }
+    }
+}
+
+#[test]
+fn a_feature_never_uses_another_one() {
+    for file in source_files("src/features") {
+        for layer in ["crate::features", "crate::app"] {
+            assert!(!file.text.contains(layer), "{} uses {layer}", file.path);
+        }
+    }
+}
+
+#[test]
+fn every_file_has_one_job() {
+    for folder in ["src", "tests", "tools"] {
+        for file in source_files(folder) {
+            let lines = file.text.lines().count();
+            let generated = file.text.starts_with("// GENERATED");
+            assert!(generated || lines <= LONGEST_FILE, "{} has {lines} lines", file.path);
+        }
+    }
+}
+
+#[test]
+fn features_keep_their_shape() {
+    for file in source_files("src/features") {
+        let parts: Vec<_> = file.path.split('/').skip(3).collect();
+        let known = match parts.as_slice() {
+            [] | ["mod.rs"] => true,
+            ["data" | "ui", "mod.rs"] => true,
+            ["data", folder, _] => ["models", "repositories", "services"].contains(folder),
+            ["ui", folder, _] => ["screens", "state", "widgets"].contains(folder),
+            _ => false,
+        };
+        assert!(known, "{} is out of place", file.path);
+    }
+}

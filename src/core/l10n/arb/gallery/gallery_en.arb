@@ -1,0 +1,78 @@
+{
+  "@@locale": "en",
+  "galleryTitle": "Gallery",
+  "@galleryTitle": {
+    "description": "DEV ONLY: title of the gallery"
+  },
+  "galleryIntro": "Every piece of the interface, to try it by hand.",
+  "@galleryIntro": {
+    "description": "DEV ONLY: line under the title"
+  },
+  "galleryBrand": "Logo",
+  "@galleryBrand": {
+    "description": "DEV ONLY: section of the logo"
+  },
+  "galleryButtons": "Buttons",
+  "@galleryButtons": {
+    "description": "DEV ONLY: section of the buttons"
+  },
+  "galleryIcons": "Icons",
+  "@galleryIcons": {
+    "description": "DEV ONLY: section of the icons"
+  },
+  "galleryTypography": "Text styles",
+  "@galleryTypography": {
+    "description": "DEV ONLY: section of the text styles"
+  },
+  "galleryNotices": "Notices",
+  "@galleryNotices": {
+    "description": "DEV ONLY: section of the notices"
+  },
+  "gallerySave": "Save",
+  "@gallerySave": {
+    "description": "DEV ONLY: sample primary button"
+  },
+  "galleryAnimate": "Animate",
+  "@galleryAnimate": {
+    "description": "DEV ONLY: sample accent button"
+  },
+  "galleryCancel": "Cancel",
+  "@galleryCancel": {
+    "description": "DEV ONLY: sample secondary button"
+  },
+  "galleryLearn": "Learn more",
+  "@galleryLearn": {
+    "description": "DEV ONLY: sample text button"
+  },
+  "galleryDelete": "Delete",
+  "@galleryDelete": {
+    "description": "DEV ONLY: sample destructive button"
+  },
+  "galleryUnavailable": "Unavailable",
+  "@galleryUnavailable": {
+    "description": "DEV ONLY: sample disabled button"
+  },
+  "galleryLastPressed": "Last pressed: {name}",
+  "@galleryLastPressed": {
+    "description": "DEV ONLY: names the button that was pressed",
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "galleryNoticeInfo": "Hold Ctrl + A and drag to stretch an object.",
+  "@galleryNoticeInfo": {
+    "description": "DEV ONLY: sample information notice"
+  },
+  "galleryNoticeSuccess": "Your widget was saved.",
+  "@galleryNoticeSuccess": {
+    "description": "DEV ONLY: sample success notice"
+  },
+  "galleryNoticeWarning": "This text is hard to read. Use a darker color.",
+  "@galleryNoticeWarning": {
+    "description": "DEV ONLY: sample warning notice"
+  },
+  "galleryNoticeError": "The file was not opened.",
+  "@galleryNoticeError": {
+    "description": "DEV ONLY: sample error notice"
+  }
+}

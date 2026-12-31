@@ -1,0 +1,12 @@
+{
+  "@@locale": "es",
+  "@@x-template": "settings_en.arb",
+  "settingsTheme": "Tema",
+  "settingsThemeSystem": "Sistema",
+  "settingsThemeLight": "Claro",
+  "settingsThemeDark": "Oscuro",
+  "settingsThemeHighContrast": "Alto contraste",
+  "settingsLanguage": "Idioma",
+  "settingsLanguageEnglish": "English",
+  "settingsLanguageSpanish": "Español"
+}

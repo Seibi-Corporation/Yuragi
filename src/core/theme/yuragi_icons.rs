@@ -1,0 +1,106 @@
+//! The icons, drawn for Yuragi on a 24 by 24 grid with one round line.
+
+/// An icon: lines and circles, with no color of its own.
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub struct YuragiIcon {
+    pub name: &'static str,
+    pub lines: &'static [&'static [(f32, f32)]],
+    /// Center and radius.
+    pub circles: &'static [(f32, f32, f32)],
+}
+
+/// Every icon, by what it means.
+pub struct YuragiIcons;
+
+impl YuragiIcons {
+    pub const GRID: f32 = 24.0;
+
+    pub const ARROW: YuragiIcon = icon(
+        "arrow",
+        &[&[(4.0, 12.0), (20.0, 12.0)], &[(14.0, 6.0), (20.0, 12.0), (14.0, 18.0)]],
+        &[],
+    );
+    pub const BACK: YuragiIcon = icon(
+        "back",
+        &[&[(20.0, 12.0), (4.0, 12.0)], &[(10.0, 6.0), (4.0, 12.0), (10.0, 18.0)]],
+        &[],
+    );
+    pub const CHECK: YuragiIcon = icon("check", &[&[(5.0, 12.5), (10.0, 17.5), (19.0, 7.0)]], &[]);
+    pub const CLOSE: YuragiIcon =
+        icon("close", &[&[(6.0, 6.0), (18.0, 18.0)], &[(18.0, 6.0), (6.0, 18.0)]], &[]);
+    pub const PLUS: YuragiIcon =
+        icon("plus", &[&[(12.0, 5.0), (12.0, 19.0)], &[(5.0, 12.0), (19.0, 12.0)]], &[]);
+    pub const SAVE: YuragiIcon = icon(
+        "save",
+        &[
+            &[(12.0, 4.0), (12.0, 15.0)],
+            &[(7.0, 10.0), (12.0, 15.0), (17.0, 10.0)],
+            &[(4.0, 16.0), (4.0, 20.0), (20.0, 20.0), (20.0, 16.0)],
+        ],
+        &[],
+    );
+    pub const PLAY: YuragiIcon =
+        icon("play", &[&[(8.0, 5.0), (18.0, 12.0), (8.0, 19.0), (8.0, 5.0)]], &[]);
+    pub const DELETE: YuragiIcon = icon(
+        "delete",
+        &[
+            &[(4.0, 7.0), (20.0, 7.0)],
+            &[(9.0, 7.0), (9.0, 4.0), (15.0, 4.0), (15.0, 7.0)],
+            &[(6.0, 7.0), (7.0, 20.0), (17.0, 20.0), (18.0, 7.0)],
+        ],
+        &[],
+    );
+    pub const GALLERY: YuragiIcon = icon(
+        "gallery",
+        &[
+            &[(4.0, 4.0), (10.0, 4.0), (10.0, 10.0), (4.0, 10.0), (4.0, 4.0)],
+            &[(14.0, 14.0), (20.0, 14.0), (20.0, 20.0), (14.0, 20.0), (14.0, 14.0)],
+        ],
+        &[(17.0, 7.0, 3.0), (7.0, 17.0, 3.0)],
+    );
+    pub const INFO: YuragiIcon = icon(
+        "info",
+        &[&[(12.0, 11.0), (12.0, 16.5)], &[(12.0, 7.5), (12.0, 7.6)]],
+        &[(12.0, 12.0, 9.0)],
+    );
+    pub const SUCCESS: YuragiIcon =
+        icon("success", &[&[(8.0, 12.5), (11.0, 15.5), (16.0, 9.0)]], &[(12.0, 12.0, 9.0)]);
+    pub const WARNING: YuragiIcon = icon(
+        "warning",
+        &[
+            &[(12.0, 3.5), (21.5, 20.0), (2.5, 20.0), (12.0, 3.5)],
+            &[(12.0, 9.5), (12.0, 14.0)],
+            &[(12.0, 16.9), (12.0, 17.0)],
+        ],
+        &[],
+    );
+    pub const ERROR: YuragiIcon = icon(
+        "error",
+        &[&[(9.0, 9.0), (15.0, 15.0)], &[(15.0, 9.0), (9.0, 15.0)]],
+        &[(12.0, 12.0, 9.0)],
+    );
+
+    pub const ALL: &'static [YuragiIcon] = &[
+        Self::ARROW,
+        Self::BACK,
+        Self::CHECK,
+        Self::CLOSE,
+        Self::PLUS,
+        Self::SAVE,
+        Self::PLAY,
+        Self::DELETE,
+        Self::GALLERY,
+        Self::INFO,
+        Self::SUCCESS,
+        Self::WARNING,
+        Self::ERROR,
+    ];
+}
+
+const fn icon(
+    name: &'static str,
+    lines: &'static [&'static [(f32, f32)]],
+    circles: &'static [(f32, f32, f32)],
+) -> YuragiIcon {
+    YuragiIcon { name, lines, circles }
+}

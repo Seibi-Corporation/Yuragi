@@ -1,0 +1,7 @@
+{
+  "@@locale": "en",
+  "commonBack": "Back",
+  "@commonBack": {
+    "description": "Button that returns to the previous screen"
+  }
+}

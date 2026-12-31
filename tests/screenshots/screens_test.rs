@@ -1,0 +1,63 @@
+//! Draws every screen in the 3 themes, 4 windows and 2 languages, checks that
+//! nothing leaves the window and writes the pictures to `build/screenshots/`.
+
+use std::fs;
+use std::path::PathBuf;
+
+use egui::{Vec2, vec2};
+use egui_kittest::kittest::{NodeT as _, Queryable as _};
+use yuragi::core::l10n::AppLanguage;
+use yuragi::features::settings::Appearance;
+
+use crate::helpers::{AppHarness, Scene};
+
+/// Name, size and scale. The last one is text at 200% (WCAG 1.4.4).
+const WINDOWS: [(&str, Vec2, f32); 4] = [
+    ("small", vec2(640.0, 480.0), 1.0),
+    ("laptop", vec2(1024.0, 640.0), 1.0),
+    ("desktop", vec2(1440.0, 900.0), 1.0),
+    ("zoom200", vec2(640.0, 400.0), 2.0),
+];
+const THEMES: [(&str, Appearance); 3] = [
+    ("light", Appearance::Light),
+    ("dark", Appearance::Dark),
+    ("high_contrast", Appearance::HighContrast),
+];
+
+fn every_scene(name: &str, open: fn(Scene) -> AppHarness) {
+    for (window, size, scale) in WINDOWS {
+        for (theme, appearance) in THEMES {
+            for (code, language) in [("en", AppLanguage::English), ("es", AppLanguage::Spanish)] {
+                let scene = Scene { size, scale, appearance, language, ..Scene::default() };
+                let mut harness = open(scene);
+                let title = format!("{name}_{theme}_{window}_{code}");
+                nothing_leaves_the_window(&harness, size, &title);
+                save(&mut harness, &title);
+            }
+        }
+    }
+}
+
+fn nothing_leaves_the_window(harness: &AppHarness, size: Vec2, title: &str) {
+    for node in harness.query_all_by(|node| node.label().is_some()) {
+        let rect = node.rect();
+        let inside = rect.left() >= 0.0 && rect.right() <= size.x;
+        assert!(inside, "{title}: {:?} is at {rect:?}", node.accesskit_node().label());
+    }
+}
+
+fn save(harness: &mut AppHarness, title: &str) {
+    let folder = PathBuf::from("build/screenshots");
+    fs::create_dir_all(&folder).unwrap();
+    harness.render().unwrap().save(folder.join(format!("{title}.png"))).unwrap();
+}
+
+#[test]
+fn welcome() {
+    every_scene("welcome", Scene::open);
+}
+
+#[test]
+fn gallery() {
+    every_scene("gallery", Scene::open_gallery);
+}
