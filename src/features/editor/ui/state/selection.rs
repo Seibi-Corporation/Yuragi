@@ -1,48 +1,58 @@
+use std::collections::HashSet;
+
 use super::super::super::data::models::ObjectId;
 
 /// What is selected, in the order it was chosen.
 #[derive(Debug, Clone, PartialEq, Eq, Default)]
-pub struct Selection(Vec<ObjectId>);
+pub struct Selection {
+    order: Vec<ObjectId>,
+    /// The same, to know soon if one is in.
+    all: HashSet<ObjectId>,
+}
 
 impl Selection {
     #[must_use]
     pub fn ids(&self) -> &[ObjectId] {
-        &self.0
+        &self.order
     }
 
     #[must_use]
     pub fn contains(&self, id: ObjectId) -> bool {
-        self.0.contains(&id)
+        self.all.contains(&id)
     }
 
     #[must_use]
     pub const fn is_empty(&self) -> bool {
-        self.0.is_empty()
+        self.order.is_empty()
     }
 
     /// The selected object when it is only one.
     #[must_use]
     pub fn single(&self) -> Option<ObjectId> {
-        if let [id] = self.0.as_slice() { Some(*id) } else { None }
+        if let [id] = self.order.as_slice() { Some(*id) } else { None }
     }
 
     pub fn set(&mut self, ids: impl IntoIterator<Item = ObjectId>) {
-        self.0 = ids.into_iter().collect();
+        self.order = ids.into_iter().collect();
+        self.all = self.order.iter().copied().collect();
     }
 
     pub fn toggle(&mut self, id: ObjectId) {
-        if self.contains(id) {
-            self.0.retain(|other| *other != id);
+        if self.all.remove(&id) {
+            self.order.retain(|other| *other != id);
         } else {
-            self.0.push(id);
+            self.order.push(id);
+            self.all.insert(id);
         }
     }
 
     pub fn clear(&mut self) {
-        self.0.clear();
+        self.order.clear();
+        self.all.clear();
     }
 
     pub fn retain(&mut self, keep: impl Fn(ObjectId) -> bool) {
-        self.0.retain(|id| keep(*id));
+        self.order.retain(|id| keep(*id));
+        self.all.retain(|id| keep(*id));
     }
 }

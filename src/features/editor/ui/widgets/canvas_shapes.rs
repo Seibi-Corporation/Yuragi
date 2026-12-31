@@ -4,6 +4,7 @@ use super::super::super::data::models::Shape;
 use super::super::state::{EditorState, Held};
 use super::canvas::{follow, object_id, press};
 use super::editor_names::shape_name;
+use super::in_view::InView;
 use super::moving_shape::paint_moving;
 use crate::core::l10n::YuragiTexts;
 
@@ -16,13 +17,15 @@ pub fn show(
     panning: bool,
 ) -> Option<Response> {
     let mut focused = None;
-    let shapes = state.diagram().shapes().to_vec();
+    let in_view = InView::of(ui, &state.camera);
+    let shapes = in_view.pick(state.diagram().shapes(), |shape| shape.id, |one| Some(one.frame));
     for shape in &shapes {
         let frame = state.camera.rect_to_screen(shape.frame);
         let response = ui.interact(frame, object_id(shape.id), Sense::click_and_drag());
-        let name = shape_name(shape, texts);
         let is_selected = state.selection().contains(shape.id);
-        response.widget_info(|| WidgetInfo::selected(Role::Button, true, is_selected, &name));
+        response.widget_info(|| {
+            WidgetInfo::selected(Role::Button, true, is_selected, shape_name(shape, texts))
+        });
         if !panning {
             answer(ui, &response, shape, state);
         }

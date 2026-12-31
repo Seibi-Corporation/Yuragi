@@ -3,10 +3,12 @@ use egui::{
 };
 use egui::{WidgetInfo, epaint::QuadraticBezierShape};
 
+use super::super::super::data::models::Connector;
 use super::super::super::data::services::ConnectorRoute;
 use super::super::state::{Camera, EditorState};
 use super::canvas::object_id;
 use super::editor_names::connector_name;
+use super::in_view::InView;
 use crate::core::l10n::YuragiTexts;
 use crate::core::theme::{YuragiCanvas, YuragiColors};
 
@@ -15,7 +17,13 @@ use crate::core::theme::{YuragiCanvas, YuragiColors};
 pub fn show(ui: &Ui, texts: &YuragiTexts, state: &mut EditorState) -> Option<Response> {
     let mut focused = None;
     let colors = YuragiColors::of(ui.ctx());
-    let connectors = state.diagram().connectors().to_vec();
+    let diagram = state.diagram();
+    let place = |one: &Connector| {
+        let ends = (diagram.shape(one.from)?, diagram.shape(one.to)?);
+        Some(ends.0.frame.union(ends.1.frame))
+    };
+    let in_view = InView::of(ui, &state.camera);
+    let connectors = in_view.pick(diagram.connectors(), |one| one.id, place);
     for one in connectors {
         let ends = (state.diagram().shape(one.from), state.diagram().shape(one.to));
         let (Some(from), Some(to)) = ends else { continue };
@@ -27,7 +35,9 @@ pub fn show(ui: &Ui, texts: &YuragiTexts, state: &mut EditorState) -> Option<Res
         let sense = Sense::click() - Sense::FOCUSABLE;
         let mut pressed = false;
         let mut hovered = false;
-        for (index, pair) in route.windows(2).enumerate() {
+        // From far away the lines are too thin to press; the middle still works.
+        let is_near = state.camera.zoom() >= YuragiCanvas::FAR;
+        for (index, pair) in route.windows(2).enumerate().filter(|_| is_near) {
             let stretch = Rect::from_two_pos(pair[0], pair[1]);
             let area = state.camera.rect_to_screen(stretch).expand(YuragiCanvas::EDGE_HIT / 2.0);
             let response = ui.interact(area, id.with(index), sense);
@@ -37,9 +47,10 @@ pub fn show(ui: &Ui, texts: &YuragiTexts, state: &mut EditorState) -> Option<Res
         let size = Vec2::splat(YuragiCanvas::HANDLE_HIT);
         let handle = Rect::from_center_size(state.camera.to_screen(middle), size);
         let response = ui.interact(handle, id, Sense::click());
-        let name = connector_name(&one, state.diagram(), texts);
         response.widget_info(|| {
-            WidgetInfo::selected(Role::Button, true, state.selection().contains(one.id), &name)
+            let is_selected = state.selection().contains(one.id);
+            let name = connector_name(&one, state.diagram(), texts);
+            WidgetInfo::selected(Role::Button, true, is_selected, name)
         });
         if response.gained_focus() {
             state.camera.reveal(Rect::from_pos(middle));
@@ -69,6 +80,12 @@ pub fn paint_route(painter: &Painter, camera: &Camera, route: &[Pos2], color: Co
     let arrow = YuragiCanvas::ARROW * camera.zoom();
     let way = (*end - *before).normalized();
     let base = *end - way * arrow;
+
+    if camera.zoom() < YuragiCanvas::FAR {
+        // The round corners would not be seen.
+        painter.line(points, stroke);
+        return;
+    }
 
     let mut start = points[0];
     for turn in points.windows(3) {

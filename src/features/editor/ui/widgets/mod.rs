@@ -12,6 +12,7 @@ mod document_toast;
 mod editor_command;
 mod editor_names;
 mod editor_toolbar;
+mod in_view;
 mod inspector;
 mod liquid_shape;
 mod moving_shape;

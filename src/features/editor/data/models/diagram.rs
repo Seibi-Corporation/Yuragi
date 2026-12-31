@@ -1,24 +1,25 @@
-use std::collections::{BTreeSet, HashMap};
+use std::collections::{HashMap, HashSet};
+use std::sync::Arc;
 
 use egui::{Rect, Vec2};
 
-use super::{Background, Connector, ObjectId, Rule, Shape, ShapeKind};
+use super::{Background, Connector, ObjectId, Rule, Shape, ShapeKind, Shapes};
 use crate::core::theme::YuragiSwatch;
 
 /// Everything a person has drawn. The last shape is the one on top.
 #[derive(Debug, Clone, PartialEq, Default)]
 pub struct Diagram {
-    shapes: Vec<Shape>,
-    connectors: Vec<Connector>,
-    rules: Vec<Rule>,
+    shapes: Shapes,
+    connectors: Arc<Vec<Connector>>,
+    rules: Arc<Vec<Rule>>,
     last_id: u32,
     pub background: Background,
 }
 
 impl Diagram {
     #[must_use]
-    pub fn shapes(&self) -> &[Shape] {
-        &self.shapes
+    pub fn shapes(&self) -> &[Arc<Shape>] {
+        self.shapes.as_slice()
     }
 
     #[must_use]
@@ -28,11 +29,11 @@ impl Diagram {
 
     #[must_use]
     pub fn shape(&self, id: ObjectId) -> Option<&Shape> {
-        self.shapes.iter().find(|shape| shape.id == id)
+        self.shapes.get(id)
     }
 
     pub fn shape_mut(&mut self, id: ObjectId) -> Option<&mut Shape> {
-        self.shapes.iter_mut().find(|shape| shape.id == id)
+        self.shapes.get_mut(id)
     }
 
     #[must_use]
@@ -54,12 +55,13 @@ impl Diagram {
         rules: Vec<Rule>,
         background: Background,
     ) -> Option<Self> {
+        let places: HashSet<_> = shapes.iter().map(|one| one.id).collect();
         let ids = shapes.iter().map(|one| one.id);
         let ids = ids.chain(connectors.iter().map(|one| one.id));
         let ids: Vec<_> = ids.chain(rules.iter().map(|one| one.id)).collect();
-        let unique: BTreeSet<_> = ids.iter().collect();
+        let unique: HashSet<_> = ids.iter().collect();
         let last_id = ids.iter().map(|id| id.0).max().unwrap_or_default();
-        let is_shape = |id| shapes.iter().any(|shape| shape.id == id);
+        let is_shape = |id| places.contains(&id);
         let are_joined = connectors
             .iter()
             .all(|one| one.from != one.to && is_shape(one.from) && is_shape(one.to));
@@ -67,7 +69,13 @@ impl Diagram {
             .iter()
             .all(|rule| rule.then.is_right() && rule.objects().into_iter().all(is_shape));
         let fits = unique.len() == ids.len() && are_joined && have_objects && last_id < u32::MAX;
-        fits.then_some(Self { shapes, connectors, rules, last_id, background })
+        fits.then(|| Self {
+            shapes: shapes.into_iter().collect(),
+            connectors: Arc::new(connectors),
+            rules: Arc::new(rules),
+            last_id,
+            background,
+        })
     }
 
     /// The box around every shape, or `None` when there are none.
@@ -100,7 +108,7 @@ impl Diagram {
             return None;
         }
         let id = self.next_id();
-        self.connectors.push(Connector { id, from, to });
+        Arc::make_mut(&mut self.connectors).push(Connector { id, from, to });
         Some(id)
     }
 
@@ -117,26 +125,31 @@ impl Diagram {
     /// Adds a rule, with a number of its own.
     pub fn add_rule(&mut self, rule: &Rule) {
         let id = self.next_id();
-        self.rules.push(Rule { id, ..rule.clone() });
+        Arc::make_mut(&mut self.rules).push(Rule { id, ..rule.clone() });
     }
 
     /// Changes the rule with the same number.
     pub fn set_rule(&mut self, rule: &Rule) {
-        if let Some(kept) = self.rules.iter_mut().find(|kept| kept.id == rule.id) {
+        if let Some(kept) =
+            Arc::make_mut(&mut self.rules).iter_mut().find(|kept| kept.id == rule.id)
+        {
             kept.clone_from(rule);
         }
     }
 
     pub fn remove_rule(&mut self, id: ObjectId) {
-        self.rules.retain(|rule| rule.id != id);
+        Arc::make_mut(&mut self.rules).retain(|rule| rule.id != id);
     }
 
     /// Takes objects out, and the connectors and rules that would be left
     /// loose.
     pub fn remove(&mut self, ids: &[ObjectId]) {
+        let ids: HashSet<_> = ids.iter().copied().collect();
         self.shapes.retain(|shape| !ids.contains(&shape.id));
-        self.connectors.retain(|one| ![one.id, one.from, one.to].iter().any(|id| ids.contains(id)));
-        self.rules.retain(|rule| !rule.objects().iter().any(|id| ids.contains(id)));
+        Arc::make_mut(&mut self.connectors)
+            .retain(|one| ![one.id, one.from, one.to].iter().any(|id| ids.contains(id)));
+        Arc::make_mut(&mut self.rules)
+            .retain(|rule| !rule.objects().iter().any(|id| ids.contains(id)));
     }
 
     /// The shapes that move with this one, and itself.
@@ -161,8 +174,8 @@ impl Diagram {
     }
 
     fn set_group(&mut self, ids: &[ObjectId], group: Option<u32>) {
-        for shape in &mut self.shapes {
-            if ids.contains(&shape.id) {
+        for id in ids {
+            if let Some(shape) = self.shapes.get_mut(*id) {
                 shape.group = group;
             }
         }
@@ -180,7 +193,7 @@ impl Diagram {
     pub fn insert(&mut self, other: &Self, by: Vec2) -> Vec<ObjectId> {
         let last = self.shapes.iter().filter_map(|shape| shape.group).max().unwrap_or_default();
         let mut new_ids = HashMap::new();
-        for shape in &other.shapes {
+        for shape in other.shapes.iter() {
             let id = self.next_id();
             new_ids.insert(shape.id, id);
             self.shapes.push(Shape {
@@ -190,14 +203,17 @@ impl Diagram {
                 ..shape.clone()
             });
         }
-        for one in &other.connectors {
+        for one in other.connectors.iter() {
             if let (Some(from), Some(to)) = (new_ids.get(&one.from), new_ids.get(&one.to)) {
-                self.connect(*from, *to);
+                // They were right there, so they are right here.
+                let id = self.next_id();
+                let connector = Connector { id, from: *from, to: *to };
+                Arc::make_mut(&mut self.connectors).push(connector);
             }
         }
-        for rule in &other.rules {
+        for rule in other.rules.iter() {
             let id = self.next_id();
-            self.rules.extend(rule.moved(id, |id| new_ids.get(&id).copied()));
+            Arc::make_mut(&mut self.rules).extend(rule.moved(id, |id| new_ids.get(&id).copied()));
         }
         other.shapes.iter().filter_map(|shape| new_ids.get(&shape.id).copied()).collect()
     }
@@ -206,18 +222,21 @@ impl Diagram {
     #[must_use]
     pub fn only(&self, ids: &[ObjectId]) -> Self {
         let mut part = self.clone();
-        let rest: Vec<_> =
-            self.shapes.iter().map(|shape| shape.id).filter(|id| !ids.contains(id)).collect();
+        let ids: HashSet<_> = ids.iter().collect();
+        let all = self.shapes.iter().map(|shape| shape.id);
+        let rest: Vec<_> = all.filter(|id| !ids.contains(id)).collect();
         part.remove(&rest);
         part
     }
 
     pub fn bring_to_front(&mut self, ids: &[ObjectId]) {
+        let ids: HashSet<_> = ids.iter().collect();
         // The sort keeps the order among those that move, and among the rest.
         self.shapes.sort_by_key(|shape| ids.contains(&shape.id));
     }
 
     pub fn send_to_back(&mut self, ids: &[ObjectId]) {
+        let ids: HashSet<_> = ids.iter().collect();
         self.shapes.sort_by_key(|shape| !ids.contains(&shape.id));
     }
 

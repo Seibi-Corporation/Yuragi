@@ -1,5 +1,5 @@
 use egui::{
-    CursorIcon, EventFilter, Key, Modifiers, Response, Role, Sense, Ui, UiBuilder, WidgetInfo,
+    CursorIcon, EventFilter, Key, Modifiers, Rect, Response, Role, Sense, Ui, UiBuilder, WidgetInfo,
 };
 
 use super::super::super::data::models::{Diagram, ObjectId, Shape, ShapeKind};
@@ -9,6 +9,7 @@ use super::canvas::{navigate, object_id};
 use super::canvas_connectors::paint_route;
 use super::canvas_overlay::pattern;
 use super::editor_names::shape_name;
+use super::in_view::InView;
 use super::moving_shape::paint_moving;
 use super::part_painter::knob_radius;
 use crate::core::l10n::YuragiTexts;
@@ -22,6 +23,8 @@ pub struct PlayCanvas;
 enum Used {
     Pressed(ObjectId),
     Slid(ObjectId, f32),
+    /// The keyboard went to a part, that can be out of view.
+    Reached(Rect),
 }
 
 impl PlayCanvas {
@@ -38,11 +41,14 @@ impl PlayCanvas {
             let camera = state.camera;
             state.player().and_then(|player| draw(ui, texts, player, &camera, &state.stage))
         });
+        if let Some(Used::Reached(frame)) = used {
+            state.camera.reveal(frame);
+        }
         if let Some(player) = state.player_mut() {
             match used {
                 Some(Used::Pressed(id)) => player.press(id),
                 Some(Used::Slid(id, level)) => player.slide(id, level),
-                None => {}
+                Some(Used::Reached(_)) | None => {}
             }
         }
         state.follow_cues();
@@ -60,11 +66,14 @@ fn draw(
     let diagram = player.diagram();
     ui.painter().rect_filled(camera.view(), 0.0, colors.background);
     pattern(ui.painter(), camera, diagram.background.pattern, colors.grid);
-    connectors(ui, player, diagram, camera);
+    let area = InView::area(camera);
+    connectors(ui, player, diagram, camera, area);
     let mut used = None;
     let mut focused = None;
     for shape in diagram.shapes().iter().filter(|shape| !player.is_hidden(shape.id)) {
-        paint_moving(ui.painter(), shape, camera, stage, true);
+        if area.intersects(shape.frame) || !stage.is_empty() {
+            paint_moving(ui.painter(), shape, camera, stage, true);
+        }
         if player.is_usable(shape) {
             let response = part(ui, texts, shape, camera);
             used = used.or(answer(ui, &response, shape, camera));
@@ -85,12 +94,13 @@ fn draw(
 }
 
 /// A connector that carries a signal shows it.
-fn connectors(ui: &Ui, player: &Player, diagram: &Diagram, camera: &Camera) {
+fn connectors(ui: &Ui, player: &Player, diagram: &Diagram, camera: &Camera, area: Rect) {
     let colors = YuragiColors::of(ui.ctx());
     for one in diagram.connectors() {
         let ends = (diagram.shape(one.from), diagram.shape(one.to));
         let (Some(from), Some(to)) = ends else { continue };
-        if player.is_hidden(one.from) || player.is_hidden(one.to) {
+        let is_hidden = player.is_hidden(one.from) || player.is_hidden(one.to);
+        if is_hidden || !area.intersects(from.frame.union(to.frame)) {
             continue;
         }
         let color = if from.is_on() { colors.selection } else { colors.text };
@@ -117,6 +127,9 @@ fn part(ui: &Ui, texts: &YuragiTexts, shape: &Shape, camera: &Camera) -> Respons
 }
 
 fn answer(ui: &Ui, response: &Response, shape: &Shape, camera: &Camera) -> Option<Used> {
+    if response.gained_focus() {
+        return Some(Used::Reached(shape.frame));
+    }
     if shape.kind != ShapeKind::Slider {
         return response.clicked().then_some(Used::Pressed(shape.id));
     }

@@ -180,3 +180,22 @@ less deep than his: each object may change eight times, and then we all go home.
 
 **What I would improve.** A lamp joined to two switches listens to the last one
 that spoke. People will expect "and" and "or". They deserve parts for that.
+
+## 30 December 2026, night: about looking less
+
+Ten thousand shapes and the canvas took a third of a second for each frame. I
+thought I would need something clever: a grid in space, threads, loading by
+pieces. I measured first, and it was much simpler. The app was drawing what
+nobody was looking at, and to find each shape it asked all the others who they
+were. It stopped doing both, and it became 250 times faster.
+
+There was one trap. If what is out of view does not exist, whoever goes with the
+Tab key falls into a hole at the edge of the window. So the neighbors of the
+shape with the keyboard are always there, waiting, even when nobody sees them.
+Fast for the eyes must not mean broken for the hands.
+
+I like that attention works the same way. A mind does not hold the whole room;
+it holds what it looks at, and trusts that the rest will be there when it turns
+around. Philosophers have argued for centuries about the tree that falls with
+nobody to hear it. In Yuragi, at least, I can answer: it does not make a sound,
+but it keeps its place in the list.

@@ -21,7 +21,8 @@ pub fn show(ui: &Ui, state: &mut EditorState, panning: bool) {
     if panning || state.draft().is_some() || !state.stage.is_empty() {
         return;
     }
-    if let Some(shape) = state.single_shape().cloned() {
+    let single = state.single_shape().filter(|shape| !state.is_stretched(shape.id));
+    if let Some(shape) = single.cloned() {
         grips(ui, state, &shape);
     }
     if let Some(shape) = with_dots(ui, state) {
@@ -84,7 +85,7 @@ fn under_pointer<'a>(ui: &Ui, state: &'a EditorState) -> Option<&'a Shape> {
     let place = ui.input(|input| input.pointer.hover_pos())?;
     let reach = YuragiCanvas::DOT_DISTANCE + YuragiCanvas::HANDLE_HIT / 2.0;
     // The selected one wins, so its dots do not jump to a neighbor.
-    let shapes = state.diagram().shapes().iter().rev();
+    let shapes = state.diagram().shapes().iter().rev().map(AsRef::as_ref);
     let mut near = state.single_shape().into_iter().chain(shapes);
     near.find(|shape| state.camera.rect_to_screen(shape.frame).expand(reach).contains(place))
 }

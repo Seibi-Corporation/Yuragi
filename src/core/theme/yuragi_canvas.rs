@@ -42,6 +42,10 @@ impl YuragiCanvas {
     pub const TEXT_IN_POINTED: f32 = 0.5;
     /// Text is not drawn when it would be smaller than this.
     pub const TEXT_VISIBLE: f32 = 3.0;
+    /// Below this zoom, the small details are not drawn.
+    pub const FAR: f32 = 0.3;
+    /// How far out of the view an object is still drawn.
+    pub const BEYOND: f32 = 200.0;
 
     pub const CONNECTOR: f32 = 2.0;
     pub const CONNECTOR_CORNER: f32 = 8.0;

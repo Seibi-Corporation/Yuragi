@@ -5,5 +5,6 @@ mod app;
 mod core;
 mod features;
 mod helpers;
+mod performance;
 mod project;
 mod screenshots;

@@ -7,13 +7,15 @@
 | 3 | Save and open, background, full screen | Done |
 | 4 | Reusable widgets | Done |
 | 5 | Actions: when, if, then | Done |
-| 6 | Movement: animations, curves and morph | Next |
-| 7 | Blocks: the actions as pieces that snap together | |
+| 6 | Movement: animations, curves and morph. Large diagrams | Done |
+| 7 | Blocks: the actions as pieces that snap together | Next |
 | 8 | Library page, pictures, and files that carry everything | |
-| 9 | Timeline: animations with sound, live or as a video | |
-| 10 | UML, and diagrams from code | |
-| 11 | Pages, layers, exports and recording | |
-| 12 | Polish, installer, video | |
+| 9 | Editor of widgets: part by part, from an SVG, with movement | |
+| 10 | Computing: gates, buses, memory and signals that light the lines | |
+| 11 | Studio: a timeline with sound, live or as a video | |
+| 12 | UML, and diagrams from code | |
+| 13 | Pages, layers, exports and recording | |
+| 14 | Polish, installer, video | |
 
 ## Works today
 
@@ -27,6 +29,12 @@
   lamp and press Test: it turns on, with nothing to program.
 - Actions for the rest: when something happens, only if something is true, then
   another object turns, changes color, appears or disappears.
+- Movement: ten ways to come in, with their seconds and their curve. An editor
+  bends the curve with two handles, and keeps it with a name.
+- Actions that animate an object, or turn it into another one.
+- A shape that stretches like liquid, and copies that come out like a drop.
+- Large diagrams: only what is in view is drawn. With 10,000 shapes and 10,000
+  connectors, a frame went from 328 to 1.3 ms, and a file opens in 5 ms.
 - Your own widgets: select what you drew, save it with a name, and use it again
   in any diagram with a click. A removed one can come back.
 - Groups that move as one.
@@ -50,6 +58,8 @@
 | Any letter, or F2 | Write in the selected shape |
 | Ctrl + G, Ctrl + Shift + G | Group, ungroup |
 | Ctrl + L | Connect the selected shapes |
+| Hold Ctrl + A and drag | Stretch the shape like liquid |
+| Hold Ctrl + D and click | A copy that comes out of the shape |
 | Ctrl + D, C, X, V | Duplicate, copy, cut, paste |
 | Ctrl + ] and Ctrl + [ | Bring to front, send to back |
 | Ctrl + N, O, S | New, open, save. Ctrl + Shift + S saves in another file |
@@ -60,16 +70,7 @@
 | Alt while dragging | Ignore the guides |
 | Space and drag, or the wheel | Move around |
 
-## Plan of movement, blocks and library
-
-**Batch 6, movement**
-
-- On demand: hold Ctrl + A and drag to stretch like liquid, Ctrl + D and click
-  for an animated copy, and more, each in a file of its own.
-- An editor of curves with two handles, as in ease in and ease out, with a
-  preview, and curves that can be saved with a name.
-- Morph: a widget turns into another one.
-- Everything rests when the person asks for less motion.
+## Plan of blocks, library and studio
 
 **Batch 7, blocks**
 
@@ -87,7 +88,51 @@
 - `.yuragi` carries the drawing with its pictures, animations, curves and
   blocks. `.yuragilib` carries widgets, to share them.
 
-**Batch 9, timeline**
+**Batch 9, editor of widgets**
+
+- A table of its own to draw a widget part by part: shapes that are joined, cut
+  and grouped, and points and curves that are pulled.
+- An SVG comes in as parts, each one with its name.
+- Each part has its own movement, or all move together, with an order and a
+  small delay between them.
+- Pins on the edges, in or out, where the connectors arrive.
+- States, as off and on: a person draws each one, and Yuragi moves between them.
+- What a widget asks for when it is used, as its color, its words or its speed.
+
+**Batch 10, computing**
+
+What Logisim, Digital and CircuitVerse have, drawn again for Yuragi, and all of
+it works. A pin and a line light up when a signal goes through them; the value
+shows in words too, and not only in color.
+
+- Signals: a pulse while it is pressed, on until it is pressed again, a constant,
+  a clock, and waves: square, sine, triangle, saw and one drawn by hand.
+- Lines: one bit or a bus with its width, splitter, tunnel, pull up and pull
+  down, probe, power and ground. A floating line and a conflict are told apart.
+- Gates: NOT, buffer, AND, OR, NAND, NOR, XOR, XNOR, parity, with 2 to 32
+  inputs. Buffers with three states and with hysteresis, and a transceiver.
+- Choosers: multiplexer, demultiplexer, decoder, encoder, with priority.
+- Arithmetic: half and full adder, adder, subtractor, multiplier, divider,
+  comparator, shifter, negator, bit extender, and an ALU.
+- Memory: latch SR and D, flip-flops D, T, JK and SR, register, bank of
+  registers, shift register, counter, RAM, ROM, FIFO and stack.
+- Computer: CPU, cores, cache, control unit, program counter, decoder of
+  instructions, buses of data, address and control, DMA, interruptions, timer,
+  GPU, disk, SSD, network card, motherboard and ports.
+- Input and output: buttons, DIP switch, keyboard, LED, RGB, bar, 7 segments,
+  matrix of LED, screen of text, buzzer, UART, SPI and I2C.
+- Electric: transistor, transmission gate, relay, resistor, capacitor, diode.
+- Tools: truth table, diagram of times, one step at a time, speed of the clock,
+  and a circuit of a person used as a part in another.
+- The usual shapes of the gates and the rectangular ones, to choose.
+
+**Batch 11, studio**
+
+- How it is arranged: editors on the left; on the right the canvas, of 16:9 and
+  55 % of the width, with its controls below. Full screen leaves the canvas.
+- Three editors in tabs: rig, with the code; model, with the tools and what is
+  drawn; and assets, with the frames, the bar to drag, the wave and the tracks.
+- Paste knows if what comes is a drawing or code.
 
 - One animation, two uses: live, where it answers to the person who presents, or
   as a video, which plays on its own and is exported with its sound.
@@ -99,7 +144,7 @@
 - A curve for each property, as opacity, size, place, turn and color, with
   points and the editor of curves of batch 6.
 - A bar with two handles to look closer at a stretch, and a line for the moment.
-- A panel of code on the left, tied to the same pieces of batches 7 and 10.
+- A panel of code on the left, tied to the same pieces of batches 7 and 12.
 - Everything also with the keyboard: jump between points, move them by a frame.
 
 ## Plan of the advanced options
@@ -107,7 +152,7 @@
 What people use draw.io for beyond boxes and arrows, taken from its menus and
 written again from zero for Yuragi.
 
-**Batch 10, UML and code**
+**Batch 12, UML and code**
 
 - Shapes: class with attributes and methods, interface, actor, use case,
   package, note, lifeline, state, and database table.
@@ -118,7 +163,7 @@ written again from zero for Yuragi.
   (`CREATE TABLE`), CSV, and a plain list with indents. All of it works offline.
 - Automatic layouts: flow, tree, radial, organic and circle.
 
-**Batch 11, order and exports**
+**Batch 13, order and exports**
 
 - Pages, layers, groups and locks.
 - Align, distribute, find and replace, copy a style.
