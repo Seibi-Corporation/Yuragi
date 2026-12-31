@@ -187,13 +187,14 @@ impl Diagram {
         for shape in other.shapes.iter() {
             let id = self.next_id();
             new_ids.insert(shape.id, id);
-            self.shapes.push(Shape {
+            let mut copy = Shape {
                 id,
-                frame: shape.frame.translate(by),
                 group: shape.group.map(|group| group + last),
                 entrance: shape.entrance.map(|entrance| entrance.renumbered(new_own)),
                 ..shape.clone()
-            });
+            };
+            copy.translate(by);
+            self.shapes.push(copy);
         }
         for one in other.connectors.iter() {
             if let (Some(from), Some(to)) = (new_ids.get(&one.from), new_ids.get(&one.to)) {

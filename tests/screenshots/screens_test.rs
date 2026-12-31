@@ -190,3 +190,8 @@ fn editor_points() {
 fn editor_drawings() {
     every_scene("editor_drawings", Scene::open_drawings);
 }
+
+#[test]
+fn workshop() {
+    every_scene("workshop", Scene::open_workshop);
+}

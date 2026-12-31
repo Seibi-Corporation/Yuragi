@@ -34,6 +34,18 @@ impl Player {
                 self.morph(target, into, seconds, curve);
                 Vec::new()
             }
+            Effect::GoTo { state, seconds, curve } => {
+                let group = self.diagram.group_of(target);
+                let was: Vec<_> =
+                    group.iter().filter_map(|id| self.diagram.shape(*id).cloned()).collect();
+                self.diagram.show_state(&group, state);
+                for was in was {
+                    if self.diagram.shape(was.id).is_some_and(|now| *now != was) {
+                        self.cues.push(Cue::Morph { was, seconds, curve });
+                    }
+                }
+                Vec::new()
+            }
             Effect::Show => {
                 self.hidden.remove(&target);
                 Vec::new()

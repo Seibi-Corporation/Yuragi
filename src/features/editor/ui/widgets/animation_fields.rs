@@ -5,6 +5,7 @@ use super::super::super::data::models::{
 };
 use super::super::state::{CurveTarget, EditorState, LibraryState};
 use super::editor_names::{preset_curves, recipe_name};
+use super::widget_fields::WidgetFields;
 use crate::core::l10n::YuragiTexts;
 use crate::core::motion::YuragiCurve;
 use crate::core::theme::{YuragiIcons, YuragiMotion, YuragiTypography};
@@ -55,6 +56,7 @@ impl AnimationFields {
         }
         if let Some(animation) = &mut entrance {
             Self::seconds(ui, texts, &mut animation.seconds);
+            WidgetFields::delay(ui, texts, animation);
             if Self::curve(ui, texts, library.curves(), &mut animation.curve) {
                 state.edit_curve(target, animation.curve);
             }

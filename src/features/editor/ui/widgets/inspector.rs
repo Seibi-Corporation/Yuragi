@@ -5,6 +5,7 @@ use super::super::state::{EditorState, LibraryState};
 use super::animation_fields::AnimationFields;
 use super::editor_names::{figure_name, kind_name, swatch_name};
 use super::figure_fields::FigureFields;
+use super::widget_fields::WidgetFields;
 use crate::core::l10n::YuragiTexts;
 use crate::core::theme::{
     YuragiCanvas, YuragiColors, YuragiSpacing, YuragiSwatch, YuragiTheme, YuragiTypography,
@@ -44,6 +45,7 @@ impl Inspector {
                 ui.add_space(YuragiSpacing::GAP_12);
             }
             if state.selected_shapes().next().is_some() {
+                WidgetFields::asked(ui, texts, state);
                 // A photo alone has nothing to paint.
                 if state.selected_shapes().any(|shape| shape.kind != ShapeKind::Picture) {
                     swatches(ui, texts, state);
@@ -51,9 +53,15 @@ impl Inspector {
                 FigureFields::combine(ui, texts, state);
                 groups(ui, texts, state);
                 ui.add_space(YuragiSpacing::GAP_12);
+                WidgetFields::states(ui, texts, state);
+                ui.add_space(YuragiSpacing::GAP_16);
+                WidgetFields::parade(ui, texts, state, library);
+                ui.add_space(YuragiSpacing::GAP_12);
                 widget(ui, texts, state, library);
             }
             if let Some(shape) = &single {
+                ui.add_space(YuragiSpacing::GAP_16);
+                WidgetFields::part(ui, texts, state, shape);
                 ui.add_space(YuragiSpacing::GAP_16);
                 AnimationFields::entrance(ui, texts, state, library, shape);
                 ui.add_space(YuragiSpacing::GAP_16);

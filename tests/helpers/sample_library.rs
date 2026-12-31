@@ -103,7 +103,18 @@ impl Scene {
         (harness, widgets)
     }
 
-    /// The table of the first widget, which works.
+    /// The first widget, ready to be drawn again.
+    pub fn open_workshop(self) -> AppHarness {
+        let mut harness = self.open_detail();
+        harness.get_by_label(self.language.texts().library_edit).focus();
+        harness.run_steps(3);
+        harness.key_press(Key::Enter);
+        harness.run();
+        assert_eq!(harness.state().screen(), yuragi::app::AppScreen::Workshop);
+        harness
+    }
+
+    /// The card of the first widget, which works.
     pub fn open_detail(self) -> AppHarness {
         let mut harness = self.open_library();
         open_card(&mut harness, "Tablero");

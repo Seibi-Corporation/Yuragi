@@ -137,5 +137,39 @@
         "type": "String"
       }
     }
+  },
+  "libraryNew": "New widget",
+  "@libraryNew": {
+    "description": "Button, and the name of a new widget"
+  },
+  "libraryEdit": "Edit parts",
+  "@libraryEdit": {
+    "description": "Opens the table where a widget is drawn"
+  },
+  "libraryEditing": "Editing: {name}",
+  "@libraryEditing": {
+    "description": "Over the table of a widget",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "librarySave": "Save widget",
+  "@librarySave": {
+    "description": "Button that keeps the changes"
+  },
+  "libraryQuestion": "Keep the changes of the widget?",
+  "@libraryQuestion": {
+    "description": "Question before leaving the table"
+  },
+  "libraryQuestionMessage": "If you leave without saving, “{name}” stays as it was.",
+  "@libraryQuestionMessage": {
+    "description": "Under the question",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
   }
 }

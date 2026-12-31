@@ -7,6 +7,18 @@ use super::{EditorState, LibraryState};
 use crate::core::motion::Glide;
 use crate::core::theme::YuragiMotion;
 
+/// What the person asked for. The app decides where it leads.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum LibraryAction {
+    Leave,
+    /// The number of a widget to put in the diagram.
+    Use(usize),
+    /// The number of one to draw again.
+    Edit(usize),
+    /// A new one, from nothing.
+    New,
+}
+
 /// What is seen of the library: the search, the group, and the widget that is
 /// open.
 #[derive(Debug, Default)]

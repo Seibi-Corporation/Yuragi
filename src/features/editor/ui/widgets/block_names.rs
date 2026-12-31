@@ -17,6 +17,8 @@ pub struct BlockObject {
     pub id: ObjectId,
     pub name: String,
     pub is_part: bool,
+    /// The ones of its widget, with their names.
+    pub states: Vec<(u32, String)>,
 }
 
 impl BlockLists<'_> {
@@ -29,6 +31,16 @@ impl BlockLists<'_> {
     #[must_use]
     pub fn is_part(&self, id: ObjectId) -> bool {
         self.objects.iter().any(|object| object.id == id && object.is_part)
+    }
+
+    /// The states of an object, without the ones that are alone.
+    #[must_use]
+    pub fn states(&self, id: ObjectId) -> &[(u32, String)] {
+        let object = self.objects.iter().find(|object| object.id == id);
+        object
+            .map(|object| object.states.as_slice())
+            .filter(|all| all.len() > 1)
+            .unwrap_or_default()
     }
 
     /// What a piece does and to whom, in few words.
@@ -64,6 +76,7 @@ pub const fn effect_name(effect: Effect, texts: &YuragiTexts) -> &'static str {
         Effect::Hide => texts.blocks_hide,
         Effect::Animate(_) => texts.blocks_animate,
         Effect::Morph { .. } => texts.blocks_morph,
+        Effect::GoTo { .. } => texts.blocks_go_to,
     }
 }
 
@@ -98,7 +111,10 @@ pub const fn block_swatch(kind: &BlockKind) -> YuragiSwatch {
         BlockKind::Do { effect: Effect::Paint(_) | Effect::Show | Effect::Hide, .. } => {
             YuragiSwatch::Crimson
         }
-        BlockKind::Do { effect: Effect::Animate(_) | Effect::Morph { .. }, .. }
+        BlockKind::Do {
+            effect: Effect::Animate(_) | Effect::Morph { .. } | Effect::GoTo { .. },
+            ..
+        }
         | BlockKind::Move { .. } => YuragiSwatch::Vermilion,
         BlockKind::Do { .. } => YuragiSwatch::Green,
         _ => YuragiSwatch::Blue,

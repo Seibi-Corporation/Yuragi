@@ -1,5 +1,6 @@
 use egui::{Context, Rect, Sense, Stroke, StrokeKind, Ui, UiBuilder, vec2};
 
+use super::super::state::LibraryAction;
 use super::super::state::{LibraryPage, LibraryState};
 use super::PlayCanvas;
 use crate::core::l10n::YuragiTexts;
@@ -18,19 +19,20 @@ pub struct LibraryDetail;
 #[derive(Clone, Copy, PartialEq, Eq)]
 enum Answer {
     Use,
+    Edit,
     Replay,
     Remove,
     Close,
 }
 
 impl LibraryDetail {
-    /// The number of the widget to use in the diagram.
+    /// The widget to use in the diagram, or to draw again.
     pub fn show(
         ctx: &Context,
         texts: &YuragiTexts,
         page: &mut LibraryPage,
         library: &mut LibraryState,
-    ) -> Option<usize> {
+    ) -> Option<LibraryAction> {
         let index = page.opened()?.index;
         let is_alive = library.widgets().get(index).is_some_and(|widget| widget.is_alive());
         let groups = library.groups();
@@ -39,7 +41,8 @@ impl LibraryDetail {
         let (answer, left) =
             YuragiModal::show(ctx, width, table, |ui| answers(ui, texts, is_alive));
         match answer.or_else(|| left.then_some(Answer::Close))? {
-            Answer::Use => return page.close(library),
+            Answer::Use => return page.close(library).map(LibraryAction::Use),
+            Answer::Edit => return page.close(library).map(LibraryAction::Edit),
             Answer::Replay => {
                 if let Some(open) = page.opened_mut() {
                     open.preview.start_test();
@@ -99,7 +102,8 @@ fn answers(ui: &mut Ui, texts: &YuragiTexts, is_alive: bool) -> Option<Answer> {
     let mut answer = None;
     for (label, variant, value) in [
         (texts.library_use, YuragiButtonVariant::Primary, Answer::Use),
-        (texts.library_replay, YuragiButtonVariant::Secondary, Answer::Replay),
+        (texts.library_edit, YuragiButtonVariant::Secondary, Answer::Edit),
+        (texts.library_replay, YuragiButtonVariant::Text, Answer::Replay),
         (texts.library_remove, YuragiButtonVariant::Text, Answer::Remove),
         (texts.common_close, YuragiButtonVariant::Text, Answer::Close),
     ] {

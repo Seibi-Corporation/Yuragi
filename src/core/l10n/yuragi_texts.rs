@@ -89,6 +89,8 @@ pub struct YuragiTexts {
     blocks_add_template: &'static str,
     /// Before the object it turns into
     pub blocks_into: &'static str,
+    /// A piece: a widget goes to another of its states
+    pub blocks_go_to: &'static str,
     /// Goes back to the start screen
     pub editor_home: &'static str,
     /// Takes back the last change
@@ -233,7 +235,7 @@ pub struct YuragiTexts {
     editor_widget_remove_template: &'static str,
     /// After removing a widget
     editor_widget_removed_template: &'static str,
-    /// Title of the shapes that answer
+    /// Title of the list of the parts of a widget
     pub editor_parts: &'static str,
     /// A part: turns on and off
     pub editor_switch: &'static str,
@@ -413,6 +415,58 @@ pub struct YuragiTexts {
     pub editor_combine_share: &'static str,
     /// All except the intersection
     pub editor_combine_except: &'static str,
+    /// Field of a shape
+    pub editor_part_name: &'static str,
+    /// Whether who uses a widget is asked for this part
+    pub editor_asks: &'static str,
+    /// The widget does not ask for this part
+    pub editor_asks_no: &'static str,
+    /// The widget asks for this part
+    pub editor_asks_yes: &'static str,
+    /// Fields that a widget asks for
+    pub editor_asked: &'static str,
+    /// Field of a widget
+    editor_asked_words_template: &'static str,
+    /// Field of a widget
+    editor_asked_color_template: &'static str,
+    /// How a widget is at each moment, as on and off
+    pub editor_states: &'static str,
+    /// The first state of a widget
+    pub editor_state_first: &'static str,
+    /// What the states are for
+    pub editor_states_hint: &'static str,
+    /// How to use the states
+    pub editor_states_use: &'static str,
+    /// Field of a state
+    pub editor_state_name: &'static str,
+    /// Button that adds a state
+    pub editor_state_add: &'static str,
+    /// Name of a new state
+    editor_state_new_template: &'static str,
+    /// Button that takes a state out
+    pub editor_state_remove: &'static str,
+    /// Title: the parts come in one after another
+    pub editor_parade: &'static str,
+    /// Field
+    pub editor_parade_gap: &'static str,
+    /// Button that sets the entrance of all the parts
+    pub editor_parade_apply: &'static str,
+    /// Who goes first
+    pub editor_order: &'static str,
+    /// Who goes first
+    pub editor_order_drawn: &'static str,
+    /// Who goes first
+    pub editor_order_backwards: &'static str,
+    /// Who goes first
+    pub editor_order_right: &'static str,
+    /// Who goes first
+    pub editor_order_down: &'static str,
+    /// How long an entrance waits
+    pub editor_delay: &'static str,
+    /// Under the title of the parts
+    pub editor_parts_hint: &'static str,
+    /// The widget has no parts yet
+    pub editor_parts_empty: &'static str,
     /// The disk refused to write
     pub error_storage: &'static str,
     /// The file cannot be understood
@@ -507,6 +561,18 @@ pub struct YuragiTexts {
     pub library_brought_nothing: &'static str,
     /// Notice after writing a shared file
     library_shared_template: &'static str,
+    /// Button, and the name of a new widget
+    pub library_new: &'static str,
+    /// Opens the table where a widget is drawn
+    pub library_edit: &'static str,
+    /// Over the table of a widget
+    library_editing_template: &'static str,
+    /// Button that keeps the changes
+    pub library_save: &'static str,
+    /// Question before leaving the table
+    pub library_question: &'static str,
+    /// Under the question
+    library_question_message_template: &'static str,
     /// Word of the language of animations. One word, no spaces
     pub motion_width: &'static str,
     /// Word of the language of animations. One word, no spaces
@@ -750,6 +816,7 @@ impl YuragiTexts {
         blocks_morph: "turn",
         blocks_add_template: "Add “{piece}”",
         blocks_into: "into",
+        blocks_go_to: "go to state of",
         editor_home: "Home",
         editor_undo: "Undo",
         editor_redo: "Redo",
@@ -822,7 +889,7 @@ impl YuragiTexts {
         editor_widget_saved_template: "\"{name}\" is now in your widgets.",
         editor_widget_remove_template: "Remove {name}",
         editor_widget_removed_template: "You removed \"{name}\" from your widgets.",
-        editor_parts: "Interactive",
+        editor_parts: "Parts",
         editor_switch: "Switch",
         editor_button: "Button",
         editor_slider: "Slider",
@@ -912,6 +979,32 @@ impl YuragiTexts {
         editor_combine_cut: "Cut the first with the others",
         editor_combine_share: "Keep only what they share",
         editor_combine_except: "Take out what they share",
+        editor_part_name: "Name of this part",
+        editor_asks: "When the widget is used",
+        editor_asks_no: "stays the same",
+        editor_asks_yes: "ask words and color",
+        editor_asked: "This widget asks for",
+        editor_asked_words_template: "Words of {name}",
+        editor_asked_color_template: "Color of {name}",
+        editor_states: "States",
+        editor_state_first: "normal",
+        editor_states_hint: "Add one to draw how it looks at another moment, as on or off.",
+        editor_states_use: "What you change is of this state. The blocks go from one to another.",
+        editor_state_name: "Name of the state",
+        editor_state_add: "State",
+        editor_state_new_template: "state {number}",
+        editor_state_remove: "Remove",
+        editor_parade: "Come in one by one",
+        editor_parade_gap: "Seconds between them",
+        editor_parade_apply: "Give it to all",
+        editor_order: "Order",
+        editor_order_drawn: "as drawn",
+        editor_order_backwards: "backwards",
+        editor_order_right: "left to right",
+        editor_order_down: "top to bottom",
+        editor_delay: "Wait before (s)",
+        editor_parts_hint: "From the top to the bottom. Choose one to change it.",
+        editor_parts_empty: "Draw something, or drop an SVG here.",
         error_storage: "It could not be saved on this computer. What you see stays here until you close Yuragi.",
         error_unreadable: "This file is not from Yuragi, or it is damaged.",
         error_too_new: "This file was made with a newer Yuragi. Update the app to open it.",
@@ -959,6 +1052,12 @@ impl YuragiTexts {
         library_brought_template: "Widgets added: {count}",
         library_brought_nothing: "You already had everything in that file.",
         library_shared_template: "Widgets shared: {count}. Send the file to whoever you want.",
+        library_new: "New widget",
+        library_edit: "Edit parts",
+        library_editing_template: "Editing: {name}",
+        library_save: "Save widget",
+        library_question: "Keep the changes of the widget?",
+        library_question_message_template: "If you leave without saving, “{name}” stays as it was.",
         motion_width: "width",
         motion_height: "height",
         motion_size: "size",
@@ -1103,6 +1202,7 @@ impl YuragiTexts {
         blocks_morph: "transformar",
         blocks_add_template: "Agregar «{piece}»",
         blocks_into: "en",
+        blocks_go_to: "cambiar de estado",
         editor_home: "Inicio",
         editor_undo: "Deshacer",
         editor_redo: "Rehacer",
@@ -1175,7 +1275,7 @@ impl YuragiTexts {
         editor_widget_saved_template: "«{name}» ya está en tus widgets.",
         editor_widget_remove_template: "Quitar {name}",
         editor_widget_removed_template: "Quitaste «{name}» de tus widgets.",
-        editor_parts: "Interactivos",
+        editor_parts: "Partes",
         editor_switch: "Interruptor",
         editor_button: "Botón",
         editor_slider: "Deslizador",
@@ -1265,6 +1365,32 @@ impl YuragiTexts {
         editor_combine_cut: "Recortar la primera con las demás",
         editor_combine_share: "Dejar solo lo que comparten",
         editor_combine_except: "Quitar lo que comparten",
+        editor_part_name: "Nombre de esta parte",
+        editor_asks: "Al usar el widget",
+        editor_asks_no: "se queda igual",
+        editor_asks_yes: "preguntar palabras y color",
+        editor_asked: "Este widget te pregunta",
+        editor_asked_words_template: "Palabras de {name}",
+        editor_asked_color_template: "Color de {name}",
+        editor_states: "Estados",
+        editor_state_first: "normal",
+        editor_states_hint: "Agrega uno para dibujar cómo se ve en otro momento, como encendido o apagado.",
+        editor_states_use: "Lo que cambies es de este estado. Los bloques pasan de uno a otro.",
+        editor_state_name: "Nombre del estado",
+        editor_state_add: "Estado",
+        editor_state_new_template: "estado {number}",
+        editor_state_remove: "Quitar estado",
+        editor_parade: "Entrar en orden",
+        editor_parade_gap: "Segundos entre una y otra",
+        editor_parade_apply: "Aplicar a todas",
+        editor_order: "Orden",
+        editor_order_drawn: "como se dibujaron",
+        editor_order_backwards: "al revés",
+        editor_order_right: "de izquierda a derecha",
+        editor_order_down: "de arriba abajo",
+        editor_delay: "Espera antes (s)",
+        editor_parts_hint: "De la de arriba a la de abajo. Elige una para cambiarla.",
+        editor_parts_empty: "Dibuja algo o suelta aquí un SVG.",
         error_storage: "No se pudo guardar en esta computadora. Lo que ves sigue aquí hasta que cierres Yuragi.",
         error_unreadable: "Este archivo no es de Yuragi o está dañado.",
         error_too_new: "Este archivo se hizo con una versión más nueva de Yuragi. Actualiza la app para abrirlo.",
@@ -1312,6 +1438,12 @@ impl YuragiTexts {
         library_brought_template: "Widgets agregados: {count}",
         library_brought_nothing: "Ya tenías todo lo de ese archivo.",
         library_shared_template: "Widgets compartidos: {count}. Mándale el archivo a quien quieras.",
+        library_new: "Widget nuevo",
+        library_edit: "Editar partes",
+        library_editing_template: "Editando: {name}",
+        library_save: "Guardar widget",
+        library_question: "¿Guardar los cambios del widget?",
+        library_question_message_template: "Si sales sin guardar, «{name}» se queda como estaba.",
         motion_width: "ancho",
         motion_height: "alto",
         motion_size: "tamaño",
@@ -1502,6 +1634,24 @@ impl YuragiTexts {
         self.editor_point_template.replace("{number}", number)
     }
 
+    /// Field of a widget
+    #[must_use]
+    pub fn editor_asked_words(&self, name: &str) -> String {
+        self.editor_asked_words_template.replace("{name}", name)
+    }
+
+    /// Field of a widget
+    #[must_use]
+    pub fn editor_asked_color(&self, name: &str) -> String {
+        self.editor_asked_color_template.replace("{name}", name)
+    }
+
+    /// Name of a new state
+    #[must_use]
+    pub fn editor_state_new(&self, number: &str) -> String {
+        self.editor_state_new_template.replace("{number}", number)
+    }
+
     /// DEV ONLY: names the button that was pressed
     #[must_use]
     pub fn gallery_last_pressed(&self, name: &str) -> String {
@@ -1548,6 +1698,18 @@ impl YuragiTexts {
     #[must_use]
     pub fn library_shared(&self, count: &str) -> String {
         self.library_shared_template.replace("{count}", count)
+    }
+
+    /// Over the table of a widget
+    #[must_use]
+    pub fn library_editing(&self, name: &str) -> String {
+        self.library_editing_template.replace("{name}", name)
+    }
+
+    /// Under the question
+    #[must_use]
+    pub fn library_question_message(&self, name: &str) -> String {
+        self.library_question_message_template.replace("{name}", name)
     }
 
     /// A mistake

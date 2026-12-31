@@ -1,20 +1,18 @@
 use std::path::PathBuf;
 
-use egui::{CentralPanel, Context, Frame, Panel, Stroke, Ui, ViewportCommand};
+use egui::{Context, Ui, ViewportCommand};
 
 use super::super::super::data::services::PictureSource;
 use super::super::state::{
-    DocumentAction, DocumentState, EditorState, Habits, LibraryPage, LibraryState, Wanted,
+    DocumentAction, DocumentState, EditorState, LibraryAction, LibraryPage, LibraryState, Wanted,
+    Workshop,
 };
-use super::super::widgets::{
-    AnimationEditor, BackgroundPanel, BlocksPanel, Canvas, CurveEditor, DocumentKeys,
-    DocumentToast, DropHint, EditorToolbar, Inspector, PlayBar, PlayCanvas, SaveQuestion,
-    ShapesPanel, Shortcuts, StatusBar,
-};
-use super::library_screen::{LibraryAction, LibraryScreen};
+use super::super::widgets::{DocumentKeys, DocumentToast, EditorToolbar, SaveQuestion, StatusBar};
+use super::editor_panels::{EditorPanels, Side};
+use super::library_screen::LibraryScreen;
+use super::workshop_screen::WorkshopScreen;
 use crate::core::l10n::YuragiTexts;
 use crate::core::shortcuts::{YuragiAction, YuragiKeys};
-use crate::core::theme::{YuragiBorders, YuragiColors, YuragiSizes, YuragiSpacing};
 
 /// What the person asked for. The app decides where it leads.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -30,6 +28,8 @@ pub struct EditorScreen {
     library: LibraryState,
     shows_background: bool,
     page: LibraryPage,
+    /// The widget that is being drawn.
+    workshop: Option<Workshop>,
 }
 
 impl EditorScreen {
@@ -41,6 +41,7 @@ impl EditorScreen {
             library,
             shows_background: false,
             page: LibraryPage::default(),
+            workshop: None,
         }
     }
 
@@ -78,15 +79,22 @@ impl EditorScreen {
     }
 
     pub fn request(&mut self, ctx: &Context, action: DocumentAction) {
+        // First the widget that would be lost.
+        if let Some(workshop) = self.workshop.as_mut().filter(|workshop| workshop.is_changed()) {
+            workshop.asks = true;
+            return;
+        }
+        self.workshop = None;
         self.document.request(ctx, &mut self.state, action);
     }
 
     /// Photos dropped on the window. They land under the pointer.
     pub fn drop_picture(&mut self, ctx: &Context, path: PathBuf) {
-        let camera = &self.state.camera;
+        let canvas = self.canvas();
+        let camera = &canvas.camera;
         let place = ctx.pointer_latest_pos().filter(|place| camera.view().contains(*place));
         let place = place.map(|place| camera.to_diagram(place));
-        self.state.arrivals.bring(ctx, PictureSource::File(path), place);
+        canvas.arrivals.bring(ctx, PictureSource::File(path), place);
     }
 
     /// The page of the widgets, in the place of the canvas. A widget that is
@@ -104,6 +112,11 @@ impl EditorScreen {
         {
             state.use_widget(&widget.content);
         }
+        match action {
+            Some(LibraryAction::Edit(index)) => self.workshop = Workshop::open(library, index),
+            Some(LibraryAction::New) => self.workshop = Some(Workshop::new(texts.library_new)),
+            _ => {}
+        }
         action
     }
 
@@ -112,7 +125,7 @@ impl EditorScreen {
         let found = self.document.update(ctx, &mut self.state, texts.editor_untitled);
         match found {
             Some((Wanted::Picture, path)) => {
-                self.state.arrivals.bring(ctx, PictureSource::File(path), None);
+                self.canvas().arrivals.bring(ctx, PictureSource::File(path), None);
             }
             Some((Wanted::BringWidgets, path)) => self.library.bring(&path),
             Some((Wanted::ShareWidgets, path)) => {
@@ -121,10 +134,10 @@ impl EditorScreen {
             }
             None => {}
         }
-        if let Some(failure) = self.state.receive_pictures() {
+        if let Some(failure) = self.canvas().receive_pictures() {
             self.document.fail(failure);
         }
-        if self.state.arrivals.take_wish() {
+        if self.canvas().arrivals.take_wish() {
             self.document.ask(ctx, Wanted::Picture, "");
         }
         if self.document.question().is_some()
@@ -145,89 +158,61 @@ impl EditorScreen {
         settings: impl FnOnce(&mut Ui),
     ) -> Option<EditorAction> {
         let Self { state, document, library, shows_background, .. } = self;
-        if !state.stage.habits.is_of(library.gestures(), library.animations()) {
-            state.stage.habits = Habits::of(library.gestures(), library.animations());
-        }
-        let colors = YuragiColors::of(ui.ctx());
-        let panel = Frame::new()
-            .fill(colors.surface)
-            .stroke(Stroke::new(YuragiBorders::THIN, colors.divider))
-            .inner_margin(YuragiSpacing::GAP_8);
+        let panels = EditorPanels::new(ui.ctx(), state, library);
         if state.player().is_some() {
-            Panel::top("editor_play_bar")
-                .show_separator_line(false)
-                .frame(panel)
-                .show(ui, |ui| PlayBar::show(ui, texts, state));
-            CentralPanel::no_frame().show(ui, |ui| PlayCanvas::show(ui, texts, state));
+            panels.play(ui, texts, state);
             return None;
         }
-        let leaves = Panel::top("editor_toolbar")
-            .show_separator_line(false)
-            .frame(panel)
-            .show(ui, |ui| {
-                EditorToolbar::show(ui, texts, state, document, shows_background, settings)
-            })
-            .inner;
-        Panel::bottom("editor_status")
-            .show_separator_line(false)
-            .frame(panel)
-            .show(ui, |ui| StatusBar::show(ui, texts, state, document));
-        let wants_library = Panel::left("editor_shapes")
-            .exact_size(YuragiSizes::SHAPES_PANEL)
-            .resizable(false)
-            .show_separator_line(false)
-            .frame(panel)
-            .show(ui, |ui| ShapesPanel::show(ui, texts, state, library))
-            .inner;
-        // Only when it has something to say: the canvas keeps its corner, so
-        // nothing on it moves when the panel comes and goes.
-        let shows_selection = !state.selection().is_empty();
-        if state.blocks().is_open {
-            let most = ui.ctx().content_rect().width() * YuragiSizes::BLOCKS_MOST;
-            Panel::right("editor_blocks")
-                .exact_size(YuragiSizes::BLOCKS.min(most))
-                .resizable(false)
-                .show_separator_line(false)
-                .frame(panel)
-                .show(ui, |ui| BlocksPanel::show(ui, texts, state, library));
-        } else if shows_selection || *shows_background {
-            Panel::right("editor_inspector")
-                .exact_size(YuragiSizes::INSPECTOR)
-                .resizable(false)
-                .show_separator_line(false)
-                .frame(panel.inner_margin(YuragiSpacing::GAP_12))
-                .show(ui, |ui| {
-                    if shows_selection {
-                        Inspector::show(ui, texts, state, library);
-                    } else {
-                        BackgroundPanel::show(ui, texts, state);
-                    }
-                });
-        }
-        CentralPanel::default()
-            .frame(Frame::new().fill(colors.background))
-            .show(ui, |ui| Canvas::show(ui, texts, state));
-        if ui.input(|input| !input.raw.hovered_files.is_empty()) {
-            DropHint::show(ui, texts, state.camera.view());
-        }
+        let leaves = panels.top(ui, |ui| {
+            EditorToolbar::show(ui, texts, state, document, shows_background, settings)
+        });
+        panels.bottom(ui, |ui| StatusBar::show(ui, texts, state, document));
+        let side = if *shows_background { Side::Background } else { Side::Nothing };
+        let wants_library = panels.show(ui, texts, state, library, side);
         DocumentToast::show(ui.ctx(), texts, document, library, state.camera.view());
-        CurveEditor::show(ui.ctx(), texts, state, library);
-        AnimationEditor::show(ui.ctx(), texts, state, library);
         // A window over everything keeps the keys for itself.
         if ui.memory(egui::Memory::top_modal_layer).is_none() {
-            if YuragiKeys::pressed(ui, YuragiAction::Animations) {
-                state.edit_animation(None, texts);
-            }
-            if YuragiKeys::pressed(ui, YuragiAction::Blocks) {
-                state.toggle_blocks();
-            }
             if YuragiKeys::pressed(ui, YuragiAction::Library) {
                 return Some(EditorAction::OpenLibrary);
             }
             DocumentKeys::answer(ui, state, document);
-            Shortcuts::answer(ui, state);
+            EditorPanels::keys(ui, texts, state);
         }
         let opens = wants_library.then_some(EditorAction::OpenLibrary);
         leaves.then_some(EditorAction::Leave).or(opens)
+    }
+
+    /// The table of a widget. Says when the person is done with it.
+    pub fn show_workshop(&mut self, ui: &mut Ui, texts: &YuragiTexts) -> bool {
+        let Self { workshop, document, library, page, .. } = self;
+        let Some(open) = workshop else { return true };
+        let is_done = WorkshopScreen::show(ui, texts, open, library, document);
+        if is_done.is_some() {
+            *workshop = None;
+        }
+        // A new one opens its card, to give it a name and a group.
+        if let Some(Some(index)) = is_done
+            && let Some(widget) = library.widgets().get(index)
+        {
+            page.open(index, widget);
+        }
+        is_done.is_some()
+    }
+
+    #[must_use]
+    pub const fn workshop(&self) -> Option<&Workshop> {
+        self.workshop.as_ref()
+    }
+
+    pub const fn workshop_mut(&mut self) -> Option<&mut Workshop> {
+        self.workshop.as_mut()
+    }
+
+    /// The canvas that is in use: the one of the widget, or the diagram.
+    const fn canvas(&mut self) -> &mut EditorState {
+        match &mut self.workshop {
+            Some(workshop) => &mut workshop.state,
+            None => &mut self.state,
+        }
     }
 }

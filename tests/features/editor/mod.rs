@@ -32,4 +32,6 @@ mod recipes_test;
 mod rules_test;
 mod script_test;
 mod snapping_test;
+mod states_test;
 mod widgets_test;
+mod workshop_test;

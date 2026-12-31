@@ -176,6 +176,9 @@ impl EditorState {
         if let Some(Gesture::Stretch { frames, .. }) = &gesture {
             self.finish_stretch(frames);
         }
+        if let Some(before) = &self.before_gesture {
+            self.diagram.carry_states(before);
+        }
         if let Some(before) = self.before_gesture.take()
             && before != self.diagram
         {

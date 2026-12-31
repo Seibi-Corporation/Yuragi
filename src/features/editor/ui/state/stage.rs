@@ -201,7 +201,8 @@ impl Stage {
             .acts
             .iter()
             .filter(|(_, (act, started))| {
-                started.is_some_and(|started| now - started >= f64::from(act.seconds()))
+                let whole = f64::from(act.delay() + act.seconds());
+                started.is_some_and(|started| now - started >= whole)
             })
             .map(|(id, (act, _))| (*id, act.pose(1.0)))
             .collect();
@@ -248,7 +249,7 @@ impl Stage {
             let carried = self.carried.as_ref()?;
             return carried.ids.contains(&id).then_some(Moment::Soft(carried.body));
         };
-        let time = self.now - started.unwrap_or(self.now);
+        let time = self.now - started.unwrap_or(self.now) - f64::from(act.delay());
         let time = (time / f64::from(act.seconds())).clamp(0.0, 1.0);
         let time = part(time);
         Some(match act {

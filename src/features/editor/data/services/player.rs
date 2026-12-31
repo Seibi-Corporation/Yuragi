@@ -198,7 +198,8 @@ impl Player {
         match kind {
             BlockKind::Do { target, effect } => {
                 let seconds = match effect {
-                    Effect::Animate(animation) => animation.seconds,
+                    Effect::Animate(animation) => animation.delay + animation.seconds,
+                    Effect::GoTo { seconds, .. } => *seconds,
                     Effect::Morph { seconds, .. } => *seconds,
                     _ => 0.0,
                 };
@@ -208,7 +209,7 @@ impl Player {
                 for id in self.diagram.group_of(*target) {
                     if let Some(shape) = self.diagram.shape_mut(id) {
                         let from = shape.frame;
-                        shape.frame = from.translate(egui::Vec2::from(*by));
+                        shape.translate(egui::Vec2::from(*by));
                         self.cues.push(Cue::Move { id, from, seconds: *seconds, curve: *curve });
                     }
                 }

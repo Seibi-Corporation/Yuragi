@@ -18,33 +18,44 @@ impl StatusBar {
         state: &mut EditorState,
         document: &DocumentState,
     ) {
-        ui.horizontal(|ui| {
-            ui.spacing_mut().item_spacing.x = YuragiSpacing::GAP_4;
-            ui.add_space(YuragiSpacing::GAP_8);
-            let muted = YuragiColors::of(ui.ctx()).muted;
-            let is_saved = document.is_saved(state);
-            let saved = if is_saved { texts.editor_saved } else { texts.editor_unsaved };
-            let name = document.name().unwrap_or_else(|| texts.editor_untitled.to_owned());
-            // From the right first, so a long name is cut before it pushes.
-            ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
-                command_button(ui, texts, state, EditorCommand::Fit);
-                command_button(ui, texts, state, EditorCommand::ZoomIn);
-                zoom(ui, texts, state);
-                command_button(ui, texts, state, EditorCommand::ZoomOut);
-                let label = texts.motion_title;
-                let tip = tip(ui, texts, label, YuragiAction::Animations);
-                let button = YuragiIconButton::new(YuragiIcons::ANIMATION, label);
-                if button.tip(&tip).show(ui).clicked() {
-                    state.edit_animation(None, texts);
+        let is_saved = document.is_saved(state);
+        let saved = if is_saved { texts.editor_saved } else { texts.editor_unsaved };
+        let name = document.name().unwrap_or_else(|| texts.editor_untitled.to_owned());
+        bar(ui, texts, state, Some(saved), &name);
+    }
+
+    /// The same for something that is not a file.
+    pub fn show_title(ui: &mut Ui, texts: &YuragiTexts, state: &mut EditorState, title: &str) {
+        bar(ui, texts, state, None, title);
+    }
+}
+
+fn bar(ui: &mut Ui, texts: &YuragiTexts, state: &mut EditorState, note: Option<&str>, name: &str) {
+    ui.horizontal(|ui| {
+        ui.spacing_mut().item_spacing.x = YuragiSpacing::GAP_4;
+        ui.add_space(YuragiSpacing::GAP_8);
+        let muted = YuragiColors::of(ui.ctx()).muted;
+        // From the right first, so a long name is cut before it pushes.
+        ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
+            command_button(ui, texts, state, EditorCommand::Fit);
+            command_button(ui, texts, state, EditorCommand::ZoomIn);
+            zoom(ui, texts, state);
+            command_button(ui, texts, state, EditorCommand::ZoomOut);
+            let label = texts.motion_title;
+            let tip = tip(ui, texts, label, YuragiAction::Animations);
+            let button = YuragiIconButton::new(YuragiIcons::ANIMATION, label);
+            if button.tip(&tip).show(ui).clicked() {
+                state.edit_animation(None, texts);
+            }
+            ui.with_layout(Layout::left_to_right(Align::Center), |ui| {
+                ui.spacing_mut().item_spacing.x = YuragiSpacing::GAP_12;
+                if let Some(note) = note {
+                    YuragiText::new(note, YuragiTypography::CAPTION).color(muted).show(ui);
                 }
-                ui.with_layout(Layout::left_to_right(Align::Center), |ui| {
-                    ui.spacing_mut().item_spacing.x = YuragiSpacing::GAP_12;
-                    YuragiText::new(saved, YuragiTypography::CAPTION).color(muted).show(ui);
-                    YuragiText::new(&name, YuragiTypography::LABEL).truncated().show(ui);
-                });
+                YuragiText::new(name, YuragiTypography::LABEL).truncated().show(ui);
             });
         });
-    }
+    });
 }
 
 fn zoom(ui: &mut Ui, texts: &YuragiTexts, state: &mut EditorState) {

@@ -249,7 +249,7 @@ impl EditorState {
         };
         self.change(Some(change), |diagram| {
             let recipe = Recipe::Own(diagram.keep_animation(animation));
-            let used = Animation { recipe, seconds, curve };
+            let used = Animation { curve, ..Animation::new(recipe, seconds) };
             match target {
                 CurveTarget::Entrance(_) => {
                     if let Some(shape) = diagram.shape_mut(id) {

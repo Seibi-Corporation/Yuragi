@@ -9,7 +9,7 @@ use crate::core::shortcuts::{YuragiAction, YuragiKeys};
 use crate::core::theme::{YuragiBrand, YuragiMotion, YuragiTypography};
 use crate::features::editor::{
     DocumentAction, DocumentState, EditorAction, EditorScreen, EditorState, LibraryAction,
-    LibraryPage, LibraryState,
+    LibraryPage, LibraryState, Workshop,
 };
 use crate::features::gallery::{GalleryAction, GalleryScreen};
 use crate::features::settings::{Motion, SettingsMenu, SettingsState, ShortcutsEditor};
@@ -88,6 +88,15 @@ impl YuragiApp {
         self.editor.page()
     }
 
+    #[must_use]
+    pub const fn workshop(&self) -> Option<&Workshop> {
+        self.editor.workshop()
+    }
+
+    pub const fn workshop_mut(&mut self) -> Option<&mut Workshop> {
+        self.editor.workshop_mut()
+    }
+
     pub const fn library_mut(&mut self) -> &mut LibraryState {
         self.editor.library_mut()
     }
@@ -101,13 +110,26 @@ impl YuragiApp {
                 self.editor.library_mut().bring(&path);
                 return;
             }
-            Some(FileKind::Picture) => self.editor.drop_picture(ctx, path),
-            _ => self.editor.request(ctx, DocumentAction::OpenFile(path)),
+            Some(FileKind::Picture) => {
+                self.editor.drop_picture(ctx, path);
+                if self.screen == AppScreen::Workshop {
+                    return;
+                }
+            }
+            _ => {
+                self.editor.request(ctx, DocumentAction::OpenFile(path));
+                if self.editor.workshop().is_some() {
+                    return;
+                }
+            }
         }
         self.screen = AppScreen::Editor;
     }
 
     fn open_library(&mut self) {
+        if self.screen == AppScreen::Workshop {
+            return;
+        }
         if self.screen != AppScreen::Library {
             self.before_library = self.screen;
             self.screen = AppScreen::Library;
@@ -148,8 +170,16 @@ impl YuragiApp {
             AppScreen::Library => match self.editor.show_library(ui, texts, settings) {
                 Some(LibraryAction::Leave) => self.screen = self.before_library,
                 Some(LibraryAction::Use(_)) => self.screen = AppScreen::Editor,
+                Some(LibraryAction::Edit(_) | LibraryAction::New) => {
+                    self.screen = AppScreen::Workshop;
+                }
                 None => {}
             },
+            AppScreen::Workshop => {
+                if self.editor.show_workshop(ui, texts) {
+                    self.screen = AppScreen::Library;
+                }
+            }
             AppScreen::Gallery => match self.gallery.show(ui, texts, settings) {
                 Some(GalleryAction::Leave) => self.screen = AppScreen::Welcome,
                 None => {}

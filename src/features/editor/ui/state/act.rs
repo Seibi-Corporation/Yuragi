@@ -33,6 +33,11 @@ impl Act {
         }
     }
 
+    /// How long it waits, in its first pose.
+    pub const fn delay(&self) -> f32 {
+        if let Self::Animate(animation, _) = self { animation.delay } else { 0.0 }
+    }
+
     pub const fn seconds(&self) -> f32 {
         match self {
             Self::Animate(animation, _) => animation.seconds,

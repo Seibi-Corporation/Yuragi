@@ -7,8 +7,8 @@ use egui::{Rect, pos2, vec2};
 use serde::{Deserialize, Serialize};
 
 use super::super::models::{
-    Animation, Background, Connector, Diagram, Drawing, ObjectId, OwnAnimation, OwnId, Picture,
-    Rule, Script, Shape, ShapeKind, WorkDraft,
+    Animation, Background, Connector, Diagram, Drawing, Looks, ObjectId, OwnAnimation, OwnId,
+    Picture, Rule, Script, Shape, ShapeKind, WorkDraft,
 };
 use super::PictureReader;
 use crate::core::errors::Failure;
@@ -68,6 +68,10 @@ struct ShapeEntry {
     drawing: Option<Drawing>,
     #[serde(default, skip_serializing_if = "String::is_empty")]
     name: String,
+    #[serde(default, skip_serializing_if = "Looks::is_empty")]
+    states: Looks,
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    asks: bool,
 }
 
 /// Most shapes have no level, and their files need not say so.
@@ -101,6 +105,8 @@ impl DiagramFile {
             picture: shape.picture.as_ref().map(&mut place),
             drawing: shape.drawing.clone(),
             name: shape.name.clone(),
+            states: shape.looks.clone(),
+            asks: shape.is_asked,
         });
         let shapes = shapes.collect();
         Self {
@@ -170,6 +176,7 @@ impl ShapeEntry {
         if picture == Some(None) || (self.kind == ShapeKind::Picture && picture.is_none()) {
             return None;
         }
+        let has_picture = picture.is_some();
         let is_drawing = self.kind == ShapeKind::Drawing;
         if is_drawing != self.drawing.as_ref().is_some_and(Drawing::is_right) {
             return None;
@@ -180,6 +187,7 @@ impl ShapeEntry {
             && self.height > 0.0
             && (0.0..=Shape::FULL).contains(&self.level)
             && self.entrance.is_none_or(|entrance| entrance.is_right())
+            && self.states.is_right(has_picture)
             && self.group.is_none_or(|group| group < u32::MAX / 2);
         is_right.then(|| Shape {
             id: self.id,
@@ -193,6 +201,8 @@ impl ShapeEntry {
             picture: picture.flatten(),
             drawing: self.drawing,
             name: self.name,
+            looks: self.states,
+            is_asked: self.asks,
         })
     }
 }

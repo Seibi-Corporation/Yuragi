@@ -46,6 +46,14 @@ pub struct Animation {
     pub seconds: f32,
     #[serde(default)]
     pub curve: YuragiCurve,
+    /// How long it waits before it begins.
+    #[serde(default, skip_serializing_if = "is_zero")]
+    pub delay: f32,
+}
+
+#[expect(clippy::trivially_copy_pass_by_ref, reason = "serde")]
+fn is_zero(delay: &f32) -> bool {
+    *delay <= 0.0
 }
 
 impl Animation {
@@ -54,13 +62,13 @@ impl Animation {
 
     #[must_use]
     pub const fn new(recipe: Recipe, seconds: f32) -> Self {
-        Self { recipe, seconds, curve: YuragiCurve::EASE_IN_OUT }
+        Self { recipe, seconds, curve: YuragiCurve::EASE_IN_OUT, delay: 0.0 }
     }
 
     /// With no curve over the ones of its steps.
     #[must_use]
     pub const fn even(recipe: Recipe, seconds: f32) -> Self {
-        Self { recipe, seconds, curve: YuragiCurve::LINEAR }
+        Self { recipe, seconds, curve: YuragiCurve::LINEAR, delay: 0.0 }
     }
 
     /// The same, when the animations of a person have other numbers.
@@ -82,6 +90,7 @@ impl Animation {
     #[must_use]
     pub fn is_right(&self) -> bool {
         (Self::SHORTEST..=Self::LONGEST).contains(&self.seconds)
+            && (0.0..=Self::LONGEST).contains(&self.delay)
             && self.curve.is_finite()
             && self.curve == self.curve.within_limits()
     }

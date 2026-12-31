@@ -3,7 +3,7 @@
 use std::collections::BTreeSet;
 use std::path::Path;
 
-use super::super::super::data::models::{Library, Widget};
+use super::super::super::data::models::{Diagram, Library, Widget};
 use super::{LibraryNotice, LibraryState};
 use crate::core::l10n::YuragiSearch;
 
@@ -36,6 +36,16 @@ impl LibraryState {
         }
         group.trim().clone_into(&mut widget.group);
         if *widget != was {
+            self.store();
+        }
+    }
+
+    /// Changes what is drawn in a widget. An empty one keeps what it had.
+    pub fn redraw(&mut self, index: usize, content: Diagram) {
+        let widget = self.library.widgets.get_mut(index);
+        if let Some(widget) = widget.filter(|_| !content.shapes().is_empty()) {
+            widget.content = content;
+            self.notice = Some(LibraryNotice::Saved(widget.name.clone()));
             self.store();
         }
     }

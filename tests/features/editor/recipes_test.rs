@@ -20,7 +20,7 @@ fn a_wild_curve_never_asks_for_the_impossible() {
     let curve = YuragiCurve::new([0.1, YuragiCurve::HIGHEST], [0.2, YuragiCurve::LOWEST]);
     for recipe in Recipe::ALL {
         for step in 0..=100_u8 {
-            let animation = Animation { recipe, seconds: 1.0, curve };
+            let animation = Animation { curve, ..Animation::new(recipe, 1.0) };
             let pose = Pose::of(&animation, f32::from(step) / 100.0);
             assert!((0.0..=1.0).contains(&pose.opacity), "{recipe:?}: {pose:?}");
             assert!(pose.scale.x >= 0.0 && pose.scale.y >= 0.0, "{recipe:?}: {pose:?}");

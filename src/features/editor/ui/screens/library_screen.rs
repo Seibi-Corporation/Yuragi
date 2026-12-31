@@ -1,6 +1,6 @@
 use egui::{Align, Layout, Rect, Sense, Ui, UiBuilder, pos2, vec2};
 
-use super::super::state::{DocumentState, LibraryPage, LibraryState, Wanted};
+use super::super::state::{DocumentState, LibraryAction, LibraryPage, LibraryState, Wanted};
 use super::super::widgets::{DocumentToast, LibraryDetail, LibraryGrid};
 use crate::core::l10n::YuragiTexts;
 use crate::core::theme::{YuragiColors, YuragiIcons, YuragiSizes, YuragiSpacing, YuragiTypography};
@@ -8,14 +8,6 @@ use crate::core::widgets::{
     YuragiButton, YuragiButtonVariant, YuragiChoice, YuragiChoiceGroup, YuragiLivingDrops,
     YuragiPage, YuragiText, YuragiTextField,
 };
-
-/// What the person asked for. The app decides where it leads.
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub enum LibraryAction {
-    Leave,
-    /// The number of a widget to put in the diagram.
-    Use(usize),
-}
 
 /// The widgets of a person: find them, try them, name them and share them.
 pub struct LibraryScreen;
@@ -30,6 +22,7 @@ impl LibraryScreen {
         settings: impl FnOnce(&mut Ui),
     ) -> Option<LibraryAction> {
         let view = ui.max_rect();
+        let mut made = None;
         let leaves = YuragiPage::show(ui, "library", |ui| {
             let back = ui.horizontal(|ui| {
                 let back = YuragiButton::new(texts.common_back, YuragiButtonVariant::Text);
@@ -43,7 +36,10 @@ impl LibraryScreen {
             YuragiText::body(texts.library_intro).color(muted).show(ui);
             ui.add_space(YuragiSpacing::GAP_16);
             let shown = library.found(&page.search, page.group.as_deref());
-            tools(ui, texts, page, document, library.widgets().is_empty(), shown.len());
+            let is_empty = library.widgets().is_empty();
+            if tools(ui, texts, page, document, is_empty, shown.len()) {
+                made = Some(LibraryAction::New);
+            }
             groups(ui, texts, page, library);
             ui.add_space(YuragiSpacing::GAP_16);
             if shown.is_empty() {
@@ -57,11 +53,12 @@ impl LibraryScreen {
         });
         DocumentToast::show(ui.ctx(), texts, document, library, view);
         let used = LibraryDetail::show(ui.ctx(), texts, page, library);
-        used.map(LibraryAction::Use).or_else(|| leaves.then_some(LibraryAction::Leave))
+        used.or(made).or_else(|| leaves.then_some(LibraryAction::Leave))
     }
 }
 
-/// The search, and the files to bring and to share.
+/// The search, and the files to bring and to share. Says if the person wants a
+/// new widget.
 fn tools(
     ui: &mut Ui,
     texts: &YuragiTexts,
@@ -69,7 +66,8 @@ fn tools(
     document: &mut DocumentState,
     is_empty: bool,
     count: usize,
-) {
+) -> bool {
+    let mut is_new = false;
     let search = |ui: &mut Ui, page: &mut LibraryPage| {
         if !is_empty {
             ui.set_max_width(YuragiSizes::SEARCH.min(ui.available_width()));
@@ -77,6 +75,8 @@ fn tools(
         }
     };
     let mut buttons = |ui: &mut Ui| {
+        let new = YuragiButton::new(texts.library_new, YuragiButtonVariant::Primary);
+        is_new = new.icon(YuragiIcons::PLUS).show(ui).clicked();
         let bring = YuragiButton::new(texts.library_bring, YuragiButtonVariant::Secondary);
         if bring.icon(YuragiIcons::OPEN).show(ui).clicked() {
             document.ask(ui.ctx(), Wanted::BringWidgets, "");
@@ -92,7 +92,7 @@ fn tools(
     if is_empty || ui.available_width() < YuragiSizes::SEARCH_LINE {
         ui.scope(|ui| search(ui, page));
         ui.horizontal_wrapped(buttons);
-        return;
+        return is_new;
     }
     // The buttons stand on the same line as the field, under its name.
     let start = ui.cursor().min;
@@ -101,6 +101,7 @@ fn tools(
     let row = Rect::from_min_max(corner, pos2(start.x + ui.available_width(), field.bottom()));
     let layout = Layout::left_to_right(Align::Center);
     buttons(&mut ui.new_child(UiBuilder::new().max_rect(row).layout(layout)));
+    is_new
 }
 
 /// One option for each group, and one for all.

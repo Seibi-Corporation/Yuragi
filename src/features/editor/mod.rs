@@ -6,8 +6,8 @@ mod ui;
 pub use data::models::{
     Animation, Background, Block, BlockKind, Check, Condition, Connector, Contour, Diagram,
     Drawing, Effect, Event, Expression, Formula, FormulaTarget, GestureKind, GestureMove, Gestures,
-    Knot, Library, ObjectId, OwnAnimation, OwnId, Paint, Pattern, Picture, Pose, Recipe, Rule,
-    SavedCurve, Script, Shape, ShapeKind, Side, Slot, Step, Widget, WorkDraft,
+    Knot, Library, Looks, ObjectId, OwnAnimation, OwnId, Paint, Pattern, Picture, Pose, Recipe,
+    Rule, SavedCurve, Script, Shape, ShapeKind, Side, Slot, StateTag, Step, Widget, WorkDraft,
 };
 pub use data::repositories::{
     DiagramRepository, FileDiagramRepository, FileWidgetRepository, WidgetRepository,
@@ -17,10 +17,11 @@ pub use data::services::{
     MotionProblem, MotionProblemKind, MotionText, Outline, PictureReader, PictureSource, Player,
     Snapping, SvgReader, copy_of,
 };
-pub use ui::screens::{EditorAction, EditorScreen, LibraryAction};
+pub use ui::screens::{EditorAction, EditorScreen};
 pub use ui::state::{
     AnimationEditing, BlocksTable, Camera, CurveEditing, CurveTarget, DocumentAction,
-    DocumentState, EditorState, Gesture, Grip, Held, KnotId, KnotPart, LibraryNotice, LibraryPage,
-    LibraryState, Moment, NewObject, Notice, Piece, Stage, Wanted,
+    DocumentState, EditorState, Gesture, Grip, Held, KnotId, KnotPart, LibraryAction,
+    LibraryNotice, LibraryPage, LibraryState, Moment, NewObject, Notice, Order, Parade, Piece,
+    Stage, Wanted, Workshop,
 };
 pub use ui::widgets::{EditorCommand, PhotoCache};

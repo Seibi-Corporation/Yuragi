@@ -161,6 +161,17 @@ fn deed(
             time(ui, texts, seconds);
             return curve_field(ui, lists, curve);
         }
+        Effect::GoTo { state, seconds, curve } => {
+            let states = lists.states(*target).iter();
+            let states: Vec<_> =
+                states.map(|(value, label)| YuragiChoice { value: *value, label }).collect();
+            let select = YuragiSelect::new(texts.editor_states, &states).inline();
+            if let Some(chosen) = select.show(ui, *state) {
+                *state = chosen;
+            }
+            time(ui, texts, seconds);
+            return curve_field(ui, lists, curve);
+        }
         _ => {}
     }
     None

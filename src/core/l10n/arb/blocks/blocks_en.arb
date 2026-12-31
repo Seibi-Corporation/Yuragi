@@ -182,5 +182,9 @@
   "blocksInto": "into",
   "@blocksInto": {
     "description": "Before the object it turns into"
+  },
+  "blocksGoTo": "go to state of",
+  "@blocksGoTo": {
+    "description": "A piece: a widget goes to another of its states"
   }
 }

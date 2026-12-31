@@ -13,6 +13,9 @@ pub enum Change {
     Entrance(ObjectId),
     Block(ObjectId),
     Knot(ObjectId, KnotId),
+    Name(ObjectId),
+    StateName(u32),
+    Words(ObjectId),
 }
 
 /// The diagrams before and after the current one.

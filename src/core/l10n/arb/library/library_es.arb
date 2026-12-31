@@ -25,5 +25,11 @@
   "libraryRemove": "Quitar",
   "libraryBrought": "Widgets agregados: {count}",
   "libraryBroughtNothing": "Ya tenías todo lo de ese archivo.",
-  "libraryShared": "Widgets compartidos: {count}. Mándale el archivo a quien quieras."
+  "libraryShared": "Widgets compartidos: {count}. Mándale el archivo a quien quieras.",
+  "libraryNew": "Widget nuevo",
+  "libraryEdit": "Editar partes",
+  "libraryEditing": "Editando: {name}",
+  "librarySave": "Guardar widget",
+  "libraryQuestion": "¿Guardar los cambios del widget?",
+  "libraryQuestionMessage": "Si sales sin guardar, «{name}» se queda como estaba."
 }

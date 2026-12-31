@@ -7,7 +7,7 @@ use super::block_names::{BlockLists, BlockObject, EVENT_SWATCH, block_swatch, ev
 use super::block_palette::{BlockPalette, Taken};
 use super::block_pieces::{BlockAsk, BlockPieces};
 use super::block_shape::BlockShape;
-use super::editor_names::short_name;
+use super::editor_names::{short_name, state_names};
 use crate::core::l10n::YuragiTexts;
 use crate::core::theme::{YuragiColors, YuragiIcons, YuragiSizes, YuragiSpacing, YuragiTypography};
 use crate::core::widgets::{YuragiIconButton, YuragiText};
@@ -36,6 +36,7 @@ impl BlocksPanel {
                 id: shape.id,
                 name: short_name(shape, texts),
                 is_part: shape.kind.is_part(),
+                states: state_names(&diagram, &diagram.group_of(shape.id), texts),
             })
             .collect();
         let moves = move_choices(texts, &diagram, library.animations());

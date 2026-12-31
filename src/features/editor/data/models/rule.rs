@@ -85,6 +85,12 @@ pub enum Effect {
         seconds: f32,
         curve: YuragiCurve,
     },
+    /// Goes to another state of its widget.
+    GoTo {
+        state: u32,
+        seconds: f32,
+        curve: YuragiCurve,
+    },
 }
 
 impl Effect {
@@ -93,9 +99,9 @@ impl Effect {
     pub fn is_right(&self) -> bool {
         match self {
             Self::Animate(animation) => animation.is_right(),
-            Self::Morph { seconds, curve, .. } => {
-                Animation { recipe: super::Recipe::Fade, seconds: *seconds, curve: *curve }
-                    .is_right()
+            Self::Morph { seconds, curve, .. } | Self::GoTo { seconds, curve, .. } => {
+                let like = Animation::new(super::Recipe::Fade, *seconds);
+                Animation { curve: *curve, ..like }.is_right()
             }
             Self::SetLevel(level) => level.is_finite(),
             _ => true,

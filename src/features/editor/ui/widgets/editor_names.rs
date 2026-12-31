@@ -1,6 +1,6 @@
 //! How things are called, on the screen and by a screen reader.
 
-use super::super::super::data::models::{Connector, Diagram, Recipe, Shape, ShapeKind};
+use super::super::super::data::models::{Connector, Diagram, ObjectId, Recipe, Shape, ShapeKind};
 use super::super::super::data::services::{MotionProblem, MotionProblemKind};
 use crate::core::l10n::YuragiTexts;
 use crate::core::motion::YuragiCurve;
@@ -58,12 +58,24 @@ pub const fn figure_name(shape: &Shape, texts: &YuragiTexts) -> &'static str {
 
 pub fn shape_name(shape: &Shape, texts: &YuragiTexts) -> String {
     let kind = figure_name(shape, texts);
-    if shape.text.is_empty() { kind.to_owned() } else { texts.editor_named(kind, &shape.text) }
+    match [&shape.name, &shape.text].into_iter().find(|words| !words.is_empty()) {
+        Some(words) => texts.editor_named(kind, words),
+        None => kind.to_owned(),
+    }
+}
+
+/// The states of a widget, with the name of the first one.
+pub fn state_names(diagram: &Diagram, ids: &[ObjectId], texts: &YuragiTexts) -> Vec<(u32, String)> {
+    let states = diagram.states(ids).into_iter();
+    let first = texts.editor_state_first;
+    states.map(|tag| (tag.id, if tag.id == 0 { first.to_owned() } else { tag.name })).collect()
 }
 
 /// What tells an object from the others in a list.
 pub fn short_name(shape: &Shape, texts: &YuragiTexts) -> String {
-    if shape.text.is_empty() {
+    if !shape.name.is_empty() {
+        shape.name.clone()
+    } else if shape.text.is_empty() {
         texts.editor_numbered(figure_name(shape, texts), &shape.id.0.to_string())
     } else {
         shape.text.clone()

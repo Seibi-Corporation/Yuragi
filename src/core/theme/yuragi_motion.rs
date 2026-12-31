@@ -18,6 +18,8 @@ impl YuragiMotion {
     /// What a person can ask an animation to take.
     pub const SHORTEST: f32 = 0.1;
     pub const LONGEST: f32 = 10.0;
+    /// Between one part and the next when several come in.
+    pub const PARADE: f32 = 0.12;
     /// A new animation, and the pause of a preview before it starts again.
     pub const NORMAL: f32 = 0.8;
     pub const REST: f32 = 0.5;

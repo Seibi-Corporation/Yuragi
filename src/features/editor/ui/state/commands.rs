@@ -106,9 +106,13 @@ impl EditorState {
 
     pub fn set_swatch(&mut self, swatch: YuragiSwatch) {
         let ids = self.selection.ids().to_vec();
+        self.paint(&ids, swatch);
+    }
+
+    pub fn paint(&mut self, ids: &[ObjectId], swatch: YuragiSwatch) {
         self.change(None, |diagram| {
             for id in ids {
-                if let Some(shape) = diagram.shape_mut(id) {
+                if let Some(shape) = diagram.shape_mut(*id) {
                     shape.swatch = swatch;
                     // The palette goes over the colors that it brought.
                     if let Some(drawing) = &shape.drawing

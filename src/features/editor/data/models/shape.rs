@@ -1,7 +1,7 @@
 use egui::{Rect, Vec2};
 use serde::{Deserialize, Serialize};
 
-use super::{Animation, Drawing, Picture};
+use super::{Animation, Drawing, Looks, Picture};
 use crate::core::theme::{YuragiCanvas, YuragiSwatch};
 
 /// The number of an object, which never changes nor repeats in its diagram.
@@ -124,6 +124,10 @@ pub struct Shape {
     pub drawing: Option<Drawing>,
     /// What the person calls it, to find it among the parts.
     pub name: String,
+    /// How it is in the other states of its widget.
+    pub looks: Looks,
+    /// Who uses the widget is asked for its words and its color.
+    pub is_asked: bool,
 }
 
 impl Shape {
@@ -142,6 +146,8 @@ impl Shape {
             picture: None,
             drawing: None,
             name: String::new(),
+            looks: Looks::NONE,
+            is_asked: false,
         }
     }
 

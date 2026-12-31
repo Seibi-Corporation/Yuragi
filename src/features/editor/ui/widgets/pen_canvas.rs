@@ -103,7 +103,7 @@ pub fn show(ui: &Ui, texts: &YuragiTexts, state: &mut EditorState) {
 fn hint(ui: &Ui, texts: &YuragiTexts, view: Rect) {
     let colors = YuragiColors::of(ui.ctx());
     let margin = Vec2::splat(YuragiSpacing::GAP_12);
-    let width = view.width() - 4.0 * margin.x;
+    let width = view.width() - 2.0 * (margin.x + margin.x);
     let font = YuragiTypography::CAPTION.font();
     let words = ui.painter().layout(texts.editor_pen_hint.to_owned(), font, colors.text, width);
     let size = words.size() + 2.0 * margin;

@@ -40,5 +40,6 @@
   "blocksAnimate": "animar",
   "blocksMorph": "transformar",
   "blocksAdd": "Agregar «{piece}»",
-  "blocksInto": "en"
+  "blocksInto": "en",
+  "blocksGoTo": "cambiar de estado"
 }

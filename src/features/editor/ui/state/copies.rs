@@ -26,7 +26,7 @@ impl EditorState {
         let ids: Vec<_> = self.clipboard.shapes().iter().map(|shape| shape.id).collect();
         for id in ids {
             if let Some(shape) = self.clipboard.shape_mut(id) {
-                shape.frame = shape.frame.translate(step);
+                shape.translate(step);
             }
         }
         let copied = self.clipboard.clone();

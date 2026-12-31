@@ -4,7 +4,7 @@ use super::super::super::data::models::{Diagram, ObjectId, Shape};
 use super::super::super::data::services::{Guide, Player};
 use super::{
     AnimationEditing, Arrivals, BlocksTable, Camera, Change, CurveEditing, Gesture, Held, History,
-    Pen, PointsEditing, Selection, Stage, TextDraft,
+    Parade, Pen, PointsEditing, Selection, Stage, TextDraft,
 };
 
 /// One diagram while a person works on it. `commands` has what they can do to
@@ -33,6 +33,8 @@ pub struct EditorState {
     pub arrivals: Arrivals,
     pub(super) points: Option<PointsEditing>,
     pub(super) pen: Option<Pen>,
+    /// How the parts come in, while it is chosen.
+    pub parade: Parade,
     /// The shape that shows the dots that connect.
     pub dots: Option<ObjectId>,
 }
@@ -151,6 +153,7 @@ impl EditorState {
     ) -> R {
         let before = self.diagram.clone();
         let result = edit(&mut self.diagram);
+        self.diagram.carry_states(&before);
         if self.diagram != before {
             self.stage.follow_change(&before, &self.diagram);
             self.history.record(before, change);

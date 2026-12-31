@@ -354,9 +354,9 @@
       }
     }
   },
-  "editorParts": "Interactive",
+  "editorParts": "Parts",
   "@editorParts": {
-    "description": "Title of the shapes that answer"
+    "description": "Title of the list of the parts of a widget"
   },
   "editorSwitch": "Switch",
   "@editorSwitch": {
@@ -728,5 +728,124 @@
   "editorCombineExcept": "Take out what they share",
   "@editorCombineExcept": {
     "description": "All except the intersection"
+  },
+  "editorPartName": "Name of this part",
+  "@editorPartName": {
+    "description": "Field of a shape"
+  },
+  "editorAsks": "When the widget is used",
+  "@editorAsks": {
+    "description": "Whether who uses a widget is asked for this part"
+  },
+  "editorAsksNo": "stays the same",
+  "@editorAsksNo": {
+    "description": "The widget does not ask for this part"
+  },
+  "editorAsksYes": "ask words and color",
+  "@editorAsksYes": {
+    "description": "The widget asks for this part"
+  },
+  "editorAsked": "This widget asks for",
+  "@editorAsked": {
+    "description": "Fields that a widget asks for"
+  },
+  "editorAskedWords": "Words of {name}",
+  "@editorAskedWords": {
+    "description": "Field of a widget",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "editorAskedColor": "Color of {name}",
+  "@editorAskedColor": {
+    "description": "Field of a widget",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "editorStates": "States",
+  "@editorStates": {
+    "description": "How a widget is at each moment, as on and off"
+  },
+  "editorStateFirst": "normal",
+  "@editorStateFirst": {
+    "description": "The first state of a widget"
+  },
+  "editorStatesHint": "Add one to draw how it looks at another moment, as on or off.",
+  "@editorStatesHint": {
+    "description": "What the states are for"
+  },
+  "editorStatesUse": "What you change is of this state. The blocks go from one to another.",
+  "@editorStatesUse": {
+    "description": "How to use the states"
+  },
+  "editorStateName": "Name of the state",
+  "@editorStateName": {
+    "description": "Field of a state"
+  },
+  "editorStateAdd": "State",
+  "@editorStateAdd": {
+    "description": "Button that adds a state"
+  },
+  "editorStateNew": "state {number}",
+  "@editorStateNew": {
+    "description": "Name of a new state",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "editorStateRemove": "Remove",
+  "@editorStateRemove": {
+    "description": "Button that takes a state out"
+  },
+  "editorParade": "Come in one by one",
+  "@editorParade": {
+    "description": "Title: the parts come in one after another"
+  },
+  "editorParadeGap": "Seconds between them",
+  "@editorParadeGap": {
+    "description": "Field"
+  },
+  "editorParadeApply": "Give it to all",
+  "@editorParadeApply": {
+    "description": "Button that sets the entrance of all the parts"
+  },
+  "editorOrder": "Order",
+  "@editorOrder": {
+    "description": "Who goes first"
+  },
+  "editorOrderDrawn": "as drawn",
+  "@editorOrderDrawn": {
+    "description": "Who goes first"
+  },
+  "editorOrderBackwards": "backwards",
+  "@editorOrderBackwards": {
+    "description": "Who goes first"
+  },
+  "editorOrderRight": "left to right",
+  "@editorOrderRight": {
+    "description": "Who goes first"
+  },
+  "editorOrderDown": "top to bottom",
+  "@editorOrderDown": {
+    "description": "Who goes first"
+  },
+  "editorDelay": "Wait before (s)",
+  "@editorDelay": {
+    "description": "How long an entrance waits"
+  },
+  "editorPartsHint": "From the top to the bottom. Choose one to change it.",
+  "@editorPartsHint": {
+    "description": "Under the title of the parts"
+  },
+  "editorPartsEmpty": "Draw something, or drop an SVG here.",
+  "@editorPartsEmpty": {
+    "description": "The widget has no parts yet"
   }
 }
