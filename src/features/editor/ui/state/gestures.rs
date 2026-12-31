@@ -32,6 +32,8 @@ impl Grip {
 #[derive(Debug, Clone, PartialEq)]
 pub enum NewObject {
     Shape(ShapeKind),
+    /// With words from the start, and as large as they need.
+    Filled(ShapeKind, &'static str),
     Widget(Diagram),
     Chip(Chip),
 }
@@ -196,6 +198,10 @@ impl EditorState {
         match object {
             NewObject::Shape(kind) => {
                 self.add_shape(*kind, center);
+            }
+            NewObject::Filled(kind, words) => {
+                let words = (*words).to_owned();
+                self.add_filled(*kind, words, center);
             }
             NewObject::Widget(content) => self.add_widget(content, center),
             NewObject::Chip(chip) => {

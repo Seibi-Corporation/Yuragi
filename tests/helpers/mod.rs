@@ -17,6 +17,7 @@ pub mod sample_library;
 pub mod sample_logic;
 pub mod sample_picture;
 pub mod sample_sound;
+pub mod sample_uml;
 pub mod source_files;
 
 pub use app_harness::{AppHarness, Scene, open_menu};

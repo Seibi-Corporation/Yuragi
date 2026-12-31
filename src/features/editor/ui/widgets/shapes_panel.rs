@@ -32,6 +32,7 @@ impl ShapesPanel {
             }
             let groups = [
                 YuragiChoice { value: PanelGroup::Shapes, label: texts.chips_panel_shapes },
+                YuragiChoice { value: PanelGroup::Uml, label: texts.uml_panel },
                 YuragiChoice { value: PanelGroup::Logic, label: texts.chips_panel_logic },
                 YuragiChoice { value: PanelGroup::Sums, label: texts.chips_panel_sums },
                 YuragiChoice { value: PanelGroup::Memory, label: texts.chips_panel_memory },
@@ -42,6 +43,10 @@ impl ShapesPanel {
                 state.panel = group;
             }
             ui.add_space(YuragiSpacing::GAP_8);
+            if state.panel == PanelGroup::Uml {
+                uml(ui, texts, state);
+                return opens;
+            }
             if state.panel != PanelGroup::Shapes {
                 chips(ui, texts, state);
                 return opens;
@@ -76,9 +81,33 @@ fn shapes(
     }
 }
 
+/// The figures of UML, with words to start from.
+fn uml(ui: &mut Ui, texts: &YuragiTexts, state: &mut EditorState) {
+    YuragiText::new(texts.uml_panel, YuragiTypography::LABEL).show(ui);
+    let figures = [
+        (ShapeKind::Class, texts.uml_class, texts.uml_class_words),
+        (ShapeKind::Class, texts.uml_interface, texts.uml_interface_words),
+        (ShapeKind::Table, texts.uml_table, texts.uml_table_words),
+        (ShapeKind::Package, texts.uml_package, texts.uml_package),
+        (ShapeKind::Note, texts.uml_note, texts.uml_note),
+        (ShapeKind::Actor, texts.uml_actor, texts.uml_actor),
+        (ShapeKind::Ellipse, texts.uml_use_case, texts.uml_use_case),
+        (ShapeKind::Lifeline, texts.uml_lifeline, ""),
+        (ShapeKind::Start, texts.uml_start, ""),
+        (ShapeKind::Rounded, texts.uml_state, texts.uml_state),
+        (ShapeKind::Finish, texts.uml_finish, ""),
+        (ShapeKind::Hexagon, texts.uml_hexagon, ""),
+    ];
+    for (kind, name, words) in figures {
+        let response = PanelTile::shape(ui, kind, name);
+        answer(ui, &response, state, || NewObject::Filled(kind, words));
+    }
+    ui.add_space(YuragiSpacing::GAP_4);
+}
+
 fn chips(ui: &mut Ui, texts: &YuragiTexts, state: &mut EditorState) {
     let groups: &[(&str, &[ChipKind])] = match state.panel {
-        PanelGroup::Shapes => &[],
+        PanelGroup::Shapes | PanelGroup::Uml => &[],
         PanelGroup::Logic => &[
             (texts.chips_gates, &ChipKind::GATES),
             (texts.chips_sources, &ChipKind::SOURCES),

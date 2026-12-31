@@ -1,0 +1,183 @@
+{
+  "@@locale": "en",
+  "umlPanel": "UML and data",
+  "@umlPanel": {
+    "description": "The group of figures of UML"
+  },
+  "umlClass": "Class",
+  "@umlClass": {
+    "description": "A figure of UML"
+  },
+  "umlInterface": "Interface",
+  "@umlInterface": {
+    "description": "A figure of UML"
+  },
+  "umlTable": "Table",
+  "@umlTable": {
+    "description": "A figure of UML"
+  },
+  "umlActor": "Actor",
+  "@umlActor": {
+    "description": "A figure of UML"
+  },
+  "umlUseCase": "Use case",
+  "@umlUseCase": {
+    "description": "A figure of UML"
+  },
+  "umlPackage": "Package",
+  "@umlPackage": {
+    "description": "A figure of UML"
+  },
+  "umlNote": "Note",
+  "@umlNote": {
+    "description": "A figure of UML"
+  },
+  "umlState": "State",
+  "@umlState": {
+    "description": "A figure of UML"
+  },
+  "umlStart": "Initial state",
+  "@umlStart": {
+    "description": "A figure of UML"
+  },
+  "umlFinish": "Final state",
+  "@umlFinish": {
+    "description": "A figure of UML"
+  },
+  "umlLifeline": "Lifeline",
+  "@umlLifeline": {
+    "description": "A figure of UML"
+  },
+  "umlHexagon": "Hexagon",
+  "@umlHexagon": {
+    "description": "A figure of UML"
+  },
+  "umlClassWords": "Class\n--\n+ name: Text\n--\n+ greet()",
+  "@umlClassWords": {
+    "description": "The words of a new class. A line with -- draws a line"
+  },
+  "umlInterfaceWords": "«interface»\nSpeaks\n--\n+ greet()",
+  "@umlInterfaceWords": {
+    "description": "The words of a new interface"
+  },
+  "umlTableWords": "people\n--\nid: number (key)\nname: text",
+  "@umlTableWords": {
+    "description": "The words of a new table"
+  },
+  "umlSectionsHint": "A line with only -- draws a line between two parts.",
+  "@umlSectionsHint": {
+    "description": "How to write in a class"
+  },
+  "umlLine": "Line",
+  "@umlLine": {
+    "description": "How the line of a connector is"
+  },
+  "umlSolid": "solid",
+  "@umlSolid": {
+    "description": "A line"
+  },
+  "umlDashed": "dashed",
+  "@umlDashed": {
+    "description": "A line"
+  },
+  "umlDotted": "dotted",
+  "@umlDotted": {
+    "description": "A line"
+  },
+  "umlThick": "thick",
+  "@umlThick": {
+    "description": "A line"
+  },
+  "umlWay": "Way",
+  "@umlWay": {
+    "description": "How a connector goes"
+  },
+  "umlSquare": "square",
+  "@umlSquare": {
+    "description": "A way"
+  },
+  "umlStraight": "straight",
+  "@umlStraight": {
+    "description": "A way"
+  },
+  "umlCurved": "curved",
+  "@umlCurved": {
+    "description": "A way"
+  },
+  "umlStartTip": "Where it starts",
+  "@umlStartTip": {
+    "description": "The end of a connector"
+  },
+  "umlEndTip": "Where it ends",
+  "@umlEndTip": {
+    "description": "The end of a connector"
+  },
+  "umlTipNone": "nothing",
+  "@umlTipNone": {
+    "description": "How a connector ends"
+  },
+  "umlTipArrow": "arrow",
+  "@umlTipArrow": {
+    "description": "How a connector ends"
+  },
+  "umlTipOpen": "open arrow",
+  "@umlTipOpen": {
+    "description": "How a connector ends"
+  },
+  "umlTipTriangle": "empty triangle (inherits)",
+  "@umlTipTriangle": {
+    "description": "How a connector ends"
+  },
+  "umlTipDiamond": "empty diamond (has)",
+  "@umlTipDiamond": {
+    "description": "How a connector ends"
+  },
+  "umlTipFilledDiamond": "full diamond (is made of)",
+  "@umlTipFilledDiamond": {
+    "description": "How a connector ends"
+  },
+  "umlTipCircle": "circle",
+  "@umlTipCircle": {
+    "description": "How a connector ends"
+  },
+  "umlTipCross": "cross",
+  "@umlTipCross": {
+    "description": "How a connector ends"
+  },
+  "umlTipOne": "one",
+  "@umlTipOne": {
+    "description": "How a connector ends"
+  },
+  "umlTipMany": "many",
+  "@umlTipMany": {
+    "description": "How a connector ends"
+  },
+  "umlTipOneOrMany": "one or many",
+  "@umlTipOneOrMany": {
+    "description": "How a connector ends"
+  },
+  "umlTipZeroOrOne": "zero or one",
+  "@umlTipZeroOrOne": {
+    "description": "How a connector ends"
+  },
+  "umlTipZeroOrMany": "zero or many",
+  "@umlTipZeroOrMany": {
+    "description": "How a connector ends"
+  },
+  "umlWords": "Words in the middle",
+  "@umlWords": {
+    "description": "A text on a connector"
+  },
+  "umlStartWords": "Words at the start",
+  "@umlStartWords": {
+    "description": "A text on a connector"
+  },
+  "umlEndWords": "Words at the end",
+  "@umlEndWords": {
+    "description": "A text on a connector"
+  },
+  "umlTurn": "Turn it around",
+  "@umlTurn": {
+    "description": "Changes the direction of a connector"
+  }
+}

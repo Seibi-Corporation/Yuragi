@@ -53,7 +53,7 @@ fn a_file_that_makes_no_sense_is_refused() {
     for (what, result) in [
         ("a repeated number", file(&format!("{one},{one}"), "")),
         ("a loose connector", file(&one, r#"{"id":3,"from":1,"to":2}"#)),
-        ("a connector to itself", file(&one, r#"{"id":3,"from":1,"to":1}"#)),
+        ("a line to itself", file(&one, r#"{"id":3,"from":1,"to":1,"to_pin":1}"#)),
         ("a width under zero", file(&shape(1, "-9"), "")),
         ("a width without end", file(&shape(1, "1e99"), "")),
         ("something else", read("[1, 2]")),

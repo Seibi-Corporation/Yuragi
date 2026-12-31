@@ -44,6 +44,18 @@ impl Outline {
         Self(around(longest).into_iter().map(place).collect())
     }
 
+    /// Where the edge of a shape is, going from its middle to a point.
+    #[must_use]
+    pub fn toward_point(shape: &Shape, frame: Rect, point: Pos2) -> Pos2 {
+        let half = (frame.size() / 2.0).max(Vec2::splat(1.0));
+        let way = (point - frame.center()) / half;
+        let most = way.abs().max_elem();
+        if most < f32::EPSILON {
+            return frame.center();
+        }
+        frame.center() + reach(shape.kind, way / most) * half
+    }
+
     #[must_use]
     pub fn points(&self) -> &[Pos2] {
         &self.0
@@ -60,6 +72,7 @@ impl Outline {
                 | ShapeKind::Diamond
                 | ShapeKind::Parallelogram
                 | ShapeKind::Triangle
+                | ShapeKind::Hexagon
                 | ShapeKind::Picture
         )
     }
@@ -126,10 +139,15 @@ fn around_square(along: f32) -> Vec2 {
 /// Where the edge of a figure is in that direction, in halves of its frame.
 fn reach(kind: ShapeKind, way: Vec2) -> Vec2 {
     let corners: &[(f32, f32)] = match kind {
-        ShapeKind::Ellipse | ShapeKind::Lamp => return way.normalized(),
+        ShapeKind::Ellipse | ShapeKind::Lamp | ShapeKind::Start | ShapeKind::Finish => {
+            return way.normalized();
+        }
         ShapeKind::Switch => return rounded(way),
         ShapeKind::Diamond => &[(0.0, -1.0), (1.0, 0.0), (0.0, 1.0), (-1.0, 0.0)],
         ShapeKind::Triangle => &[(0.0, -1.0), (1.0, 1.0), (-1.0, 1.0)],
+        ShapeKind::Hexagon => {
+            &[(-0.75, -1.0), (0.75, -1.0), (1.0, 0.0), (0.75, 1.0), (-0.75, 1.0), (-1.0, 0.0)]
+        }
         ShapeKind::Parallelogram => &[(-0.75, -1.0), (1.0, -1.0), (0.75, 1.0), (-1.0, 1.0)],
         _ => return way,
     };

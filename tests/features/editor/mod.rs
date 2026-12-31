@@ -47,5 +47,6 @@ mod snapping_test;
 mod states_test;
 mod studio_test;
 mod time_test;
+mod uml_test;
 mod widgets_test;
 mod workshop_test;

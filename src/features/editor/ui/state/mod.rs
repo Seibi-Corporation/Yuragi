@@ -5,6 +5,7 @@ mod camera;
 mod carrying;
 mod chips;
 mod commands;
+mod connectors;
 mod copies;
 mod curve_editing;
 mod document_state;

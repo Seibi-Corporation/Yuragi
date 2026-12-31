@@ -4,6 +4,7 @@ use super::super::super::data::models::{Shape, ShapeKind};
 use super::super::state::{EditorState, LibraryState};
 use super::animation_fields::AnimationFields;
 use super::chip_fields::ChipFields;
+use super::connector_fields::ConnectorFields;
 use super::editor_names::{figure_name, kind_name, swatch_name};
 use super::figure_fields::FigureFields;
 use super::film_fields::FilmFields;
@@ -41,6 +42,9 @@ impl Inspector {
             YuragiText::new(&title, YuragiTypography::TITLE_3).show(ui);
             ui.add_space(YuragiSpacing::GAP_8);
             FilmFields::show(ui, texts, state, library);
+            if let Some(one) = state.single_connector().cloned() {
+                ConnectorFields::show(ui, texts, state, &one);
+            }
             if let Some(shape) = &single {
                 frame(ui, texts, state, shape);
                 level(ui, texts, state, shape);
@@ -78,7 +82,9 @@ impl Inspector {
                 actions(ui, texts, state, shape);
                 ui.add_space(YuragiSpacing::GAP_16);
                 let muted = YuragiColors::of(ui.ctx()).muted;
-                for hint in [texts.editor_write_hint, texts.editor_connect_hint] {
+                let sections = shape.kind.has_sections().then_some(texts.uml_sections_hint);
+                let hints = [texts.editor_write_hint, texts.editor_connect_hint];
+                for hint in sections.into_iter().chain(hints) {
                     YuragiText::new(hint, YuragiTypography::CAPTION).color(muted).show(ui);
                 }
             }

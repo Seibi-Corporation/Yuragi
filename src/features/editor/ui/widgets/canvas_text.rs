@@ -7,7 +7,9 @@ use egui::{
 };
 
 use super::super::super::data::models::Shape;
+use super::super::super::data::services::Sections;
 use super::super::state::EditorState;
+use super::sections_painter;
 use crate::core::constants::YuragiShortcuts;
 use crate::core::l10n::YuragiTexts;
 use crate::core::theme::{YuragiCanvas, YuragiColors, YuragiTheme, YuragiTypography};
@@ -15,6 +17,10 @@ use crate::core::theme::{YuragiCanvas, YuragiColors, YuragiTheme, YuragiTypograp
 /// The words of a shape, in its middle.
 pub fn paint_text(painter: &Painter, shape: &Shape, frame: Rect, zoom: f32) {
     if shape.text.is_empty() || font(zoom).size < YuragiCanvas::TEXT_VISIBLE {
+        return;
+    }
+    if shape.kind.has_sections() {
+        sections_painter::paint(painter, shape, frame, zoom);
         return;
     }
     let color = color(painter.ctx(), shape);
@@ -52,7 +58,13 @@ pub fn show(ui: &mut Ui, texts: &YuragiTexts, state: &mut EditorState) {
     let color = color(ui.ctx(), &shape);
     let width = text_width(&shape) * zoom;
     let height = lay_out(ui.painter(), &shape, &draft.text, zoom).size().y.max(font(zoom).size);
-    let place = place(&shape, frame, height, zoom);
+    let has_sections = shape.kind.has_sections();
+    let place = if has_sections {
+        frame.shrink2(vec2(YuragiCanvas::TEXT_MARGIN, YuragiCanvas::SECTION) * zoom)
+    } else {
+        place(&shape, frame, height, zoom)
+    };
+    let align = if has_sections { Align2::LEFT_TOP } else { Align2::CENTER_CENTER };
     let mut text = draft.text;
     let id = field_id();
     ui.visuals_mut().text_cursor.stroke.color = color;
@@ -64,7 +76,7 @@ pub fn show(ui: &mut Ui, texts: &YuragiTexts, state: &mut EditorState) {
         .margin(Margin::ZERO)
         .desired_rows(1)
         .desired_width(width)
-        .align(Align2::CENTER_CENTER)
+        .align(align)
         .return_key(YuragiShortcuts::NEW_LINE);
     let response = ui.put(place, field);
     ui.ctx().accesskit_node_builder(id, |node| node.set_label(texts.editor_text));
@@ -82,6 +94,7 @@ pub fn show(ui: &mut Ui, texts: &YuragiTexts, state: &mut EditorState) {
     } else if done || response.lost_focus() {
         let margin = 2.0 * YuragiCanvas::TEXT_MARGIN;
         let height = lay_out(ui.painter(), &shape, &text, 1.0).size().y + margin;
+        let height = if has_sections { Sections::height(&text) } else { height };
         // Words that go below do not need a larger shape.
         let height = if shape.has_words_below() { 0.0 } else { height };
         state.finish_text(height);

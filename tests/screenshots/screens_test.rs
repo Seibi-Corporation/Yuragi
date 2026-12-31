@@ -25,7 +25,7 @@ const THEMES: [(&str, Appearance); 3] = [
     ("high_contrast", Appearance::HighContrast),
 ];
 
-fn every_scene(name: &str, open: fn(Scene) -> AppHarness) {
+pub fn every_scene(name: &str, open: fn(Scene) -> AppHarness) {
     for (window, size, scale) in WINDOWS {
         for (theme, appearance) in THEMES {
             for (code, language) in [("en", AppLanguage::English), ("es", AppLanguage::Spanish)] {
@@ -264,36 +264,4 @@ fn editor_own_part() {
 #[test]
 fn editor_circuit_selected() {
     every_scene("editor_circuit_selected", Scene::open_circuit_selected);
-}
-
-#[test]
-fn editor_film() {
-    every_scene("editor_film", Scene::open_film);
-}
-
-#[test]
-fn studio_shows() {
-    every_scene("editor_studio_rig", Scene::open_studio_rig);
-    every_scene("editor_studio_model", Scene::open_studio_model);
-    every_scene("editor_studio_assets", Scene::open_studio_assets);
-}
-
-#[test]
-fn show_shows() {
-    every_scene("editor_show", Scene::open_show);
-}
-
-#[test]
-fn film_sounds_shows() {
-    every_scene("editor_sounds", Scene::open_sounds);
-}
-
-#[test]
-fn film_curves_shows() {
-    every_scene("editor_film_curves", Scene::open_film_curves);
-}
-
-#[test]
-fn editor_empty_film() {
-    every_scene("editor_empty_film", Scene::open_empty_film);
 }

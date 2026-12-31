@@ -1,7 +1,7 @@
 use egui::{Color32, Painter, Pos2, Rect, Shape as Drawing, Stroke, StrokeKind, pos2, vec2};
 
 use super::super::super::data::models::ShapeKind;
-use super::part_painter;
+use super::{part_painter, uml_painter};
 use crate::core::theme::{YuragiRadius, YuragiSwatchColors};
 
 /// How many lines make half of the curve of a cylinder.
@@ -68,6 +68,17 @@ impl ShapePainter {
             ShapeKind::Button => part_painter::button(painter, frame, colors, stroke, zoom),
             ShapeKind::Slider => part_painter::slider(painter, frame, colors, stroke, level),
             ShapeKind::Lamp => part_painter::lamp(painter, frame, colors, stroke, level),
+            ShapeKind::Class
+            | ShapeKind::Table
+            | ShapeKind::Actor
+            | ShapeKind::Package
+            | ShapeKind::Note
+            | ShapeKind::Start
+            | ShapeKind::Finish
+            | ShapeKind::Lifeline
+            | ShapeKind::Hexagon => {
+                uml_painter::figure(painter, kind, frame, colors, stroke, zoom);
+            }
             ShapeKind::Meter => part_painter::meter(painter, frame, colors, stroke, level),
         }
     }

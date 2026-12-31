@@ -1,6 +1,7 @@
-use egui::{Pos2, Rect, Vec2, pos2};
+use egui::{Pos2, Rect, Vec2, pos2, vec2};
 
-use super::super::models::{Connector, Shape, Side};
+use super::super::models::{Connector, LineWay, Shape, Side};
+use super::LinePath;
 use crate::core::theme::YuragiCanvas;
 
 /// Finds the way of a connector: straight lines with square turns.
@@ -10,16 +11,47 @@ impl ConnectorRoute {
     /// The way of a connector between two shapes that are seen in these frames.
     #[must_use]
     pub fn of(one: &Connector, from: (&Shape, Rect), to: (&Shape, Rect)) -> Vec<Pos2> {
+        Self::beside(one, from, to, 0.0)
+    }
+
+    /// The same, this far from the middle of its sides, when there are others
+    /// between the same shapes.
+    #[must_use]
+    pub fn beside(
+        one: &Connector,
+        from: (&Shape, Rect),
+        to: (&Shape, Rect),
+        shift: f32,
+    ) -> Vec<Pos2> {
+        if one.from == one.to {
+            return LinePath::around(from.1, shift);
+        }
         let place = |(shape, frame): (&Shape, Rect), pin: Option<u32>| {
             shape.pin(pin).map(|pin| (pin.place(frame), pin.side))
         };
         let (start, end) = (place(from, one.from_pin), place(to, one.to_pin));
-        if start.is_none() && end.is_none() {
-            return Self::between(from.1, to.1);
+        let is_free = start.is_none() && end.is_none();
+        match one.look.way {
+            LineWay::Straight if is_free => return LinePath::straight(from, to, shift),
+            LineWay::Square if is_free => return Self::shifted_between(from.1, to.1, shift),
+            _ => {}
         }
         let (start_side, end_side) = Self::sides(from.1, to.1);
         let start = start.unwrap_or((start_side.middle(from.1), start_side));
         let end = end.unwrap_or((end_side.middle(to.1), end_side));
+        match one.look.way {
+            LineWay::Straight => return vec![start.0, end.0],
+            LineWay::Curved => {
+                let aside = |side: Side| {
+                    if side.is_horizontal() { vec2(0.0, shift) } else { vec2(shift, 0.0) }
+                };
+                return LinePath::curve(
+                    (start.0 + aside(start.1), start.1),
+                    (end.0 + aside(end.1), end.1),
+                );
+            }
+            LineWay::Square => {}
+        }
         // The lines of different pins turn at different places, or they would
         // look like one.
         let away = |shape: &Shape, frame: Rect, pin: Option<u32>| {
@@ -115,8 +147,19 @@ impl ConnectorRoute {
     /// The points from the edge of one shape to the edge of the other.
     #[must_use]
     pub fn between(from: Rect, to: Rect) -> Vec<Pos2> {
+        Self::shifted_between(from, to, 0.0)
+    }
+
+    fn shifted_between(from: Rect, to: Rect, shift: f32) -> Vec<Pos2> {
         let (start_side, end_side) = Self::sides(from, to);
-        let (start, end) = (start_side.middle(from), end_side.middle(to));
+        let aside = |side: Side, frame: Rect| {
+            // Never out of the side.
+            let room = (frame.size() / 2.0 - Vec2::splat(YuragiCanvas::SECTION)).max(Vec2::ZERO);
+            let shift = Vec2::splat(shift).clamp(-room, room);
+            let shift = if side.is_horizontal() { vec2(0.0, shift.y) } else { vec2(shift.x, 0.0) };
+            side.middle(frame) + shift
+        };
+        let (start, end) = (aside(start_side, from), aside(end_side, to));
         if start_side == end_side {
             // One shape is over the other: go around on the right.
             let x = start.x.max(end.x) + YuragiCanvas::STUB;

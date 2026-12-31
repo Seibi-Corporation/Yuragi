@@ -89,6 +89,8 @@ impl YuragiSizes {
     pub const STUDIO_LINES: f32 = 4.0;
     /// The bar of a presentation, and how far it is from the edge.
     pub const SHOW_BAR: f32 = 24.0;
+    /// The lines of the small drawing of a class.
+    pub const SAMPLE_SECTIONS: [f32; 2] = [0.35, 0.68];
     /// The lines of a wave: how far apart they are, and how thick.
     pub const WAVE_STEP: f32 = 3.0;
     pub const WAVE_LINE: f32 = 2.0;

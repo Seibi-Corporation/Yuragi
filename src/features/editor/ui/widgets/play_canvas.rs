@@ -8,9 +8,9 @@ use super::super::super::data::models::{ChipKind, Diagram, ObjectId, Shape, Shap
 use super::super::super::data::services::{Devices, Lanes, Player};
 use super::super::state::{Camera, EditorState, Stage};
 use super::canvas::{navigate, object_id};
-use super::canvas_connectors::paint_route;
 use super::canvas_overlay::pattern;
 use super::chip_names::spoken_reading;
+use super::connector_painter::ConnectorPainter;
 use super::device_keys;
 use super::editor_names::shape_name;
 use super::fork_painter::ForkPainter;
@@ -156,7 +156,7 @@ fn connectors(
         let color = if from.is_on() { colors.selection } else { colors.text };
         let presence = stage.presence(one.from).min(stage.presence(one.to));
         let color = color.gamma_multiply(presence);
-        paint_route(ui.painter(), camera, &route, color);
+        ConnectorPainter { painter: ui.painter(), camera, color }.show(one, &route);
     }
     forks.paint(ui.painter(), camera);
 }

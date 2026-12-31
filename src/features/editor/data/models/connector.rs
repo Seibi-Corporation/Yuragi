@@ -1,6 +1,6 @@
 use serde::{Deserialize, Serialize};
 
-use super::ObjectId;
+use super::{ConnectorLook, ObjectId, Tip};
 
 /// An arrow from one shape to another. It finds its own way between them, so
 /// it stays neat when they move.
@@ -14,6 +14,18 @@ pub struct Connector {
     pub from_pin: Option<u32>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub to_pin: Option<u32>,
+    #[serde(default, skip_serializing_if = "ConnectorLook::is_usual")]
+    pub look: ConnectorLook,
+}
+
+impl Connector {
+    /// What its ends have. The lines of a circuit have no arrow, unless a
+    /// person puts one.
+    #[must_use]
+    pub fn tips(&self) -> [Tip; 2] {
+        let usual = if self.to_pin.is_none() { Tip::Arrow } else { Tip::None };
+        [self.look.start, self.look.end.unwrap_or(usual)]
+    }
 }
 
 /// One end of a connector.

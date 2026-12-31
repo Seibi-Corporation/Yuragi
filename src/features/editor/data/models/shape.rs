@@ -36,9 +36,26 @@ pub enum ShapeKind {
     Slider,
     Lamp,
     Meter,
+    /// The ones of UML. The words of the first two are in parts.
+    Class,
+    Table,
+    Actor,
+    Package,
+    Note,
+    Start,
+    Finish,
+    /// The time of somebody, from top to bottom.
+    Lifeline,
+    Hexagon,
 }
 
 impl ShapeKind {
+    /// Its words are in parts, one under another.
+    #[must_use]
+    pub const fn has_sections(self) -> bool {
+        matches!(self, Self::Class | Self::Table)
+    }
+
     /// The ones with a level, which can be used and joined.
     pub const PARTS: [Self; 5] =
         [Self::Switch, Self::Button, Self::Slider, Self::Lamp, Self::Meter];
@@ -73,6 +90,10 @@ impl ShapeKind {
             Self::Lamp => YuragiCanvas::LAMP,
             Self::Button => YuragiCanvas::BUTTON,
             Self::Slider | Self::Meter => YuragiCanvas::BAR,
+            Self::Class | Self::Table => YuragiCanvas::CLASS,
+            Self::Actor => YuragiCanvas::ACTOR,
+            Self::Start | Self::Finish => YuragiCanvas::STATE_DOT,
+            Self::Lifeline => YuragiCanvas::LIFELINE,
             _ => YuragiCanvas::SHAPE,
         };
         size.into()
@@ -83,7 +104,7 @@ impl ShapeKind {
     pub const fn text_width(self) -> f32 {
         match self {
             Self::Diamond | Self::Triangle => YuragiCanvas::TEXT_IN_POINTED,
-            Self::Ellipse | Self::Parallelogram => YuragiCanvas::TEXT_IN_SLANTED,
+            Self::Ellipse | Self::Parallelogram | Self::Hexagon => YuragiCanvas::TEXT_IN_SLANTED,
             _ => 1.0,
         }
     }
@@ -185,9 +206,27 @@ impl Shape {
     pub const fn has_words_below(&self) -> bool {
         let speaks = matches!(
             self.kind,
-            ShapeKind::Switch | ShapeKind::Slider | ShapeKind::Lamp | ShapeKind::Meter
+            ShapeKind::Switch
+                | ShapeKind::Slider
+                | ShapeKind::Lamp
+                | ShapeKind::Meter
+                | ShapeKind::Actor
+                | ShapeKind::Start
+                | ShapeKind::Finish
+                | ShapeKind::Lifeline
         );
         speaks || self.picture.is_some() || self.has_chip_below()
+    }
+
+    /// How a person would call it by its words. Of a class, only its name.
+    #[must_use]
+    pub fn called(&self) -> &str {
+        if !self.kind.has_sections() {
+            return &self.text;
+        }
+        // What is above the name, as «interface», is what it is.
+        let is_name = |line: &&str| !line.is_empty() && !line.starts_with(['«', '<']);
+        self.text.lines().map(str::trim).find(is_name).unwrap_or(&self.text)
     }
 
     /// Takes the figure of another one, with what fills it.

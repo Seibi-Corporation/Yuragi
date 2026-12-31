@@ -1285,6 +1285,96 @@ pub struct YuragiTexts {
     pub studio_back: &'static str,
     /// Goes back to the editor
     pub studio_leave: &'static str,
+    /// The group of figures of UML
+    pub uml_panel: &'static str,
+    /// A figure of UML
+    pub uml_class: &'static str,
+    /// A figure of UML
+    pub uml_interface: &'static str,
+    /// A figure of UML
+    pub uml_table: &'static str,
+    /// A figure of UML
+    pub uml_actor: &'static str,
+    /// A figure of UML
+    pub uml_use_case: &'static str,
+    /// A figure of UML
+    pub uml_package: &'static str,
+    /// A figure of UML
+    pub uml_note: &'static str,
+    /// A figure of UML
+    pub uml_state: &'static str,
+    /// A figure of UML
+    pub uml_start: &'static str,
+    /// A figure of UML
+    pub uml_finish: &'static str,
+    /// A figure of UML
+    pub uml_lifeline: &'static str,
+    /// A figure of UML
+    pub uml_hexagon: &'static str,
+    /// The words of a new class. A line with -- draws a line
+    pub uml_class_words: &'static str,
+    /// The words of a new interface
+    pub uml_interface_words: &'static str,
+    /// The words of a new table
+    pub uml_table_words: &'static str,
+    /// How to write in a class
+    pub uml_sections_hint: &'static str,
+    /// How the line of a connector is
+    pub uml_line: &'static str,
+    /// A line
+    pub uml_solid: &'static str,
+    /// A line
+    pub uml_dashed: &'static str,
+    /// A line
+    pub uml_dotted: &'static str,
+    /// A line
+    pub uml_thick: &'static str,
+    /// How a connector goes
+    pub uml_way: &'static str,
+    /// A way
+    pub uml_square: &'static str,
+    /// A way
+    pub uml_straight: &'static str,
+    /// A way
+    pub uml_curved: &'static str,
+    /// The end of a connector
+    pub uml_start_tip: &'static str,
+    /// The end of a connector
+    pub uml_end_tip: &'static str,
+    /// How a connector ends
+    pub uml_tip_none: &'static str,
+    /// How a connector ends
+    pub uml_tip_arrow: &'static str,
+    /// How a connector ends
+    pub uml_tip_open: &'static str,
+    /// How a connector ends
+    pub uml_tip_triangle: &'static str,
+    /// How a connector ends
+    pub uml_tip_diamond: &'static str,
+    /// How a connector ends
+    pub uml_tip_filled_diamond: &'static str,
+    /// How a connector ends
+    pub uml_tip_circle: &'static str,
+    /// How a connector ends
+    pub uml_tip_cross: &'static str,
+    /// How a connector ends
+    pub uml_tip_one: &'static str,
+    /// How a connector ends
+    pub uml_tip_many: &'static str,
+    /// How a connector ends
+    pub uml_tip_one_or_many: &'static str,
+    /// How a connector ends
+    pub uml_tip_zero_or_one: &'static str,
+    /// How a connector ends
+    pub uml_tip_zero_or_many: &'static str,
+    /// A text on a connector
+    pub uml_words: &'static str,
+    /// A text on a connector
+    pub uml_start_words: &'static str,
+    /// A text on a connector
+    pub uml_end_words: &'static str,
+    /// Changes the direction of a connector
+    pub uml_turn: &'static str,
     /// Main line of the start screen
     pub welcome_title: &'static str,
     /// Explains what can be done in this version
@@ -1940,6 +2030,51 @@ impl YuragiTexts {
         studio_next: "Go on",
         studio_back: "Step back",
         studio_leave: "Stop presenting",
+        uml_panel: "UML and data",
+        uml_class: "Class",
+        uml_interface: "Interface",
+        uml_table: "Table",
+        uml_actor: "Actor",
+        uml_use_case: "Use case",
+        uml_package: "Package",
+        uml_note: "Note",
+        uml_state: "State",
+        uml_start: "Initial state",
+        uml_finish: "Final state",
+        uml_lifeline: "Lifeline",
+        uml_hexagon: "Hexagon",
+        uml_class_words: "Class\n--\n+ name: Text\n--\n+ greet()",
+        uml_interface_words: "«interface»\nSpeaks\n--\n+ greet()",
+        uml_table_words: "people\n--\nid: number (key)\nname: text",
+        uml_sections_hint: "A line with only -- draws a line between two parts.",
+        uml_line: "Line",
+        uml_solid: "solid",
+        uml_dashed: "dashed",
+        uml_dotted: "dotted",
+        uml_thick: "thick",
+        uml_way: "Way",
+        uml_square: "square",
+        uml_straight: "straight",
+        uml_curved: "curved",
+        uml_start_tip: "Where it starts",
+        uml_end_tip: "Where it ends",
+        uml_tip_none: "nothing",
+        uml_tip_arrow: "arrow",
+        uml_tip_open: "open arrow",
+        uml_tip_triangle: "empty triangle (inherits)",
+        uml_tip_diamond: "empty diamond (has)",
+        uml_tip_filled_diamond: "full diamond (is made of)",
+        uml_tip_circle: "circle",
+        uml_tip_cross: "cross",
+        uml_tip_one: "one",
+        uml_tip_many: "many",
+        uml_tip_one_or_many: "one or many",
+        uml_tip_zero_or_one: "zero or one",
+        uml_tip_zero_or_many: "zero or many",
+        uml_words: "Words in the middle",
+        uml_start_words: "Words at the start",
+        uml_end_words: "Words at the end",
+        uml_turn: "Turn it around",
         welcome_title: "Diagrams that move and answer",
         welcome_message: "Draw shapes, join them and make them move.",
         welcome_start: "Start drawing",
@@ -2589,6 +2724,51 @@ impl YuragiTexts {
         studio_next: "Seguir",
         studio_back: "Regresar un paso",
         studio_leave: "Terminar",
+        uml_panel: "UML y datos",
+        uml_class: "Clase",
+        uml_interface: "Interfaz",
+        uml_table: "Tabla",
+        uml_actor: "Actor",
+        uml_use_case: "Caso de uso",
+        uml_package: "Paquete",
+        uml_note: "Nota",
+        uml_state: "Estado",
+        uml_start: "Estado inicial",
+        uml_finish: "Estado final",
+        uml_lifeline: "Línea de vida",
+        uml_hexagon: "Hexágono",
+        uml_class_words: "Clase\n--\n+ nombre: Texto\n--\n+ saludar()",
+        uml_interface_words: "«interfaz»\nHabla\n--\n+ saludar()",
+        uml_table_words: "personas\n--\nid: número (llave)\nnombre: texto",
+        uml_sections_hint: "Un renglón con solo -- dibuja una línea entre dos partes.",
+        uml_line: "Línea",
+        uml_solid: "continua",
+        uml_dashed: "de rayas",
+        uml_dotted: "de puntos",
+        uml_thick: "gruesa",
+        uml_way: "Camino",
+        uml_square: "en escuadra",
+        uml_straight: "recto",
+        uml_curved: "curvo",
+        uml_start_tip: "Donde empieza",
+        uml_end_tip: "Donde termina",
+        uml_tip_none: "nada",
+        uml_tip_arrow: "flecha",
+        uml_tip_open: "flecha abierta",
+        uml_tip_triangle: "triángulo vacío (hereda)",
+        uml_tip_diamond: "rombo vacío (tiene)",
+        uml_tip_filled_diamond: "rombo lleno (se compone de)",
+        uml_tip_circle: "círculo",
+        uml_tip_cross: "cruz",
+        uml_tip_one: "uno",
+        uml_tip_many: "muchos",
+        uml_tip_one_or_many: "uno o muchos",
+        uml_tip_zero_or_one: "cero o uno",
+        uml_tip_zero_or_many: "cero o muchos",
+        uml_words: "Palabras en medio",
+        uml_start_words: "Palabras al inicio",
+        uml_end_words: "Palabras al final",
+        uml_turn: "Voltear",
         welcome_title: "Diagramas que se mueven y responden",
         welcome_message: "Dibuja figuras, únelas y dales movimiento.",
         welcome_start: "Empezar a dibujar",

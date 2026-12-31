@@ -6,7 +6,7 @@ use std::sync::mpsc::{Receiver, TryRecvError, channel};
 use egui::{Context, Pos2, Rect, Vec2};
 
 use super::super::super::data::models::{ObjectId, Picture, ShapeKind};
-use super::super::super::data::services::{Brought, PictureSource, Snapping};
+use super::super::super::data::services::{Brought, PictureSource, Sections, Snapping};
 use super::EditorState;
 use crate::core::errors::Failure;
 use crate::core::theme::{YuragiCanvas, YuragiSwatch};
@@ -76,6 +76,30 @@ impl EditorState {
             }
         }
         failure
+    }
+
+    /// A shape with words, as large as they need.
+    pub fn add_filled(&mut self, kind: ShapeKind, words: String, center: Pos2) -> ObjectId {
+        let size = kind.size();
+        let size = if kind.has_sections() {
+            size.max(egui::vec2(Sections::width(&words), Sections::height(&words)))
+        } else {
+            size
+        };
+        let corner = {
+            let corner = center - size / 2.0;
+            Pos2::new(Snapping::on_grid(corner.x), Snapping::on_grid(corner.y))
+        };
+        let id = self.change(None, |diagram| {
+            let frame = Rect::from_min_size(corner, size);
+            let id = diagram.add(kind, frame, YuragiSwatch::default());
+            if let Some(shape) = diagram.shape_mut(id) {
+                shape.text = words;
+            }
+            id
+        });
+        self.select([id]);
+        id
     }
 
     /// Words from another program, as a text in the middle of the view.

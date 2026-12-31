@@ -288,3 +288,8 @@ fn the_tracks_of_the_studio_show_their_ring() {
 fn the_bar_of_a_presentation_shows_its_ring() {
     walk(Scene::open_show, 4);
 }
+
+#[test]
+fn every_figure_of_uml_shows_its_ring() {
+    walk(Scene::open_uml, 61);
+}

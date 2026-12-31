@@ -1,12 +1,10 @@
-use egui::{
-    Color32, Painter, Pos2, Rect, Response, Role, Sense, Shape as Drawing, Stroke, Ui, Vec2,
-};
-use egui::{WidgetInfo, epaint::QuadraticBezierShape};
+use egui::{Rect, Response, Role, Sense, Ui, Vec2, WidgetInfo};
 
 use super::super::super::data::models::Connector;
 use super::super::super::data::services::{ConnectorRoute, Lanes};
-use super::super::state::{Camera, EditorState};
+use super::super::state::EditorState;
 use super::canvas::object_id;
+use super::connector_painter::ConnectorPainter;
 use super::editor_names::connector_name;
 use super::fork_painter::ForkPainter;
 use super::in_view::InView;
@@ -67,11 +65,10 @@ pub fn show(ui: &Ui, texts: &YuragiTexts, state: &mut EditorState) -> Option<Res
         }
         let is_marked = hovered || response.hovered() || state.selection().contains(one.id);
         let color = if is_marked { colors.selection } else { colors.text };
-        let has_arrow = one.to_pin.is_none();
         // A line is seen as much as its two ends.
         let presence = state.stage.presence(one.from).min(state.stage.presence(one.to));
         let color = color.gamma_multiply(presence);
-        paint_line(ui.painter(), &state.camera, &route, color, 1.0, has_arrow);
+        ConnectorPainter { painter: ui.painter(), camera: &state.camera, color }.show(&one, &route);
         forks.add(&one, &route, color);
         if response.has_focus() {
             focused = Some(response);
@@ -79,56 +76,4 @@ pub fn show(ui: &Ui, texts: &YuragiTexts, state: &mut EditorState) -> Option<Res
     }
     forks.paint(ui.painter(), &state.camera);
     focused
-}
-
-/// The line with round corners and an arrow at the end.
-pub fn paint_route(painter: &Painter, camera: &Camera, route: &[Pos2], color: Color32) {
-    paint_line(painter, camera, route, color, 1.0, true);
-}
-
-/// The same, that many times thicker. The lines of a circuit have no arrow.
-pub fn paint_line(
-    painter: &Painter,
-    camera: &Camera,
-    route: &[Pos2],
-    color: Color32,
-    thick: f32,
-    has_arrow: bool,
-) {
-    let stroke = Stroke::new(YuragiCanvas::CONNECTOR * camera.zoom().max(0.5) * thick, color);
-    let points: Vec<Pos2> = route.iter().map(|point| camera.to_screen(*point)).collect();
-    let [.., before, end] = points.as_slice() else { return };
-    let arrow = YuragiCanvas::ARROW * camera.zoom();
-    let way = (*end - *before).normalized();
-    let base = *end - way * arrow;
-
-    if camera.zoom() < YuragiCanvas::FAR {
-        // The round corners would not be seen.
-        painter.line(points, stroke);
-        return;
-    }
-
-    let mut start = points[0];
-    for turn in points.windows(3) {
-        let radius = (YuragiCanvas::CONNECTOR_CORNER * camera.zoom())
-            .min(turn[0].distance(turn[1]) / 2.0)
-            .min(turn[1].distance(turn[2]) / 2.0);
-        let enter = turn[1] - (turn[1] - turn[0]).normalized() * radius;
-        let leave = turn[1] + (turn[2] - turn[1]).normalized() * radius;
-        painter.line_segment([start, enter], stroke);
-        painter.add(QuadraticBezierShape::from_points_stroke(
-            [enter, turn[1], leave],
-            false,
-            Color32::TRANSPARENT,
-            stroke,
-        ));
-        start = leave;
-    }
-    if !has_arrow {
-        painter.line_segment([start, *end], stroke);
-        return;
-    }
-    painter.line_segment([start, base], stroke);
-    let wing = way.rot90() * arrow / 2.0;
-    painter.add(Drawing::convex_polygon(vec![*end, base + wing, base - wing], color, Stroke::NONE));
 }

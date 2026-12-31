@@ -13,6 +13,7 @@ use crate::core::theme::{YuragiCanvas, YuragiSwatch};
 pub enum PanelGroup {
     #[default]
     Shapes,
+    Uml,
     Logic,
     Sums,
     Memory,

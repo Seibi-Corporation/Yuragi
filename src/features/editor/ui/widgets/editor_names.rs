@@ -1,6 +1,8 @@
 //! How things are called, on the screen and by a screen reader.
 
-use super::super::super::data::models::{Connector, Diagram, ObjectId, Recipe, Shape, ShapeKind};
+use super::super::super::data::models::{
+    Connector, Diagram, ObjectId, Recipe, Shape, ShapeKind, Tip,
+};
 use super::super::super::data::services::{MotionProblem, MotionProblemKind};
 use super::chip_names::chip_name;
 use crate::core::l10n::YuragiTexts;
@@ -25,6 +27,15 @@ pub const fn kind_name(kind: ShapeKind, texts: &YuragiTexts) -> &'static str {
         ShapeKind::Slider => texts.editor_slider,
         ShapeKind::Lamp => texts.editor_lamp,
         ShapeKind::Meter => texts.editor_meter,
+        ShapeKind::Class => texts.uml_class,
+        ShapeKind::Table => texts.uml_table,
+        ShapeKind::Actor => texts.uml_actor,
+        ShapeKind::Package => texts.uml_package,
+        ShapeKind::Note => texts.uml_note,
+        ShapeKind::Start => texts.uml_start,
+        ShapeKind::Finish => texts.uml_finish,
+        ShapeKind::Lifeline => texts.uml_lifeline,
+        ShapeKind::Hexagon => texts.uml_hexagon,
     }
 }
 
@@ -55,7 +66,7 @@ pub const fn figure_name(shape: &Shape, texts: &YuragiTexts) -> &'static str {
 
 pub fn shape_name(shape: &Shape, texts: &YuragiTexts) -> String {
     let kind = figure_name(shape, texts);
-    match [&shape.name, &shape.text].into_iter().find(|words| !words.is_empty()) {
+    match [shape.name.as_str(), shape.called()].into_iter().find(|words| !words.is_empty()) {
         Some(words) => texts.editor_named(kind, words),
         // A circuit has many of the same.
         None if shape.chip.is_some() => short_name(shape, texts),
@@ -77,7 +88,7 @@ pub fn short_name(shape: &Shape, texts: &YuragiTexts) -> String {
     } else if shape.text.is_empty() {
         texts.editor_numbered(figure_name(shape, texts), &shape.id.0.to_string())
     } else {
-        shape.text.clone()
+        shape.called().to_owned()
     }
 }
 
@@ -89,7 +100,7 @@ pub fn connector_name(one: &Connector, diagram: &Diagram, texts: &YuragiTexts) -
             } else if shape.text.is_empty() {
                 figure_name(shape, texts).to_owned()
             } else {
-                shape.text.clone()
+                shape.called().to_owned()
             }
         })
     };
@@ -130,5 +141,23 @@ pub fn problem_text(problem: &MotionProblem, texts: &YuragiTexts) -> String {
         MotionProblemKind::Empty => texts.motion_empty.to_owned(),
         MotionProblemKind::NoObject(word) => texts.motion_no_object(line, word),
         MotionProblemKind::Loose => texts.motion_loose(line),
+    }
+}
+
+pub const fn tip_name(tip: Tip, texts: &YuragiTexts) -> &'static str {
+    match tip {
+        Tip::None => texts.uml_tip_none,
+        Tip::Arrow => texts.uml_tip_arrow,
+        Tip::Open => texts.uml_tip_open,
+        Tip::Triangle => texts.uml_tip_triangle,
+        Tip::Diamond => texts.uml_tip_diamond,
+        Tip::FilledDiamond => texts.uml_tip_filled_diamond,
+        Tip::Circle => texts.uml_tip_circle,
+        Tip::Cross => texts.uml_tip_cross,
+        Tip::One => texts.uml_tip_one,
+        Tip::Many => texts.uml_tip_many,
+        Tip::OneOrMany => texts.uml_tip_one_or_many,
+        Tip::ZeroOrOne => texts.uml_tip_zero_or_one,
+        Tip::ZeroOrMany => texts.uml_tip_zero_or_many,
     }
 }

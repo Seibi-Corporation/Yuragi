@@ -140,6 +140,32 @@ impl YuragiCanvas {
     pub const NEIGHBOR_GAP: f32 = 72.0;
     /// How far a copy lands from the original.
     pub const COPY_STEP: f32 = 24.0;
+    /// The figures of UML.
+    pub const CLASS: [f32; 2] = [176.0, 120.0];
+    pub const ACTOR: [f32; 2] = [48.0, 80.0];
+    pub const STATE_DOT: [f32; 2] = [32.0, 32.0];
+    pub const LIFELINE: [f32; 2] = [16.0, 240.0];
+    /// The arms, the hips and the head of a person, in parts of the figure.
+    pub const ACTOR_PARTS: [f32; 3] = [0.42, 0.66, 0.42];
+    pub const STATE_INSIDE: f32 = 0.6;
+    pub const HEXAGON_LEAN: f32 = 0.125;
+    /// How much of a package its tab takes, and the folded corner of a note.
+    pub const PACKAGE_TAB: [f32; 2] = [0.45, 0.22];
+    pub const NOTE_FOLD: f32 = 16.0;
+    /// Above and below each part of a class.
+    pub const SECTION: f32 = 8.0;
+    /// About how wide a letter is, to guess the size of something with words.
+    pub const LETTER_WIDE: f32 = 7.6;
+    /// The strokes of a line and what is between them.
+    pub const DASH: [f32; 2] = [8.0, 5.0];
+    pub const DOTS: [f32; 2] = [2.0, 4.0];
+    pub const LINE_THICK: f32 = 1.8;
+    /// The cosine of an angle so open that nobody sees a corner.
+    pub const NO_CORNER: f32 = 0.9;
+    /// How much larger an empty tip is, so its hole is seen.
+    pub const TIP_EMPTY: f32 = 1.4;
+    /// Two connectors between the same shapes.
+    pub const CONNECTORS_APART: f32 = 32.0;
     pub const OUTLINE: f32 = 1.5;
     pub const TEXT_MARGIN: f32 = 12.0;
     /// How much of the width a text uses in a figure with slanted or pointed

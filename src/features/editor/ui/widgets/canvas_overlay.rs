@@ -5,9 +5,9 @@ use egui::{Context, LayerId, Order, Painter, Pos2, Rect, Stroke, StrokeKind, Ui}
 use super::super::super::data::models::{Diagram, Pattern, ShapeKind, Side};
 use super::super::super::data::services::ConnectorRoute;
 use super::super::state::{Camera, EditorState, Gesture, NewObject};
-use super::canvas_connectors::paint_route;
 use super::canvas_text::paint_text;
 use super::chip_painter::ChipPainter;
+use super::connector_painter::{ConnectorPainter, paint_route};
 use super::drawing_painter::DrawingPainter;
 use super::moving_shape::look;
 use super::photo_painter::PhotoPainter;
@@ -143,7 +143,7 @@ pub fn new_object(ctx: &Context, state: &EditorState) {
             content.set_chip(id, *chip);
             content
         }
-        NewObject::Shape(kind) => {
+        NewObject::Shape(kind) | NewObject::Filled(kind, _) => {
             let mut content = Diagram::default();
             let frame = Rect::from_min_size(egui::Pos2::ZERO, kind.size());
             content.add(*kind, frame, YuragiSwatch::default());
@@ -176,7 +176,8 @@ pub fn picture(painter: &Painter, content: &Diagram, place: Rect, theme: YuragiT
     for one in content.connectors() {
         if let (Some(from), Some(to)) = (content.shape(one.from), content.shape(one.to)) {
             let route = ConnectorRoute::of(one, (from, from.frame), (to, to.frame));
-            paint_route(painter, &camera, &route, YuragiColors::for_theme(theme).text);
+            let color = YuragiColors::for_theme(theme).text;
+            ConnectorPainter { painter, camera: &camera, color }.show(one, &route);
         }
     }
     let zoom = camera.zoom();

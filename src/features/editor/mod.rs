@@ -5,12 +5,12 @@ mod ui;
 
 pub use data::models::{
     Animation, Background, Block, BlockKind, Check, Chip, ChipKind, Clip, Condition, Connector,
-    Contour, DevicePlaces, Diagram, Drawing, Effect, End, Event, Expression, Film, FilmGrip,
-    FilmLine, FilmPiece, FilmPoint, FilmProperty, Flow, Formula, FormulaTarget, GestureKind,
-    GestureMove, Gestures, Knot, Library, Looks, ObjectId, OwnAnimation, OwnId, Paint, Pattern,
-    Picture, Pin, PinId, Pose, Reading, Recipe, Rule, SavedCurve, Script, Shape, ShapeKind,
-    ShiftWay, Side, Signal, Slot, Sound, SoundClip, StateTag, Step, Track, Wave, WaveForm, Widget,
-    WorkDraft,
+    ConnectorLook, Contour, DevicePlaces, Diagram, Drawing, Effect, End, Event, Expression, Film,
+    FilmGrip, FilmLine, FilmPiece, FilmPoint, FilmProperty, Flow, Formula, FormulaTarget,
+    GestureKind, GestureMove, Gestures, Knot, Library, LineStyle, LineWay, Looks, ObjectId,
+    OwnAnimation, OwnId, Paint, Pattern, Picture, Pin, PinId, Pose, Reading, Recipe, Rule,
+    SavedCurve, Script, Shape, ShapeKind, ShiftWay, Side, Signal, Slot, Sound, SoundClip, StateTag,
+    Step, Tip, Track, Wave, WaveForm, Widget, WorkDraft,
 };
 pub use data::repositories::{
     DiagramRepository, FileDiagramRepository, FileWidgetRepository, WidgetRepository,
@@ -18,9 +18,9 @@ pub use data::repositories::{
 pub use data::services::{
     Assembler, Brought, CellsText, ChipSymbol, Circuit, CodeProblem, CodeProblemKind, Combining,
     ConnectorRoute, Cue, Devices, DiagramFile, DigitShape, DrawingMaker, DrawingMesh, FilmText,
-    Fork, Guide, Lanes, Logic, MotionProblem, MotionProblemKind, MotionText, Outline,
-    PictureReader, PictureSource, Player, Snapping, SoundMixer, SoundReader, SvgReader, Tone,
-    ToneMixer, Trace, Traces, TruthTable, copy_of,
+    Fork, Guide, Lanes, LinePath, Logic, MotionProblem, MotionProblemKind, MotionText, Outline,
+    PictureReader, PictureSource, Player, Sections, Snapping, SoundMixer, SoundReader, SvgReader,
+    Tone, ToneMixer, Trace, Traces, TruthTable, copy_of,
 };
 pub use ui::screens::{EditorAction, EditorScreen};
 pub use ui::state::{

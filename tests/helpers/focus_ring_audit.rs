@@ -8,7 +8,7 @@ use egui::{Color32, Key, Pos2, Rect, pos2};
 use egui_kittest::kittest::{NodeT as _, Queryable as _};
 use image::RgbaImage;
 use yuragi::core::theme::{YuragiBorders, YuragiCanvas, YuragiColors, YuragiRadius, YuragiSizes};
-use yuragi::features::editor::{Chip, ConnectorRoute, Diagram, ObjectId};
+use yuragi::features::editor::{Chip, ConnectorRoute, Diagram, Lanes, ObjectId};
 
 use super::AppHarness;
 use super::contrast::contrast;
@@ -210,9 +210,10 @@ const FAR: f32 = 0.3;
 fn is_drawn(harness: &AppHarness, rect: Rect) -> bool {
     let editor = harness.state().editor();
     let diagram = editor.diagram();
-    let frame = |id| diagram.shape(id).map(|shape| shape.frame);
+    let lanes = Lanes::of(diagram, |shape| shape.frame);
     let connectors = diagram.connectors().iter().filter_map(|one| {
-        ConnectorRoute::middle(&ConnectorRoute::between(frame(one.from)?, frame(one.to)?))
+        let (from, to) = (diagram.shape(one.from)?, diagram.shape(one.to)?);
+        ConnectorRoute::middle(&lanes.route(one, (from, from.frame), (to, to.frame)))
     });
     let mut places = diagram.shapes().iter().map(|shape| shape.frame.center()).chain(connectors);
     places.any(|place| editor.camera.to_screen(place).distance(rect.center()) < 1.0)

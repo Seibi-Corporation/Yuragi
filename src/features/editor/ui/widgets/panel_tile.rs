@@ -33,13 +33,32 @@ impl PanelTile {
             let color = YuragiColors::of(ui.ctx()).text;
             ui.painter().text(sample.center(), Align2::CENTER_CENTER, letter, font, color);
         } else {
+            // The narrow ones keep their proportions.
+            let own = kind.size();
+            let fits = (sample.size() / own).min_elem();
+            let is_narrow = own.x <= own.y;
+            let place = if is_narrow { own * fits } else { sample.size() };
+            let sample = Rect::from_center_size(room.center(), place);
             let paper = YuragiSwatch::Paper.colors(YuragiTheme::current(ui.ctx()));
-            let zoom = sample.width() / YuragiCanvas::SHAPE[0];
+            let zoom = fits.min(1.0);
             // Half full, to show what each part does.
             let level = YuragiCanvas::LEVEL_FULL / 2.0;
             let level = if kind == ShapeKind::Switch { 2.0 * level } else { level };
             let outline = YuragiCanvas::OUTLINE;
             ShapePainter::paint(ui.painter(), kind, sample, paper, outline, zoom, level);
+            if kind.has_sections() {
+                // Its parts, without words.
+                let line = egui::Stroke::new(outline, paper.outline);
+                let band = sample.with_max_y(egui::lerp(sample.y_range(), SECTIONS[0]));
+                if kind == ShapeKind::Table {
+                    ui.painter().rect_filled(band, 0.0, paper.text);
+                }
+                for part in SECTIONS.into_iter().take(if kind == ShapeKind::Table { 1 } else { 2 })
+                {
+                    let y = egui::lerp(sample.y_range(), part);
+                    ui.painter().hline(sample.x_range(), y, line);
+                }
+            }
         }
         response
     }
@@ -73,6 +92,9 @@ impl PanelTile {
         (response, remove.clicked())
     }
 }
+
+/// Where the lines of a class go in its small drawing.
+const SECTIONS: [f32; 2] = YuragiSizes::SAMPLE_SECTIONS;
 
 /// The tile with its name, and the room that is left for the drawing.
 fn frame(ui: &mut Ui, name: &str) -> (Response, Rect) {

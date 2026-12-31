@@ -4,8 +4,8 @@ use std::sync::Arc;
 use egui::{Rect, Vec2};
 
 use super::{
-    Animation, Background, Chip, Connector, End, Film, ObjectId, OwnAnimation, OwnId, Pin, Script,
-    Shape, ShapeKind, Shapes,
+    Animation, Background, Chip, Connector, ConnectorLook, End, Film, ObjectId, OwnAnimation,
+    OwnId, Pin, Script, Shape, ShapeKind, Shapes,
 };
 use crate::core::theme::YuragiSwatch;
 
@@ -74,9 +74,12 @@ impl Diagram {
         let unique: HashSet<_> = ids.iter().collect();
         let last_id = ids.iter().map(|id| id.0).max().unwrap_or_default();
         let is_shape = |id| places.contains(&id);
-        let are_joined = connectors
-            .iter()
-            .all(|one| one.from != one.to && is_shape(one.from) && is_shape(one.to));
+        // The state of something can go back to itself, but no line of a circuit.
+        let are_joined = connectors.iter().all(|one| {
+            let is_loop = one.from == one.to;
+            let has_pin = one.from_pin.is_some() || one.to_pin.is_some();
+            !(is_loop && has_pin) && is_shape(one.from) && is_shape(one.to)
+        });
         let is_known =
             |animation: &Animation| animation.own().is_none_or(|own| animations.contains_key(&own));
         let mut have_objects = true;
@@ -129,6 +132,7 @@ impl Diagram {
             to: to.shape,
             from_pin: from.pin,
             to_pin: to.pin,
+            look: ConnectorLook::default(),
         };
         let is_new = |other: &Connector| Connector { id: one.id, ..other.clone() } != one;
         if from.shape == to.shape || !self.can_join(&one) || !self.connectors.iter().all(is_new) {
@@ -137,6 +141,22 @@ impl Diagram {
         let id = self.next_id();
         Arc::make_mut(&mut self.connectors).push(Connector { id, ..one });
         Some(id)
+    }
+
+    /// A connector with its look, that can also go back to its own shape. It
+    /// can be one more between two that are joined already.
+    pub fn join(&mut self, one: Connector) -> Option<ObjectId> {
+        let has_pin = one.from_pin.is_some() || one.to_pin.is_some();
+        if !self.can_join(&one) || (one.from == one.to && has_pin) {
+            return None;
+        }
+        let id = self.next_id();
+        Arc::make_mut(&mut self.connectors).push(Connector { id, ..one });
+        Some(id)
+    }
+
+    pub fn connector_mut(&mut self, id: ObjectId) -> Option<&mut Connector> {
+        Arc::make_mut(&mut self.connectors).iter_mut().find(|one| one.id == id)
     }
 
     /// Its shapes are here, with the pins it says.

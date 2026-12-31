@@ -11,6 +11,9 @@ use crate::core::theme::YuragiCanvas;
 #[derive(Debug, Clone, Default)]
 pub struct Lanes {
     routes: HashMap<ObjectId, Vec<Pos2>>,
+    /// How far from the middle each one goes, among the ones that join the same
+    /// two shapes.
+    beside: HashMap<ObjectId, f32>,
 }
 
 /// A line that goes up or down: whose it is, where, and from where to where.
@@ -32,7 +35,7 @@ impl Lanes {
     pub fn of(diagram: &Diagram, frame: impl Fn(&Shape) -> Rect) -> Self {
         let is_line = |one: &&Connector| one.from_pin.is_some() || one.to_pin.is_some();
         let lines: Vec<_> = diagram.connectors().iter().filter(is_line).collect();
-        let mut lanes = Self::default();
+        let mut lanes = Self { beside: beside(diagram), ..Self::default() };
         if lines.len() > MOST_LINES {
             return lanes;
         }
@@ -78,6 +81,26 @@ impl Lanes {
     #[must_use]
     pub fn route(&self, one: &Connector, from: (&Shape, Rect), to: (&Shape, Rect)) -> Vec<Pos2> {
         let own = self.routes.get(&one.id).cloned();
-        own.unwrap_or_else(|| ConnectorRoute::of(one, from, to))
+        own.unwrap_or_else(|| {
+            let shift = self.beside.get(&one.id).copied().unwrap_or_default();
+            ConnectorRoute::beside(one, from, to, shift)
+        })
     }
+}
+
+/// The places of the connectors that go between the same two shapes.
+fn beside(diagram: &Diagram) -> HashMap<ObjectId, f32> {
+    let mut pairs: HashMap<(ObjectId, ObjectId), Vec<&Connector>> = HashMap::new();
+    let is_free = |one: &&Connector| one.from_pin.is_none() && one.to_pin.is_none();
+    for one in diagram.connectors().iter().filter(is_free) {
+        pairs.entry((one.from.min(one.to), one.from.max(one.to))).or_default().push(one);
+    }
+    let mut places = HashMap::new();
+    for ((first, last), several) in pairs.into_iter().filter(|(_, several)| several.len() > 1) {
+        let middle = if first == last { 0.0 } else { (several.len() - 1) as f32 / 2.0 };
+        for (index, one) in several.into_iter().enumerate() {
+            places.insert(one.id, (index as f32 - middle) * YuragiCanvas::CONNECTORS_APART);
+        }
+    }
+    places
 }

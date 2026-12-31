@@ -9,4 +9,5 @@ mod reel_film_test;
 mod screens_test;
 mod song_film_test;
 mod studio_film_test;
+mod studio_screens_test;
 mod workshop_film_test;
