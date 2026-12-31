@@ -48,7 +48,7 @@ pub enum Gesture {
         start: Pos2,
         frame: Rect,
     },
-    /// The same, as liquid. The diagram changes only when it ends.
+    /// The same, as something soft.
     Stretch {
         start: Pos2,
         pointer: Pos2,
@@ -117,7 +117,7 @@ impl EditorState {
                 self.gesture = Some(Gesture::Connect { from, pointer });
             }
             Some(Gesture::Stretch { start, frames, .. }) => {
-                self.gesture = Some(Gesture::Stretch { start, pointer, frames });
+                self.stretch_to(start, pointer, &frames);
             }
             Some(Gesture::Marquee { start, kept, .. }) => self.select_box(start, pointer, kept),
             Some(Gesture::New(_)) | None => {}
@@ -159,6 +159,10 @@ impl EditorState {
     pub fn finish_gesture(&mut self, pointer: Pos2, target: Option<ObjectId>) {
         let gesture = self.gesture.take();
         self.guides.clear();
+        // Before the step is kept: where it lands is part of it.
+        if let Some(Gesture::Stretch { frames, .. }) = &gesture {
+            self.finish_stretch(frames);
+        }
         if let Some(before) = self.before_gesture.take()
             && before != self.diagram
         {
@@ -166,9 +170,6 @@ impl EditorState {
         }
         match gesture {
             Some(Gesture::Connect { from, .. }) => self.finish_connector(from, pointer, target),
-            Some(Gesture::Stretch { start, frames, .. }) => {
-                self.finish_stretch(pointer - start, &frames);
-            }
             Some(Gesture::New(object)) => self.add_new(&object, pointer),
             _ => {}
         }
@@ -198,6 +199,7 @@ impl EditorState {
     /// Leaves everything as it was before the drag.
     pub fn cancel_gesture(&mut self) {
         self.gesture = None;
+        self.stage.let_go();
         self.guides.clear();
         if let Some(before) = self.before_gesture.take() {
             self.diagram = before;

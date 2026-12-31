@@ -4,7 +4,7 @@ use egui::{
 
 use super::super::super::data::models::ObjectId;
 use super::super::state::EditorState;
-use super::canvas_overlay::{gesture, guides, new_object, pattern, stretched};
+use super::canvas_overlay::{gesture, guides, new_object, pattern};
 use super::{canvas_connectors, canvas_handles, canvas_shapes, canvas_text};
 use crate::core::l10n::YuragiTexts;
 use crate::core::theme::{
@@ -39,7 +39,6 @@ impl Canvas {
         pattern(ui.painter(), &state.camera, state.diagram().background.pattern, colors.grid);
         let connector = canvas_connectors::show(ui, texts, state);
         let shape = canvas_shapes::show(ui, texts, state, panning);
-        stretched(ui, state);
         canvas_handles::show(ui, state, panning);
         // After every shape, or the ones on top would cover it.
         if let Some(focused) = shape.or(connector) {

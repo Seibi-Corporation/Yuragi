@@ -1,5 +1,5 @@
 //! The movements, as a person would do them, written picture by picture:
-//! `cargo test --test yuragi_tests the_film_of_the_movements -- --ignored`.
+//! `cargo test --test yuragi_tests film_of -- --ignored`.
 
 use std::fs;
 use std::path::PathBuf;
@@ -105,19 +105,13 @@ impl Film {
 
 #[test]
 #[ignore = "it only makes the pictures of a video"]
-fn the_film_of_the_movements() {
-    stretch_and_split();
-    morph();
-    curve();
-}
-
-fn stretch_and_split() {
+fn film_of_stretch_and_split() {
     let mut film = Film::new("stretch", Appearance::Light);
     let editor = film.harness.state_mut().editor_mut();
     let mut centers = Vec::new();
     for (kind, x, swatch) in [
         (ShapeKind::Ellipse, 160.0, YuragiSwatch::Vermilion),
-        (ShapeKind::Rounded, 400.0, YuragiSwatch::Blue),
+        (ShapeKind::Rounded, 330.0, YuragiSwatch::Blue),
     ] {
         let id = editor.add_shape(kind, pos2(x, 160.0));
         editor.set_frame(id, Rect::from_center_size(pos2(x, 160.0), vec2(128.0, 112.0)));
@@ -129,10 +123,13 @@ fn stretch_and_split() {
     film.go(centers[0], 16);
     film.key(Key::A, true);
     film.button(true);
-    film.go(centers[0] + vec2(90.0, 300.0), 40);
+    for to in [vec2(560.0, 0.0), vec2(560.0, 330.0), vec2(40.0, 300.0)] {
+        film.go(centers[0] + to, 14);
+        film.wait(16);
+    }
     film.button(false);
     film.key(Key::A, false);
-    film.wait(40);
+    film.wait(16);
     film.go(centers[1], 18);
     film.key(Key::D, true);
     film.click();
@@ -140,7 +137,9 @@ fn stretch_and_split() {
     film.wait(55);
 }
 
-fn morph() {
+#[test]
+#[ignore = "it only makes the pictures of a video"]
+fn film_of_morph() {
     let mut film = Film::new("morph", Appearance::Dark);
     let editor = film.harness.state_mut().editor_mut();
     let mut add = |kind, x: f32, size, swatch, text: &str| {
@@ -170,7 +169,9 @@ fn morph() {
     film.wait(50);
 }
 
-fn curve() {
+#[test]
+#[ignore = "it only makes the pictures of a video"]
+fn film_of_curve() {
     let texts = AppLanguage::Spanish.texts();
     let mut film = Film::new("curve", Appearance::Light);
     let editor = film.harness.state_mut().editor_mut();

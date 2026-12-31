@@ -8,14 +8,15 @@
 | 4 | Reusable widgets | Done |
 | 5 | Actions: when, if, then | Done |
 | 6 | Movement: animations, curves and morph. Large diagrams | Done |
-| 7 | Blocks: the actions as pieces that snap together | Next |
-| 8 | Library page, pictures, and files that carry everything | |
-| 9 | Editor of widgets: part by part, from an SVG, with movement | |
-| 10 | Computing: gates, buses, memory and signals that light the lines | |
-| 11 | Studio: a timeline with sound, live or as a video | |
-| 12 | UML, and diagrams from code | |
-| 13 | Pages, layers, exports and recording | |
-| 14 | Polish, installer, video | |
+| 7 | Your own animations, and shortcuts that can be changed | Next |
+| 8 | Blocks: the actions as pieces that snap together | |
+| 9 | Library page, pictures, and files that carry everything | |
+| 10 | Editor of widgets: part by part, from an SVG, with movement | |
+| 11 | Computing: gates, buses, memory and signals that light the lines | |
+| 12 | Studio: a timeline with sound, live or as a video | |
+| 13 | UML, and diagrams from code | |
+| 14 | Pages, layers, exports and recording | |
+| 15 | Polish, installer, video | |
 
 ## Works today
 
@@ -32,7 +33,8 @@
 - Movement: ten ways to come in, with their seconds and their curve. An editor
   bends the curve with two handles, and keeps it with a name.
 - Actions that animate an object, or turn it into another one.
-- A shape that stretches like liquid, and copies that come out like a drop.
+- A shape that is carried as something soft: longer when it speeds up, squashed
+  when it stops. Copies come out like a drop.
 - Large diagrams: only what is in view is drawn. With 10,000 shapes and 10,000
   connectors, a frame went from 328 to 1.3 ms, and a file opens in 5 ms.
 - Your own widgets: select what you drew, save it with a name, and use it again
@@ -58,7 +60,7 @@
 | Any letter, or F2 | Write in the selected shape |
 | Ctrl + G, Ctrl + Shift + G | Group, ungroup |
 | Ctrl + L | Connect the selected shapes |
-| Hold Ctrl + A and drag | Stretch the shape like liquid |
+| Hold Ctrl + A and drag | Carry the shape as something soft |
 | Hold Ctrl + D and click | A copy that comes out of the shape |
 | Ctrl + D, C, X, V | Duplicate, copy, cut, paste |
 | Ctrl + ] and Ctrl + [ | Bring to front, send to back |
@@ -70,9 +72,22 @@
 | Alt while dragging | Ignore the guides |
 | Space and drag, or the wheel | Move around |
 
-## Plan of blocks, library and studio
+## Plan of the next batches
 
-**Batch 7, blocks**
+**Batch 7, your own animations and shortcuts**
+
+- A short language that reads as what happens: `at 30%: width 130%, height 80%,
+  turn 5, curve soft`. It can also be made with fields and points, and both ways
+  always say the same.
+- A panel with the animations: a preview that plays while they are edited, the
+  ones of Yuragi to copy and change, and the ones of the person, with a name.
+- Errors say the line and how to fix it, and the last good one keeps playing.
+- Which animation answers to each gesture: carry, copy, appear, delete, land.
+- Every shortcut in a list with search. A person presses the new keys, and
+  Yuragi says if they are taken. Back to the first ones at any time.
+- The choices of a list do not change place when another one is picked.
+
+**Batch 8, blocks**
 
 - A wide panel on the right with pieces that snap together, like bricks: events,
   conditions, waits, repeats, and effects as move, turn on, change color, animate
@@ -80,7 +95,7 @@
 - They replace the lists of the actions, and old files keep working.
 - Every piece can also be placed and moved with the keyboard.
 
-**Batch 8, library and files**
+**Batch 9, library and files**
 
 - A page for the widgets: large pictures, search, groups, rename, and a preview
   that moves.
@@ -88,7 +103,7 @@
 - `.yuragi` carries the drawing with its pictures, animations, curves and
   blocks. `.yuragilib` carries widgets, to share them.
 
-**Batch 9, editor of widgets**
+**Batch 10, editor of widgets**
 
 - A table of its own to draw a widget part by part: shapes that are joined, cut
   and grouped, and points and curves that are pulled.
@@ -99,7 +114,7 @@
 - States, as off and on: a person draws each one, and Yuragi moves between them.
 - What a widget asks for when it is used, as its color, its words or its speed.
 
-**Batch 10, computing**
+**Batch 11, computing**
 
 What Logisim, Digital and CircuitVerse have, drawn again for Yuragi, and all of
 it works. A pin and a line light up when a signal goes through them; the value
@@ -126,7 +141,7 @@ shows in words too, and not only in color.
   and a circuit of a person used as a part in another.
 - The usual shapes of the gates and the rectangular ones, to choose.
 
-**Batch 11, studio**
+**Batch 12, studio**
 
 - How it is arranged: editors on the left; on the right the canvas, of 16:9 and
   55 % of the width, with its controls below. Full screen leaves the canvas.
@@ -144,7 +159,7 @@ shows in words too, and not only in color.
 - A curve for each property, as opacity, size, place, turn and color, with
   points and the editor of curves of batch 6.
 - A bar with two handles to look closer at a stretch, and a line for the moment.
-- A panel of code on the left, tied to the same pieces of batches 7 and 12.
+- A panel of code on the left, tied to the same pieces of batches 8 and 13.
 - Everything also with the keyboard: jump between points, move them by a frame.
 
 ## Plan of the advanced options
@@ -152,7 +167,7 @@ shows in words too, and not only in color.
 What people use draw.io for beyond boxes and arrows, taken from its menus and
 written again from zero for Yuragi.
 
-**Batch 12, UML and code**
+**Batch 13, UML and code**
 
 - Shapes: class with attributes and methods, interface, actor, use case,
   package, note, lifeline, state, and database table.
@@ -163,7 +178,7 @@ written again from zero for Yuragi.
   (`CREATE TABLE`), CSV, and a plain list with indents. All of it works offline.
 - Automatic layouts: flow, tree, radial, organic and circle.
 
-**Batch 13, order and exports**
+**Batch 14, order and exports**
 
 - Pages, layers, groups and locks.
 - Align, distribute, find and replace, copy a style.

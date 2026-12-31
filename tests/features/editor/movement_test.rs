@@ -1,4 +1,4 @@
-//! Stretch, split and settle, as a person asks for them.
+//! What bends while it is carried, and what splits, as a person asks for them.
 
 use egui::{Event, Key, Modifiers, PointerButton, Pos2, vec2};
 use yuragi::features::editor::{EditorState, Gesture, Moment, ObjectId};
@@ -48,22 +48,26 @@ fn moving() -> Scene {
 }
 
 #[test]
-fn ctrl_a_and_a_drag_stretch_the_shape_and_it_trembles_when_it_lands() {
+fn ctrl_a_and_a_drag_carry_the_shape_and_it_trembles_when_it_lands() {
     let mut harness = moving().open_sample();
     let before = editor(&harness).diagram().shapes()[0].frame;
     let by = vec2(80.0, 240.0);
     let id = pull(&mut harness, by);
     assert!(matches!(editor(&harness).gesture(), Some(Gesture::Stretch { .. })));
-    assert_eq!(editor(&harness).diagram().shapes()[0].frame, before, "it has not left yet");
-    let place = first(&harness).1 + by;
+    let now = editor(&harness).diagram().shapes()[0].frame;
+    assert!((now.min - before.min - by).length() < 1.0, "it goes with the pointer: {now:?}");
+    harness.step();
+    let Some(Moment::Soft(body)) = editor(&harness).stage.moment(id) else { panic!("not soft") };
+    assert!(!body.is_still());
+    let place = first(&harness).1;
     button(&mut harness, place, false);
     harness.step();
     let after = editor(&harness).diagram().shape(id).unwrap().frame;
     assert!((after.min - before.min - by).length() < 8.0, "{after:?}");
-    assert!(matches!(editor(&harness).stage.moment(id), Some(Moment::Pose(_))));
+    assert!(matches!(editor(&harness).stage.moment(id), Some(Moment::Soft(_))));
     key(&mut harness, Key::A, false, false);
     assert_eq!(editor(&harness).selection().ids(), [id], "it did not select everything too");
-    harness.run_steps(60);
+    harness.run_steps(90);
     assert!(editor(&harness).stage.is_empty(), "it comes to rest");
     harness.state_mut().editor_mut().undo();
     assert_eq!(editor(&harness).diagram().shape(id).unwrap().frame, before);
@@ -102,7 +106,7 @@ fn ctrl_d_and_a_click_split_a_copy_off() {
 fn with_less_motion_the_result_is_the_same_and_nothing_moves() {
     let mut harness = Scene::default().open_sample();
     let id = pull(&mut harness, vec2(80.0, 240.0));
-    let place = first(&harness).1 + vec2(80.0, 240.0);
+    let place = first(&harness).1;
     button(&mut harness, place, false);
     harness.step();
     assert!(editor(&harness).stage.is_empty());

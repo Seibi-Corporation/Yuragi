@@ -1,10 +1,10 @@
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
 
-use egui::{Context, Rect};
+use egui::{Context, Rect, Vec2};
 
-use super::super::super::data::models::{Animation, ObjectId, Recipe, Shape};
+use super::super::super::data::models::{Animation, ObjectId, Shape};
 use super::super::super::data::services::{Cue, Pose};
-use crate::core::motion::YuragiCurve;
+use crate::core::motion::{SoftBody, YuragiCurve};
 use crate::core::theme::YuragiMotion;
 
 /// A movement that goes on.
@@ -26,6 +26,8 @@ enum Act {
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub enum Moment<'a> {
     Pose(Pose),
+    /// Out of shape, because it is carried.
+    Soft(SoftBody),
     /// `done` can go past 1 with a curve that comes back.
     Morph {
         was: &'a Shape,
@@ -43,6 +45,17 @@ pub enum Moment<'a> {
 pub struct Stage {
     acts: BTreeMap<ObjectId, (Act, Option<f64>)>,
     now: f64,
+    carried: Option<Carried>,
+}
+
+/// What is carried as something soft, and still trembles after it lands.
+#[derive(Debug, Default)]
+struct Carried {
+    ids: BTreeSet<ObjectId>,
+    body: SoftBody,
+    /// How far it went since the last frame, in its own sizes.
+    went: Vec2,
+    is_held: bool,
 }
 
 impl Stage {
@@ -51,7 +64,9 @@ impl Stage {
         self.now = ctx.input(|input| input.time);
         if YuragiMotion::is_reduced(ctx) {
             self.acts.clear();
+            self.carried = None;
         }
+        self.bend(ctx);
         let now = self.now;
         self.acts.retain(|_, (act, started)| {
             let started = *started.get_or_insert(now);
@@ -64,11 +79,42 @@ impl Stage {
 
     #[must_use]
     pub fn is_empty(&self) -> bool {
-        self.acts.is_empty()
+        self.acts.is_empty() && self.carried.is_none()
+    }
+
+    pub fn carry(&mut self, ids: impl IntoIterator<Item = ObjectId>) {
+        let ids = ids.into_iter().collect();
+        self.carried = Some(Carried { ids, is_held: true, ..Carried::default() });
+    }
+
+    /// It was moved this much, in its own sizes.
+    pub fn pull(&mut self, by: Vec2) {
+        if let Some(carried) = &mut self.carried {
+            carried.went += by;
+        }
+    }
+
+    pub const fn let_go(&mut self) {
+        if let Some(carried) = &mut self.carried {
+            carried.is_held = false;
+        }
+    }
+
+    fn bend(&mut self, ctx: &Context) {
+        let Some(carried) = &mut self.carried else { return };
+        let seconds = ctx.input(|input| input.stable_dt).max(f32::EPSILON);
+        let travel = std::mem::take(&mut carried.went) / seconds;
+        carried.body.go_on(travel, seconds);
+        if !carried.body.is_still() {
+            ctx.request_repaint();
+        } else if !carried.is_held {
+            self.carried = None;
+        }
     }
 
     pub fn clear(&mut self) {
         self.acts.clear();
+        self.carried = None;
     }
 
     pub fn animate(&mut self, id: ObjectId, animation: Animation) {
@@ -77,11 +123,6 @@ impl Stage {
 
     pub fn split(&mut self, id: ObjectId, from: Rect) {
         self.acts.insert(id, (Act::Split { from }, None));
-    }
-
-    /// The tremble of something that was pulled and let go.
-    pub fn settle(&mut self, id: ObjectId) {
-        self.animate(id, Animation::new(Recipe::Jelly, YuragiMotion::SETTLE));
     }
 
     pub fn follow(&mut self, cue: Cue) {
@@ -96,7 +137,10 @@ impl Stage {
 
     #[must_use]
     pub fn moment(&self, id: ObjectId) -> Option<Moment<'_>> {
-        let (act, started) = self.acts.get(&id)?;
+        let Some((act, started)) = self.acts.get(&id) else {
+            let carried = self.carried.as_ref()?;
+            return carried.ids.contains(&id).then_some(Moment::Soft(carried.body));
+        };
         let time = self.now - started.unwrap_or(self.now);
         let time = (time / f64::from(act.seconds())).clamp(0.0, 1.0);
         let time = part(time);

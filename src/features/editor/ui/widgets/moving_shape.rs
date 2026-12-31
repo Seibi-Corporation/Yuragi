@@ -9,6 +9,7 @@ use super::super::state::{Camera, Moment, Stage};
 use super::canvas_text::{lay_out, paint_text};
 use super::liquid_shape::LiquidShape;
 use super::shape_painter::ShapePainter;
+use crate::core::motion::SoftBody;
 use crate::core::theme::{YuragiCanvas, YuragiSwatchColors, YuragiTheme};
 
 pub fn paint_moving(
@@ -22,6 +23,7 @@ pub fn paint_moving(
     let zoom = camera.zoom();
     match stage.moment(shape.id) {
         None => paint_in(painter, shape, frame, zoom, has_words),
+        Some(Moment::Soft(body)) => paint_soft(painter, shape, frame, zoom, body, has_words),
         Some(Moment::Pose(pose)) => paint_pose(painter, shape, frame, zoom, pose),
         Some(Moment::Morph { was, done }) => {
             paint_morph(painter, was, shape, camera, done);
@@ -52,6 +54,32 @@ fn paint_in(painter: &Painter, shape: &Shape, frame: Rect, zoom: f32, has_words:
     }
 }
 
+/// Out of shape by a movement. The words stay straight, to be read.
+fn paint_soft(
+    painter: &Painter,
+    shape: &Shape,
+    frame: Rect,
+    zoom: f32,
+    body: SoftBody,
+    has_words: bool,
+) {
+    let center = frame.center();
+    if !Outline::is_whole(shape.kind) {
+        // A part has knobs and lids inside, which cannot lean.
+        let here = Rect::from_center_size(center, frame.size() * body.scale());
+        paint_in(painter, shape, here, zoom, has_words);
+        return;
+    }
+    let colors = shape.swatch.colors(YuragiTheme::current(painter.ctx()));
+    let stroke = Stroke::new(YuragiCanvas::OUTLINE * zoom.max(0.5), colors.outline);
+    let outline = Outline::of(shape.kind, frame, zoom);
+    let outline = outline.each(|point| center + body.moved(point - center));
+    paint_outline(painter, &outline, colors.fill, stroke);
+    if has_words {
+        paint_text(painter, shape, frame, zoom);
+    }
+}
+
 fn paint_pose(painter: &Painter, shape: &Shape, frame: Rect, zoom: f32, pose: Pose) {
     let mut painter = painter.clone();
     painter.multiply_opacity(pose.opacity);
@@ -65,7 +93,7 @@ fn paint_pose(painter: &Painter, shape: &Shape, frame: Rect, zoom: f32, pose: Po
     let colors = shape.swatch.colors(YuragiTheme::current(painter.ctx()));
     let stroke = Stroke::new(YuragiCanvas::OUTLINE * zoom.max(0.5), colors.outline);
     if shape.kind != ShapeKind::Text {
-        let outline = Outline::of(shape.kind, moved).turned(center, pose.turn);
+        let outline = Outline::of(shape.kind, moved, zoom).turned(center, pose.turn);
         paint_outline(&painter, &outline, colors.fill, stroke);
     }
     if !shape.text.is_empty() {
@@ -91,7 +119,8 @@ fn paint_morph(painter: &Painter, was: &Shape, now: &Shape, camera: &Camera, don
     };
     let zoom = camera.zoom();
     let frames = [was.frame, now.frame].map(|frame| camera.rect_to_screen(frame));
-    let outline = Outline::of(was.kind, frames[0]).toward(&Outline::of(now.kind, frames[1]), done);
+    let outline = Outline::of(was.kind, frames[0], zoom)
+        .toward(&Outline::of(now.kind, frames[1], zoom), done);
     let stroke = Stroke::new(YuragiCanvas::OUTLINE * zoom.max(0.5), colors.outline);
     paint_outline(painter, &outline, colors.fill, stroke);
     // The old words leave before the new ones come.

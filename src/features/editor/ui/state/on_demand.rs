@@ -35,46 +35,41 @@ impl EditorState {
         }
     }
 
-    /// Pulls the shape and those that go with it, as liquid.
+    /// Carries the shape and those that go with it, as something soft.
     pub fn start_stretch(&mut self, start: Pos2) {
         self.held = None;
-        let frames = self.selected_shapes().map(|shape| (shape.id, shape.frame)).collect();
+        let frames: Vec<_> = self.selected_shapes().map(|shape| (shape.id, shape.frame)).collect();
+        self.stage.carry(frames.iter().map(|(id, _)| *id));
         self.start(Gesture::Stretch { start, pointer: start, frames });
     }
 
-    #[must_use]
-    pub fn is_stretched(&self, id: ObjectId) -> bool {
-        self.stretches().any(|(one, ..)| one == id)
-    }
-
-    /// What stretches now: from where, to where, and how much has followed.
-    pub fn stretches(&self) -> impl Iterator<Item = (ObjectId, Rect, Rect, f32)> {
-        let stretch = match &self.gesture {
-            Some(Gesture::Stretch { start, pointer, frames }) => Some((*pointer - *start, frames)),
-            _ => None,
+    pub(super) fn stretch_to(&mut self, start: Pos2, pointer: Pos2, frames: &[(ObjectId, Rect)]) {
+        let size = frames.iter().map(|(_, frame)| *frame).reduce(Rect::union);
+        let was = match &self.gesture {
+            Some(Gesture::Stretch { pointer, .. }) => *pointer,
+            _ => start,
         };
-        stretch.into_iter().flat_map(|(by, frames)| {
-            frames.iter().map(move |(id, frame)| {
-                let reach = frame.size().max_elem() * YuragiCanvas::LIQUID_REACH;
-                (*id, *frame, frame.translate(by), (by.length() / reach).min(1.0))
-            })
-        })
+        if let Some(size) = size.map(|frame| frame.size().min_elem().max(1.0)) {
+            self.stage.pull((pointer - was) / size);
+        }
+        for (id, frame) in frames {
+            if let Some(shape) = self.diagram.shape_mut(*id) {
+                shape.frame = frame.translate(pointer - start);
+            }
+        }
+        self.gesture = Some(Gesture::Stretch { start, pointer, frames: frames.to_vec() });
     }
 
-    pub(super) fn finish_stretch(&mut self, by: Vec2, frames: &[(ObjectId, Rect)]) {
-        self.change(None, |diagram| {
-            for (id, frame) in frames {
-                if let Some(shape) = diagram.shape_mut(*id) {
-                    let corner = frame.min + by;
-                    let corner =
-                        Pos2::new(Snapping::on_grid(corner.x), Snapping::on_grid(corner.y));
-                    shape.frame = Rect::from_min_size(corner, frame.size());
-                }
-            }
-        });
+    /// It lands on the grid, and trembles.
+    pub(super) fn finish_stretch(&mut self, frames: &[(ObjectId, Rect)]) {
         for (id, _) in frames {
-            self.stage.settle(*id);
+            if let Some(shape) = self.diagram.shape_mut(*id) {
+                let corner = shape.frame.min;
+                let corner = Pos2::new(Snapping::on_grid(corner.x), Snapping::on_grid(corner.y));
+                shape.frame = Rect::from_min_size(corner, shape.frame.size());
+            }
         }
+        self.stage.let_go();
     }
 
     /// A copy that comes out of the shape like a drop, to its right.

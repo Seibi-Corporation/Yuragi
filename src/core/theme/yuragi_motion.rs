@@ -22,8 +22,6 @@ impl YuragiMotion {
     pub const NORMAL: f32 = 0.8;
     pub const REST: f32 = 0.5;
 
-    /// The tremble of a shape that was pulled and let go.
-    pub const SETTLE: f32 = 0.70;
     /// A copy that comes out of its original.
     pub const SPLIT: f32 = 0.60;
 

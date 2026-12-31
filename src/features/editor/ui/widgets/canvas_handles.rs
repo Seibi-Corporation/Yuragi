@@ -11,9 +11,7 @@ pub fn show(ui: &Ui, state: &mut EditorState, panning: bool) {
     let color = YuragiColors::of(ui.ctx()).selection;
     let stroke = Stroke::new(YuragiBorders::THICK, color);
     // Not around what moves: the outline would stay behind.
-    let still = state
-        .selected_shapes()
-        .filter(|shape| state.stage.moment(shape.id).is_none() && !state.is_stretched(shape.id));
+    let still = state.selected_shapes().filter(|shape| state.stage.moment(shape.id).is_none());
     for shape in still {
         let frame = state.camera.rect_to_screen(shape.frame).expand(YuragiBorders::THICK);
         ui.painter().rect_stroke(frame, 0.0, stroke, StrokeKind::Middle);
@@ -21,8 +19,7 @@ pub fn show(ui: &Ui, state: &mut EditorState, panning: bool) {
     if panning || state.draft().is_some() || !state.stage.is_empty() {
         return;
     }
-    let single = state.single_shape().filter(|shape| !state.is_stretched(shape.id));
-    if let Some(shape) = single.cloned() {
+    if let Some(shape) = state.single_shape().cloned() {
         grips(ui, state, &shape);
     }
     if let Some(shape) = with_dots(ui, state) {
