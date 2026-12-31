@@ -38,5 +38,6 @@ mod rules_test;
 mod script_test;
 mod snapping_test;
 mod states_test;
+mod time_test;
 mod widgets_test;
 mod workshop_test;

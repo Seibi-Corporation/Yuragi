@@ -240,3 +240,13 @@ fn editor_devices_in_use() {
 fn editor_computer() {
     every_scene("editor_computer", Scene::open_computer);
 }
+
+#[test]
+fn editor_times() {
+    every_scene("editor_times", Scene::open_times);
+}
+
+#[test]
+fn editor_table() {
+    every_scene("editor_table", Scene::open_table);
+}

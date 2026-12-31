@@ -1,6 +1,7 @@
 //! Gates that work: `cargo test --test yuragi_tests film_of_logic -- --ignored`.
 
 use egui::{Pos2, pos2};
+use egui_kittest::kittest::Queryable as _;
 use yuragi::core::theme::YuragiCanvas;
 use yuragi::features::editor::{
     Chip, ChipKind, DevicePlaces, Diagram, EditorState, End, Flow, ObjectId, PanelGroup, PinId,
@@ -44,6 +45,49 @@ fn fresh(film: &mut Film) -> &mut EditorState {
     editor.replace(Diagram::default());
     editor.panel = PanelGroup::Logic;
     editor
+}
+
+/// Goes to a control by its name and presses it.
+fn press_named(film: &mut Film, name: &str) {
+    let place = film.harness.get_by_label(name).rect().center();
+    film.go(place, 14);
+    film.click();
+    film.wait(14);
+}
+
+#[test]
+#[ignore = "it only makes the pictures of a video"]
+fn film_of_tools() {
+    let mut film = Film::new("tools", Appearance::Light);
+    let editor = fresh(&mut film);
+    draw_adder(editor);
+    editor.fit_all();
+    film.wait(20);
+    film.harness.key_press(egui::Key::F5);
+    film.wait(16);
+    press_named(&mut film, "Tabla de verdad");
+    film.wait(14);
+    for row in ["A 0 B 1, da Suma 1 Acarreo 0", "A 1 B 1, da Suma 0 Acarreo 1"] {
+        press_named(&mut film, row);
+        film.wait(14);
+    }
+    press_named(&mut film, "Cerrar");
+    film.wait(20);
+
+    let editor = fresh(&mut film);
+    draw_lights(editor);
+    editor.fit_all();
+    film.wait(16);
+    film.harness.key_press(egui::Key::F5);
+    film.wait(16);
+    press_named(&mut film, "Diagrama de tiempos");
+    film.wait(90);
+    press_named(&mut film, "Pausar");
+    for _ in 0..5 {
+        press_named(&mut film, "Un latido");
+    }
+    press_named(&mut film, "Seguir");
+    film.wait(50);
 }
 
 #[test]

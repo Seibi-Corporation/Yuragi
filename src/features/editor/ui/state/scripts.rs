@@ -23,12 +23,21 @@ impl EditorState {
         self.select([]);
         self.stage.clear();
         self.player = Some(Player::start(&self.diagram));
+        // The diagram of times takes some of the room.
+        self.fits_soon |= self.shows_times;
         self.follow_cues();
     }
 
     pub fn stop_test(&mut self) {
         self.player = None;
+        self.table = None;
         self.stage.clear();
+    }
+
+    /// Shows the diagram of times or not. The circuit stays all in view.
+    pub const fn turn_times(&mut self) {
+        self.shows_times = !self.shows_times;
+        self.fits_soon = true;
     }
 
     /// Shows the movements that the test asked for.

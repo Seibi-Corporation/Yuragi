@@ -61,6 +61,17 @@ impl YuragiSizes {
     /// From here on the search and its buttons share a line.
     pub const SEARCH_LINE: f32 = 740.0;
     pub const SHORTCUTS: f32 = 480.0;
+    /// The cells of a truth table.
+    pub const TABLE_CELL: f32 = 72.0;
+    pub const TABLE_ROW: f32 = 32.0;
+    pub const TABLE_MOST: f32 = 800.0;
+    /// The rows of a diagram of times, their names, and how much of the window
+    /// they can take.
+    pub const TIMES_ROW: f32 = 32.0;
+    pub const TIMES_NAMES: f32 = 112.0;
+    pub const TIMES_MOST: f32 = 0.4;
+    /// The list of the speeds.
+    pub const PACE: f32 = 88.0;
     pub const DIALOG: f32 = 400.0;
     /// Width of the horizontal logo on the start screen.
     pub const LOGO: f32 = 260.0;

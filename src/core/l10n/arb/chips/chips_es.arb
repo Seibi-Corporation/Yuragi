@@ -126,5 +126,16 @@
   "chipsCodeWrongOperands": "Línea {line}: a «{word}» le falta algo, o ahí no se puede escribir.",
   "chipsTunnelSide": "Su línea",
   "chipsTunnelLeft": "a la izquierda",
-  "chipsTunnelRight": "a la derecha"
+  "chipsTunnelRight": "a la derecha",
+  "chipsPause": "Pausar",
+  "chipsResume": "Seguir",
+  "chipsStep": "Un latido",
+  "chipsPace": "Velocidad",
+  "chipsTimes": "Diagrama de tiempos",
+  "chipsTable": "Tabla de verdad",
+  "chipsTableHint": "Presiona una fila para ponerla en el diagrama.",
+  "chipsTableRemembers": "Este circuito recuerda, así que la tabla es solo su primera respuesta.",
+  "chipsTableTooLarge": "Hay {count} entradas, y en una tabla caben hasta {most}.",
+  "chipsTableRow": "{inputs}, da {outputs}",
+  "chipsTableCell": "{name} {value}"
 }

@@ -18,6 +18,12 @@ impl YuragiMotion {
     /// What a person can ask an animation to take.
     pub const SHORTEST: f32 = 0.1;
     pub const LONGEST: f32 = 10.0;
+    /// How much of its half a clock waits, so it has surely changed.
+    pub const CLOCK_SURE: f64 = 1e-6;
+    /// The speeds of a test.
+    pub const PACES: [f32; 5] = [0.1, 0.25, 0.5, 1.0, 4.0];
+    /// How many seconds a diagram of times shows.
+    pub const TIMES_SPAN: f64 = 8.0;
     /// How many times a second a clock can go.
     pub const CLOCK_FASTEST: f32 = 1000.0;
     pub const CLOCK_SLOWEST: f32 = 0.05;

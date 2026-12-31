@@ -10,6 +10,7 @@ mod yuragi_icons;
 mod yuragi_motion;
 mod yuragi_motion_icons;
 mod yuragi_palette;
+mod yuragi_play_icons;
 mod yuragi_shapes;
 mod yuragi_sizes;
 mod yuragi_spacing;

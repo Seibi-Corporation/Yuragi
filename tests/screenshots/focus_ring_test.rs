@@ -165,8 +165,8 @@ fn every_gate_shows_its_ring() {
 
 #[test]
 fn every_part_of_a_circuit_shows_its_ring() {
-    // Stop and the two switches.
-    walk(Scene::open_logic, 3);
+    // Stop, the times, the table and the two switches.
+    walk(Scene::open_logic, 5);
 }
 
 #[test]
@@ -183,8 +183,8 @@ fn every_memory_shows_its_ring() {
 
 #[test]
 fn a_circuit_with_a_memory_shows_its_ring() {
-    // Stop and the button.
-    walk(Scene::open_lights, 2);
+    // Stop, the times, the table and the button.
+    walk(Scene::open_lights, 4);
 }
 
 #[test]
@@ -196,12 +196,24 @@ fn every_device_shows_its_ring() {
 
 #[test]
 fn every_key_of_a_device_shows_its_ring() {
-    // Stop, 8 switches, 16 keys and the keyboard.
-    walk(Scene::open_devices_in_use, 26);
+    // Stop, the times, 8 switches, 16 keys and the keyboard.
+    walk(Scene::open_devices_in_use, 27);
 }
 
 #[test]
 fn a_circuit_with_a_processor_shows_its_ring() {
-    // Stop and the button.
-    walk(Scene::open_computer, 2);
+    // Stop, the times, the table and the button.
+    walk(Scene::open_computer, 4);
+}
+
+#[test]
+fn the_time_of_a_circuit_shows_its_ring() {
+    // Stop, go on, one beat, the speed and the times.
+    walk(Scene::open_times, 5);
+}
+
+#[test]
+fn every_row_of_a_truth_table_shows_its_ring() {
+    // The 4 rows and close.
+    walk(Scene::open_table, 5);
 }

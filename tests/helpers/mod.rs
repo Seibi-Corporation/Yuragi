@@ -7,6 +7,7 @@ pub mod fake_files;
 pub mod fake_settings;
 pub mod fake_widgets;
 pub mod focus_ring_audit;
+pub mod logic_scenes;
 pub mod sample_circuit;
 pub mod sample_diagram;
 pub mod sample_drawing;

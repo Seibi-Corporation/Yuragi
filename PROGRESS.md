@@ -15,7 +15,8 @@
 | 11a | Computing: gates with their own shapes, clocks, waves, and lines that light up | Done |
 | 11b | Computing: buses, choosers, arithmetic and memory | Done |
 | 11c | Computing: a processor with its program, screens and keys | Done |
-| 11d | Computing: truth table, diagram of times, step by step, a circuit as a part, electric parts, parts of a computer | Next |
+| 11d | Computing: truth table, diagram of times, step by step | Done |
+| 11e | Computing: a circuit as a part, electric parts, parts of a computer | Next |
 | 12 | Studio: a timeline with sound, live or as a video | |
 | 13 | UML, and diagrams from code | |
 | 14 | Pages, layers, exports and recording | |
@@ -33,6 +34,10 @@
   to do and what it has.
 - Screens of digits, lights and letters, a color, small switches, a keypad and a
   keyboard. They work with the pointer and with the keyboard.
+- The time of a circuit can rest, go beat by beat, or go slower and faster. No
+  beat is lost, also with a clock of a thousand times a second.
+- A diagram of times draws how each line went, and a truth table has everything
+  that can come in. A row that is pressed goes to the diagram.
 - A dot says where a line goes to two places, and lines that leave together do
   not cross.
 - They work with the rest: a switch, a slider, a lamp or a meter joined to a gate

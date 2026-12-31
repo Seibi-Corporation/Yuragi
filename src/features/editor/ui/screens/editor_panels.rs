@@ -3,7 +3,7 @@ use egui::{CentralPanel, Context, Frame, Panel, Stroke, Ui};
 use super::super::state::{EditorState, Habits, LibraryState};
 use super::super::widgets::{
     AnimationEditor, BackgroundPanel, BlocksPanel, Canvas, CurveEditor, DropHint, Inspector,
-    PartsPanel, PlayBar, PlayCanvas, ShapesPanel, Shortcuts,
+    PartsPanel, PlayBar, PlayCanvas, ShapesPanel, Shortcuts, TimesPanel, TruthWindow,
 };
 use crate::core::l10n::YuragiTexts;
 use crate::core::shortcuts::{YuragiAction, YuragiKeys};
@@ -40,7 +40,19 @@ impl EditorPanels {
     /// The diagram while it is used.
     pub fn play(&self, ui: &mut Ui, texts: &YuragiTexts, state: &mut EditorState) {
         self.top(ui, |ui| PlayBar::show(ui, texts, state));
+        let window = ui.ctx().content_rect().height();
+        if let Some(player) = state.player().filter(|_| state.shows_times)
+            && player.circuit().is_some()
+        {
+            Panel::bottom("editor_times")
+                .exact_size(TimesPanel::height(player, window))
+                .resizable(false)
+                .show_separator_line(false)
+                .frame(self.frame)
+                .show(ui, |ui| TimesPanel::show(ui, texts, player));
+        }
         CentralPanel::no_frame().show(ui, |ui| PlayCanvas::show(ui, texts, state));
+        TruthWindow::show(ui.ctx(), texts, state);
     }
 
     pub fn top<R>(&self, ui: &mut Ui, content: impl FnOnce(&mut Ui) -> R) -> R {

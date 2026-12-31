@@ -1,7 +1,7 @@
 use egui::{Context, Rect};
 
 use super::super::super::data::models::{Diagram, ObjectId, Shape};
-use super::super::super::data::services::{Guide, Player};
+use super::super::super::data::services::{Guide, Player, TruthTable};
 use super::{
     AnimationEditing, Arrivals, BlocksTable, Camera, Change, CurveEditing, Gesture, Held, History,
     PanelGroup, Parade, Pen, PointsEditing, Selection, Stage, TextDraft,
@@ -24,6 +24,10 @@ pub struct EditorState {
     pub(super) fits_soon: bool,
     /// The diagram while it is used and not drawn.
     pub(super) player: Option<Player>,
+    /// The diagram of times of the test is in view.
+    pub shows_times: bool,
+    /// The truth table that is open.
+    pub table: Option<TruthTable>,
     /// What moves by itself now.
     pub stage: Stage,
     pub(super) held: Option<Held>,

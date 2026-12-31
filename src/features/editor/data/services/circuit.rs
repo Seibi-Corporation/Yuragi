@@ -7,7 +7,6 @@ use super::devices::Devices;
 use super::logic::Logic;
 use super::memory::{Keep, Memory};
 use super::reads::Reads;
-use crate::core::theme::YuragiMotion;
 
 /// How many turns a change can take at once. A ring that never rests goes on in
 /// the next frame, so it is seen and does not stop the window.
@@ -146,34 +145,6 @@ impl Circuit {
             (*id, ratio(value, Signal::mask(bits)))
         });
         shown.collect()
-    }
-
-    /// The clocks and the waves go to a moment, in seconds.
-    pub fn go_to(&mut self, now: f64) {
-        self.now = now;
-        let parts = self.parts.iter().enumerate();
-        self.awake
-            .extend(parts.filter(|(_, part)| part.chip.kind.has_hertz()).map(|(index, _)| index));
-    }
-
-    /// How long until a clock changes. `None` when there is none.
-    #[must_use]
-    pub fn rests(&self) -> Option<f64> {
-        if self.is_restless() {
-            return Some(0.0);
-        }
-        let waits = self.parts.iter().filter_map(|part| {
-            let hertz = f64::from(part.chip.hertz);
-            match part.chip.kind {
-                ChipKind::Clock => {
-                    let half = 0.5 / hertz;
-                    Some(half - self.now.rem_euclid(half))
-                }
-                ChipKind::Wave => Some(YuragiMotion::WAVE_LOOKS.recip()),
-                _ => None,
-            }
-        });
-        waits.min_by(f64::total_cmp)
     }
 
     /// Lets every change arrive to its end.

@@ -576,5 +576,73 @@
   "chipsTunnelRight": "on the right",
   "@chipsTunnelRight": {
     "description": "A side of a tunnel"
+  },
+  "chipsPause": "Pause",
+  "@chipsPause": {
+    "description": "Stops the time of a test"
+  },
+  "chipsResume": "Resume",
+  "@chipsResume": {
+    "description": "The time of a test goes on"
+  },
+  "chipsStep": "One beat",
+  "@chipsStep": {
+    "description": "Goes to the next change of a clock"
+  },
+  "chipsPace": "Speed",
+  "@chipsPace": {
+    "description": "How fast the time of a test goes"
+  },
+  "chipsTimes": "Diagram of times",
+  "@chipsTimes": {
+    "description": "Shows how each line changed"
+  },
+  "chipsTable": "Truth table",
+  "@chipsTable": {
+    "description": "Shows what comes out for everything that can come in"
+  },
+  "chipsTableHint": "Press a row to put it in the diagram.",
+  "@chipsTableHint": {
+    "description": "Help of the truth table"
+  },
+  "chipsTableRemembers": "This circuit remembers, so the table is only its first answer.",
+  "@chipsTableRemembers": {
+    "description": "A note of the truth table"
+  },
+  "chipsTableTooLarge": "There are {count} inputs, and a table fits up to {most}.",
+  "@chipsTableTooLarge": {
+    "description": "The truth table would be too large",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "most": {
+        "type": "String"
+      }
+    }
+  },
+  "chipsTableRow": "{inputs}, gives {outputs}",
+  "@chipsTableRow": {
+    "description": "A row of the truth table, for who hears the screen",
+    "placeholders": {
+      "inputs": {
+        "type": "String"
+      },
+      "outputs": {
+        "type": "String"
+      }
+    }
+  },
+  "chipsTableCell": "{name} {value}",
+  "@chipsTableCell": {
+    "description": "A name and its value in a row",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "value": {
+        "type": "String"
+      }
+    }
   }
 }

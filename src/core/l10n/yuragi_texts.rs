@@ -343,6 +343,28 @@ pub struct YuragiTexts {
     pub chips_tunnel_left: &'static str,
     /// A side of a tunnel
     pub chips_tunnel_right: &'static str,
+    /// Stops the time of a test
+    pub chips_pause: &'static str,
+    /// The time of a test goes on
+    pub chips_resume: &'static str,
+    /// Goes to the next change of a clock
+    pub chips_step: &'static str,
+    /// How fast the time of a test goes
+    pub chips_pace: &'static str,
+    /// Shows how each line changed
+    pub chips_times: &'static str,
+    /// Shows what comes out for everything that can come in
+    pub chips_table: &'static str,
+    /// Help of the truth table
+    pub chips_table_hint: &'static str,
+    /// A note of the truth table
+    pub chips_table_remembers: &'static str,
+    /// The truth table would be too large
+    chips_table_too_large_template: &'static str,
+    /// A row of the truth table, for who hears the screen
+    chips_table_row_template: &'static str,
+    /// A name and its value in a row
+    chips_table_cell_template: &'static str,
     /// Goes back to the start screen
     pub editor_home: &'static str,
     /// Takes back the last change
@@ -1221,6 +1243,17 @@ impl YuragiTexts {
         chips_tunnel_side: "Its line",
         chips_tunnel_left: "on the left",
         chips_tunnel_right: "on the right",
+        chips_pause: "Pause",
+        chips_resume: "Resume",
+        chips_step: "One beat",
+        chips_pace: "Speed",
+        chips_times: "Diagram of times",
+        chips_table: "Truth table",
+        chips_table_hint: "Press a row to put it in the diagram.",
+        chips_table_remembers: "This circuit remembers, so the table is only its first answer.",
+        chips_table_too_large_template: "There are {count} inputs, and a table fits up to {most}.",
+        chips_table_row_template: "{inputs}, gives {outputs}",
+        chips_table_cell_template: "{name} {value}",
         editor_home: "Home",
         editor_undo: "Undo",
         editor_redo: "Redo",
@@ -1746,6 +1779,17 @@ impl YuragiTexts {
         chips_tunnel_side: "Su línea",
         chips_tunnel_left: "a la izquierda",
         chips_tunnel_right: "a la derecha",
+        chips_pause: "Pausar",
+        chips_resume: "Seguir",
+        chips_step: "Un latido",
+        chips_pace: "Velocidad",
+        chips_times: "Diagrama de tiempos",
+        chips_table: "Tabla de verdad",
+        chips_table_hint: "Presiona una fila para ponerla en el diagrama.",
+        chips_table_remembers: "Este circuito recuerda, así que la tabla es solo su primera respuesta.",
+        chips_table_too_large_template: "Hay {count} entradas, y en una tabla caben hasta {most}.",
+        chips_table_row_template: "{inputs}, da {outputs}",
+        chips_table_cell_template: "{name} {value}",
         editor_home: "Inicio",
         editor_undo: "Deshacer",
         editor_redo: "Rehacer",
@@ -2188,6 +2232,24 @@ impl YuragiTexts {
     #[must_use]
     pub fn chips_code_wrong_operands(&self, line: &str, word: &str) -> String {
         self.chips_code_wrong_operands_template.replace("{line}", line).replace("{word}", word)
+    }
+
+    /// The truth table would be too large
+    #[must_use]
+    pub fn chips_table_too_large(&self, count: &str, most: &str) -> String {
+        self.chips_table_too_large_template.replace("{count}", count).replace("{most}", most)
+    }
+
+    /// A row of the truth table, for who hears the screen
+    #[must_use]
+    pub fn chips_table_row(&self, inputs: &str, outputs: &str) -> String {
+        self.chips_table_row_template.replace("{inputs}", inputs).replace("{outputs}", outputs)
+    }
+
+    /// A name and its value in a row
+    #[must_use]
+    pub fn chips_table_cell(&self, name: &str, value: &str) -> String {
+        self.chips_table_cell_template.replace("{name}", name).replace("{value}", value)
     }
 
     /// The current zoom

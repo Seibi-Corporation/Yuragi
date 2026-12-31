@@ -183,6 +183,14 @@ fn hold(ui: &Ui, response: &Response, shape: &Shape, player: &Player) -> Option<
         && ui.input(|input| input.key_down(Key::Space) || input.key_down(Key::Enter));
     let is_down = response.is_pointer_button_down_on() || by_keys;
     let was = player.circuit().is_some_and(|circuit| circuit.is_pressed(shape.id));
+    // The table can press it too, and that stays until something is let go.
+    let is_let_go = ui.input(|input| {
+        let keys = [Key::Space, Key::Enter].into_iter().any(|key| input.key_released(key));
+        input.pointer.any_released() || keys
+    });
+    if was && !is_let_go {
+        return None;
+    }
     (is_down != was).then_some(Used::Held(shape.id, is_down))
 }
 

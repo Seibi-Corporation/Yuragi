@@ -58,6 +58,8 @@ mod shortcuts;
 mod signal_painter;
 mod status_bar;
 mod step_fields;
+mod times_panel;
+mod truth_window;
 mod widget_fields;
 mod workshop_bar;
 
@@ -82,4 +84,6 @@ pub use save_question::SaveQuestion;
 pub use shapes_panel::ShapesPanel;
 pub use shortcuts::Shortcuts;
 pub use status_bar::StatusBar;
+pub use times_panel::TimesPanel;
+pub use truth_window::TruthWindow;
 pub use workshop_bar::{WorkshopAnswer, WorkshopBar};

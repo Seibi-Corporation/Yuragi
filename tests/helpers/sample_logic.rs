@@ -1,10 +1,8 @@
 use egui::pos2;
 use yuragi::core::theme::YuragiSwatch;
 use yuragi::features::editor::{
-    Chip, ChipKind, EditorState, End, Flow, ObjectId, PanelGroup, PinId, Shape, ShapeKind,
+    Chip, ChipKind, EditorState, End, Flow, ObjectId, PinId, ShapeKind,
 };
-
-use super::{AppHarness, Scene};
 
 /// Joins the output of one part to an input of another, by the order of the
 /// inputs. Zero is the first one that has nothing.
@@ -18,6 +16,17 @@ pub fn wire(state: &mut EditorState, from: ObjectId, to: ObjectId, input: u32) {
     };
     let (first, last) = (place(state, start), place(state, end));
     state.start_connector(start, first);
+    state.finish_gesture(last, Some(to));
+}
+
+/// The same from this output.
+pub fn wire_from(state: &mut EditorState, from: ObjectId, output: u32, to: ObjectId, input: u32) {
+    let place = |state: &EditorState, id, pin| {
+        let shape = state.diagram().shape(id).unwrap();
+        shape.pin(Some(pin)).unwrap().place(shape.frame)
+    };
+    let (first, last) = (place(state, from, output), place(state, to, input));
+    state.start_connector(End { shape: from, pin: Some(output) }, first);
     state.finish_gesture(last, Some(to));
 }
 
@@ -112,18 +121,9 @@ pub fn draw_computer(state: &mut EditorState) -> [ObjectId; 4] {
     wire(state, clock, tunnels[0], 1);
     wire(state, tunnels[1], screen, PinId::CLOCK);
     wire(state, cpu, screen, PinId::FIRST);
-    let writes = End { shape: cpu, pin: Some(PinId::OUT_C) };
-    let place = state.diagram().shape(cpu).unwrap().frame.right_center();
-    state.start_connector(writes, place);
-    let to = state.diagram().shape(screen).unwrap();
-    let to = to.pin(Some(PinId::WRITE)).unwrap().place(to.frame);
-    state.finish_gesture(to, Some(screen));
+    wire_from(state, cpu, PinId::OUT_C, screen, PinId::WRITE);
     for target in [digits, row] {
-        let first = End { shape: cpu, pin: Some(PinId::OUT) };
-        state.start_connector(first, place);
-        let to = state.diagram().shape(target).unwrap();
-        let to = to.pin(Some(1)).unwrap().place(to.frame);
-        state.finish_gesture(to, Some(target));
+        wire_from(state, cpu, PinId::OUT, target, PinId::FIRST);
     }
     state.select([]);
     [clock, cpu, screen, digits]
@@ -156,121 +156,4 @@ pub fn draw_gates(state: &mut EditorState) {
         }
     }
     state.select([]);
-}
-
-impl Scene {
-    /// The adder while it is used, with both switches on.
-    pub fn open_logic(self) -> AppHarness {
-        let mut harness = self.open_editor();
-        let editor = harness.state_mut().editor_mut();
-        let [a, b, ..] = draw_adder(editor);
-        editor.fit_all();
-        harness.run();
-        harness.key_press(egui::Key::F5);
-        harness.run();
-        let player = harness.state_mut().editor_mut().player_mut().unwrap();
-        player.press(a);
-        player.press(b);
-        harness.run();
-        harness
-    }
-
-    /// The panel of the parts, all of them drawn, and an OR selected.
-    pub fn open_gates(self) -> AppHarness {
-        self.open_parts(PanelGroup::Logic, ChipKind::Or, draw_gates)
-    }
-
-    pub fn open_sums(self) -> AppHarness {
-        self.open_parts(PanelGroup::Sums, ChipKind::Alu, |state| {
-            draw_parts(state, ChipKind::CHOOSERS.into_iter().chain(ChipKind::ARITHMETIC));
-        })
-    }
-
-    pub fn open_memory(self) -> AppHarness {
-        self.open_parts(PanelGroup::Memory, ChipKind::Ram, |state| {
-            draw_parts(state, ChipKind::FLIPS.into_iter().chain(ChipKind::MEMORY));
-        })
-    }
-
-    pub fn open_devices(self) -> AppHarness {
-        self.open_parts(PanelGroup::Devices, ChipKind::Cpu, |state| {
-            draw_parts(state, ChipKind::DEVICES.into_iter().chain(ChipKind::COMPUTER));
-        })
-    }
-
-    /// All the devices in use: some keys down and some letters written.
-    pub fn open_devices_in_use(self) -> AppHarness {
-        let mut harness = self.open_devices();
-        harness.key_press(egui::Key::F5);
-        harness.run();
-        let editor = harness.state_mut().editor_mut();
-        let id = |kind| {
-            let is_it = |shape: &Shape| shape.chip.is_some_and(|chip| chip.kind == kind);
-            editor.diagram().shapes().iter().find(|shape| is_it(shape)).unwrap().id
-        };
-        let [dip, keyboard] = [ChipKind::Dip, ChipKind::Keyboard].map(id);
-        let player = editor.player_mut().unwrap();
-        player.set_keys(dip, 0b1010_0110);
-        player.type_in(keyboard, b"hola");
-        harness.run();
-        harness
-    }
-
-    /// The processor after it wrote its word.
-    pub fn open_computer(self) -> AppHarness {
-        let mut harness = self.open_editor();
-        let editor = harness.state_mut().editor_mut();
-        let [clock, ..] = draw_computer(editor);
-        editor.set_chip(clock, Chip::new(ChipKind::Push));
-        editor.fit_all();
-        harness.run();
-        harness.key_press(egui::Key::F5);
-        harness.run();
-        let player = harness.state_mut().editor_mut().player_mut().unwrap();
-        for _ in 0..28 {
-            player.hold(clock, true);
-            player.hold(clock, false);
-        }
-        harness.run();
-        harness
-    }
-
-    fn open_parts(
-        self,
-        panel: PanelGroup,
-        kind: ChipKind,
-        draw: impl FnOnce(&mut EditorState),
-    ) -> AppHarness {
-        let mut harness = self.open_editor();
-        let editor = harness.state_mut().editor_mut();
-        draw(editor);
-        editor.panel = panel;
-        let is_it = |shape: &Shape| shape.chip.is_some_and(|chip| chip.kind == kind);
-        let one = editor.diagram().shapes().iter().find(|shape| is_it(shape)).unwrap().id;
-        editor.select([one]);
-        harness.run();
-        harness.state_mut().editor_mut().fit_all();
-        harness.run();
-        harness
-    }
-
-    /// Lamps that a memory lights, in the fifth step.
-    pub fn open_lights(self) -> AppHarness {
-        let mut harness = self.open_editor();
-        let editor = harness.state_mut().editor_mut();
-        let [clock, ..] = draw_lights(editor);
-        // Every picture has to be the same: a button instead of the time.
-        editor.set_chip(clock, Chip::new(ChipKind::Push));
-        editor.fit_all();
-        harness.run();
-        harness.key_press(egui::Key::F5);
-        harness.run();
-        let player = harness.state_mut().editor_mut().player_mut().unwrap();
-        for _ in 0..4 {
-            player.hold(clock, true);
-            player.hold(clock, false);
-        }
-        harness.run();
-        harness
-    }
 }

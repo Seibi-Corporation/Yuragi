@@ -7,6 +7,7 @@ use super::super::models::{
 };
 use super::circuit::Circuit;
 use super::script_run::{Run, Step};
+use super::traces::Traces;
 use crate::core::motion::YuragiCurve;
 
 /// How many times one object can change by one action. Two switches that turn
@@ -22,9 +23,13 @@ const MOST_STEPS: u32 = 2000;
 pub struct Player {
     pub(super) diagram: Diagram,
     runs: Vec<Run>,
-    now: f64,
-    /// The clock of the app when this one was at zero.
-    zero: Option<f64>,
+    pub(super) now: f64,
+    /// The clock of the app the last time it was looked at.
+    last: Option<f64>,
+    /// How fast the time goes, or nothing while it rests.
+    pub(super) pace: f32,
+    pub(super) is_paused: bool,
+    pub(super) traces: Traces,
     pub(super) hidden: BTreeSet<ObjectId>,
     /// The movements that began and nobody has shown yet.
     pub(super) cues: Vec<Cue>,
@@ -60,7 +65,10 @@ impl Player {
             diagram: diagram.clone(),
             runs: Vec::new(),
             now: 0.0,
-            zero: None,
+            last: None,
+            pace: 1.0,
+            is_paused: false,
+            traces: Traces::default(),
             hidden: BTreeSet::new(),
             cues: Vec::new(),
             circuit: Circuit::of(diagram),
@@ -70,6 +78,9 @@ impl Player {
         }
         let objects: Vec<_> =
             diagram.shapes().iter().map(|shape| (shape.id, shape.level)).collect();
+        if let Some(circuit) = &player.circuit {
+            player.traces = Traces::of(diagram, circuit);
+        }
         // What starts on already lights what it is joined to.
         for (id, _) in objects.iter().filter(|(_, level)| *level > 0.0) {
             player.answer(vec![(*id, Event::Changed)]);
@@ -160,7 +171,15 @@ impl Player {
 
     /// Lets the time go on, with the clock of the app.
     pub fn go_on(&mut self, clock: f64) {
-        self.now = clock - *self.zero.get_or_insert(clock);
+        let passed = clock - self.last.replace(clock).unwrap_or(clock);
+        if self.is_paused {
+            return;
+        }
+        self.now += passed * f64::from(self.pace);
+        self.go_on_now();
+    }
+
+    pub(super) fn go_on_now(&mut self) {
         let ready = |run: &Run| run.wakes <= self.now;
         let (ready, asleep): (Vec<_>, Vec<_>) = self.runs.drain(..).partition(ready);
         self.runs = asleep;
@@ -168,18 +187,19 @@ impl Player {
             let happened = self.advance(run);
             self.answer(happened);
         }
-        if let Some(circuit) = &mut self.circuit {
-            circuit.go_to(self.now);
-            self.run_circuit();
-        }
+        self.run_clocks(self.now);
     }
 
     /// How long until the next piece. `None` when nothing is going on.
     #[must_use]
     pub fn rests(&self) -> Option<f64> {
+        if self.is_paused {
+            return None;
+        }
         let wakes = self.runs.iter().map(|run| (run.wakes - self.now).max(0.0));
         let clock = self.circuit.as_ref().and_then(Circuit::rests);
-        wakes.chain(clock).min_by(f64::total_cmp)
+        let rests = wakes.chain(clock).min_by(f64::total_cmp);
+        rests.map(|rests| rests / f64::from(self.pace))
     }
 
     /// Goes piece by piece until one takes time.
