@@ -12,6 +12,8 @@ impl YuragiMotion {
     pub const SHORT: f32 = 0.16;
     /// Menus, panels, notices.
     pub const MEDIUM: f32 = 0.24;
+    /// How long the keyboard waits on a control before its name shows.
+    pub const TOOLTIP: f32 = 0.6;
     /// Full screen, change of page.
     pub const LONG: f32 = 0.40;
 

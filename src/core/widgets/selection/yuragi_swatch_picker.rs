@@ -4,7 +4,7 @@ use crate::core::theme::{
     YuragiBorders, YuragiIcons, YuragiRadius, YuragiSizes, YuragiSwatchColors, YuragiTypography,
 };
 use crate::core::widgets::brand::YuragiIconView;
-use crate::core::widgets::interaction::YuragiFocusRing;
+use crate::core::widgets::interaction::{YuragiFocusRing, YuragiTooltip};
 use crate::core::widgets::text::YuragiText;
 
 /// A color to choose, and how it looks.
@@ -61,5 +61,5 @@ fn swatch<T>(ui: &mut Ui, choice: &YuragiSwatchChoice<'_, T>, chosen: bool) -> R
         YuragiIconView::paint(ui.painter(), YuragiIcons::CHECK, place, colors.text);
     }
     YuragiFocusRing::show(ui, &response, YuragiRadius::CONTROL);
-    response.on_hover_text(choice.label)
+    YuragiTooltip::show(response, choice.label)
 }

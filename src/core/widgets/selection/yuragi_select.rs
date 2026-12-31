@@ -10,7 +10,7 @@ use crate::core::theme::{
 };
 use crate::core::widgets::brand::YuragiIconView;
 use crate::core::widgets::buttons::YuragiIconButton;
-use crate::core::widgets::interaction::{YuragiFade, YuragiFocusRing};
+use crate::core::widgets::interaction::{YuragiFade, YuragiFocusRing, YuragiTooltip};
 use crate::core::widgets::menus::YuragiMenu;
 use crate::core::widgets::text::YuragiText;
 
@@ -180,8 +180,9 @@ fn row(ui: &mut Ui, words: &str, icon: Option<YuragiIcon>, look: Look) -> Respon
     }
     job.wrap = TextWrapping::truncate_at_width(place.left() - inner.left());
     let galley = ui.painter().layout_job(job);
+    let is_cut = galley.elided;
     let corner = inner.left_center() - vec2(0.0, galley.size().y / 2.0);
     ui.painter().galley(corner, galley, colors.text);
     YuragiFocusRing::show(ui, &response, YuragiRadius::CONTROL);
-    response
+    if is_cut { YuragiTooltip::show(response, words) } else { response }
 }

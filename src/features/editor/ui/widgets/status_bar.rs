@@ -6,7 +6,9 @@ use super::editor_toolbar::{command_button, tip};
 use crate::core::l10n::YuragiTexts;
 use crate::core::shortcuts::YuragiAction;
 use crate::core::theme::{YuragiColors, YuragiIcons, YuragiSpacing, YuragiTypography};
-use crate::core::widgets::{YuragiButton, YuragiButtonVariant, YuragiIconButton, YuragiText};
+use crate::core::widgets::{
+    YuragiButton, YuragiButtonVariant, YuragiIconButton, YuragiText, YuragiTooltip,
+};
 
 /// The name of the diagram, whether it is saved, and the zoom.
 pub struct StatusBar;
@@ -71,7 +73,7 @@ fn zoom(ui: &mut Ui, texts: &YuragiTexts, state: &mut EditorState) {
     let label = texts.editor_percent(&percent);
     let button = YuragiButton::new(&label, YuragiButtonVariant::Text).compact();
     let tip = tip(ui, texts, texts.editor_zoom_reset, YuragiAction::ZoomReset);
-    if button.show(ui).on_hover_text(tip).clicked() {
+    if YuragiTooltip::show(button.show(ui), &tip).clicked() {
         state.camera.glide(Camera::reset_zoom);
     }
 }

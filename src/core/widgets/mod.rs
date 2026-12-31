@@ -16,7 +16,7 @@ pub use buttons::{YuragiButton, YuragiButtonVariant, YuragiIconButton};
 pub use dialogs::{YuragiDialog, YuragiDialogAnswer, YuragiModal};
 pub use feedback::{YuragiNotice, YuragiToast, YuragiToastEnd, YuragiTone};
 pub use fields::{YuragiCodeField, YuragiNumberField, YuragiTextField};
-pub use interaction::{YuragiFade, YuragiFocusRing};
+pub use interaction::{YuragiFade, YuragiFocusRing, YuragiTooltip};
 pub use layout::{YuragiPage, YuragiSection};
 pub use menus::YuragiMenu;
 pub use selection::{

@@ -9,7 +9,9 @@ use crate::core::theme::{
     YuragiCanvas, YuragiColors, YuragiIcon, YuragiIcons, YuragiRadius, YuragiSizes, YuragiSpacing,
     YuragiSwatch, YuragiTheme, YuragiTypography,
 };
-use crate::core::widgets::{YuragiFade, YuragiFocusRing, YuragiIconButton, YuragiIconView};
+use crate::core::widgets::{
+    YuragiFade, YuragiFocusRing, YuragiIconButton, YuragiIconView, YuragiTooltip,
+};
 
 /// Something of the panel: a small drawing over its name.
 pub struct PanelTile;
@@ -116,8 +118,10 @@ fn frame(ui: &mut Ui, name: &str) -> (Response, Rect) {
     let mut words = LayoutJob::simple_singleline(name.to_owned(), font, colors.text);
     words.wrap = TextWrapping::truncate_at_width(rect.width() + 2.0 * inset);
     let words = ui.painter().layout_job(words);
+    let is_cut = words.elided;
     let corner = rect.center_bottom() - vec2(words.size().x / 2.0, words.size().y + inset);
     ui.painter().galley(corner, words, colors.text);
     YuragiFocusRing::show(ui, &response, YuragiRadius::CONTROL);
+    let response = if is_cut { YuragiTooltip::show(response, name) } else { response };
     (response, Rect::from_min_max(rect.min, pos2(rect.right(), corner.y)))
 }

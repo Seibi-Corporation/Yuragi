@@ -241,12 +241,12 @@ fn the_timeline_uses_it_and_it_does_the_same() {
     harness.run_steps(3);
     assert!(sound.hear(400).iter().all(|one| *one == 0.0));
     harness.state_mut().editor_mut().play_film(true);
-    harness.run_steps(24);
+    harness.run_steps(14);
     let editor = harness.state().editor();
     assert!(editor.reel.time > 1.05, "{}", editor.reel.time);
-    assert!(
-        matches!(editor.stage.moment(lever), Some(Moment::Pose(pose)) if pose.turn.abs() > 0.001)
-    );
+    let seen = editor.stage.moment(lever);
+    let turns = matches!(seen, Some(Moment::Pose(pose)) if pose.turn.abs() > 0.001);
+    assert!(turns, "{seen:?} at {}", editor.reel.time);
     assert!(sound.hear(1600).iter().any(|one| one.abs() > 0.05), "it is heard");
     harness.run_steps(70);
     let editor = harness.state().editor();

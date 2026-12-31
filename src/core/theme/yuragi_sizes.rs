@@ -106,6 +106,8 @@ impl YuragiSizes {
     pub const TIMES_MOST: f32 = 0.4;
     /// The list of the speeds.
     pub const PACE: f32 = 88.0;
+    /// The widest that the name of a control gets.
+    pub const TOOLTIP: f32 = 260.0;
     /// The picture of an option, and the figure that moves in it.
     pub const OPTION_PICTURE: [f32; 2] = [72.0, 48.0];
     pub const OPTION_FIGURE: [f32; 2] = [34.0, 22.0];

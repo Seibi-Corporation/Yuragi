@@ -9,7 +9,7 @@ use super::canvas::{follow, object_id, press};
 use crate::core::l10n::YuragiTexts;
 use crate::core::shortcuts::{YuragiAction, YuragiKeys};
 use crate::core::theme::{YuragiBorders, YuragiCanvas, YuragiColors, YuragiRadius};
-use crate::core::widgets::YuragiFocusRing;
+use crate::core::widgets::{YuragiFocusRing, YuragiTooltip};
 
 /// The points of a drawing: each one can be pulled, or moved with the arrows.
 /// The chosen one shows the handles that bend it.
@@ -94,7 +94,7 @@ fn new_point(
     // The keyboard adds one from the point before, with Insert.
     let sense = Sense::click() - Sense::FOCUSABLE;
     let response = ui.interact(area, object_id(id).with(("new", which)), sense);
-    let response = response.on_hover_text(texts.editor_point_add);
+    let response = YuragiTooltip::show(response, texts.editor_point_add);
     if response.hovered() {
         ui.set_cursor_icon(CursorIcon::Copy);
     }

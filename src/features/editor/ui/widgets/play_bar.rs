@@ -9,6 +9,7 @@ use crate::core::shortcuts::{YuragiAction, YuragiKeys};
 use crate::core::theme::{YuragiColors, YuragiIcons, YuragiMotion, YuragiSizes, YuragiSpacing};
 use crate::core::widgets::{
     YuragiButton, YuragiButtonVariant, YuragiChoice, YuragiIconButton, YuragiSelect, YuragiText,
+    YuragiTooltip,
 };
 
 /// What shows over the canvas while the diagram is used.
@@ -19,7 +20,7 @@ impl PlayBar {
         ui.horizontal(|ui| {
             let stop = YuragiButton::new(texts.editor_stop, YuragiButtonVariant::Accent);
             let tip = tip(ui, texts, texts.editor_stop, YuragiAction::Test);
-            let stop = stop.icon(YuragiIcons::STOP).show(ui).on_hover_text(tip);
+            let stop = YuragiTooltip::show(stop.icon(YuragiIcons::STOP).show(ui), &tip);
             ui.add_space(YuragiSpacing::GAP_4);
             let muted = YuragiColors::of(ui.ctx()).muted;
             let taken = Self::tools_width(state);

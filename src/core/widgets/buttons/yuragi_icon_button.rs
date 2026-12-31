@@ -3,7 +3,7 @@ use egui::{Rect, Response, Role, Sense, StrokeKind, Ui, Vec2, WidgetInfo};
 use super::yuragi_button_look::{YuragiButtonLook, YuragiButtonVariant};
 use crate::core::theme::{YuragiColors, YuragiIcon, YuragiRadius, YuragiSizes};
 use crate::core::widgets::brand::YuragiIconView;
-use crate::core::widgets::interaction::YuragiFocusRing;
+use crate::core::widgets::interaction::{YuragiFocusRing, YuragiTooltip};
 
 /// A button with only an icon. Its name shows when the pointer rests on it.
 #[must_use]
@@ -84,6 +84,6 @@ impl<'a> YuragiIconButton<'a> {
         );
         YuragiIconView::paint(ui.painter(), self.icon, place, look.text);
         YuragiFocusRing::show(ui, &response, YuragiRadius::CONTROL);
-        response.on_hover_text(self.tip.unwrap_or(self.label))
+        YuragiTooltip::show(response, self.tip.unwrap_or(self.label))
     }
 }
