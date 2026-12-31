@@ -47,6 +47,13 @@ impl Shortcuts {
                 state.select([]);
             }
         }
+        // The one with Shift first, as above.
+        if ui.input_mut(|input| input.consume_shortcut(&YuragiShortcuts::UNGROUP)) {
+            state.ungroup_selection();
+        }
+        if ui.input_mut(|input| input.consume_shortcut(&YuragiShortcuts::GROUP)) {
+            state.group_selection();
+        }
         clipboard(ui, state);
         // Arrows and letters are for the canvas only when it is in use, not
         // while the keyboard is on a button or a field.

@@ -1,19 +1,27 @@
-use egui::{Frame, Rect, ScrollArea, Ui, vec2};
+use egui::{Frame, Key, Rect, ScrollArea, Ui, vec2};
 
 use super::super::super::data::models::Shape;
-use super::super::state::EditorState;
+use super::super::state::{EditorState, LibraryState};
 use super::editor_names::{kind_name, swatch_name};
 use crate::core::l10n::YuragiTexts;
 use crate::core::theme::{
     YuragiCanvas, YuragiColors, YuragiSpacing, YuragiSwatch, YuragiTheme, YuragiTypography,
 };
-use crate::core::widgets::{YuragiNumberField, YuragiSwatchChoice, YuragiSwatchPicker, YuragiText};
+use crate::core::widgets::{
+    YuragiButton, YuragiButtonVariant, YuragiNumberField, YuragiSwatchChoice, YuragiSwatchPicker,
+    YuragiText, YuragiTextField,
+};
 
 /// What can be changed in the selection.
 pub struct Inspector;
 
 impl Inspector {
-    pub fn show(ui: &mut Ui, texts: &YuragiTexts, state: &mut EditorState) {
+    pub fn show(
+        ui: &mut Ui,
+        texts: &YuragiTexts,
+        state: &mut EditorState,
+        library: &mut LibraryState,
+    ) {
         // Room for the focus ring, which the edge of the scroll would cut.
         let inset = Frame::new().inner_margin(YuragiSpacing::GAP_4);
         let content = |ui: &mut Ui| {
@@ -32,6 +40,9 @@ impl Inspector {
             }
             if state.selected_shapes().next().is_some() {
                 swatches(ui, texts, state);
+                groups(ui, texts, state);
+                ui.add_space(YuragiSpacing::GAP_12);
+                widget(ui, texts, state, library);
             }
             if single.is_some() {
                 ui.add_space(YuragiSpacing::GAP_16);
@@ -98,5 +109,34 @@ fn swatches(ui: &mut Ui, texts: &YuragiTexts, state: &mut EditorState) {
     let chosen = first.filter(|first| used.iter().all(|other| other == first));
     if let Some(swatch) = YuragiSwatchPicker::new(texts.editor_color, &choices).show(ui, chosen) {
         state.set_swatch(swatch);
+    }
+}
+
+fn groups(ui: &mut Ui, texts: &YuragiTexts, state: &mut EditorState) {
+    let button = |label| YuragiButton::new(label, YuragiButtonVariant::Secondary);
+    if state.can_group() && button(texts.editor_group).show(ui).clicked() {
+        state.group_selection();
+    }
+    if state.can_ungroup() && button(texts.editor_ungroup).show(ui).clicked() {
+        state.ungroup_selection();
+    }
+}
+
+/// Keeps the selection to use it again. The name starts as its first words.
+fn widget(ui: &mut Ui, texts: &YuragiTexts, state: &EditorState, library: &mut LibraryState) {
+    let first = state.selected_shapes().map(|one| one.text.as_str()).find(|text| !text.is_empty());
+    let kind = state.selected_shapes().next().map(|shape| kind_name(shape.kind, texts));
+    let proposed = first.or(kind).unwrap_or_default();
+    let muted = YuragiColors::of(ui.ctx()).muted;
+    YuragiText::new(texts.editor_widget_hint, YuragiTypography::CAPTION).color(muted).show(ui);
+    let name = library.draft_name(state.selection().ids(), proposed);
+    let field = YuragiTextField::new(texts.editor_widget_name).show(ui, name);
+    let by_enter = field.lost_focus() && ui.input(|input| input.key_pressed(Key::Enter));
+    let name = name.clone();
+    let save = YuragiButton::new(texts.editor_widget_save, YuragiButtonVariant::Primary)
+        .enabled(!name.trim().is_empty())
+        .show(ui);
+    if save.clicked() || by_enter {
+        library.add(&name, state.selection_content());
     }
 }

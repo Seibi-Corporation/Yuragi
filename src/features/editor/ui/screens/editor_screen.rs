@@ -1,6 +1,6 @@
 use egui::{CentralPanel, Context, Frame, Panel, Stroke, Ui, ViewportCommand};
 
-use super::super::state::{DocumentAction, DocumentState, EditorState};
+use super::super::state::{DocumentAction, DocumentState, EditorState, LibraryState};
 use super::super::widgets::{
     BackgroundPanel, Canvas, DocumentKeys, DocumentToast, EditorToolbar, Inspector, SaveQuestion,
     ShapesPanel, Shortcuts, StatusBar,
@@ -18,13 +18,14 @@ pub enum EditorAction {
 pub struct EditorScreen {
     state: EditorState,
     document: DocumentState,
+    library: LibraryState,
     shows_background: bool,
 }
 
 impl EditorScreen {
     #[must_use]
-    pub fn new(document: DocumentState) -> Self {
-        Self { state: EditorState::default(), document, shows_background: false }
+    pub fn new(document: DocumentState, library: LibraryState) -> Self {
+        Self { state: EditorState::default(), document, library, shows_background: false }
     }
 
     #[must_use]
@@ -39,6 +40,11 @@ impl EditorScreen {
     #[must_use]
     pub const fn document(&self) -> &DocumentState {
         &self.document
+    }
+
+    #[must_use]
+    pub const fn library(&self) -> &LibraryState {
+        &self.library
     }
 
     /// Brings back the work of a surprise close. Says if there was some.
@@ -64,7 +70,7 @@ impl EditorScreen {
     }
 
     pub fn show(&mut self, ui: &mut Ui, texts: &YuragiTexts) -> Option<EditorAction> {
-        let Self { state, document, shows_background } = self;
+        let Self { state, document, library, shows_background } = self;
         let colors = YuragiColors::of(ui.ctx());
         let panel = Frame::new()
             .fill(colors.surface)
@@ -84,7 +90,7 @@ impl EditorScreen {
             .resizable(false)
             .show_separator_line(false)
             .frame(panel)
-            .show(ui, |ui| ShapesPanel::show(ui, texts, state));
+            .show(ui, |ui| ShapesPanel::show(ui, texts, state, library));
         // Only when it has something to say: the canvas keeps its corner, so
         // nothing on it moves when the panel comes and goes.
         let shows_selection = !state.selection().is_empty();
@@ -96,7 +102,7 @@ impl EditorScreen {
                 .frame(panel.inner_margin(YuragiSpacing::GAP_12))
                 .show(ui, |ui| {
                     if shows_selection {
-                        Inspector::show(ui, texts, state);
+                        Inspector::show(ui, texts, state, library);
                     } else {
                         BackgroundPanel::show(ui, texts, state);
                     }
@@ -105,7 +111,7 @@ impl EditorScreen {
         CentralPanel::default()
             .frame(Frame::new().fill(colors.background))
             .show(ui, |ui| Canvas::show(ui, texts, state));
-        DocumentToast::show(ui.ctx(), texts, document, state.camera.view());
+        DocumentToast::show(ui.ctx(), texts, document, library, state.camera.view());
         if document.question().is_none() {
             DocumentKeys::answer(ui, state, document);
             Shortcuts::answer(ui, state);

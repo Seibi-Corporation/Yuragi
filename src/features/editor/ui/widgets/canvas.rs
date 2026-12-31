@@ -4,7 +4,7 @@ use egui::{
 
 use super::super::super::data::models::ObjectId;
 use super::super::state::EditorState;
-use super::canvas_overlay::{gesture, guides, new_shape, pattern};
+use super::canvas_overlay::{gesture, guides, new_object, pattern};
 use super::{canvas_connectors, canvas_handles, canvas_shapes, canvas_text};
 use crate::core::l10n::YuragiTexts;
 use crate::core::theme::{
@@ -51,7 +51,7 @@ impl Canvas {
         guides(ui, state);
         gesture(ui, state);
         // Over the panels too: it comes from one of them.
-        new_shape(ui.ctx(), state);
+        new_object(ui.ctx(), state);
         if state.diagram().shapes().is_empty() && state.gesture().is_none() {
             empty(ui, view, texts);
         }

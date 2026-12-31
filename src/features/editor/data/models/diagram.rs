@@ -1,6 +1,6 @@
-use std::collections::BTreeSet;
+use std::collections::{BTreeSet, HashMap};
 
-use egui::Rect;
+use egui::{Rect, Vec2};
 
 use super::{Background, Connector, ObjectId, Shape, ShapeKind};
 use crate::core::theme::YuragiSwatch;
@@ -72,14 +72,7 @@ impl Diagram {
 
     pub fn add(&mut self, kind: ShapeKind, frame: Rect, swatch: YuragiSwatch) -> ObjectId {
         let id = self.next_id();
-        self.shapes.push(Shape { id, kind, frame, text: String::new(), swatch });
-        id
-    }
-
-    /// Adds a copy of a shape, on top and with its own number.
-    pub fn add_copy(&mut self, shape: &Shape) -> ObjectId {
-        let id = self.next_id();
-        self.shapes.push(Shape { id, ..shape.clone() });
+        self.shapes.push(Shape { id, kind, frame, text: String::new(), swatch, group: None });
         id
     }
 
@@ -100,6 +93,68 @@ impl Diagram {
     pub fn remove(&mut self, ids: &[ObjectId]) {
         self.shapes.retain(|shape| !ids.contains(&shape.id));
         self.connectors.retain(|one| ![one.id, one.from, one.to].iter().any(|id| ids.contains(id)));
+    }
+
+    /// The shapes that move with this one, and itself.
+    #[must_use]
+    pub fn group_of(&self, id: ObjectId) -> Vec<ObjectId> {
+        let group = self.shape(id).and_then(|shape| shape.group);
+        if group.is_none() {
+            return vec![id];
+        }
+        let same = self.shapes.iter().filter(|shape| shape.group == group);
+        same.map(|shape| shape.id).collect()
+    }
+
+    /// Makes them move as one, out of any group they were in.
+    pub fn group(&mut self, ids: &[ObjectId]) {
+        let last = self.shapes.iter().filter_map(|shape| shape.group).max();
+        self.set_group(ids, Some(last.unwrap_or_default() + 1));
+    }
+
+    pub fn ungroup(&mut self, ids: &[ObjectId]) {
+        self.set_group(ids, None);
+    }
+
+    fn set_group(&mut self, ids: &[ObjectId], group: Option<u32>) {
+        for shape in &mut self.shapes {
+            if ids.contains(&shape.id) {
+                shape.group = group;
+            }
+        }
+    }
+
+    /// Adds a copy of everything another diagram has, moved. Returns the new
+    /// shapes; its groups are kept, apart from the ones that are here.
+    pub fn insert(&mut self, other: &Self, by: Vec2) -> Vec<ObjectId> {
+        let last = self.shapes.iter().filter_map(|shape| shape.group).max().unwrap_or_default();
+        let mut new_ids = HashMap::new();
+        for shape in &other.shapes {
+            let id = self.next_id();
+            new_ids.insert(shape.id, id);
+            self.shapes.push(Shape {
+                id,
+                frame: shape.frame.translate(by),
+                group: shape.group.map(|group| group + last),
+                ..shape.clone()
+            });
+        }
+        for one in &other.connectors {
+            if let (Some(from), Some(to)) = (new_ids.get(&one.from), new_ids.get(&one.to)) {
+                self.connect(*from, *to);
+            }
+        }
+        other.shapes.iter().filter_map(|shape| new_ids.get(&shape.id).copied()).collect()
+    }
+
+    /// Only these objects, and the connectors between them.
+    #[must_use]
+    pub fn only(&self, ids: &[ObjectId]) -> Self {
+        let mut part = self.clone();
+        let rest: Vec<_> =
+            self.shapes.iter().map(|shape| shape.id).filter(|id| !ids.contains(id)).collect();
+        part.remove(&rest);
+        part
     }
 
     pub fn bring_to_front(&mut self, ids: &[ObjectId]) {

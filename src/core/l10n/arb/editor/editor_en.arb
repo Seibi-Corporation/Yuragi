@@ -299,5 +299,59 @@
   "editorDiscard": "Do not save",
   "@editorDiscard": {
     "description": "Goes on and loses the changes"
+  },
+  "editorGroup": "Group",
+  "@editorGroup": {
+    "description": "Makes the selected shapes move as one"
+  },
+  "editorUngroup": "Ungroup",
+  "@editorUngroup": {
+    "description": "Makes the shapes of a group loose again"
+  },
+  "editorMyWidgets": "My widgets",
+  "@editorMyWidgets": {
+    "description": "Title of what the person saved to use again"
+  },
+  "editorWidgetHint": "Save it as a widget to use it again in any diagram.",
+  "@editorWidgetHint": {
+    "description": "What a widget is for"
+  },
+  "editorWidgetName": "Name",
+  "@editorWidgetName": {
+    "description": "Name of a new widget"
+  },
+  "editorWidgetSave": "Save as widget",
+  "@editorWidgetSave": {
+    "description": "Keeps the selection to use it again"
+  },
+  "editorWidgetSaved": "\"{name}\" is now in your widgets.",
+  "@editorWidgetSaved": {
+    "description": "After saving a widget",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Lamp"
+      }
+    }
+  },
+  "editorWidgetRemove": "Remove {name}",
+  "@editorWidgetRemove": {
+    "description": "Takes a widget out of the list",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Lamp"
+      }
+    }
+  },
+  "editorWidgetRemoved": "You removed \"{name}\" from your widgets.",
+  "@editorWidgetRemoved": {
+    "description": "After removing a widget",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Lamp"
+      }
+    }
   }
 }

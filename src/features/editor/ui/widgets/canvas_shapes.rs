@@ -75,14 +75,14 @@ fn answer(ui: &Ui, response: &Response, shape: &Shape, state: &mut EditorState) 
         } else if is_only_one && by_enter && response.has_focus() {
             state.start_text(shape.id, None);
         } else {
-            state.select([shape.id]);
+            state.choose(shape.id);
         }
     }
     if response.drag_started_by(PointerButton::Primary)
         && let Some(start) = press(ui, state)
     {
         if !state.selection().contains(shape.id) {
-            state.select([shape.id]);
+            state.choose(shape.id);
         }
         state.start_move(start);
     }

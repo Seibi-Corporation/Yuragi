@@ -11,6 +11,7 @@ mod editor_command;
 mod editor_names;
 mod editor_toolbar;
 mod inspector;
+mod panel_tile;
 mod save_question;
 mod shape_painter;
 mod shapes_panel;

@@ -19,6 +19,15 @@ impl Default for Camera {
 }
 
 impl Camera {
+    /// One that shows `bounds` as large as they fit in a place, for a small
+    /// picture.
+    #[must_use]
+    pub fn picture(view: Rect, bounds: Rect) -> Self {
+        let zoom = (view.size() / bounds.size().max(Vec2::splat(1.0))).min_elem();
+        let corner = bounds.center() - view.size() / 2.0 / zoom;
+        Self { corner, zoom, view }
+    }
+
     #[must_use]
     pub const fn zoom(&self) -> f32 {
         self.zoom

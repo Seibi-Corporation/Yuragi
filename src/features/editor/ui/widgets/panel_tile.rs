@@ -1,0 +1,79 @@
+use egui::text::{LayoutJob, TextWrapping};
+use egui::{Align2, Rect, Response, Role, Sense, Ui, UiBuilder, Vec2, WidgetInfo, pos2, vec2};
+
+use super::super::super::data::models::{ShapeKind, Widget};
+use super::canvas_overlay::picture;
+use super::shape_painter::ShapePainter;
+use crate::core::theme::{
+    YuragiCanvas, YuragiColors, YuragiIcons, YuragiRadius, YuragiSizes, YuragiSpacing,
+    YuragiSwatch, YuragiTheme, YuragiTypography,
+};
+use crate::core::widgets::{YuragiFocusRing, YuragiIconButton};
+
+/// Something of the panel: a small drawing over its name.
+pub struct PanelTile;
+
+impl PanelTile {
+    pub fn shape(ui: &mut Ui, kind: ShapeKind, name: &str) -> Response {
+        let (response, room) = frame(ui, name);
+        let sample = Rect::from_center_size(room.center(), YuragiSizes::SHAPE_SAMPLE.into());
+        if kind == ShapeKind::Text {
+            let font = YuragiTypography::TITLE_2.font();
+            let letter = name.chars().next().unwrap_or_default();
+            let color = YuragiColors::of(ui.ctx()).text;
+            ui.painter().text(sample.center(), Align2::CENTER_CENTER, letter, font, color);
+        } else {
+            let paper = YuragiSwatch::Paper.colors(YuragiTheme::current(ui.ctx()));
+            let zoom = sample.width() / YuragiCanvas::SHAPE[0];
+            ShapePainter::paint(ui.painter(), kind, sample, paper, YuragiCanvas::OUTLINE, zoom);
+        }
+        response
+    }
+
+    /// One the person saved, with a button named `remove` to take it out. Says
+    /// if it was pressed.
+    pub fn widget(ui: &mut Ui, widget: &Widget, remove: &str) -> (Response, bool) {
+        let (response, room) = frame(ui, &widget.name);
+        let size = Vec2::splat(YuragiSizes::CONTROL_SMALL);
+        let corner = Align2::RIGHT_TOP.anchor_size(response.rect.right_top(), size);
+        let mut place = room.shrink(YuragiSpacing::GAP_4);
+        // Apart from the button, or its focus ring would touch the drawing.
+        place.max.x = corner.left() - YuragiSpacing::GAP_8;
+        picture(ui.painter(), &widget.content, place, YuragiTheme::current(ui.ctx()));
+        let mut ui = ui.new_child(UiBuilder::new().max_rect(corner));
+        let remove = YuragiIconButton::new(YuragiIcons::CLOSE, remove).small().show(&mut ui);
+        (response, remove.clicked())
+    }
+}
+
+/// The tile with its name, and the room that is left for the drawing.
+fn frame(ui: &mut Ui, name: &str) -> (Response, Rect) {
+    let colors = YuragiColors::of(ui.ctx());
+    // Room for the focus ring, which the edge of the scroll would cut.
+    let inset = YuragiSpacing::GAP_4;
+    let size = vec2(ui.available_width() - 2.0 * inset, YuragiSizes::SHAPE_TILE);
+    let place = ui.horizontal(|ui| {
+        ui.spacing_mut().item_spacing.x = 0.0;
+        ui.add_space(inset);
+        ui.allocate_exact_size(size, Sense::click_and_drag())
+    });
+    let (rect, response) = place.inner;
+    response.widget_info(|| WidgetInfo::labeled(Role::Button, ui.is_enabled(), name));
+
+    let fill = if response.is_pointer_button_down_on() {
+        colors.pressed
+    } else if response.hovered() {
+        colors.hover
+    } else {
+        colors.surface
+    };
+    ui.painter().rect_filled(rect, YuragiRadius::CONTROL, fill);
+    let font = YuragiTypography::CAPTION.font();
+    let mut words = LayoutJob::simple_singleline(name.to_owned(), font, colors.text);
+    words.wrap = TextWrapping::truncate_at_width(rect.width() + 2.0 * inset);
+    let words = ui.painter().layout_job(words);
+    let corner = rect.center_bottom() - vec2(words.size().x / 2.0, words.size().y + inset);
+    ui.painter().galley(corner, words, colors.text);
+    YuragiFocusRing::show(ui, &response, YuragiRadius::CONTROL);
+    (response, Rect::from_min_max(rect.min, pos2(rect.right(), corner.y)))
+}

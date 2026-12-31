@@ -13,6 +13,8 @@ impl YuragiShortcuts {
     pub const REDO: KeyboardShortcut = command_shift(Key::Z);
     /// The other one that people try.
     pub const REDO_ALTERNATE: KeyboardShortcut = command(Key::Y);
+    pub const GROUP: KeyboardShortcut = command(Key::G);
+    pub const UNGROUP: KeyboardShortcut = command_shift(Key::G);
     pub const DUPLICATE: KeyboardShortcut = command(Key::D);
     pub const SELECT_ALL: KeyboardShortcut = command(Key::A);
     pub const CONNECT: KeyboardShortcut = command(Key::L);

@@ -4,11 +4,12 @@ use egui_kittest::kittest::Queryable as _;
 use yuragi::app::{AppScreen, YuragiApp};
 use yuragi::core::config::AppEnvironment;
 use yuragi::core::l10n::AppLanguage;
-use yuragi::features::editor::{DocumentState, WorkDraft};
+use yuragi::features::editor::{DocumentState, LibraryState, Widget, WorkDraft};
 use yuragi::features::settings::{AppSettings, Appearance, Motion, SettingsState};
 
 use super::fake_files::FakeFiles;
 use super::fake_settings::FakeSettings;
+use super::fake_widgets::FakeWidgets;
 use super::sample_diagram::draw_sample;
 
 /// The app in a window of a test.
@@ -45,14 +46,19 @@ impl Scene {
     }
 
     pub fn open_with(self, repository: FakeSettings) -> AppHarness {
-        self.open_all(repository, FakeFiles::default())
+        self.open_all(repository, FakeFiles::default(), FakeWidgets::default())
     }
 
     pub fn open_files(self, files: FakeFiles) -> AppHarness {
-        self.open_all(FakeSettings::default(), files)
+        self.open_all(FakeSettings::default(), files, FakeWidgets::default())
     }
 
-    fn open_all(self, repository: FakeSettings, files: FakeFiles) -> AppHarness {
+    pub fn open_all(
+        self,
+        repository: FakeSettings,
+        files: FakeFiles,
+        widgets: FakeWidgets,
+    ) -> AppHarness {
         *repository.stored.borrow_mut() = AppSettings {
             appearance: self.appearance,
             language: Some(self.language),
@@ -68,7 +74,8 @@ impl Scene {
             .build_eframe(move |cc| {
                 let settings = SettingsState::load(Box::new(repository));
                 let document = DocumentState::new(Box::new(files.clone()), Box::new(files));
-                YuragiApp::new(&cc.egui_ctx, settings, document, self.environment)
+                let library = LibraryState::load(Box::new(widgets));
+                YuragiApp::new(&cc.egui_ctx, settings, document, library, self.environment)
             });
         if self.motion == Motion::Reduced {
             harness.run();
@@ -118,6 +125,21 @@ impl Scene {
         let diagram = self.open_sample().state().editor().diagram().clone();
         *files.draft.borrow_mut() = Some(WorkDraft { diagram, path: None });
         self.open_files(files)
+    }
+
+    /// One widget in the panel, and the whole diagram selected.
+    pub fn open_widgets(self) -> AppHarness {
+        let content = self.open_sample().state().editor().diagram().clone();
+        let widgets = FakeWidgets::default();
+        widgets.stored.borrow_mut().push(Widget { name: "Lamp circuit".into(), content });
+        let mut harness = self.open_all(FakeSettings::default(), FakeFiles::default(), widgets);
+        harness.get_by_label(self.language.texts().welcome_start).focus();
+        harness.key_press(Key::Enter);
+        harness.run();
+        draw_sample(harness.state_mut().editor_mut());
+        harness.state_mut().editor_mut().select_all();
+        harness.run();
+        harness
     }
 
     /// The question before losing changes.

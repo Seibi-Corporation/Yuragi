@@ -2,9 +2,9 @@
 
 use egui::{Context, LayerId, Order, Painter, Rect, Stroke, StrokeKind, Ui};
 
-use super::super::super::data::models::Pattern;
+use super::super::super::data::models::{Diagram, Pattern};
 use super::super::super::data::services::ConnectorRoute;
-use super::super::state::{Camera, EditorState, Gesture};
+use super::super::state::{Camera, EditorState, Gesture, NewObject};
 use super::canvas_connectors::paint_route;
 use super::shape_painter::ShapePainter;
 use crate::core::theme::{
@@ -84,17 +84,42 @@ pub fn gesture(ui: &Ui, state: &EditorState) {
     }
 }
 
-/// The shape that comes from the panel, under the pointer.
-pub fn new_shape(ctx: &Context, state: &EditorState) {
-    let Some(Gesture::New { kind }) = state.gesture() else { return };
+/// What comes from the panel, under the pointer.
+pub fn new_object(ctx: &Context, state: &EditorState) {
+    let Some(Gesture::New(object)) = state.gesture() else { return };
     let Some(place) = ctx.pointer_latest_pos() else { return };
-    let layer = LayerId::new(Order::Tooltip, egui::Id::unique("yuragi_new_shape"));
-    let zoom = state.camera.zoom();
-    let frame = Rect::from_center_size(place, kind.size() * zoom);
-    let mut colors = YuragiSwatch::default().colors(YuragiTheme::current(ctx));
-    colors.outline = YuragiColors::of(ctx).selection;
+    let content = match object {
+        NewObject::Widget(content) => content.clone(),
+        NewObject::Shape(kind) => {
+            let mut content = Diagram::default();
+            let frame = Rect::from_min_size(egui::Pos2::ZERO, kind.size());
+            content.add(*kind, frame, YuragiSwatch::default());
+            content
+        }
+    };
+    let Some(bounds) = content.bounds() else { return };
+    let frame = Rect::from_center_size(place, bounds.size() * state.camera.zoom());
+    let layer = LayerId::new(Order::Tooltip, egui::Id::unique("yuragi_new_object"));
     let painter = ctx.layer_painter(layer);
-    ShapePainter::paint(&painter, *kind, frame, colors, YuragiCanvas::OUTLINE, zoom);
-    let stroke = Stroke::new(YuragiBorders::THIN, colors.outline);
+    picture(&painter, &content, frame, YuragiTheme::current(ctx));
+    let stroke = Stroke::new(YuragiBorders::THIN, YuragiColors::of(ctx).selection);
     painter.rect_stroke(frame, 0.0, stroke, StrokeKind::Middle);
+}
+
+/// A diagram as large as it fits in a place, without its words.
+pub fn picture(painter: &Painter, content: &Diagram, place: Rect, theme: YuragiTheme) {
+    let Some(bounds) = content.bounds() else { return };
+    let camera = Camera::picture(place, bounds);
+    for one in content.connectors() {
+        if let (Some(from), Some(to)) = (content.shape(one.from), content.shape(one.to)) {
+            let route = ConnectorRoute::between(from.frame, to.frame);
+            paint_route(painter, &camera, &route, YuragiColors::for_theme(theme).text);
+        }
+    }
+    let zoom = camera.zoom();
+    let outline = YuragiCanvas::OUTLINE * zoom.max(0.5);
+    for shape in content.shapes() {
+        let frame = camera.rect_to_screen(shape.frame);
+        ShapePainter::paint(painter, shape.kind, frame, shape.swatch.colors(theme), outline, zoom);
+    }
 }

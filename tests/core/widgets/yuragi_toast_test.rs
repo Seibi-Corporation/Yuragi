@@ -18,7 +18,7 @@ fn toast() -> Harness<'static, bool> {
             |ui, is_gone: &mut bool| {
                 if !*is_gone {
                     let toast = YuragiToast::new(MESSAGE, YuragiTone::Info, "Close");
-                    *is_gone = toast.show(ui.ctx(), PLACE);
+                    *is_gone = toast.show(ui.ctx(), PLACE).is_some();
                 }
             },
             false,

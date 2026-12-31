@@ -135,6 +135,24 @@ pub struct YuragiTexts {
     editor_question_message_template: &'static str,
     /// Goes on and loses the changes
     pub editor_discard: &'static str,
+    /// Makes the selected shapes move as one
+    pub editor_group: &'static str,
+    /// Makes the shapes of a group loose again
+    pub editor_ungroup: &'static str,
+    /// Title of what the person saved to use again
+    pub editor_my_widgets: &'static str,
+    /// What a widget is for
+    pub editor_widget_hint: &'static str,
+    /// Name of a new widget
+    pub editor_widget_name: &'static str,
+    /// Keeps the selection to use it again
+    pub editor_widget_save: &'static str,
+    /// After saving a widget
+    editor_widget_saved_template: &'static str,
+    /// Takes a widget out of the list
+    editor_widget_remove_template: &'static str,
+    /// After removing a widget
+    editor_widget_removed_template: &'static str,
     /// A choice could not be written to disk
     pub error_storage: &'static str,
     /// A file that cannot be understood
@@ -279,6 +297,15 @@ impl YuragiTexts {
         editor_question_title: "Save the changes?",
         editor_question_message_template: "If you go on without saving, the changes of \"{name}\" are lost.",
         editor_discard: "Do not save",
+        editor_group: "Group",
+        editor_ungroup: "Ungroup",
+        editor_my_widgets: "My widgets",
+        editor_widget_hint: "Save it as a widget to use it again in any diagram.",
+        editor_widget_name: "Name",
+        editor_widget_save: "Save as widget",
+        editor_widget_saved_template: "\"{name}\" is now in your widgets.",
+        editor_widget_remove_template: "Remove {name}",
+        editor_widget_removed_template: "You removed \"{name}\" from your widgets.",
         error_storage: "Your settings could not be saved. They work until you close Yuragi.",
         error_unreadable: "This file is not a Yuragi diagram, or it is damaged.",
         error_too_new: "This diagram was made with a newer version of Yuragi. Update the app to open it.",
@@ -385,6 +412,15 @@ impl YuragiTexts {
         editor_question_title: "¿Guardar los cambios?",
         editor_question_message_template: "Si sigues sin guardar, se pierden los cambios de «{name}».",
         editor_discard: "No guardar",
+        editor_group: "Agrupar",
+        editor_ungroup: "Desagrupar",
+        editor_my_widgets: "Mis widgets",
+        editor_widget_hint: "Guárdalo como widget para usarlo otra vez en cualquier diagrama.",
+        editor_widget_name: "Nombre",
+        editor_widget_save: "Guardar como widget",
+        editor_widget_saved_template: "«{name}» ya está en tus widgets.",
+        editor_widget_remove_template: "Quitar {name}",
+        editor_widget_removed_template: "Quitaste «{name}» de tus widgets.",
         error_storage: "No se pudieron guardar tus ajustes. Funcionan hasta que cierres Yuragi.",
         error_unreadable: "Este archivo no es un diagrama de Yuragi o está dañado.",
         error_too_new: "Este diagrama se hizo con una versión más nueva de Yuragi. Actualiza la app para abrirlo.",
@@ -458,6 +494,24 @@ impl YuragiTexts {
     #[must_use]
     pub fn editor_question_message(&self, name: &str) -> String {
         self.editor_question_message_template.replace("{name}", name)
+    }
+
+    /// After saving a widget
+    #[must_use]
+    pub fn editor_widget_saved(&self, name: &str) -> String {
+        self.editor_widget_saved_template.replace("{name}", name)
+    }
+
+    /// Takes a widget out of the list
+    #[must_use]
+    pub fn editor_widget_remove(&self, name: &str) -> String {
+        self.editor_widget_remove_template.replace("{name}", name)
+    }
+
+    /// After removing a widget
+    #[must_use]
+    pub fn editor_widget_removed(&self, name: &str) -> String {
+        self.editor_widget_removed_template.replace("{name}", name)
     }
 
     /// DEV ONLY: names the button that was pressed

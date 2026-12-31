@@ -68,7 +68,8 @@ fn check(harness: &mut AppHarness, title: &str, rect: Rect) {
             continue;
         }
         let is_itself = other.center().distance(rect.center()) < 1.0;
-        let contains_it = other.contains_rect(rect);
+        // A button inside a tile, seen from the tile or from the button.
+        let contains_it = other.contains_rect(rect) || rect.contains_rect(other);
         assert!(
             is_itself || contains_it || !other.intersects(outside.shrink(0.1)),
             "{title}: the ring is over {:?}",
@@ -120,9 +121,14 @@ fn near(a: Color32, b: Color32) -> bool {
 fn is_under_a_panel(harness: &AppHarness, rect: Rect) -> bool {
     let editor = harness.state().editor();
     let view = editor.camera.view();
-    // A shape of the panel that the scroll hides in part.
+    // A tile of the panel that the scroll hides in part.
     let is_tile = rect.right() < view.left() && rect.height() > YuragiSizes::CONTROL + 1.0;
-    if is_tile && !(view.top() < rect.top() && rect.bottom() < view.bottom()) {
+    // The same in the panel of the selection. The only squares of that size up
+    // there are the buttons of the bars.
+    let is_square =
+        rect.width() < YuragiSizes::CONTROL + 1.0 && rect.height() > YuragiSizes::CONTROL - 1.0;
+    let is_property = rect.left() > view.right() && !is_square;
+    if (is_tile || is_property) && !(view.top() < rect.top() && rect.bottom() < view.bottom()) {
         return true;
     }
     let diagram = editor.diagram();

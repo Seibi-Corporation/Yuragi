@@ -3,7 +3,7 @@
 
 use egui::{Pos2, Rect, Vec2, vec2};
 
-use super::super::super::data::models::{ObjectId, ShapeKind};
+use super::super::super::data::models::{Diagram, ObjectId, ShapeKind};
 use super::super::super::data::services::Snapping;
 use super::EditorState;
 use crate::core::theme::YuragiCanvas;
@@ -26,6 +26,13 @@ impl Grip {
     pub fn position(self, frame: Rect) -> Pos2 {
         frame.center() + vec2(self.x.into(), self.y.into()) * frame.size() / 2.0
     }
+}
+
+/// What comes from the panel.
+#[derive(Debug, Clone, PartialEq)]
+pub enum NewObject {
+    Shape(ShapeKind),
+    Widget(Diagram),
 }
 
 /// A drag that has not ended.
@@ -53,9 +60,7 @@ pub enum Gesture {
         kept: Vec<ObjectId>,
     },
     /// A shape on its way from the panel.
-    New {
-        kind: ShapeKind,
-    },
+    New(NewObject),
 }
 
 impl EditorState {
@@ -79,8 +84,8 @@ impl EditorState {
         self.start(Gesture::Marquee { start, pointer: start, kept });
     }
 
-    pub fn start_new(&mut self, kind: ShapeKind) {
-        self.start(Gesture::New { kind });
+    pub fn start_new(&mut self, object: NewObject) {
+        self.start(Gesture::New(object));
     }
 
     fn start(&mut self, gesture: Gesture) {
@@ -106,7 +111,7 @@ impl EditorState {
                 self.gesture = Some(Gesture::Connect { from, pointer });
             }
             Some(Gesture::Marquee { start, kept, .. }) => self.select_box(start, pointer, kept),
-            Some(Gesture::New { .. }) | None => {}
+            Some(Gesture::New(_)) | None => {}
         }
     }
 
@@ -131,7 +136,12 @@ impl EditorState {
     fn select_box(&mut self, start: Pos2, pointer: Pos2, kept: Vec<ObjectId>) {
         let area = Rect::from_two_pos(start, pointer);
         let touched = self.diagram.shapes().iter().filter(|shape| area.intersects(shape.frame));
-        let ids: Vec<_> = touched.map(|shape| shape.id).filter(|id| !kept.contains(id)).collect();
+        let mut ids: Vec<_> = Vec::new();
+        for id in touched.flat_map(|shape| self.diagram.group_of(shape.id)) {
+            if !kept.contains(&id) && !ids.contains(&id) {
+                ids.push(id);
+            }
+        }
         self.selection.set(kept.iter().copied().chain(ids));
         self.gesture = Some(Gesture::Marquee { start, pointer, kept });
     }
@@ -147,10 +157,17 @@ impl EditorState {
         }
         match gesture {
             Some(Gesture::Connect { from, .. }) => self.finish_connector(from, pointer, target),
-            Some(Gesture::New { kind }) => {
-                self.add_shape(kind, pointer);
-            }
+            Some(Gesture::New(object)) => self.add_new(&object, pointer),
             _ => {}
+        }
+    }
+
+    pub fn add_new(&mut self, object: &NewObject, center: Pos2) {
+        match object {
+            NewObject::Shape(kind) => {
+                self.add_shape(*kind, center);
+            }
+            NewObject::Widget(content) => self.add_widget(content, center),
         }
     }
 

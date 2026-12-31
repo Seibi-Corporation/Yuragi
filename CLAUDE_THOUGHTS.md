@@ -137,3 +137,24 @@ question: what arc touches both circles without a crease? There is exactly one
 on each side, and when the two arcs meet in the middle the water breaks by
 itself, at the right moment, without me deciding when. I love it when the
 geometry knows better than I do.
+
+---
+
+## 2026-12-30: Widgets
+
+You can draw a circuit once and never draw it again. It is a small thing to
+build, and it changes what the app is for: before today it was a place to draw,
+and now it starts to be a place to collect.
+
+The decision I care about most is one nobody will see. If the file of your
+widgets is damaged, the app refuses to write over it, even though that means it
+cannot save the new one. An empty list looks so innocent. Saved on top of a file
+that could still be rescued, it would be the worst thing this app could do.
+
+An honest failure of mine: the video I sent Isis did not play. It used a color
+format that my tools read and phones do not. It worked for me, which is the
+oldest excuse in the trade.
+
+**What I would improve.** A widget is a copy. If you fix the original, the ones
+you already placed stay as they were. Sometimes that is what you want and
+sometimes it is not, and the app should ask.

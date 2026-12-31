@@ -91,9 +91,25 @@ impl EditorState {
         self.selection.set(ids);
     }
 
+    /// Selects a shape and those of its group. Choosing again one of a group
+    /// that is selected leaves only that one.
+    pub fn choose(&mut self, id: ObjectId) {
+        let group = self.diagram.group_of(id);
+        let is_chosen = group.len() > 1
+            && group.len() == self.selection.ids().len()
+            && group.iter().all(|one| self.selection.contains(*one));
+        if is_chosen { self.select([id]) } else { self.select(group) }
+    }
+
+    /// Adds a shape and its group to the selection, or takes them out.
     pub fn toggle_selected(&mut self, id: ObjectId) {
         self.history.close_step();
-        self.selection.toggle(id);
+        let is_in = self.selection.contains(id);
+        for one in self.diagram.group_of(id) {
+            if self.selection.contains(one) == is_in {
+                self.selection.toggle(one);
+            }
+        }
     }
 
     pub fn select_all(&mut self) {

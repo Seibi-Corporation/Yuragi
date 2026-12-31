@@ -58,4 +58,6 @@ pub struct Shape {
     pub frame: Rect,
     pub text: String,
     pub swatch: YuragiSwatch,
+    /// The shapes with the same number move as one.
+    pub group: Option<u32>,
 }

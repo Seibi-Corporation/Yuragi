@@ -5,8 +5,8 @@
 | 1 | Base, themes, languages, tests, screenshots, gallery | Done |
 | 2 | Canvas, shapes, connectors, undo | Done |
 | 3 | Save and open, background, full screen | Done |
-| 4 | Reusable widgets | Next |
-| 5 | Actions: when, if, then | |
+| 4 | Reusable widgets | Done |
+| 5 | Actions: when, if, then | Next |
 | 6 | On-demand animations and their panel | |
 | 7 | UML, and diagrams from code | |
 | 8 | Pages, layers and exports | |
@@ -20,6 +20,9 @@
 - Guides that line shapes up, zoom, and undo for everything.
 - `.yuragi` files. It asks before losing changes, and unsaved work comes back
   after a crash or a power cut.
+- Your own widgets: select what you drew, save it with a name, and use it again
+  in any diagram with a click. A removed one can come back.
+- Groups that move as one.
 - Eight backgrounds and three patterns for each diagram, and full screen.
 - Three themes: light, dark and high contrast, or the one of the computer.
 - English and Mexican Spanish.
@@ -37,6 +40,7 @@
 | Arrows | Move the selection. With Shift, one pixel |
 | Ctrl + arrow | Add a connected shape on that side |
 | Any letter, or F2 | Write in the selected shape |
+| Ctrl + G, Ctrl + Shift + G | Group, ungroup |
 | Ctrl + L | Connect the selected shapes |
 | Ctrl + D, C, X, V | Duplicate, copy, cut, paste |
 | Ctrl + ] and Ctrl + [ | Bring to front, send to back |

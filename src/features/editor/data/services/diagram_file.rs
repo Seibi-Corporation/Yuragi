@@ -38,6 +38,8 @@ struct ShapeEntry {
     text: String,
     #[serde(default)]
     color: YuragiSwatch,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    group: Option<u32>,
 }
 
 impl DiagramFile {
@@ -52,6 +54,7 @@ impl DiagramFile {
             height: shape.frame.height(),
             text: shape.text.clone(),
             color: shape.swatch,
+            group: shape.group,
         });
         Self {
             version: VERSION,
@@ -85,13 +88,15 @@ impl ShapeEntry {
         let numbers = [self.x, self.y, self.width, self.height];
         let is_right = numbers.iter().all(|number| number.is_finite())
             && self.width > 0.0
-            && self.height > 0.0;
+            && self.height > 0.0
+            && self.group.is_none_or(|group| group < u32::MAX / 2);
         is_right.then(|| Shape {
             id: self.id,
             kind: self.kind,
             frame: Rect::from_min_size(pos2(self.x, self.y), vec2(self.width, self.height)),
             text: self.text,
             swatch: self.color,
+            group: self.group,
         })
     }
 }

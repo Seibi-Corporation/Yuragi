@@ -13,12 +13,13 @@ pub struct YuragiIconButton<'a> {
     tip: Option<&'a str>,
     enabled: bool,
     selected: Option<bool>,
+    size: f32,
 }
 
 impl<'a> YuragiIconButton<'a> {
     /// `label` is what a screen reader says.
     pub const fn new(icon: YuragiIcon, label: &'a str) -> Self {
-        Self { icon, label, tip: None, enabled: true, selected: None }
+        Self { icon, label, tip: None, enabled: true, selected: None, size: YuragiSizes::CONTROL }
     }
 
     /// The help when it says more than the label, as the keys.
@@ -32,6 +33,12 @@ impl<'a> YuragiIconButton<'a> {
         self
     }
 
+    /// Inside another piece.
+    pub const fn small(mut self) -> Self {
+        self.size = YuragiSizes::CONTROL_SMALL;
+        self
+    }
+
     /// For a button that turns something on and off.
     pub const fn selected(mut self, selected: bool) -> Self {
         self.selected = Some(selected);
@@ -41,7 +48,7 @@ impl<'a> YuragiIconButton<'a> {
     pub fn show(self, ui: &mut Ui) -> Response {
         let enabled = self.enabled && ui.is_enabled();
         let sense = if enabled { Sense::click() } else { Sense::hover() };
-        let (rect, response) = ui.allocate_exact_size(Vec2::splat(YuragiSizes::CONTROL), sense);
+        let (rect, response) = ui.allocate_exact_size(Vec2::splat(self.size), sense);
         response.widget_info(|| WidgetInfo {
             selected: self.selected,
             ..WidgetInfo::labeled(Role::Button, enabled, self.label)
@@ -52,7 +59,10 @@ impl<'a> YuragiIconButton<'a> {
         let variant = if is_on { YuragiButtonVariant::Primary } else { YuragiButtonVariant::Text };
         let look = YuragiButtonLook::new(variant, &colors, &response, enabled);
         ui.painter().rect(rect, YuragiRadius::CONTROL, look.fill, look.border, StrokeKind::Inside);
-        let place = Rect::from_center_size(rect.center(), Vec2::splat(YuragiSizes::ICON));
+        let place = Rect::from_center_size(
+            rect.center(),
+            Vec2::splat(self.size * YuragiSizes::ICON / YuragiSizes::CONTROL),
+        );
         YuragiIconView::paint(ui.painter(), self.icon, place, look.text);
         YuragiFocusRing::show(ui, &response, YuragiRadius::CONTROL);
         response.on_hover_text(self.tip.unwrap_or(self.label))

@@ -47,14 +47,22 @@ fn every_shape_and_connector_shows_its_ring() {
 
 #[test]
 fn every_control_of_the_inspector_shows_its_ring() {
-    // The same, with 4 more commands, 4 fields and 7 colors.
-    walk(Scene::open_selected, 41);
+    // The same, with 4 more commands, 4 fields, 7 colors, and the name and
+    // button of a widget.
+    walk(Scene::open_selected, 43);
 }
 
 #[test]
 fn every_control_of_the_background_shows_its_ring() {
     // The ones of the drawn diagram, 8 colors and 3 patterns.
     walk(Scene::open_background, 37);
+}
+
+#[test]
+fn every_control_of_the_widgets_shows_its_ring() {
+    // The ones of the drawn diagram, 5 more commands, 2 of the widget in the
+    // panel, 7 colors, group, and the name and button of a widget.
+    walk(Scene::open_widgets, 43);
 }
 
 #[test]

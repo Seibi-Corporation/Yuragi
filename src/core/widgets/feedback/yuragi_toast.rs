@@ -11,6 +11,15 @@ pub struct YuragiToast<'a> {
     message: &'a str,
     tone: YuragiTone,
     close: &'a str,
+    action: Option<&'a str>,
+}
+
+/// How a toast left.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum YuragiToastEnd {
+    Closed,
+    /// With the button of its action.
+    Acted,
 }
 
 /// Where a toast is on its way in, aside or out.
@@ -25,11 +34,17 @@ struct Flight {
 impl<'a> YuragiToast<'a> {
     /// `close` is the name of the button.
     pub const fn new(message: &'a str, tone: YuragiTone, close: &'a str) -> Self {
-        Self { message, tone, close }
+        Self { message, tone, close, action: None }
     }
 
-    /// Shows it over `place`. Says when it is gone.
-    pub fn show(self, ctx: &Context, place: Rect) -> bool {
+    /// Something to do about it, as to undo.
+    pub const fn action(mut self, action: &'a str) -> Self {
+        self.action = Some(action);
+        self
+    }
+
+    /// Shows it over `place`. Says how it left, once.
+    pub fn show(self, ctx: &Context, place: Rect) -> Option<YuragiToastEnd> {
         let id = Id::unique(("yuragi_toast", self.message));
         let mut flight: Flight = ctx.data(|data| data.get_temp(id)).unwrap_or_default();
         flight.go_on(ctx, place.width());
@@ -49,7 +64,11 @@ impl<'a> YuragiToast<'a> {
                 ui.set_opacity(soft * (1.0 - away));
                 let room = place.width() - 2.0 * YuragiSpacing::GAP_16;
                 ui.set_max_width(room.min(YuragiSizes::TOAST));
-                YuragiNotice::new(self.message, self.tone).show_closable(ui, self.close)
+                YuragiNotice::new(self.message, self.tone).show_closable(
+                    ui,
+                    self.close,
+                    self.action,
+                )
             });
 
         let swipe = &area.response;
@@ -64,15 +83,16 @@ impl<'a> YuragiToast<'a> {
         } else if !flight.is_leaving {
             flight.come_back(ctx);
         }
-        let is_gone = area.inner || (flight.is_leaving && away >= 1.0);
+        let is_swiped = flight.is_leaving && away >= 1.0;
+        let end = area.inner.or(is_swiped.then_some(YuragiToastEnd::Closed));
         ctx.data_mut(|data| {
-            if is_gone {
+            if end.is_some() {
                 data.remove::<Flight>(id);
             } else {
                 data.insert_temp(id, flight);
             }
         });
-        is_gone
+        end
     }
 }
 

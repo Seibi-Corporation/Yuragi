@@ -6,7 +6,9 @@ use std::path::PathBuf;
 use yuragi::app::{self, YuragiApp};
 use yuragi::core::config::AppEnvironment;
 use yuragi::core::platform::{AppPaths, NativeFileChooser};
-use yuragi::features::editor::{DocumentState, FileDiagramRepository};
+use yuragi::features::editor::{
+    DocumentState, FileDiagramRepository, FileWidgetRepository, LibraryState,
+};
 use yuragi::features::settings::{FileSettingsRepository, SettingsState};
 
 fn main() -> eframe::Result {
@@ -14,10 +16,12 @@ fn main() -> eframe::Result {
     let settings = SettingsState::load(Box::new(settings));
     let diagrams = FileDiagramRepository::new(AppPaths::draft_file());
     let document = DocumentState::new(Box::new(diagrams), Box::new(NativeFileChooser::default()));
+    let widgets = FileWidgetRepository::new(AppPaths::widgets_file());
+    let library = LibraryState::load(Box::new(widgets));
     // The file that was double-clicked in a folder.
     let file = std::env::args_os().nth(1).map(PathBuf::from);
     app::run(|ctx| {
-        let mut app = YuragiApp::new(ctx, settings, document, AppEnvironment::current());
+        let mut app = YuragiApp::new(ctx, settings, document, library, AppEnvironment::current());
         if let Some(file) = file {
             app.open_file(ctx, file);
         }

@@ -91,3 +91,8 @@ fn editor_question() {
 fn editor_recovered() {
     every_scene("editor_recovered", Scene::open_recovered);
 }
+
+#[test]
+fn editor_widgets() {
+    every_scene("editor_widgets", Scene::open_widgets);
+}

@@ -6,7 +6,7 @@ use super::AppScreen;
 use crate::core::config::AppEnvironment;
 use crate::core::theme::{YuragiBrand, YuragiMotion, YuragiTypography};
 use crate::features::editor::{
-    DocumentAction, DocumentState, EditorAction, EditorScreen, EditorState,
+    DocumentAction, DocumentState, EditorAction, EditorScreen, EditorState, LibraryState,
 };
 use crate::features::gallery::{GalleryAction, GalleryScreen};
 use crate::features::settings::{Motion, SettingsControls, SettingsState};
@@ -29,6 +29,7 @@ impl YuragiApp {
         ctx: &Context,
         settings: SettingsState,
         document: DocumentState,
+        library: LibraryState,
         environment: AppEnvironment,
     ) -> Self {
         YuragiTypography::install(ctx);
@@ -37,7 +38,7 @@ impl YuragiApp {
             screen: AppScreen::default(),
             settings,
             gallery: GalleryScreen::default(),
-            editor: EditorScreen::new(document),
+            editor: EditorScreen::new(document, library),
             title: YuragiBrand::NAME.to_owned(),
         };
         app.apply_theme(ctx);
@@ -69,6 +70,11 @@ impl YuragiApp {
     #[must_use]
     pub const fn document(&self) -> &DocumentState {
         self.editor.document()
+    }
+
+    #[must_use]
+    pub const fn library(&self) -> &LibraryState {
+        self.editor.library()
     }
 
     /// Opens a file, as when it is double-clicked in a folder.

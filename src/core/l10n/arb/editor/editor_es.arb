@@ -63,5 +63,14 @@
   "editorRecovered": "Yuragi se cerró de repente. Tu trabajo está de vuelta, pero todavía no está guardado.",
   "editorQuestionTitle": "¿Guardar los cambios?",
   "editorQuestionMessage": "Si sigues sin guardar, se pierden los cambios de «{name}».",
-  "editorDiscard": "No guardar"
+  "editorDiscard": "No guardar",
+  "editorGroup": "Agrupar",
+  "editorUngroup": "Desagrupar",
+  "editorMyWidgets": "Mis widgets",
+  "editorWidgetHint": "Guárdalo como widget para usarlo otra vez en cualquier diagrama.",
+  "editorWidgetName": "Nombre",
+  "editorWidgetSave": "Guardar como widget",
+  "editorWidgetSaved": "«{name}» ya está en tus widgets.",
+  "editorWidgetRemove": "Quitar {name}",
+  "editorWidgetRemoved": "Quitaste «{name}» de tus widgets."
 }
