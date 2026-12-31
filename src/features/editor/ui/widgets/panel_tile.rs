@@ -10,7 +10,7 @@ use crate::core::theme::{
     YuragiSwatch, YuragiTheme, YuragiTypography,
 };
 use crate::core::widgets::{
-    YuragiFade, YuragiFocusRing, YuragiIconButton, YuragiIconView, YuragiTooltip,
+    YuragiFade, YuragiFocusRing, YuragiIconButton, YuragiIconView, YuragiSpot, YuragiTooltip,
 };
 
 /// Something of the panel: a small drawing over its name.
@@ -122,6 +122,7 @@ fn frame(ui: &mut Ui, name: &str) -> (Response, Rect) {
     let corner = rect.center_bottom() - vec2(words.size().x / 2.0, words.size().y + inset);
     ui.painter().galley(corner, words, colors.text);
     YuragiFocusRing::show(ui, &response, YuragiRadius::CONTROL);
+    YuragiSpot::tell(ui, name, rect);
     let response = if is_cut { YuragiTooltip::show(response, name) } else { response };
     (response, Rect::from_min_max(rect.min, pos2(rect.right(), corner.y)))
 }

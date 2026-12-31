@@ -1,0 +1,315 @@
+{
+  "@@locale": "en",
+  "learnAboutNew": "Starts with an empty sheet. It asks before it lets go of what is not saved.",
+  "@learnAboutNew": {
+    "description": "What the tool New does, in a line"
+  },
+  "learnAboutOpen": "Brings a diagram that you saved.",
+  "@learnAboutOpen": {
+    "description": "What the tool Open does, in a line"
+  },
+  "learnAboutSave": "Keeps the diagram in a file of your computer.",
+  "@learnAboutSave": {
+    "description": "What the tool Save does, in a line"
+  },
+  "learnAboutUndo": "Goes back one step.",
+  "@learnAboutUndo": {
+    "description": "What the tool Undo does, in a line"
+  },
+  "learnAboutRedo": "Does again what you undid.",
+  "@learnAboutRedo": {
+    "description": "What the tool Redo does, in a line"
+  },
+  "learnAboutConnect": "Joins what you selected with an arrow, in the order you chose it.",
+  "@learnAboutConnect": {
+    "description": "What the tool Connect does, in a line"
+  },
+  "learnAboutDuplicate": "Makes a copy beside it, with its movements and rules.",
+  "@learnAboutDuplicate": {
+    "description": "What the tool Duplicate does, in a line"
+  },
+  "learnAboutDelete": "Takes out what is selected.",
+  "@learnAboutDelete": {
+    "description": "What the tool Delete does, in a line"
+  },
+  "learnAboutFront": "Puts it over the others.",
+  "@learnAboutFront": {
+    "description": "What the tool Front does, in a line"
+  },
+  "learnAboutSendBack": "Puts it under the others.",
+  "@learnAboutSendBack": {
+    "description": "What the tool SendBack does, in a line"
+  },
+  "learnAboutGroup": "From now on they move as one.",
+  "@learnAboutGroup": {
+    "description": "What the tool Group does, in a line"
+  },
+  "learnAboutUngroup": "Each one moves by itself again.",
+  "@learnAboutUngroup": {
+    "description": "What the tool Ungroup does, in a line"
+  },
+  "learnAboutArrange": "Puts the figures in order, without crossings.",
+  "@learnAboutArrange": {
+    "description": "What the tool Arrange does, in a line"
+  },
+  "learnAboutFromText": "Write it, and it is drawn while you write.",
+  "@learnAboutFromText": {
+    "description": "What the tool FromText does, in a line"
+  },
+  "learnAboutZoomIn": "Gets closer.",
+  "@learnAboutZoomIn": {
+    "description": "What the tool ZoomIn does, in a line"
+  },
+  "learnAboutZoomOut": "Gets farther.",
+  "@learnAboutZoomOut": {
+    "description": "What the tool ZoomOut does, in a line"
+  },
+  "learnAboutFit": "Shows the whole diagram.",
+  "@learnAboutFit": {
+    "description": "What the tool Fit does, in a line"
+  },
+  "learnAboutTest": "Use the diagram: its buttons press and its rules work.",
+  "@learnAboutTest": {
+    "description": "What the tool Test does, in a line"
+  },
+  "learnAboutFullScreen": "The app takes the whole screen.",
+  "@learnAboutFullScreen": {
+    "description": "What the tool FullScreen does, in a line"
+  },
+  "learnAboutFilm": "Says when each thing comes in, moves and leaves.",
+  "@learnAboutFilm": {
+    "description": "What the tool Film does, in a line"
+  },
+  "learnAboutStudio": "The timeline with all the room, and as text.",
+  "@learnAboutStudio": {
+    "description": "What the tool Studio does, in a line"
+  },
+  "learnAboutAnimations": "Make your own movements, step by step.",
+  "@learnAboutAnimations": {
+    "description": "What the tool Animations does, in a line"
+  },
+  "learnAboutPresent": "Shows the diagram alone, with its movements and sounds.",
+  "@learnAboutPresent": {
+    "description": "What the tool Present does, in a line"
+  },
+  "learnAboutVideo": "Makes an MP4 of the timeline, with its sound.",
+  "@learnAboutVideo": {
+    "description": "What the tool Video does, in a line"
+  },
+  "learnAboutBlocks": "Say what happens when something is pressed, with blocks that fit.",
+  "@learnAboutBlocks": {
+    "description": "What the tool Blocks does, in a line"
+  },
+  "learnAboutLibrary": "Your widgets, ready to use again.",
+  "@learnAboutLibrary": {
+    "description": "What the tool Library does, in a line"
+  },
+  "learnTitle": "Learn",
+  "@learnTitle": {
+    "description": "Title of the page of lessons, and name of its button"
+  },
+  "learnIntro": "Short lessons where you do it yourself. Yuragi points at what comes next.",
+  "@learnIntro": {
+    "description": "What the page of lessons is"
+  },
+  "learnLessons": "Lessons",
+  "@learnLessons": {
+    "description": "Title of the list of lessons"
+  },
+  "learnTools": "What each tool does",
+  "@learnTools": {
+    "description": "Title of the list of tools"
+  },
+  "learnFirst": "Your first diagram",
+  "@learnFirst": {
+    "description": "Name of a lesson"
+  },
+  "learnFirstAbout": "Two figures, an arrow between them and a color.",
+  "@learnFirstAbout": {
+    "description": "What a lesson is about"
+  },
+  "learnText": "Draw by writing",
+  "@learnText": {
+    "description": "Name of a lesson"
+  },
+  "learnTextAbout": "Write a few lines, and the diagram makes itself.",
+  "@learnTextAbout": {
+    "description": "What a lesson is about"
+  },
+  "learnMoves": "Make it move",
+  "@learnMoves": {
+    "description": "Name of a lesson"
+  },
+  "learnMovesAbout": "A figure comes in with a movement, when you say.",
+  "@learnMovesAbout": {
+    "description": "What a lesson is about"
+  },
+  "learnVideo": "From a diagram to a video",
+  "@learnVideo": {
+    "description": "Name of a lesson"
+  },
+  "learnVideoAbout": "What moves on the timeline, in an MP4 to share.",
+  "@learnVideoAbout": {
+    "description": "What a lesson is about"
+  },
+  "learnRules": "A switch and a lamp",
+  "@learnRules": {
+    "description": "Name of a lesson"
+  },
+  "learnRulesAbout": "Join them, try it, and the light turns on.",
+  "@learnRulesAbout": {
+    "description": "What a lesson is about"
+  },
+  "learnWidgets": "Your own widget",
+  "@learnWidgets": {
+    "description": "Name of a lesson"
+  },
+  "learnWidgetsAbout": "Draw it one time, and use it in every diagram.",
+  "@learnWidgetsAbout": {
+    "description": "What a lesson is about"
+  },
+  "learnPlace": "Step {step} of {all}",
+  "@learnPlace": {
+    "description": "Which step of a lesson it is",
+    "placeholders": {
+      "step": {
+        "type": "String"
+      },
+      "all": {
+        "type": "String"
+      }
+    }
+  },
+  "learnSkip": "Skip",
+  "@learnSkip": {
+    "description": "Button that goes to the next step without doing this one"
+  },
+  "learnLeave": "Leave",
+  "@learnLeave": {
+    "description": "Button that ends a lesson"
+  },
+  "learnDone": "Done! You know it now.",
+  "@learnDone": {
+    "description": "The lesson is over"
+  },
+  "learnMore": "Another lesson",
+  "@learnMore": {
+    "description": "Button that goes to the list of lessons"
+  },
+  "learnStepAddFigure": "Press “{name}” in the panel, or drag it to the sheet.",
+  "@learnStepAddFigure": {
+    "description": "Step of a lesson",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "learnStepWrite": "Double click the figure and write a word. Then click outside.",
+  "@learnStepWrite": {
+    "description": "Step of a lesson"
+  },
+  "learnStepAddAnother": "Now add “{name}”.",
+  "@learnStepAddAnother": {
+    "description": "Step of a lesson",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "learnStepSelectBoth": "Select both: drag a frame around them, or press {keys}.",
+  "@learnStepSelectBoth": {
+    "description": "Step of a lesson",
+    "placeholders": {
+      "keys": {
+        "type": "String"
+      }
+    }
+  },
+  "learnStepConnect": "Join them with this button.",
+  "@learnStepConnect": {
+    "description": "Step of a lesson"
+  },
+  "learnStepPaint": "Choose a color.",
+  "@learnStepPaint": {
+    "description": "Step of a lesson"
+  },
+  "learnStepOpenText": "Open the window of texts.",
+  "@learnStepOpenText": {
+    "description": "Step of a lesson"
+  },
+  "learnStepWriteText": "Write what goes with what, or press “{name}” to see one.",
+  "@learnStepWriteText": {
+    "description": "Step of a lesson",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "learnStepInsertText": "It draws itself while you write. Put it in the diagram.",
+  "@learnStepInsertText": {
+    "description": "Step of a lesson"
+  },
+  "learnStepOpenFilm": "Open the timeline.",
+  "@learnStepOpenFilm": {
+    "description": "Step of a lesson"
+  },
+  "learnStepAddTrack": "Give the figure its place in the timeline.",
+  "@learnStepAddTrack": {
+    "description": "Step of a lesson"
+  },
+  "learnStepAddMove": "Choose a movement. Each one shows how it looks.",
+  "@learnStepAddMove": {
+    "description": "Step of a lesson"
+  },
+  "learnStepPlay": "Play it.",
+  "@learnStepPlay": {
+    "description": "Step of a lesson"
+  },
+  "learnStepOpenVideo": "Now make a video of it.",
+  "@learnStepOpenVideo": {
+    "description": "Step of a lesson"
+  },
+  "learnStepChooseVideo": "Choose the quality and where to save it. You can also cancel.",
+  "@learnStepChooseVideo": {
+    "description": "Step of a lesson"
+  },
+  "learnStepTest": "Use it as if it was real.",
+  "@learnStepTest": {
+    "description": "Step of a lesson"
+  },
+  "learnStepPress": "Press the switch, and look at the lamp.",
+  "@learnStepPress": {
+    "description": "Step of a lesson"
+  },
+  "learnStepStop": "Go back to draw.",
+  "@learnStepStop": {
+    "description": "Step of a lesson"
+  },
+  "learnStepGroup": "Make them one: join them in a group.",
+  "@learnStepGroup": {
+    "description": "Step of a lesson"
+  },
+  "learnStepSaveWidget": "Keep it with this button. You can give it a name above.",
+  "@learnStepSaveWidget": {
+    "description": "Step of a lesson"
+  },
+  "learnStepUseWidget": "It is in your panel now. Press it to use it again.",
+  "@learnStepUseWidget": {
+    "description": "Step of a lesson"
+  },
+  "learnSaid": "{name}. {about}",
+  "@learnSaid": {
+    "description": "What a screen reader says of a card of the page of lessons",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "about": {
+        "type": "String"
+      }
+    }
+  }
+}

@@ -35,6 +35,12 @@ impl YuragiMotion {
     /// how long the softest edge of a cut is.
     pub const SOUND_PEAKS: f32 = 200.0;
     pub const SOUND_EDGE: f32 = 0.004;
+    /// How long the ring of a lesson takes to open.
+    pub const GUIDE: f32 = 1.4;
+    /// How long the small film of a tool is, and how many times it is seen.
+    /// Less than five seconds in all (WCAG 2.2.2).
+    pub const DEMO: f32 = 1.8;
+    pub const DEMO_TIMES: f64 = 2.0;
     /// How long a video is made before it says how much is left.
     pub const VIDEO_GUESS: f32 = 1.0;
     /// How long the bar of a presentation stays after the pointer rests.

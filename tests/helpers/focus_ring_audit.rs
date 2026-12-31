@@ -26,7 +26,7 @@ pub fn audit(harness: &mut AppHarness, title: &str) -> Vec<String> {
     for _ in 0..MOST_CONTROLS {
         harness.key_press(Key::Tab);
         // Before the name of the control comes, which takes its time.
-        harness.run_steps(5);
+        harness.run_steps(10);
         let Some((name, rect)) = focused(harness) else { continue };
         if !seen.insert(name.clone()) {
             return names;

@@ -2,14 +2,13 @@ use egui::{Align, Layout, Ui};
 
 use super::super::state::{Camera, DocumentState, EditorState};
 use super::EditorCommand;
-use super::editor_toolbar::{command_button, tip};
+use super::editor_toolbar::command_button;
+use super::help::{ToolButton, tip};
 use super::video_strip::VideoStrip;
 use crate::core::l10n::YuragiTexts;
 use crate::core::shortcuts::YuragiAction;
 use crate::core::theme::{YuragiColors, YuragiIcons, YuragiSpacing, YuragiTypography};
-use crate::core::widgets::{
-    YuragiButton, YuragiButtonVariant, YuragiIconButton, YuragiText, YuragiTooltip,
-};
+use crate::core::widgets::{YuragiButton, YuragiButtonVariant, YuragiText, YuragiTooltip};
 
 /// The name of the diagram, whether it is saved, and the zoom.
 pub struct StatusBar;
@@ -45,17 +44,15 @@ fn bar(ui: &mut Ui, texts: &YuragiTexts, state: &mut EditorState, note: Option<&
             zoom(ui, texts, state);
             command_button(ui, texts, state, EditorCommand::ZoomOut);
             let label = texts.motion_title;
-            let keys = tip(ui, texts, label, YuragiAction::Animations);
-            let button = YuragiIconButton::new(YuragiIcons::ANIMATION, label);
-            if button.tip(&keys).show(ui).clicked() {
+            let button = ToolButton::new(YuragiIcons::ANIMATION, label, YuragiAction::Animations);
+            if button.show(ui, texts).clicked() {
                 state.edit_animation(None, texts);
             }
             // Apart, or its fill would touch the ring of the one beside it.
             ui.add_space(YuragiSpacing::GAP_4);
             let label = texts.motion_film;
-            let keys = tip(ui, texts, label, YuragiAction::Film);
-            let film = YuragiIconButton::new(YuragiIcons::FILM, label).tip(&keys);
-            if film.selected(state.reel.is_open).show(ui).clicked() {
+            let film = ToolButton::new(YuragiIcons::FILM, label, YuragiAction::Film);
+            if film.selected(state.reel.is_open).show(ui, texts).clicked() {
                 state.toggle_film();
             }
             ui.with_layout(Layout::left_to_right(Align::Center), |ui| {

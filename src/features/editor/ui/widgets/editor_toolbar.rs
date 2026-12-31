@@ -1,11 +1,12 @@
-use egui::{Align, Layout, Response, Ui};
+use egui::{Align, Layout, Ui};
 
 use super::super::state::{DocumentAction, DocumentState, EditorState};
 use super::EditorCommand;
 use super::document_keys::toggle_full_screen;
+use super::help::ToolButton;
 use crate::core::l10n::YuragiTexts;
-use crate::core::shortcuts::{YuragiAction, YuragiKeys};
-use crate::core::theme::{YuragiIcon, YuragiIcons, YuragiSpacing};
+use crate::core::shortcuts::YuragiAction;
+use crate::core::theme::{YuragiIcons, YuragiSpacing};
 use crate::core::widgets::YuragiIconButton;
 
 /// The actions that are always at hand.
@@ -32,13 +33,19 @@ impl EditorToolbar {
             }
             ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
                 let action = YuragiAction::Test;
-                if with_keys(ui, texts, YuragiIcons::PLAY, texts.editor_test, action).clicked() {
+                if ToolButton::new(YuragiIcons::PLAY, texts.editor_test, action)
+                    .show(ui, texts)
+                    .clicked()
+                {
                     state.start_test();
                 }
                 settings(ui);
                 let action = YuragiAction::FullScreen;
                 let label = texts.editor_full_screen;
-                if with_keys(ui, texts, YuragiIcons::FULL_SCREEN, label, action).clicked() {
+                if ToolButton::new(YuragiIcons::FULL_SCREEN, label, action)
+                    .show(ui, texts)
+                    .clicked()
+                {
                     toggle_full_screen(ui);
                 }
                 // Apart, or the ring of one would touch the other when it is on.
@@ -61,15 +68,18 @@ impl EditorToolbar {
 
 fn file(ui: &mut Ui, texts: &YuragiTexts, state: &mut EditorState, document: &mut DocumentState) {
     let ctx = ui.ctx().clone();
-    let new = with_keys(ui, texts, YuragiIcons::NEW, texts.editor_new, YuragiAction::New);
+    let new =
+        ToolButton::new(YuragiIcons::NEW, texts.editor_new, YuragiAction::New).show(ui, texts);
     if new.clicked() {
         document.request(&ctx, state, DocumentAction::New);
     }
-    let open = with_keys(ui, texts, YuragiIcons::OPEN, texts.editor_open, YuragiAction::Open);
+    let open =
+        ToolButton::new(YuragiIcons::OPEN, texts.editor_open, YuragiAction::Open).show(ui, texts);
     if open.clicked() {
         document.request(&ctx, state, DocumentAction::Open);
     }
-    let save = with_keys(ui, texts, YuragiIcons::SAVE, texts.editor_save, YuragiAction::Save);
+    let save =
+        ToolButton::new(YuragiIcons::SAVE, texts.editor_save, YuragiAction::Save).show(ui, texts);
     if save.clicked() {
         document.save(&ctx, state);
     }
@@ -82,25 +92,8 @@ pub fn command_button(
     state: &mut EditorState,
     command: EditorCommand,
 ) {
-    let tip = tip(ui, texts, command.label(texts), command.action());
-    let button = YuragiIconButton::new(command.icon(), command.label(texts)).tip(&tip);
-    if button.enabled(command.is_enabled(state)).show(ui).clicked() {
+    let button = ToolButton::new(command.icon(), command.label(texts), command.action());
+    if button.enabled(command.is_enabled(state)).show(ui, texts).clicked() {
         command.run(state);
     }
-}
-
-fn with_keys(
-    ui: &mut Ui,
-    texts: &YuragiTexts,
-    icon: YuragiIcon,
-    label: &str,
-    action: YuragiAction,
-) -> Response {
-    let tip = tip(ui, texts, label, action);
-    YuragiIconButton::new(icon, label).tip(&tip).show(ui)
-}
-
-/// The name of an action and its keys.
-pub fn tip(ui: &Ui, texts: &YuragiTexts, label: &str, action: YuragiAction) -> String {
-    texts.editor_tip(label, &ui.ctx().format_shortcut(&YuragiKeys::now(ui.ctx(), action)))
 }

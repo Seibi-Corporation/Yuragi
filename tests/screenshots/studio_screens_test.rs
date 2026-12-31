@@ -85,3 +85,13 @@ fn editor_video() {
 fn editor_video_strip() {
     every_scene("editor_video_strip", Scene::open_video_strip);
 }
+
+#[test]
+fn learn() {
+    every_scene("learn", Scene::open_learn);
+}
+
+#[test]
+fn editor_guide() {
+    every_scene("editor_guide", Scene::open_guide);
+}

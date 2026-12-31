@@ -112,6 +112,16 @@ impl YuragiSizes {
     pub const OPTION_PICTURE: [f32; 2] = [72.0, 48.0];
     pub const OPTION_FIGURE: [f32; 2] = [34.0, 22.0];
     pub const DIALOG: f32 = 400.0;
+    /// The narrowest card of a lesson, and the room of its words.
+    pub const LESSON: f32 = 220.0;
+    pub const LESSON_WORDS: f32 = 84.0;
+    /// The words of the guide of a lesson, until their size is known.
+    pub const GUIDE: [f32; 2] = [280.0, 110.0];
+    /// In the small films of the tools: a word, the tip of an arrow, and the
+    /// pointer in parts of its size.
+    pub const DEMO_WORD: f32 = 4.0;
+    pub const DEMO_TIP: f32 = 8.0;
+    pub const DEMO_POINTER: [[f32; 2]; 3] = [[0.0, 0.0], [1.0, 0.65], [0.3, 1.0]];
     pub const PROGRESS: f32 = 12.0;
     /// The room that the row of a video needs to say how long it takes.
     pub const VIDEO_NOTE: f32 = 420.0;

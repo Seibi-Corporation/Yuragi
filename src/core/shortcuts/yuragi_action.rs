@@ -22,6 +22,7 @@ pub enum YuragiAction {
     Arrange,
     Blocks,
     Library,
+    Learn,
     Shortcuts,
     Undo,
     Redo,
@@ -42,7 +43,7 @@ pub enum YuragiAction {
 }
 
 impl YuragiAction {
-    pub const ALL: [Self; 32] = [
+    pub const ALL: [Self; 33] = [
         Self::New,
         Self::Open,
         Self::Save,
@@ -58,6 +59,7 @@ impl YuragiAction {
         Self::Arrange,
         Self::Blocks,
         Self::Library,
+        Self::Learn,
         Self::Shortcuts,
         Self::Undo,
         Self::Redo,
@@ -97,6 +99,7 @@ impl YuragiAction {
             Self::Arrange => command_shift(Key::A),
             Self::Blocks => command(Key::B),
             Self::Library => command_shift(Key::L),
+            Self::Learn => KeyboardShortcut::new(Modifiers::SHIFT, Key::F1),
             Self::Shortcuts => plain(Key::F1),
             Self::Undo => command(Key::Z),
             Self::Redo => command_shift(Key::Z),
@@ -147,6 +150,7 @@ impl YuragiAction {
             Self::Arrange => texts.reading_arrange,
             Self::Blocks => texts.blocks_title,
             Self::Library => texts.library_title,
+            Self::Learn => texts.learn_title,
             Self::Shortcuts => texts.settings_shortcuts,
             Self::Undo => texts.editor_undo,
             Self::Redo => texts.editor_redo,

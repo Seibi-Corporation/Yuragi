@@ -25,3 +25,8 @@ fn the_video_shows_its_ring() {
     walk(Scene::open_video, 5);
     walk(Scene::open_video_strip, 104);
 }
+
+#[test]
+fn the_lessons_show_their_ring() {
+    walk(Scene::open_learn, 11);
+}

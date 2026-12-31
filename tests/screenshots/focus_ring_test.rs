@@ -29,7 +29,7 @@ pub fn walk(open: fn(Scene) -> AppHarness, controls: usize) {
 
 #[test]
 fn every_control_of_the_welcome_screen_shows_its_ring() {
-    walk(Scene::open, 8);
+    walk(Scene::open, 9);
 }
 
 #[test]
@@ -73,7 +73,7 @@ fn every_control_of_the_widgets_shows_its_ring() {
 #[test]
 fn every_option_of_the_settings_shows_its_ring() {
     // 4 themes, and the others of the start screen.
-    walk(Scene::open_settings, 12);
+    walk(Scene::open_settings, 13);
 }
 
 #[test]
@@ -105,7 +105,7 @@ fn every_control_of_the_animations_shows_its_ring() {
 #[test]
 fn every_shortcut_shows_its_ring() {
     // The search, 29 actions and done.
-    walk(Scene::open_shortcuts, 34);
+    walk(Scene::open_shortcuts, 35);
 }
 
 #[test]

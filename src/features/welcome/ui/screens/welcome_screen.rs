@@ -12,6 +12,7 @@ pub enum WelcomeAction {
     Start,
     Open,
     OpenLibrary,
+    Learn,
     OpenGallery,
 }
 
@@ -59,6 +60,10 @@ impl WelcomeScreen {
                     YuragiButton::new(texts.library_title, YuragiButtonVariant::Secondary);
                 if library.icon(YuragiIcons::LIBRARY).show(ui).clicked() {
                     action = Some(WelcomeAction::OpenLibrary);
+                }
+                let learn = YuragiButton::new(texts.learn_title, YuragiButtonVariant::Secondary);
+                if learn.icon(YuragiIcons::LEARN).show(ui).clicked() {
+                    action = Some(WelcomeAction::Learn);
                 }
                 if has_gallery {
                     let label = texts.welcome_open_gallery;

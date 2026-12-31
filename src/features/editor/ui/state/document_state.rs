@@ -3,7 +3,7 @@ use std::time::Duration;
 
 use egui::Context;
 
-use super::super::super::data::models::{Diagram, WorkDraft};
+use super::super::super::data::models::{Diagram, Lesson, WorkDraft};
 use super::super::super::data::repositories::DiagramRepository;
 use super::EditorState;
 use crate::core::errors::Failure;
@@ -20,6 +20,8 @@ pub enum DocumentAction {
     /// Asks which file.
     Open,
     OpenFile(PathBuf),
+    /// A lesson, on an empty sheet. With how many widgets are kept.
+    Learn(Lesson, usize),
     Close,
 }
 
@@ -207,6 +209,11 @@ impl DocumentState {
                 }
                 Err(failure) => self.notice = Some(Notice::Failed(failure)),
             },
+            DocumentAction::Learn(lesson, widgets) => {
+                state.replace(Diagram::default());
+                self.settle(Diagram::default(), None);
+                state.learn(lesson, widgets);
+            }
             DocumentAction::Close => {
                 self.repository.forget_draft();
                 self.is_closing = true;

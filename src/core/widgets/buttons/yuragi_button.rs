@@ -7,7 +7,7 @@ use crate::core::theme::{
     YuragiColors, YuragiIcon, YuragiRadius, YuragiSizes, YuragiSpacing, YuragiTypography,
 };
 use crate::core::widgets::brand::YuragiIconView;
-use crate::core::widgets::interaction::YuragiFocusRing;
+use crate::core::widgets::interaction::{YuragiFocusRing, YuragiSpot};
 
 /// A button with a word and, if it helps, an icon.
 #[must_use]
@@ -76,6 +76,7 @@ impl<'a> YuragiButton<'a> {
         let text = start + vec2(icon_width, -galley.size().y / 2.0);
         ui.painter().galley_with_override_text_color(text, galley, look.text);
         YuragiFocusRing::show(ui, &response, YuragiRadius::CONTROL);
+        YuragiSpot::tell(ui, self.label, rect);
         response
     }
 }

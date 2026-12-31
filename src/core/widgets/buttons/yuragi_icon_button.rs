@@ -3,7 +3,7 @@ use egui::{Rect, Response, Role, Sense, StrokeKind, Ui, Vec2, WidgetInfo};
 use super::yuragi_button_look::{YuragiButtonLook, YuragiButtonVariant};
 use crate::core::theme::{YuragiColors, YuragiIcon, YuragiRadius, YuragiSizes};
 use crate::core::widgets::brand::YuragiIconView;
-use crate::core::widgets::interaction::{YuragiFocusRing, YuragiTooltip};
+use crate::core::widgets::interaction::{YuragiAbout, YuragiFocusRing, YuragiSpot, YuragiTooltip};
 
 /// A button with only an icon. Its name shows when the pointer rests on it.
 #[must_use]
@@ -11,6 +11,7 @@ pub struct YuragiIconButton<'a> {
     icon: YuragiIcon,
     label: &'a str,
     tip: Option<&'a str>,
+    about: YuragiAbout<'a>,
     enabled: bool,
     selected: Option<bool>,
     size: f32,
@@ -24,6 +25,7 @@ impl<'a> YuragiIconButton<'a> {
             icon,
             label,
             tip: None,
+            about: None,
             enabled: true,
             selected: None,
             size: YuragiSizes::CONTROL,
@@ -34,6 +36,12 @@ impl<'a> YuragiIconButton<'a> {
     /// The help when it says more than the label, as the keys.
     pub const fn tip(mut self, tip: &'a str) -> Self {
         self.tip = Some(tip);
+        self
+    }
+
+    /// What it does, in a line and with a drawing.
+    pub const fn about(mut self, words: &'a str, picture: &'a dyn Fn(&mut Ui)) -> Self {
+        self.about = Some((words, picture));
         self
     }
 
@@ -84,6 +92,7 @@ impl<'a> YuragiIconButton<'a> {
         );
         YuragiIconView::paint(ui.painter(), self.icon, place, look.text);
         YuragiFocusRing::show(ui, &response, YuragiRadius::CONTROL);
-        YuragiTooltip::show(response, self.tip.unwrap_or(self.label))
+        YuragiSpot::tell(ui, self.label, rect);
+        YuragiTooltip::show_about(response, self.tip.unwrap_or(self.label), self.about)
     }
 }

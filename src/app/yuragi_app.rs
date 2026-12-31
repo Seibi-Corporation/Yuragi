@@ -8,8 +8,8 @@ use crate::core::platform::FileKind;
 use crate::core::shortcuts::{YuragiAction, YuragiKeys};
 use crate::core::theme::{YuragiBrand, YuragiMotion, YuragiTypography};
 use crate::features::editor::{
-    DocumentAction, DocumentState, EditorAction, EditorScreen, EditorState, LibraryAction,
-    LibraryPage, LibraryState, SoundRoom, Workshop,
+    DocumentAction, DocumentState, EditorAction, EditorScreen, EditorState, LearnAction,
+    LearnScreen, LibraryAction, LibraryPage, LibraryState, SoundRoom, Workshop,
 };
 use crate::features::gallery::{GalleryAction, GalleryScreen};
 use crate::features::settings::{Motion, SettingsMenu, SettingsState, ShortcutsEditor};
@@ -21,6 +21,7 @@ pub struct YuragiApp {
     screen: AppScreen,
     /// Where the library goes back to.
     before_library: AppScreen,
+    before_learn: AppScreen,
     settings: SettingsState,
     gallery: GalleryScreen,
     editor: EditorScreen,
@@ -42,6 +43,7 @@ impl YuragiApp {
             environment,
             screen: AppScreen::default(),
             before_library: AppScreen::default(),
+            before_learn: AppScreen::default(),
             settings,
             gallery: GalleryScreen::default(),
             editor: EditorScreen::new(document, library),
@@ -139,6 +141,12 @@ impl YuragiApp {
         self.screen = AppScreen::Editor;
     }
 
+    fn open_learn(&mut self) {
+        self.editor.state_mut().quiet();
+        self.before_learn = self.screen;
+        self.screen = AppScreen::Learn;
+    }
+
     fn open_library(&mut self) {
         if self.screen == AppScreen::Workshop {
             return;
@@ -172,16 +180,31 @@ impl YuragiApp {
                         self.editor.request(ui.ctx(), DocumentAction::Open);
                     }
                     Some(WelcomeAction::OpenLibrary) => self.open_library(),
+                    Some(WelcomeAction::Learn) => self.open_learn(),
                     Some(WelcomeAction::OpenGallery) => self.screen = AppScreen::Gallery,
                     None => {}
                 }
             }
-            AppScreen::Editor => match self.editor.show(ui, texts, settings) {
-                Some(EditorAction::Leave) => {
-                    self.editor.state_mut().quiet();
-                    self.screen = AppScreen::Welcome;
+            AppScreen::Editor => {
+                let action = self.editor.show(ui, texts, settings);
+                let wants_more = self.editor.guide(ui.ctx(), texts);
+                match action {
+                    Some(EditorAction::Leave) => {
+                        self.editor.state_mut().quiet();
+                        self.screen = AppScreen::Welcome;
+                    }
+                    Some(EditorAction::OpenLibrary) => self.open_library(),
+                    Some(EditorAction::Learn) => self.open_learn(),
+                    None if wants_more => self.open_learn(),
+                    None => {}
                 }
-                Some(EditorAction::OpenLibrary) => self.open_library(),
+            }
+            AppScreen::Learn => match LearnScreen::show(ui, texts, settings) {
+                Some(LearnAction::Leave) => self.screen = self.before_learn,
+                Some(LearnAction::Start(lesson)) => {
+                    self.screen = AppScreen::Editor;
+                    self.editor.learn(ui.ctx(), lesson);
+                }
                 None => {}
             },
             AppScreen::Library => match self.editor.show_library(ui, texts, settings) {

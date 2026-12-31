@@ -2,8 +2,8 @@ use egui::{Align, Layout, Ui};
 
 use super::super::state::EditorState;
 use super::document_keys::present;
-use super::editor_toolbar::tip;
 use super::film_panel::{times, transport, video_button};
+use super::help::ToolButton;
 use crate::core::l10n::YuragiTexts;
 use crate::core::shortcuts::YuragiAction;
 use crate::core::theme::{YuragiIcons, YuragiSpacing};
@@ -38,9 +38,8 @@ impl StageControls {
             }
             ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
                 let label = texts.studio_present;
-                let keys = tip(ui, texts, label, YuragiAction::Present);
-                let show = YuragiIconButton::new(YuragiIcons::PRESENT, label).tip(&keys);
-                if show.show(ui).clicked() {
+                let show = ToolButton::new(YuragiIcons::PRESENT, label, YuragiAction::Present);
+                if show.show(ui, texts).clicked() {
                     present(ui, state);
                 }
                 video_button(ui, texts, state);

@@ -927,6 +927,144 @@ pub struct YuragiTexts {
     pub gallery_notice_warning: &'static str,
     /// DEV ONLY: sample error notice
     pub gallery_notice_error: &'static str,
+    /// What the tool New does, in a line
+    pub learn_about_new: &'static str,
+    /// What the tool Open does, in a line
+    pub learn_about_open: &'static str,
+    /// What the tool Save does, in a line
+    pub learn_about_save: &'static str,
+    /// What the tool Undo does, in a line
+    pub learn_about_undo: &'static str,
+    /// What the tool Redo does, in a line
+    pub learn_about_redo: &'static str,
+    /// What the tool Connect does, in a line
+    pub learn_about_connect: &'static str,
+    /// What the tool Duplicate does, in a line
+    pub learn_about_duplicate: &'static str,
+    /// What the tool Delete does, in a line
+    pub learn_about_delete: &'static str,
+    /// What the tool Front does, in a line
+    pub learn_about_front: &'static str,
+    /// What the tool SendBack does, in a line
+    pub learn_about_send_back: &'static str,
+    /// What the tool Group does, in a line
+    pub learn_about_group: &'static str,
+    /// What the tool Ungroup does, in a line
+    pub learn_about_ungroup: &'static str,
+    /// What the tool Arrange does, in a line
+    pub learn_about_arrange: &'static str,
+    /// What the tool FromText does, in a line
+    pub learn_about_from_text: &'static str,
+    /// What the tool ZoomIn does, in a line
+    pub learn_about_zoom_in: &'static str,
+    /// What the tool ZoomOut does, in a line
+    pub learn_about_zoom_out: &'static str,
+    /// What the tool Fit does, in a line
+    pub learn_about_fit: &'static str,
+    /// What the tool Test does, in a line
+    pub learn_about_test: &'static str,
+    /// What the tool FullScreen does, in a line
+    pub learn_about_full_screen: &'static str,
+    /// What the tool Film does, in a line
+    pub learn_about_film: &'static str,
+    /// What the tool Studio does, in a line
+    pub learn_about_studio: &'static str,
+    /// What the tool Animations does, in a line
+    pub learn_about_animations: &'static str,
+    /// What the tool Present does, in a line
+    pub learn_about_present: &'static str,
+    /// What the tool Video does, in a line
+    pub learn_about_video: &'static str,
+    /// What the tool Blocks does, in a line
+    pub learn_about_blocks: &'static str,
+    /// What the tool Library does, in a line
+    pub learn_about_library: &'static str,
+    /// Title of the page of lessons, and name of its button
+    pub learn_title: &'static str,
+    /// What the page of lessons is
+    pub learn_intro: &'static str,
+    /// Title of the list of lessons
+    pub learn_lessons: &'static str,
+    /// Title of the list of tools
+    pub learn_tools: &'static str,
+    /// Name of a lesson
+    pub learn_first: &'static str,
+    /// What a lesson is about
+    pub learn_first_about: &'static str,
+    /// Name of a lesson
+    pub learn_text: &'static str,
+    /// What a lesson is about
+    pub learn_text_about: &'static str,
+    /// Name of a lesson
+    pub learn_moves: &'static str,
+    /// What a lesson is about
+    pub learn_moves_about: &'static str,
+    /// Name of a lesson
+    pub learn_video: &'static str,
+    /// What a lesson is about
+    pub learn_video_about: &'static str,
+    /// Name of a lesson
+    pub learn_rules: &'static str,
+    /// What a lesson is about
+    pub learn_rules_about: &'static str,
+    /// Name of a lesson
+    pub learn_widgets: &'static str,
+    /// What a lesson is about
+    pub learn_widgets_about: &'static str,
+    /// Which step of a lesson it is
+    learn_place_template: &'static str,
+    /// Button that goes to the next step without doing this one
+    pub learn_skip: &'static str,
+    /// Button that ends a lesson
+    pub learn_leave: &'static str,
+    /// The lesson is over
+    pub learn_done: &'static str,
+    /// Button that goes to the list of lessons
+    pub learn_more: &'static str,
+    /// Step of a lesson
+    learn_step_add_figure_template: &'static str,
+    /// Step of a lesson
+    pub learn_step_write: &'static str,
+    /// Step of a lesson
+    learn_step_add_another_template: &'static str,
+    /// Step of a lesson
+    learn_step_select_both_template: &'static str,
+    /// Step of a lesson
+    pub learn_step_connect: &'static str,
+    /// Step of a lesson
+    pub learn_step_paint: &'static str,
+    /// Step of a lesson
+    pub learn_step_open_text: &'static str,
+    /// Step of a lesson
+    learn_step_write_text_template: &'static str,
+    /// Step of a lesson
+    pub learn_step_insert_text: &'static str,
+    /// Step of a lesson
+    pub learn_step_open_film: &'static str,
+    /// Step of a lesson
+    pub learn_step_add_track: &'static str,
+    /// Step of a lesson
+    pub learn_step_add_move: &'static str,
+    /// Step of a lesson
+    pub learn_step_play: &'static str,
+    /// Step of a lesson
+    pub learn_step_open_video: &'static str,
+    /// Step of a lesson
+    pub learn_step_choose_video: &'static str,
+    /// Step of a lesson
+    pub learn_step_test: &'static str,
+    /// Step of a lesson
+    pub learn_step_press: &'static str,
+    /// Step of a lesson
+    pub learn_step_stop: &'static str,
+    /// Step of a lesson
+    pub learn_step_group: &'static str,
+    /// Step of a lesson
+    pub learn_step_save_widget: &'static str,
+    /// Step of a lesson
+    pub learn_step_use_widget: &'static str,
+    /// What a screen reader says of a card of the page of lessons
+    learn_said_template: &'static str,
     /// Title of the page of widgets, its button and its shortcut
     pub library_title: &'static str,
     /// Under the title
@@ -2195,6 +2333,75 @@ impl YuragiTexts {
         gallery_notice_success: "Your widget was saved.",
         gallery_notice_warning: "This text is hard to read. Use a darker color.",
         gallery_notice_error: "The file was not opened.",
+        learn_about_new: "Starts with an empty sheet. It asks before it lets go of what is not saved.",
+        learn_about_open: "Brings a diagram that you saved.",
+        learn_about_save: "Keeps the diagram in a file of your computer.",
+        learn_about_undo: "Goes back one step.",
+        learn_about_redo: "Does again what you undid.",
+        learn_about_connect: "Joins what you selected with an arrow, in the order you chose it.",
+        learn_about_duplicate: "Makes a copy beside it, with its movements and rules.",
+        learn_about_delete: "Takes out what is selected.",
+        learn_about_front: "Puts it over the others.",
+        learn_about_send_back: "Puts it under the others.",
+        learn_about_group: "From now on they move as one.",
+        learn_about_ungroup: "Each one moves by itself again.",
+        learn_about_arrange: "Puts the figures in order, without crossings.",
+        learn_about_from_text: "Write it, and it is drawn while you write.",
+        learn_about_zoom_in: "Gets closer.",
+        learn_about_zoom_out: "Gets farther.",
+        learn_about_fit: "Shows the whole diagram.",
+        learn_about_test: "Use the diagram: its buttons press and its rules work.",
+        learn_about_full_screen: "The app takes the whole screen.",
+        learn_about_film: "Says when each thing comes in, moves and leaves.",
+        learn_about_studio: "The timeline with all the room, and as text.",
+        learn_about_animations: "Make your own movements, step by step.",
+        learn_about_present: "Shows the diagram alone, with its movements and sounds.",
+        learn_about_video: "Makes an MP4 of the timeline, with its sound.",
+        learn_about_blocks: "Say what happens when something is pressed, with blocks that fit.",
+        learn_about_library: "Your widgets, ready to use again.",
+        learn_title: "Learn",
+        learn_intro: "Short lessons where you do it yourself. Yuragi points at what comes next.",
+        learn_lessons: "Lessons",
+        learn_tools: "What each tool does",
+        learn_first: "Your first diagram",
+        learn_first_about: "Two figures, an arrow between them and a color.",
+        learn_text: "Draw by writing",
+        learn_text_about: "Write a few lines, and the diagram makes itself.",
+        learn_moves: "Make it move",
+        learn_moves_about: "A figure comes in with a movement, when you say.",
+        learn_video: "From a diagram to a video",
+        learn_video_about: "What moves on the timeline, in an MP4 to share.",
+        learn_rules: "A switch and a lamp",
+        learn_rules_about: "Join them, try it, and the light turns on.",
+        learn_widgets: "Your own widget",
+        learn_widgets_about: "Draw it one time, and use it in every diagram.",
+        learn_place_template: "Step {step} of {all}",
+        learn_skip: "Skip",
+        learn_leave: "Leave",
+        learn_done: "Done! You know it now.",
+        learn_more: "Another lesson",
+        learn_step_add_figure_template: "Press “{name}” in the panel, or drag it to the sheet.",
+        learn_step_write: "Double click the figure and write a word. Then click outside.",
+        learn_step_add_another_template: "Now add “{name}”.",
+        learn_step_select_both_template: "Select both: drag a frame around them, or press {keys}.",
+        learn_step_connect: "Join them with this button.",
+        learn_step_paint: "Choose a color.",
+        learn_step_open_text: "Open the window of texts.",
+        learn_step_write_text_template: "Write what goes with what, or press “{name}” to see one.",
+        learn_step_insert_text: "It draws itself while you write. Put it in the diagram.",
+        learn_step_open_film: "Open the timeline.",
+        learn_step_add_track: "Give the figure its place in the timeline.",
+        learn_step_add_move: "Choose a movement. Each one shows how it looks.",
+        learn_step_play: "Play it.",
+        learn_step_open_video: "Now make a video of it.",
+        learn_step_choose_video: "Choose the quality and where to save it. You can also cancel.",
+        learn_step_test: "Use it as if it was real.",
+        learn_step_press: "Press the switch, and look at the lamp.",
+        learn_step_stop: "Go back to draw.",
+        learn_step_group: "Make them one: join them in a group.",
+        learn_step_save_widget: "Keep it with this button. You can give it a name above.",
+        learn_step_use_widget: "It is in your panel now. Press it to use it again.",
+        learn_said_template: "{name}. {about}",
         library_title: "Library",
         library_intro: "Your widgets, ready for any diagram. Open one to try it, name it or put it in a group.",
         library_search: "Search",
@@ -3061,6 +3268,75 @@ impl YuragiTexts {
         gallery_notice_success: "Tu widget se guardó.",
         gallery_notice_warning: "Este texto cuesta leerse. Usa un color más oscuro.",
         gallery_notice_error: "El archivo no se abrió.",
+        learn_about_new: "Empieza en una hoja en blanco. Te pregunta antes de soltar lo que no guardaste.",
+        learn_about_open: "Trae un diagrama que guardaste.",
+        learn_about_save: "Guarda el diagrama en un archivo de tu computadora.",
+        learn_about_undo: "Regresa un paso.",
+        learn_about_redo: "Vuelve a hacer lo que deshiciste.",
+        learn_about_connect: "Une lo seleccionado con una flecha, en el orden en que lo elegiste.",
+        learn_about_duplicate: "Hace una copia a un lado, con sus movimientos y reglas.",
+        learn_about_delete: "Quita lo seleccionado.",
+        learn_about_front: "Lo pone encima de los demás.",
+        learn_about_send_back: "Lo pone debajo de los demás.",
+        learn_about_group: "Desde ahora se mueven como uno solo.",
+        learn_about_ungroup: "Cada uno vuelve a moverse por su cuenta.",
+        learn_about_arrange: "Acomoda las figuras en orden y sin cruces.",
+        learn_about_from_text: "Escríbelo y se va dibujando.",
+        learn_about_zoom_in: "Acerca el diagrama.",
+        learn_about_zoom_out: "Aleja el diagrama.",
+        learn_about_fit: "Muestra todo el diagrama.",
+        learn_about_test: "Usa el diagrama: los botones se presionan y las reglas funcionan.",
+        learn_about_full_screen: "La app ocupa toda la pantalla.",
+        learn_about_film: "Decide cuándo entra, se mueve y sale cada cosa.",
+        learn_about_studio: "La línea de tiempo con todo el espacio, y también como texto.",
+        learn_about_animations: "Crea tus propios movimientos, paso a paso.",
+        learn_about_present: "Muestra solo el diagrama, con sus movimientos y sonidos.",
+        learn_about_video: "Hace un MP4 de la línea de tiempo, con su sonido.",
+        learn_about_blocks: "Di qué pasa al presionar algo, con bloques que encajan.",
+        learn_about_library: "Tus widgets, listos para usarse otra vez.",
+        learn_title: "Aprender",
+        learn_intro: "Lecciones cortas donde tú lo haces. Yuragi te señala lo que sigue.",
+        learn_lessons: "Lecciones",
+        learn_tools: "Qué hace cada herramienta",
+        learn_first: "Tu primer diagrama",
+        learn_first_about: "Dos figuras, una flecha que las une y un color.",
+        learn_text: "Dibujar escribiendo",
+        learn_text_about: "Escribe unas líneas y el diagrama se hace solo.",
+        learn_moves: "Dale movimiento",
+        learn_moves_about: "Una figura entra con movimiento, cuando tú digas.",
+        learn_video: "De diagrama a video",
+        learn_video_about: "Lo que se mueve en la línea de tiempo, en un MP4 para compartir.",
+        learn_rules: "Un interruptor y una lámpara",
+        learn_rules_about: "Únelos, pruébalo y la luz se enciende.",
+        learn_widgets: "Tu propio widget",
+        learn_widgets_about: "Dibújalo una vez y úsalo en todos tus diagramas.",
+        learn_place_template: "Paso {step} de {all}",
+        learn_skip: "Saltar",
+        learn_leave: "Salir",
+        learn_done: "¡Listo! Ya te lo sabes.",
+        learn_more: "Otra lección",
+        learn_step_add_figure_template: "Presiona «{name}» en el panel, o arrástralo a la hoja.",
+        learn_step_write: "Dale doble clic a la figura y escribe una palabra. Luego haz clic afuera.",
+        learn_step_add_another_template: "Ahora agrega «{name}».",
+        learn_step_select_both_template: "Selecciona las dos: arrastra un marco alrededor, o presiona {keys}.",
+        learn_step_connect: "Únelas con este botón.",
+        learn_step_paint: "Elige un color.",
+        learn_step_open_text: "Abre la ventana de texto.",
+        learn_step_write_text_template: "Escribe qué va con qué, o presiona «{name}» para ver uno.",
+        learn_step_insert_text: "Se dibuja mientras escribes. Ponlo en el diagrama.",
+        learn_step_open_film: "Abre la línea de tiempo.",
+        learn_step_add_track: "Dale a la figura su lugar en la línea.",
+        learn_step_add_move: "Elige un movimiento. Cada uno te enseña cómo se ve.",
+        learn_step_play: "Reprodúcelo.",
+        learn_step_open_video: "Ahora hazlo video.",
+        learn_step_choose_video: "Elige la calidad y dónde guardarlo. También puedes cancelar.",
+        learn_step_test: "Úsalo como si fuera de verdad.",
+        learn_step_press: "Presiona el interruptor y mira la lámpara.",
+        learn_step_stop: "Regresa a dibujar.",
+        learn_step_group: "Hazlas una sola: júntalas en un grupo.",
+        learn_step_save_widget: "Guárdalo con este botón. Arriba puedes ponerle nombre.",
+        learn_step_use_widget: "Ya está en tu panel. Presiónalo para usarlo otra vez.",
+        learn_said_template: "{name}. {about}",
         library_title: "Biblioteca",
         library_intro: "Tus widgets, listos para cualquier diagrama. Abre uno para probarlo, ponerle nombre o meterlo en un grupo.",
         library_search: "Buscar",
@@ -3684,6 +3960,42 @@ impl YuragiTexts {
     #[must_use]
     pub fn gallery_last_pressed(&self, name: &str) -> String {
         self.gallery_last_pressed_template.replace("{name}", name)
+    }
+
+    /// Which step of a lesson it is
+    #[must_use]
+    pub fn learn_place(&self, step: &str, all: &str) -> String {
+        self.learn_place_template.replace("{step}", step).replace("{all}", all)
+    }
+
+    /// Step of a lesson
+    #[must_use]
+    pub fn learn_step_add_figure(&self, name: &str) -> String {
+        self.learn_step_add_figure_template.replace("{name}", name)
+    }
+
+    /// Step of a lesson
+    #[must_use]
+    pub fn learn_step_add_another(&self, name: &str) -> String {
+        self.learn_step_add_another_template.replace("{name}", name)
+    }
+
+    /// Step of a lesson
+    #[must_use]
+    pub fn learn_step_select_both(&self, keys: &str) -> String {
+        self.learn_step_select_both_template.replace("{keys}", keys)
+    }
+
+    /// Step of a lesson
+    #[must_use]
+    pub fn learn_step_write_text(&self, name: &str) -> String {
+        self.learn_step_write_text_template.replace("{name}", name)
+    }
+
+    /// What a screen reader says of a card of the page of lessons
+    #[must_use]
+    pub fn learn_said(&self, name: &str, about: &str) -> String {
+        self.learn_said_template.replace("{name}", name).replace("{about}", about)
     }
 
     /// Button that writes the widgets in view to a file

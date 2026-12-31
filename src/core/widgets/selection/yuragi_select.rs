@@ -10,7 +10,7 @@ use crate::core::theme::{
 };
 use crate::core::widgets::brand::YuragiIconView;
 use crate::core::widgets::buttons::YuragiIconButton;
-use crate::core::widgets::interaction::{YuragiFade, YuragiFocusRing, YuragiTooltip};
+use crate::core::widgets::interaction::{YuragiFade, YuragiFocusRing, YuragiSpot, YuragiTooltip};
 use crate::core::widgets::menus::YuragiMenu;
 use crate::core::widgets::text::YuragiText;
 
@@ -63,6 +63,7 @@ impl<'a, T: Copy + PartialEq> YuragiSelect<'a, T> {
                 info.current_text_value = Some(words.to_owned());
                 info
             });
+            YuragiSpot::tell(ui, self.label, field.rect);
             YuragiMenu::show_wide(&field, YuragiSizes::SELECT_MENU, |ui| {
                 picked = options(ui, &field, self.choices, chosen, self.picture);
             });

@@ -4,8 +4,8 @@ use super::super::super::data::models::{Diagram, Noise, ObjectId, Shape};
 use super::super::super::data::services::{Arrange, Guide, Player, TruthTable};
 use super::{
     AnimationEditing, Arrivals, BlocksTable, Camera, Change, CurveEditing, FromText, Gesture, Held,
-    History, PanelGroup, Parade, Pen, PointsEditing, Reel, Selection, Show, SoundRoom, Stage,
-    Studio, TextDraft, VideoDesk,
+    History, Learning, PanelGroup, Parade, Pen, PointsEditing, Reel, Selection, Show, SoundRoom,
+    Stage, Studio, TextDraft, VideoDesk,
 };
 
 use super::from_text::LastText;
@@ -47,6 +47,7 @@ pub struct EditorState {
     pub arrange_way: Arrange,
     /// The speakers and the microphone.
     pub room: SoundRoom,
+    pub(super) learning: Option<Learning>,
     /// The video of the timeline.
     pub video: VideoDesk,
     /// What moves by itself now.

@@ -5,6 +5,8 @@ pub enum AppScreen {
     Welcome,
     Editor,
     Library,
+    /// The lessons.
+    Learn,
     /// The table of a widget.
     Workshop,
     /// DEV ONLY.

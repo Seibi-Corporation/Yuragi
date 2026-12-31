@@ -2,14 +2,15 @@ use std::path::PathBuf;
 
 use egui::{CentralPanel, Context, Ui, ViewportCommand};
 
+use super::super::super::data::models::Lesson;
 use super::super::super::data::services::PictureSource;
 use super::super::state::{
     DocumentAction, DocumentState, EditorState, LibraryAction, LibraryPage, LibraryState, Wanted,
     Workshop,
 };
 use super::super::widgets::{
-    DocumentKeys, DocumentToast, EditorToolbar, FilmCamera, FilmOrder, SaveQuestion, ShowCanvas,
-    StatusBar,
+    DocumentKeys, DocumentToast, EditorToolbar, FilmCamera, FilmOrder, LessonGuide, SaveQuestion,
+    ShowCanvas, StatusBar,
 };
 use super::editor_panels::{EditorPanels, Side};
 use super::library_screen::LibraryScreen;
@@ -24,6 +25,7 @@ use crate::core::video::VideoSize;
 pub enum EditorAction {
     Leave,
     OpenLibrary,
+    Learn,
 }
 
 /// The canvas with its panels, and the file it comes from.
@@ -106,6 +108,17 @@ impl EditorScreen {
     pub fn drop_sound(&mut self, ctx: &Context, path: PathBuf) {
         let time = self.state.reel.time;
         self.state.room.bring(ctx, path, time);
+    }
+
+    /// Starts a lesson on an empty sheet, after asking about what is not saved.
+    pub fn learn(&mut self, ctx: &Context, lesson: Lesson) {
+        let kept = self.library.widgets().len();
+        self.document.request(ctx, &mut self.state, DocumentAction::Learn(lesson, kept));
+    }
+
+    /// Goes with the person in a lesson. Says if they want another one.
+    pub fn guide(&mut self, ctx: &Context, texts: &YuragiTexts) -> bool {
+        LessonGuide::show(ctx, texts, &mut self.state, &self.library)
     }
 
     /// The page of the widgets, in the place of the canvas. A widget that is
@@ -219,6 +232,9 @@ impl EditorScreen {
         if ui.memory(egui::Memory::top_modal_layer).is_none() {
             if YuragiKeys::pressed(ui, YuragiAction::Library) {
                 return Some(EditorAction::OpenLibrary);
+            }
+            if YuragiKeys::pressed(ui, YuragiAction::Learn) {
+                return Some(EditorAction::Learn);
             }
             DocumentKeys::answer(ui, state, document);
             EditorPanels::keys(ui, texts, state);

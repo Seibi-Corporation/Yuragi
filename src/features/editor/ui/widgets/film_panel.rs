@@ -3,10 +3,10 @@ use egui::{Align, Layout, Rect, ScrollArea, Sense, Ui, pos2, vec2};
 use super::super::super::data::models::Recipe;
 use super::super::state::{EditorState, LibraryState};
 use super::animation_fields::{MoveChoice, move_choices};
-use super::editor_toolbar::tip;
 use super::film_ruler::FilmRuler;
 use super::film_tracks::FilmTracks;
 use super::film_zoom::FilmZoom;
+use super::help::ToolButton;
 use super::move_picture::MovePicture;
 use crate::core::l10n::YuragiTexts;
 use crate::core::shortcuts::YuragiAction;
@@ -166,9 +166,9 @@ fn header(ui: &mut Ui, texts: &YuragiTexts, state: &mut EditorState, library: &L
         }
         if is_alone {
             ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
-                let keys = tip(ui, texts, texts.studio_title, YuragiAction::Studio);
-                let studio = YuragiIconButton::new(YuragiIcons::STUDIO, texts.studio_title);
-                if studio.tip(&keys).show(ui).clicked() {
+                let label = texts.studio_title;
+                let studio = ToolButton::new(YuragiIcons::STUDIO, label, YuragiAction::Studio);
+                if studio.show(ui, texts).clicked() {
                     state.toggle_studio();
                 }
                 video_button(ui, texts, state);
@@ -179,9 +179,8 @@ fn header(ui: &mut Ui, texts: &YuragiTexts, state: &mut EditorState, library: &L
 
 /// Opens the window that makes a video.
 pub fn video_button(ui: &mut Ui, texts: &YuragiTexts, state: &mut EditorState) {
-    let keys = tip(ui, texts, texts.video_title, YuragiAction::Video);
-    let video = YuragiIconButton::new(YuragiIcons::VIDEO, texts.video_title);
-    if video.tip(&keys).show(ui).clicked() {
+    let video = ToolButton::new(YuragiIcons::VIDEO, texts.video_title, YuragiAction::Video);
+    if video.show(ui, texts).clicked() {
         state.video.open();
     }
 }

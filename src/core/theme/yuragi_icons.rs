@@ -203,7 +203,6 @@ impl YuragiIcons {
         &[(15.0, 8.0, 3.0), (9.0, 16.0, 3.0)],
     );
 
-    pub const EXPAND: YuragiIcon = icon("expand", &[&[(6.0, 9.0), (12.0, 15.0), (18.0, 9.0)]], &[]);
     pub const STOP: YuragiIcon =
         icon("stop", &[&[(6.0, 6.0), (18.0, 6.0), (18.0, 18.0), (6.0, 18.0), (6.0, 6.0)]], &[]);
 
@@ -279,6 +278,7 @@ impl YuragiIcons {
         Self::MOTION,
         Self::ANIMATION,
         Self::KEYBOARD,
+        Self::LEARN,
         Self::CURVE,
         Self::BLOCKS,
         Self::PICTURE,

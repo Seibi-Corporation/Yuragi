@@ -2,7 +2,7 @@ use egui::{Align, Layout, Ui};
 
 use super::super::super::data::services::{Player, TruthTable};
 use super::super::state::EditorState;
-use super::editor_toolbar::tip;
+use super::help::tip;
 use crate::core::constants::YuragiShortcuts;
 use crate::core::l10n::YuragiTexts;
 use crate::core::shortcuts::{YuragiAction, YuragiKeys};

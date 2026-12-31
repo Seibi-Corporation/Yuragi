@@ -246,6 +246,8 @@ impl YuragiCanvas {
     pub const ZOOM_MAX: f32 = 4.0;
     pub const ZOOM_STEP: f32 = 1.25;
     /// Free space around everything when the diagram is fitted in the window.
+    /// The largest that a diagram is while it is presented, or in a video.
+    pub const ZOOM_SHOWN: f32 = 2.0;
     pub const FIT_MARGIN: f32 = 48.0;
     /// And how much of a small view it takes at most, on each side.
     pub const FIT_MARGIN_MOST: f32 = 0.15;
