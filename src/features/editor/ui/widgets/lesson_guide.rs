@@ -133,7 +133,8 @@ fn bubble<R>(
     let size: Vec2 = ctx.data(|data| data.get_temp(id)).unwrap_or(YuragiSizes::GUIDE.into());
     let screen = ctx.content_rect().shrink(YuragiSpacing::GAP_8);
     let place = ring.map_or_else(
-        || view.center_bottom() - vec2(size.x / 2.0, size.y + YuragiSpacing::GAP_16),
+        // In the corner, or it would cover what was just made.
+        || view.left_bottom() + vec2(YuragiSpacing::GAP_16, -size.y - YuragiSpacing::GAP_16),
         |ring| beside(ring, size, screen),
     );
     let frame = Frame::new()
@@ -141,7 +142,10 @@ fn bubble<R>(
         .stroke(Stroke::new(YuragiBorders::THICK, colors.selection))
         .corner_radius(YuragiRadius::PANEL)
         .inner_margin(YuragiSpacing::GAP_12);
-    let area = Area::new(id).order(Order::Tooltip).fixed_pos(place).constrain_to(screen);
+    // While something is dragged, the pointer passes through it.
+    let is_free = ctx.dragged_id().is_none();
+    let area = Area::new(id).order(Order::Tooltip).movable(false).interactable(is_free);
+    let area = area.fixed_pos(place).constrain_to(screen);
     let shown = area.show(ctx, |ui| {
         ui.set_max_width(YuragiSizes::GUIDE[0]);
         frame.show(ui, content).inner

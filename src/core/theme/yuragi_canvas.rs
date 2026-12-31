@@ -136,6 +136,8 @@ impl YuragiCanvas {
     /// Between a part and its words.
     pub const TEXT_BELOW: f32 = 6.0;
     pub const SHAPE_MIN: f32 = 24.0;
+    /// How far a free place is looked for, in times the size of what comes.
+    pub const PLACE_RINGS: u8 = 6;
     /// Between a shape and the connected one that a click creates.
     pub const NEIGHBOR_GAP: f32 = 72.0;
     /// How far a copy lands from the original.

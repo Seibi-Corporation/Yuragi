@@ -24,13 +24,19 @@
 | 13 | UML, diagrams from text, and shapes that go in order | Done |
 | 13b | Movements on demand: many more, and all that a widget has goes with it | Done |
 | 13e | The video as a file: MP4 at 1080p and 30 pictures a second, with sound | Done |
-| 13g | To learn the app: tooltips that move, lessons and videos with a voice | Next |
-| 13f | Blocks with energy: a system apart, with its own textures, or the ones of a person | |
+| 13g | To learn the app: tooltips that move, lessons and videos with a voice | Done |
+| 13f | Blocks with energy: a system apart, with its own textures, or the ones of a person | Next |
 | 13c | Movements that explain computing, and examples ready to use | |
 | 13d | A computer from scratch: many more parts, in a tree of the library | |
 | 14 | Pages, layers, exports and recording | |
 
 ## Works today
+- To learn: six lessons where the person does it. The app points at what comes
+  next, says it, and goes on by itself. Shift + F1, or from the first screen.
+- The help of each tool says what it does in a line, with a small film that is
+  drawn by the app. All of them together are in the same page.
+- What is added from the panel takes a free place beside the rest.
+- What is presented, or goes to a video, fills the picture up to 200 %.
 - The timeline goes to a file: an MP4 of 1080p at 30 pictures a second, with its
   sound, in three qualities. It is made apart, faster than it lasts, while the
   person goes on drawing. Nothing else has to be installed.

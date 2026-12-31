@@ -9,7 +9,7 @@ use yuragi::features::editor::{
 };
 use yuragi::features::settings::Appearance;
 
-use super::movement_film_test::Film;
+use crate::helpers::film::Film;
 use crate::helpers::sample_logic::{
     draw_adder, draw_computer, draw_gates, draw_lights, draw_parts, gate, wire, wire_from,
 };

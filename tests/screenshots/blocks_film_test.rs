@@ -8,7 +8,7 @@ use yuragi::core::theme::YuragiSwatch;
 use yuragi::features::editor::ShapeKind;
 use yuragi::features::settings::Appearance;
 
-use super::movement_film_test::Film;
+use crate::helpers::film::Film;
 
 #[test]
 #[ignore = "it only makes the pictures of a video"]

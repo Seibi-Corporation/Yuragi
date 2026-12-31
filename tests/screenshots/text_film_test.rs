@@ -3,7 +3,7 @@
 use yuragi::features::editor::{Arrange, Diagram, Toward};
 use yuragi::features::settings::Appearance;
 
-use super::movement_film_test::Film;
+use crate::helpers::film::Film;
 use crate::helpers::sample_texts::{FLOW, LIST, SEQUENCE, SQL};
 
 /// Writes in the window as a person does, and leaves it in the diagram.

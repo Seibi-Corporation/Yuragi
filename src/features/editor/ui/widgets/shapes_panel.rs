@@ -161,7 +161,7 @@ fn widgets(ui: &mut Ui, texts: &YuragiTexts, state: &mut EditorState, library: &
 /// A click adds it in the middle of the view, and a drag where it falls.
 fn answer(ui: &Ui, response: &Response, state: &mut EditorState, object: impl Fn() -> NewObject) {
     if response.clicked() {
-        state.add_new(&object(), state.camera.center());
+        state.add_in_view(&object());
     }
     if response.drag_started() {
         state.start_new(object());

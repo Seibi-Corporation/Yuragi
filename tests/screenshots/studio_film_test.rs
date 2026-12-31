@@ -5,7 +5,7 @@ use yuragi::core::theme::YuragiSwatch;
 use yuragi::features::editor::{Diagram, ObjectId, ShapeKind, SoundReader, StudioTab};
 use yuragi::features::settings::Appearance;
 
-use super::movement_film_test::Film;
+use crate::helpers::film::Film;
 use crate::helpers::sample_sound::koto;
 
 const CODE: &str = "película 4

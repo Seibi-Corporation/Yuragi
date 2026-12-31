@@ -10,7 +10,7 @@ use yuragi::features::editor::{
 };
 use yuragi::features::settings::Appearance;
 
-use super::movement_film_test::Film;
+use crate::helpers::film::Film;
 use crate::helpers::sample_lever::draw_lever;
 
 /// The ones of a page, in two rows.

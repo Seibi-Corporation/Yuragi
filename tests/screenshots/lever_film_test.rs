@@ -9,7 +9,7 @@ use yuragi::features::editor::{
 };
 use yuragi::features::settings::Appearance;
 
-use super::movement_film_test::Film;
+use crate::helpers::film::Film;
 
 const COLUMNS: usize = 6;
 

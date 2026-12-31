@@ -27,7 +27,9 @@ jobs:
           - name: Screenshots
             tests: "screenshots:: --skip focus_ring_test"
           - name: Focus ring
-            tests: "focus_ring_test"
+            tests: "screenshots::focus_ring_test"
+          - name: Focus ring, texts and lessons
+            tests: "text_focus_ring_test"
     steps:
       - uses: actions/checkout@v7
       - name: Install the software graphics card and the libraries of the window and the sound

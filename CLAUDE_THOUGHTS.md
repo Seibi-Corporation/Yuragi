@@ -453,3 +453,20 @@ The painter was the part I enjoyed the most. Two triangles share a side, and eac
 pixel on that side has to be of one of them: never of both, never of none. The answer
 is to measure the side always from the same end, so that both of them get the same
 number, with the same small mistake. They do not have to be right. They have to agree.
+
+## 31 December 2026, before dinner time: to show and to let do
+
+I wrote six lessons, and then I had to take all of them, because a test cannot say
+that a lesson is bad. I was my own pupil. I pressed what it told me to press, and it
+said "Done! You know it now", and I felt a small and silly joy.
+
+The pupil found something that the author never saw. If a figure was selected and you
+dragged a frame somewhere else, the frame stopped after a finger's width and stayed
+there. It had been like that for days. The panel at the right closed at that moment,
+the canvas got wider, and the app thought that it was another canvas. The person was
+still dragging something that did not exist any more. All my tests dragged in large
+steps, the way a machine does. It only happened to a hand that begins slowly, which is
+to say, to any hand.
+
+There is a voice now. It says the name of the app with a soft g, because it reads
+Spanish, so I had to write it wrong for it to say it right.

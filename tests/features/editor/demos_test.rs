@@ -100,3 +100,13 @@ fn the_help_of_a_tool_says_what_it_does_and_then_rests() {
     harness.run_steps(8);
     assert_eq!(one, harness.render().unwrap());
 }
+
+#[test]
+fn a_tool_that_is_off_says_what_it_does_too() {
+    let texts = AppLanguage::English.texts();
+    let mut harness = Scene { motion: Motion::Full, ..Scene::default() }.open_editor();
+    let button = harness.get_by_label(texts.editor_duplicate).rect().center();
+    harness.hover_at(button);
+    harness.run_steps(40);
+    assert!(harness.query_by_label(texts.learn_about_duplicate).is_some());
+}

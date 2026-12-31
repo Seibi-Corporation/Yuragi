@@ -8,7 +8,7 @@ use yuragi::core::l10n::AppLanguage;
 use yuragi::features::editor::{Diagram, PictureSource, ShapeKind};
 use yuragi::features::settings::Appearance;
 
-use super::movement_film_test::Film;
+use crate::helpers::film::Film;
 use crate::helpers::sample_library::sample_library;
 use crate::helpers::sample_picture::{sunset, wait_pictures};
 

@@ -8,7 +8,7 @@ use yuragi::core::theme::{YuragiBackdrop, YuragiSwatch};
 use yuragi::features::editor::{Background, Pattern, Side};
 use yuragi::features::settings::Appearance;
 
-use super::movement_film_test::Film;
+use crate::helpers::film::Film;
 
 fn write(film: &mut Film, words: &str) {
     for letter in words.chars() {

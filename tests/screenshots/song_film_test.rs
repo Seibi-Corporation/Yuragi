@@ -4,7 +4,7 @@ use egui::Key;
 use yuragi::features::editor::Diagram;
 use yuragi::features::settings::Appearance;
 
-use super::movement_film_test::Film;
+use crate::helpers::film::Film;
 use crate::helpers::sample_logic::draw_song;
 
 #[test]

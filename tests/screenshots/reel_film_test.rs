@@ -4,8 +4,8 @@ use egui::{Pos2, pos2};
 use yuragi::features::editor::{Diagram, FilmPiece, FilmProperty, ObjectId, Recipe, SoundReader};
 use yuragi::features::settings::Appearance;
 
-use super::movement_film_test::Film;
 use crate::helpers::fake_sound::FakeSound;
+use crate::helpers::film::Film;
 use crate::helpers::sample_film::{draw_curves, draw_film};
 use crate::helpers::sample_sound::koto;
 

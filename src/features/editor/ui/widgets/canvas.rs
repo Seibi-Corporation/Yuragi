@@ -25,7 +25,10 @@ impl Canvas {
         // The keyboard goes from shape to shape, so the canvas itself is not a
         // stop for the Tab key.
         let sense = Sense::click_and_drag() - Sense::FOCUSABLE;
-        let background = ui.allocate_rect(view, sense);
+        // Always the same one: a panel that closes while a frame is dragged does
+        // not end the drag.
+        ui.advance_cursor_after_rect(view);
+        let background = ui.interact(view, Id::unique("yuragi_canvas"), sense);
         let ui = &mut ui.new_child(UiBuilder::new().max_rect(view));
         ui.set_clip_rect(view);
         let ctx = ui.ctx().clone();

@@ -23,6 +23,7 @@ mod on_demand;
 mod pen;
 mod pictures;
 mod pins;
+mod placing;
 mod points;
 mod reel;
 mod reel_acting;

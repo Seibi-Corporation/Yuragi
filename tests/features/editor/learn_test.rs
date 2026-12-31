@@ -182,3 +182,28 @@ fn the_words_never_cover_what_they_point_at() {
         }
     }
 }
+
+#[test]
+fn a_frame_can_be_dragged_under_the_words() {
+    let mut harness = start(Lesson::First, texts().learn_first);
+    for step in &Lesson::First.steps()[..3] {
+        follow(&mut harness, *step);
+    }
+    assert_eq!(step(&harness), Some(LessonStep::SelectBoth));
+    let editor = harness.state().editor();
+    let frames: Vec<_> = editor.diagram().shapes().iter().map(|shape| shape.frame).collect();
+    assert!(!frames[0].intersects(frames[1]), "the second one has its own place");
+    let around = editor.camera.rect_to_screen(frames[0].union(frames[1])).expand(20.0);
+    let words = harness.get_by_label(texts().learn_skip).rect().center();
+    harness.drag_at(around.left_top());
+    harness.step();
+    // Slowly: the panel of what was selected closes on the way.
+    for part in 1..=20 {
+        let goal = words.max(around.right_bottom());
+        harness.hover_at(around.left_top().lerp(goal, part as f32 / 20.0));
+        harness.step();
+    }
+    harness.drop_at(words.max(around.right_bottom()));
+    harness.run_steps(3);
+    assert_eq!(step(&harness), Some(LessonStep::Connect));
+}
