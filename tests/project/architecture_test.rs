@@ -46,7 +46,7 @@ fn features_keep_their_shape() {
                 "data",
                 "services",
                 "recipes" | "reading" | "arrange" | "tricks" | "examples" | "demos" | "cubes"
-                | "cube_pack" | "cube_skins",
+                | "stories" | "cube_pack" | "cube_skins",
                 _,
             ] => true,
             ["ui", folder, _] => ["screens", "state", "widgets"].contains(folder),

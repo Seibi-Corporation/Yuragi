@@ -55,7 +55,7 @@ fn start(example: Example) -> (Player, f64) {
     state
         .camera
         .set_view(egui::Rect::from_min_size(egui::pos2(0.0, 0.0), egui::vec2(911.0, 607.0)));
-    state.use_widget(&example.content());
+    state.use_widget(&example.content(AppLanguage::Spanish.texts()));
     let mut player = Player::start(state.diagram());
     player.go_on(0.0);
     (player, 0.0)
@@ -125,4 +125,22 @@ fn the_dynamite_takes_the_wall_and_leaves_the_floor() {
     let left: Vec<_> = left.map(|shape| shape.cube.unwrap().kind).collect();
     assert!(left.iter().all(|kind| *kind != CubeKind::Planks && *kind != CubeKind::Bomb));
     assert_eq!(left.iter().filter(|kind| **kind == CubeKind::Obsidian).count(), 8);
+}
+
+#[test]
+fn the_race_starts_both_at_once_and_the_quick_one_wins() {
+    let (mut player, mut clock) = start(Example::Race);
+    let shapes = player.diagram().shapes();
+    let ids: Vec<_> = shapes.iter().map(|shape| shape.id).collect();
+    player.press(ids[0]);
+    let mut ends = [None; 2];
+    for time in 0..400 {
+        play(&mut player, &mut clock, 0.1);
+        for (end, id) in ends.iter_mut().zip(&ids[1..]) {
+            let is_over = !player.telling(*id).unwrap().is_going();
+            *end = end.or(is_over.then_some(time));
+        }
+    }
+    let [bubble, quick] = ends.map(Option::unwrap);
+    assert!(quick < bubble, "{quick} {bubble}");
 }

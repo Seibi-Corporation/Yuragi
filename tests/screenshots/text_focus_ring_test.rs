@@ -69,6 +69,17 @@ fn the_blocks_that_a_person_uses_show_their_ring() {
 }
 
 #[test]
+fn every_story_shows_its_ring() {
+    walk(Scene::open_stories, 70);
+}
+
+#[test]
+fn the_buttons_of_a_story_show_their_ring() {
+    // Stop, back, play and next.
+    walk(Scene::open_story_in_use, 4);
+}
+
+#[test]
 fn every_key_of_a_device_shows_its_ring() {
     // Stop, the times, 8 switches, 16 keys and the keyboard.
     walk(Scene::open_devices_in_use, 27);

@@ -11,6 +11,7 @@ mod movement_film_test;
 mod reel_film_test;
 mod screens_test;
 mod song_film_test;
+mod stories_film_test;
 mod studio_film_test;
 mod studio_screens_test;
 mod text_film_test;

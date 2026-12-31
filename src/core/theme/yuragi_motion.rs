@@ -35,6 +35,12 @@ impl YuragiMotion {
     /// how long the softest edge of a cut is.
     pub const SOUND_PEAKS: f32 = 200.0;
     pub const SOUND_EDGE: f32 = 0.004;
+    /// The part of a step of a story that moves. The rest is to look at it.
+    pub const STORY_MOVES: f32 = 0.7;
+    /// The slowest and the fastest story, in steps in each second.
+    pub const STORY_PACES: [f32; 2] = [0.1, 10.0];
+    /// Before a story that repeats begins again.
+    pub const STORY_RESTS: f64 = 2.5;
     /// How many times the blocks with energy go on in a second.
     pub const CUBE_TICKS: f64 = 10.0;
     /// How long the head of a piston takes to go out.

@@ -95,7 +95,7 @@ impl EditorState {
 
     /// The most useful piece for an object.
     fn first_block(&self, source: ObjectId) -> BlockKind {
-        let mut parts = self.diagram.shapes().iter().filter(|shape| shape.kind.is_part());
+        let mut parts = self.diagram.shapes().iter().filter(|shape| shape.kind.has_level());
         let part = parts.find(|shape| shape.id != source).map(|shape| shape.id);
         part.map_or(
             BlockKind::Do { target: source, effect: Effect::Paint(YuragiSwatch::Amber) },

@@ -3,7 +3,9 @@
 
 use egui::{Pos2, Rect, Vec2, vec2};
 
-use super::super::super::data::models::{Chip, Contour, Cube, Diagram, End, ObjectId, ShapeKind};
+use super::super::super::data::models::{
+    Chip, Contour, Cube, Diagram, End, ObjectId, ShapeKind, StoryKind,
+};
 use super::super::super::data::services::{Snapping, to_cells};
 use super::{EditorState, KnotId, KnotPart};
 use crate::core::theme::YuragiCanvas;
@@ -37,6 +39,7 @@ pub enum NewObject {
     Widget(Diagram),
     Chip(Chip),
     Cube(Cube),
+    Story(StoryKind),
 }
 
 /// A drag that has not ended.
@@ -227,6 +230,9 @@ impl EditorState {
             }
             NewObject::Cube(cube) => {
                 self.add_cube(*cube, center);
+            }
+            NewObject::Story(kind) => {
+                self.add_story(*kind, center);
             }
         }
     }

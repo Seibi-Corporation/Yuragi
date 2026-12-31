@@ -66,6 +66,7 @@ impl FilmCamera {
         let ctx = Context::default();
         YuragiTypography::install(&ctx);
         order.theme.apply(&ctx);
+        order.texts.use_in(&ctx);
         CubePainter::use_pack(&ctx, order.pack.clone());
         let photos = order.diagram.shapes().iter().filter_map(|shape| {
             let repeats = shape.texture.is_some_and(|texture| texture.skin == Skin::Photo);

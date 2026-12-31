@@ -1,11 +1,12 @@
 use egui::{PointerButton, Response, ScrollArea, Ui};
 
-use super::super::super::data::models::{Chip, ChipKind, Cube, CubeKind, ShapeKind};
+use super::super::super::data::models::{Chip, ChipKind, Cube, CubeKind, ShapeKind, StoryKind};
 use super::super::state::{CubeBrush, EditorState, LibraryState, NewObject, PanelGroup};
 use super::chip_names::chip_name;
 use super::cube_names::cube_name;
 use super::editor_names::kind_name;
 use super::panel_tile::PanelTile;
+use super::story_names::story_name;
 use crate::core::l10n::YuragiTexts;
 use crate::core::theme::{YuragiColors, YuragiIcons, YuragiSpacing, YuragiTypography};
 use crate::core::widgets::{YuragiChoice, YuragiSelect, YuragiText};
@@ -41,6 +42,7 @@ impl ShapesPanel {
                 YuragiChoice { value: PanelGroup::Sums, label: texts.chips_panel_sums },
                 YuragiChoice { value: PanelGroup::Memory, label: texts.chips_panel_memory },
                 YuragiChoice { value: PanelGroup::Devices, label: texts.chips_panel_devices },
+                YuragiChoice { value: PanelGroup::Stories, label: texts.stories_panel },
                 YuragiChoice { value: PanelGroup::Cubes, label: texts.cubes_panel },
             ];
             let select = YuragiSelect::new(texts.chips_panel, &groups);
@@ -54,6 +56,10 @@ impl ShapesPanel {
             }
             if state.panel == PanelGroup::Cubes {
                 cubes(ui, texts, state, library);
+                return opens;
+            }
+            if state.panel == PanelGroup::Stories {
+                stories(ui, texts, state);
                 return opens;
             }
             if state.panel != PanelGroup::Shapes {
@@ -159,9 +165,28 @@ fn cubes(ui: &mut Ui, texts: &YuragiTexts, state: &mut EditorState, library: &mu
     ui.add_space(YuragiSpacing::GAP_4);
 }
 
+/// Computing, told with movement.
+fn stories(ui: &mut Ui, texts: &YuragiTexts, state: &mut EditorState) {
+    let groups: [(&str, &[StoryKind]); 5] = [
+        (texts.stories_sorting, &StoryKind::SORTING),
+        (texts.stories_finding, &StoryKind::FINDING),
+        (texts.stories_keeping, &StoryKind::KEEPING),
+        (texts.stories_walking, &StoryKind::WALKING),
+        (texts.stories_working, &StoryKind::WORKING),
+    ];
+    for (title, kinds) in groups {
+        YuragiText::new(title, YuragiTypography::LABEL).show(ui);
+        for kind in kinds {
+            let response = PanelTile::story(ui, *kind, story_name(*kind, texts));
+            answer(ui, &response, state, || NewObject::Story(*kind));
+        }
+        ui.add_space(YuragiSpacing::GAP_12);
+    }
+}
+
 fn chips(ui: &mut Ui, texts: &YuragiTexts, state: &mut EditorState) {
     let groups: &[(&str, &[ChipKind])] = match state.panel {
-        PanelGroup::Shapes | PanelGroup::Uml | PanelGroup::Cubes => &[],
+        PanelGroup::Shapes | PanelGroup::Uml | PanelGroup::Cubes | PanelGroup::Stories => &[],
         PanelGroup::Logic => &[
             (texts.chips_gates, &ChipKind::GATES),
             (texts.chips_sources, &ChipKind::SOURCES),

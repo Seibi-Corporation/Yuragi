@@ -7,6 +7,7 @@ use super::super::models::{
 };
 use super::circuit::Circuit;
 use super::cubes::World;
+use super::player_stories::Telling;
 use super::script_run::{Run, Step};
 use super::traces::Traces;
 use crate::core::motion::YuragiCurve;
@@ -39,6 +40,8 @@ pub struct Player {
     /// The blocks with energy, and how far their clock is.
     pub(super) world: Option<World>,
     pub(super) cube_clock: u64,
+    /// The stories, and until where they are going.
+    pub(super) stories: BTreeMap<ObjectId, Telling>,
     /// The ones that are dragged, and when they last answered to it.
     pub(super) dragged: BTreeMap<ObjectId, f64>,
 }
@@ -92,6 +95,7 @@ impl Player {
             circuit: Circuit::of(diagram),
             world: World::of(diagram),
             cube_clock: 0,
+            stories: Telling::all(diagram),
             dragged: BTreeMap::new(),
         };
         for shape in diagram.shapes() {
@@ -153,7 +157,9 @@ impl Player {
             ShapeKind::Button if self.is_in_circuit(id) => happened.extend(self.toggle(id)),
             ShapeKind::Button => {
                 for target in self.joined(id) {
-                    happened.extend(self.toggle(target));
+                    if !self.start_or_rest(target) {
+                        happened.extend(self.toggle(target));
+                    }
                 }
             }
             _ => {}
@@ -184,7 +190,7 @@ impl Player {
                 }
                 let level = self.level(id);
                 for target in self.joined(id) {
-                    waiting.extend(self.set_level(target, level));
+                    waiting.extend(self.receive(target, level, id));
                 }
             }
             let scripts = self.diagram.scripts_of(id).filter(|script| script.when == event);
@@ -217,6 +223,7 @@ impl Player {
         }
         self.run_clocks(self.now);
         self.run_cubes();
+        self.run_stories();
     }
 
     /// How long until the next piece. `None` when nothing is going on.
@@ -230,7 +237,8 @@ impl Player {
         let is_busy = self.world.as_ref().is_some_and(World::is_busy);
         let next = (self.cube_clock + 1) as f64 / YuragiMotion::CUBE_TICKS - self.now;
         let cubes = is_busy.then_some(next.max(0.0));
-        let rests = wakes.chain(clock).chain(cubes).min_by(f64::total_cmp);
+        let rests =
+            wakes.chain(clock).chain(cubes).chain(self.story_rests()).min_by(f64::total_cmp);
         rests.map(|rests| rests / f64::from(self.pace))
     }
 

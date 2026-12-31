@@ -30,7 +30,7 @@ impl ShapePainter {
             ShapeKind::Rectangle | ShapeKind::Cube => {
                 painter.rect(frame, 0.0, colors.fill, stroke, StrokeKind::Middle);
             }
-            ShapeKind::Rounded => {
+            ShapeKind::Rounded | ShapeKind::Story => {
                 let radius = YuragiRadius::PANEL * zoom;
                 painter.rect(frame, radius, colors.fill, stroke, StrokeKind::Middle);
             }

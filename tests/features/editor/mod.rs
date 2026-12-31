@@ -55,6 +55,7 @@ mod rules_test;
 mod script_test;
 mod snapping_test;
 mod states_test;
+mod stories_test;
 mod studio_test;
 mod textures_test;
 mod time_test;

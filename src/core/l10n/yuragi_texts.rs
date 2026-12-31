@@ -1779,6 +1779,224 @@ pub struct YuragiTexts {
     pub settings_no_results: &'static str,
     /// Keys that cannot be changed
     pub settings_fixed: &'static str,
+    /// A group of the panel: stories of computing told with movement
+    pub stories_panel: &'static str,
+    /// A group of stories
+    pub stories_sorting: &'static str,
+    /// A group of stories
+    pub stories_finding: &'static str,
+    /// A group of stories
+    pub stories_keeping: &'static str,
+    /// A group of stories
+    pub stories_walking: &'static str,
+    /// A group of stories
+    pub stories_working: &'static str,
+    /// A field that chooses the story
+    pub stories_what: &'static str,
+    /// A field with the numbers of a story
+    pub stories_values: &'static str,
+    /// How to write the numbers of a story
+    pub stories_values_hint: &'static str,
+    /// A field of a story
+    pub stories_target: &'static str,
+    /// A field of a story
+    pub stories_new: &'static str,
+    /// A field of a story
+    pub stories_of: &'static str,
+    /// A field of a story
+    pub stories_pace: &'static str,
+    /// A field of a story: which step is seen
+    pub stories_step: &'static str,
+    /// How a story starts
+    pub stories_starts: &'static str,
+    /// A story starts when its button is pressed
+    pub stories_asked: &'static str,
+    /// A story starts by itself
+    pub stories_alone: &'static str,
+    /// A button of a story
+    stories_play_template: &'static str,
+    /// A button of a story
+    stories_pause_template: &'static str,
+    /// A button of a story
+    stories_back_template: &'static str,
+    /// A button of a story
+    stories_next_template: &'static str,
+    /// The name of a story of computing
+    pub stories_kind_bubble: &'static str,
+    /// The name of a story of computing
+    pub stories_kind_insertion: &'static str,
+    /// The name of a story of computing
+    pub stories_kind_selection: &'static str,
+    /// The name of a story of computing
+    pub stories_kind_merge: &'static str,
+    /// The name of a story of computing
+    pub stories_kind_quick: &'static str,
+    /// The name of a story of computing
+    pub stories_kind_linear: &'static str,
+    /// The name of a story of computing
+    pub stories_kind_binary: &'static str,
+    /// The name of a story of computing
+    pub stories_kind_stack: &'static str,
+    /// The name of a story of computing
+    pub stories_kind_queue: &'static str,
+    /// The name of a story of computing
+    pub stories_kind_list: &'static str,
+    /// The name of a story of computing
+    pub stories_kind_hash: &'static str,
+    /// The name of a story of computing
+    pub stories_kind_heap: &'static str,
+    /// The name of a story of computing
+    pub stories_kind_tree: &'static str,
+    /// The name of a story of computing
+    pub stories_kind_breadth: &'static str,
+    /// The name of a story of computing
+    pub stories_kind_depth: &'static str,
+    /// The name of a story of computing
+    pub stories_kind_shortest: &'static str,
+    /// The name of a story of computing
+    pub stories_kind_calls: &'static str,
+    /// The name of a story of computing
+    pub stories_kind_pointers: &'static str,
+    /// The name of a story of computing
+    pub stories_kind_network: &'static str,
+    /// The name of a story of computing
+    pub stories_kind_cache: &'static str,
+    /// The name of a story of computing
+    pub stories_kind_threads: &'static str,
+    /// What happens in a step of a story
+    stories_line_compare_template: &'static str,
+    /// What happens in a step of a story
+    stories_line_swap_template: &'static str,
+    /// What happens in a step of a story
+    stories_line_in_place_template: &'static str,
+    /// What happens in a step of a story
+    stories_line_take_template: &'static str,
+    /// What happens in a step of a story
+    stories_line_shift_template: &'static str,
+    /// What happens in a step of a story
+    stories_line_put_in_template: &'static str,
+    /// What happens in a step of a story
+    stories_line_smallest_template: &'static str,
+    /// What happens in a step of a story
+    stories_line_pivot_template: &'static str,
+    /// What happens in a step of a story
+    pub stories_line_split: &'static str,
+    /// What happens in a step of a story
+    pub stories_line_sorted: &'static str,
+    /// What happens in a step of a story
+    stories_line_not_this_template: &'static str,
+    /// What happens in a step of a story
+    stories_line_go_right_template: &'static str,
+    /// What happens in a step of a story
+    stories_line_go_left_template: &'static str,
+    /// What happens in a step of a story
+    stories_line_found_template: &'static str,
+    /// What happens in a step of a story
+    stories_line_not_found_template: &'static str,
+    /// What happens in a step of a story
+    stories_line_push_template: &'static str,
+    /// What happens in a step of a story
+    stories_line_pop_template: &'static str,
+    /// What happens in a step of a story
+    stories_line_enters_template: &'static str,
+    /// What happens in a step of a story
+    stories_line_leaves_template: &'static str,
+    /// What happens in a step of a story
+    stories_line_follow_template: &'static str,
+    /// What happens in a step of a story
+    stories_line_new_node_template: &'static str,
+    /// What happens in a step of a story
+    stories_line_joined_template: &'static str,
+    /// What happens in a step of a story
+    stories_line_bucket_template: &'static str,
+    /// What happens in a step of a story
+    stories_line_collision_template: &'static str,
+    /// What happens in a step of a story
+    stories_line_visit_template: &'static str,
+    /// What happens in a step of a story
+    pub stories_line_all_seen: &'static str,
+    /// What happens in a step of a story
+    stories_line_better_template: &'static str,
+    /// What happens in a step of a story
+    stories_line_path_template: &'static str,
+    /// What happens in a step of a story
+    stories_line_call_template: &'static str,
+    /// What happens in a step of a story
+    stories_line_returns_template: &'static str,
+    /// What happens in a step of a story
+    stories_line_points_to_template: &'static str,
+    /// What happens in a step of a story
+    stories_line_writes_there_template: &'static str,
+    /// What happens in a step of a story
+    stories_line_copy_of_template: &'static str,
+    /// What happens in a step of a story
+    stories_line_packet_goes_template: &'static str,
+    /// What happens in a step of a story
+    stories_line_packet_waits_template: &'static str,
+    /// What happens in a step of a story
+    pub stories_line_packets_in_order: &'static str,
+    /// What happens in a step of a story
+    stories_line_hit_template: &'static str,
+    /// What happens in a step of a story
+    stories_line_miss_template: &'static str,
+    /// What happens in a step of a story
+    stories_line_put_out_template: &'static str,
+    /// What happens in a step of a story
+    stories_line_takes_lock_template: &'static str,
+    /// What happens in a step of a story
+    stories_line_waits_lock_template: &'static str,
+    /// What happens in a step of a story
+    stories_line_writes_count_template: &'static str,
+    /// What happens in a step of a story
+    stories_line_frees_lock_template: &'static str,
+    /// What happens in a step of a story
+    pub stories_line_empty: &'static str,
+    /// The first line of a story
+    pub stories_start_order: &'static str,
+    /// The first line of a story
+    pub stories_start_find: &'static str,
+    /// The first line of a story
+    pub stories_start_stack: &'static str,
+    /// The first line of a story
+    pub stories_start_queue: &'static str,
+    /// The first line of a story
+    pub stories_start_list: &'static str,
+    /// The first line of a story
+    pub stories_start_hash: &'static str,
+    /// The first line of a story
+    pub stories_start_heap: &'static str,
+    /// The first line of a story
+    pub stories_start_tree: &'static str,
+    /// The first line of a story
+    pub stories_start_breadth: &'static str,
+    /// The first line of a story
+    pub stories_start_depth: &'static str,
+    /// The first line of a story
+    pub stories_start_shortest: &'static str,
+    /// The first line of a story
+    pub stories_start_calls: &'static str,
+    /// The first line of a story
+    pub stories_start_pointers: &'static str,
+    /// The first line of a story
+    pub stories_start_network: &'static str,
+    /// The first line of a story
+    pub stories_start_cache: &'static str,
+    /// The first line of a story
+    pub stories_start_threads: &'static str,
+    /// Which step of a story is seen
+    stories_count_template: &'static str,
+    /// What happens in a step of a story
+    stories_line_least_template: &'static str,
+    /// What happens in a step of a story
+    stories_line_waits_template: &'static str,
+    /// A ready example: two ways to sort at once
+    pub stories_race: &'static str,
+    /// A ready example: a slider goes through a story
+    pub stories_steps: &'static str,
+    /// The words of a switch
+    pub stories_race_start: &'static str,
+    /// The words of a slider
+    pub stories_steps_slide: &'static str,
     /// A way to arrange the window, to make animations
     pub studio_title: &'static str,
     /// Goes back to the usual arrangement
@@ -2845,6 +3063,115 @@ impl YuragiTexts {
         settings_done: "Done",
         settings_no_results: "Nothing has that name.",
         settings_fixed: "Always the same: Esc cancels, Enter writes, the arrows move, Tab goes on, and Ctrl with C, X and V copies, cuts and pastes.",
+        stories_panel: "Computing",
+        stories_sorting: "Put in order",
+        stories_finding: "Look for",
+        stories_keeping: "Keep data",
+        stories_walking: "Walk a graph",
+        stories_working: "How it works",
+        stories_what: "What it tells",
+        stories_values: "Numbers",
+        stories_values_hint: "Up to 12, from 0 to 99, with commas.",
+        stories_target: "Number to look for",
+        stories_new: "Number to add",
+        stories_of: "Factorial of",
+        stories_pace: "Steps per second",
+        stories_step: "Step",
+        stories_starts: "Starts",
+        stories_asked: "When asked",
+        stories_alone: "Alone, and repeats",
+        stories_play_template: "Play: {name}",
+        stories_pause_template: "Pause: {name}",
+        stories_back_template: "Step back: {name}",
+        stories_next_template: "Next step: {name}",
+        stories_kind_bubble: "Bubble sort",
+        stories_kind_insertion: "Insertion sort",
+        stories_kind_selection: "Selection sort",
+        stories_kind_merge: "Merge sort",
+        stories_kind_quick: "Quicksort",
+        stories_kind_linear: "Linear search",
+        stories_kind_binary: "Binary search",
+        stories_kind_stack: "Stack",
+        stories_kind_queue: "Queue",
+        stories_kind_list: "Linked list",
+        stories_kind_hash: "Hash table",
+        stories_kind_heap: "Heap",
+        stories_kind_tree: "Search tree",
+        stories_kind_breadth: "Breadth-first",
+        stories_kind_depth: "Depth-first",
+        stories_kind_shortest: "Shortest path",
+        stories_kind_calls: "Recursion",
+        stories_kind_pointers: "Pointers",
+        stories_kind_network: "Packets",
+        stories_kind_cache: "Cache",
+        stories_kind_threads: "Threads and a lock",
+        stories_line_compare_template: "{a} and {b} are compared.",
+        stories_line_swap_template: "{a} and {b} change places.",
+        stories_line_in_place_template: "{a} is in its place.",
+        stories_line_take_template: "{a} is taken.",
+        stories_line_shift_template: "{a} is larger: it moves to the right.",
+        stories_line_put_in_template: "{a} is put in its place.",
+        stories_line_smallest_template: "{a} is the smallest one now.",
+        stories_line_pivot_template: "{a} is the pivot: the smaller ones go to its left.",
+        stories_line_split: "Each number is a part. The parts are joined in pairs.",
+        stories_line_sorted: "Everything is in order.",
+        stories_line_not_this_template: "It is not {a}. The next one.",
+        stories_line_go_right_template: "It is larger than {a}: to the right.",
+        stories_line_go_left_template: "It is not larger than {a}: to the left.",
+        stories_line_found_template: "{a} is here.",
+        stories_line_not_found_template: "{a} is not here.",
+        stories_line_push_template: "{a} goes on top.",
+        stories_line_pop_template: "{a} comes out: the last one in is the first one out.",
+        stories_line_enters_template: "{a} goes in and waits.",
+        stories_line_leaves_template: "{a} comes out first: it was the first one.",
+        stories_line_follow_template: "{a} is looked at, and its arrow is followed.",
+        stories_line_new_node_template: "{a} is new: its arrow points to the next one.",
+        stories_line_joined_template: "{a}: joined.",
+        stories_line_bucket_template: "{a} divided by 5 leaves {b}: it goes to place {b}.",
+        stories_line_collision_template: "Place {b} had something already: {a} goes behind.",
+        stories_line_visit_template: "{a} is visited.",
+        stories_line_all_seen: "That is all of it.",
+        stories_line_better_template: "There is a cheaper way to {a}: it costs {b}.",
+        stories_line_path_template: "The cheapest way: {a}.",
+        stories_line_call_template: "{a} is called, and the one before waits.",
+        stories_line_returns_template: "{a} gives back {b}.",
+        stories_line_points_to_template: "p keeps where {a} is: it points to it.",
+        stories_line_writes_there_template: "{a} is written where p points.",
+        stories_line_copy_of_template: "{a} copies the number that is where p points.",
+        stories_line_packet_goes_template: "Packets on the way: {a}.",
+        stories_line_packet_waits_template: "Packet {a} arrived, and waits for the others.",
+        stories_line_packets_in_order: "All of them arrived, and are put in order.",
+        stories_line_hit_template: "{a} is in the fast memory: hit.",
+        stories_line_miss_template: "{a} is not in the fast memory: miss.",
+        stories_line_put_out_template: "{a} was used the longest ago: {b} takes its place.",
+        stories_line_takes_lock_template: "Thread {a} takes the lock and goes in.",
+        stories_line_waits_lock_template: "Thread {a} waits: the lock is taken.",
+        stories_line_writes_count_template: "The number goes from {a} to {b}.",
+        stories_line_frees_lock_template: "Thread {a} lets go of the lock.",
+        stories_line_empty: "It is empty.",
+        stories_start_order: "Put these numbers in order.",
+        stories_start_find: "Let us look for the number above.",
+        stories_start_stack: "One on top of another. Only the top is reached.",
+        stories_start_queue: "A line, as in a bank.",
+        stories_start_list: "Each one only knows who is next.",
+        stories_start_hash: "The number itself says where it goes.",
+        stories_start_heap: "The smallest one is always on top.",
+        stories_start_tree: "Smaller to the left, larger to the right.",
+        stories_start_breadth: "From A, first the ones that are near.",
+        stories_start_depth: "From A, as far as it goes, and then back.",
+        stories_start_shortest: "From A to G, with the lowest cost.",
+        stories_start_calls: "A function that calls itself.",
+        stories_start_pointers: "Four places of the memory, each with its address.",
+        stories_start_network: "Three packets go from A to B.",
+        stories_start_cache: "A small fast memory in front of a slow one.",
+        stories_start_threads: "Two threads add one to the same number.",
+        stories_count_template: "{step} of {steps}",
+        stories_line_least_template: "{a} comes out: the smallest one is always on top.",
+        stories_line_waits_template: "These wait for their turn: {a}.",
+        stories_race: "Sorting race",
+        stories_steps: "Heap with a slider",
+        stories_race_start: "Start",
+        stories_steps_slide: "Step",
         studio_title: "Studio",
         studio_close: "Leave the studio",
         studio_tabs: "Editors",
@@ -3823,6 +4150,115 @@ impl YuragiTexts {
         settings_done: "Listo",
         settings_no_results: "Nada tiene ese nombre.",
         settings_fixed: "Siempre iguales: Esc cancela, Enter escribe, las flechas mueven, Tab avanza y Ctrl con C, X y V copia, corta y pega.",
+        stories_panel: "Computación",
+        stories_sorting: "Ordenar",
+        stories_finding: "Buscar",
+        stories_keeping: "Guardar datos",
+        stories_walking: "Recorrer un grafo",
+        stories_working: "Cómo funciona",
+        stories_what: "Qué cuenta",
+        stories_values: "Números",
+        stories_values_hint: "Hasta 12, del 0 al 99, con comas.",
+        stories_target: "Número que se busca",
+        stories_new: "Número que entra",
+        stories_of: "Factorial de",
+        stories_pace: "Pasos por segundo",
+        stories_step: "Paso",
+        stories_starts: "Empieza",
+        stories_asked: "Cuando lo pides",
+        stories_alone: "Solo, y se repite",
+        stories_play_template: "Reproducir: {name}",
+        stories_pause_template: "Pausar: {name}",
+        stories_back_template: "Paso atrás: {name}",
+        stories_next_template: "Siguiente paso: {name}",
+        stories_kind_bubble: "Orden burbuja",
+        stories_kind_insertion: "Orden por inserción",
+        stories_kind_selection: "Orden por selección",
+        stories_kind_merge: "Orden por mezcla",
+        stories_kind_quick: "Orden rápido",
+        stories_kind_linear: "Búsqueda lineal",
+        stories_kind_binary: "Búsqueda binaria",
+        stories_kind_stack: "Pila",
+        stories_kind_queue: "Cola",
+        stories_kind_list: "Lista enlazada",
+        stories_kind_hash: "Tabla hash",
+        stories_kind_heap: "Montículo",
+        stories_kind_tree: "Árbol de búsqueda",
+        stories_kind_breadth: "Recorrido en anchura",
+        stories_kind_depth: "Recorrido en profundidad",
+        stories_kind_shortest: "Camino más corto",
+        stories_kind_calls: "Recursión",
+        stories_kind_pointers: "Punteros",
+        stories_kind_network: "Paquetes en la red",
+        stories_kind_cache: "Memoria caché",
+        stories_kind_threads: "Hilos y candado",
+        stories_line_compare_template: "Se comparan {a} y {b}.",
+        stories_line_swap_template: "{a} y {b} cambian de lugar.",
+        stories_line_in_place_template: "{a} ya está en su lugar.",
+        stories_line_take_template: "Se toma el {a}.",
+        stories_line_shift_template: "{a} es mayor: se recorre a la derecha.",
+        stories_line_put_in_template: "{a} entra en su lugar.",
+        stories_line_smallest_template: "{a} es el menor hasta ahora.",
+        stories_line_pivot_template: "{a} es el pivote: los menores van a su izquierda.",
+        stories_line_split: "Cada número es una parte. Las partes se unen de dos en dos.",
+        stories_line_sorted: "Todo está en orden.",
+        stories_line_not_this_template: "No es {a}. Sigue el próximo.",
+        stories_line_go_right_template: "Es mayor que {a}: a la derecha.",
+        stories_line_go_left_template: "No es mayor que {a}: a la izquierda.",
+        stories_line_found_template: "Aquí está el {a}.",
+        stories_line_not_found_template: "El {a} no está.",
+        stories_line_push_template: "{a} queda hasta arriba.",
+        stories_line_pop_template: "Sale {a}: el último que entró es el primero que sale.",
+        stories_line_enters_template: "Entra {a} y espera.",
+        stories_line_leaves_template: "Sale {a}: era el primero.",
+        stories_line_follow_template: "Se mira {a} y se sigue su flecha.",
+        stories_line_new_node_template: "{a} es nuevo: su flecha apunta al siguiente.",
+        stories_line_joined_template: "{a}: unidos.",
+        stories_line_bucket_template: "{a} entre 5 deja {b}: va al lugar {b}.",
+        stories_line_collision_template: "El lugar {b} ya tenía algo: {a} va detrás.",
+        stories_line_visit_template: "Se visita {a}.",
+        stories_line_all_seen: "Eso es todo.",
+        stories_line_better_template: "Hay un camino más barato a {a}: cuesta {b}.",
+        stories_line_path_template: "El camino más barato: {a}.",
+        stories_line_call_template: "Se llama a {a}, y la anterior espera.",
+        stories_line_returns_template: "{a} devuelve {b}.",
+        stories_line_points_to_template: "p guarda dónde está {a}: le apunta.",
+        stories_line_writes_there_template: "Se escribe {a} donde apunta p.",
+        stories_line_copy_of_template: "{a} copia el número que está donde apunta p.",
+        stories_line_packet_goes_template: "Paquetes en camino: {a}.",
+        stories_line_packet_waits_template: "El paquete {a} llegó y espera a los demás.",
+        stories_line_packets_in_order: "Llegaron todos y se ponen en orden.",
+        stories_line_hit_template: "{a} está en la memoria rápida: acierto.",
+        stories_line_miss_template: "{a} no está en la memoria rápida: fallo.",
+        stories_line_put_out_template: "{a} es el que lleva más sin usarse: {b} toma su lugar.",
+        stories_line_takes_lock_template: "El hilo {a} toma el candado y entra.",
+        stories_line_waits_lock_template: "El hilo {a} espera: el candado está tomado.",
+        stories_line_writes_count_template: "El número pasa de {a} a {b}.",
+        stories_line_frees_lock_template: "El hilo {a} suelta el candado.",
+        stories_line_empty: "Está vacía.",
+        stories_start_order: "Vamos a ordenar estos números.",
+        stories_start_find: "Vamos a buscar el número de arriba.",
+        stories_start_stack: "Uno sobre otro. Solo se alcanza el de arriba.",
+        stories_start_queue: "Una fila, como en el banco.",
+        stories_start_list: "Cada uno solo sabe quién sigue.",
+        stories_start_hash: "El propio número dice a dónde va.",
+        stories_start_heap: "El menor siempre está arriba.",
+        stories_start_tree: "Los menores a la izquierda, los mayores a la derecha.",
+        stories_start_breadth: "Desde A, primero los más cercanos.",
+        stories_start_depth: "Desde A, hasta el fondo, y luego de regreso.",
+        stories_start_shortest: "De A a G, con el menor costo.",
+        stories_start_calls: "Una función que se llama a sí misma.",
+        stories_start_pointers: "Cuatro lugares de la memoria, cada uno con su dirección.",
+        stories_start_network: "Tres paquetes van de A a B.",
+        stories_start_cache: "Una memoria chica y rápida frente a una lenta.",
+        stories_start_threads: "Dos hilos suman uno al mismo número.",
+        stories_count_template: "{step} de {steps}",
+        stories_line_least_template: "Sale {a}: el menor siempre está arriba.",
+        stories_line_waits_template: "Esperan su turno: {a}.",
+        stories_race: "Carrera de ordenamientos",
+        stories_steps: "Montículo con deslizador",
+        stories_race_start: "Empezar",
+        stories_steps_slide: "Paso",
         studio_title: "Estudio",
         studio_close: "Salir del estudio",
         studio_tabs: "Editores",
@@ -4420,6 +4856,282 @@ impl YuragiTexts {
     #[must_use]
     pub fn settings_not_those(&self, keys: &str) -> String {
         self.settings_not_those_template.replace("{keys}", keys)
+    }
+
+    /// A button of a story
+    #[must_use]
+    pub fn stories_play(&self, name: &str) -> String {
+        self.stories_play_template.replace("{name}", name)
+    }
+
+    /// A button of a story
+    #[must_use]
+    pub fn stories_pause(&self, name: &str) -> String {
+        self.stories_pause_template.replace("{name}", name)
+    }
+
+    /// A button of a story
+    #[must_use]
+    pub fn stories_back(&self, name: &str) -> String {
+        self.stories_back_template.replace("{name}", name)
+    }
+
+    /// A button of a story
+    #[must_use]
+    pub fn stories_next(&self, name: &str) -> String {
+        self.stories_next_template.replace("{name}", name)
+    }
+
+    /// What happens in a step of a story
+    #[must_use]
+    pub fn stories_line_compare(&self, a: &str, b: &str) -> String {
+        self.stories_line_compare_template.replace("{a}", a).replace("{b}", b)
+    }
+
+    /// What happens in a step of a story
+    #[must_use]
+    pub fn stories_line_swap(&self, a: &str, b: &str) -> String {
+        self.stories_line_swap_template.replace("{a}", a).replace("{b}", b)
+    }
+
+    /// What happens in a step of a story
+    #[must_use]
+    pub fn stories_line_in_place(&self, a: &str) -> String {
+        self.stories_line_in_place_template.replace("{a}", a)
+    }
+
+    /// What happens in a step of a story
+    #[must_use]
+    pub fn stories_line_take(&self, a: &str) -> String {
+        self.stories_line_take_template.replace("{a}", a)
+    }
+
+    /// What happens in a step of a story
+    #[must_use]
+    pub fn stories_line_shift(&self, a: &str) -> String {
+        self.stories_line_shift_template.replace("{a}", a)
+    }
+
+    /// What happens in a step of a story
+    #[must_use]
+    pub fn stories_line_put_in(&self, a: &str) -> String {
+        self.stories_line_put_in_template.replace("{a}", a)
+    }
+
+    /// What happens in a step of a story
+    #[must_use]
+    pub fn stories_line_smallest(&self, a: &str) -> String {
+        self.stories_line_smallest_template.replace("{a}", a)
+    }
+
+    /// What happens in a step of a story
+    #[must_use]
+    pub fn stories_line_pivot(&self, a: &str) -> String {
+        self.stories_line_pivot_template.replace("{a}", a)
+    }
+
+    /// What happens in a step of a story
+    #[must_use]
+    pub fn stories_line_not_this(&self, a: &str) -> String {
+        self.stories_line_not_this_template.replace("{a}", a)
+    }
+
+    /// What happens in a step of a story
+    #[must_use]
+    pub fn stories_line_go_right(&self, a: &str) -> String {
+        self.stories_line_go_right_template.replace("{a}", a)
+    }
+
+    /// What happens in a step of a story
+    #[must_use]
+    pub fn stories_line_go_left(&self, a: &str) -> String {
+        self.stories_line_go_left_template.replace("{a}", a)
+    }
+
+    /// What happens in a step of a story
+    #[must_use]
+    pub fn stories_line_found(&self, a: &str) -> String {
+        self.stories_line_found_template.replace("{a}", a)
+    }
+
+    /// What happens in a step of a story
+    #[must_use]
+    pub fn stories_line_not_found(&self, a: &str) -> String {
+        self.stories_line_not_found_template.replace("{a}", a)
+    }
+
+    /// What happens in a step of a story
+    #[must_use]
+    pub fn stories_line_push(&self, a: &str) -> String {
+        self.stories_line_push_template.replace("{a}", a)
+    }
+
+    /// What happens in a step of a story
+    #[must_use]
+    pub fn stories_line_pop(&self, a: &str) -> String {
+        self.stories_line_pop_template.replace("{a}", a)
+    }
+
+    /// What happens in a step of a story
+    #[must_use]
+    pub fn stories_line_enters(&self, a: &str) -> String {
+        self.stories_line_enters_template.replace("{a}", a)
+    }
+
+    /// What happens in a step of a story
+    #[must_use]
+    pub fn stories_line_leaves(&self, a: &str) -> String {
+        self.stories_line_leaves_template.replace("{a}", a)
+    }
+
+    /// What happens in a step of a story
+    #[must_use]
+    pub fn stories_line_follow(&self, a: &str) -> String {
+        self.stories_line_follow_template.replace("{a}", a)
+    }
+
+    /// What happens in a step of a story
+    #[must_use]
+    pub fn stories_line_new_node(&self, a: &str) -> String {
+        self.stories_line_new_node_template.replace("{a}", a)
+    }
+
+    /// What happens in a step of a story
+    #[must_use]
+    pub fn stories_line_joined(&self, a: &str) -> String {
+        self.stories_line_joined_template.replace("{a}", a)
+    }
+
+    /// What happens in a step of a story
+    #[must_use]
+    pub fn stories_line_bucket(&self, a: &str, b: &str) -> String {
+        self.stories_line_bucket_template.replace("{a}", a).replace("{b}", b)
+    }
+
+    /// What happens in a step of a story
+    #[must_use]
+    pub fn stories_line_collision(&self, a: &str, b: &str) -> String {
+        self.stories_line_collision_template.replace("{a}", a).replace("{b}", b)
+    }
+
+    /// What happens in a step of a story
+    #[must_use]
+    pub fn stories_line_visit(&self, a: &str) -> String {
+        self.stories_line_visit_template.replace("{a}", a)
+    }
+
+    /// What happens in a step of a story
+    #[must_use]
+    pub fn stories_line_better(&self, a: &str, b: &str) -> String {
+        self.stories_line_better_template.replace("{a}", a).replace("{b}", b)
+    }
+
+    /// What happens in a step of a story
+    #[must_use]
+    pub fn stories_line_path(&self, a: &str) -> String {
+        self.stories_line_path_template.replace("{a}", a)
+    }
+
+    /// What happens in a step of a story
+    #[must_use]
+    pub fn stories_line_call(&self, a: &str) -> String {
+        self.stories_line_call_template.replace("{a}", a)
+    }
+
+    /// What happens in a step of a story
+    #[must_use]
+    pub fn stories_line_returns(&self, a: &str, b: &str) -> String {
+        self.stories_line_returns_template.replace("{a}", a).replace("{b}", b)
+    }
+
+    /// What happens in a step of a story
+    #[must_use]
+    pub fn stories_line_points_to(&self, a: &str) -> String {
+        self.stories_line_points_to_template.replace("{a}", a)
+    }
+
+    /// What happens in a step of a story
+    #[must_use]
+    pub fn stories_line_writes_there(&self, a: &str) -> String {
+        self.stories_line_writes_there_template.replace("{a}", a)
+    }
+
+    /// What happens in a step of a story
+    #[must_use]
+    pub fn stories_line_copy_of(&self, a: &str) -> String {
+        self.stories_line_copy_of_template.replace("{a}", a)
+    }
+
+    /// What happens in a step of a story
+    #[must_use]
+    pub fn stories_line_packet_goes(&self, a: &str) -> String {
+        self.stories_line_packet_goes_template.replace("{a}", a)
+    }
+
+    /// What happens in a step of a story
+    #[must_use]
+    pub fn stories_line_packet_waits(&self, a: &str) -> String {
+        self.stories_line_packet_waits_template.replace("{a}", a)
+    }
+
+    /// What happens in a step of a story
+    #[must_use]
+    pub fn stories_line_hit(&self, a: &str) -> String {
+        self.stories_line_hit_template.replace("{a}", a)
+    }
+
+    /// What happens in a step of a story
+    #[must_use]
+    pub fn stories_line_miss(&self, a: &str) -> String {
+        self.stories_line_miss_template.replace("{a}", a)
+    }
+
+    /// What happens in a step of a story
+    #[must_use]
+    pub fn stories_line_put_out(&self, a: &str, b: &str) -> String {
+        self.stories_line_put_out_template.replace("{a}", a).replace("{b}", b)
+    }
+
+    /// What happens in a step of a story
+    #[must_use]
+    pub fn stories_line_takes_lock(&self, a: &str) -> String {
+        self.stories_line_takes_lock_template.replace("{a}", a)
+    }
+
+    /// What happens in a step of a story
+    #[must_use]
+    pub fn stories_line_waits_lock(&self, a: &str) -> String {
+        self.stories_line_waits_lock_template.replace("{a}", a)
+    }
+
+    /// What happens in a step of a story
+    #[must_use]
+    pub fn stories_line_writes_count(&self, a: &str, b: &str) -> String {
+        self.stories_line_writes_count_template.replace("{a}", a).replace("{b}", b)
+    }
+
+    /// What happens in a step of a story
+    #[must_use]
+    pub fn stories_line_frees_lock(&self, a: &str) -> String {
+        self.stories_line_frees_lock_template.replace("{a}", a)
+    }
+
+    /// Which step of a story is seen
+    #[must_use]
+    pub fn stories_count(&self, step: &str, steps: &str) -> String {
+        self.stories_count_template.replace("{step}", step).replace("{steps}", steps)
+    }
+
+    /// What happens in a step of a story
+    #[must_use]
+    pub fn stories_line_least(&self, a: &str) -> String {
+        self.stories_line_least_template.replace("{a}", a)
+    }
+
+    /// What happens in a step of a story
+    #[must_use]
+    pub fn stories_line_waits(&self, a: &str) -> String {
+        self.stories_line_waits_template.replace("{a}", a)
     }
 
     /// How long the video is

@@ -26,7 +26,8 @@
 | 13e | The video as a file: MP4 at 1080p and 30 pictures a second, with sound | Done |
 | 13g | To learn the app: tooltips that move, lessons and videos with a voice | Done |
 | 13f | Blocks with energy: a system apart, with its own textures, or the ones of a person | Done |
-| 13c | Movements that explain computing, and examples ready to use | Next |
+| 13c | Movements that explain computing, and examples ready to use | Done |
+| 13h | More algorithms, servers, APIs, databases and frameworks, and cards of technologies | Next |
 | 13d | A computer from scratch: many more parts, in a tree of the library | |
 | 14 | Pages, layers, exports and recording | |
 
@@ -297,6 +298,19 @@ A system apart, in its own group of the library, in blocks and pixels.
   that hits or misses, threads that wait.
 - Each one with its values, its speed, and one step at a time.
 - Examples ready to open, use and change: the lever with sound and sparks first.
+
+**Batch 13h, servers, APIs, databases and frameworks**
+
+- More algorithms: Shell, counting, radix, heap sort, the sieve, Euclid, Fibonacci
+  with memory, Hanoi, queens, the smallest tree that joins all, flood fill.
+- Servers and APIs: a request and its answer, REST, DNS, a safe connection, a load
+  balancer, WebSocket, signing in, message queues, microservices, containers.
+- Databases: looking with and without an index, joining tables, transactions,
+  copies, parts in several servers.
+- Frameworks: MVC, components that are drawn again, the event loop, publishing.
+- Cards of technologies, with their name, a sign of the app and a movement. A
+  person can load their own pack of logos (`.zip` of SVG): it stays in their
+  computer, because the logos belong to their companies.
 
 **Batch 13d, a computer from scratch**
 

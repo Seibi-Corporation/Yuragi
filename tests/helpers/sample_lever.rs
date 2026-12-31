@@ -1,4 +1,5 @@
 use egui::{pos2, vec2};
+use yuragi::core::l10n::AppLanguage;
 use yuragi::core::motion::YuragiCurve;
 use yuragi::core::theme::YuragiSwatch;
 use yuragi::features::editor::{
@@ -75,7 +76,8 @@ impl Scene {
             }
             editor.set_texture(Some(Texture::new(skin)));
         }
-        editor.add_widget(&Example::Lever.content(), pos2(1040.0, 420.0));
+        editor
+            .add_widget(&Example::Lever.content(AppLanguage::Spanish.texts()), pos2(1040.0, 420.0));
         let first = editor.diagram().shapes()[0].id;
         editor.select([first]);
         editor.fit_all();

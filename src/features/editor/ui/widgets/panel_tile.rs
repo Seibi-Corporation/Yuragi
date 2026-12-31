@@ -4,12 +4,14 @@ use egui::{
     vec2,
 };
 
-use super::super::super::data::models::{Chip, Cube, Shape, ShapeKind, Widget};
+use super::super::super::data::models::{Chip, Cube, Shape, ShapeKind, Story, StoryKind, Widget};
+use super::super::super::data::services::STORY_SIZE;
 use super::canvas_overlay::picture;
 use super::chip_painter::ChipPainter;
 use super::cube_canvas::sample;
 use super::moving_shape::paint_in;
 use super::shape_painter::ShapePainter;
+use super::story_painter::StoryPainter;
 use crate::core::theme::{
     YuragiBorders, YuragiCanvas, YuragiColors, YuragiIcon, YuragiIcons, YuragiRadius, YuragiSizes,
     YuragiSpacing, YuragiSwatch, YuragiTheme, YuragiTypography,
@@ -96,6 +98,18 @@ impl PanelTile {
             ui.painter().rect_stroke(response.rect, radius, line, StrokeKind::Inside);
             response.widget_info(|| WidgetInfo::selected(Role::Button, true, true, name));
         }
+        response
+    }
+
+    /// A story of computing, in the middle of it.
+    pub fn story(ui: &mut Ui, kind: StoryKind, name: &str) -> Response {
+        let (response, room) = frame(ui, name);
+        let size = Vec2::from(STORY_SIZE);
+        let zoom = (room.shrink(YuragiSpacing::GAP_4).size() / size).min_elem();
+        let place = Rect::from_center_size(room.center(), size * zoom);
+        let mut shape = Shape::sample(ShapeKind::Story, place, YuragiSwatch::Paper);
+        shape.story = Some(Story::new(kind));
+        StoryPainter::sample(ui.painter(), &shape, place);
         response
     }
 

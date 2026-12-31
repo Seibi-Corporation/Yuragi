@@ -140,6 +140,18 @@ impl YuragiCanvas {
     pub const PLACE_RINGS: u8 = 6;
     /// The side of a block with energy.
     pub const CUBE: f32 = 48.0;
+    /// A story of computing, and its parts: the room above for its name, the
+    /// one below for what happens, and the buttons.
+    pub const STORY: [f32; 2] = [400.0, 324.0];
+    pub const STORY_NAME: f32 = 28.0;
+    pub const STORY_LINE: f32 = 36.0;
+    pub const STORY_BUTTON: f32 = 32.0;
+    /// How much of a token its words can take, across and down.
+    pub const TOKEN_WORDS: [f32; 2] = [0.86, 0.62];
+    /// The tallest words of a token, in the units of the scene.
+    pub const TOKEN_TALL: f32 = 5.0;
+    /// The head of the arrow of a story, in the units of the scene.
+    pub const STORY_HEAD: f32 = 2.6;
     /// Between a shape and the connected one that a click creates.
     pub const NEIGHBOR_GAP: f32 = 72.0;
     /// How far a copy lands from the original.

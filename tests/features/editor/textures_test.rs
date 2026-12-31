@@ -39,7 +39,7 @@ fn the_tinted_ones_let_their_color_be_seen() {
 fn it_stays_while_the_figure_goes_to_another_state() {
     let mut harness = Scene { motion: Motion::Full, ..Scene::default() }.open_editor();
     let editor = harness.state_mut().editor_mut();
-    editor.use_widget(&Example::Lever.content());
+    editor.use_widget(&Example::Lever.content(AppLanguage::Spanish.texts()));
     editor.fit_all();
     let base = editor.diagram().shapes()[3].clone();
     editor.start_test();

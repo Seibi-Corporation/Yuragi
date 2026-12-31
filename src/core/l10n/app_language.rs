@@ -1,6 +1,24 @@
 use serde::{Deserialize, Serialize};
 
+use egui::{Context, Id};
+
 use super::YuragiTexts;
+
+/// The ones of a window, for what is painted without anybody to hand them.
+#[derive(Clone, Copy)]
+struct Current(&'static YuragiTexts);
+
+impl YuragiTexts {
+    pub fn use_in(&'static self, ctx: &Context) {
+        ctx.data_mut(|data| data.insert_temp(Id::unique("yuragi_texts"), Current(self)));
+    }
+
+    #[must_use]
+    pub fn of(ctx: &Context) -> &'static Self {
+        let current = ctx.data(|data| data.get_temp::<Current>(Id::unique("yuragi_texts")));
+        current.map_or(&Self::EN, |current| current.0)
+    }
+}
 
 /// The languages of the app. Spanish is Mexican Spanish.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]

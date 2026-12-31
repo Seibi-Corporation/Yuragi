@@ -9,7 +9,7 @@ use serde::{Deserialize, Serialize};
 
 use super::super::models::{
     Animation, Background, Chip, ChipKind, Connector, Cube, Diagram, Drawing, Film, Looks,
-    ObjectId, OwnAnimation, OwnId, Picture, Pin, Rule, Script, Shape, ShapeKind, Texture,
+    ObjectId, OwnAnimation, OwnId, Picture, Pin, Rule, Script, Shape, ShapeKind, Story, Texture,
     WorkDraft,
 };
 use super::{PictureReader, SoundsFile};
@@ -94,6 +94,8 @@ struct ShapeEntry {
     chip: Option<Chip>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     cube: Option<Cube>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    story: Option<Story>,
 }
 
 /// Most shapes have no level, and their files need not say so.
@@ -137,6 +139,7 @@ impl DiagramFile {
             pins: if shape.chip.is_some() { Vec::new() } else { shape.pins.clone() },
             chip: shape.chip,
             cube: shape.cube,
+            story: shape.story.clone(),
         });
         let shapes = shapes.collect();
         Self {
@@ -249,6 +252,8 @@ impl ShapeEntry {
             && self.chip.is_none_or(|chip| chip.is_right())
             && self.cube.is_some() == (self.kind == ShapeKind::Cube)
             && self.cube.is_none_or(Cube::is_right)
+            && self.story.is_some() == (self.kind == ShapeKind::Story)
+            && self.story.as_ref().is_none_or(Story::is_right)
             && self.cells.len() <= Chip::MOST_CELLS
             && self.code.len() <= Chip::MOST_CELLS
             && self.group.is_none_or(|group| group < u32::MAX / 2);
@@ -271,6 +276,7 @@ impl ShapeEntry {
             inner,
             chip: self.chip,
             cube: self.cube,
+            story: self.story,
             cells: self.cells,
             code: self.code,
         })

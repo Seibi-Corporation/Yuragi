@@ -18,6 +18,6 @@ impl Widget {
                 .content
                 .shapes()
                 .iter()
-                .any(|shape| shape.entrance.is_some() || shape.kind.is_part())
+                .any(|shape| shape.entrance.is_some() || shape.kind.has_level())
     }
 }

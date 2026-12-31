@@ -2,6 +2,7 @@
 
 use egui::{Event, Key, Modifiers, PointerButton, Pos2, Rect, pos2, vec2};
 use egui_kittest::kittest::Queryable as _;
+use yuragi::core::l10n::AppLanguage;
 use yuragi::core::theme::YuragiCanvas;
 use yuragi::features::editor::{
     Cube, CubeBrush, CubeKind, DiagramRepository, EditorState, Example, FileDiagramRepository,
@@ -168,7 +169,7 @@ fn the_cubes_are_always_in_their_cells() {
         }
         assert!(cells(state).windows(2).all(|pair| pair[0].0 != pair[1].0), "{what}: one each");
     };
-    state.use_widget(&Example::Clock.content());
+    state.use_widget(&Example::Clock.content(AppLanguage::Spanish.texts()));
     is_right(&state, "a widget");
     let was = state.diagram().shapes()[0].frame.min;
     state.nudge(vec2(8.0, 0.0));

@@ -26,5 +26,6 @@ pub mod sample_texts;
 pub mod sample_uml;
 pub mod sample_video;
 pub mod source_files;
+pub mod story_scenes;
 
 pub use app_harness::{AppHarness, Scene, open_menu};

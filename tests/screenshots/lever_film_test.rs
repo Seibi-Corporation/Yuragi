@@ -57,7 +57,7 @@ fn film_of_textures() {
     // The lever: from one side to the other, and dragged.
     let editor = film.harness.state_mut().editor_mut();
     editor.replace(Diagram::default());
-    editor.use_widget(&Example::Lever.content());
+    editor.use_widget(&Example::Lever.content(AppLanguage::Spanish.texts()));
     editor.select([]);
     editor.stage.clear();
     let ids: Vec<_> = editor.diagram().shapes().iter().map(|shape| shape.id).collect();

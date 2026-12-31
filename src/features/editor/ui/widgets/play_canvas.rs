@@ -20,6 +20,7 @@ use super::in_view::InView;
 use super::moving_shape::{paint_leaving, paint_moving};
 use super::part_painter::knob_radius;
 use super::signal_painter;
+use super::story_keys;
 use super::used::Used;
 use crate::core::l10n::YuragiTexts;
 use crate::core::theme::{YuragiCanvas, YuragiColors, YuragiRadius};
@@ -86,6 +87,12 @@ fn draw(
         if shape.chip.is_some_and(|chip| chip.kind.is_device()) {
             let frame = camera.rect_to_screen(stage.frame(shape));
             let (what, key) = device_keys::show(ui, texts, player, shape, frame, camera.zoom());
+            used = used.or(what);
+            focused = focused.or(key);
+        }
+        if shape.story.is_some() {
+            let frame = camera.rect_to_screen(stage.frame(shape));
+            let (what, key) = story_keys::show(ui, texts, player, shape, frame);
             used = used.or(what);
             focused = focused.or(key);
         }

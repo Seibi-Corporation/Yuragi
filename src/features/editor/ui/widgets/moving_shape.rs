@@ -14,6 +14,7 @@ use super::liquid_shape::LiquidShape;
 use super::photo_painter::{PhotoPainter, fan};
 use super::pin_painter::PinPainter;
 use super::shape_painter::ShapePainter;
+use super::story_painter::StoryPainter;
 use super::texture_painter::TexturePainter;
 use super::trick_painter::TrickPainter;
 use crate::core::motion::SoftBody;
@@ -76,6 +77,7 @@ pub fn paint_in(painter: &Painter, shape: &Shape, frame: Rect, zoom: f32, has_wo
     ShapePainter::paint(painter, shape.kind, frame, colors, outline, zoom, shape.level);
     ChipPainter::paint(painter, shape, frame, zoom);
     PinPainter::paint(painter, shape, frame, zoom);
+    StoryPainter::paint(painter, shape, frame);
     if has_words {
         paint_text(painter, shape, frame, zoom);
     }

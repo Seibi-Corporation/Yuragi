@@ -3,7 +3,7 @@ use std::sync::Arc;
 use egui::{Rect, Vec2};
 use serde::{Deserialize, Serialize};
 
-use super::{Animation, Chip, Cube, Diagram, Drawing, Looks, Picture, Pin, Texture};
+use super::{Animation, Chip, Cube, Diagram, Drawing, Looks, Picture, Pin, Story, Texture};
 use crate::core::theme::{YuragiCanvas, YuragiSwatch};
 
 /// The number of an object, which never changes nor repeats in its diagram.
@@ -49,6 +49,8 @@ pub enum ShapeKind {
     Hexagon,
     /// A block with energy.
     Cube,
+    /// Something of computing that is told with movement.
+    Story,
 }
 
 impl ShapeKind {
@@ -97,6 +99,7 @@ impl ShapeKind {
             Self::Start | Self::Finish => YuragiCanvas::STATE_DOT,
             Self::Lifeline => YuragiCanvas::LIFELINE,
             Self::Cube => [YuragiCanvas::CUBE; 2],
+            Self::Story => YuragiCanvas::STORY,
             _ => YuragiCanvas::SHAPE,
         };
         size.into()
@@ -132,6 +135,13 @@ impl ShapeKind {
     #[must_use]
     pub fn is_part(self) -> bool {
         Self::PARTS.contains(&self)
+    }
+
+    /// What comes through a connector changes it. In a story, it is how far
+    /// it goes.
+    #[must_use]
+    pub fn has_level(self) -> bool {
+        self.is_part() || self == Self::Story
     }
 }
 
@@ -172,6 +182,7 @@ pub struct Shape {
     pub chip: Option<Chip>,
     /// What it is when it is a block with energy.
     pub cube: Option<Cube>,
+    pub story: Option<Story>,
 }
 
 impl Shape {
@@ -199,6 +210,7 @@ impl Shape {
             inner: None,
             chip: None,
             cube: None,
+            story: None,
         }
     }
 
@@ -224,6 +236,7 @@ impl Shape {
                 | ShapeKind::Finish
                 | ShapeKind::Lifeline
                 | ShapeKind::Cube
+                | ShapeKind::Story
         );
         speaks || self.picture.is_some() || self.has_chip_below()
     }
@@ -248,6 +261,7 @@ impl Shape {
         self.drawing.clone_from(&other.drawing);
         self.chip = other.chip;
         self.cube = other.cube;
+        self.story.clone_from(&other.story);
         self.pins.clone_from(&other.pins);
         self.cells.clone_from(&other.cells);
         self.code.clone_from(&other.code);

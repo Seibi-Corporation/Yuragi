@@ -2,7 +2,7 @@
 
 use egui::{Context, LayerId, Order, Painter, Pos2, Rect, Stroke, StrokeKind, Ui};
 
-use super::super::super::data::models::{Cube, Diagram, Pattern, Shape, ShapeKind, Side};
+use super::super::super::data::models::{Cube, Diagram, Pattern, Shape, ShapeKind, Side, Story};
 use super::super::super::data::services::{ConnectorRoute, Lanes};
 use super::super::state::{Camera, EditorState, Gesture, NewObject};
 use super::canvas_text::paint_text;
@@ -152,6 +152,15 @@ pub fn new_object(ctx: &Context, state: &EditorState) {
             let id = content.add(ShapeKind::Cube, frame, YuragiSwatch::default());
             if let Some(shape) = content.shape_mut(id) {
                 *shape = Shape { id, ..sample(*cube, frame) };
+            }
+            content
+        }
+        NewObject::Story(kind) => {
+            let mut content = Diagram::default();
+            let frame = Rect::from_min_size(egui::Pos2::ZERO, ShapeKind::Story.size());
+            let id = content.add(ShapeKind::Story, frame, YuragiSwatch::default());
+            if let Some(shape) = content.shape_mut(id) {
+                shape.story = Some(Story::new(*kind));
             }
             content
         }

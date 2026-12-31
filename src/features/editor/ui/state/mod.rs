@@ -38,6 +38,7 @@ mod sound_room;
 mod stage;
 mod stage_changes;
 mod stage_film;
+mod stories;
 mod studio;
 mod text_draft;
 mod texture_shelf;

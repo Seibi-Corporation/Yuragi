@@ -1,6 +1,6 @@
 use egui::{Pos2, Rect, Vec2, vec2};
 
-use super::super::super::data::models::Cube;
+use super::super::super::data::models::{Cube, ShapeKind};
 use super::super::super::data::services::{cell_at, corner_of};
 use super::{EditorState, NewObject};
 use crate::core::theme::YuragiCanvas;
@@ -25,6 +25,7 @@ impl NewObject {
             Self::Widget(content) => content.bounds().map_or(Vec2::ZERO, |bounds| bounds.size()),
             Self::Chip(chip) => chip.size(),
             Self::Cube(_) => Cube::size(),
+            Self::Story(_) => ShapeKind::Story.size(),
         }
     }
 }

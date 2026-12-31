@@ -259,6 +259,7 @@ impl YuragiApp {
         let system_is_dark = ctx.system_theme() == Some(Theme::Dark);
         self.settings.appearance().theme(system_is_dark).apply(ctx);
         self.settings.keys().install(ctx);
+        self.settings.language().texts().use_in(ctx);
         YuragiMotion::set_reduced(ctx, self.settings.motion() == Motion::Reduced);
     }
 }

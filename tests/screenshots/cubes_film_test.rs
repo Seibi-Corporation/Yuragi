@@ -2,6 +2,7 @@
 //! `cargo test --test yuragi_tests film_of_cubes -- --ignored`.
 
 use egui::{Key, Pos2, pos2};
+use yuragi::core::l10n::AppLanguage;
 use yuragi::features::editor::{
     Cube, CubeBrush, CubeKind, Diagram, Example, PanelGroup, corner_of,
 };
@@ -83,7 +84,7 @@ fn film_of_cubes() {
         film.harness.state_mut().editor_mut().stop_test();
         clean(&mut film);
         let editor = film.harness.state_mut().editor_mut();
-        editor.use_widget(&machine.content());
+        editor.use_widget(&machine.content(AppLanguage::Spanish.texts()));
         editor.select([]);
         film.wait(22);
         film.harness.state_mut().editor_mut().start_test();

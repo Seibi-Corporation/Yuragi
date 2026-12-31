@@ -115,7 +115,7 @@ impl Player {
 
     /// Says what happened, which is nothing when the level was the same.
     pub(super) fn set_level(&mut self, id: ObjectId, level: f32) -> Vec<Happened> {
-        let Some(shape) = self.diagram.shape_mut(id).filter(|shape| shape.kind.is_part()) else {
+        let Some(shape) = self.diagram.shape_mut(id).filter(|shape| shape.kind.has_level()) else {
             return Vec::new();
         };
         let (was_on, before) = (shape.is_on(), shape.level);
@@ -143,7 +143,8 @@ impl Player {
                 if !seen.insert(one.to) {
                     continue;
                 }
-                let is_part = self.diagram.shape(one.to).is_some_and(|shape| shape.kind.is_part());
+                let is_part =
+                    self.diagram.shape(one.to).is_some_and(|shape| shape.kind.has_level());
                 if is_part { found.push(one.to) } else { waiting.push_back(one.to) }
             }
         }

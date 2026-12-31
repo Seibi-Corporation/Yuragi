@@ -25,7 +25,7 @@ const SMALL: VideoSize = VideoSize { width: 320, height: 180, rate: 30 };
 /// A lever that the timeline uses, and a box that jumps.
 fn film(seconds: f32) -> Diagram {
     let mut state = EditorState::default();
-    state.use_widget(&Example::Lever.content());
+    state.use_widget(&Example::Lever.content(AppLanguage::Spanish.texts()));
     let id = state.add_shape(ShapeKind::Rounded, pos2(320.0, 60.0));
     state.start_text(id, Some("Yuragi".to_owned()));
     state.finish_text(0.0);

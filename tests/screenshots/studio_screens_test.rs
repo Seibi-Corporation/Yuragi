@@ -17,6 +17,13 @@ fn cubes_shows() {
 }
 
 #[test]
+fn stories_shows() {
+    every_scene("editor_story", Scene::open_stories);
+    every_scene("editor_story_in_use", Scene::open_story_in_use);
+    every_scene("editor_stories", Scene::open_every_story);
+}
+
+#[test]
 fn uml_shows() {
     every_scene("editor_uml", Scene::open_uml);
 }

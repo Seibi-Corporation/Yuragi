@@ -23,7 +23,9 @@ impl Outline {
             let way = around_square(along);
             let place = reach(kind, way) * half;
             let radius = match kind {
-                ShapeKind::Rounded | ShapeKind::Button => YuragiRadius::PANEL * zoom,
+                ShapeKind::Rounded | ShapeKind::Button | ShapeKind::Story => {
+                    YuragiRadius::PANEL * zoom
+                }
                 ShapeKind::Picture => YuragiCanvas::PICTURE_ROUND * zoom,
                 _ => 0.0,
             };
