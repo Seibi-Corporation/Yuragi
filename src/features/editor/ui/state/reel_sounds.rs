@@ -2,8 +2,10 @@
 
 use egui::Context;
 
-use super::super::super::data::models::{Film, FilmPiece, Sound, SoundClip};
-use super::super::super::data::services::{SoundReader, Tone};
+use super::super::super::data::models::{
+    BlockKind, Effect, Film, FilmPiece, Noise, ObjectId, Sound, SoundClip,
+};
+use super::super::super::data::services::{Player, SoundReader, Tone};
 use super::{Change, EditorState};
 use crate::core::errors::Failure;
 use crate::core::theme::YuragiMotion;
@@ -11,8 +13,11 @@ use crate::core::theme::YuragiMotion;
 impl EditorState {
     /// Puts in the timeline the sounds that are ready. Says what went wrong.
     pub fn receive_sounds(&mut self) -> Option<Failure> {
-        for (name, time, sound) in self.room.arrived() {
-            self.add_sound(name, sound, time);
+        for one in self.room.arrived() {
+            match one.block {
+                Some(block) => self.give_noise(block, &one.name, &one.sound),
+                None => self.add_sound(one.name, one.sound, one.time),
+            }
         }
         self.room.take_failure()
     }
@@ -24,6 +29,32 @@ impl EditorState {
         self.reel.is_open = true;
         if let Some(id) = new {
             self.select_piece(Some(FilmPiece::Sound(id)));
+        }
+    }
+
+    /// A piece of a rule plays this sound from now on.
+    fn give_noise(&mut self, block: ObjectId, name: &str, sound: &Sound) {
+        self.change(None, |diagram| {
+            let own = Noise::Own(diagram.keep_noise(name, sound));
+            if let Some(block) = diagram.block_mut(block)
+                && let BlockKind::Do { effect: Effect::Sound { noise, .. }, .. } = &mut block.kind
+            {
+                *noise = own;
+            }
+        });
+        self.room.play(sound, Noise::VOLUME);
+    }
+
+    /// Plays a sound of the app or of the diagram, once.
+    pub fn hear(&mut self, noise: Noise, volume: f32) {
+        match noise {
+            Noise::Ready(kind) => self.room.play_ready(kind, volume),
+            Noise::Own(id) => {
+                let diagram = self.player.as_ref().map_or(&self.diagram, Player::diagram);
+                if let Some(sound) = diagram.noises().get(&id).map(|kept| kept.sound.clone()) {
+                    self.room.play(&sound, volume);
+                }
+            }
         }
     }
 
@@ -94,7 +125,7 @@ impl EditorState {
         } else if self.player.is_some() {
             self.room.rest();
         } else {
-            self.room.hush();
+            self.room.settle();
         }
         if let Some(player) = &self.player {
             self.room.buzz(&Tone::of(player));

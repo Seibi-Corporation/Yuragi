@@ -3,7 +3,7 @@ use std::collections::{BTreeMap, BTreeSet, VecDeque};
 use egui::Rect;
 
 use super::super::models::{
-    Animation, BlockKind, Condition, Diagram, Effect, Event, ObjectId, Shape, ShapeKind,
+    Animation, BlockKind, Condition, Diagram, Effect, Event, Noise, ObjectId, Shape, ShapeKind,
 };
 use super::circuit::Circuit;
 use super::script_run::{Run, Step};
@@ -22,7 +22,7 @@ const MOST_STEPS: u32 = 2000;
 #[derive(Debug, Clone, PartialEq)]
 pub struct Player {
     pub(super) diagram: Diagram,
-    runs: Vec<Run>,
+    pub(super) runs: Vec<Run>,
     pub(super) now: f64,
     /// The clock of the app the last time it was looked at.
     last: Option<f64>,
@@ -34,12 +34,18 @@ pub struct Player {
     /// The movements that began and nobody has shown yet.
     pub(super) cues: Vec<Cue>,
     pub(super) circuit: Option<Circuit>,
+    /// The ones that are dragged, and when they last answered to it.
+    pub(super) dragged: BTreeMap<ObjectId, f64>,
 }
 
 /// A movement that begins now.
 #[derive(Debug, Clone, PartialEq)]
 pub enum Cue {
     Animate(ObjectId, Animation),
+    Sound {
+        noise: Noise,
+        volume: f32,
+    },
     /// It was seen here, and it already is in its new place.
     Move {
         id: ObjectId,
@@ -72,6 +78,7 @@ impl Player {
             hidden: BTreeSet::new(),
             cues: Vec::new(),
             circuit: Circuit::of(diagram),
+            dragged: BTreeMap::new(),
         };
         for shape in diagram.shapes() {
             player.cues.extend(shape.entrance.map(|entrance| Cue::Animate(shape.id, entrance)));
@@ -114,6 +121,7 @@ impl Player {
         let is_pressed = shape.chip.is_some_and(|chip| chip.kind.is_pressed());
         is_control
             || is_pressed
+            || self.is_movable(shape.id)
             || self.diagram.scripts_of(shape.id).any(|script| script.when == Event::Pressed)
     }
 

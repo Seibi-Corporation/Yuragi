@@ -16,7 +16,55 @@ pub struct Carried {
     is_held: bool,
 }
 
+/// What is dragged, that can show something on its way.
+#[derive(Debug, Default)]
+pub struct Dragged {
+    ids: BTreeSet<ObjectId>,
+    /// It moved since the last frame.
+    has_moved: bool,
+}
+
 impl Stage {
+    /// These ones went after the pointer.
+    pub fn drag(&mut self, ids: impl IntoIterator<Item = ObjectId>) {
+        let ids = ids.into_iter().collect();
+        self.dragged = Dragged { ids, has_moved: true };
+    }
+
+    /// The person let go of what was dragged.
+    pub fn land(&mut self) {
+        let ids = std::mem::take(&mut self.dragged).ids;
+        if !ids.is_empty() {
+            self.heard.extend(self.habits.gestures.land.noise);
+        }
+        let habits = std::mem::take(&mut self.habits);
+        if let Some((animation, own)) = habits.land() {
+            for id in ids {
+                self.animate(id, animation, own);
+            }
+        }
+        self.habits = habits;
+    }
+
+    /// The movement of the way begins again when it ends, while it goes on.
+    pub(super) fn show_the_way(&mut self) {
+        if !std::mem::take(&mut self.dragged.has_moved) {
+            return;
+        }
+        let habits = std::mem::take(&mut self.habits);
+        if let Some((animation, own)) = habits.carry() {
+            let ids = self.dragged.ids.iter().copied();
+            let ids: Vec<_> = ids.filter(|id| !self.acts.contains_key(id)).collect();
+            if !ids.is_empty() {
+                self.heard.extend(habits.gestures.carry.noise);
+            }
+            for id in ids {
+                self.animate(id, animation, own);
+            }
+        }
+        self.habits = habits;
+    }
+
     pub fn carry(&mut self, ids: impl IntoIterator<Item = ObjectId>) {
         if !self.habits.gestures.is_soft {
             return;

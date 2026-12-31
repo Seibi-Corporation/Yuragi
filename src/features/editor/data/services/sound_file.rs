@@ -1,16 +1,34 @@
+use std::collections::BTreeMap;
+
 use base64::Engine as _;
 use base64::prelude::BASE64_STANDARD;
 use serde::{Deserialize, Serialize};
 
-use super::super::models::{Film, Sound, SoundClip};
+use super::super::models::{Diagram, KeptNoise, NoiseId, Sound, SoundClip};
 use super::SoundReader;
 
-/// The sounds of a timeline as they are written in a file.
+/// The sounds of a diagram as they are written in a file.
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 pub struct SoundsFile {
     clips: Vec<ClipEntry>,
     /// Each sound once, in base 64.
     sounds: Vec<String>,
+    /// The ones that the rules use.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    noises: Vec<NoiseEntry>,
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+struct NoiseEntry {
+    id: NoiseId,
+    name: String,
+    sound: usize,
+}
+
+/// What a file has to be heard.
+pub struct Heard {
+    pub clips: Vec<SoundClip>,
+    pub noises: BTreeMap<NoiseId, KeptNoise>,
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
@@ -34,14 +52,22 @@ struct ClipEntry {
 
 impl SoundsFile {
     #[must_use]
-    pub fn from_film(film: &Film) -> Option<Self> {
+    pub fn from_diagram(diagram: &Diagram) -> Option<Self> {
         let mut sounds: Vec<&Sound> = Vec::new();
-        let clips = film.sounds.iter().map(|clip| {
-            let place = sounds.iter().position(|one| **one == clip.sound);
-            let sound = place.unwrap_or_else(|| {
-                sounds.push(&clip.sound);
+        let mut place = |sound| {
+            sounds.iter().position(|one| *one == sound).unwrap_or_else(|| {
+                sounds.push(sound);
                 sounds.len() - 1
-            });
+            })
+        };
+        let noises = diagram.noises().iter().map(|(id, kept)| NoiseEntry {
+            id: *id,
+            name: kept.name.clone(),
+            sound: place(&kept.sound),
+        });
+        let noises: Vec<_> = noises.collect();
+        let clips = diagram.film().sounds.iter().map(|clip| {
+            let sound = place(&clip.sound);
             ClipEntry {
                 id: clip.id,
                 name: clip.name.clone(),
@@ -57,13 +83,13 @@ impl SoundsFile {
         });
         let clips: Vec<_> = clips.collect();
         let sounds = sounds.iter().map(|one| BASE64_STANDARD.encode(one.bytes())).collect();
-        (!clips.is_empty()).then_some(Self { clips, sounds })
+        (!(clips.is_empty() && noises.is_empty())).then_some(Self { clips, sounds, noises })
     }
 
     /// Nothing when one of them is damaged. Each is read apart, because a long
     /// song takes its time.
     #[must_use]
-    pub fn into_clips(self) -> Option<Vec<SoundClip>> {
+    pub fn read(self) -> Option<Heard> {
         let read = |text: String| {
             let bytes = BASE64_STANDARD.decode(text).ok()?;
             SoundReader::read(bytes).ok()
@@ -88,6 +114,11 @@ impl SoundsFile {
                 is_muted: clip.muted,
             })
         });
-        clips.collect()
+        let clips = clips.collect::<Option<Vec<_>>>()?;
+        let noises = self.noises.into_iter().map(|one| {
+            let sound = sounds.get(one.sound)?.clone();
+            Some((one.id, KeptNoise { name: one.name, sound }))
+        });
+        Some(Heard { clips, noises: noises.collect::<Option<_>>()? })
     }
 }

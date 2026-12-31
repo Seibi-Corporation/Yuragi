@@ -97,6 +97,15 @@ impl YuragiMotion {
     pub const MARKED: [f32; 2] = [0.4, 0.82];
     /// How late the second ring comes.
     pub const SECOND_RING: f32 = 0.25;
+    /// How fast the movements of the gestures can go, how long a new one is, and
+    /// how long a connector takes to draw itself.
+    pub const GESTURE_PACES: [f32; 4] = [0.25, 0.5, 1.0, 2.0];
+    pub const GESTURE_SECONDS: f32 = 0.8;
+    pub const LINE_DRAWN: f32 = 0.45;
+    /// The least time between two answers of something that is dragged.
+    pub const DRAG_AGAIN: f64 = 0.2;
+    /// How long the movement of a small picture takes.
+    pub const PICTURED: f32 = 1.4;
     /// The smallest step of time in a line of points.
     pub const POINT_STEP: f32 = 0.01;
 

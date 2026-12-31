@@ -1,10 +1,11 @@
-use egui::Ui;
+use egui::{Rect, Ui};
 
 use super::super::super::data::models::{
-    Animation, Diagram, OwnAnimation, Recipe, SavedCurve, Shape,
+    Animation, Diagram, Noise, OwnAnimation, Recipe, SavedCurve, Shape,
 };
 use super::super::state::{CurveTarget, EditorState, LibraryState};
 use super::editor_names::{preset_curves, recipe_name};
+use super::move_picture::MovePicture;
 use super::widget_fields::WidgetFields;
 use crate::core::l10n::YuragiTexts;
 use crate::core::motion::YuragiCurve;
@@ -33,7 +34,13 @@ impl AnimationFields {
         );
         let mut entrance = shape.entrance;
         let chosen = entrance.map(|entrance| MoveChoice::Recipe(entrance.recipe));
-        let select = YuragiSelect::new(texts.editor_entrance, &choices);
+        let (diagram, kept) = (state.diagram().clone(), library.animations());
+        let picture = |ui: &Ui, place: Rect, one: Option<MoveChoice>| {
+            if let Some(one) = one {
+                MovePicture::choice(ui, place, one, &diagram, kept);
+            }
+        };
+        let select = YuragiSelect::new(texts.editor_entrance, &choices).pictures(&picture);
         let target = CurveTarget::Entrance(shape.id);
         match select.show(ui, chosen) {
             Some(Some(MoveChoice::Library(index))) => {
@@ -122,6 +129,10 @@ pub enum AnimationAsk {
     Curve(YuragiCurve),
     Steps,
     Use(usize),
+    /// To play a sound once.
+    Hear(Noise, f32),
+    /// To choose a file with a sound.
+    Bring,
 }
 
 /// Every movement there is: the ones of the person first.

@@ -14,23 +14,33 @@ use crate::core::widgets::interaction::{YuragiFade, YuragiFocusRing};
 use crate::core::widgets::menus::YuragiMenu;
 use crate::core::widgets::text::YuragiText;
 
+/// Draws an option in its place, at the left of its words.
+pub type YuragiPicture<'a, T> = &'a dyn Fn(&Ui, Rect, T);
+
 /// One option of a long list, which opens under its field.
 #[must_use]
 pub struct YuragiSelect<'a, T> {
     label: &'a str,
     choices: &'a [YuragiChoice<'a, T>],
     is_inline: bool,
+    picture: Option<YuragiPicture<'a, T>>,
 }
 
 impl<'a, T: Copy + PartialEq> YuragiSelect<'a, T> {
     pub const fn new(label: &'a str, choices: &'a [YuragiChoice<'a, T>]) -> Self {
-        Self { label, choices, is_inline: false }
+        Self { label, choices, is_inline: false, picture: None }
     }
 
     /// Inside a sentence: only as wide as its words, and its name is heard but
     /// not seen.
     pub const fn inline(mut self) -> Self {
         self.is_inline = true;
+        self
+    }
+
+    /// Each option of the open list also has a picture.
+    pub const fn pictures(mut self, picture: YuragiPicture<'a, T>) -> Self {
+        self.picture = Some(picture);
         self
     }
 
@@ -54,7 +64,7 @@ impl<'a, T: Copy + PartialEq> YuragiSelect<'a, T> {
                 info
             });
             YuragiMenu::show_wide(&field, YuragiSizes::SELECT_MENU, |ui| {
-                picked = options(ui, &field, self.choices, chosen);
+                picked = options(ui, &field, self.choices, chosen, self.picture);
             });
         };
         // In a sentence it goes on in the same line.
@@ -73,13 +83,18 @@ fn options<T: Copy + PartialEq>(
     button: &Response,
     choices: &[YuragiChoice<'_, T>],
     chosen: T,
+    picture: Option<YuragiPicture<'_, T>>,
 ) -> Option<T> {
     let mut picked = None;
     ui.spacing_mut().item_spacing.y = YuragiSpacing::GAP_8;
     for choice in choices {
         let is_chosen = choice.value == chosen;
         let mark = is_chosen.then_some(YuragiIcons::CHECK);
-        let option = row(ui, choice.label, mark, Look::Option);
+        let look = if picture.is_some() { Look::Pictured } else { Look::Option };
+        let option = row(ui, choice.label, mark, look);
+        if let Some(picture) = picture.filter(|_| ui.is_rect_visible(option.rect)) {
+            picture(ui, picture_place(option.rect), choice.value);
+        }
         option
             .widget_info(|| WidgetInfo::selected(Role::RadioButton, true, is_chosen, choice.label));
         if option.clicked() {
@@ -108,7 +123,7 @@ impl<'a, T: Copy + PartialEq> YuragiIconSelect<'a, T> {
         let button = YuragiIconButton::new(self.icon, self.label).outlined().show(ui);
         let mut picked = None;
         YuragiMenu::show_wide(&button, YuragiSizes::SELECT_MENU, |ui| {
-            picked = options(ui, &button, self.choices, chosen);
+            picked = options(ui, &button, self.choices, chosen, None);
         });
         picked
     }
@@ -119,6 +134,14 @@ enum Look {
     Field,
     Inline,
     Option,
+    /// The same, with room for a picture.
+    Pictured,
+}
+
+fn picture_place(row: Rect) -> Rect {
+    let size = YuragiSizes::OPTION_PICTURE.into();
+    let corner = row.left_center() + vec2(YuragiSpacing::GAP_8, 0.0);
+    Align2::LEFT_CENTER.anchor_size(corner, size)
 }
 
 /// Words on the left, cut when they do not fit, and an icon on the right.
@@ -131,21 +154,29 @@ fn row(ui: &mut Ui, words: &str, icon: Option<YuragiIcon>, look: Look) -> Respon
         let own = ui.painter().layout_job(job.clone()).size().x.ceil() + sides;
         vec2(own.min(ui.max_rect().width()), YuragiSizes::CONTROL_SMALL)
     } else {
-        vec2(ui.available_width(), YuragiSizes::CONTROL)
+        let height = if look == Look::Pictured {
+            YuragiSizes::OPTION_PICTURE[1] + YuragiSpacing::GAP_8
+        } else {
+            YuragiSizes::CONTROL
+        };
+        vec2(ui.available_width(), height)
     };
     let (rect, response) = ui.allocate_exact_size(size, Sense::click());
-    let rest = if look != Look::Option { colors.surface } else { Color32::TRANSPARENT };
+    let is_field = !matches!(look, Look::Option | Look::Pictured);
+    let rest = if is_field { colors.surface } else { Color32::TRANSPARENT };
     let fill = YuragiFade::color(&response, rest, colors.hover, colors.pressed);
-    let is_field = look != Look::Option;
     let border =
         if is_field { Stroke::new(YuragiBorders::THIN, colors.border) } else { Stroke::NONE };
     ui.painter().rect(rect, YuragiRadius::CONTROL, fill, border, StrokeKind::Inside);
 
-    let inner = rect.shrink2(vec2(YuragiSpacing::GAP_8, 0.0));
+    let mut inner = rect.shrink2(vec2(YuragiSpacing::GAP_8, 0.0));
     let square = vec2(YuragiSizes::ICON, YuragiSizes::ICON);
     let place: Rect = Align2::RIGHT_CENTER.anchor_size(inner.right_center(), square);
     if let Some(icon) = icon {
         YuragiIconView::paint(ui.painter(), icon, place, colors.text);
+    }
+    if look == Look::Pictured {
+        inner.min.x = picture_place(rect).right() + YuragiSpacing::GAP_12;
     }
     job.wrap = TextWrapping::truncate_at_width(place.left() - inner.left());
     let galley = ui.painter().layout_job(job);

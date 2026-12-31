@@ -117,7 +117,10 @@ impl EditorState {
     pub fn drag_to(&mut self, pointer: Pos2, free: bool, even: bool) {
         match self.gesture.clone() {
             Some(Gesture::Move { start, frames }) => {
-                self.move_frames(pointer - start, &frames, free)
+                self.move_frames(pointer - start, &frames, free);
+                if pointer != start {
+                    self.stage.drag(frames.iter().map(|(id, _)| *id));
+                }
             }
             Some(Gesture::Resize { id, grip, start, frame }) => {
                 // A photo keeps its proportion unless it is asked not to.
@@ -174,6 +177,7 @@ impl EditorState {
     /// The drag ended here. `target` is the shape under the pointer.
     pub fn finish_gesture(&mut self, pointer: Pos2, target: Option<ObjectId>) {
         let gesture = self.gesture.take();
+        self.stage.land();
         self.guides.clear();
         // Before the step is kept: where it lands is part of it.
         if let Some(Gesture::Stretch { frames, .. }) = &gesture {

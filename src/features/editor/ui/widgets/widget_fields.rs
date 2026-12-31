@@ -4,6 +4,7 @@ use super::super::super::data::models::{Animation, Recipe, Shape, StateTag};
 use super::super::state::{EditorState, LibraryState, Order};
 use super::animation_fields::{AnimationFields, curve_choices};
 use super::editor_names::{recipe_name, short_name, state_names, swatch_name};
+use super::move_picture::MovePicture;
 use crate::core::l10n::YuragiTexts;
 use crate::core::theme::{
     YuragiColors, YuragiIcons, YuragiMotion, YuragiSpacing, YuragiSwatch, YuragiTypography,
@@ -117,7 +118,8 @@ impl WidgetFields {
         let mut parade = state.parade;
         let recipes =
             Recipe::ALL.map(|value| YuragiChoice { value, label: recipe_name(value, texts) });
-        let select = YuragiSelect::new(texts.editor_entrance, &recipes);
+        let select =
+            YuragiSelect::new(texts.editor_entrance, &recipes).pictures(&MovePicture::recipe);
         if let Some(recipe) = select.show(ui, parade.animation.recipe) {
             parade.animation.recipe = recipe;
         }

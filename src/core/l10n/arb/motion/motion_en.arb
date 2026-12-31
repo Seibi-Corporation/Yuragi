@@ -879,5 +879,129 @@
   "motionRaysMove": "rays",
   "@motionRaysMove": {
     "description": "Name of a movement. In the code of the timeline it is written the same."
+  },
+  "motionWhileDragged": "While it is dragged",
+  "@motionWhileDragged": {
+    "description": "Name of the list with the movement that plays while something is dragged."
+  },
+  "motionLanded": "When it is let go",
+  "@motionLanded": {
+    "description": "Name of the list with the movement that plays when something is let go."
+  },
+  "motionLines": "New connectors",
+  "@motionLines": {
+    "description": "How a new connector comes in."
+  },
+  "motionLinesDrawn": "draw themselves",
+  "@motionLinesDrawn": {
+    "description": "The line goes from one shape to the other."
+  },
+  "motionLinesAtOnce": "are just there",
+  "@motionLinesAtOnce": {
+    "description": "The line is there at once."
+  },
+  "motionPace": "Speed of all of these",
+  "@motionPace": {
+    "description": "How fast the movements of the gestures go."
+  },
+  "motionPaceSlowest": "very slow",
+  "@motionPaceSlowest": {
+    "description": "A speed."
+  },
+  "motionPaceSlow": "slow",
+  "@motionPaceSlow": {
+    "description": "A speed."
+  },
+  "motionPaceNormal": "normal",
+  "@motionPaceNormal": {
+    "description": "A speed."
+  },
+  "motionPaceFast": "fast",
+  "@motionPaceFast": {
+    "description": "A speed."
+  },
+  "motionClickNoise": "click",
+  "@motionClickNoise": {
+    "description": "Name of a sound that comes with the app."
+  },
+  "motionClackNoise": "lever",
+  "@motionClackNoise": {
+    "description": "Name of a sound that comes with the app."
+  },
+  "motionTickNoise": "tick",
+  "@motionTickNoise": {
+    "description": "Name of a sound that comes with the app."
+  },
+  "motionPopNoise": "pop",
+  "@motionPopNoise": {
+    "description": "Name of a sound that comes with the app."
+  },
+  "motionDingNoise": "bell",
+  "@motionDingNoise": {
+    "description": "Name of a sound that comes with the app."
+  },
+  "motionWhooshNoise": "whoosh",
+  "@motionWhooshNoise": {
+    "description": "Name of a sound that comes with the app."
+  },
+  "motionDropNoise": "drop",
+  "@motionDropNoise": {
+    "description": "Name of a sound that comes with the app."
+  },
+  "motionBoomNoise": "explosion",
+  "@motionBoomNoise": {
+    "description": "Name of a sound that comes with the app."
+  },
+  "motionZapNoise": "spark",
+  "@motionZapNoise": {
+    "description": "Name of a sound that comes with the app."
+  },
+  "motionSlideNoise": "slide up",
+  "@motionSlideNoise": {
+    "description": "Name of a sound that comes with the app."
+  },
+  "motionMagicNoise": "magic",
+  "@motionMagicNoise": {
+    "description": "Name of a sound that comes with the app."
+  },
+  "motionSuccessNoise": "success",
+  "@motionSuccessNoise": {
+    "description": "Name of a sound that comes with the app."
+  },
+  "motionWrongNoise": "mistake",
+  "@motionWrongNoise": {
+    "description": "Name of a sound that comes with the app."
+  },
+  "motionTypingNoise": "key",
+  "@motionTypingNoise": {
+    "description": "Name of a sound that comes with the app."
+  },
+  "motionSteamNoise": "steam",
+  "@motionSteamNoise": {
+    "description": "Name of a sound that comes with the app."
+  },
+  "motionMotorNoise": "motor",
+  "@motionMotorNoise": {
+    "description": "Name of a sound that comes with the app."
+  },
+  "motionNoNoise": "no sound",
+  "@motionNoNoise": {
+    "description": "Nothing is heard."
+  },
+  "motionNoiseFile": "a file of mine…",
+  "@motionNoiseFile": {
+    "description": "Opens the window of files to bring a sound."
+  },
+  "motionNoiseHear": "Hear it",
+  "@motionNoiseHear": {
+    "description": "Plays the sound once."
+  },
+  "motionNoiseList": "Sound",
+  "@motionNoiseList": {
+    "description": "Name of the list of sounds."
+  },
+  "motionUseMove": "use",
+  "@motionUseMove": {
+    "description": "A piece of the timeline: at that moment the object does what it does when it is pressed. In the code of the timeline it is written the same."
   }
 }

@@ -41,5 +41,8 @@
   "blocksMorph": "transformar",
   "blocksAdd": "Agregar «{piece}»",
   "blocksInto": "en",
-  "blocksGoTo": "cambiar de estado"
+  "blocksGoTo": "cambiar de estado",
+  "blocksSound": "suena",
+  "blocksSounds": "Sonido",
+  "blocksVolume": "volumen"
 }

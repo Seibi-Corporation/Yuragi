@@ -1,7 +1,8 @@
 use std::time::Duration;
 
 use egui::{
-    CursorIcon, EventFilter, Key, Modifiers, Rect, Response, Role, Sense, Ui, UiBuilder, WidgetInfo,
+    CursorIcon, EventFilter, Key, Modifiers, Rect, Response, Role, Sense, Ui, UiBuilder, Vec2,
+    WidgetInfo,
 };
 
 use super::super::super::data::models::{ChipKind, Diagram, ObjectId, Shape, ShapeKind};
@@ -33,6 +34,8 @@ pub enum Used {
     /// The keys of a device that are down now, one in each bit.
     Keys(ObjectId, u64),
     Typed(ObjectId, Vec<u8>),
+    /// It was taken this far, and if the person let go of it.
+    Dragged(ObjectId, Vec2, bool),
     /// The keyboard went to a part, that can be out of view.
     Reached(Rect),
 }
@@ -66,6 +69,14 @@ impl PlayCanvas {
                 Some(Used::Slid(id, level)) => player.slide(id, level),
                 Some(Used::Held(id, is_down)) => player.hold(id, is_down),
                 Some(Used::Keys(id, keys)) => player.set_keys(id, keys),
+                Some(Used::Dragged(id, by, is_over)) => {
+                    if by != Vec2::ZERO {
+                        player.drag(id, by);
+                    }
+                    if is_over {
+                        player.drop_it(id);
+                    }
+                }
                 Some(Used::Typed(id, letters)) => player.type_in(id, &letters),
                 Some(Used::Reached(_)) | None => {}
             }
@@ -105,7 +116,12 @@ fn draw(
             focused = focused.or(key);
         }
         if player.is_usable(shape) {
-            let response = part(ui, texts, shape, camera.rect_to_screen(stage.frame(shape)));
+            let is_movable = player.is_movable(shape.id);
+            let frame = camera.rect_to_screen(stage.frame(shape));
+            let response = part(ui, texts, shape, frame, is_movable);
+            if is_movable {
+                used = used.or(drag(ui, &response, shape, camera));
+            }
             used = used.or(hold(ui, &response, shape, player));
             used = used.or(answer(ui, &response, shape, camera));
             if response.has_focus() {
@@ -161,9 +177,9 @@ fn connectors(
     forks.paint(ui.painter(), camera);
 }
 
-fn part(ui: &Ui, texts: &YuragiTexts, shape: &Shape, frame: Rect) -> Response {
+fn part(ui: &Ui, texts: &YuragiTexts, shape: &Shape, frame: Rect, is_movable: bool) -> Response {
     let is_slider = shape.kind == ShapeKind::Slider;
-    let sense = if is_slider { Sense::click_and_drag() } else { Sense::click() };
+    let sense = if is_slider || is_movable { Sense::click_and_drag() } else { Sense::click() };
     // Apart from the one of the editor, whose answers are others.
     let id = object_id(shape.id).with("play");
     let response = ui.interact(frame, id, sense);
@@ -177,6 +193,34 @@ fn part(ui: &Ui, texts: &YuragiTexts, shape: &Shape, frame: Rect) -> Response {
         ui.set_cursor_icon(CursorIcon::PointingHand);
     }
     response
+}
+
+/// It goes with the pointer, or with the arrows when it has the keyboard.
+fn drag(ui: &Ui, response: &Response, shape: &Shape, camera: &Camera) -> Option<Used> {
+    if response.dragged() {
+        let by = response.drag_delta() / camera.zoom();
+        return (by != Vec2::ZERO).then_some(Used::Dragged(shape.id, by, false));
+    }
+    if response.drag_stopped() {
+        return Some(Used::Dragged(shape.id, Vec2::ZERO, true));
+    }
+    if !response.has_focus() || shape.kind == ShapeKind::Slider {
+        return None;
+    }
+    let filter =
+        EventFilter { horizontal_arrows: true, vertical_arrows: true, ..Default::default() };
+    ui.memory_mut(|memory| memory.set_focus_lock_filter(response.id, filter));
+    let keys = [
+        (Key::ArrowUp, Vec2::UP),
+        (Key::ArrowDown, Vec2::DOWN),
+        (Key::ArrowLeft, Vec2::LEFT),
+        (Key::ArrowRight, Vec2::RIGHT),
+    ];
+    let by = keys.into_iter().fold(Vec2::ZERO, |by, (key, way)| {
+        let times = ui.input_mut(|input| input.count_and_consume_key(Modifiers::NONE, key));
+        by + way * times as f32 * YuragiCanvas::SNAP * 2.0
+    });
+    (by != Vec2::ZERO).then_some(Used::Dragged(shape.id, by, true))
 }
 
 /// A button that is on only while it is held, with the pointer or the keyboard.

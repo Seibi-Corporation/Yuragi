@@ -2,7 +2,7 @@ use egui::text::{LayoutJob, TextWrapping};
 use egui::{PointerButton, Ui, vec2};
 
 use super::super::super::data::models::{
-    Animation, BlockKind, Check, Condition, Effect, ObjectId, Recipe,
+    Animation, BlockKind, Check, Condition, Effect, Noise, ObjectId, ReadyNoise, Recipe,
 };
 use super::super::state::Piece;
 use super::block_names::{
@@ -87,7 +87,7 @@ fn group(
 }
 
 /// The pieces that make sense for this diagram, each one ready to work.
-fn groups<'a>(lists: &BlockLists<'a>, source: ObjectId) -> [(&'a str, Vec<BlockKind>); 4] {
+fn groups<'a>(lists: &BlockLists<'a>, source: ObjectId) -> [(&'a str, Vec<BlockKind>); 5] {
     let texts = lists.texts;
     let parts = lists.objects.iter().filter(|object| object.is_part);
     let part = parts.map(|object| object.id).max_by_key(|id| u8::from(*id != source));
@@ -100,6 +100,7 @@ fn groups<'a>(lists: &BlockLists<'a>, source: ObjectId) -> [(&'a str, Vec<BlockK
     };
     let look = [Effect::Paint(YuragiSwatch::Amber), Effect::Show, Effect::Hide];
     let animate = Effect::Animate(Animation::new(Recipe::Pulse, seconds));
+    let sound = Effect::Sound { noise: Noise::Ready(ReadyNoise::Pop), volume: Noise::VOLUME };
     let curve = YuragiCurve::EASE_IN_OUT;
     let other = lists.objects.iter().map(|object| object.id).find(|id| *id != source);
     let morph = other.map(|into| BlockKind::Do {
@@ -130,6 +131,7 @@ fn groups<'a>(lists: &BlockLists<'a>, source: ObjectId) -> [(&'a str, Vec<BlockK
     ];
     [
         (texts.blocks_motion, motion.into_iter().chain(state).chain(morph).collect()),
+        (texts.blocks_sounds, vec![BlockKind::Do { target: source, effect: sound }]),
         (texts.blocks_look, look.map(|effect| BlockKind::Do { target: source, effect }).to_vec()),
         (texts.blocks_parts, part.map(on_part).unwrap_or_default()),
         (texts.blocks_control, control.into_iter().chain(choices).collect()),

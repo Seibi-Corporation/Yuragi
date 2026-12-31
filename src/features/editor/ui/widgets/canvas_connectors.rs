@@ -24,12 +24,15 @@ pub fn show(ui: &Ui, texts: &YuragiTexts, state: &mut EditorState) -> Option<Res
     let in_view = InView::of(ui, &state.camera);
     let connectors = in_view.pick(diagram.connectors(), |one| one.id, place);
     let mut forks = ForkPainter::default();
-    let lanes = Lanes::of(state.diagram(), |shape| state.stage.seen(shape));
+    let lanes = Lanes::of(state.scene(), |shape| state.stage.seen(shape));
     for one in connectors {
-        let ends = (state.diagram().shape(one.from), state.diagram().shape(one.to));
+        let ends = (state.scene().shape(one.from), state.scene().shape(one.to));
         let (Some(from), Some(to)) = ends else { continue };
         let route = lanes.route(&one, (from, state.stage.seen(from)), (to, state.stage.seen(to)));
         let Some(middle) = ConnectorRoute::middle(&route) else { continue };
+        if state.is_away(one.from) || state.is_away(one.to) {
+            continue;
+        }
 
         // Each stretch answers to the pointer; the middle, also to the keyboard.
         let id = object_id(one.id);
@@ -68,8 +71,12 @@ pub fn show(ui: &Ui, texts: &YuragiTexts, state: &mut EditorState) -> Option<Res
         // A line is seen as much as its two ends.
         let presence = state.stage.presence(one.from).min(state.stage.presence(one.to));
         let color = color.gamma_multiply(presence);
-        ConnectorPainter { painter: ui.painter(), camera: &state.camera, color }.show(&one, &route);
-        forks.add(&one, &route, color);
+        let painter = ConnectorPainter { painter: ui.painter(), camera: &state.camera, color };
+        let drawn = state.stage.drawn(one.id);
+        painter.show_drawn(&one, &route, drawn);
+        if drawn >= 1.0 {
+            forks.add(&one, &route, color);
+        }
         if response.has_focus() {
             focused = Some(response);
         }

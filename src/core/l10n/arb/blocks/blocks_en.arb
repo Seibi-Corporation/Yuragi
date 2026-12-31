@@ -186,5 +186,17 @@
   "blocksGoTo": "go to state of",
   "@blocksGoTo": {
     "description": "A piece: a widget goes to another of its states"
+  },
+  "blocksSound": "play",
+  "@blocksSound": {
+    "description": "A piece that plays a sound. After it comes the name of the sound."
+  },
+  "blocksSounds": "Sound",
+  "@blocksSounds": {
+    "description": "Name of the group of pieces that are heard."
+  },
+  "blocksVolume": "volume",
+  "@blocksVolume": {
+    "description": "How loud a sound is, in parts of a hundred."
   }
 }

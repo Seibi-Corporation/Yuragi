@@ -1,6 +1,6 @@
 use egui::{Align, Frame, LayerId, Layout, Order, Rect, ScrollArea, Ui, UiBuilder, vec2};
 
-use super::super::super::data::models::{ObjectId, Script, Slot};
+use super::super::super::data::models::{Noise, ObjectId, ReadyNoise, Script, Slot};
 use super::super::state::{CurveTarget, Dragged, EditorState, LibraryState, Piece};
 use super::animation_fields::{AnimationAsk, move_choices};
 use super::block_names::{BlockLists, BlockObject, EVENT_SWATCH, block_swatch, event_name};
@@ -10,7 +10,7 @@ use super::block_shape::BlockShape;
 use super::editor_names::{short_name, state_names};
 use crate::core::l10n::YuragiTexts;
 use crate::core::theme::{YuragiColors, YuragiIcons, YuragiSizes, YuragiSpacing, YuragiTypography};
-use crate::core::widgets::{YuragiIconButton, YuragiText};
+use crate::core::widgets::{YuragiChoice, YuragiIconButton, YuragiText};
 
 /// The table where the pieces are put together. It takes the place of the
 /// panel of the selection.
@@ -41,7 +41,13 @@ impl BlocksPanel {
             .collect();
         let moves = move_choices(texts, &diagram, library.animations());
         let curves = library.curves();
-        let lists = BlockLists { texts, objects: &objects, curves, moves: &moves };
+        let ready = ReadyNoise::ALL
+            .map(|kind| YuragiChoice { value: Noise::Ready(kind), label: kind.name(texts) });
+        let own = diagram.noises().iter();
+        let own =
+            own.map(|(id, one)| YuragiChoice { value: Noise::Own(*id), label: one.name.as_str() });
+        let noises: Vec<_> = own.chain(ready).collect();
+        let lists = BlockLists { texts, objects: &objects, curves, moves: &moves, noises: &noises };
         let scripts: Vec<_> = diagram.scripts_of(source).collect();
 
         ui.horizontal_top(|ui| {
@@ -224,6 +230,8 @@ fn answer(state: &mut EditorState, library: &LibraryState, texts: &YuragiTexts, 
             match asked {
                 AnimationAsk::Curve(curve) => state.edit_curve(target, curve),
                 AnimationAsk::Steps => state.edit_animation(Some(target), texts),
+                AnimationAsk::Hear(noise, volume) => state.hear(noise, volume),
+                AnimationAsk::Bring => state.room.want_for(id),
                 AnimationAsk::Use(index) => {
                     if let Some(own) = library.animations().get(index) {
                         state.use_animation(target, own, None);

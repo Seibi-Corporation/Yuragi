@@ -39,6 +39,19 @@ impl ConnectorPainter<'_> {
         self.words(one, route);
     }
 
+    /// The same while it draws itself, from 0 to 1.
+    pub fn show_drawn(&self, one: &Connector, route: &[Pos2], done: f32) {
+        if done >= 1.0 {
+            self.show(one, route);
+            return;
+        }
+        let long: f32 = route.windows(2).map(|pair| pair[0].distance(pair[1])).sum();
+        let backwards: Vec<_> = route.iter().rev().copied().collect();
+        let mut path = LinePath::cut(&backwards, long * (1.0 - done));
+        path.reverse();
+        self.line(&path, one.tips(), one.look.line, 1.0);
+    }
+
     fn line(&self, route: &[Pos2], tips: [Tip; 2], style: LineStyle, thick: f32) {
         let zoom = self.camera.zoom();
         let thick = if style == LineStyle::Thick { YuragiCanvas::LINE_THICK } else { thick };

@@ -4,11 +4,11 @@ use std::sync::Arc;
 use egui::{Context, Rect, vec2};
 
 use super::super::super::data::models::{
-    Animation, Diagram, ObjectId, OwnAnimation, Pose, Shape, Tint,
+    Animation, Diagram, ObjectId, OwnAnimation, Pose, ReadyNoise, Shape, Tint,
 };
 use super::super::super::data::services::Cue;
 use super::act::{Act, Travel};
-use super::carrying::Carried;
+use super::carrying::{Carried, Dragged};
 use super::habits::{Habits, Leave};
 use crate::core::motion::{Glide, SoftBody, YuragiCurve};
 use crate::core::theme::YuragiMotion;
@@ -34,19 +34,24 @@ pub enum Moment<'a> {
 /// they end, so to skip them all changes nothing.
 #[derive(Debug, Default)]
 pub struct Stage {
-    acts: BTreeMap<ObjectId, (Act, Option<f64>)>,
+    pub(super) acts: BTreeMap<ObjectId, (Act, Option<f64>)>,
     /// What is left of the pose that an animation interrupted.
     left: BTreeMap<ObjectId, Glide<6>>,
     /// The frames that are on their way to their place.
     slides: BTreeMap<ObjectId, Glide<4>>,
     /// The ones that a script moves, with their own time.
     travels: BTreeMap<ObjectId, (Travel, Option<f64>)>,
-    leaving: Vec<(Arc<Shape>, Leave, Option<f64>)>,
+    pub(super) leaving: Vec<(Arc<Shape>, Leave, Option<f64>)>,
     pub habits: Habits,
     /// The person asked for less movement.
-    is_still: bool,
-    now: f64,
+    pub(super) is_still: bool,
+    pub(super) now: f64,
     pub(super) carried: Option<Carried>,
+    pub(super) dragged: Dragged,
+    /// What the gestures of this moment make heard.
+    pub(super) heard: Vec<ReadyNoise>,
+    /// The new connectors that are being drawn.
+    pub(super) lines: BTreeMap<ObjectId, (f32, Option<f64>)>,
     /// How the timeline says that each object is at the moment that is seen.
     pub(super) film: Option<BTreeMap<ObjectId, Pose>>,
     /// The colors that it changes.
@@ -71,6 +76,7 @@ impl Stage {
             !glide.has_arrived()
         });
         self.bend(ctx);
+        self.show_the_way();
         let now = self.now;
         for (_, started) in self.acts.values_mut() {
             started.get_or_insert(now);
@@ -79,12 +85,16 @@ impl Stage {
         self.travels.retain(|_, (travel, started)| {
             now - *started.get_or_insert(now) < f64::from(travel.seconds)
         });
+        self.lines.retain(|_, (seconds, started)| {
+            now - *started.get_or_insert(now) < f64::from(*seconds)
+        });
         self.leaving.retain_mut(|(_, leave, started)| {
             now - *started.get_or_insert(now) < f64::from(leave.seconds())
         });
         if !(self.acts.is_empty()
             && self.slides.is_empty()
             && self.leaving.is_empty()
+            && self.lines.is_empty()
             && self.travels.is_empty())
         {
             ctx.request_repaint();
@@ -103,42 +113,6 @@ impl Stage {
     #[must_use]
     pub fn is_acting(&self) -> bool {
         !self.acts.is_empty() || self.carried.is_some()
-    }
-
-    /// The diagram changed in one step: what moved goes to its new place, what
-    /// is new comes in, and what is not there any more goes out.
-    pub fn follow_change(&mut self, before: &Diagram, after: &Diagram) {
-        if self.is_still {
-            return;
-        }
-        let is_same = |(one, two): &(&Arc<Shape>, &Arc<Shape>)| Arc::ptr_eq(one, two);
-        let (old, new) = (before.shapes(), after.shapes());
-        let same = old.iter().zip(new).take_while(is_same).count();
-        let (old, new) = (&old[same..], &new[same..]);
-        let changed: Vec<_> = new
-            .iter()
-            .filter(|shape| before.shape(shape.id).is_none_or(|was| was.frame != shape.frame))
-            .collect();
-        let gone: Vec<_> = old.iter().filter(|shape| after.shape(shape.id).is_none()).collect();
-        if changed.len() + gone.len() > YuragiMotion::CROWD {
-            return;
-        }
-        for shape in changed {
-            match before.shape(shape.id) {
-                Some(was) => self.slide(shape.id, was.frame, shape.frame),
-                None => {
-                    let habits = std::mem::take(&mut self.habits);
-                    if let Some((animation, own)) = habits.appear() {
-                        self.animate(shape.id, animation, own);
-                    }
-                    self.habits = habits;
-                }
-            }
-        }
-        if let Some(leave) = self.habits.leave() {
-            let gone = gone.into_iter().map(|shape| (Arc::clone(shape), leave.clone(), None));
-            self.leaving.extend(gone);
-        }
     }
 
     /// It was seen in `from`, and its place is another now.
@@ -173,6 +147,7 @@ impl Stage {
     }
 
     pub fn clear(&mut self) {
+        self.lines.clear();
         self.acts.clear();
         self.left.clear();
         self.slides.clear();
@@ -231,6 +206,8 @@ impl Stage {
                 let own = animation.own().and_then(|own| diagram.animations().get(&own));
                 self.animate(id, animation, own);
             }
+            // It is heard, and not seen.
+            Cue::Sound { .. } => {}
             Cue::Move { id, from, seconds, curve } => {
                 if self.is_still || seconds <= 0.0 {
                     return;
@@ -281,6 +258,6 @@ impl Stage {
 
 /// From 0 to 1, a small number is enough.
 #[expect(clippy::cast_possible_truncation, reason = "between zero and one")]
-const fn part(time: f64) -> f32 {
+pub(super) const fn part(time: f64) -> f32 {
     time as f32
 }

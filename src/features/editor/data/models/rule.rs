@@ -1,6 +1,6 @@
 use serde::{Deserialize, Serialize};
 
-use super::{Animation, ObjectId};
+use super::{Animation, Noise, ObjectId};
 use crate::core::motion::YuragiCurve;
 use crate::core::theme::YuragiSwatch;
 
@@ -31,11 +31,27 @@ pub enum Event {
     Changed,
     /// The test of the diagram began.
     Started,
+    /// A person takes it somewhere else. It happens again and again on the way.
+    Dragged,
+    Dropped,
 }
 
 impl Event {
-    pub const ALL: [Self; 5] =
-        [Self::Pressed, Self::TurnedOn, Self::TurnedOff, Self::Changed, Self::Started];
+    pub const ALL: [Self; 7] = [
+        Self::Pressed,
+        Self::Dragged,
+        Self::Dropped,
+        Self::TurnedOn,
+        Self::TurnedOff,
+        Self::Changed,
+        Self::Started,
+    ];
+
+    /// It can happen to anything, and not only to the parts with a level.
+    #[must_use]
+    pub const fn is_of_all(self) -> bool {
+        matches!(self, Self::Pressed | Self::Dragged | Self::Dropped | Self::Started)
+    }
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize)]
@@ -79,6 +95,11 @@ pub enum Effect {
     Show,
     Hide,
     Animate(Animation),
+    /// The next piece does not wait for it. `volume` in parts of a hundred.
+    Sound {
+        noise: Noise,
+        volume: f32,
+    },
     /// Takes the look of another object, and of its group.
     Morph {
         into: ObjectId,
@@ -104,6 +125,7 @@ impl Effect {
                 Animation { curve: *curve, ..like }.is_right()
             }
             Self::SetLevel(level) => level.is_finite(),
+            Self::Sound { volume, .. } => (0.0..=Noise::LOUDEST).contains(volume),
             _ => true,
         }
     }

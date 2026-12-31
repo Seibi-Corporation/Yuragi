@@ -67,7 +67,7 @@ impl Pose {
                 Self { trick: Some(trick), ..Self::STILL }
             }
             // The steps of that one are in the diagram.
-            Recipe::Own(_) => Self::STILL,
+            Recipe::Own(_) | Recipe::Use => Self::STILL,
         };
         // A curve that goes past its end must not ask for more than all.
         Self { opacity: pose.opacity.clamp(0.0, 1.0), scale: pose.scale.max(Vec2::ZERO), ..pose }

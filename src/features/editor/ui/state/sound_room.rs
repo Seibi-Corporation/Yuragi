@@ -1,3 +1,4 @@
+use std::collections::BTreeMap;
 use std::fmt;
 use std::path::PathBuf;
 use std::sync::mpsc::{Receiver, TryRecvError, channel};
@@ -5,8 +6,8 @@ use std::sync::{Arc, Mutex};
 
 use egui::Context;
 
-use super::super::super::data::models::{Sound, SoundClip};
-use super::super::super::data::services::{SoundMixer, SoundReader, Tone, ToneMixer};
+use super::super::super::data::models::{ObjectId, ReadyNoise, Sound, SoundClip};
+use super::super::super::data::services::{Shot, SoundMixer, SoundReader, Tone, ToneMixer};
 use crate::core::errors::Failure;
 use crate::core::platform::{Microphone, SoundFormat, Speaker};
 use crate::core::theme::YuragiMotion;
@@ -14,10 +15,11 @@ use crate::core::theme::YuragiMotion;
 /// What is heard now, and where it goes. The speakers read it from their own
 /// thread.
 #[derive(Debug, Default)]
-struct Tape {
+pub(super) struct Tape {
     mixer: SoundMixer,
     time: f64,
     buzzers: ToneMixer,
+    pub(super) shots: Vec<Shot>,
 }
 
 /// A voice while it is recorded.
@@ -47,10 +49,21 @@ impl Voice {
 }
 
 struct Arriving {
+    /// The piece that plays it. If not, it goes to the timeline.
+    block: Option<ObjectId>,
     name: String,
     /// The moment where it goes.
     time: f32,
     sound: Receiver<Result<Sound, Failure>>,
+}
+
+/// A sound that was read.
+pub struct Arrived {
+    pub block: Option<ObjectId>,
+    pub name: String,
+    /// The moment of the timeline where it goes.
+    pub time: f32,
+    pub sound: Sound,
 }
 
 /// The speakers and the microphone, and the sounds on their way.
@@ -58,13 +71,17 @@ struct Arriving {
 pub struct SoundRoom {
     speaker: Option<Box<dyn Speaker>>,
     microphone: Option<Box<dyn Microphone>>,
-    tape: Arc<Mutex<Tape>>,
-    is_on: bool,
+    pub(super) tape: Arc<Mutex<Tape>>,
+    pub(super) is_on: bool,
     /// The speakers did not answer: they are not asked again in each picture.
-    is_broken: bool,
+    pub(super) is_broken: bool,
     voice: Option<Voice>,
     arriving: Vec<Arriving>,
     is_wanted: bool,
+    /// The piece that asked for a sound.
+    wanted_by: Option<ObjectId>,
+    /// The sounds of the app that were already used.
+    pub(super) ready: BTreeMap<ReadyNoise, Sound>,
     failure: Option<Failure>,
 }
 
@@ -83,6 +100,13 @@ impl SoundRoom {
     /// A person wants to choose a sound.
     pub const fn want(&mut self) {
         self.is_wanted = true;
+        self.wanted_by = None;
+    }
+
+    /// The same, for a piece of a rule.
+    pub const fn want_for(&mut self, block: ObjectId) {
+        self.is_wanted = true;
+        self.wanted_by = Some(block);
     }
 
     /// Says it once, to who opens the window of files.
@@ -100,11 +124,20 @@ impl SoundRoom {
         self.voice.as_ref()
     }
 
+    /// It goes to the timeline, or to the piece that asked for it.
+    pub fn bring_wanted(&mut self, ctx: &Context, path: PathBuf, time: f32) {
+        let block = self.wanted_by.take();
+        self.bring(ctx, path, time);
+        if let Some(last) = self.arriving.last_mut() {
+            last.block = block;
+        }
+    }
+
     /// Reads a file apart, so a long song does not stop what moves.
     pub fn bring(&mut self, ctx: &Context, path: PathBuf, time: f32) {
         let (sender, sound) = channel();
         let name = path.file_stem().map(|name| name.to_string_lossy().into_owned());
-        self.arriving.push(Arriving { name: name.unwrap_or_default(), time, sound });
+        self.arriving.push(Arriving { block: None, name: name.unwrap_or_default(), time, sound });
         let ctx = ctx.clone();
         std::thread::spawn(move || {
             // It only fails when the diagram was closed: nobody waits for it.
@@ -113,14 +146,15 @@ impl SoundRoom {
         });
     }
 
-    /// The sounds that are ready, with their name and their moment.
-    pub fn arrived(&mut self) -> Vec<(String, f32, Sound)> {
+    /// The sounds that are ready.
+    pub fn arrived(&mut self) -> Vec<Arrived> {
         let mut ready = Vec::new();
         self.arriving.retain_mut(|one| match one.sound.try_recv() {
             Err(TryRecvError::Empty) => true,
             Err(TryRecvError::Disconnected) => false,
             Ok(Ok(sound)) => {
-                ready.push((std::mem::take(&mut one.name), one.time, sound));
+                let name = std::mem::take(&mut one.name);
+                ready.push(Arrived { block: one.block, name, time: one.time, sound });
                 false
             }
             Ok(Err(wrong)) => {
@@ -166,7 +200,7 @@ impl SoundRoom {
         }
     }
 
-    fn start(&mut self, clips: &[SoundClip], time: f32) {
+    pub(super) fn start(&mut self, clips: &[SoundClip], time: f32) {
         let mixer = SoundMixer { clips: clips.to_vec() };
         self.tape = Arc::new(Mutex::new(Tape { mixer, time: f64::from(time), ..Tape::default() }));
         let tape = Arc::clone(&self.tape);
@@ -175,6 +209,7 @@ impl SoundRoom {
                 let now = tape.time;
                 tape.time = tape.mixer.fill(now, format, out);
                 tape.buzzers.fill(format, out);
+                Shot::fill(&mut tape.shots, format, out);
             }
             Err(_) => out.fill(0.0),
         };

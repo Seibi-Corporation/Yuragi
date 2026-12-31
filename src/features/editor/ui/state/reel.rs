@@ -67,9 +67,10 @@ impl EditorState {
         if !is_seen {
             self.stage.film = None;
             self.stage.tints.clear();
+            self.stop_acting();
             match &self.player {
                 Some(player) => self.room.buzz(&Tone::of(player)),
-                None => self.room.hush(),
+                None => self.room.settle(),
             }
             return;
         }
@@ -87,9 +88,12 @@ impl EditorState {
                 let again = self.reel.time % film.seconds;
                 self.reel.time = if repeats { again } else { film.seconds };
             }
+            let to = self.reel.time;
+            self.act(ctx, from, to);
             ctx.request_repaint();
         }
         self.reel.time = self.reel.time.min(self.diagram.film().seconds);
+        self.act_until_moved();
         self.follow_sound(ctx);
         let time = self.reel.time;
         if self.reel.is_playing {

@@ -919,5 +919,13 @@
   "editorSideLeft": "left",
   "@editorSideLeft": {
     "description": "A side"
+  },
+  "editorDragged": "it is dragged",
+  "@editorDragged": {
+    "description": "An event: while a person drags it when the diagram is used."
+  },
+  "editorDropped": "it is let go",
+  "@editorDropped": {
+    "description": "An event: a person lets go of it."
   }
 }

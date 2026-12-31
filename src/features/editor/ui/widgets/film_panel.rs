@@ -1,11 +1,13 @@
 use egui::{Align, Layout, Rect, ScrollArea, Sense, Ui, pos2, vec2};
 
+use super::super::super::data::models::Recipe;
 use super::super::state::{EditorState, LibraryState};
 use super::animation_fields::{MoveChoice, move_choices};
 use super::editor_toolbar::tip;
 use super::film_ruler::FilmRuler;
 use super::film_tracks::FilmTracks;
 use super::film_zoom::FilmZoom;
+use super::move_picture::MovePicture;
 use crate::core::l10n::YuragiTexts;
 use crate::core::shortcuts::YuragiAction;
 use crate::core::theme::{
@@ -196,11 +198,19 @@ fn sounds(ui: &mut Ui, texts: &YuragiTexts, state: &mut EditorState) {
 /// A list that adds what is chosen, and goes back to its name.
 fn add_clip(ui: &mut Ui, texts: &YuragiTexts, state: &mut EditorState, library: &LibraryState) {
     let mut choices = vec![YuragiChoice { value: None, label: texts.motion_film_add_clip }];
+    let using = MoveChoice::Recipe(Recipe::Use);
+    choices.push(YuragiChoice { value: Some(using), label: texts.motion_use_move });
     let moves = move_choices(texts, state.diagram(), library.animations());
     choices.extend(
         moves.into_iter().map(|one| YuragiChoice { value: Some(one.value), label: one.label }),
     );
-    let select = YuragiSelect::new(texts.motion_film_add_clip, &choices);
+    let (diagram, kept) = (state.diagram().clone(), library.animations());
+    let picture = |ui: &Ui, place: Rect, one: Option<MoveChoice>| {
+        if let Some(one) = one {
+            MovePicture::choice(ui, place, one, &diagram, kept);
+        }
+    };
+    let select = YuragiSelect::new(texts.motion_film_add_clip, &choices).pictures(&picture);
     match select.inline().show(ui, None).flatten() {
         Some(MoveChoice::Recipe(recipe)) => state.add_clip(recipe),
         Some(MoveChoice::Library(index)) => {

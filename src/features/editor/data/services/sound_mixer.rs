@@ -1,4 +1,4 @@
-use super::super::models::SoundClip;
+use super::super::models::{Sound, SoundClip};
 use crate::core::platform::SoundFormat;
 use crate::core::theme::YuragiMotion;
 
@@ -35,6 +35,33 @@ impl SoundMixer {
             clip.sound.wave().at(place, side) * gain
         });
         soft(heard.sum())
+    }
+}
+
+/// A short sound that began because something happened.
+#[derive(Debug, Clone)]
+pub struct Shot {
+    pub sound: Sound,
+    /// Where one is as it came.
+    pub gain: f32,
+    pub along: f64,
+}
+
+impl Shot {
+    /// Adds the ones that are heard now, and forgets the ones that ended.
+    pub fn fill(shots: &mut Vec<Self>, format: SoundFormat, out: &mut [f32]) {
+        let step = 1.0 / f64::from(format.rate.max(1));
+        for frame in out.chunks_mut(format.sides.max(1)) {
+            for (side, sample) in frame.iter_mut().enumerate() {
+                let heard =
+                    shots.iter().map(|shot| shot.sound.wave().at(shot.along, side) * shot.gain);
+                *sample = soft(*sample + heard.sum::<f32>());
+            }
+            for shot in &mut *shots {
+                shot.along += step;
+            }
+        }
+        shots.retain(|shot| shot.along < f64::from(shot.sound.seconds()));
     }
 }
 

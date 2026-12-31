@@ -3,7 +3,7 @@ use std::collections::{BTreeMap, HashMap, HashSet};
 use egui::Vec2;
 use serde::{Deserialize, Serialize};
 
-use super::{Animation, FilmLine, ObjectId, OwnAnimation, OwnId, Pose, SoundClip};
+use super::{Animation, FilmLine, ObjectId, OwnAnimation, OwnId, Pose, Recipe, SoundClip};
 use crate::core::theme::YuragiMotion;
 
 /// A movement in its place of the timeline.
@@ -94,6 +94,18 @@ impl Default for Film {
 }
 
 impl Film {
+    /// The objects that are used between two moments, in their order.
+    #[must_use]
+    pub fn used(&self, from: f32, to: f32) -> Vec<ObjectId> {
+        let clips = self.tracks.iter().flat_map(|track| {
+            let clips = track.clips.iter().filter(|clip| clip.animation.recipe == Recipe::Use);
+            clips.map(|clip| (clip.start, track.object))
+        });
+        let mut used: Vec<_> = clips.filter(|(start, _)| (from..to).contains(start)).collect();
+        used.sort_by(|one, other| one.0.total_cmp(&other.0));
+        used.into_iter().map(|(_, object)| object).collect()
+    }
+
     pub const LONGEST: f32 = YuragiMotion::FILM_LONGEST;
     /// The least that something is seen: one picture.
     pub const FRAME: f32 = 1.0 / YuragiMotion::FILM_FRAMES;

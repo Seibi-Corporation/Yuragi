@@ -15,7 +15,7 @@ fn editor(harness: &AppHarness) -> &EditorState {
 
 /// All the pieces are in view.
 fn open() -> AppHarness {
-    Scene { size: vec2(1440.0, 1100.0), ..Scene::default() }.open_blocks()
+    Scene { size: vec2(1440.0, 1300.0), ..Scene::default() }.open_blocks()
 }
 
 fn script(harness: &AppHarness) -> &Script {
@@ -118,7 +118,7 @@ fn the_keyboard_moves_copies_and_removes() {
 
 #[test]
 fn a_shape_with_nothing_gets_its_first_event() {
-    let mut harness = Scene::default().open_selected();
+    let mut harness = Scene { size: vec2(1440.0, 1300.0), ..Scene::default() }.open_selected();
     harness.key_press_modifiers(Modifiers::COMMAND, Key::B);
     harness.run();
     assert!(harness.query_by_label(texts().blocks_empty).is_some());

@@ -34,6 +34,8 @@ pub enum Recipe {
     Stretch,
     /// These ones are more than a pose. See `TrickKind`.
     Trick(TrickKind),
+    /// Only in the timeline: it is as if a person pressed it.
+    Use,
     /// One that a person made. The diagram has its steps.
     Own(OwnId),
 }
@@ -65,6 +67,7 @@ impl Recipe {
             Self::Float => texts.motion_float_move,
             Self::Stretch => texts.motion_stretch_move,
             Self::Trick(kind) => kind.name(texts),
+            Self::Use => texts.motion_use_move,
             // Its name is the one that the person gave it.
             Self::Own(_) => texts.editor_curve_own,
         }

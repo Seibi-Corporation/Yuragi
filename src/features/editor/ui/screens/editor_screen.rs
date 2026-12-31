@@ -86,7 +86,7 @@ impl EditorScreen {
             workshop.asks = true;
             return;
         }
-        self.workshop = None;
+        self.leave_workshop();
         self.document.request(ctx, &mut self.state, action);
     }
 
@@ -121,8 +121,12 @@ impl EditorScreen {
             state.use_widget(&widget.content);
         }
         match action {
-            Some(LibraryAction::Edit(index)) => self.workshop = Workshop::open(library, index),
-            Some(LibraryAction::New) => self.workshop = Some(Workshop::new(texts.library_new)),
+            Some(LibraryAction::Edit(index)) => {
+                if let Some(workshop) = Workshop::open(library, index) {
+                    self.enter(workshop);
+                }
+            }
+            Some(LibraryAction::New) => self.enter(Workshop::new(texts.library_new)),
             _ => {}
         }
         action
@@ -135,7 +139,10 @@ impl EditorScreen {
             Some((Wanted::Picture, path)) => {
                 self.canvas().arrivals.bring(ctx, PictureSource::File(path), None);
             }
-            Some((Wanted::Sound, path)) => self.drop_sound(ctx, path),
+            Some((Wanted::Sound, path)) => {
+                let time = self.state.reel.time;
+                self.canvas().room.bring_wanted(ctx, path, time);
+            }
             Some((Wanted::BringWidgets, path)) => self.library.bring(&path),
             Some((Wanted::ShareWidgets, path)) => {
                 let shown = self.library.found(&self.page.search, self.page.group.as_deref());
@@ -146,10 +153,10 @@ impl EditorScreen {
         if let Some(failure) = self.canvas().receive_pictures() {
             self.document.fail(failure);
         }
-        if let Some(failure) = self.state.receive_sounds() {
+        if let Some(failure) = self.canvas().receive_sounds() {
             self.document.fail(failure);
         }
-        if self.state.room.take_wish() {
+        if self.canvas().room.take_wish() {
             self.document.ask(ctx, Wanted::Sound, "");
         }
         if self.canvas().arrivals.take_wish() {
@@ -202,11 +209,25 @@ impl EditorScreen {
     }
 
     /// The table of a widget. Says when the person is done with it.
+    /// The speakers go with who is drawing.
+    fn enter(&mut self, mut workshop: Workshop) {
+        self.state.quiet();
+        workshop.state.room = std::mem::take(&mut self.state.room);
+        self.workshop = Some(workshop);
+    }
+
+    fn leave_workshop(&mut self) {
+        if let Some(workshop) = self.workshop.take() {
+            self.state.room = workshop.state.room;
+        }
+    }
+
     pub fn show_workshop(&mut self, ui: &mut Ui, texts: &YuragiTexts) -> bool {
-        let Self { workshop, document, library, page, .. } = self;
+        let Self { state, workshop, document, library, page, .. } = self;
         let Some(open) = workshop else { return true };
         let is_done = WorkshopScreen::show(ui, texts, open, library, document);
         if is_done.is_some() {
+            state.room = std::mem::take(&mut open.state.room);
             *workshop = None;
         }
         // A new one opens its card, to give it a name and a group.

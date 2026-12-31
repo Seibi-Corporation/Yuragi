@@ -42,7 +42,10 @@ pub fn show(
 
 fn paint(ui: &Ui, shape: &Shape, state: &EditorState) {
     // The answer of this frame may have moved it, or taken it away.
-    let Some(shape) = state.diagram().shape(shape.id) else { return };
+    let Some(shape) = state.scene().shape(shape.id) else { return };
+    if state.is_away(shape.id) {
+        return;
+    }
     let has_words = state.draft().is_none_or(|draft| draft.id != shape.id);
     let Some(tint) = state.stage.tint(shape.id) else {
         paint_moving(ui.painter(), shape, &state.camera, &state.stage, has_words);

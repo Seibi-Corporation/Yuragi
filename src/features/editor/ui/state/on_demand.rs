@@ -52,6 +52,7 @@ impl EditorState {
         if let Some(size) = size.map(|frame| frame.size().min_elem().max(1.0)) {
             self.stage.pull((pointer - was) / size);
         }
+        self.stage.drag(frames.iter().map(|(id, _)| *id));
         for (id, frame) in frames {
             if let Some(shape) = self.diagram.shape_mut(*id) {
                 shape.frame = frame.translate(pointer - start);

@@ -45,7 +45,7 @@ impl FilmWord {
     fn all() -> impl Iterator<Item = Self> {
         let words = Self::PLAIN.into_iter();
         let words = words.chain(FilmProperty::ALL.map(Self::Property));
-        words.chain(Recipe::ALL.map(Self::Recipe))
+        words.chain(Recipe::ALL.map(Self::Recipe)).chain([Self::Recipe(Recipe::Use)])
     }
 
     #[must_use]

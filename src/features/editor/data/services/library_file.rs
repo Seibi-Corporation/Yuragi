@@ -74,7 +74,7 @@ impl LibraryFile {
         });
         let widgets: Result<_, _> = widgets.collect();
         let curves: Result<_, _> = curves.collect();
-        let are_right = self.gestures.appear.is_right() && self.gestures.leave.is_right();
+        let are_right = self.gestures.is_right();
         if !are_right || !self.animations.iter().all(OwnAnimation::is_right) {
             return Err(Failure::Unreadable);
         }

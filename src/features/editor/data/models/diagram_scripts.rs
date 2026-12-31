@@ -40,6 +40,10 @@ impl Diagram {
         Arc::make_mut(&mut self.scripts).retain(|script| script.id != id);
     }
 
+    pub fn block_mut(&mut self, id: ObjectId) -> Option<&mut Block> {
+        Arc::make_mut(&mut self.scripts).iter_mut().find_map(|script| script.find_mut(id))
+    }
+
     #[must_use]
     pub fn block(&self, id: ObjectId) -> Option<&Block> {
         self.scripts.iter().find_map(|script| script.find(id))

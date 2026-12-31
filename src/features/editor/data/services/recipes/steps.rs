@@ -82,7 +82,7 @@ pub fn copy_of(recipe: Recipe) -> OwnAnimation {
             "0%: size 100%\n20%: width 73%, height 134%\n50%: size 100%\n\
              72%: width 110%, height 87%\n100%: size 100%"
         }
-        Recipe::Trick(_) | Recipe::Own(_) => "0%: size 100%",
+        Recipe::Trick(_) | Recipe::Own(_) | Recipe::Use => "0%: size 100%",
     };
     MotionText::read(text).unwrap_or_default()
 }

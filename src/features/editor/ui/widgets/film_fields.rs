@@ -1,9 +1,10 @@
-use egui::Ui;
+use egui::{Rect, Ui};
 
 use super::super::super::data::models::{Animation, Film, FilmGrip, FilmPiece, Recipe};
 use super::super::state::{CurveTarget, EditorState, LibraryState};
 use super::animation_fields::{AnimationFields, MoveChoice, move_choices};
 use super::film_values::FilmValues;
+use super::move_picture::MovePicture;
 use crate::core::l10n::YuragiTexts;
 use crate::core::theme::{YuragiSpacing, YuragiTypography};
 use crate::core::widgets::{
@@ -80,8 +81,14 @@ fn remove(ui: &mut Ui, texts: &YuragiTexts, state: &mut EditorState, piece: Film
 fn movement(ui: &mut Ui, texts: &YuragiTexts, state: &mut EditorState, library: &LibraryState) {
     let Some((_, clip)) = state.selected_clip() else { return };
     let mut new = clip.clone();
-    let choices = move_choices(texts, state.diagram(), library.animations());
-    let select = YuragiSelect::new(texts.editor_movement, &choices);
+    let mut choices = move_choices(texts, state.diagram(), library.animations());
+    let using = MoveChoice::Recipe(Recipe::Use);
+    choices.insert(0, YuragiChoice { value: using, label: texts.motion_use_move });
+    let (diagram, kept_ones) = (state.diagram().clone(), library.animations());
+    let picture = |ui: &Ui, place: Rect, one: MoveChoice| {
+        MovePicture::choice(ui, place, one, &diagram, kept_ones);
+    };
+    let select = YuragiSelect::new(texts.editor_movement, &choices).pictures(&picture);
     let mut kept = None;
     match select.show(ui, MoveChoice::Recipe(new.animation.recipe)) {
         Some(MoveChoice::Recipe(recipe)) => new.animation = Animation { recipe, ..new.animation },

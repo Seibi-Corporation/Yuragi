@@ -51,6 +51,7 @@ mod library_detail;
 mod library_grid;
 mod liquid_shape;
 mod mark_painter;
+mod move_picture;
 mod moving_shape;
 mod panel_tile;
 mod part_painter;

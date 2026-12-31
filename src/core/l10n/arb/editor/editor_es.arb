@@ -201,5 +201,7 @@
   "editorSideTop": "arriba",
   "editorSideRight": "derecha",
   "editorSideBottom": "abajo",
-  "editorSideLeft": "izquierda"
+  "editorSideLeft": "izquierda",
+  "editorDragged": "se arrastra",
+  "editorDropped": "se suelta"
 }

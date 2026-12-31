@@ -1,7 +1,7 @@
 use egui::{Sense, Ui, vec2};
 
 use super::super::super::data::models::{
-    Animation, BlockKind, Check, Condition, Effect, ObjectId, Recipe,
+    Animation, BlockKind, Check, Condition, Effect, Noise, ObjectId, Recipe,
 };
 use super::animation_fields::{AnimationAsk, MoveChoice, curve_choices};
 use super::block_names::{BlockLists, check_name, effect_name};
@@ -115,6 +115,9 @@ fn deed(
 ) -> Option<AnimationAsk> {
     let texts = lists.texts;
     word(ui, effect_name(*effect, texts));
+    if let Effect::Sound { noise, volume } = effect {
+        return noise_fields(ui, lists, noise, volume);
+    }
     let needs_part = matches!(
         effect,
         Effect::TurnOn | Effect::TurnOff | Effect::Toggle | Effect::Copy | Effect::SetLevel(_)
@@ -199,4 +202,31 @@ fn curve_field(
 #[expect(clippy::cast_possible_truncation, clippy::cast_sign_loss, reason = "inside its limits")]
 const fn whole(number: f32) -> u16 {
     number.round() as u16
+}
+
+/// Which sound, how loud, and a button to hear it.
+fn noise_fields(
+    ui: &mut Ui,
+    lists: &BlockLists<'_>,
+    noise: &mut Noise,
+    volume: &mut f32,
+) -> Option<AnimationAsk> {
+    let texts = lists.texts;
+    let all = lists.noises.iter();
+    let mut choices: Vec<_> =
+        all.map(|one| YuragiChoice { value: Some(one.value), label: one.label }).collect();
+    choices.push(YuragiChoice { value: None, label: texts.motion_noise_file });
+    let select = YuragiSelect::new(texts.motion_noise_list, &choices).inline();
+    match select.show(ui, Some(*noise)) {
+        Some(Some(chosen)) => {
+            *noise = chosen;
+            return Some(AnimationAsk::Hear(chosen, *volume));
+        }
+        Some(None) => return Some(AnimationAsk::Bring),
+        None => {}
+    }
+    word(ui, texts.blocks_volume);
+    number(ui, texts.blocks_volume, volume, [0.0, Noise::LOUDEST], 0);
+    let hear = YuragiIconButton::new(YuragiIcons::SOUND, texts.motion_noise_hear).small();
+    hear.show(ui).clicked().then_some(AnimationAsk::Hear(*noise, *volume))
 }

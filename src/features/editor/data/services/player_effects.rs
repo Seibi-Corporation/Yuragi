@@ -30,6 +30,10 @@ impl Player {
                 self.cues.push(Cue::Animate(target, animation));
                 Vec::new()
             }
+            Effect::Sound { noise, volume } => {
+                self.cues.push(Cue::Sound { noise, volume });
+                Vec::new()
+            }
             Effect::Morph { into, seconds, curve } => {
                 self.morph(target, into, seconds, curve);
                 Vec::new()

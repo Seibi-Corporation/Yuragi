@@ -141,7 +141,7 @@ impl DiagramFile {
             rules: Vec::new(),
             scripts: diagram.scripts().to_vec(),
             animations: diagram.animations().clone(),
-            sounds: SoundsFile::from_film(diagram.film()),
+            sounds: SoundsFile::from_diagram(diagram),
             film: Some(diagram.film().clone()).filter(|film| *film != Film::default()),
             pictures: pictures.iter().map(|one| BASE64_STANDARD.encode(one.bytes())).collect(),
         }
@@ -180,9 +180,13 @@ impl DiagramFile {
         let shapes = self.shapes.into_iter().map(|shape| shape.check(&pictures));
         let shapes: Option<Vec<Shape>> = shapes.collect();
         let mut film = self.film;
+        let mut noises = BTreeMap::new();
         if let Some(sounds) = self.sounds {
-            let clips = sounds.into_clips().ok_or(Failure::Unreadable)?;
-            film.get_or_insert_default().sounds = clips;
+            let heard = sounds.read().ok_or(Failure::Unreadable)?;
+            noises = heard.noises;
+            if !heard.clips.is_empty() {
+                film.get_or_insert_default().sounds = heard.clips;
+            }
         }
         let diagram = shapes
             .and_then(|shapes| {
@@ -195,7 +199,8 @@ impl DiagramFile {
                 )
             })
             .and_then(|mut diagram| {
-                let fits = film.is_none_or(|film| diagram.set_film(film));
+                let fits =
+                    diagram.set_noises(noises) && film.is_none_or(|film| diagram.set_film(film));
                 fits.then_some(diagram)
             })
             .ok_or(Failure::Unreadable)?;

@@ -1,4 +1,6 @@
-use super::super::super::data::models::{BlockKind, Check, Effect, Event, ObjectId, SavedCurve};
+use super::super::super::data::models::{
+    BlockKind, Check, Effect, Event, Noise, ObjectId, SavedCurve,
+};
 use super::animation_fields::MoveChoice;
 use crate::core::l10n::YuragiTexts;
 use crate::core::theme::YuragiSwatch;
@@ -10,6 +12,8 @@ pub struct BlockLists<'a> {
     pub objects: &'a [BlockObject],
     pub curves: &'a [SavedCurve],
     pub moves: &'a [YuragiChoice<'a, MoveChoice>],
+    /// The sounds of the app, and the ones of the diagram.
+    pub noises: &'a [YuragiChoice<'a, Noise>],
 }
 
 /// An object of the lists.
@@ -47,6 +51,10 @@ impl BlockLists<'_> {
     #[must_use]
     pub fn describe(&self, kind: &BlockKind) -> String {
         let action = block_name(kind, self.texts);
+        if let BlockKind::Do { effect: Effect::Sound { noise, .. }, .. } = kind {
+            let name = self.noises.iter().find(|one| one.value == *noise);
+            return self.texts.blocks_piece(action, name.map(|one| one.label).unwrap_or_default());
+        }
         let object = kind.objects().first().map(|id| self.name(*id));
         object.map_or_else(|| action.to_owned(), |object| self.texts.blocks_piece(action, object))
     }
@@ -75,6 +83,7 @@ pub const fn effect_name(effect: Effect, texts: &YuragiTexts) -> &'static str {
         Effect::Show => texts.blocks_show,
         Effect::Hide => texts.blocks_hide,
         Effect::Animate(_) => texts.blocks_animate,
+        Effect::Sound { .. } => texts.blocks_sound,
         Effect::Morph { .. } => texts.blocks_morph,
         Effect::GoTo { .. } => texts.blocks_go_to,
     }
@@ -87,6 +96,8 @@ pub const fn event_name(event: Event, texts: &YuragiTexts) -> &'static str {
         Event::TurnedOff => texts.editor_turned_off,
         Event::Changed => texts.editor_changed,
         Event::Started => texts.editor_started,
+        Event::Dragged => texts.editor_dragged,
+        Event::Dropped => texts.editor_dropped,
     }
 }
 
@@ -102,7 +113,7 @@ pub const fn check_name(check: Check, texts: &YuragiTexts) -> &'static str {
 /// The events of a figure have no level that can change.
 pub fn events_of(is_part: bool) -> impl Iterator<Item = Event> {
     let all = Event::ALL.into_iter();
-    all.filter(move |event| is_part || matches!(event, Event::Pressed | Event::Started))
+    all.filter(move |event| is_part || event.is_of_all())
 }
 
 /// Each group of pieces has its color, besides its name.
@@ -116,6 +127,7 @@ pub const fn block_swatch(kind: &BlockKind) -> YuragiSwatch {
             ..
         }
         | BlockKind::Move { .. } => YuragiSwatch::Vermilion,
+        BlockKind::Do { effect: Effect::Sound { .. }, .. } => YuragiSwatch::Amber,
         BlockKind::Do { .. } => YuragiSwatch::Green,
         _ => YuragiSwatch::Blue,
     }

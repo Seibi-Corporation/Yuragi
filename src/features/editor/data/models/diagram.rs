@@ -4,8 +4,8 @@ use std::sync::Arc;
 use egui::{Rect, Vec2};
 
 use super::{
-    Animation, Background, Chip, Connector, ConnectorLook, End, Film, ObjectId, OwnAnimation,
-    OwnId, Pin, Script, Shape, ShapeKind, Shapes,
+    Animation, Background, Chip, Connector, ConnectorLook, End, Film, KeptNoise, NoiseId, ObjectId,
+    OwnAnimation, OwnId, Pin, Script, Shape, ShapeKind, Shapes,
 };
 use crate::core::theme::YuragiSwatch;
 
@@ -17,6 +17,8 @@ pub struct Diagram {
     pub(super) scripts: Arc<Vec<Script>>,
     /// The animations of the person that something here uses.
     pub(super) animations: Arc<BTreeMap<OwnId, OwnAnimation>>,
+    /// The sounds of the person that some rule uses.
+    pub(super) noises: Arc<BTreeMap<NoiseId, KeptNoise>>,
     /// How it goes along the time.
     pub(super) film: Arc<Film>,
     last_id: u32,
@@ -101,6 +103,7 @@ impl Diagram {
             connectors: Arc::new(connectors),
             scripts: Arc::new(scripts),
             animations: Arc::new(animations),
+            noises: Arc::default(),
             film: Arc::default(),
             last_id,
             background,
@@ -251,9 +254,13 @@ impl Diagram {
                 Arc::make_mut(&mut self.connectors).push(connector);
             }
         }
+        let noises = self.bring_noises(other);
         for script in other.scripts.iter() {
             let find = |id| new_ids.get(&id).copied();
-            let moved = script.moved(find, new_own, || self.next_id());
+            let mut moved = script.moved(find, new_own, || self.next_id());
+            if let Some(moved) = &mut moved {
+                moved.rename_noises(&noises);
+            }
             Arc::make_mut(&mut self.scripts).extend(moved);
         }
         if !other.film.is_empty() {
@@ -271,6 +278,7 @@ impl Diagram {
         let rest: Vec<_> = all.filter(|id| !ids.contains(id)).collect();
         part.remove(&rest);
         part.forget_unused();
+        part.forget_noises();
         part
     }
 

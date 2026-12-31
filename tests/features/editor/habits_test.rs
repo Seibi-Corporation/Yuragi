@@ -36,7 +36,9 @@ fn a_gesture_can_have_no_animation() {
     harness.get_by_label(texts().editor_no_movement).click();
     harness.run();
     assert_eq!(harness.state().library().gestures().appear.kind, GestureKind::Nothing);
-    harness.get_by_label(texts().motion_stiff).click();
+    harness.get_by_label(texts().motion_stiff).focus();
+    harness.run();
+    harness.key_press(Key::Enter);
     harness.run();
     assert!(!harness.state().library().gestures().is_soft, "it counts at once");
     harness.get_by_label(texts().settings_done).click();

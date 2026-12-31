@@ -1,6 +1,6 @@
 use egui::{Context, Rect};
 
-use super::super::super::data::models::{Diagram, ObjectId, Shape};
+use super::super::super::data::models::{Diagram, Noise, ObjectId, Shape};
 use super::super::super::data::services::{Arrange, Guide, Player, TruthTable};
 use super::{
     AnimationEditing, Arrivals, BlocksTable, Camera, Change, CurveEditing, FromText, Gesture, Held,
@@ -9,6 +9,7 @@ use super::{
 };
 
 use super::from_text::LastText;
+use super::reel_acting::Actor;
 
 /// One diagram while a person works on it. `commands` has what they can do to
 /// it, and `gestures` what they do by dragging.
@@ -38,6 +39,8 @@ pub struct EditorState {
     pub(super) before_show: Option<super::show::Before>,
     /// The text that was given to the computer with the last copy.
     pub copied_text: String,
+    /// What the timeline uses, while it plays.
+    pub(super) actor: Option<Actor>,
     pub(super) from_text: Option<FromText>,
     pub(super) last_text: LastText,
     /// How the shapes are put in order.
@@ -122,6 +125,9 @@ impl EditorState {
     /// Lets the time go on for everything that moves.
     pub fn go_on(&mut self, ctx: &Context) {
         self.stage.go_on(ctx);
+        for kind in std::mem::take(&mut self.stage.heard) {
+            self.hear(Noise::Ready(kind), Noise::VOLUME);
+        }
         self.camera.go_on(ctx);
         self.go_on_film(ctx);
     }
@@ -179,6 +185,7 @@ impl EditorState {
         change: Option<Change>,
         edit: impl FnOnce(&mut Diagram) -> R,
     ) -> R {
+        self.stop_acting();
         let before = self.diagram.clone();
         let result = edit(&mut self.diagram);
         self.diagram.carry_states(&before);

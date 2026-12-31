@@ -1,7 +1,7 @@
 //! What the objects do, and the test that makes them do it.
 
 use super::super::super::data::models::{Animation, BlockKind, Effect, Event, ObjectId, Slot};
-use super::super::super::data::services::Player;
+use super::super::super::data::services::{Cue, Player};
 use super::{Change, EditorState};
 use crate::core::theme::YuragiSwatch;
 
@@ -42,8 +42,17 @@ impl EditorState {
 
     /// Shows the movements that the test asked for.
     pub fn follow_cues(&mut self) {
-        for cue in self.player.iter_mut().flat_map(Player::take_cues) {
-            self.stage.follow(cue, &self.diagram);
+        let cues = self.player.as_mut().map(Player::take_cues).unwrap_or_default();
+        self.show_cues(cues);
+    }
+
+    pub(super) fn show_cues(&mut self, cues: Vec<Cue>) {
+        for cue in cues {
+            if let Cue::Sound { noise, volume } = cue {
+                self.hear(noise, volume);
+            } else {
+                self.stage.follow(cue, &self.diagram);
+            }
         }
     }
 

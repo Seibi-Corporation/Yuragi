@@ -91,6 +91,12 @@ pub struct YuragiTexts {
     pub blocks_into: &'static str,
     /// A piece: a widget goes to another of its states
     pub blocks_go_to: &'static str,
+    /// A piece that plays a sound. After it comes the name of the sound.
+    pub blocks_sound: &'static str,
+    /// Name of the group of pieces that are heard.
+    pub blocks_sounds: &'static str,
+    /// How loud a sound is, in parts of a hundred.
+    pub blocks_volume: &'static str,
     /// Name of a part that works with signals
     pub chips_power: &'static str,
     /// Name of a part that works with signals
@@ -807,6 +813,10 @@ pub struct YuragiTexts {
     pub editor_side_bottom: &'static str,
     /// A side
     pub editor_side_left: &'static str,
+    /// An event: while a person drags it when the diagram is used.
+    pub editor_dragged: &'static str,
+    /// An event: a person lets go of it.
+    pub editor_dropped: &'static str,
     /// The disk refused to write
     pub error_storage: &'static str,
     /// The file cannot be understood
@@ -1271,6 +1281,68 @@ pub struct YuragiTexts {
     pub motion_circle_move: &'static str,
     /// Name of a movement. In the code of the timeline it is written the same.
     pub motion_rays_move: &'static str,
+    /// Name of the list with the movement that plays while something is dragged.
+    pub motion_while_dragged: &'static str,
+    /// Name of the list with the movement that plays when something is let go.
+    pub motion_landed: &'static str,
+    /// How a new connector comes in.
+    pub motion_lines: &'static str,
+    /// The line goes from one shape to the other.
+    pub motion_lines_drawn: &'static str,
+    /// The line is there at once.
+    pub motion_lines_at_once: &'static str,
+    /// How fast the movements of the gestures go.
+    pub motion_pace: &'static str,
+    /// A speed.
+    pub motion_pace_slowest: &'static str,
+    /// A speed.
+    pub motion_pace_slow: &'static str,
+    /// A speed.
+    pub motion_pace_normal: &'static str,
+    /// A speed.
+    pub motion_pace_fast: &'static str,
+    /// Name of a sound that comes with the app.
+    pub motion_click_noise: &'static str,
+    /// Name of a sound that comes with the app.
+    pub motion_clack_noise: &'static str,
+    /// Name of a sound that comes with the app.
+    pub motion_tick_noise: &'static str,
+    /// Name of a sound that comes with the app.
+    pub motion_pop_noise: &'static str,
+    /// Name of a sound that comes with the app.
+    pub motion_ding_noise: &'static str,
+    /// Name of a sound that comes with the app.
+    pub motion_whoosh_noise: &'static str,
+    /// Name of a sound that comes with the app.
+    pub motion_drop_noise: &'static str,
+    /// Name of a sound that comes with the app.
+    pub motion_boom_noise: &'static str,
+    /// Name of a sound that comes with the app.
+    pub motion_zap_noise: &'static str,
+    /// Name of a sound that comes with the app.
+    pub motion_slide_noise: &'static str,
+    /// Name of a sound that comes with the app.
+    pub motion_magic_noise: &'static str,
+    /// Name of a sound that comes with the app.
+    pub motion_success_noise: &'static str,
+    /// Name of a sound that comes with the app.
+    pub motion_wrong_noise: &'static str,
+    /// Name of a sound that comes with the app.
+    pub motion_typing_noise: &'static str,
+    /// Name of a sound that comes with the app.
+    pub motion_steam_noise: &'static str,
+    /// Name of a sound that comes with the app.
+    pub motion_motor_noise: &'static str,
+    /// Nothing is heard.
+    pub motion_no_noise: &'static str,
+    /// Opens the window of files to bring a sound.
+    pub motion_noise_file: &'static str,
+    /// Plays the sound once.
+    pub motion_noise_hear: &'static str,
+    /// Name of the list of sounds.
+    pub motion_noise_list: &'static str,
+    /// A piece of the timeline: at that moment the object does what it does when it is pressed. In the code of the timeline it is written the same.
+    pub motion_use_move: &'static str,
     /// Title of the window that draws what a text says, and its button.
     pub reading_title: &'static str,
     /// Under the title of the window.
@@ -1605,6 +1677,9 @@ impl YuragiTexts {
         blocks_add_template: "Add “{piece}”",
         blocks_into: "into",
         blocks_go_to: "go to state of",
+        blocks_sound: "play",
+        blocks_sounds: "Sound",
+        blocks_volume: "volume",
         chips_power: "Always on",
         chips_ground: "Ground",
         chips_constant: "Constant",
@@ -1963,6 +2038,8 @@ impl YuragiTexts {
         editor_side_right: "right",
         editor_side_bottom: "bottom",
         editor_side_left: "left",
+        editor_dragged: "it is dragged",
+        editor_dropped: "it is let go",
         error_storage: "It could not be saved on this computer. What you see stays here until you close Yuragi.",
         error_unreadable: "This file is not from Yuragi, or it is damaged.",
         error_too_new: "This file was made with a newer Yuragi. Update the app to open it.",
@@ -2195,6 +2272,37 @@ impl YuragiTexts {
         motion_underline_move: "underline",
         motion_circle_move: "circle it",
         motion_rays_move: "rays",
+        motion_while_dragged: "While it is dragged",
+        motion_landed: "When it is let go",
+        motion_lines: "New connectors",
+        motion_lines_drawn: "draw themselves",
+        motion_lines_at_once: "are just there",
+        motion_pace: "Speed of all of these",
+        motion_pace_slowest: "very slow",
+        motion_pace_slow: "slow",
+        motion_pace_normal: "normal",
+        motion_pace_fast: "fast",
+        motion_click_noise: "click",
+        motion_clack_noise: "lever",
+        motion_tick_noise: "tick",
+        motion_pop_noise: "pop",
+        motion_ding_noise: "bell",
+        motion_whoosh_noise: "whoosh",
+        motion_drop_noise: "drop",
+        motion_boom_noise: "explosion",
+        motion_zap_noise: "spark",
+        motion_slide_noise: "slide up",
+        motion_magic_noise: "magic",
+        motion_success_noise: "success",
+        motion_wrong_noise: "mistake",
+        motion_typing_noise: "key",
+        motion_steam_noise: "steam",
+        motion_motor_noise: "motor",
+        motion_no_noise: "no sound",
+        motion_noise_file: "a file of mine…",
+        motion_noise_hear: "Hear it",
+        motion_noise_list: "Sound",
+        motion_use_move: "use",
         reading_title: "Diagram from text",
         reading_hint: "Write or paste Mermaid, PlantUML, SQL, a table or a list. It is drawn as you write.",
         reading_text: "Text",
@@ -2385,6 +2493,9 @@ impl YuragiTexts {
         blocks_add_template: "Agregar «{piece}»",
         blocks_into: "en",
         blocks_go_to: "cambiar de estado",
+        blocks_sound: "suena",
+        blocks_sounds: "Sonido",
+        blocks_volume: "volumen",
         chips_power: "Siempre encendido",
         chips_ground: "Tierra",
         chips_constant: "Constante",
@@ -2743,6 +2854,8 @@ impl YuragiTexts {
         editor_side_right: "derecha",
         editor_side_bottom: "abajo",
         editor_side_left: "izquierda",
+        editor_dragged: "se arrastra",
+        editor_dropped: "se suelta",
         error_storage: "No se pudo guardar en esta computadora. Lo que ves sigue aquí hasta que cierres Yuragi.",
         error_unreadable: "Este archivo no es de Yuragi o está dañado.",
         error_too_new: "Este archivo se hizo con una versión más nueva de Yuragi. Actualiza la app para abrirlo.",
@@ -2975,6 +3088,37 @@ impl YuragiTexts {
         motion_underline_move: "subrayar",
         motion_circle_move: "encerrar",
         motion_rays_move: "rayos",
+        motion_while_dragged: "Mientras se arrastra",
+        motion_landed: "Al soltarlo",
+        motion_lines: "Conectores nuevos",
+        motion_lines_drawn: "se dibujan",
+        motion_lines_at_once: "aparecen",
+        motion_pace: "Velocidad de todos estos",
+        motion_pace_slowest: "muy lento",
+        motion_pace_slow: "lento",
+        motion_pace_normal: "normal",
+        motion_pace_fast: "rápido",
+        motion_click_noise: "clic",
+        motion_clack_noise: "palanca",
+        motion_tick_noise: "tic",
+        motion_pop_noise: "brote",
+        motion_ding_noise: "campana",
+        motion_whoosh_noise: "aire",
+        motion_drop_noise: "gota",
+        motion_boom_noise: "explosión",
+        motion_zap_noise: "chispazo",
+        motion_slide_noise: "resbaladilla",
+        motion_magic_noise: "magia",
+        motion_success_noise: "acierto",
+        motion_wrong_noise: "error",
+        motion_typing_noise: "tecla",
+        motion_steam_noise: "vapor",
+        motion_motor_noise: "motor",
+        motion_no_noise: "sin sonido",
+        motion_noise_file: "un archivo mío…",
+        motion_noise_hear: "Escucharlo",
+        motion_noise_list: "Sonido",
+        motion_use_move: "usar",
         reading_title: "Diagrama desde texto",
         reading_hint: "Escribe o pega Mermaid, PlantUML, SQL, una tabla o una lista. Se dibuja mientras escribes.",
         reading_text: "Texto",
