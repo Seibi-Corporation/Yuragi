@@ -10,6 +10,14 @@ impl YuragiSizes {
     pub const CONTROL_SMALL: f32 = 28.0;
     pub const ICON: f32 = 20.0;
     pub const ICON_LARGE: f32 = 32.0;
+    /// The panel with the shapes, and one of them.
+    pub const SHAPES_PANEL: f32 = 104.0;
+    pub const SHAPE_TILE: f32 = 64.0;
+    pub const SHAPE_SAMPLE: [f32; 2] = [36.0, 24.0];
+    /// The panel of what is selected.
+    pub const INSPECTOR: f32 = 208.0;
+    /// Room for "400 %".
+    pub const ZOOM_LABEL: f32 = 56.0;
     /// Width of the horizontal logo on the start screen.
     pub const LOGO: f32 = 260.0;
     pub const LOGO_SMALL: f32 = 120.0;

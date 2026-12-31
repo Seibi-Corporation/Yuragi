@@ -1,0 +1,77 @@
+//! The colors a person gives to what they draw.
+
+use egui::Color32;
+use serde::{Deserialize, Serialize};
+
+use super::{YuragiPalette as P, YuragiTheme};
+
+/// A color by its name, so a diagram also reads well in another theme.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum YuragiSwatch {
+    #[default]
+    Paper,
+    Vermilion,
+    Amber,
+    Green,
+    Blue,
+    Crimson,
+    Ink,
+}
+
+/// The fill, outline and text of a shape.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct YuragiSwatchColors {
+    pub fill: Color32,
+    pub outline: Color32,
+    pub text: Color32,
+}
+
+impl YuragiSwatch {
+    pub const ALL: [Self; 7] = [
+        Self::Paper,
+        Self::Vermilion,
+        Self::Amber,
+        Self::Green,
+        Self::Blue,
+        Self::Crimson,
+        Self::Ink,
+    ];
+
+    #[must_use]
+    pub const fn colors(self, theme: YuragiTheme) -> YuragiSwatchColors {
+        match theme {
+            YuragiTheme::Light => match self {
+                Self::Paper => colors(P::WHITE, P::INK_800, P::INK_800),
+                Self::Vermilion => colors(P::VERMILION_100, P::VERMILION_700, P::INK_800),
+                Self::Amber => colors(P::AMBER_100, P::AMBER_800, P::INK_800),
+                Self::Green => colors(P::GREEN_100, P::GREEN_700, P::INK_800),
+                Self::Blue => colors(P::BLUE_100, P::BLUE_600, P::INK_800),
+                Self::Crimson => colors(P::CRIMSON_100, P::CRIMSON_600, P::INK_800),
+                Self::Ink => colors(P::INK_800, P::INK_800, P::WHITE),
+            },
+            YuragiTheme::Dark => match self {
+                Self::Paper => colors(P::INK_800, P::INK_200, P::WHITE),
+                Self::Vermilion => colors(P::VERMILION_900, P::VERMILION_300, P::WHITE),
+                Self::Amber => colors(P::AMBER_900, P::AMBER_400, P::WHITE),
+                Self::Green => colors(P::GREEN_900, P::GREEN_300, P::WHITE),
+                Self::Blue => colors(P::BLUE_900, P::BLUE_300, P::WHITE),
+                Self::Crimson => colors(P::CRIMSON_900, P::CRIMSON_300, P::WHITE),
+                Self::Ink => colors(P::INK_100, P::INK_100, P::INK_800),
+            },
+            YuragiTheme::HighContrast => match self {
+                Self::Paper => colors(P::WHITE, P::BLACK, P::BLACK),
+                Self::Vermilion => colors(P::WHITE, P::VERMILION_800, P::BLACK),
+                Self::Amber => colors(P::WHITE, P::AMBER_900, P::BLACK),
+                Self::Green => colors(P::WHITE, P::GREEN_800, P::BLACK),
+                Self::Blue => colors(P::WHITE, P::BLUE_700, P::BLACK),
+                Self::Crimson => colors(P::WHITE, P::CRIMSON_700, P::BLACK),
+                Self::Ink => colors(P::BLACK, P::BLACK, P::WHITE),
+            },
+        }
+    }
+}
+
+const fn colors(fill: Color32, outline: Color32, text: Color32) -> YuragiSwatchColors {
+    YuragiSwatchColors { fill, outline, text }
+}

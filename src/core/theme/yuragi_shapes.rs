@@ -18,6 +18,8 @@ impl YuragiBorders {
     /// The keyboard focus ring and the space between it and its control.
     pub const FOCUS_RING: f32 = 2.0;
     pub const FOCUS_OFFSET: f32 = 2.0;
+    /// The ring and the band that keeps it apart from a drawing.
+    pub const FOCUS_BAND: f32 = 3.0 * Self::FOCUS_RING;
     /// How far the ring reaches out of its control.
     pub const FOCUS_OUTSET: f32 = Self::FOCUS_OFFSET + Self::FOCUS_RING;
 }

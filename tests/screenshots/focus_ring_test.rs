@@ -25,12 +25,30 @@ fn walk(open: fn(Scene) -> AppHarness, controls: usize) {
 
 #[test]
 fn every_control_of_the_welcome_screen_shows_its_ring() {
-    walk(Scene::open, 7);
+    walk(Scene::open, 8);
 }
 
 #[test]
 fn every_control_of_the_gallery_shows_its_ring() {
     walk(Scene::open_gallery, 12);
+}
+
+#[test]
+fn every_control_of_the_empty_editor_shows_its_ring() {
+    // Home, 4 of zoom less the disabled one, and 8 shapes.
+    walk(Scene::open_editor, 12);
+}
+
+#[test]
+fn every_shape_and_connector_shows_its_ring() {
+    // Home, undo, 4 of zoom, 8 shapes of the panel, 4 drawn and 3 connectors.
+    walk(Scene::open_sample, 21);
+}
+
+#[test]
+fn every_control_of_the_inspector_shows_its_ring() {
+    // The same, with 4 more commands, 4 fields and 7 colors.
+    walk(Scene::open_selected, 36);
 }
 
 #[test]

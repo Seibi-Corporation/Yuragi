@@ -3,6 +3,7 @@ use egui::{Context, Theme, Ui};
 use super::AppScreen;
 use crate::core::config::AppEnvironment;
 use crate::core::theme::YuragiTypography;
+use crate::features::editor::{EditorAction, EditorScreen, EditorState};
 use crate::features::gallery::{GalleryAction, GalleryScreen};
 use crate::features::settings::{SettingsControls, SettingsState};
 use crate::features::welcome::{WelcomeAction, WelcomeScreen};
@@ -13,6 +14,7 @@ pub struct YuragiApp {
     screen: AppScreen,
     settings: SettingsState,
     gallery: GalleryScreen,
+    editor: EditorState,
 }
 
 impl YuragiApp {
@@ -24,6 +26,7 @@ impl YuragiApp {
             screen: AppScreen::default(),
             settings,
             gallery: GalleryScreen::default(),
+            editor: EditorState::default(),
         };
         app.apply_theme(ctx);
         app
@@ -39,6 +42,15 @@ impl YuragiApp {
         &self.settings
     }
 
+    #[must_use]
+    pub const fn editor(&self) -> &EditorState {
+        &self.editor
+    }
+
+    pub const fn editor_mut(&mut self) -> &mut EditorState {
+        &mut self.editor
+    }
+
     pub fn show(&mut self, ui: &mut Ui) {
         self.apply_theme(ui.ctx());
         let texts = self.settings.language().texts();
@@ -47,10 +59,15 @@ impl YuragiApp {
             AppScreen::Welcome => {
                 let has_gallery = self.environment.has_gallery();
                 match WelcomeScreen::show(ui, texts, has_gallery, settings) {
+                    Some(WelcomeAction::Start) => self.screen = AppScreen::Editor,
                     Some(WelcomeAction::OpenGallery) => self.screen = AppScreen::Gallery,
                     None => {}
                 }
             }
+            AppScreen::Editor => match EditorScreen::show(ui, texts, &mut self.editor) {
+                Some(EditorAction::Leave) => self.screen = AppScreen::Welcome,
+                None => {}
+            },
             AppScreen::Gallery => match self.gallery.show(ui, texts, settings) {
                 Some(GalleryAction::Leave) => self.screen = AppScreen::Welcome,
                 None => {}

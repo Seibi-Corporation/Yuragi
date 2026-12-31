@@ -61,7 +61,11 @@ fn words_come_from_the_texts() {
         for (number, line) in code_lines(&file) {
             for text in line.split('"').skip(1).step_by(2) {
                 let is_a_name = text.chars().all(|c| c.is_ascii_lowercase() || "_.-".contains(c));
-                assert!(is_a_name, "{}:{number} has the text \"{text}\"", file.path);
+                assert!(
+                    is_a_name || text == "\\n",
+                    "{}:{number} has the text \"{text}\"",
+                    file.path
+                );
             }
         }
     }

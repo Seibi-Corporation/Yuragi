@@ -8,6 +8,24 @@ use crate::core::theme::{YuragiBorders, YuragiColors, YuragiSpacing};
 pub struct YuragiFocusRing;
 
 impl YuragiFocusRing {
+    /// The same over a drawing: a band of the background on both sides keeps
+    /// the ring apart from any line that crosses it.
+    pub fn show_over_drawing(ui: &Ui, response: &Response, corner_radius: f32) {
+        if response.has_focus() {
+            let edge = response.rect.round_to_pixels(ui.pixels_per_point());
+            let band =
+                Stroke::new(YuragiBorders::FOCUS_BAND, YuragiColors::of(ui.ctx()).background);
+            let middle = YuragiBorders::FOCUS_OFFSET + YuragiBorders::FOCUS_RING / 2.0;
+            ui.painter().rect_stroke(
+                edge.expand(middle),
+                corner_radius + middle,
+                band,
+                StrokeKind::Middle,
+            );
+        }
+        Self::show(ui, response, corner_radius);
+    }
+
     /// Paints the ring when the control has the focus, and brings it into view.
     pub fn show(ui: &Ui, response: &Response, corner_radius: f32) {
         if !response.has_focus() {

@@ -8,12 +8,13 @@ use egui::{Color32, Key, Pos2, Rect, pos2};
 use egui_kittest::kittest::{NodeT as _, Queryable as _};
 use image::RgbaImage;
 use yuragi::core::theme::{YuragiBorders, YuragiColors, YuragiRadius};
+use yuragi::features::editor::ConnectorRoute;
 
 use super::AppHarness;
 use super::contrast::contrast;
 
 const GRAPHIC: f32 = 3.0;
-const CONTROLS: [Role; 2] = [Role::Button, Role::RadioButton];
+const CONTROLS: [Role; 3] = [Role::Button, Role::RadioButton, Role::SpinButton];
 /// More than any screen has: the walk must end by itself.
 const MOST_CONTROLS: usize = 200;
 
@@ -37,7 +38,11 @@ pub fn audit(harness: &mut AppHarness, title: &str) -> Vec<String> {
 
 pub fn focused(harness: &AppHarness) -> Option<(String, Rect)> {
     harness.query_all_by(|node| node.is_focused()).find_map(|node| {
-        let label = node.accesskit_node().label()?;
+        if node.accesskit_node().role() == Role::Window {
+            return None;
+        }
+        let label = node.accesskit_node().label();
+        let label = label.unwrap_or_else(|| panic!("{node:?} has no name"));
         Some((label, node.rect()))
     })
 }
@@ -57,6 +62,9 @@ fn check(harness: &mut AppHarness, title: &str, rect: Rect) {
 
     for node in harness.query_all_by(|node| CONTROLS.contains(&node.role())) {
         let other = node.rect();
+        if is_under_a_panel(harness, other) {
+            continue;
+        }
         let is_itself = other.center().distance(rect.center()) < 1.0;
         let contains_it = other.contains_rect(rect);
         assert!(
@@ -104,4 +112,17 @@ fn pixel(picture: &RgbaImage, point: Pos2, scale: f32) -> Color32 {
 
 fn near(a: Color32, b: Color32) -> bool {
     a.to_array().iter().zip(b.to_array()).all(|(a, b)| a.abs_diff(b) <= 40)
+}
+
+/// Whether it is a part of the diagram that is out of view.
+fn is_under_a_panel(harness: &AppHarness, rect: Rect) -> bool {
+    let editor = harness.state().editor();
+    let diagram = editor.diagram();
+    let frame = |id| diagram.shape(id).map(|shape| shape.frame);
+    let connectors = diagram.connectors().iter().filter_map(|one| {
+        ConnectorRoute::middle(&ConnectorRoute::between(frame(one.from)?, frame(one.to)?))
+    });
+    let mut places = diagram.shapes().iter().map(|shape| shape.frame.center()).chain(connectors);
+    let is_drawn = places.any(|place| editor.camera.to_screen(place).distance(rect.center()) < 1.0);
+    is_drawn && !editor.camera.view().contains(rect.center())
 }

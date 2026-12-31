@@ -61,3 +61,18 @@ fn welcome() {
 fn gallery() {
     every_scene("gallery", Scene::open_gallery);
 }
+
+#[test]
+fn editor_empty() {
+    every_scene("editor_empty", Scene::open_editor);
+}
+
+#[test]
+fn editor_sample() {
+    every_scene("editor_sample", Scene::open_sample);
+}
+
+#[test]
+fn editor_selected() {
+    every_scene("editor_selected", Scene::open_selected);
+}

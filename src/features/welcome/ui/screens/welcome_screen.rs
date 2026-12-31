@@ -7,6 +7,7 @@ use crate::core::widgets::{YuragiButton, YuragiButtonVariant, YuragiLogo, Yuragi
 /// What the person asked for. The app decides where it leads.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum WelcomeAction {
+    Start,
     OpenGallery,
 }
 
@@ -34,15 +35,20 @@ impl WelcomeScreen {
             });
             ui.add_space(YuragiSpacing::GAP_24);
             settings(ui);
-            if has_gallery {
-                ui.add_space(YuragiSpacing::GAP_32);
-                let open =
-                    YuragiButton::new(texts.welcome_open_gallery, YuragiButtonVariant::Primary)
-                        .icon(YuragiIcons::GALLERY);
-                if open.show(ui).clicked() {
-                    action = Some(WelcomeAction::OpenGallery);
+            ui.add_space(YuragiSpacing::GAP_32);
+            ui.horizontal_wrapped(|ui| {
+                let start = YuragiButton::new(texts.welcome_start, YuragiButtonVariant::Primary);
+                if start.icon(YuragiIcons::ARROW).show(ui).clicked() {
+                    action = Some(WelcomeAction::Start);
                 }
-            }
+                if has_gallery {
+                    let label = texts.welcome_open_gallery;
+                    let open = YuragiButton::new(label, YuragiButtonVariant::Secondary);
+                    if open.icon(YuragiIcons::GALLERY).show(ui).clicked() {
+                        action = Some(WelcomeAction::OpenGallery);
+                    }
+                }
+            });
             action
         })
     }

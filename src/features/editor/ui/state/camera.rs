@@ -1,0 +1,99 @@
+use egui::{Pos2, Rect, Vec2};
+
+use crate::core::theme::YuragiCanvas;
+
+/// Which part of the canvas is in view, and how large.
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub struct Camera {
+    /// The point of the diagram in the corner of the view.
+    corner: Pos2,
+    zoom: f32,
+    /// Where the view is in the window.
+    view: Rect,
+}
+
+impl Default for Camera {
+    fn default() -> Self {
+        Self { corner: Pos2::ZERO, zoom: 1.0, view: Rect::ZERO }
+    }
+}
+
+impl Camera {
+    #[must_use]
+    pub const fn zoom(&self) -> f32 {
+        self.zoom
+    }
+
+    #[must_use]
+    pub const fn view(&self) -> Rect {
+        self.view
+    }
+
+    pub const fn set_view(&mut self, view: Rect) {
+        self.view = view;
+    }
+
+    #[must_use]
+    pub fn to_screen(&self, point: Pos2) -> Pos2 {
+        self.view.min + (point - self.corner) * self.zoom
+    }
+
+    #[must_use]
+    pub fn rect_to_screen(&self, rect: Rect) -> Rect {
+        Rect::from_min_max(self.to_screen(rect.min), self.to_screen(rect.max))
+    }
+
+    #[must_use]
+    pub fn to_diagram(&self, point: Pos2) -> Pos2 {
+        self.corner + (point - self.view.min) / self.zoom
+    }
+
+    /// The middle of what is in view.
+    #[must_use]
+    pub fn center(&self) -> Pos2 {
+        self.to_diagram(self.view.center())
+    }
+
+    pub fn pan(&mut self, pixels: Vec2) {
+        self.corner -= pixels / self.zoom;
+    }
+
+    /// Zooms and leaves the point under `anchor` where it was.
+    pub fn zoom_by(&mut self, factor: f32, anchor: Pos2) {
+        let fixed = self.to_diagram(anchor);
+        self.zoom = (self.zoom * factor).clamp(YuragiCanvas::ZOOM_MIN, YuragiCanvas::ZOOM_MAX);
+        self.corner = fixed - (anchor - self.view.min) / self.zoom;
+    }
+
+    /// Back to 100 %, around the middle of the view.
+    pub fn reset_zoom(&mut self) {
+        self.zoom_by(self.zoom.recip(), self.view.center());
+    }
+
+    /// Shows all of `bounds`, never larger than 100 %.
+    pub fn fit(&mut self, bounds: Rect) {
+        let room = self.view.shrink(YuragiCanvas::FIT_MARGIN).size().max(Vec2::splat(1.0));
+        let zoom = (room / bounds.size().max(Vec2::splat(1.0))).min_elem();
+        self.zoom = zoom.clamp(YuragiCanvas::ZOOM_MIN, 1.0);
+        self.corner = bounds.center() - self.view.size() / 2.0 / self.zoom;
+    }
+
+    /// Moves as little as possible so that `rect` is in view.
+    pub fn reveal(&mut self, rect: Rect) {
+        let room = self.view.shrink(YuragiCanvas::FIT_MARGIN);
+        let rect = self.rect_to_screen(rect);
+        let along = |low: f32, high: f32, start: f32, end: f32| {
+            if low < start {
+                start - low
+            } else if high > end {
+                (end - high).max(start - low)
+            } else {
+                0.0
+            }
+        };
+        self.pan(Vec2::new(
+            along(rect.left(), rect.right(), room.left(), room.right()),
+            along(rect.top(), rect.bottom(), room.top(), room.bottom()),
+        ));
+    }
+}

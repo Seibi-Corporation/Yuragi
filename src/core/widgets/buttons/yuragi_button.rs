@@ -14,11 +14,12 @@ pub struct YuragiButton<'a> {
     variant: YuragiButtonVariant,
     icon: Option<YuragiIcon>,
     enabled: bool,
+    margin: f32,
 }
 
 impl<'a> YuragiButton<'a> {
     pub const fn new(label: &'a str, variant: YuragiButtonVariant) -> Self {
-        Self { label, variant, icon: None, enabled: true }
+        Self { label, variant, icon: None, enabled: true, margin: YuragiSpacing::GAP_16 }
     }
 
     pub const fn icon(mut self, icon: YuragiIcon) -> Self {
@@ -28,6 +29,12 @@ impl<'a> YuragiButton<'a> {
 
     pub const fn enabled(mut self, enabled: bool) -> Self {
         self.enabled = enabled;
+        self
+    }
+
+    /// Less room on the sides, for a toolbar.
+    pub const fn compact(mut self) -> Self {
+        self.margin = YuragiSpacing::GAP_8;
         self
     }
 
@@ -41,14 +48,14 @@ impl<'a> YuragiButton<'a> {
         );
         let icon_width = self.icon.map_or(0.0, |_| YuragiSizes::ICON + YuragiSpacing::GAP_8);
         let content = icon_width + galley.size().x;
-        let size = vec2(content + 2.0 * YuragiSpacing::GAP_16, YuragiSizes::CONTROL);
+        let size = vec2(content + 2.0 * self.margin, YuragiSizes::CONTROL);
         let (rect, response) =
             ui.allocate_exact_size(size, if enabled { Sense::click() } else { Sense::hover() });
         response.widget_info(|| WidgetInfo::labeled(Role::Button, enabled, self.label));
 
         let look = YuragiButtonLook::new(self.variant, &colors, &response, enabled);
         ui.painter().rect(rect, YuragiRadius::CONTROL, look.fill, look.border, StrokeKind::Inside);
-        let start = rect.left_center() + vec2(YuragiSpacing::GAP_16, 0.0);
+        let start = rect.left_center() + vec2(self.margin, 0.0);
         if let Some(icon) = self.icon {
             let square = vec2(YuragiSizes::ICON, YuragiSizes::ICON);
             let place = egui::Align2::LEFT_CENTER.anchor_size(start, square);

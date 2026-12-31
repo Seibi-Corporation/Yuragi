@@ -1,0 +1,9 @@
+mod camera_test;
+mod canvas_keyboard_test;
+mod canvas_pointer_test;
+mod connector_route_test;
+mod diagram_test;
+mod editor_command_test;
+mod editor_state_test;
+mod gestures_test;
+mod snapping_test;

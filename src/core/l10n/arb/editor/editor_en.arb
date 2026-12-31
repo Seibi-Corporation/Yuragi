@@ -1,0 +1,221 @@
+{
+  "@@locale": "en",
+  "editorHome": "Home",
+  "@editorHome": {
+    "description": "Goes back to the start screen"
+  },
+  "editorUndo": "Undo",
+  "@editorUndo": {
+    "description": "Takes back the last change"
+  },
+  "editorRedo": "Redo",
+  "@editorRedo": {
+    "description": "Puts back a change that was undone"
+  },
+  "editorConnect": "Connect",
+  "@editorConnect": {
+    "description": "Joins the selected shapes with an arrow"
+  },
+  "editorDuplicate": "Duplicate",
+  "@editorDuplicate": {
+    "description": "Makes a copy of the selection"
+  },
+  "editorFront": "Bring to front",
+  "@editorFront": {
+    "description": "Puts the selection over the rest"
+  },
+  "editorSendBack": "Send to back",
+  "@editorSendBack": {
+    "description": "Puts the selection under the rest"
+  },
+  "editorDelete": "Delete",
+  "@editorDelete": {
+    "description": "Deletes the selection"
+  },
+  "editorSelectAll": "Select all",
+  "@editorSelectAll": {
+    "description": "Selects every shape"
+  },
+  "editorZoomIn": "Zoom in",
+  "@editorZoomIn": {
+    "description": "Makes the canvas look larger"
+  },
+  "editorZoomOut": "Zoom out",
+  "@editorZoomOut": {
+    "description": "Makes the canvas look smaller"
+  },
+  "editorZoomReset": "Actual size",
+  "@editorZoomReset": {
+    "description": "Shows the canvas at 100 %"
+  },
+  "editorFit": "See everything",
+  "@editorFit": {
+    "description": "Fits the whole diagram in the window"
+  },
+  "editorPercent": "{value}%",
+  "@editorPercent": {
+    "description": "The current zoom",
+    "placeholders": {
+      "value": {
+        "type": "String",
+        "example": "125"
+      }
+    }
+  },
+  "editorTip": "{action} ({keys})",
+  "@editorTip": {
+    "description": "Help of a button: what it does and its keys",
+    "placeholders": {
+      "action": {
+        "type": "String",
+        "example": "Undo"
+      },
+      "keys": {
+        "type": "String",
+        "example": "Ctrl+Z"
+      }
+    }
+  },
+  "editorShapes": "Shapes",
+  "@editorShapes": {
+    "description": "Title of the panel with the shapes"
+  },
+  "editorRectangle": "Rectangle",
+  "@editorRectangle": {
+    "description": "A shape"
+  },
+  "editorRounded": "Rounded",
+  "@editorRounded": {
+    "description": "A rectangle with round corners"
+  },
+  "editorEllipse": "Ellipse",
+  "@editorEllipse": {
+    "description": "A shape"
+  },
+  "editorDiamond": "Diamond",
+  "@editorDiamond": {
+    "description": "A shape, for decisions"
+  },
+  "editorParallelogram": "Parallelogram",
+  "@editorParallelogram": {
+    "description": "A shape"
+  },
+  "editorTriangle": "Triangle",
+  "@editorTriangle": {
+    "description": "A shape"
+  },
+  "editorCylinder": "Cylinder",
+  "@editorCylinder": {
+    "description": "A shape, for stored data"
+  },
+  "editorText": "Text",
+  "@editorText": {
+    "description": "A text with no outline"
+  },
+  "editorNamed": "{kind}: {text}",
+  "@editorNamed": {
+    "description": "How a screen reader names a shape",
+    "placeholders": {
+      "kind": {
+        "type": "String",
+        "example": "Rectangle"
+      },
+      "text": {
+        "type": "String",
+        "example": "Start"
+      }
+    }
+  },
+  "editorConnector": "Connector",
+  "@editorConnector": {
+    "description": "An arrow between two shapes"
+  },
+  "editorConnectorNamed": "Connector from {from} to {to}",
+  "@editorConnectorNamed": {
+    "description": "How a screen reader names an arrow",
+    "placeholders": {
+      "from": {
+        "type": "String",
+        "example": "Start"
+      },
+      "to": {
+        "type": "String",
+        "example": "End"
+      }
+    }
+  },
+  "editorEmptyTitle": "Your canvas is ready",
+  "@editorEmptyTitle": {
+    "description": "Shown while there is nothing drawn"
+  },
+  "editorEmptyHint": "Click a shape, or drag it here.",
+  "@editorEmptyHint": {
+    "description": "How to begin"
+  },
+  "editorSelected": "{count} selected",
+  "@editorSelected": {
+    "description": "Title of the panel when several objects are selected",
+    "placeholders": {
+      "count": {
+        "type": "String",
+        "example": "3"
+      }
+    }
+  },
+  "editorPositionX": "X",
+  "@editorPositionX": {
+    "description": "Distance from the left"
+  },
+  "editorPositionY": "Y",
+  "@editorPositionY": {
+    "description": "Distance from the top"
+  },
+  "editorWidth": "Width",
+  "@editorWidth": {
+    "description": "Width of a shape"
+  },
+  "editorHeight": "Height",
+  "@editorHeight": {
+    "description": "Height of a shape"
+  },
+  "editorColor": "Color",
+  "@editorColor": {
+    "description": "The color of a shape"
+  },
+  "editorPaper": "Paper",
+  "@editorPaper": {
+    "description": "A color: the plain one"
+  },
+  "editorVermilion": "Vermilion",
+  "@editorVermilion": {
+    "description": "A color: orange red"
+  },
+  "editorAmber": "Amber",
+  "@editorAmber": {
+    "description": "A color"
+  },
+  "editorGreen": "Green",
+  "@editorGreen": {
+    "description": "A color"
+  },
+  "editorBlue": "Blue",
+  "@editorBlue": {
+    "description": "A color"
+  },
+  "editorCrimson": "Crimson",
+  "@editorCrimson": {
+    "description": "A color: deep red"
+  },
+  "editorInk": "Ink",
+  "@editorInk": {
+    "description": "A color: the darkest"
+  },
+  "editorWriteHint": "To write in it, double-click it or just type.",
+  "@editorWriteHint": {
+    "description": "How to add text to a shape"
+  },
+  "editorConnectHint": "Drag a dot to join it with another. Click the dot to add one.",
+  "@editorConnectHint": {
+    "description": "How to connect shapes"
+  }
+}

@@ -1,0 +1,150 @@
+use egui::{Align2, CursorIcon, Id, Key, PointerButton, Pos2, Rect, Sense, Ui, UiBuilder};
+
+use super::super::super::data::models::ObjectId;
+use super::super::state::EditorState;
+use super::canvas_overlay::{gesture, grid, guides, new_shape};
+use super::{canvas_connectors, canvas_handles, canvas_shapes, canvas_text};
+use crate::core::l10n::YuragiTexts;
+use crate::core::theme::{
+    YuragiCanvas, YuragiColors, YuragiRadius, YuragiSpacing, YuragiTypography,
+};
+use crate::core::widgets::YuragiFocusRing;
+
+/// The canvas: what is drawn, and everything the pointer does on it.
+pub struct Canvas;
+
+impl Canvas {
+    pub fn show(ui: &mut Ui, texts: &YuragiTexts, state: &mut EditorState) {
+        let view = ui.available_rect_before_wrap();
+        state.camera.set_view(view);
+        // The keyboard goes from shape to shape, so the canvas itself is not a
+        // stop for the Tab key.
+        let sense = Sense::click_and_drag() - Sense::FOCUSABLE;
+        let background = ui.allocate_rect(view, sense);
+        let ui = &mut ui.new_child(UiBuilder::new().max_rect(view));
+        ui.set_clip_rect(view);
+
+        let panning = navigate(ui, view, state);
+        grid(ui.painter(), &state.camera, YuragiColors::of(ui.ctx()).grid);
+        let connector = canvas_connectors::show(ui, texts, state);
+        let shape = canvas_shapes::show(ui, texts, state, panning);
+        canvas_handles::show(ui, state, panning);
+        // After every shape, or the ones on top would cover it.
+        if let Some(focused) = shape.or(connector) {
+            YuragiFocusRing::show_over_drawing(ui, &focused, YuragiRadius::CONTROL);
+        }
+        canvas_text::show(ui, texts, state);
+
+        if !panning {
+            select_box(ui, &background, state);
+        }
+        guides(ui, state);
+        gesture(ui, state);
+        // Over the panels too: it comes from one of them.
+        new_shape(ui.ctx(), state);
+        if state.diagram().shapes().is_empty() && state.gesture().is_none() {
+            empty(ui, view, texts);
+        }
+    }
+}
+
+/// The identity of an object for the keyboard and the pointer.
+pub fn object_id(id: ObjectId) -> Id {
+    Id::unique(("yuragi_object", id.0))
+}
+
+/// The place of the pointer in the diagram.
+pub fn pointer(ui: &Ui, state: &EditorState) -> Option<Pos2> {
+    ui.input(|input| input.pointer.latest_pos()).map(|place| state.camera.to_diagram(place))
+}
+
+/// Where the button went down, which is a little before the drag began.
+pub fn press(ui: &Ui, state: &EditorState) -> Option<Pos2> {
+    ui.input(|input| input.pointer.press_origin()).map(|place| state.camera.to_diagram(place))
+}
+
+/// Carries on or ends a drag that began on `response`.
+pub fn follow(ui: &Ui, response: &egui::Response, state: &mut EditorState) {
+    let Some(place) = pointer(ui, state) else { return };
+    let (free, even) = ui.input(|input| (input.modifiers.alt, input.modifiers.shift));
+    if response.dragged_by(PointerButton::Primary) {
+        state.drag_to(place, free, even);
+    }
+    if response.drag_stopped_by(PointerButton::Primary) {
+        let from = match state.gesture() {
+            Some(super::super::state::Gesture::Connect { from, .. }) => Some(*from),
+            _ => None,
+        };
+        let target = shape_at(state, place).filter(|target| Some(*target) != from);
+        state.finish_gesture(place, target);
+    }
+}
+
+/// The top shape at a point.
+pub fn shape_at(state: &EditorState, place: Pos2) -> Option<ObjectId> {
+    let mut shapes = state.diagram().shapes().iter().rev();
+    shapes.find(|shape| shape.frame.contains(place)).map(|shape| shape.id)
+}
+
+/// Wheel, pinch, middle button, or Space and drag. Says if it is panning now.
+fn navigate(ui: &Ui, view: Rect, state: &mut EditorState) -> bool {
+    let place = ui.input(|input| input.pointer.latest_pos()).filter(|place| view.contains(*place));
+    let is_ours = place.is_some_and(|place| ui.ctx().layer_id_at(place) == Some(ui.layer_id()));
+    let Some(place) = place.filter(|_| is_ours) else { return false };
+    let (zoom, scroll) = ui.input(|input| (input.zoom_delta(), input.smooth_scroll_delta()));
+    if (zoom - 1.0).abs() > f32::EPSILON {
+        state.camera.zoom_by(zoom, place);
+    } else {
+        state.camera.pan(scroll);
+    }
+    let is_writing = ui.ctx().text_edit_focused();
+    let (space, primary, middle, delta) = ui.input(|input| {
+        let pointer = &input.pointer;
+        (
+            input.key_down(Key::Space) && !is_writing,
+            pointer.primary_down(),
+            pointer.middle_down(),
+            pointer.delta(),
+        )
+    });
+    let panning = state.gesture().is_none() && (middle || (space && primary));
+    if panning {
+        state.camera.pan(delta);
+    }
+    if panning || space {
+        ui.set_cursor_icon(if panning { CursorIcon::Grabbing } else { CursorIcon::Grab });
+    }
+    panning
+}
+
+fn select_box(ui: &Ui, background: &egui::Response, state: &mut EditorState) {
+    let keep = ui.input(|input| input.modifiers.shift);
+    if background.clicked() && !keep {
+        state.select([]);
+    }
+    if background.drag_started_by(PointerButton::Primary)
+        && let Some(start) = press(ui, state)
+    {
+        state.start_marquee(start, keep);
+    }
+    follow(ui, background, state);
+}
+
+fn empty(ui: &Ui, view: Rect, texts: &YuragiTexts) {
+    let colors = YuragiColors::of(ui.ctx());
+    let title = ui.painter().text(
+        view.center(),
+        Align2::CENTER_BOTTOM,
+        texts.editor_empty_title,
+        YuragiTypography::TITLE_2.font(),
+        colors.text,
+    );
+    let hint = ui.painter().layout(
+        texts.editor_empty_hint.to_owned(),
+        YuragiTypography::BODY.font(),
+        colors.muted,
+        view.width() - 2.0 * YuragiCanvas::TEXT_MARGIN,
+    );
+    let corner = title.center_bottom() + egui::vec2(-hint.size().x / 2.0, YuragiSpacing::GAP_4);
+    ui.painter().galley(corner, hint, colors.muted);
+}

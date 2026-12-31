@@ -2,6 +2,7 @@
   "@@locale": "es",
   "@@x-template": "welcome_en.arb",
   "welcomeTitle": "Diagramas que se mueven y responden",
-  "welcomeMessage": "El lienzo viene en camino. Por ahora, elige cómo se ve y en qué idioma habla Yuragi.",
+  "welcomeMessage": "Dibuja figuras, únelas y muévelas. Las animaciones vienen en camino.",
+  "welcomeStart": "Empezar a dibujar",
   "welcomeOpenGallery": "Abrir la galería"
 }

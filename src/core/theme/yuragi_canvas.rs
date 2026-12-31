@@ -1,0 +1,53 @@
+//! The measures of the canvas.
+
+/// Sizes in pixels, except the zoom, which is how many times larger.
+pub struct YuragiCanvas;
+
+impl YuragiCanvas {
+    /// Between two dots of the background.
+    pub const GRID: f32 = 24.0;
+    /// The dots thin out when they would get closer than this.
+    pub const GRID_MIN: f32 = 16.0;
+    pub const GRID_DOT: f32 = 1.0;
+    /// Positions and sizes are multiples of this one.
+    pub const SNAP: f32 = 8.0;
+    /// How near a guide pulls.
+    pub const SNAP_REACH: f32 = 6.0;
+
+    /// A new shape, and a new text.
+    pub const SHAPE: [f32; 2] = [160.0, 80.0];
+    pub const TEXT: [f32; 2] = [160.0, 40.0];
+    pub const SHAPE_MIN: f32 = 24.0;
+    /// Between a shape and the connected one that a click creates.
+    pub const NEIGHBOR_GAP: f32 = 72.0;
+    /// How far a copy lands from the original.
+    pub const COPY_STEP: f32 = 24.0;
+    pub const OUTLINE: f32 = 1.5;
+    pub const TEXT_MARGIN: f32 = 12.0;
+    /// How much of the width a text uses in a figure with slanted or pointed
+    /// sides, from 0 to 1.
+    pub const TEXT_IN_SLANTED: f32 = 0.7;
+    pub const TEXT_IN_POINTED: f32 = 0.5;
+    /// Text is not drawn when it would be smaller than this.
+    pub const TEXT_VISIBLE: f32 = 3.0;
+
+    pub const CONNECTOR: f32 = 2.0;
+    pub const CONNECTOR_CORNER: f32 = 8.0;
+    pub const ARROW: f32 = 10.0;
+    /// How far a connector leaves a shape before it turns.
+    pub const STUB: f32 = 24.0;
+
+    /// The square of a corner that resizes, and the area that answers.
+    pub const HANDLE: f32 = 9.0;
+    pub const HANDLE_HIT: f32 = 24.0;
+    pub const EDGE_HIT: f32 = 10.0;
+    /// The dots that start a connector.
+    pub const DOT: f32 = 6.0;
+    pub const DOT_DISTANCE: f32 = 22.0;
+
+    pub const ZOOM_MIN: f32 = 0.1;
+    pub const ZOOM_MAX: f32 = 4.0;
+    pub const ZOOM_STEP: f32 = 1.25;
+    /// Free space around everything when the diagram is fitted in the window.
+    pub const FIT_MARGIN: f32 = 48.0;
+}

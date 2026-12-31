@@ -5,6 +5,94 @@
 pub struct YuragiTexts {
     /// Button that returns to the previous screen
     pub common_back: &'static str,
+    /// Goes back to the start screen
+    pub editor_home: &'static str,
+    /// Takes back the last change
+    pub editor_undo: &'static str,
+    /// Puts back a change that was undone
+    pub editor_redo: &'static str,
+    /// Joins the selected shapes with an arrow
+    pub editor_connect: &'static str,
+    /// Makes a copy of the selection
+    pub editor_duplicate: &'static str,
+    /// Puts the selection over the rest
+    pub editor_front: &'static str,
+    /// Puts the selection under the rest
+    pub editor_send_back: &'static str,
+    /// Deletes the selection
+    pub editor_delete: &'static str,
+    /// Selects every shape
+    pub editor_select_all: &'static str,
+    /// Makes the canvas look larger
+    pub editor_zoom_in: &'static str,
+    /// Makes the canvas look smaller
+    pub editor_zoom_out: &'static str,
+    /// Shows the canvas at 100 %
+    pub editor_zoom_reset: &'static str,
+    /// Fits the whole diagram in the window
+    pub editor_fit: &'static str,
+    /// The current zoom
+    editor_percent_template: &'static str,
+    /// Help of a button: what it does and its keys
+    editor_tip_template: &'static str,
+    /// Title of the panel with the shapes
+    pub editor_shapes: &'static str,
+    /// A shape
+    pub editor_rectangle: &'static str,
+    /// A rectangle with round corners
+    pub editor_rounded: &'static str,
+    /// A shape
+    pub editor_ellipse: &'static str,
+    /// A shape, for decisions
+    pub editor_diamond: &'static str,
+    /// A shape
+    pub editor_parallelogram: &'static str,
+    /// A shape
+    pub editor_triangle: &'static str,
+    /// A shape, for stored data
+    pub editor_cylinder: &'static str,
+    /// A text with no outline
+    pub editor_text: &'static str,
+    /// How a screen reader names a shape
+    editor_named_template: &'static str,
+    /// An arrow between two shapes
+    pub editor_connector: &'static str,
+    /// How a screen reader names an arrow
+    editor_connector_named_template: &'static str,
+    /// Shown while there is nothing drawn
+    pub editor_empty_title: &'static str,
+    /// How to begin
+    pub editor_empty_hint: &'static str,
+    /// Title of the panel when several objects are selected
+    editor_selected_template: &'static str,
+    /// Distance from the left
+    pub editor_position_x: &'static str,
+    /// Distance from the top
+    pub editor_position_y: &'static str,
+    /// Width of a shape
+    pub editor_width: &'static str,
+    /// Height of a shape
+    pub editor_height: &'static str,
+    /// The color of a shape
+    pub editor_color: &'static str,
+    /// A color: the plain one
+    pub editor_paper: &'static str,
+    /// A color: orange red
+    pub editor_vermilion: &'static str,
+    /// A color
+    pub editor_amber: &'static str,
+    /// A color
+    pub editor_green: &'static str,
+    /// A color
+    pub editor_blue: &'static str,
+    /// A color: deep red
+    pub editor_crimson: &'static str,
+    /// A color: the darkest
+    pub editor_ink: &'static str,
+    /// How to add text to a shape
+    pub editor_write_hint: &'static str,
+    /// How to connect shapes
+    pub editor_connect_hint: &'static str,
     /// A choice could not be written to disk
     pub error_storage: &'static str,
     /// DEV ONLY: title of the gallery
@@ -63,6 +151,8 @@ pub struct YuragiTexts {
     pub welcome_title: &'static str,
     /// Explains what can be done in this version
     pub welcome_message: &'static str,
+    /// Opens the canvas
+    pub welcome_start: &'static str,
     /// DEV ONLY: opens the gallery of pieces
     pub welcome_open_gallery: &'static str,
 }
@@ -70,6 +160,50 @@ pub struct YuragiTexts {
 impl YuragiTexts {
     pub const EN: Self = Self {
         common_back: "Back",
+        editor_home: "Home",
+        editor_undo: "Undo",
+        editor_redo: "Redo",
+        editor_connect: "Connect",
+        editor_duplicate: "Duplicate",
+        editor_front: "Bring to front",
+        editor_send_back: "Send to back",
+        editor_delete: "Delete",
+        editor_select_all: "Select all",
+        editor_zoom_in: "Zoom in",
+        editor_zoom_out: "Zoom out",
+        editor_zoom_reset: "Actual size",
+        editor_fit: "See everything",
+        editor_percent_template: "{value}%",
+        editor_tip_template: "{action} ({keys})",
+        editor_shapes: "Shapes",
+        editor_rectangle: "Rectangle",
+        editor_rounded: "Rounded",
+        editor_ellipse: "Ellipse",
+        editor_diamond: "Diamond",
+        editor_parallelogram: "Parallelogram",
+        editor_triangle: "Triangle",
+        editor_cylinder: "Cylinder",
+        editor_text: "Text",
+        editor_named_template: "{kind}: {text}",
+        editor_connector: "Connector",
+        editor_connector_named_template: "Connector from {from} to {to}",
+        editor_empty_title: "Your canvas is ready",
+        editor_empty_hint: "Click a shape, or drag it here.",
+        editor_selected_template: "{count} selected",
+        editor_position_x: "X",
+        editor_position_y: "Y",
+        editor_width: "Width",
+        editor_height: "Height",
+        editor_color: "Color",
+        editor_paper: "Paper",
+        editor_vermilion: "Vermilion",
+        editor_amber: "Amber",
+        editor_green: "Green",
+        editor_blue: "Blue",
+        editor_crimson: "Crimson",
+        editor_ink: "Ink",
+        editor_write_hint: "To write in it, double-click it or just type.",
+        editor_connect_hint: "Drag a dot to join it with another. Click the dot to add one.",
         error_storage: "Your settings could not be saved. They work until you close Yuragi.",
         gallery_title: "Gallery",
         gallery_intro: "Every piece of the interface, to try it by hand.",
@@ -98,12 +232,57 @@ impl YuragiTexts {
         settings_language_english: "English",
         settings_language_spanish: "Español",
         welcome_title: "Diagrams that move and answer",
-        welcome_message: "The canvas is on its way. For now, choose how Yuragi looks and speaks.",
+        welcome_message: "Draw shapes, join them and move them around. The animations are on their way.",
+        welcome_start: "Start drawing",
         welcome_open_gallery: "Open the gallery",
     };
 
     pub const ES: Self = Self {
         common_back: "Volver",
+        editor_home: "Inicio",
+        editor_undo: "Deshacer",
+        editor_redo: "Rehacer",
+        editor_connect: "Conectar",
+        editor_duplicate: "Duplicar",
+        editor_front: "Traer al frente",
+        editor_send_back: "Enviar al fondo",
+        editor_delete: "Eliminar",
+        editor_select_all: "Seleccionar todo",
+        editor_zoom_in: "Acercar",
+        editor_zoom_out: "Alejar",
+        editor_zoom_reset: "Tamaño real",
+        editor_fit: "Ver todo",
+        editor_percent_template: "{value} %",
+        editor_tip_template: "{action} ({keys})",
+        editor_shapes: "Figuras",
+        editor_rectangle: "Rectángulo",
+        editor_rounded: "Redondeado",
+        editor_ellipse: "Elipse",
+        editor_diamond: "Rombo",
+        editor_parallelogram: "Paralelogramo",
+        editor_triangle: "Triángulo",
+        editor_cylinder: "Cilindro",
+        editor_text: "Texto",
+        editor_named_template: "{kind}: {text}",
+        editor_connector: "Conector",
+        editor_connector_named_template: "Conector de {from} a {to}",
+        editor_empty_title: "Tu lienzo está listo",
+        editor_empty_hint: "Haz clic en una figura o arrástrala aquí.",
+        editor_selected_template: "{count} seleccionados",
+        editor_position_x: "X",
+        editor_position_y: "Y",
+        editor_width: "Ancho",
+        editor_height: "Alto",
+        editor_color: "Color",
+        editor_paper: "Papel",
+        editor_vermilion: "Bermellón",
+        editor_amber: "Ámbar",
+        editor_green: "Verde",
+        editor_blue: "Azul",
+        editor_crimson: "Carmesí",
+        editor_ink: "Tinta",
+        editor_write_hint: "Para escribir en ella, haz doble clic o solo teclea.",
+        editor_connect_hint: "Arrastra un punto para unirla con otra. Haz clic en el punto para agregar una.",
         error_storage: "No se pudieron guardar tus ajustes. Funcionan hasta que cierres Yuragi.",
         gallery_title: "Galería",
         gallery_intro: "Todas las piezas de la interfaz, para probarlas a mano.",
@@ -132,9 +311,40 @@ impl YuragiTexts {
         settings_language_english: "English",
         settings_language_spanish: "Español",
         welcome_title: "Diagramas que se mueven y responden",
-        welcome_message: "El lienzo viene en camino. Por ahora, elige cómo se ve y en qué idioma habla Yuragi.",
+        welcome_message: "Dibuja figuras, únelas y muévelas. Las animaciones vienen en camino.",
+        welcome_start: "Empezar a dibujar",
         welcome_open_gallery: "Abrir la galería",
     };
+
+    /// The current zoom
+    #[must_use]
+    pub fn editor_percent(&self, value: &str) -> String {
+        self.editor_percent_template.replace("{value}", value)
+    }
+
+    /// Help of a button: what it does and its keys
+    #[must_use]
+    pub fn editor_tip(&self, action: &str, keys: &str) -> String {
+        self.editor_tip_template.replace("{action}", action).replace("{keys}", keys)
+    }
+
+    /// How a screen reader names a shape
+    #[must_use]
+    pub fn editor_named(&self, kind: &str, text: &str) -> String {
+        self.editor_named_template.replace("{kind}", kind).replace("{text}", text)
+    }
+
+    /// How a screen reader names an arrow
+    #[must_use]
+    pub fn editor_connector_named(&self, from: &str, to: &str) -> String {
+        self.editor_connector_named_template.replace("{from}", from).replace("{to}", to)
+    }
+
+    /// Title of the panel when several objects are selected
+    #[must_use]
+    pub fn editor_selected(&self, count: &str) -> String {
+        self.editor_selected_template.replace("{count}", count)
+    }
 
     /// DEV ONLY: names the button that was pressed
     #[must_use]

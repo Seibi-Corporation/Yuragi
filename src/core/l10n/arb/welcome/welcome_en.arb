@@ -4,9 +4,13 @@
   "@welcomeTitle": {
     "description": "Main line of the start screen"
   },
-  "welcomeMessage": "The canvas is on its way. For now, choose how Yuragi looks and speaks.",
+  "welcomeMessage": "Draw shapes, join them and move them around. The animations are on their way.",
   "@welcomeMessage": {
     "description": "Explains what can be done in this version"
+  },
+  "welcomeStart": "Start drawing",
+  "@welcomeStart": {
+    "description": "Opens the canvas"
   },
   "welcomeOpenGallery": "Open the gallery",
   "@welcomeOpenGallery": {

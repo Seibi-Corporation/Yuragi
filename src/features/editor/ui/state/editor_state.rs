@@ -1,0 +1,114 @@
+use egui::Rect;
+
+use super::super::super::data::models::{Diagram, ObjectId, Shape};
+use super::super::super::data::services::Guide;
+use super::{Camera, Change, Gesture, History, Selection, TextDraft};
+
+/// One diagram while a person works on it. `commands` has what they can do to
+/// it, and `gestures` what they do by dragging.
+#[derive(Debug, Default)]
+pub struct EditorState {
+    pub(super) diagram: Diagram,
+    pub(super) history: History,
+    pub(super) selection: Selection,
+    pub(super) gesture: Option<Gesture>,
+    /// How the diagram was when the gesture started.
+    pub(super) before_gesture: Option<Diagram>,
+    pub(super) guides: Vec<Guide>,
+    pub(super) clipboard: Diagram,
+    pub(super) draft: Option<TextDraft>,
+    pub camera: Camera,
+    /// The shape that shows the dots that connect.
+    pub dots: Option<ObjectId>,
+}
+
+impl EditorState {
+    #[must_use]
+    pub const fn diagram(&self) -> &Diagram {
+        &self.diagram
+    }
+
+    #[must_use]
+    pub const fn selection(&self) -> &Selection {
+        &self.selection
+    }
+
+    #[must_use]
+    pub const fn history(&self) -> &History {
+        &self.history
+    }
+
+    #[must_use]
+    pub const fn gesture(&self) -> Option<&Gesture> {
+        self.gesture.as_ref()
+    }
+
+    #[must_use]
+    pub fn guides(&self) -> &[Guide] {
+        &self.guides
+    }
+
+    pub const fn draft_mut(&mut self) -> Option<&mut TextDraft> {
+        self.draft.as_mut()
+    }
+
+    #[must_use]
+    pub const fn draft(&self) -> Option<&TextDraft> {
+        self.draft.as_ref()
+    }
+
+    /// The selected shapes, in the order they were chosen.
+    pub fn selected_shapes(&self) -> impl Iterator<Item = &Shape> {
+        self.selection.ids().iter().filter_map(|id| self.diagram.shape(*id))
+    }
+
+    /// The selected shape when only one is.
+    #[must_use]
+    pub fn single_shape(&self) -> Option<&Shape> {
+        self.diagram.shape(self.selection.single()?)
+    }
+
+    pub fn select(&mut self, ids: impl IntoIterator<Item = ObjectId>) {
+        self.history.close_step();
+        self.selection.set(ids);
+    }
+
+    pub fn toggle_selected(&mut self, id: ObjectId) {
+        self.history.close_step();
+        self.selection.toggle(id);
+    }
+
+    pub fn select_all(&mut self) {
+        let ids: Vec<_> = self.diagram.shapes().iter().map(|shape| shape.id).collect();
+        self.select(ids);
+    }
+
+    /// What changes next is undone apart from what changed before.
+    pub fn close_step(&mut self) {
+        self.history.close_step();
+    }
+
+    /// Changes the diagram and keeps the step, unless nothing changed.
+    pub(super) fn change<R>(
+        &mut self,
+        change: Option<Change>,
+        edit: impl FnOnce(&mut Diagram) -> R,
+    ) -> R {
+        let before = self.diagram.clone();
+        let result = edit(&mut self.diagram);
+        if self.diagram != before {
+            self.history.record(before, change);
+        }
+        result
+    }
+
+    /// The frames of the shapes that are not selected.
+    pub(super) fn other_frames(&self) -> Vec<Rect> {
+        self.diagram
+            .shapes()
+            .iter()
+            .filter(|shape| !self.selection.contains(shape.id))
+            .map(|shape| shape.frame)
+            .collect()
+    }
+}

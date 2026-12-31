@@ -1,0 +1,116 @@
+use egui::{CursorIcon, PointerButton, Pos2, Rect, Sense, Stroke, StrokeKind, Ui, Vec2, vec2};
+
+use super::super::super::data::models::{Shape, Side};
+use super::super::state::{EditorState, Gesture, Grip};
+use super::canvas::{follow, object_id, press};
+use crate::core::theme::{YuragiBorders, YuragiCanvas, YuragiColors};
+
+/// The outline of the selection, its corners and the dots that connect. Each
+/// has its way without dragging: the fields of the panel, and Ctrl and arrows.
+pub fn show(ui: &Ui, state: &mut EditorState, panning: bool) {
+    let color = YuragiColors::of(ui.ctx()).selection;
+    let stroke = Stroke::new(YuragiBorders::THICK, color);
+    for shape in state.selected_shapes() {
+        let frame = state.camera.rect_to_screen(shape.frame).expand(YuragiBorders::THICK);
+        ui.painter().rect_stroke(frame, 0.0, stroke, StrokeKind::Middle);
+    }
+    if panning || state.draft().is_some() {
+        return;
+    }
+    if let Some(shape) = state.single_shape().cloned() {
+        grips(ui, state, &shape);
+    }
+    if let Some(shape) = with_dots(ui, state) {
+        dots(ui, state, &shape);
+    }
+}
+
+fn grips(ui: &Ui, state: &mut EditorState, shape: &Shape) {
+    let colors = YuragiColors::of(ui.ctx());
+    let frame = state.camera.rect_to_screen(shape.frame);
+    for grip in Grip::EDGES.into_iter().chain(Grip::CORNERS) {
+        let is_corner = grip.x != 0 && grip.y != 0;
+        let across = if grip.x == 0 { frame.width() } else { YuragiCanvas::EDGE_HIT };
+        let down = if grip.y == 0 { frame.height() } else { YuragiCanvas::EDGE_HIT };
+        let area =
+            if is_corner { Vec2::splat(YuragiCanvas::HANDLE_HIT) } else { vec2(across, down) };
+        let place = grip.position(frame);
+        let sense = Sense::drag() - Sense::FOCUSABLE;
+        let id = object_id(shape.id).with(grip);
+        let response = ui.interact(Rect::from_center_size(place, area), id, sense);
+        if response.hovered() || response.dragged() {
+            ui.set_cursor_icon(cursor(grip));
+        }
+        if response.drag_started_by(PointerButton::Primary)
+            && let Some(start) = press(ui, state)
+        {
+            state.start_resize(shape.id, grip, start);
+        }
+        follow(ui, &response, state);
+        if is_corner {
+            let square = Rect::from_center_size(place, Vec2::splat(YuragiCanvas::HANDLE));
+            let stroke = Stroke::new(YuragiBorders::THICK, colors.selection);
+            ui.painter().rect(square, 2.0, colors.surface, stroke, StrokeKind::Middle);
+        }
+    }
+}
+
+const fn cursor(grip: Grip) -> CursorIcon {
+    match (grip.x, grip.y) {
+        (0, _) => CursorIcon::ResizeVertical,
+        (_, 0) => CursorIcon::ResizeHorizontal,
+        (-1, -1) | (1, 1) => CursorIcon::ResizeNwSe,
+        _ => CursorIcon::ResizeNeSw,
+    }
+}
+
+/// The shape that shows its dots: the one under the pointer, or the selected.
+fn with_dots(ui: &Ui, state: &mut EditorState) -> Option<Shape> {
+    // While the button is down it stays the same: a quick drag leaves the shape
+    // before the connector begins.
+    if !ui.input(|input| input.pointer.any_down() || input.pointer.any_released()) {
+        state.dots = under_pointer(ui, state).or_else(|| state.single_shape()).map(|one| one.id);
+    }
+    let is_free = matches!(state.gesture(), None | Some(Gesture::Connect { .. }));
+    let is_single = state.selection().ids().len() < 2;
+    state.dots.filter(|_| is_free && is_single).and_then(|id| state.diagram().shape(id)).cloned()
+}
+
+fn under_pointer<'a>(ui: &Ui, state: &'a EditorState) -> Option<&'a Shape> {
+    let place = ui.input(|input| input.pointer.hover_pos())?;
+    let reach = YuragiCanvas::DOT_DISTANCE + YuragiCanvas::HANDLE_HIT / 2.0;
+    // The selected one wins, so its dots do not jump to a neighbor.
+    let shapes = state.diagram().shapes().iter().rev();
+    let mut near = state.single_shape().into_iter().chain(shapes);
+    near.find(|shape| state.camera.rect_to_screen(shape.frame).expand(reach).contains(place))
+}
+
+fn dots(ui: &Ui, state: &mut EditorState, shape: &Shape) {
+    let colors = YuragiColors::of(ui.ctx());
+    let frame = state.camera.rect_to_screen(shape.frame);
+    for side in Side::ALL {
+        let place: Pos2 = side.middle(frame) + side.direction() * YuragiCanvas::DOT_DISTANCE;
+        let area = Rect::from_center_size(place, Vec2::splat(YuragiCanvas::HANDLE_HIT));
+        let sense = Sense::click_and_drag() - Sense::FOCUSABLE;
+        // Not the number of the side alone: the grips count from there too.
+        let id =
+            object_id(shape.id).with(("dot", side.direction().x as i8, side.direction().y as i8));
+        let response = ui.interact(area, id, sense);
+        if response.clicked() {
+            state.add_neighbor(shape.id, side);
+        }
+        if response.drag_started_by(PointerButton::Primary)
+            && let Some(place) = press(ui, state)
+        {
+            state.start_connector(shape.id, place);
+        }
+        follow(ui, &response, state);
+        let is_active = response.hovered() || response.dragged();
+        let fill = if is_active { colors.selection } else { colors.surface };
+        if is_active {
+            ui.set_cursor_icon(CursorIcon::Crosshair);
+        }
+        let stroke = Stroke::new(YuragiBorders::THICK, colors.selection);
+        ui.painter().circle(place, YuragiCanvas::DOT, fill, stroke);
+    }
+}

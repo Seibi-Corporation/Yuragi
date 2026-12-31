@@ -1,7 +1,7 @@
 //! WCAG 2.2 AA: 4.5:1 for text (1.4.3), 3:1 for outlines and icons (1.4.11).
 
 use egui::Color32;
-use yuragi::core::theme::{YuragiColors, YuragiTheme};
+use yuragi::core::theme::{YuragiColors, YuragiSwatch, YuragiTheme};
 
 use crate::helpers::contrast::contrast;
 
@@ -22,6 +22,7 @@ fn text_reads_on_every_page_and_panel() {
             check(theme, "muted", colors.muted, back, TEXT);
             check(theme, "link", colors.link, back, TEXT);
             check(theme, "border", colors.border, back, GRAPHIC);
+            check(theme, "selection", colors.selection, back, GRAPHIC);
             check(theme, "focus ring", colors.focus_ring, back, GRAPHIC);
         }
         for back in [colors.hover, colors.pressed] {
@@ -59,6 +60,19 @@ fn notices_read_and_their_outline_shows() {
             check(theme, name, tint.text, tint.fill, TEXT);
             check(theme, name, tint.text, colors.background, GRAPHIC);
             check(theme, name, tint.text, colors.surface, GRAPHIC);
+        }
+    }
+}
+
+#[test]
+fn every_color_of_a_shape_reads_in_every_theme() {
+    for theme in YuragiTheme::ALL {
+        let canvas = YuragiColors::for_theme(theme).background;
+        for swatch in YuragiSwatch::ALL {
+            let name = format!("{swatch:?}");
+            let colors = swatch.colors(theme);
+            check(theme, &name, colors.text, colors.fill, TEXT);
+            check(theme, &name, colors.outline, canvas, GRAPHIC);
         }
     }
 }

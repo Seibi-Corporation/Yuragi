@@ -1,0 +1,200 @@
+//! What a person does by dragging. The diagram changes while they drag, and it
+//! all counts as one step.
+
+use egui::{Pos2, Rect, Vec2, vec2};
+
+use super::super::super::data::models::{ObjectId, ShapeKind};
+use super::super::super::data::services::Snapping;
+use super::EditorState;
+use crate::core::theme::YuragiCanvas;
+
+/// The corner or edge that is dragged: -1, 0 or 1 across and down.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+pub struct Grip {
+    pub x: i8,
+    pub y: i8,
+}
+
+impl Grip {
+    pub const CORNERS: [Self; 4] =
+        [Self { x: -1, y: -1 }, Self { x: 1, y: -1 }, Self { x: 1, y: 1 }, Self { x: -1, y: 1 }];
+    pub const EDGES: [Self; 4] =
+        [Self { x: 0, y: -1 }, Self { x: 1, y: 0 }, Self { x: 0, y: 1 }, Self { x: -1, y: 0 }];
+
+    /// Where it is on a frame.
+    #[must_use]
+    pub fn position(self, frame: Rect) -> Pos2 {
+        frame.center() + vec2(self.x.into(), self.y.into()) * frame.size() / 2.0
+    }
+}
+
+/// A drag that has not ended.
+#[derive(Debug, Clone, PartialEq)]
+pub enum Gesture {
+    Move {
+        start: Pos2,
+        frames: Vec<(ObjectId, Rect)>,
+    },
+    Resize {
+        id: ObjectId,
+        grip: Grip,
+        start: Pos2,
+        frame: Rect,
+    },
+    /// A connector that still looks for its end.
+    Connect {
+        from: ObjectId,
+        pointer: Pos2,
+    },
+    /// A box that selects what it touches, besides what was selected.
+    Marquee {
+        start: Pos2,
+        pointer: Pos2,
+        kept: Vec<ObjectId>,
+    },
+    /// A shape on its way from the panel.
+    New {
+        kind: ShapeKind,
+    },
+}
+
+impl EditorState {
+    pub fn start_move(&mut self, start: Pos2) {
+        let frames = self.selected_shapes().map(|shape| (shape.id, shape.frame)).collect();
+        self.start(Gesture::Move { start, frames });
+    }
+
+    pub fn start_resize(&mut self, id: ObjectId, grip: Grip, start: Pos2) {
+        if let Some(frame) = self.diagram.shape(id).map(|shape| shape.frame) {
+            self.start(Gesture::Resize { id, grip, start, frame });
+        }
+    }
+
+    pub fn start_connector(&mut self, from: ObjectId, pointer: Pos2) {
+        self.start(Gesture::Connect { from, pointer });
+    }
+
+    pub fn start_marquee(&mut self, start: Pos2, keep: bool) {
+        let kept = if keep { self.selection.ids().to_vec() } else { Vec::new() };
+        self.start(Gesture::Marquee { start, pointer: start, kept });
+    }
+
+    pub fn start_new(&mut self, kind: ShapeKind) {
+        self.start(Gesture::New { kind });
+    }
+
+    fn start(&mut self, gesture: Gesture) {
+        self.history.close_step();
+        self.before_gesture = Some(self.diagram.clone());
+        self.gesture = Some(gesture);
+    }
+
+    /// Follows the pointer. `free` turns off the guides and the grid, and
+    /// `even` keeps the proportion of a shape.
+    pub fn drag_to(&mut self, pointer: Pos2, free: bool, even: bool) {
+        match self.gesture.clone() {
+            Some(Gesture::Move { start, frames }) => {
+                self.move_frames(pointer - start, &frames, free)
+            }
+            Some(Gesture::Resize { id, grip, start, frame }) => {
+                let resized = resize(frame, grip, pointer - start, free, even);
+                if let Some(shape) = self.diagram.shape_mut(id) {
+                    shape.frame = resized;
+                }
+            }
+            Some(Gesture::Connect { from, .. }) => {
+                self.gesture = Some(Gesture::Connect { from, pointer });
+            }
+            Some(Gesture::Marquee { start, kept, .. }) => self.select_box(start, pointer, kept),
+            Some(Gesture::New { .. }) | None => {}
+        }
+    }
+
+    fn move_frames(&mut self, by: Vec2, frames: &[(ObjectId, Rect)], free: bool) {
+        let Some(moving) = frames.iter().map(|(_, frame)| *frame).reduce(Rect::union) else {
+            return;
+        };
+        let reach = YuragiCanvas::SNAP_REACH / self.camera.zoom();
+        let snapping = if free {
+            Snapping::default()
+        } else {
+            Snapping::of(moving.translate(by), &self.other_frames(), reach)
+        };
+        for (id, frame) in frames {
+            if let Some(shape) = self.diagram.shape_mut(*id) {
+                shape.frame = frame.translate(by + snapping.offset);
+            }
+        }
+        self.guides = snapping.guides;
+    }
+
+    fn select_box(&mut self, start: Pos2, pointer: Pos2, kept: Vec<ObjectId>) {
+        let area = Rect::from_two_pos(start, pointer);
+        let touched = self.diagram.shapes().iter().filter(|shape| area.intersects(shape.frame));
+        let ids: Vec<_> = touched.map(|shape| shape.id).filter(|id| !kept.contains(id)).collect();
+        self.selection.set(kept.iter().copied().chain(ids));
+        self.gesture = Some(Gesture::Marquee { start, pointer, kept });
+    }
+
+    /// The drag ended here. `target` is the shape under the pointer.
+    pub fn finish_gesture(&mut self, pointer: Pos2, target: Option<ObjectId>) {
+        let gesture = self.gesture.take();
+        self.guides.clear();
+        if let Some(before) = self.before_gesture.take()
+            && before != self.diagram
+        {
+            self.history.record(before, None);
+        }
+        match gesture {
+            Some(Gesture::Connect { from, .. }) => self.finish_connector(from, pointer, target),
+            Some(Gesture::New { kind }) => {
+                self.add_shape(kind, pointer);
+            }
+            _ => {}
+        }
+    }
+
+    /// On a shape it joins both; on nothing, it adds the shape that is missing.
+    fn finish_connector(&mut self, from: ObjectId, pointer: Pos2, target: Option<ObjectId>) {
+        if let Some(target) = target {
+            self.change(None, |diagram| diagram.connect(from, target));
+            return;
+        }
+        let Some(size) = self.diagram.shape(from).map(|shape| shape.frame.size()) else { return };
+        let corner = pointer - size / 2.0;
+        let corner = Pos2::new(Snapping::on_grid(corner.x), Snapping::on_grid(corner.y));
+        self.add_connected(from, Rect::from_min_size(corner, size));
+    }
+
+    /// Leaves everything as it was before the drag.
+    pub fn cancel_gesture(&mut self) {
+        self.gesture = None;
+        self.guides.clear();
+        if let Some(before) = self.before_gesture.take() {
+            self.diagram = before;
+        }
+    }
+}
+
+fn resize(frame: Rect, grip: Grip, by: Vec2, free: bool, even: bool) -> Rect {
+    let place = |value: f32| if free { value } else { Snapping::on_grid(value) };
+    let least = YuragiCanvas::SHAPE_MIN;
+    let mut resized = frame;
+    match grip.x {
+        -1 => resized.min.x = place(frame.min.x + by.x).min(frame.max.x - least),
+        1 => resized.max.x = place(frame.max.x + by.x).max(frame.min.x + least),
+        _ => {}
+    }
+    match grip.y {
+        -1 => resized.min.y = place(frame.min.y + by.y).min(frame.max.y - least),
+        1 => resized.max.y = place(frame.max.y + by.y).max(frame.min.y + least),
+        _ => {}
+    }
+    if even && grip.x != 0 && grip.y != 0 {
+        let scale = (resized.size() / frame.size()).max_elem();
+        let size = frame.size() * scale;
+        let fixed = Grip { x: -grip.x, y: -grip.y }.position(frame);
+        resized = Rect::from_two_pos(fixed, fixed + vec2(grip.x.into(), grip.y.into()) * size);
+    }
+    resized
+}

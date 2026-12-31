@@ -1,0 +1,20 @@
+mod canvas;
+mod canvas_connectors;
+mod canvas_handles;
+mod canvas_overlay;
+mod canvas_shapes;
+mod canvas_text;
+mod editor_command;
+mod editor_names;
+mod editor_toolbar;
+mod inspector;
+mod shape_painter;
+mod shapes_panel;
+mod shortcuts;
+
+pub use canvas::Canvas;
+pub use editor_command::EditorCommand;
+pub use editor_toolbar::EditorToolbar;
+pub use inspector::Inspector;
+pub use shapes_panel::ShapesPanel;
+pub use shortcuts::Shortcuts;

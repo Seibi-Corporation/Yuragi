@@ -3,6 +3,7 @@
 pub enum AppScreen {
     #[default]
     Welcome,
+    Editor,
     /// DEV ONLY.
     Gallery,
 }

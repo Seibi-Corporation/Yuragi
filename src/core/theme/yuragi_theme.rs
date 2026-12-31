@@ -1,8 +1,11 @@
 //! The three themes and how one is put on the whole window.
 
-use egui::{Context, Id, Stroke, Visuals};
+use egui::{Context, Id, Stroke, TextStyle, Visuals};
 
-use super::{YuragiBorders, YuragiColors, YuragiMotion, YuragiRadius, YuragiSizes, YuragiSpacing};
+use super::{
+    YuragiBorders, YuragiColors, YuragiMotion, YuragiRadius, YuragiSizes, YuragiSpacing,
+    YuragiTypography,
+};
 
 /// The themes of the app. Only colors and outlines change between them.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
@@ -32,6 +35,8 @@ impl YuragiTheme {
         let visuals = self.visuals();
         ctx.all_styles_mut(|style| {
             style.visuals = visuals.clone();
+            // For the fields and the tips, which egui draws by itself.
+            style.text_styles.insert(TextStyle::Body, YuragiTypography::BODY.font());
             style.spacing.item_spacing = egui::Vec2::splat(YuragiSpacing::GAP_8);
             style.spacing.interact_size.y = YuragiSizes::CONTROL;
             style.animation_time = YuragiMotion::FAST;

@@ -1,0 +1,64 @@
+use super::super::super::data::models::{Diagram, ObjectId};
+
+/// How many steps can be undone.
+const STEPS: usize = 200;
+
+/// A change that comes in many little parts and is undone as one.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum Change {
+    Nudge(Vec<ObjectId>),
+    Frame(ObjectId),
+}
+
+/// The diagrams before and after the current one.
+#[derive(Debug, Default)]
+pub struct History {
+    past: Vec<Diagram>,
+    future: Vec<Diagram>,
+    open: Option<Change>,
+}
+
+impl History {
+    /// Keeps how the diagram was. Parts of the same `change` count as one step.
+    pub fn record(&mut self, before: Diagram, change: Option<Change>) {
+        self.future.clear();
+        let is_same_step = change.is_some() && self.open == change;
+        self.open = change;
+        if is_same_step {
+            return;
+        }
+        if self.past.len() == STEPS {
+            self.past.remove(0);
+        }
+        self.past.push(before);
+    }
+
+    /// The next part starts a new step.
+    pub fn close_step(&mut self) {
+        self.open = None;
+    }
+
+    #[must_use]
+    pub const fn can_undo(&self) -> bool {
+        !self.past.is_empty()
+    }
+
+    #[must_use]
+    pub const fn can_redo(&self) -> bool {
+        !self.future.is_empty()
+    }
+
+    pub fn undo(&mut self, current: &mut Diagram) {
+        self.close_step();
+        if let Some(before) = self.past.pop() {
+            self.future.push(std::mem::replace(current, before));
+        }
+    }
+
+    pub fn redo(&mut self, current: &mut Diagram) {
+        self.close_step();
+        if let Some(after) = self.future.pop() {
+            self.past.push(std::mem::replace(current, after));
+        }
+    }
+}
