@@ -1,7 +1,10 @@
 //! The same as `screens_test`, for the timeline, the studio and UML.
 
+use egui::vec2;
+
 use super::screens_test::every_scene;
 use crate::helpers::Scene;
+use crate::helpers::sample_texts::ALL;
 
 #[test]
 fn editor_film() {
@@ -38,4 +41,32 @@ fn film_curves_shows() {
 #[test]
 fn editor_empty_film() {
     every_scene("editor_empty_film", Scene::open_empty_film);
+}
+
+#[test]
+fn editor_text() {
+    every_scene("editor_text", Scene::open_text);
+    every_scene("editor_text_wrong", Scene::open_wrong_text);
+}
+
+#[test]
+fn editor_arranged() {
+    every_scene("editor_arranged", Scene::open_arranged);
+}
+
+/// Each kind of text, drawn alone.
+#[test]
+fn editor_text_kinds() {
+    for (kind, text) in ALL {
+        let mut harness = Scene::default().open_editor();
+        harness.set_size(vec2(1440.0, 900.0));
+        let editor = harness.state_mut().editor_mut();
+        editor.open_text(Some(text.to_owned()));
+        editor.use_text(false);
+        editor.select([]);
+        editor.fit_all();
+        harness.run();
+        let path = format!("build/screenshots/text_{kind:?}.png");
+        harness.render().unwrap().save(path).unwrap();
+    }
 }

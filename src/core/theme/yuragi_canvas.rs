@@ -140,6 +140,20 @@ impl YuragiCanvas {
     pub const NEIGHBOR_GAP: f32 = 72.0;
     /// How far a copy lands from the original.
     pub const COPY_STEP: f32 = 24.0;
+    /// How far apart the shapes go when they are put in order: beside each
+    /// other, and from a layer to the next. And how much they go to the middle.
+    pub const ARRANGE_BESIDE: f32 = 40.0;
+    pub const ARRANGE_ALONG: f32 = 64.0;
+    pub const ARRANGE_GRAVITY: f32 = 0.6;
+    /// The least size of a thing that comes from a text, the room of a group
+    /// around its things, a person of a sequence, and from a message to the
+    /// next.
+    pub const NODE: [f32; 2] = [96.0, 48.0];
+    pub const GROUP_MARGIN: f32 = 24.0;
+    /// How much is seen of a drawing whose text is half written.
+    pub const STALE: f32 = 0.45;
+    pub const PERSON: [f32; 2] = [128.0, 48.0];
+    pub const MESSAGE: f32 = 48.0;
     /// The figures of UML.
     pub const CLASS: [f32; 2] = [176.0, 120.0];
     pub const ACTOR: [f32; 2] = [48.0, 80.0];
@@ -149,8 +163,9 @@ impl YuragiCanvas {
     pub const ACTOR_PARTS: [f32; 3] = [0.42, 0.66, 0.42];
     pub const STATE_INSIDE: f32 = 0.6;
     pub const HEXAGON_LEAN: f32 = 0.125;
-    /// How much of a package its tab takes, and the folded corner of a note.
-    pub const PACKAGE_TAB: [f32; 2] = [0.45, 0.22];
+    /// How much of the width of a package its tab takes, how tall it is, and the
+    /// folded corner of a note.
+    pub const PACKAGE_TAB: [f32; 2] = [0.45, 24.0];
     pub const NOTE_FOLD: f32 = 16.0;
     /// Above and below each part of a class.
     pub const SECTION: f32 = 8.0;

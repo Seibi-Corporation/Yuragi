@@ -1,6 +1,6 @@
 use egui::{Pos2, Rect, Vec2, pos2, vec2};
 
-use super::super::models::{Connector, LineWay, Shape, Side};
+use super::super::models::{Connector, LineWay, Shape, ShapeKind, Side};
 use super::LinePath;
 use crate::core::theme::YuragiCanvas;
 
@@ -23,7 +23,8 @@ impl ConnectorRoute {
         to: (&Shape, Rect),
         shift: f32,
     ) -> Vec<Pos2> {
-        if one.from == one.to {
+        let [from, to] = [from, to].map(|(shape, frame)| (shape, joined_at(shape, frame)));
+        if one.from == one.to && one.from_pin.is_none() {
             return LinePath::around(from.1, shift);
         }
         let place = |(shape, frame): (&Shape, Rect), pin: Option<u32>| {
@@ -36,7 +37,7 @@ impl ConnectorRoute {
             LineWay::Square if is_free => return Self::shifted_between(from.1, to.1, shift),
             _ => {}
         }
-        let (start_side, end_side) = Self::sides(from.1, to.1);
+        let (start_side, end_side) = Self::sides(from.1, to.1, is_free, one.look.way);
         let start = start.unwrap_or((start_side.middle(from.1), start_side));
         let end = end.unwrap_or((end_side.middle(to.1), end_side));
         match one.look.way {
@@ -151,7 +152,7 @@ impl ConnectorRoute {
     }
 
     fn shifted_between(from: Rect, to: Rect, shift: f32) -> Vec<Pos2> {
-        let (start_side, end_side) = Self::sides(from, to);
+        let (start_side, end_side) = Self::sides(from, to, true, LineWay::Square);
         let aside = |side: Side, frame: Rect| {
             // Never out of the side.
             let room = (frame.size() / 2.0 - Vec2::splat(YuragiCanvas::SECTION)).max(Vec2::ZERO);
@@ -159,7 +160,16 @@ impl ConnectorRoute {
             let shift = if side.is_horizontal() { vec2(0.0, shift.y) } else { vec2(shift.x, 0.0) };
             side.middle(frame) + shift
         };
-        let (start, end) = (aside(start_side, from), aside(end_side, to));
+        let (mut start, mut end) = (aside(start_side, from), aside(end_side, to));
+        // A turn smaller than a step looks like a mistake.
+        let step = (end - start).abs();
+        if start_side.is_horizontal() && step.y < YuragiCanvas::SNAP {
+            start.y = f32::midpoint(start.y, end.y);
+            end.y = start.y;
+        } else if !start_side.is_horizontal() && step.x < YuragiCanvas::SNAP {
+            start.x = f32::midpoint(start.x, end.x);
+            end.x = start.x;
+        }
         if start_side == end_side {
             // One shape is over the other: go around on the right.
             let x = start.x.max(end.x) + YuragiCanvas::STUB;
@@ -174,18 +184,28 @@ impl ConnectorRoute {
         if is_aligned { vec![start, end] } else { vec![start, turns[0], turns[1], end] }
     }
 
-    /// The sides that face each other across the widest gap.
-    fn sides(from: Rect, to: Rect) -> (Side, Side) {
-        [
+    /// The sides that face each other across the widest gap. With room both
+    /// ways, across the shortest one: so what is in rows is joined from row to
+    /// row. The lines of a circuit do not do that.
+    fn sides(from: Rect, to: Rect, is_free: bool, way: LineWay) -> (Side, Side) {
+        let gaps = [
             (to.left() - from.right(), Side::Right, Side::Left),
             (from.left() - to.right(), Side::Left, Side::Right),
             (to.top() - from.bottom(), Side::Bottom, Side::Top),
             (from.top() - to.bottom(), Side::Top, Side::Bottom),
-        ]
-        .into_iter()
-        .filter(|(gap, ..)| *gap > 0.0)
-        .max_by(|a, b| a.0.total_cmp(&b.0))
-        .map_or((Side::Right, Side::Right), |(_, start, end)| (start, end))
+        ];
+        let room = YuragiCanvas::STUB * 2.0;
+        let is_wide = is_free && gaps.iter().filter(|(gap, ..)| *gap >= room).count() > 1;
+        let gaps = gaps.into_iter().filter(|(gap, ..)| *gap > 0.0);
+        let best = if is_wide && way == LineWay::Curved {
+            // Like the branches of a tree of ideas.
+            gaps.filter(|(_, out, _)| out.is_horizontal()).max_by(|a, b| a.0.total_cmp(&b.0))
+        } else if is_wide {
+            gaps.min_by(|a, b| a.0.total_cmp(&b.0))
+        } else {
+            gaps.max_by(|a, b| a.0.total_cmp(&b.0))
+        };
+        best.map_or((Side::Right, Side::Right), |(_, start, end)| (start, end))
     }
 
     /// The point halfway along the way.
@@ -214,6 +234,21 @@ impl ConnectorRoute {
                 point.distance(pair[0] + line * along.clamp(0.0, 1.0))
             })
             .fold(f32::INFINITY, f32::min)
+    }
+}
+
+/// Where the connectors of a shape arrive: at the line of a lifeline, and at
+/// the box of a package, that starts under its tab.
+fn joined_at(shape: &Shape, frame: Rect) -> Rect {
+    match shape.kind {
+        ShapeKind::Lifeline => {
+            Rect::from_x_y_ranges(frame.center().x..=frame.center().x, frame.y_range())
+        }
+        ShapeKind::Package => {
+            let tab = YuragiCanvas::PACKAGE_TAB[1].min(frame.height() / 2.0);
+            frame.with_min_y(frame.top() + tab)
+        }
+        _ => frame,
     }
 }
 

@@ -269,6 +269,7 @@ impl YuragiIcons {
         Self::FOLDED,
         Self::SOUND,
         Self::STUDIO,
+        Self::FROM_TEXT,
         Self::WAIT,
         Self::PRESENT,
         Self::MICROPHONE,

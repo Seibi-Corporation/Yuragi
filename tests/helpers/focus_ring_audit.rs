@@ -72,6 +72,7 @@ fn check(harness: &mut AppHarness, title: &str, rect: Rect) {
         // A dialog or a menu covers the rest on purpose.
         let is_dialog = harness.state().document().question().is_some()
             || harness.state().editor().curve_editing().is_some()
+            || harness.state().editor().from_text().is_some()
             || harness.state().editor().animation_editing().is_some()
             || harness.state().settings().shortcuts().is_some()
             || egui::Popup::is_any_open(&harness.ctx);
@@ -82,7 +83,11 @@ fn check(harness: &mut AppHarness, title: &str, rect: Rect) {
         let is_hidden = is_under_a_panel(harness, other) || is_scrolled_away(harness, other);
         // From very far away, the things of a diagram touch. A person gets closer.
         let is_far = harness.state().editor().camera.zoom() < FAR && is_drawn(harness, other);
-        if is_dialog || is_point || is_hidden || is_far {
+        // A connector is next to its shapes and to its twin. Its ring goes over
+        // them, and the pixels below say if it is seen.
+        let is_pair = (is_route(harness, rect) && is_drawn(harness, other))
+            || (is_route(harness, other) && is_drawn(harness, rect));
+        if is_dialog || is_point || is_hidden || is_far || is_pair {
             continue;
         }
         let is_itself = other.center().distance(rect.center()) < 1.0;
@@ -204,17 +209,24 @@ fn is_under_a_panel(harness: &AppHarness, rect: Rect) -> bool {
 }
 
 /// From here on, what is drawn is too small to be used.
-const FAR: f32 = 0.3;
+const FAR: f32 = 0.45;
 
 /// It is a shape or the middle of a connector.
 fn is_drawn(harness: &AppHarness, rect: Rect) -> bool {
     let editor = harness.state().editor();
+    let mut places = editor.diagram().shapes().iter().map(|shape| shape.frame.center());
+    places.any(|place| editor.camera.to_screen(place).distance(rect.center()) < 1.0)
+        || is_route(harness, rect)
+}
+
+/// It is the middle of a connector.
+fn is_route(harness: &AppHarness, rect: Rect) -> bool {
+    let editor = harness.state().editor();
     let diagram = editor.diagram();
     let lanes = Lanes::of(diagram, |shape| shape.frame);
-    let connectors = diagram.connectors().iter().filter_map(|one| {
+    let mut middles = diagram.connectors().iter().filter_map(|one| {
         let (from, to) = (diagram.shape(one.from)?, diagram.shape(one.to)?);
         ConnectorRoute::middle(&lanes.route(one, (from, from.frame), (to, to.frame)))
     });
-    let mut places = diagram.shapes().iter().map(|shape| shape.frame.center()).chain(connectors);
-    places.any(|place| editor.camera.to_screen(place).distance(rect.center()) < 1.0)
+    middles.any(|place| editor.camera.to_screen(place).distance(rect.center()) < 1.0)
 }

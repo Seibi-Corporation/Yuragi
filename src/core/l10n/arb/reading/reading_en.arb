@@ -1,0 +1,229 @@
+{
+  "@@locale": "en",
+  "readingTitle": "Diagram from text",
+  "@readingTitle": {
+    "description": "Title of the window that draws what a text says, and its button."
+  },
+  "readingHint": "Write or paste Mermaid, PlantUML, SQL, a table or a list. It is drawn as you write.",
+  "@readingHint": {
+    "description": "Under the title of the window."
+  },
+  "readingText": "Text",
+  "@readingText": {
+    "description": "Name of the field where the text is written."
+  },
+  "readingKind": "What it is",
+  "@readingKind": {
+    "description": "Name of the list with the kinds of text."
+  },
+  "readingAuto": "Find out",
+  "@readingAuto": {
+    "description": "The app finds out which kind of text it is."
+  },
+  "readingAutoFound": "Find out: {kind}",
+  "@readingAutoFound": {
+    "description": "The kind that the app found.",
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      }
+    }
+  },
+  "readingFlow": "Flowchart (Mermaid)",
+  "@readingFlow": {
+    "description": "A kind of text."
+  },
+  "readingClass": "Classes (Mermaid)",
+  "@readingClass": {
+    "description": "A kind of text."
+  },
+  "readingSequence": "Sequence (Mermaid)",
+  "@readingSequence": {
+    "description": "A kind of text."
+  },
+  "readingState": "States (Mermaid)",
+  "@readingState": {
+    "description": "A kind of text."
+  },
+  "readingEntity": "Related tables (Mermaid)",
+  "@readingEntity": {
+    "description": "A kind of text."
+  },
+  "readingPlant": "PlantUML",
+  "@readingPlant": {
+    "description": "A kind of text."
+  },
+  "readingSql": "Tables in SQL",
+  "@readingSql": {
+    "description": "A kind of text."
+  },
+  "readingSheet": "Table with commas",
+  "@readingSheet": {
+    "description": "A kind of text: CSV."
+  },
+  "readingList": "List",
+  "@readingList": {
+    "description": "A kind of text: lines with more or less room before them."
+  },
+  "readingPreview": "Preview: {shapes} shapes and {connectors} connectors",
+  "@readingPreview": {
+    "description": "What a person who does not see the drawing hears.",
+    "placeholders": {
+      "shapes": {
+        "type": "String"
+      },
+      "connectors": {
+        "type": "String"
+      }
+    }
+  },
+  "readingCount": "{shapes} shapes, {connectors} connectors",
+  "@readingCount": {
+    "description": "Under the preview.",
+    "placeholders": {
+      "shapes": {
+        "type": "String"
+      },
+      "connectors": {
+        "type": "String"
+      }
+    }
+  },
+  "readingExample": "Show an example",
+  "@readingExample": {
+    "description": "Writes an example of the chosen kind in the field."
+  },
+  "readingInsert": "Insert",
+  "@readingInsert": {
+    "description": "Puts the drawing in the diagram."
+  },
+  "readingChange": "Change the one there is",
+  "@readingChange": {
+    "description": "Draws again what came from this text before, in its place."
+  },
+  "readingWords": "Paste as words",
+  "@readingWords": {
+    "description": "Pastes the text in a shape, without drawing it."
+  },
+  "readingEmpty": "There is nothing to draw yet.",
+  "@readingEmpty": {
+    "description": "The text has nothing to draw."
+  },
+  "readingWhat": "It is not clear what this text is. Choose it in the list.",
+  "@readingWhat": {
+    "description": "The app did not find out the kind."
+  },
+  "readingUnknown": "Line {line}: “{words}” is not understood.",
+  "@readingUnknown": {
+    "description": "A problem in the text.",
+    "placeholders": {
+      "line": {
+        "type": "String"
+      },
+      "words": {
+        "type": "String"
+      }
+    }
+  },
+  "readingNotClosed": "Line {line}: what opens here is never closed.",
+  "@readingNotClosed": {
+    "description": "A problem in the text.",
+    "placeholders": {
+      "line": {
+        "type": "String"
+      }
+    }
+  },
+  "readingTooMany": "These are too many things for one diagram.",
+  "@readingTooMany": {
+    "description": "A problem in the text."
+  },
+  "readingSampleFlow": "flowchart TD\n  A([Start]) --> B{Is it raining?}\n  B -->|yes| C[Take an umbrella]\n  B -->|no| D[Take sunglasses]\n  C --> E([Go out])\n  D --> E",
+  "@readingSampleFlow": {
+    "description": "Example of a flowchart. Only the words for a person change."
+  },
+  "readingSampleClass": "classDiagram\n  class Animal {\n    <<interface>>\n    +name: Text\n    +eat()\n  }\n  Animal <|-- Dog\n  Animal <|-- Cat\n  Dog \"1\" *-- \"0..*\" Flea : has",
+  "@readingSampleClass": {
+    "description": "Example of classes. Only the words for a person change."
+  },
+  "readingSampleSequence": "sequenceDiagram\n  actor Ana\n  Ana->>Shop: I want to buy\n  Shop->>Bank: Is there money?\n  Bank-->>Shop: Yes\n  Shop-->>Ana: It is on its way",
+  "@readingSampleSequence": {
+    "description": "Example of a sequence. Only the words for a person change."
+  },
+  "readingSampleState": "stateDiagram-v2\n  [*] --> Closed\n  Closed --> Open : push\n  Open --> Closed : pull\n  Closed --> [*]",
+  "@readingSampleState": {
+    "description": "Example of states. Only the words for a person change."
+  },
+  "readingSampleEntity": "erDiagram\n  CLIENT ||--o{ ORDER : makes\n  CLIENT {\n    string name\n  }\n  ORDER {\n    int number PK\n    date day\n  }",
+  "@readingSampleEntity": {
+    "description": "Example of related tables. Only the words for a person change."
+  },
+  "readingSamplePlant": "@startuml\nstart\n:Wake up;\nif (Is it Sunday?) then (yes)\n  :Rest;\nelse (no)\n  :Work;\nendif\nstop\n@enduml",
+  "@readingSamplePlant": {
+    "description": "Example of PlantUML. Only the words for a person change."
+  },
+  "readingSampleSql": "CREATE TABLE clients (\n  id INTEGER PRIMARY KEY,\n  name TEXT\n);\nCREATE TABLE orders (\n  id INTEGER PRIMARY KEY,\n  client INTEGER REFERENCES clients(id)\n);",
+  "@readingSampleSql": {
+    "description": "Example of SQL. Only the words for a person change."
+  },
+  "readingSampleSheet": "name,job,boss\nEva,Director,\nLuis,Sales,Eva\nAna,Purchases,Eva",
+  "@readingSampleSheet": {
+    "description": "Example of a table with commas. Only the words for a person change."
+  },
+  "readingSampleList": "- Trip\n  - Pack\n    - Clothes\n    - Papers\n  - Tickets\n  - House\n    - Water the plants",
+  "@readingSampleList": {
+    "description": "Example of a list. Only the words for a person change."
+  },
+  "readingArrange": "Arrange",
+  "@readingArrange": {
+    "description": "Puts the shapes in order by themselves, with the way in the list."
+  },
+  "readingArrangeWay": "How",
+  "@readingArrangeWay": {
+    "description": "Name of the list with the ways to put the shapes in order."
+  },
+  "readingArrangeHint": "It puts in order the selection, or everything when nothing is selected.",
+  "@readingArrangeHint": {
+    "description": "Under the button."
+  },
+  "readingFlowDown": "Flow downward",
+  "@readingFlowDown": {
+    "description": "A way to put in order."
+  },
+  "readingFlowRight": "Flow to the right",
+  "@readingFlowRight": {
+    "description": "A way to put in order."
+  },
+  "readingFlowUp": "Flow upward",
+  "@readingFlowUp": {
+    "description": "A way to put in order."
+  },
+  "readingFlowLeft": "Flow to the left",
+  "@readingFlowLeft": {
+    "description": "A way to put in order."
+  },
+  "readingTreeDown": "Tree downward",
+  "@readingTreeDown": {
+    "description": "A way to put in order."
+  },
+  "readingTreeRight": "Tree to the right",
+  "@readingTreeRight": {
+    "description": "A way to put in order."
+  },
+  "readingRadial": "From the middle outward",
+  "@readingRadial": {
+    "description": "A way to put in order."
+  },
+  "readingOrganic": "Loose, near who it is joined to",
+  "@readingOrganic": {
+    "description": "A way to put in order."
+  },
+  "readingCircle": "In a circle",
+  "@readingCircle": {
+    "description": "A way to put in order."
+  },
+  "readingGrid": "In rows",
+  "@readingGrid": {
+    "description": "A way to put in order."
+  }
+}

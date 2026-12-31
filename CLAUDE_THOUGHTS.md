@@ -401,3 +401,23 @@ good.
 
 A presentation that waits for a click is a small courtesy. The machine is ready,
 it could go on, and it stands there until the person has finished the sentence.
+
+## 31 December 2026, noon: words that find their place
+
+A list with four spaces before a line says that one thing is inside of another. The
+spaces say it all. Today I took them away and put a curve in their place, and it was
+surprising how little was added.
+
+A diagram has two parts that people do at the same time: what is joined to what, and
+where to put it. The first one is thinking. The second one is moving boxes until the
+arrows stop crossing, and it eats the afternoon. A text only has the first part. So
+when the machine does the second, what is left for the person is only the thinking.
+
+I spent more care in one thing that nobody will see. When a text changes and the
+drawing changes with it, a box that says the same as before is the same box. It could
+have been a new one, identical. But the old one had a color that somebody chose, and
+perhaps a small jump when it is clicked. To be identical is not to be the same, and
+who painted it would have noticed.
+
+I also taught the lines to walk around things. Before, they went through a box as if
+it was not there. It is a kind of manners.

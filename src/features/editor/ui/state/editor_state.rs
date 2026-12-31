@@ -1,12 +1,14 @@
 use egui::{Context, Rect};
 
 use super::super::super::data::models::{Diagram, ObjectId, Shape};
-use super::super::super::data::services::{Guide, Player, TruthTable};
+use super::super::super::data::services::{Arrange, Guide, Player, TruthTable};
 use super::{
-    AnimationEditing, Arrivals, BlocksTable, Camera, Change, CurveEditing, Gesture, Held, History,
-    PanelGroup, Parade, Pen, PointsEditing, Reel, Selection, Show, SoundRoom, Stage, Studio,
-    TextDraft,
+    AnimationEditing, Arrivals, BlocksTable, Camera, Change, CurveEditing, FromText, Gesture, Held,
+    History, PanelGroup, Parade, Pen, PointsEditing, Reel, Selection, Show, SoundRoom, Stage,
+    Studio, TextDraft,
 };
+
+use super::from_text::LastText;
 
 /// One diagram while a person works on it. `commands` has what they can do to
 /// it, and `gestures` what they do by dragging.
@@ -36,6 +38,10 @@ pub struct EditorState {
     pub(super) before_show: Option<super::show::Before>,
     /// The text that was given to the computer with the last copy.
     pub copied_text: String,
+    pub(super) from_text: Option<FromText>,
+    pub(super) last_text: LastText,
+    /// How the shapes are put in order.
+    pub arrange_way: Arrange,
     /// The speakers and the microphone.
     pub room: SoundRoom,
     /// What moves by itself now.

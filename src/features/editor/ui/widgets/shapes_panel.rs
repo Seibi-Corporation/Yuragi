@@ -25,6 +25,9 @@ impl ShapesPanel {
             // Room for the focus ring, which the edge would cut.
             ui.add_space(YuragiSpacing::GAP_4);
             let opens = PanelTile::icon(ui, YuragiIcons::LIBRARY, texts.library_title).clicked();
+            if PanelTile::icon(ui, YuragiIcons::FROM_TEXT, texts.reading_title).clicked() {
+                state.open_text(None);
+            }
             ui.add_space(YuragiSpacing::GAP_12);
             if !library.widgets().is_empty() {
                 widgets(ui, texts, state, library);

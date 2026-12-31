@@ -101,11 +101,13 @@ fn entry(feature: &str, key: &str, maps: &[Arb]) -> Result<Entry, Vec<String>> {
     }
 }
 
-/// The names between braces: `"{count} shapes"` has `count`.
+/// The names between braces: `"{count} shapes"` has `count`. Braces with
+/// anything else are words, as in the examples of code.
 fn placeholders(text: &str) -> Vec<String> {
     text.split('{')
         .skip(1)
         .filter_map(|rest| rest.split_once('}'))
+        .filter(|(name, _)| name.chars().all(char::is_alphanumeric) && !name.is_empty())
         .map(|(name, _)| name.into())
         .collect()
 }

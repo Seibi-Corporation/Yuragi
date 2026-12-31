@@ -28,6 +28,9 @@ const HAS_NUMBERS: [&str; 6] = [
     "src/features/editor/data/services/outline.rs",
 ];
 
+/// The texts of other tools, that bring their own words and signs.
+const OTHER_TOOLS: &str = "src/features/editor/data/services/reading/";
+
 fn drawn_code() -> Vec<SourceFile> {
     source_files("src")
         .into_iter()
@@ -59,6 +62,7 @@ fn sizes_and_times_come_from_the_theme() {
     for file in drawn_code() {
         for (number, line) in code_lines(&file) {
             for literal in decimals(line) {
+                let literal = literal.trim_end_matches("_f32").to_owned();
                 let allowed = ARITHMETIC.contains(&literal.as_str());
                 assert!(allowed, "{}:{number} has the number {literal}", file.path);
             }
@@ -77,8 +81,13 @@ fn words_come_from_the_texts() {
                     && text
                         .chars()
                         .all(|c| c.is_ascii_lowercase() || c.is_ascii_digit() || "_.-".contains(c));
+                // Signs like `-->` say nothing to a person, in any language.
+                let is_a_sign = !text.contains(|c: char| c.is_alphabetic())
+                    && text.contains(|c: char| c.is_ascii_punctuation());
+                let is_of_others = file.path.starts_with(OTHER_TOOLS)
+                    && !text.contains(|c: char| c.is_uppercase());
                 assert!(
-                    is_a_name || text == "\\n",
+                    is_a_name || is_a_sign || is_of_others || text == "\\n",
                     "{}:{number} has the text \"{text}\"",
                     file.path
                 );

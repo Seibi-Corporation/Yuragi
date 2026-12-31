@@ -31,11 +31,12 @@ pub fn figure(
         }
         ShapeKind::Package => {
             let [wide, high] = YuragiCanvas::PACKAGE_TAB;
-            let tab = Rect::from_min_max(frame.min, at(wide, high));
-            let body = Rect::from_min_max(at(0.0, high), frame.max);
-            for part in [tab, body] {
-                painter.rect(part, 0.0, colors.fill, stroke, StrokeKind::Middle);
-            }
+            let high = (high * zoom).min(frame.height() / 2.0);
+            let tab = Rect::from_min_size(frame.min, vec2(frame.width() * wide, high));
+            painter.rect(tab, 0.0, colors.fill, stroke, StrokeKind::Middle);
+            // What is inside, with its connectors, is seen through it.
+            let body = frame.with_min_y(tab.bottom());
+            painter.rect_stroke(body, 0.0, stroke, StrokeKind::Middle);
         }
         ShapeKind::Note => {
             let fold = (YuragiCanvas::NOTE_FOLD * zoom).min(frame.size().min_elem() / 2.0);

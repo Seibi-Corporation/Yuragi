@@ -1,7 +1,9 @@
 use egui::{Event, Key, Modifiers, Ui, Vec2};
 
 use super::super::super::data::models::Side;
-use super::super::super::data::services::{FilmText, MotionText, PictureSource, SvgReader};
+use super::super::super::data::services::{
+    FilmText, MotionText, PictureSource, SvgReader, TextKind,
+};
 use super::super::state::{Camera, EditorState, Held, StudioTab};
 use super::EditorCommand;
 use super::canvas::object_id;
@@ -132,6 +134,8 @@ fn paste(texts: &YuragiTexts, state: &mut EditorState, text: &str) {
         if let Some(editing) = state.animation_editing_mut() {
             editing.load(animation, texts);
         }
+    } else if TextKind::of(text).is_some() {
+        state.open_text(Some(text.to_owned()));
     } else {
         state.add_words(text);
     }

@@ -1,6 +1,6 @@
 use egui::{Align2, Painter, Rect, Stroke};
 
-use super::super::super::data::models::{Flow, Shape, Side};
+use super::super::super::data::models::{Flow, Shape, ShapeKind, Side};
 use crate::core::theme::{YuragiCanvas, YuragiTheme, YuragiTypography};
 
 /// The pins on the edge of a shape: empty when they go in, and full when they
@@ -10,7 +10,9 @@ pub struct PinPainter;
 impl PinPainter {
     pub fn paint(painter: &Painter, shape: &Shape, frame: Rect, zoom: f32) {
         // The ones of a chip are the ends of its legs.
-        if shape.pins.is_empty() || shape.chip.is_some() {
+        // The ones of a lifeline are only where its messages are.
+        let is_hidden = shape.chip.is_some() || shape.kind == ShapeKind::Lifeline;
+        if shape.pins.is_empty() || is_hidden {
             return;
         }
         let colors = shape.swatch.colors(YuragiTheme::current(painter.ctx()));

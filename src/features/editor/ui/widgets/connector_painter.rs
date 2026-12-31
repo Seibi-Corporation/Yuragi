@@ -158,7 +158,14 @@ impl ConnectorPainter<'_> {
             self.painter.galley(place.min, galley, self.color);
         };
         if let Some(middle) = ConnectorRoute::middle(route).filter(|_| !look.words.is_empty()) {
-            write(self.camera.to_screen(middle), Align2::CENTER_CENTER, &look.words);
+            // The turn of who talks to itself is small: its words go beside it.
+            let is_own = one.from == one.to && one.from_pin.is_some();
+            let (away, anchor) = if is_own {
+                (YuragiCanvas::STUB / 2.0, Align2::LEFT_CENTER)
+            } else {
+                (0.0, Align2::CENTER_CENTER)
+            };
+            write(self.camera.to_screen(middle + vec2(away, 0.0)), anchor, &look.words);
         }
         let [Some(first), Some(last)] = [route.first(), route.last()] else { return };
         let (Some(second), Some(before)) = (route.get(1), route.iter().rev().nth(1)) else {

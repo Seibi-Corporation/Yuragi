@@ -107,6 +107,16 @@ impl YuragiSizes {
     /// The list of the speeds.
     pub const PACE: f32 = 88.0;
     pub const DIALOG: f32 = 400.0;
+    /// The window of a diagram from a text, from where it has two columns, the
+    /// least and the most of its field, what is over and under it, and the
+    /// list of the kinds.
+    pub const FROM_TEXT: f32 = 1040.0;
+    pub const FROM_TEXT_COLUMNS: f32 = 480.0;
+    pub const FROM_TEXT_FIELD: [f32; 2] = [120.0, 440.0];
+    pub const FROM_TEXT_AROUND: f32 = 376.0;
+    pub const FROM_TEXT_KIND: f32 = 80.0;
+    /// The most letters of a line that a problem repeats.
+    pub const SAID: usize = 40;
     /// Width of the horizontal logo on the start screen.
     pub const LOGO: f32 = 260.0;
     pub const LOGO_SMALL: f32 = 120.0;

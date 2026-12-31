@@ -21,10 +21,21 @@
 | 12b | Studio: curves for each property, and looking closer | Done |
 | 12c | Studio: sound and voice, with their wave | Done |
 | 12d | Studio: how it is arranged, live or as a video | Done |
-| 13 | UML, and diagrams from code | Next |
+| 13 | UML, diagrams from text, and shapes that go in order | Done |
+| 13b | Movements on demand: many more, and all that a widget has goes with it | Next |
+| 13c | Movements that explain computing, and examples ready to use | |
+| 13d | A computer from scratch: many more parts, in a tree of the library | |
 | 14 | Pages, layers, exports and recording | |
 
 ## Works today
+- A diagram from a text, seen while it is written: flows, classes, sequences,
+  states and tables of Mermaid, PlantUML, SQL, a table with commas and a list. A
+  problem says its line, and the last drawing stays in view. Paste knows them.
+  When the text changes, what is still there keeps its color and its movements.
+- The figures of UML, and connectors with 13 ends, four lines, three ways and
+  words. A connector goes around what is in its way.
+- Shapes that go in order by themselves: flow, tree, from the middle, loose, in a
+  circle or in rows. All of them, or only the selected ones.
 - The studio: on the left the editors, in tabs (the timeline as code or the
   blocks, what can be drawn and what is drawn, and the tracks). On the right the
   canvas, of 16:9 and 55 % of the width, with its controls below.
@@ -212,16 +223,46 @@ shows in words too, and not only in color.
 What people use draw.io for beyond boxes and arrows, taken from its menus and
 written again from zero for Yuragi.
 
-**Batch 13, UML and code**
+**Batch 13b, movements on demand**
 
-- Shapes: class with attributes and methods, interface, actor, use case,
-  package, note, lifeline, state, and database table.
-- Ends of a connector: inheritance, composition, aggregation, one and many.
-  Dashed and curved lines, and words on them.
-- Actions written as short code, besides the panel.
-- A diagram from text, seen while it is written: Mermaid, PlantUML, SQL
-  (`CREATE TABLE`), CSV, and a plain list with indents. All of it works offline.
-- Automatic layouts: flow, tree, radial, organic and circle.
+For who explains something live, as in a video: what is done moves by itself.
+
+- To come in and to go out: explode in pieces, draw itself line by line, become
+  another shape, melt, fold, unroll, be written letter by letter, fall apart.
+- To call attention: bounce, wave, swing, heartbeat, glow, a ring that opens,
+  an underline, a circle by hand.
+- Particles: sparks, dust, drops, confetti and smoke, also while it is dragged.
+- Any of them slower or faster, one after another, or all at the same time.
+- They answer to a click, a key, a drag, or to being drawn or deleted.
+- Everything is part of the widget: its movement, its sound, its rules, its
+  sparks. It goes with it to the library, to a file, and to another diagram.
+- In the timeline it does the same, with its sound, live or as a video.
+
+**Batch 13c, movements that explain computing**
+
+- An array that is ordered (bubble, insertion, selection, merge, quick), and one
+  where something is looked for.
+- Stack, queue, linked list, hash table, heap and binary tree, that take things
+  in and out.
+- A graph that is walked in width and in depth, and the shortest way.
+- Recursion with its calls, pointers and memory, packets in a network, a cache
+  that hits or misses, threads that wait.
+- Each one with its values, its speed, and one step at a time.
+- Examples ready to open, use and change: the lever with sound and sparks first.
+
+**Batch 13d, a computer from scratch**
+
+Yuragi is still for any diagram. This is one more use of it.
+
+- The library as a tree that opens and closes, with a search and the ones that
+  are used most: gates, sums, memory, processor, buses, input and output, disks,
+  network, electric, clocks and tests.
+- What is missing to build one from its gates: register file, program counter,
+  decoder of instructions, control unit, flags, address decoder, bus with
+  turns, interruptions, timer, DMA, cache, video memory with its screen, UART,
+  SPI, I2C, disk, and a console.
+- Examples in order, from a NAND to a machine that runs a program, each one made
+  with the parts of the one before.
 
 **Batch 14, order and exports**
 

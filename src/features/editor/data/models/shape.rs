@@ -105,6 +105,7 @@ impl ShapeKind {
         match self {
             Self::Diamond | Self::Triangle => YuragiCanvas::TEXT_IN_POINTED,
             Self::Ellipse | Self::Parallelogram | Self::Hexagon => YuragiCanvas::TEXT_IN_SLANTED,
+            Self::Package => YuragiCanvas::PACKAGE_TAB[0],
             _ => 1.0,
         }
     }

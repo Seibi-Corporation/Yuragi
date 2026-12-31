@@ -3,8 +3,8 @@ use egui::{CentralPanel, Context, Frame, Panel, Stroke, Ui};
 use super::super::state::{EditorState, Habits, LibraryState};
 use super::super::widgets::{
     AnimationEditor, BackgroundPanel, BlocksPanel, Canvas, CurveEditor, DropHint, FilmPanel,
-    Inspector, PartsPanel, PlayBar, PlayCanvas, ShapesPanel, Shortcuts, SoundFields, TimesPanel,
-    TruthWindow,
+    FromTextWindow, Inspector, PartsPanel, PlayBar, PlayCanvas, ShapesPanel, Shortcuts,
+    SoundFields, TimesPanel, TruthWindow,
 };
 use super::studio_panels::StudioPanels;
 use crate::core::l10n::YuragiTexts;
@@ -115,6 +115,7 @@ impl EditorPanels {
         if ui.input(|input| !input.raw.hovered_files.is_empty()) {
             DropHint::show(ui, texts, state.camera.view());
         }
+        FromTextWindow::show(ui.ctx(), texts, state);
         CurveEditor::show(ui.ctx(), texts, state, library);
         AnimationEditor::show(ui.ctx(), texts, state, library);
     }
@@ -171,6 +172,12 @@ impl EditorPanels {
         }
         if YuragiKeys::pressed(ui, YuragiAction::Studio) {
             state.toggle_studio();
+        }
+        if YuragiKeys::pressed(ui, YuragiAction::FromText) {
+            state.open_text(None);
+        }
+        if YuragiKeys::pressed(ui, YuragiAction::Arrange) && state.can_arrange() {
+            state.arrange();
         }
         if YuragiKeys::pressed(ui, YuragiAction::Blocks) {
             state.toggle_blocks();

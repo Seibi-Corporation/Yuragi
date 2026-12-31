@@ -12,11 +12,18 @@ use crate::core::widgets::text::YuragiText;
 pub struct YuragiCodeField<'a> {
     label: &'a str,
     height: f32,
+    takes_focus: bool,
 }
 
 impl<'a> YuragiCodeField<'a> {
     pub const fn new(label: &'a str, height: f32) -> Self {
-        Self { label, height }
+        Self { label, height, takes_focus: false }
+    }
+
+    /// The keyboard goes to it.
+    pub const fn with_focus(mut self) -> Self {
+        self.takes_focus = true;
+        self
     }
 
     /// Says if the person changed it.
@@ -47,6 +54,9 @@ impl<'a> YuragiCodeField<'a> {
             node.set_label(self.label);
             node.set_bounds(bounds(place));
         });
+        if self.takes_focus {
+            response.request_focus();
+        }
         let changed = response.changed();
         // Around all of it, and not around the lines that are out of view.
         response.rect = place;

@@ -1195,6 +1195,102 @@ pub struct YuragiTexts {
     motion_loose_template: &'static str,
     /// A word of the language of the timeline, in lower case
     pub motion_turn_word: &'static str,
+    /// Title of the window that draws what a text says, and its button.
+    pub reading_title: &'static str,
+    /// Under the title of the window.
+    pub reading_hint: &'static str,
+    /// Name of the field where the text is written.
+    pub reading_text: &'static str,
+    /// Name of the list with the kinds of text.
+    pub reading_kind: &'static str,
+    /// The app finds out which kind of text it is.
+    pub reading_auto: &'static str,
+    /// The kind that the app found.
+    reading_auto_found_template: &'static str,
+    /// A kind of text.
+    pub reading_flow: &'static str,
+    /// A kind of text.
+    pub reading_class: &'static str,
+    /// A kind of text.
+    pub reading_sequence: &'static str,
+    /// A kind of text.
+    pub reading_state: &'static str,
+    /// A kind of text.
+    pub reading_entity: &'static str,
+    /// A kind of text.
+    pub reading_plant: &'static str,
+    /// A kind of text.
+    pub reading_sql: &'static str,
+    /// A kind of text: CSV.
+    pub reading_sheet: &'static str,
+    /// A kind of text: lines with more or less room before them.
+    pub reading_list: &'static str,
+    /// What a person who does not see the drawing hears.
+    reading_preview_template: &'static str,
+    /// Under the preview.
+    reading_count_template: &'static str,
+    /// Writes an example of the chosen kind in the field.
+    pub reading_example: &'static str,
+    /// Puts the drawing in the diagram.
+    pub reading_insert: &'static str,
+    /// Draws again what came from this text before, in its place.
+    pub reading_change: &'static str,
+    /// Pastes the text in a shape, without drawing it.
+    pub reading_words: &'static str,
+    /// The text has nothing to draw.
+    pub reading_empty: &'static str,
+    /// The app did not find out the kind.
+    pub reading_what: &'static str,
+    /// A problem in the text.
+    reading_unknown_template: &'static str,
+    /// A problem in the text.
+    reading_not_closed_template: &'static str,
+    /// A problem in the text.
+    pub reading_too_many: &'static str,
+    /// Example of a flowchart. Only the words for a person change.
+    pub reading_sample_flow: &'static str,
+    /// Example of classes. Only the words for a person change.
+    pub reading_sample_class: &'static str,
+    /// Example of a sequence. Only the words for a person change.
+    pub reading_sample_sequence: &'static str,
+    /// Example of states. Only the words for a person change.
+    pub reading_sample_state: &'static str,
+    /// Example of related tables. Only the words for a person change.
+    pub reading_sample_entity: &'static str,
+    /// Example of PlantUML. Only the words for a person change.
+    pub reading_sample_plant: &'static str,
+    /// Example of SQL. Only the words for a person change.
+    pub reading_sample_sql: &'static str,
+    /// Example of a table with commas. Only the words for a person change.
+    pub reading_sample_sheet: &'static str,
+    /// Example of a list. Only the words for a person change.
+    pub reading_sample_list: &'static str,
+    /// Puts the shapes in order by themselves, with the way in the list.
+    pub reading_arrange: &'static str,
+    /// Name of the list with the ways to put the shapes in order.
+    pub reading_arrange_way: &'static str,
+    /// Under the button.
+    pub reading_arrange_hint: &'static str,
+    /// A way to put in order.
+    pub reading_flow_down: &'static str,
+    /// A way to put in order.
+    pub reading_flow_right: &'static str,
+    /// A way to put in order.
+    pub reading_flow_up: &'static str,
+    /// A way to put in order.
+    pub reading_flow_left: &'static str,
+    /// A way to put in order.
+    pub reading_tree_down: &'static str,
+    /// A way to put in order.
+    pub reading_tree_right: &'static str,
+    /// A way to put in order.
+    pub reading_radial: &'static str,
+    /// A way to put in order.
+    pub reading_organic: &'static str,
+    /// A way to put in order.
+    pub reading_circle: &'static str,
+    /// A way to put in order.
+    pub reading_grid: &'static str,
     /// Name of the theme selector
     pub settings_theme: &'static str,
     /// Follows the light or dark mode of the computer
@@ -1985,6 +2081,54 @@ impl YuragiTexts {
         motion_no_object_template: "Line {line}: there is no figure or sound with the name {word}.",
         motion_loose_template: "Line {line}: write first the name of a figure between quotes, in a line above.",
         motion_turn_word: "turn",
+        reading_title: "Diagram from text",
+        reading_hint: "Write or paste Mermaid, PlantUML, SQL, a table or a list. It is drawn as you write.",
+        reading_text: "Text",
+        reading_kind: "What it is",
+        reading_auto: "Find out",
+        reading_auto_found_template: "Find out: {kind}",
+        reading_flow: "Flowchart (Mermaid)",
+        reading_class: "Classes (Mermaid)",
+        reading_sequence: "Sequence (Mermaid)",
+        reading_state: "States (Mermaid)",
+        reading_entity: "Related tables (Mermaid)",
+        reading_plant: "PlantUML",
+        reading_sql: "Tables in SQL",
+        reading_sheet: "Table with commas",
+        reading_list: "List",
+        reading_preview_template: "Preview: {shapes} shapes and {connectors} connectors",
+        reading_count_template: "{shapes} shapes, {connectors} connectors",
+        reading_example: "Show an example",
+        reading_insert: "Insert",
+        reading_change: "Change the one there is",
+        reading_words: "Paste as words",
+        reading_empty: "There is nothing to draw yet.",
+        reading_what: "It is not clear what this text is. Choose it in the list.",
+        reading_unknown_template: "Line {line}: “{words}” is not understood.",
+        reading_not_closed_template: "Line {line}: what opens here is never closed.",
+        reading_too_many: "These are too many things for one diagram.",
+        reading_sample_flow: "flowchart TD\n  A([Start]) --> B{Is it raining?}\n  B -->|yes| C[Take an umbrella]\n  B -->|no| D[Take sunglasses]\n  C --> E([Go out])\n  D --> E",
+        reading_sample_class: "classDiagram\n  class Animal {\n    <<interface>>\n    +name: Text\n    +eat()\n  }\n  Animal <|-- Dog\n  Animal <|-- Cat\n  Dog \"1\" *-- \"0..*\" Flea : has",
+        reading_sample_sequence: "sequenceDiagram\n  actor Ana\n  Ana->>Shop: I want to buy\n  Shop->>Bank: Is there money?\n  Bank-->>Shop: Yes\n  Shop-->>Ana: It is on its way",
+        reading_sample_state: "stateDiagram-v2\n  [*] --> Closed\n  Closed --> Open : push\n  Open --> Closed : pull\n  Closed --> [*]",
+        reading_sample_entity: "erDiagram\n  CLIENT ||--o{ ORDER : makes\n  CLIENT {\n    string name\n  }\n  ORDER {\n    int number PK\n    date day\n  }",
+        reading_sample_plant: "@startuml\nstart\n:Wake up;\nif (Is it Sunday?) then (yes)\n  :Rest;\nelse (no)\n  :Work;\nendif\nstop\n@enduml",
+        reading_sample_sql: "CREATE TABLE clients (\n  id INTEGER PRIMARY KEY,\n  name TEXT\n);\nCREATE TABLE orders (\n  id INTEGER PRIMARY KEY,\n  client INTEGER REFERENCES clients(id)\n);",
+        reading_sample_sheet: "name,job,boss\nEva,Director,\nLuis,Sales,Eva\nAna,Purchases,Eva",
+        reading_sample_list: "- Trip\n  - Pack\n    - Clothes\n    - Papers\n  - Tickets\n  - House\n    - Water the plants",
+        reading_arrange: "Arrange",
+        reading_arrange_way: "How",
+        reading_arrange_hint: "It puts in order the selection, or everything when nothing is selected.",
+        reading_flow_down: "Flow downward",
+        reading_flow_right: "Flow to the right",
+        reading_flow_up: "Flow upward",
+        reading_flow_left: "Flow to the left",
+        reading_tree_down: "Tree downward",
+        reading_tree_right: "Tree to the right",
+        reading_radial: "From the middle outward",
+        reading_organic: "Loose, near who it is joined to",
+        reading_circle: "In a circle",
+        reading_grid: "In rows",
         settings_theme: "Theme",
         settings_theme_system: "System",
         settings_theme_light: "Light",
@@ -2679,6 +2823,54 @@ impl YuragiTexts {
         motion_no_object_template: "Línea {line}: no hay una figura ni un sonido con el nombre {word}.",
         motion_loose_template: "Línea {line}: escribe primero el nombre de una figura entre comillas, en una línea de arriba.",
         motion_turn_word: "giro",
+        reading_title: "Diagrama desde texto",
+        reading_hint: "Escribe o pega Mermaid, PlantUML, SQL, una tabla o una lista. Se dibuja mientras escribes.",
+        reading_text: "Texto",
+        reading_kind: "Qué es",
+        reading_auto: "Averiguarlo",
+        reading_auto_found_template: "Averiguarlo: {kind}",
+        reading_flow: "Flujo (Mermaid)",
+        reading_class: "Clases (Mermaid)",
+        reading_sequence: "Secuencia (Mermaid)",
+        reading_state: "Estados (Mermaid)",
+        reading_entity: "Tablas unidas (Mermaid)",
+        reading_plant: "PlantUML",
+        reading_sql: "Tablas en SQL",
+        reading_sheet: "Tabla con comas",
+        reading_list: "Lista",
+        reading_preview_template: "Vista previa: {shapes} figuras y {connectors} conectores",
+        reading_count_template: "{shapes} figuras, {connectors} conectores",
+        reading_example: "Poner un ejemplo",
+        reading_insert: "Insertar",
+        reading_change: "Cambiar el que ya está",
+        reading_words: "Pegar como palabras",
+        reading_empty: "Todavía no hay nada que dibujar.",
+        reading_what: "No se sabe qué es este texto. Elígelo en la lista.",
+        reading_unknown_template: "Línea {line}: no se entiende “{words}”.",
+        reading_not_closed_template: "Línea {line}: lo que se abre aquí nunca se cierra.",
+        reading_too_many: "Son demasiadas cosas para un solo diagrama.",
+        reading_sample_flow: "flowchart TD\n  A([Inicio]) --> B{¿Llueve?}\n  B -->|sí| C[Llevar paraguas]\n  B -->|no| D[Llevar lentes]\n  C --> E([Salir])\n  D --> E",
+        reading_sample_class: "classDiagram\n  class Animal {\n    <<interface>>\n    +nombre: Texto\n    +comer()\n  }\n  Animal <|-- Perro\n  Animal <|-- Gato\n  Perro \"1\" *-- \"0..*\" Pulga : tiene",
+        reading_sample_sequence: "sequenceDiagram\n  actor Ana\n  Ana->>Tienda: Quiero comprar\n  Tienda->>Banco: ¿Hay saldo?\n  Banco-->>Tienda: Sí\n  Tienda-->>Ana: Va en camino",
+        reading_sample_state: "stateDiagram-v2\n  [*] --> Cerrada\n  Cerrada --> Abierta : empujar\n  Abierta --> Cerrada : jalar\n  Cerrada --> [*]",
+        reading_sample_entity: "erDiagram\n  CLIENTE ||--o{ PEDIDO : hace\n  CLIENTE {\n    string nombre\n  }\n  PEDIDO {\n    int numero PK\n    date dia\n  }",
+        reading_sample_plant: "@startuml\nstart\n:Despertar;\nif (¿Es domingo?) then (sí)\n  :Descansar;\nelse (no)\n  :Trabajar;\nendif\nstop\n@enduml",
+        reading_sample_sql: "CREATE TABLE clientes (\n  id INTEGER PRIMARY KEY,\n  nombre TEXT\n);\nCREATE TABLE pedidos (\n  id INTEGER PRIMARY KEY,\n  cliente INTEGER REFERENCES clientes(id)\n);",
+        reading_sample_sheet: "nombre,puesto,jefe\nEva,Directora,\nLuis,Ventas,Eva\nAna,Compras,Eva",
+        reading_sample_list: "- Viaje\n  - Maleta\n    - Ropa\n    - Papeles\n  - Boletos\n  - Casa\n    - Regar las plantas",
+        reading_arrange: "Acomodar",
+        reading_arrange_way: "Cómo",
+        reading_arrange_hint: "Ordena la selección, o todo si no hay nada seleccionado.",
+        reading_flow_down: "Flujo hacia abajo",
+        reading_flow_right: "Flujo a la derecha",
+        reading_flow_up: "Flujo hacia arriba",
+        reading_flow_left: "Flujo a la izquierda",
+        reading_tree_down: "Árbol hacia abajo",
+        reading_tree_right: "Árbol a la derecha",
+        reading_radial: "Del centro hacia afuera",
+        reading_organic: "Libre, cerca de lo que se une",
+        reading_circle: "En círculo",
+        reading_grid: "En filas",
         settings_theme: "Tema",
         settings_theme_system: "Sistema",
         settings_theme_light: "Claro",
@@ -3194,6 +3386,36 @@ impl YuragiTexts {
     #[must_use]
     pub fn motion_loose(&self, line: &str) -> String {
         self.motion_loose_template.replace("{line}", line)
+    }
+
+    /// The kind that the app found.
+    #[must_use]
+    pub fn reading_auto_found(&self, kind: &str) -> String {
+        self.reading_auto_found_template.replace("{kind}", kind)
+    }
+
+    /// What a person who does not see the drawing hears.
+    #[must_use]
+    pub fn reading_preview(&self, shapes: &str, connectors: &str) -> String {
+        self.reading_preview_template.replace("{shapes}", shapes).replace("{connectors}", connectors)
+    }
+
+    /// Under the preview.
+    #[must_use]
+    pub fn reading_count(&self, shapes: &str, connectors: &str) -> String {
+        self.reading_count_template.replace("{shapes}", shapes).replace("{connectors}", connectors)
+    }
+
+    /// A problem in the text.
+    #[must_use]
+    pub fn reading_unknown(&self, line: &str, words: &str) -> String {
+        self.reading_unknown_template.replace("{line}", line).replace("{words}", words)
+    }
+
+    /// A problem in the text.
+    #[must_use]
+    pub fn reading_not_closed(&self, line: &str) -> String {
+        self.reading_not_closed_template.replace("{line}", line)
     }
 
     /// Name of the button of a shortcut

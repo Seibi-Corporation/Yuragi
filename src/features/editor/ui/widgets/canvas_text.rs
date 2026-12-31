@@ -6,7 +6,7 @@ use egui::{
     Rect, TextEdit, Ui, pos2, vec2,
 };
 
-use super::super::super::data::models::Shape;
+use super::super::super::data::models::{Shape, ShapeKind};
 use super::super::super::data::services::Sections;
 use super::super::state::EditorState;
 use super::sections_painter;
@@ -117,12 +117,18 @@ fn font(zoom: f32) -> FontId {
     font
 }
 
-/// Where words this tall go: in the middle of the shape, or under it.
+/// Where words this tall go: in the middle of the shape, in the tab of a
+/// package, or under it.
 fn place(shape: &Shape, frame: Rect, height: f32, zoom: f32) -> Rect {
     let size = vec2(text_width(shape) * zoom, height);
     if shape.has_words_below() {
         let top = frame.center_bottom() + vec2(0.0, YuragiCanvas::TEXT_BELOW * zoom);
         return Align2::CENTER_TOP.anchor_size(top, size);
+    }
+    if shape.kind == ShapeKind::Package {
+        let [wide, high] = YuragiCanvas::PACKAGE_TAB;
+        let tab = frame.min + vec2(frame.width() * wide, high * zoom) / 2.0;
+        return Rect::from_center_size(tab, size);
     }
     Rect::from_center_size(frame.center(), size)
 }

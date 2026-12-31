@@ -4,6 +4,7 @@ use yuragi::features::editor::{
     Connector, ConnectorLook, EditorState, LineStyle, LineWay, ObjectId, PanelGroup, ShapeKind, Tip,
 };
 
+use super::sample_texts::FLOW;
 use super::{AppHarness, Scene};
 
 pub fn joined(
@@ -110,6 +111,31 @@ impl Scene {
         editor.select([inherits]);
         harness.run();
         harness.state_mut().editor_mut().fit_all();
+        harness.run();
+        harness
+    }
+
+    /// The window that draws a text, with a flow in it.
+    pub fn open_text(self) -> AppHarness {
+        let mut harness = self.open_editor();
+        harness.state_mut().editor_mut().open_text(Some(FLOW.to_owned()));
+        harness.run();
+        harness
+    }
+
+    /// The same with something that is not understood.
+    pub fn open_wrong_text(self) -> AppHarness {
+        let mut harness = self.open_text();
+        let open = harness.state_mut().editor_mut().from_text_mut().unwrap();
+        open.text.push_str("\n    ¿Y esto?");
+        harness.run();
+        harness
+    }
+
+    /// Several shapes selected, that can be put in order.
+    pub fn open_arranged(self) -> AppHarness {
+        let mut harness = self.open_text();
+        harness.state_mut().editor_mut().use_text(false);
         harness.run();
         harness
     }

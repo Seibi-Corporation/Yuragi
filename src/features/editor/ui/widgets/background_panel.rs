@@ -2,6 +2,7 @@ use egui::{Frame, ScrollArea, Ui};
 
 use super::super::super::data::models::{Background, Pattern};
 use super::super::state::EditorState;
+use super::arrange_fields::ArrangeFields;
 use super::editor_names::backdrop_name;
 use crate::core::l10n::YuragiTexts;
 use crate::core::theme::{
@@ -47,5 +48,9 @@ fn content(ui: &mut Ui, texts: &YuragiTexts, state: &mut EditorState) {
     let group = YuragiChoiceGroup::new(texts.editor_pattern, &patterns);
     if let Some(pattern) = group.show(ui, pattern) {
         state.set_background(Background { color, pattern });
+    }
+    if state.can_arrange() {
+        ui.add_space(YuragiSpacing::GAP_16);
+        ArrangeFields::show(ui, texts, state);
     }
 }

@@ -16,6 +16,7 @@ mod device_places;
 mod diagram;
 mod diagram_animations;
 mod diagram_groups;
+mod diagram_renewal;
 mod diagram_scripts;
 mod drawing;
 mod film;

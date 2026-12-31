@@ -16,16 +16,17 @@ pub use data::repositories::{
     DiagramRepository, FileDiagramRepository, FileWidgetRepository, WidgetRepository,
 };
 pub use data::services::{
-    Assembler, Brought, CellsText, ChipSymbol, Circuit, CodeProblem, CodeProblemKind, Combining,
-    ConnectorRoute, Cue, Devices, DiagramFile, DigitShape, DrawingMaker, DrawingMesh, FilmText,
-    Fork, Guide, Lanes, LinePath, Logic, MotionProblem, MotionProblemKind, MotionText, Outline,
-    PictureReader, PictureSource, Player, Sections, Snapping, SoundMixer, SoundReader, SvgReader,
-    Tone, ToneMixer, Trace, Traces, TruthTable, copy_of,
+    Arrange, Assembler, Brought, CellsText, ChipSymbol, Circuit, CodeProblem, CodeProblemKind,
+    Combining, ConnectorRoute, Cue, Devices, DiagramFile, DigitShape, DrawingMaker, DrawingMesh,
+    FilmText, Fork, Graph, Guide, Lanes, LinePath, Logic, MotionProblem, MotionProblemKind,
+    MotionText, Outline, PictureReader, PictureSource, Player, Sections, Snapping, SoundMixer,
+    SoundReader, SvgReader, TextKind, TextProblem, TextProblemKind, Tone, ToneMixer, Toward, Trace,
+    Traces, TruthTable, copy_of,
 };
 pub use ui::screens::{EditorAction, EditorScreen};
 pub use ui::state::{
     AnimationEditing, BlocksTable, Camera, CurveEditing, CurveTarget, DocumentAction,
-    DocumentState, EditorState, Gesture, Grip, Held, KnotId, KnotPart, LibraryAction,
+    DocumentState, EditorState, FromText, Gesture, Grip, Held, KnotId, KnotPart, LibraryAction,
     LibraryNotice, LibraryPage, LibraryState, Moment, NewObject, Notice, Order, PanelGroup, Parade,
     Piece, Reel, Show, SoundRoom, Stage, Studio, StudioTab, Voice, Wanted, Workshop,
 };

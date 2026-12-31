@@ -10,4 +10,6 @@ mod screens_test;
 mod song_film_test;
 mod studio_film_test;
 mod studio_screens_test;
+mod text_film_test;
+mod text_focus_ring_test;
 mod workshop_film_test;

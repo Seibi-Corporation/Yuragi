@@ -11,7 +11,7 @@ use crate::helpers::{AppHarness, Scene};
 const WINDOWS: [(Vec2, f32); 3] =
     [(vec2(640.0, 480.0), 1.0), (vec2(1024.0, 640.0), 1.0), (vec2(640.0, 400.0), 2.0)];
 
-fn walk(open: fn(Scene) -> AppHarness, controls: usize) {
+pub fn walk(open: fn(Scene) -> AppHarness, controls: usize) {
     for appearance in [Appearance::Light, Appearance::Dark, Appearance::HighContrast] {
         for language in AppLanguage::ALL {
             for (size, scale) in WINDOWS {
@@ -37,33 +37,33 @@ fn every_control_of_the_gallery_shows_its_ring() {
 fn every_control_of_the_empty_editor_shows_its_ring() {
     // Home, 3 of files, background, full screen, settings, 3 of zoom, the
     // test, the library, what to show, 8 shapes, the pen, the photo and 5 parts.
-    walk(Scene::open_editor, 30);
+    walk(Scene::open_editor, 31);
 }
 
 #[test]
 fn every_shape_and_connector_shows_its_ring() {
     // The same, with undo, see everything, 4 shapes and 3 connectors.
-    walk(Scene::open_sample, 39);
+    walk(Scene::open_sample, 40);
 }
 
 #[test]
 fn every_control_of_the_inspector_shows_its_ring() {
     // The same, with 4 more commands, 4 fields, 7 colors, and the name and
     // button of a widget.
-    walk(Scene::open_selected, 66);
+    walk(Scene::open_selected, 67);
 }
 
 #[test]
 fn every_control_of_the_background_shows_its_ring() {
     // The ones of the drawn diagram, 8 colors and 3 patterns.
-    walk(Scene::open_background, 50);
+    walk(Scene::open_background, 53);
 }
 
 #[test]
 fn every_control_of_the_widgets_shows_its_ring() {
     // The ones of the drawn diagram, 5 more commands, 2 of the widget in the
     // panel, 7 colors, group, and the name and button of a widget.
-    walk(Scene::open_widgets, 68);
+    walk(Scene::open_widgets, 71);
 }
 
 #[test]
@@ -76,7 +76,7 @@ fn every_option_of_the_settings_shows_its_ring() {
 fn every_field_of_an_action_shows_its_ring() {
     // The bars, the panel and the drawing, with the 4 lists and 2 buttons of
     // an action.
-    walk(Scene::open_circuit, 65);
+    walk(Scene::open_circuit, 66);
 }
 
 #[test]
@@ -101,12 +101,12 @@ fn every_control_of_the_animations_shows_its_ring() {
 #[test]
 fn every_shortcut_shows_its_ring() {
     // The search, 29 actions and done.
-    walk(Scene::open_shortcuts, 31);
+    walk(Scene::open_shortcuts, 33);
 }
 
 #[test]
 fn every_piece_shows_its_ring() {
-    walk(Scene::open_blocks, 71);
+    walk(Scene::open_blocks, 72);
 }
 
 #[test]
@@ -138,29 +138,29 @@ fn every_control_of_a_widget_on_the_table_shows_its_ring() {
 
 #[test]
 fn every_photo_shows_its_ring() {
-    walk(Scene::open_pictures, 62);
+    walk(Scene::open_pictures, 63);
 }
 
 #[test]
 fn every_control_of_the_points_shows_its_ring() {
-    walk(Scene::open_points, 72);
+    walk(Scene::open_points, 73);
 }
 
 #[test]
 fn every_control_of_the_pins_shows_its_ring() {
-    walk(Scene::open_pins, 61);
+    walk(Scene::open_pins, 62);
 }
 
 #[test]
 fn every_control_of_the_workshop_shows_its_ring() {
-    walk(Scene::open_workshop, 45);
+    walk(Scene::open_workshop, 46);
 }
 
 #[test]
 fn every_gate_shows_its_ring() {
     // 21 of the bars and the panel, 24 to add, 24 of the selection and the 24
     // gates of the diagram, that are told apart by their numbers.
-    walk(Scene::open_gates, 93);
+    walk(Scene::open_gates, 94);
 }
 
 #[test]
@@ -172,13 +172,13 @@ fn every_part_of_a_circuit_shows_its_ring() {
 #[test]
 fn every_sum_shows_its_ring() {
     // 21 of the bars and the panel, 15 to add, 21 of the ALU and the 15 parts.
-    walk(Scene::open_sums, 72);
+    walk(Scene::open_sums, 73);
 }
 
 #[test]
 fn every_memory_shows_its_ring() {
     // 21 of the bars and the panel, 14 to add, 23 of the RAM and the 14 parts.
-    walk(Scene::open_memory, 72);
+    walk(Scene::open_memory, 73);
 }
 
 #[test]
@@ -191,7 +191,7 @@ fn a_circuit_with_a_memory_shows_its_ring() {
 fn every_device_shows_its_ring() {
     // 21 of the bars and the panel, 21 to add, 22 of the processor and the 12
     // parts.
-    walk(Scene::open_devices, 76);
+    walk(Scene::open_devices, 77);
 }
 
 #[test]
@@ -222,46 +222,46 @@ fn every_row_of_a_truth_table_shows_its_ring() {
 fn every_electric_part_shows_its_ring() {
     // 21 of the bars and the panel, 21 to add, 20 of the transistor and the 10
     // parts.
-    walk(Scene::open_electric, 72);
+    walk(Scene::open_electric, 73);
 }
 
 #[test]
 fn a_part_of_mine_shows_its_ring() {
     // 21 of the bars and the panel, 15 to add, 21 of the part, 4 shapes and 2
     // connectors.
-    walk(Scene::open_own_part, 63);
+    walk(Scene::open_own_part, 64);
 }
 
 #[test]
 fn a_circuit_that_is_selected_shows_its_ring() {
     // The same without the part, connect, and the 19 of several at once.
-    walk(Scene::open_circuit_selected, 61);
+    walk(Scene::open_circuit_selected, 64);
 }
 
 #[test]
 fn every_piece_of_the_timeline_shows_its_ring() {
     // The timeline has 10 of its own, 3 bars and 7 movements. The fields of the
     // one that is selected are 9, and the ones of this moment 6.
-    walk(Scene::open_film, 100);
+    walk(Scene::open_film, 101);
 }
 
 #[test]
 fn every_point_of_a_curve_shows_its_ring() {
     // The timeline has 10 of its own, a bar, what unfolds it and 15 points.
-    walk(Scene::open_film_curves, 98);
+    walk(Scene::open_film_curves, 99);
 }
 
 #[test]
 fn an_empty_timeline_shows_its_ring() {
     // The timeline has 7 of its own: 3 of the time, 2 of the sound and 2 to add.
-    walk(Scene::open_empty_film, 67);
+    walk(Scene::open_empty_film, 68);
 }
 
 #[test]
 fn every_sound_of_the_timeline_shows_its_ring() {
     // The timeline has 10 of its own, 3 bars, 7 movements and 3 sounds. The
     // fields of the one that is selected are 10.
-    walk(Scene::open_sounds, 70);
+    walk(Scene::open_sounds, 71);
 }
 
 #[test]
@@ -274,7 +274,7 @@ fn the_code_of_the_studio_shows_its_ring() {
 #[test]
 fn the_shapes_of_the_studio_show_their_ring() {
     // It ends in the canvas: there the names of the list are said again.
-    walk(Scene::open_studio_model, 45);
+    walk(Scene::open_studio_model, 46);
 }
 
 #[test]
@@ -287,9 +287,4 @@ fn the_tracks_of_the_studio_show_their_ring() {
 #[test]
 fn the_bar_of_a_presentation_shows_its_ring() {
     walk(Scene::open_show, 4);
-}
-
-#[test]
-fn every_figure_of_uml_shows_its_ring() {
-    walk(Scene::open_uml, 61);
 }

@@ -84,6 +84,18 @@ impl YuragiIcons {
         &[],
     );
     /// The editors on one side, and the canvas on the other.
+    /// Lines of words that end in a shape.
+    pub const FROM_TEXT: YuragiIcon = icon(
+        "from_text",
+        &[
+            &[(3.0, 5.0), (13.0, 5.0)],
+            &[(3.0, 10.0), (10.0, 10.0)],
+            &[(3.0, 15.0), (8.0, 15.0)],
+            &[(12.0, 13.0), (21.0, 13.0), (21.0, 20.0), (12.0, 20.0), (12.0, 13.0)],
+            &[(16.5, 13.0), (16.5, 8.0), (20.0, 8.0)],
+        ],
+        &[],
+    );
     pub const STUDIO: YuragiIcon = icon(
         "studio",
         &[

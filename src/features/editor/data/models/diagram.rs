@@ -13,7 +13,7 @@ use crate::core::theme::YuragiSwatch;
 #[derive(Debug, Clone, PartialEq, Default)]
 pub struct Diagram {
     pub(super) shapes: Shapes,
-    connectors: Arc<Vec<Connector>>,
+    pub(super) connectors: Arc<Vec<Connector>>,
     pub(super) scripts: Arc<Vec<Script>>,
     /// The animations of the person that something here uses.
     pub(super) animations: Arc<BTreeMap<OwnId, OwnAnimation>>,
@@ -74,11 +74,10 @@ impl Diagram {
         let unique: HashSet<_> = ids.iter().collect();
         let last_id = ids.iter().map(|id| id.0).max().unwrap_or_default();
         let is_shape = |id| places.contains(&id);
-        // The state of something can go back to itself, but no line of a circuit.
+        // Something can go back to itself, but not to the same pin.
         let are_joined = connectors.iter().all(|one| {
-            let is_loop = one.from == one.to;
-            let has_pin = one.from_pin.is_some() || one.to_pin.is_some();
-            !(is_loop && has_pin) && is_shape(one.from) && is_shape(one.to)
+            let has_way = one.from_pin.is_none() || one.from_pin != one.to_pin;
+            (one.from != one.to || has_way) && is_shape(one.from) && is_shape(one.to)
         });
         let is_known =
             |animation: &Animation| animation.own().is_none_or(|own| animations.contains_key(&own));
@@ -146,8 +145,8 @@ impl Diagram {
     /// A connector with its look, that can also go back to its own shape. It
     /// can be one more between two that are joined already.
     pub fn join(&mut self, one: Connector) -> Option<ObjectId> {
-        let has_pin = one.from_pin.is_some() || one.to_pin.is_some();
-        if !self.can_join(&one) || (one.from == one.to && has_pin) {
+        let has_way = one.from_pin.is_none() || one.from_pin != one.to_pin;
+        if !self.can_join(&one) || (one.from == one.to && !has_way) {
             return None;
         }
         let id = self.next_id();

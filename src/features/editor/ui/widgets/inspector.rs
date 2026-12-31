@@ -3,6 +3,7 @@ use egui::{Frame, Key, Rect, ScrollArea, Ui, vec2};
 use super::super::super::data::models::{Shape, ShapeKind};
 use super::super::state::{EditorState, LibraryState};
 use super::animation_fields::AnimationFields;
+use super::arrange_fields::ArrangeFields;
 use super::chip_fields::ChipFields;
 use super::connector_fields::ConnectorFields;
 use super::editor_names::{figure_name, kind_name, swatch_name};
@@ -61,6 +62,10 @@ impl Inspector {
                 }
                 FigureFields::combine(ui, texts, state);
                 groups(ui, texts, state);
+                if state.selected_shapes().nth(1).is_some() {
+                    ui.add_space(YuragiSpacing::GAP_16);
+                    ArrangeFields::show(ui, texts, state);
+                }
                 ChipFields::part(ui, texts, state);
                 ui.add_space(YuragiSpacing::GAP_12);
                 WidgetFields::states(ui, texts, state);
