@@ -11,6 +11,9 @@ pub enum LibraryNotice {
     Saved(String),
     /// It can still come back, to the place it had.
     Removed(usize, Widget),
+    /// How many came from a file, and how many went to one.
+    Brought(usize),
+    Shared(usize),
     Failed(Failure),
 }
 
@@ -23,11 +26,11 @@ struct NameDraft {
 
 /// The widgets a person saved, for every diagram.
 pub struct LibraryState {
-    repository: Box<dyn WidgetRepository>,
-    library: Library,
+    pub(super) repository: Box<dyn WidgetRepository>,
+    pub(super) library: Library,
     /// The file could not be read. Writing now would erase what it has.
     unread: Option<Failure>,
-    notice: Option<LibraryNotice>,
+    pub(super) notice: Option<LibraryNotice>,
     draft: NameDraft,
 }
 
@@ -69,7 +72,9 @@ impl LibraryState {
         if name.is_empty() || content.shapes().is_empty() {
             return;
         }
-        self.library.widgets.insert(0, Widget { name: name.clone(), content });
+        self.library
+            .widgets
+            .insert(0, Widget { name: name.clone(), group: String::new(), content });
         self.notice = Some(LibraryNotice::Saved(name));
         self.store();
     }
@@ -136,7 +141,7 @@ impl LibraryState {
         self.store();
     }
 
-    fn store(&mut self) {
+    pub(super) fn store(&mut self) {
         let stored = self.unread.map_or_else(|| self.repository.save(&self.library), Err);
         if let Err(failure) = stored {
             self.notice = Some(LibraryNotice::Failed(failure));

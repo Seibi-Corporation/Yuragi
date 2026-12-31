@@ -1,4 +1,4 @@
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 
 use super::super::models::Library;
 use super::super::services::LibraryFile;
@@ -28,6 +28,15 @@ impl WidgetRepository for FileWidgetRepository {
 
     fn save(&self, library: &Library) -> Result<(), Failure> {
         let path = self.path.as_deref().ok_or(Failure::Storage)?;
+        JsonFile::write(path, &LibraryFile::from_library(library))
+    }
+
+    fn bring(&self, path: &Path) -> Result<Library, Failure> {
+        let file: LibraryFile = JsonFile::read(path)?.ok_or(Failure::Storage)?;
+        file.into_library()
+    }
+
+    fn share(&self, path: &Path, library: &Library) -> Result<(), Failure> {
         JsonFile::write(path, &LibraryFile::from_library(library))
     }
 }

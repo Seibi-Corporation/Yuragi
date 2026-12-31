@@ -6,6 +6,7 @@ use super::super::super::data::models::{Diagram, Pattern};
 use super::super::super::data::services::ConnectorRoute;
 use super::super::state::{Camera, EditorState, Gesture, NewObject};
 use super::canvas_connectors::paint_route;
+use super::canvas_text::paint_text;
 use super::moving_shape::look;
 use super::photo_painter::PhotoPainter;
 use super::shape_painter::ShapePainter;
@@ -108,7 +109,17 @@ pub fn new_object(ctx: &Context, state: &EditorState) {
     painter.rect_stroke(frame, 0.0, stroke, StrokeKind::Middle);
 }
 
-/// A diagram as large as it fits in a place, without its words.
+/// A diagram as large as it fits in a place.
+pub fn picture_with_words(painter: &Painter, content: &Diagram, place: Rect, theme: YuragiTheme) {
+    picture(painter, content, place, theme);
+    let Some(bounds) = content.bounds() else { return };
+    let camera = Camera::picture(place, bounds);
+    for shape in content.shapes() {
+        paint_text(painter, shape, camera.rect_to_screen(shape.frame), camera.zoom());
+    }
+}
+
+/// The same, without its words.
 pub fn picture(painter: &Painter, content: &Diagram, place: Rect, theme: YuragiTheme) {
     let Some(bounds) = content.bounds() else { return };
     let camera = Camera::picture(place, bounds);

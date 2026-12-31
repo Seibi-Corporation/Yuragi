@@ -4,5 +4,20 @@ use super::Diagram;
 #[derive(Debug, Clone, PartialEq)]
 pub struct Widget {
     pub name: String,
+    /// Where the person keeps it, or nothing.
+    pub group: String,
     pub content: Diagram,
+}
+
+impl Widget {
+    /// Something in it moves by itself or can be used.
+    #[must_use]
+    pub fn is_alive(&self) -> bool {
+        !self.content.scripts().is_empty()
+            || self
+                .content
+                .shapes()
+                .iter()
+                .any(|shape| shape.entrance.is_some() || shape.kind.is_part())
+    }
 }

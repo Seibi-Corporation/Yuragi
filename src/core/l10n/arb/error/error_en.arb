@@ -4,13 +4,13 @@
   "@errorStorage": {
     "description": "The disk refused to write"
   },
-  "errorUnreadable": "This file is not a Yuragi diagram, or it is damaged.",
+  "errorUnreadable": "This file is not from Yuragi, or it is damaged.",
   "@errorUnreadable": {
-    "description": "A file that cannot be understood"
+    "description": "The file cannot be understood"
   },
-  "errorTooNew": "This diagram was made with a newer version of Yuragi. Update the app to open it.",
+  "errorTooNew": "This file was made with a newer Yuragi. Update the app to open it.",
   "@errorTooNew": {
-    "description": "A file from a later version"
+    "description": "The file is from a later version"
   },
   "errorNotPicture": "This picture could not be read. Yuragi understands PNG, JPG, WebP, GIF and BMP.",
   "@errorNotPicture": {

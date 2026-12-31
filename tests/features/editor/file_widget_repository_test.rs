@@ -15,7 +15,11 @@ fn widgets_go_to_their_file_and_back() {
     assert_eq!(repository.load(), Ok(Library::default()), "the first time");
     let mut state = EditorState::default();
     draw_sample(&mut state);
-    let widget = Widget { name: "Circuito de lámpara".into(), content: state.diagram().clone() };
+    let widget = Widget {
+        name: "Circuito de lámpara".into(),
+        group: "Luz".into(),
+        content: state.diagram().clone(),
+    };
     let curve = SavedCurve { name: "Resorte".into(), curve: YuragiCurve::OVERSHOOT };
     let library = Library {
         widgets: vec![widget.clone(), widget],

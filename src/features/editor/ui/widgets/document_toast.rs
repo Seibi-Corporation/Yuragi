@@ -37,6 +37,13 @@ fn widgets(ctx: &Context, texts: &YuragiTexts, library: &mut LibraryState, place
         LibraryNotice::Removed(_, widget) => {
             (texts.editor_widget_removed(&widget.name), YuragiTone::Info)
         }
+        LibraryNotice::Brought(0) => (texts.library_brought_nothing.to_owned(), YuragiTone::Info),
+        LibraryNotice::Brought(count) => {
+            (texts.library_brought(&count.to_string()), YuragiTone::Success)
+        }
+        LibraryNotice::Shared(count) => {
+            (texts.library_shared(&count.to_string()), YuragiTone::Success)
+        }
         LibraryNotice::Failed(failure) => (failure.message(texts).to_owned(), YuragiTone::Error),
     };
     let mut toast = YuragiToast::new(&message, tone, texts.common_close);

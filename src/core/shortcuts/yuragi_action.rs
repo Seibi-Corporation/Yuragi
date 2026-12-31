@@ -15,6 +15,7 @@ pub enum YuragiAction {
     FullScreen,
     Animations,
     Blocks,
+    Library,
     Shortcuts,
     Undo,
     Redo,
@@ -34,7 +35,7 @@ pub enum YuragiAction {
 }
 
 impl YuragiAction {
-    pub const ALL: [Self; 24] = [
+    pub const ALL: [Self; 25] = [
         Self::New,
         Self::Open,
         Self::Save,
@@ -43,6 +44,7 @@ impl YuragiAction {
         Self::FullScreen,
         Self::Animations,
         Self::Blocks,
+        Self::Library,
         Self::Shortcuts,
         Self::Undo,
         Self::Redo,
@@ -74,6 +76,7 @@ impl YuragiAction {
             Self::FullScreen => plain(Key::F11),
             Self::Animations => command(Key::M),
             Self::Blocks => command(Key::B),
+            Self::Library => command_shift(Key::L),
             Self::Shortcuts => plain(Key::F1),
             Self::Undo => command(Key::Z),
             Self::Redo => command_shift(Key::Z),
@@ -116,6 +119,7 @@ impl YuragiAction {
             Self::FullScreen => texts.editor_full_screen,
             Self::Animations => texts.motion_title,
             Self::Blocks => texts.blocks_title,
+            Self::Library => texts.library_title,
             Self::Shortcuts => texts.settings_shortcuts,
             Self::Undo => texts.editor_undo,
             Self::Redo => texts.editor_redo,

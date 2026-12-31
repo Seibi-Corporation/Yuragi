@@ -5,7 +5,7 @@ use super::super::super::data::models::{ShapeKind, Widget};
 use super::canvas_overlay::picture;
 use super::shape_painter::ShapePainter;
 use crate::core::theme::{
-    YuragiCanvas, YuragiColors, YuragiIcons, YuragiRadius, YuragiSizes, YuragiSpacing,
+    YuragiCanvas, YuragiColors, YuragiIcon, YuragiIcons, YuragiRadius, YuragiSizes, YuragiSpacing,
     YuragiSwatch, YuragiTheme, YuragiTypography,
 };
 use crate::core::widgets::{YuragiFade, YuragiFocusRing, YuragiIconButton, YuragiIconView};
@@ -14,6 +14,15 @@ use crate::core::widgets::{YuragiFade, YuragiFocusRing, YuragiIconButton, Yuragi
 pub struct PanelTile;
 
 impl PanelTile {
+    /// Something that opens a window.
+    pub fn icon(ui: &mut Ui, icon: YuragiIcon, name: &str) -> Response {
+        let (response, room) = frame(ui, name);
+        let place = Vec2::splat(YuragiSizes::ICON_LARGE);
+        let place = Align2::CENTER_CENTER.anchor_size(room.center(), place);
+        YuragiIconView::paint(ui.painter(), icon, place, YuragiColors::of(ui.ctx()).text);
+        response
+    }
+
     pub fn shape(ui: &mut Ui, kind: ShapeKind, name: &str) -> Response {
         let (response, room) = frame(ui, name);
         let sample = Rect::from_center_size(room.center(), YuragiSizes::SHAPE_SAMPLE.into());
@@ -22,11 +31,6 @@ impl PanelTile {
             let letter = name.chars().next().unwrap_or_default();
             let color = YuragiColors::of(ui.ctx()).text;
             ui.painter().text(sample.center(), Align2::CENTER_CENTER, letter, font, color);
-        } else if kind == ShapeKind::Picture {
-            let color = YuragiColors::of(ui.ctx()).text;
-            let icon = Align2::CENTER_CENTER
-                .anchor_size(sample.center(), Vec2::splat(YuragiSizes::ICON_LARGE));
-            YuragiIconView::paint(ui.painter(), YuragiIcons::PICTURE, icon, color);
         } else {
             let paper = YuragiSwatch::Paper.colors(YuragiTheme::current(ui.ctx()));
             let zoom = sample.width() / YuragiCanvas::SHAPE[0];

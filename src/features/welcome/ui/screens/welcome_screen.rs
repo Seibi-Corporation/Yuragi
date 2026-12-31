@@ -11,6 +11,7 @@ use crate::core::widgets::{
 pub enum WelcomeAction {
     Start,
     Open,
+    OpenLibrary,
     OpenGallery,
 }
 
@@ -50,6 +51,11 @@ impl WelcomeScreen {
                 let open = YuragiButton::new(texts.welcome_open, YuragiButtonVariant::Secondary);
                 if open.icon(YuragiIcons::OPEN).show(ui).clicked() {
                     action = Some(WelcomeAction::Open);
+                }
+                let library =
+                    YuragiButton::new(texts.library_title, YuragiButtonVariant::Secondary);
+                if library.icon(YuragiIcons::LIBRARY).show(ui).clicked() {
+                    action = Some(WelcomeAction::OpenLibrary);
                 }
                 if has_gallery {
                     let label = texts.welcome_open_gallery;

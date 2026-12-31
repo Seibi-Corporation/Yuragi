@@ -61,8 +61,8 @@ impl Scene {
         let editor = harness.state_mut().editor_mut();
         for (cut, x, text) in [
             (ShapeKind::Picture, 0.0, "Sunset"),
-            (ShapeKind::Ellipse, 360.0, ""),
-            (ShapeKind::Diamond, 720.0, ""),
+            (ShapeKind::Ellipse, 360.0, "Sea"),
+            (ShapeKind::Diamond, 720.0, "Hill"),
         ] {
             let id = editor.add_picture(sample_picture(), pos2(x, 0.0));
             editor.set_cut(id, cut);

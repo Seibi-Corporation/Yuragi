@@ -1,0 +1,141 @@
+{
+  "@@locale": "en",
+  "libraryTitle": "Library",
+  "@libraryTitle": {
+    "description": "Title of the page of widgets, its button and its shortcut"
+  },
+  "libraryIntro": "Your widgets, ready for any diagram. Open one to try it, name it or put it in a group.",
+  "@libraryIntro": {
+    "description": "Under the title"
+  },
+  "librarySearch": "Search",
+  "@librarySearch": {
+    "description": "Field that filters the widgets"
+  },
+  "libraryBring": "Add from a file",
+  "@libraryBring": {
+    "description": "Button that opens a .yuragilib"
+  },
+  "libraryShare": "Share {count}",
+  "@libraryShare": {
+    "description": "Button that writes the widgets in view to a file",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libraryShareName": "My widgets",
+  "@libraryShareName": {
+    "description": "Proposed name of the shared file"
+  },
+  "libraryAll": "All",
+  "@libraryAll": {
+    "description": "Filter that shows every group"
+  },
+  "libraryGroups": "Groups",
+  "@libraryGroups": {
+    "description": "Name of the filter of groups"
+  },
+  "libraryEmpty": "Nothing here yet",
+  "@libraryEmpty": {
+    "description": "Title of the empty page"
+  },
+  "libraryEmptyHint": "Select something in a diagram and choose “Save as widget”, or drop a .yuragilib file here.",
+  "@libraryEmptyHint": {
+    "description": "How to fill the page"
+  },
+  "libraryNoMatch": "No widget matches “{search}”.",
+  "@libraryNoMatch": {
+    "description": "The search found nothing",
+    "placeholders": {
+      "search": {
+        "type": "String"
+      }
+    }
+  },
+  "libraryOneShape": "1 shape",
+  "@libraryOneShape": {
+    "description": "How many shapes a widget has"
+  },
+  "libraryShapes": "{count} shapes",
+  "@libraryShapes": {
+    "description": "How many shapes a widget has",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libraryAlive": "{shapes} · it moves",
+  "@libraryAlive": {
+    "description": "A widget with animations or parts to use",
+    "placeholders": {
+      "shapes": {
+        "type": "String"
+      }
+    }
+  },
+  "libraryOpenNamed": "{name}, {about}",
+  "@libraryOpenNamed": {
+    "description": "What a screen reader says of a card",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "about": {
+        "type": "String"
+      }
+    }
+  },
+  "libraryTry": "Try it: what you do here changes nothing.",
+  "@libraryTry": {
+    "description": "Under the preview of a widget"
+  },
+  "libraryName": "Name",
+  "@libraryName": {
+    "description": "Field of a widget"
+  },
+  "libraryGroup": "Group (optional)",
+  "@libraryGroup": {
+    "description": "Field of a widget"
+  },
+  "libraryGroupHint": "Groups you have",
+  "@libraryGroupHint": {
+    "description": "Groups to choose from"
+  },
+  "libraryUse": "Use in the diagram",
+  "@libraryUse": {
+    "description": "Main button of a widget"
+  },
+  "libraryReplay": "Play again",
+  "@libraryReplay": {
+    "description": "Starts the preview again"
+  },
+  "libraryRemove": "Remove",
+  "@libraryRemove": {
+    "description": "Takes a widget out of the library"
+  },
+  "libraryBrought": "Widgets added: {count}",
+  "@libraryBrought": {
+    "description": "Notice after opening a shared file",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libraryBroughtNothing": "You already had everything in that file.",
+  "@libraryBroughtNothing": {
+    "description": "Notice when a shared file has nothing new"
+  },
+  "libraryShared": "Widgets shared: {count}. Send the file to whoever you want.",
+  "@libraryShared": {
+    "description": "Notice after writing a shared file",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  }
+}

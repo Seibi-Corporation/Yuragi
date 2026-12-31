@@ -16,10 +16,10 @@ pub use data::services::{
     ConnectorRoute, Cue, DiagramFile, Guide, MotionProblem, MotionProblemKind, MotionText, Outline,
     PictureReader, PictureSource, Player, Snapping, copy_of,
 };
-pub use ui::screens::{EditorAction, EditorScreen};
+pub use ui::screens::{EditorAction, EditorScreen, LibraryAction};
 pub use ui::state::{
     AnimationEditing, BlocksTable, Camera, CurveEditing, CurveTarget, DocumentAction,
-    DocumentState, EditorState, Gesture, Grip, Held, LibraryNotice, LibraryState, Moment,
-    NewObject, Notice, Piece, Stage, Wanted,
+    DocumentState, EditorState, Gesture, Grip, Held, LibraryNotice, LibraryPage, LibraryState,
+    Moment, NewObject, Notice, Piece, Stage, Wanted,
 };
 pub use ui::widgets::{EditorCommand, PhotoCache};

@@ -1,7 +1,7 @@
 use egui::{Align, Context, EventFilter, Layout, Response, Ui};
 
 use super::super::state::{Doubt, SettingsState};
-use crate::core::l10n::YuragiTexts;
+use crate::core::l10n::{YuragiSearch, YuragiTexts};
 use crate::core::shortcuts::YuragiAction;
 use crate::core::theme::{YuragiColors, YuragiIcons, YuragiSizes, YuragiSpacing, YuragiTypography};
 use crate::core::widgets::{
@@ -49,7 +49,7 @@ fn content(ui: &mut Ui, texts: &YuragiTexts, state: &mut SettingsState) {
     YuragiText::body(texts.settings_shortcuts_hint).color(muted).show(ui);
     let Some(open) = &mut state.shortcuts else { return };
     YuragiTextField::new(texts.settings_search).show(ui, &mut open.search);
-    let search = open.search.trim().to_lowercase();
+    let search = open.search.clone();
     let doubt = open.doubt;
 
     let mut asked = None;
@@ -57,7 +57,7 @@ fn content(ui: &mut Ui, texts: &YuragiTexts, state: &mut SettingsState) {
     for action in YuragiAction::ALL {
         let keys = ui.ctx().format_shortcut(&state.keys().of(action));
         let label = action.label(texts);
-        let is_found = [label, &keys].iter().any(|text| text.to_lowercase().contains(&search));
+        let is_found = [label, &keys].iter().any(|text| YuragiSearch::finds(text, &search));
         if !is_found {
             continue;
         }

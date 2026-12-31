@@ -61,6 +61,13 @@ impl EditorState {
         self.select(ids);
     }
 
+    /// The same in the middle of the view, or in an empty diagram that was
+    /// never seen.
+    pub fn use_widget(&mut self, content: &Diagram) {
+        self.fits_soon |= self.diagram.shapes().is_empty();
+        self.add_widget(content, self.camera.center());
+    }
+
     /// The selected shapes on their own, to keep them as a widget.
     #[must_use]
     pub fn selection_content(&self) -> Diagram {

@@ -50,6 +50,16 @@ impl YuragiSizes {
     /// From here on, its code goes at the side of its fields.
     pub const ANIMATION_COLUMNS: f32 = 640.0;
     pub const ANIMATION_PREVIEW: f32 = 132.0;
+    /// The least width of a widget in the library, and its height over width.
+    pub const CARD: f32 = 208.0;
+    pub const CARD_TALL: f32 = 0.62;
+    /// How much its drawing grows under the pointer.
+    pub const CARD_GROWS: f32 = 0.05;
+    pub const LIBRARY_DETAIL: f32 = 640.0;
+    pub const LIBRARY_PREVIEW: f32 = 260.0;
+    pub const SEARCH: f32 = 220.0;
+    /// From here on the search and its buttons share a line.
+    pub const SEARCH_LINE: f32 = 560.0;
     pub const SHORTCUTS: f32 = 480.0;
     pub const DIALOG: f32 = 400.0;
     /// Width of the horizontal logo on the start screen.

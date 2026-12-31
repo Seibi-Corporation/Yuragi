@@ -89,6 +89,8 @@ impl EditorState {
             id
         });
         self.select([id]);
+        // It can be larger than the place where it fell.
+        self.camera.glide(|camera| camera.reveal(frame));
         id
     }
 

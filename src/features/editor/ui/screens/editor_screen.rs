@@ -4,13 +4,14 @@ use egui::{CentralPanel, Context, Frame, Panel, Stroke, Ui, ViewportCommand};
 
 use super::super::super::data::services::PictureSource;
 use super::super::state::{
-    DocumentAction, DocumentState, EditorState, Habits, LibraryState, Wanted,
+    DocumentAction, DocumentState, EditorState, Habits, LibraryPage, LibraryState, Wanted,
 };
 use super::super::widgets::{
     AnimationEditor, BackgroundPanel, BlocksPanel, Canvas, CurveEditor, DocumentKeys,
     DocumentToast, DropHint, EditorToolbar, Inspector, PlayBar, PlayCanvas, SaveQuestion,
     ShapesPanel, Shortcuts, StatusBar,
 };
+use super::library_screen::{LibraryAction, LibraryScreen};
 use crate::core::l10n::YuragiTexts;
 use crate::core::shortcuts::{YuragiAction, YuragiKeys};
 use crate::core::theme::{YuragiBorders, YuragiColors, YuragiSizes, YuragiSpacing};
@@ -19,6 +20,7 @@ use crate::core::theme::{YuragiBorders, YuragiColors, YuragiSizes, YuragiSpacing
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum EditorAction {
     Leave,
+    OpenLibrary,
 }
 
 /// The canvas with its panels, and the file it comes from.
@@ -27,12 +29,19 @@ pub struct EditorScreen {
     document: DocumentState,
     library: LibraryState,
     shows_background: bool,
+    page: LibraryPage,
 }
 
 impl EditorScreen {
     #[must_use]
     pub fn new(document: DocumentState, library: LibraryState) -> Self {
-        Self { state: EditorState::default(), document, library, shows_background: false }
+        Self {
+            state: EditorState::default(),
+            document,
+            library,
+            shows_background: false,
+            page: LibraryPage::default(),
+        }
     }
 
     #[must_use]
@@ -52,6 +61,11 @@ impl EditorScreen {
     #[must_use]
     pub const fn library(&self) -> &LibraryState {
         &self.library
+    }
+
+    #[must_use]
+    pub const fn page(&self) -> &LibraryPage {
+        &self.page
     }
 
     pub const fn library_mut(&mut self) -> &mut LibraryState {
@@ -75,11 +89,37 @@ impl EditorScreen {
         self.state.arrivals.bring(ctx, PictureSource::File(path), place);
     }
 
+    /// The page of the widgets, in the place of the canvas. A widget that is
+    /// used goes to the diagram.
+    pub fn show_library(
+        &mut self,
+        ui: &mut Ui,
+        texts: &YuragiTexts,
+        settings: impl FnOnce(&mut Ui),
+    ) -> Option<LibraryAction> {
+        let Self { state, document, library, page, .. } = self;
+        let action = LibraryScreen::show(ui, texts, page, library, document, settings);
+        if let Some(LibraryAction::Use(index)) = action
+            && let Some(widget) = library.widgets().get(index)
+        {
+            state.use_widget(&widget.content);
+        }
+        action
+    }
+
     /// Goes on with files and questions, also while another screen shows.
     pub fn update(&mut self, ctx: &Context, texts: &YuragiTexts) {
         let found = self.document.update(ctx, &mut self.state, texts.editor_untitled);
-        if let Some((Wanted::Picture, path)) = found {
-            self.state.arrivals.bring(ctx, PictureSource::File(path), None);
+        match found {
+            Some((Wanted::Picture, path)) => {
+                self.state.arrivals.bring(ctx, PictureSource::File(path), None);
+            }
+            Some((Wanted::BringWidgets, path)) => self.library.bring(&path),
+            Some((Wanted::ShareWidgets, path)) => {
+                let shown = self.library.found(&self.page.search, self.page.group.as_deref());
+                self.library.share(&path, &shown);
+            }
+            None => {}
         }
         if let Some(failure) = self.state.receive_pictures() {
             self.document.fail(failure);
@@ -104,7 +144,7 @@ impl EditorScreen {
         texts: &YuragiTexts,
         settings: impl FnOnce(&mut Ui),
     ) -> Option<EditorAction> {
-        let Self { state, document, library, shows_background } = self;
+        let Self { state, document, library, shows_background, .. } = self;
         if !state.stage.habits.is_of(library.gestures(), library.animations()) {
             state.stage.habits = Habits::of(library.gestures(), library.animations());
         }
@@ -132,12 +172,13 @@ impl EditorScreen {
             .show_separator_line(false)
             .frame(panel)
             .show(ui, |ui| StatusBar::show(ui, texts, state, document));
-        Panel::left("editor_shapes")
+        let wants_library = Panel::left("editor_shapes")
             .exact_size(YuragiSizes::SHAPES_PANEL)
             .resizable(false)
             .show_separator_line(false)
             .frame(panel)
-            .show(ui, |ui| ShapesPanel::show(ui, texts, state, library));
+            .show(ui, |ui| ShapesPanel::show(ui, texts, state, library))
+            .inner;
         // Only when it has something to say: the canvas keeps its corner, so
         // nothing on it moves when the panel comes and goes.
         let shows_selection = !state.selection().is_empty();
@@ -180,9 +221,13 @@ impl EditorScreen {
             if YuragiKeys::pressed(ui, YuragiAction::Blocks) {
                 state.toggle_blocks();
             }
+            if YuragiKeys::pressed(ui, YuragiAction::Library) {
+                return Some(EditorAction::OpenLibrary);
+            }
             DocumentKeys::answer(ui, state, document);
             Shortcuts::answer(ui, state);
         }
-        leaves.then_some(EditorAction::Leave)
+        let opens = wants_library.then_some(EditorAction::OpenLibrary);
+        leaves.then_some(EditorAction::Leave).or(opens)
     }
 }

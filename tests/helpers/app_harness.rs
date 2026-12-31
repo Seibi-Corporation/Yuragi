@@ -135,7 +135,11 @@ impl Scene {
     pub fn open_widgets(self) -> AppHarness {
         let content = self.open_sample().state().editor().diagram().clone();
         let widgets = FakeWidgets::default();
-        widgets.stored.borrow_mut().widgets.push(Widget { name: "Lamp circuit".into(), content });
+        widgets.stored.borrow_mut().widgets.push(Widget {
+            name: "Lamp circuit".into(),
+            group: String::new(),
+            content,
+        });
         let mut harness = self.open_all(FakeSettings::default(), FakeFiles::default(), widgets);
         harness.get_by_label(self.language.texts().welcome_start).focus();
         harness.key_press(Key::Enter);

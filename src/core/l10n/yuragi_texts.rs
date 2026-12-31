@@ -385,9 +385,9 @@ pub struct YuragiTexts {
     pub editor_cut: &'static str,
     /// The disk refused to write
     pub error_storage: &'static str,
-    /// A file that cannot be understood
+    /// The file cannot be understood
     pub error_unreadable: &'static str,
-    /// A file from a later version
+    /// The file is from a later version
     pub error_too_new: &'static str,
     /// A photo could not be read
     pub error_not_picture: &'static str,
@@ -427,6 +427,56 @@ pub struct YuragiTexts {
     pub gallery_notice_warning: &'static str,
     /// DEV ONLY: sample error notice
     pub gallery_notice_error: &'static str,
+    /// Title of the page of widgets, its button and its shortcut
+    pub library_title: &'static str,
+    /// Under the title
+    pub library_intro: &'static str,
+    /// Field that filters the widgets
+    pub library_search: &'static str,
+    /// Button that opens a .yuragilib
+    pub library_bring: &'static str,
+    /// Button that writes the widgets in view to a file
+    library_share_template: &'static str,
+    /// Proposed name of the shared file
+    pub library_share_name: &'static str,
+    /// Filter that shows every group
+    pub library_all: &'static str,
+    /// Name of the filter of groups
+    pub library_groups: &'static str,
+    /// Title of the empty page
+    pub library_empty: &'static str,
+    /// How to fill the page
+    pub library_empty_hint: &'static str,
+    /// The search found nothing
+    library_no_match_template: &'static str,
+    /// How many shapes a widget has
+    pub library_one_shape: &'static str,
+    /// How many shapes a widget has
+    library_shapes_template: &'static str,
+    /// A widget with animations or parts to use
+    library_alive_template: &'static str,
+    /// What a screen reader says of a card
+    library_open_named_template: &'static str,
+    /// Under the preview of a widget
+    pub library_try: &'static str,
+    /// Field of a widget
+    pub library_name: &'static str,
+    /// Field of a widget
+    pub library_group: &'static str,
+    /// Groups to choose from
+    pub library_group_hint: &'static str,
+    /// Main button of a widget
+    pub library_use: &'static str,
+    /// Starts the preview again
+    pub library_replay: &'static str,
+    /// Takes a widget out of the library
+    pub library_remove: &'static str,
+    /// Notice after opening a shared file
+    library_brought_template: &'static str,
+    /// Notice when a shared file has nothing new
+    pub library_brought_nothing: &'static str,
+    /// Notice after writing a shared file
+    library_shared_template: &'static str,
     /// Word of the language of animations. One word, no spaces
     pub motion_width: &'static str,
     /// Word of the language of animations. One word, no spaces
@@ -818,8 +868,8 @@ impl YuragiTexts {
         editor_picture: "Picture",
         editor_cut: "Cut as",
         error_storage: "It could not be saved on this computer. What you see stays here until you close Yuragi.",
-        error_unreadable: "This file is not a Yuragi diagram, or it is damaged.",
-        error_too_new: "This diagram was made with a newer version of Yuragi. Update the app to open it.",
+        error_unreadable: "This file is not from Yuragi, or it is damaged.",
+        error_too_new: "This file was made with a newer Yuragi. Update the app to open it.",
         error_not_picture: "This picture could not be read. Yuragi understands PNG, JPG, WebP, GIF and BMP.",
         gallery_title: "Gallery",
         gallery_intro: "Every piece of the interface, to try it by hand.",
@@ -839,6 +889,31 @@ impl YuragiTexts {
         gallery_notice_success: "Your widget was saved.",
         gallery_notice_warning: "This text is hard to read. Use a darker color.",
         gallery_notice_error: "The file was not opened.",
+        library_title: "Library",
+        library_intro: "Your widgets, ready for any diagram. Open one to try it, name it or put it in a group.",
+        library_search: "Search",
+        library_bring: "Add from a file",
+        library_share_template: "Share {count}",
+        library_share_name: "My widgets",
+        library_all: "All",
+        library_groups: "Groups",
+        library_empty: "Nothing here yet",
+        library_empty_hint: "Select something in a diagram and choose “Save as widget”, or drop a .yuragilib file here.",
+        library_no_match_template: "No widget matches “{search}”.",
+        library_one_shape: "1 shape",
+        library_shapes_template: "{count} shapes",
+        library_alive_template: "{shapes} · it moves",
+        library_open_named_template: "{name}, {about}",
+        library_try: "Try it: what you do here changes nothing.",
+        library_name: "Name",
+        library_group: "Group (optional)",
+        library_group_hint: "Groups you have",
+        library_use: "Use in the diagram",
+        library_replay: "Play again",
+        library_remove: "Remove",
+        library_brought_template: "Widgets added: {count}",
+        library_brought_nothing: "You already had everything in that file.",
+        library_shared_template: "Widgets shared: {count}. Send the file to whoever you want.",
         motion_width: "width",
         motion_height: "height",
         motion_size: "size",
@@ -1131,8 +1206,8 @@ impl YuragiTexts {
         editor_picture: "Foto",
         editor_cut: "Recorte",
         error_storage: "No se pudo guardar en esta computadora. Lo que ves sigue aquí hasta que cierres Yuragi.",
-        error_unreadable: "Este archivo no es un diagrama de Yuragi o está dañado.",
-        error_too_new: "Este diagrama se hizo con una versión más nueva de Yuragi. Actualiza la app para abrirlo.",
+        error_unreadable: "Este archivo no es de Yuragi o está dañado.",
+        error_too_new: "Este archivo se hizo con una versión más nueva de Yuragi. Actualiza la app para abrirlo.",
         error_not_picture: "No se pudo leer esta foto. Yuragi entiende PNG, JPG, WebP, GIF y BMP.",
         gallery_title: "Galería",
         gallery_intro: "Todas las piezas de la interfaz, para probarlas a mano.",
@@ -1152,6 +1227,31 @@ impl YuragiTexts {
         gallery_notice_success: "Tu widget se guardó.",
         gallery_notice_warning: "Este texto cuesta leerse. Usa un color más oscuro.",
         gallery_notice_error: "El archivo no se abrió.",
+        library_title: "Biblioteca",
+        library_intro: "Tus widgets, listos para cualquier diagrama. Abre uno para probarlo, ponerle nombre o meterlo en un grupo.",
+        library_search: "Buscar",
+        library_bring: "Agregar de un archivo",
+        library_share_template: "Compartir {count}",
+        library_share_name: "Mis widgets",
+        library_all: "Todos",
+        library_groups: "Grupos",
+        library_empty: "Aún no hay nada aquí",
+        library_empty_hint: "Selecciona algo en un diagrama y elige «Guardar como widget», o suelta aquí un archivo .yuragilib.",
+        library_no_match_template: "Ningún widget coincide con «{search}».",
+        library_one_shape: "1 figura",
+        library_shapes_template: "{count} figuras",
+        library_alive_template: "{shapes} · con movimiento",
+        library_open_named_template: "{name}, {about}",
+        library_try: "Pruébalo: lo que hagas aquí no cambia nada.",
+        library_name: "Nombre",
+        library_group: "Grupo (opcional)",
+        library_group_hint: "Grupos que ya tienes",
+        library_use: "Usar en el diagrama",
+        library_replay: "Repetir",
+        library_remove: "Quitar",
+        library_brought_template: "Widgets agregados: {count}",
+        library_brought_nothing: "Ya tenías todo lo de ese archivo.",
+        library_shared_template: "Widgets compartidos: {count}. Mándale el archivo a quien quieras.",
         motion_width: "ancho",
         motion_height: "alto",
         motion_size: "tamaño",
@@ -1340,6 +1440,48 @@ impl YuragiTexts {
     #[must_use]
     pub fn gallery_last_pressed(&self, name: &str) -> String {
         self.gallery_last_pressed_template.replace("{name}", name)
+    }
+
+    /// Button that writes the widgets in view to a file
+    #[must_use]
+    pub fn library_share(&self, count: &str) -> String {
+        self.library_share_template.replace("{count}", count)
+    }
+
+    /// The search found nothing
+    #[must_use]
+    pub fn library_no_match(&self, search: &str) -> String {
+        self.library_no_match_template.replace("{search}", search)
+    }
+
+    /// How many shapes a widget has
+    #[must_use]
+    pub fn library_shapes(&self, count: &str) -> String {
+        self.library_shapes_template.replace("{count}", count)
+    }
+
+    /// A widget with animations or parts to use
+    #[must_use]
+    pub fn library_alive(&self, shapes: &str) -> String {
+        self.library_alive_template.replace("{shapes}", shapes)
+    }
+
+    /// What a screen reader says of a card
+    #[must_use]
+    pub fn library_open_named(&self, name: &str, about: &str) -> String {
+        self.library_open_named_template.replace("{name}", name).replace("{about}", about)
+    }
+
+    /// Notice after opening a shared file
+    #[must_use]
+    pub fn library_brought(&self, count: &str) -> String {
+        self.library_brought_template.replace("{count}", count)
+    }
+
+    /// Notice after writing a shared file
+    #[must_use]
+    pub fn library_shared(&self, count: &str) -> String {
+        self.library_shared_template.replace("{count}", count)
     }
 
     /// A mistake

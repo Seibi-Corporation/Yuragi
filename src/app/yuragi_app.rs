@@ -8,7 +8,8 @@ use crate::core::platform::FileKind;
 use crate::core::shortcuts::{YuragiAction, YuragiKeys};
 use crate::core::theme::{YuragiBrand, YuragiMotion, YuragiTypography};
 use crate::features::editor::{
-    DocumentAction, DocumentState, EditorAction, EditorScreen, EditorState, LibraryState,
+    DocumentAction, DocumentState, EditorAction, EditorScreen, EditorState, LibraryAction,
+    LibraryPage, LibraryState,
 };
 use crate::features::gallery::{GalleryAction, GalleryScreen};
 use crate::features::settings::{Motion, SettingsMenu, SettingsState, ShortcutsEditor};
@@ -18,6 +19,8 @@ use crate::features::welcome::{WelcomeAction, WelcomeScreen};
 pub struct YuragiApp {
     environment: AppEnvironment,
     screen: AppScreen,
+    /// Where the library goes back to.
+    before_library: AppScreen,
     settings: SettingsState,
     gallery: GalleryScreen,
     editor: EditorScreen,
@@ -38,6 +41,7 @@ impl YuragiApp {
         let mut app = Self {
             environment,
             screen: AppScreen::default(),
+            before_library: AppScreen::default(),
             settings,
             gallery: GalleryScreen::default(),
             editor: EditorScreen::new(document, library),
@@ -79,18 +83,34 @@ impl YuragiApp {
         self.editor.library()
     }
 
+    #[must_use]
+    pub const fn library_page(&self) -> &LibraryPage {
+        self.editor.page()
+    }
+
     pub const fn library_mut(&mut self) -> &mut LibraryState {
         self.editor.library_mut()
     }
 
     /// Opens a file, as when it is double-clicked in a folder. A photo goes to
-    /// the diagram that is open.
+    /// the diagram that is open, and widgets to the library.
     pub fn open_file(&mut self, ctx: &Context, path: PathBuf) {
+        match FileKind::of(&path) {
+            Some(FileKind::Library) => {
+                self.open_library();
+                self.editor.library_mut().bring(&path);
+                return;
+            }
+            Some(FileKind::Picture) => self.editor.drop_picture(ctx, path),
+            _ => self.editor.request(ctx, DocumentAction::OpenFile(path)),
+        }
         self.screen = AppScreen::Editor;
-        if FileKind::of(&path) == Some(FileKind::Picture) {
-            self.editor.drop_picture(ctx, path);
-        } else {
-            self.editor.request(ctx, DocumentAction::OpenFile(path));
+    }
+
+    fn open_library(&mut self) {
+        if self.screen != AppScreen::Library {
+            self.before_library = self.screen;
+            self.screen = AppScreen::Library;
         }
     }
 
@@ -115,12 +135,19 @@ impl YuragiApp {
                         self.screen = AppScreen::Editor;
                         self.editor.request(ui.ctx(), DocumentAction::Open);
                     }
+                    Some(WelcomeAction::OpenLibrary) => self.open_library(),
                     Some(WelcomeAction::OpenGallery) => self.screen = AppScreen::Gallery,
                     None => {}
                 }
             }
             AppScreen::Editor => match self.editor.show(ui, texts, settings) {
                 Some(EditorAction::Leave) => self.screen = AppScreen::Welcome,
+                Some(EditorAction::OpenLibrary) => self.open_library(),
+                None => {}
+            },
+            AppScreen::Library => match self.editor.show_library(ui, texts, settings) {
+                Some(LibraryAction::Leave) => self.screen = self.before_library,
+                Some(LibraryAction::Use(_)) => self.screen = AppScreen::Editor,
                 None => {}
             },
             AppScreen::Gallery => match self.gallery.show(ui, texts, settings) {

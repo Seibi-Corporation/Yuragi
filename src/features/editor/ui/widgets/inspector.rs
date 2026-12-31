@@ -3,7 +3,7 @@ use egui::{Frame, Key, Rect, ScrollArea, Ui, vec2};
 use super::super::super::data::models::{Shape, ShapeKind};
 use super::super::state::{EditorState, LibraryState};
 use super::animation_fields::AnimationFields;
-use super::editor_names::{kind_name, swatch_name};
+use super::editor_names::{figure_name, kind_name, swatch_name};
 use crate::core::l10n::YuragiTexts;
 use crate::core::theme::{
     YuragiCanvas, YuragiColors, YuragiSpacing, YuragiSwatch, YuragiTheme, YuragiTypography,
@@ -29,7 +29,7 @@ impl Inspector {
             let single = state.single_shape().cloned();
             let count = state.selection().ids().len();
             let title = match &single {
-                Some(shape) => kind_name(shape.kind, texts).to_owned(),
+                Some(shape) => figure_name(shape, texts).to_owned(),
                 None if count == 1 => texts.editor_connector.to_owned(),
                 None => texts.editor_selected(&count.to_string()),
             };
@@ -179,7 +179,7 @@ fn groups(ui: &mut Ui, texts: &YuragiTexts, state: &mut EditorState) {
 /// Keeps the selection to use it again. The name starts as its first words.
 fn widget(ui: &mut Ui, texts: &YuragiTexts, state: &EditorState, library: &mut LibraryState) {
     let first = state.selected_shapes().map(|one| one.text.as_str()).find(|text| !text.is_empty());
-    let kind = state.selected_shapes().next().map(|shape| kind_name(shape.kind, texts));
+    let kind = state.selected_shapes().next().map(|shape| figure_name(shape, texts));
     let proposed = first.or(kind).unwrap_or_default();
     let muted = YuragiColors::of(ui.ctx()).muted;
     YuragiText::new(texts.editor_widget_hint, YuragiTypography::CAPTION).color(muted).show(ui);

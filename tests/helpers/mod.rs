@@ -8,6 +8,7 @@ pub mod fake_widgets;
 pub mod focus_ring_audit;
 pub mod sample_circuit;
 pub mod sample_diagram;
+pub mod sample_library;
 pub mod sample_picture;
 pub mod source_files;
 

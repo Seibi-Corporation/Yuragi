@@ -5,7 +5,7 @@ use super::super::state::{EditorState, LibraryState, NewObject};
 use super::editor_names::kind_name;
 use super::panel_tile::PanelTile;
 use crate::core::l10n::YuragiTexts;
-use crate::core::theme::{YuragiSpacing, YuragiTypography};
+use crate::core::theme::{YuragiIcons, YuragiSpacing, YuragiTypography};
 use crate::core::widgets::YuragiText;
 
 /// What can be added, with a click or dragged to a place: the widgets of the
@@ -13,25 +13,32 @@ use crate::core::widgets::YuragiText;
 pub struct ShapesPanel;
 
 impl ShapesPanel {
+    /// Says if the person wants to see the library.
     pub fn show(
         ui: &mut Ui,
         texts: &YuragiTexts,
         state: &mut EditorState,
         library: &mut LibraryState,
-    ) {
-        ScrollArea::vertical().auto_shrink(false).show(ui, |ui| {
+    ) -> bool {
+        let content = |ui: &mut Ui| {
+            // Room for the focus ring, which the edge would cut.
+            ui.add_space(YuragiSpacing::GAP_4);
+            let opens = PanelTile::icon(ui, YuragiIcons::LIBRARY, texts.library_title).clicked();
+            ui.add_space(YuragiSpacing::GAP_12);
             if !library.widgets().is_empty() {
                 widgets(ui, texts, state, library);
                 ui.add_space(YuragiSpacing::GAP_12);
             }
             shapes(ui, texts, state, texts.editor_shapes, &ShapeKind::FIGURES);
-            if PanelTile::shape(ui, ShapeKind::Picture, texts.editor_picture).clicked() {
+            if PanelTile::icon(ui, YuragiIcons::PICTURE, texts.editor_picture).clicked() {
                 state.arrivals.want();
             }
             ui.add_space(YuragiSpacing::GAP_12);
             shapes(ui, texts, state, texts.editor_parts, &ShapeKind::PARTS);
             ui.add_space(YuragiSpacing::GAP_4);
-        });
+            opens
+        };
+        ScrollArea::vertical().auto_shrink(false).show(ui, content).inner
     }
 }
 

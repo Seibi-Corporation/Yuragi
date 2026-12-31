@@ -25,7 +25,7 @@ fn walk(open: fn(Scene) -> AppHarness, controls: usize) {
 
 #[test]
 fn every_control_of_the_welcome_screen_shows_its_ring() {
-    walk(Scene::open, 7);
+    walk(Scene::open, 8);
 }
 
 #[test]
@@ -36,47 +36,47 @@ fn every_control_of_the_gallery_shows_its_ring() {
 #[test]
 fn every_control_of_the_empty_editor_shows_its_ring() {
     // Home, 3 of files, background, full screen, settings, 3 of zoom, the
-    // test, 8 shapes and 5 parts.
-    walk(Scene::open_editor, 25);
+    // test, the library, 8 shapes, the photo and 5 parts.
+    walk(Scene::open_editor, 27);
 }
 
 #[test]
 fn every_shape_and_connector_shows_its_ring() {
     // The same, with undo, see everything, 4 shapes and 3 connectors.
-    walk(Scene::open_sample, 34);
+    walk(Scene::open_sample, 36);
 }
 
 #[test]
 fn every_control_of_the_inspector_shows_its_ring() {
     // The same, with 4 more commands, 4 fields, 7 colors, and the name and
     // button of a widget.
-    walk(Scene::open_selected, 53);
+    walk(Scene::open_selected, 55);
 }
 
 #[test]
 fn every_control_of_the_background_shows_its_ring() {
     // The ones of the drawn diagram, 8 colors and 3 patterns.
-    walk(Scene::open_background, 45);
+    walk(Scene::open_background, 47);
 }
 
 #[test]
 fn every_control_of_the_widgets_shows_its_ring() {
     // The ones of the drawn diagram, 5 more commands, 2 of the widget in the
     // panel, 7 colors, group, and the name and button of a widget.
-    walk(Scene::open_widgets, 51);
+    walk(Scene::open_widgets, 53);
 }
 
 #[test]
 fn every_option_of_the_settings_shows_its_ring() {
-    // 4 themes, and the 6 of the start screen.
-    walk(Scene::open_settings, 11);
+    // 4 themes, and the others of the start screen.
+    walk(Scene::open_settings, 12);
 }
 
 #[test]
 fn every_field_of_an_action_shows_its_ring() {
     // The bars, the panel and the drawing, with the 4 lists and 2 buttons of
     // an action.
-    walk(Scene::open_circuit, 53);
+    walk(Scene::open_circuit, 55);
 }
 
 #[test]
@@ -100,13 +100,13 @@ fn every_control_of_the_animations_shows_its_ring() {
 
 #[test]
 fn every_shortcut_shows_its_ring() {
-    // The search, 24 actions and done.
-    walk(Scene::open_shortcuts, 26);
+    // The search, 25 actions and done.
+    walk(Scene::open_shortcuts, 27);
 }
 
 #[test]
 fn every_piece_shows_its_ring() {
-    walk(Scene::open_blocks, 66);
+    walk(Scene::open_blocks, 68);
 }
 
 #[test]
@@ -122,4 +122,21 @@ fn a_click_shows_no_ring() {
     harness.run();
     assert_eq!(focused(&harness), None);
     assert_eq!(ring_pixels(&mut harness, rect), 0);
+}
+
+#[test]
+fn every_control_of_the_library_shows_its_ring() {
+    // Back, 4 of settings, the search, 2 of files, 3 groups and 6 widgets.
+    walk(Scene::open_library, 17);
+}
+
+#[test]
+fn every_control_of_a_widget_on_the_table_shows_its_ring() {
+    // 3 parts to use, 2 fields, 2 groups and 4 answers.
+    walk(Scene::open_detail, 11);
+}
+
+#[test]
+fn every_photo_shows_its_ring() {
+    walk(Scene::open_pictures, 52);
 }

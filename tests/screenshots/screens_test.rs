@@ -165,3 +165,18 @@ fn editor_blocks() {
 fn editor_pictures() {
     every_scene("editor_pictures", Scene::open_pictures);
 }
+
+#[test]
+fn library() {
+    every_scene("library", Scene::open_library);
+}
+
+#[test]
+fn library_empty() {
+    every_scene("library_empty", Scene::open_empty_library);
+}
+
+#[test]
+fn library_detail() {
+    every_scene("library_detail", Scene::open_detail);
+}

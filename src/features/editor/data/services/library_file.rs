@@ -5,9 +5,14 @@ use super::DiagramFile;
 use crate::core::errors::Failure;
 use crate::core::motion::YuragiCurve;
 
+/// Goes up when an older app could not understand the file.
+const VERSION: u32 = 1;
+
 /// The library of a person as it is written in a file.
 #[derive(Debug, Default, Serialize, Deserialize)]
 pub struct LibraryFile {
+    #[serde(default)]
+    version: u32,
     #[serde(default)]
     widgets: Vec<WidgetEntry>,
     #[serde(default)]
@@ -21,6 +26,8 @@ pub struct LibraryFile {
 #[derive(Debug, Serialize, Deserialize)]
 struct WidgetEntry {
     name: String,
+    #[serde(default, skip_serializing_if = "String::is_empty")]
+    group: String,
     content: DiagramFile,
 }
 
@@ -35,6 +42,7 @@ impl LibraryFile {
     pub fn from_library(library: &Library) -> Self {
         let widgets = library.widgets.iter().map(|widget| WidgetEntry {
             name: widget.name.clone(),
+            group: widget.group.clone(),
             content: DiagramFile::from_diagram(&widget.content),
         });
         let curves = library
@@ -43,6 +51,7 @@ impl LibraryFile {
             .map(|saved| CurveEntry { name: saved.name.clone(), curve: saved.curve });
         let animations = library.animations.clone();
         Self {
+            version: VERSION,
             widgets: widgets.collect(),
             curves: curves.collect(),
             animations,
@@ -51,9 +60,12 @@ impl LibraryFile {
     }
 
     pub fn into_library(self) -> Result<Library, Failure> {
+        if self.version > VERSION {
+            return Err(Failure::TooNew);
+        }
         let widgets = self.widgets.into_iter().map(|entry| {
             let content = entry.content.into_draft()?.diagram;
-            Ok(Widget { name: entry.name, content })
+            Ok(Widget { name: entry.name, group: entry.group, content })
         });
         let curves = self.curves.into_iter().map(|entry| {
             let is_right = entry.curve.is_finite();

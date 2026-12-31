@@ -50,15 +50,20 @@ pub const fn backdrop_name(backdrop: YuragiBackdrop, texts: &YuragiTexts) -> &'s
     }
 }
 
+/// What a shape is. A photo is one with any cut.
+pub const fn figure_name(shape: &Shape, texts: &YuragiTexts) -> &'static str {
+    if shape.picture.is_some() { texts.editor_picture } else { kind_name(shape.kind, texts) }
+}
+
 pub fn shape_name(shape: &Shape, texts: &YuragiTexts) -> String {
-    let kind = kind_name(shape.kind, texts);
+    let kind = figure_name(shape, texts);
     if shape.text.is_empty() { kind.to_owned() } else { texts.editor_named(kind, &shape.text) }
 }
 
 /// What tells an object from the others in a list.
 pub fn short_name(shape: &Shape, texts: &YuragiTexts) -> String {
     if shape.text.is_empty() {
-        texts.editor_numbered(kind_name(shape.kind, texts), &shape.id.0.to_string())
+        texts.editor_numbered(figure_name(shape, texts), &shape.id.0.to_string())
     } else {
         shape.text.clone()
     }
@@ -67,7 +72,7 @@ pub fn short_name(shape: &Shape, texts: &YuragiTexts) -> String {
 pub fn connector_name(one: &Connector, diagram: &Diagram, texts: &YuragiTexts) -> String {
     let end = |id| {
         diagram.shape(id).map_or("", |shape| {
-            if shape.text.is_empty() { kind_name(shape.kind, texts) } else { &shape.text }
+            if shape.text.is_empty() { figure_name(shape, texts) } else { &shape.text }
         })
     };
     texts.editor_connector_named(end(one.from), end(one.to))
