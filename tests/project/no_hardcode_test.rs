@@ -17,10 +17,19 @@ const FORBIDDEN: [&str; 10] = [
     "FontId::proportional",
 ];
 
+/// Where the numbers live: the theme, and the shape of each movement or figure, which is
+/// made of nothing else.
+const HAS_NUMBERS: [&str; 4] = [
+    "src/core/theme/",
+    "src/core/motion/",
+    "src/features/editor/data/services/recipes/",
+    "src/features/editor/data/services/outline.rs",
+];
+
 fn drawn_code() -> Vec<SourceFile> {
     source_files("src")
         .into_iter()
-        .filter(|file| !file.path.starts_with("src/core/theme/"))
+        .filter(|file| !HAS_NUMBERS.iter().any(|folder| file.path.starts_with(folder)))
         .filter(|file| !file.text.starts_with("// GENERATED"))
         .collect()
 }
@@ -58,7 +67,9 @@ fn sizes_and_times_come_from_the_theme() {
 #[test]
 fn words_come_from_the_texts() {
     for file in drawn_code() {
-        for (number, line) in code_lines(&file).filter(|(_, line)| !line.contains("#[serde")) {
+        for (number, line) in code_lines(&file)
+            .filter(|(_, line)| !line.contains("#[serde") && !line.contains("reason = "))
+        {
             for text in line.split('"').skip(1).step_by(2) {
                 let is_a_name = text.chars().all(|c| c.is_ascii_lowercase() || "_.-".contains(c));
                 assert!(

@@ -29,6 +29,9 @@ impl YuragiSizes {
     pub const MENU: f32 = 280.0;
     pub const MENU_TALL: f32 = 360.0;
     pub const SELECT_MENU: f32 = 200.0;
+    /// The editor of curves, and the square where the curve is.
+    pub const CURVE_EDITOR: f32 = 480.0;
+    pub const CURVE_PLOT: f32 = 200.0;
     pub const DIALOG: f32 = 400.0;
     /// Width of the horizontal logo on the start screen.
     pub const LOGO: f32 = 260.0;

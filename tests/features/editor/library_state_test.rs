@@ -1,4 +1,5 @@
 use yuragi::core::errors::Failure;
+use yuragi::core::motion::YuragiCurve;
 use yuragi::features::editor::{Diagram, EditorState, LibraryNotice, LibraryState};
 
 use crate::helpers::fake_widgets::FakeWidgets;
@@ -41,10 +42,10 @@ fn one_that_was_removed_comes_back_to_its_place() {
         library.add(name, sample());
     }
     library.remove(1);
-    assert_eq!(repository.stored.borrow().len(), 2);
+    assert_eq!(repository.stored.borrow().widgets.len(), 2);
     library.bring_back();
     assert_eq!(names(&library), ["A", "B", "C"]);
-    assert_eq!(repository.stored.borrow().len(), 3);
+    assert_eq!(repository.stored.borrow().widgets.len(), 3);
 }
 
 #[test]
@@ -53,7 +54,7 @@ fn a_file_that_cannot_be_read_is_never_erased() {
     let mut library = LibraryState::load(Box::new(repository.clone()));
     library.add("Lamp", sample());
     assert_eq!(library.notice(), Some(&LibraryNotice::Failed(Failure::Unreadable)));
-    assert!(repository.stored.borrow().is_empty());
+    assert!(repository.stored.borrow().widgets.is_empty());
 }
 
 #[test]
@@ -63,4 +64,16 @@ fn the_name_starts_again_with_each_selection() {
     library.draft_name(&ids[..1], "Switch").push_str(" 2");
     assert_eq!(library.draft_name(&ids[..1], "Switch"), "Switch 2");
     assert_eq!(library.draft_name(&ids[1..], "Lamp"), "Lamp");
+}
+
+#[test]
+fn a_curve_is_kept_by_its_name() {
+    let repository = FakeWidgets::default();
+    let mut library = LibraryState::load(Box::new(repository.clone()));
+    library.add_curve(" Mine ", YuragiCurve::EASE_IN);
+    library.add_curve("Mine", YuragiCurve::OVERSHOOT);
+    library.add_curve("  ", YuragiCurve::LINEAR);
+    let curves = LibraryState::load(Box::new(repository)).curves().to_vec();
+    assert_eq!(curves.len(), 1, "the same name is the same curve");
+    assert_eq!((curves[0].name.as_str(), curves[0].curve), ("Mine", YuragiCurve::OVERSHOOT));
 }

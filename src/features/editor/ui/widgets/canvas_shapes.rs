@@ -1,13 +1,11 @@
 use egui::{EventFilter, Key, PointerButton, Response, Role, Sense, Ui, WidgetInfo};
 
 use super::super::super::data::models::Shape;
-use super::super::state::{Camera, EditorState};
+use super::super::state::{EditorState, Held};
 use super::canvas::{follow, object_id, press};
-use super::canvas_text::paint_text;
 use super::editor_names::shape_name;
-use super::shape_painter::ShapePainter;
+use super::moving_shape::paint_moving;
 use crate::core::l10n::YuragiTexts;
-use crate::core::theme::{YuragiCanvas, YuragiTheme};
 
 /// Draws the shapes and lets them be chosen, moved and written on. Returns the
 /// one with the keyboard.
@@ -40,19 +38,10 @@ fn paint(ui: &Ui, shape: &Shape, state: &EditorState) {
     // The answer of this frame may have moved it, or taken it away.
     let Some(shape) = state.diagram().shape(shape.id) else { return };
     let has_words = state.draft().is_none_or(|draft| draft.id != shape.id);
-    paint_shape(ui, shape, &state.camera, has_words);
-}
-
-/// A shape where the camera sees it.
-pub fn paint_shape(ui: &Ui, shape: &Shape, camera: &Camera, has_words: bool) {
-    let zoom = camera.zoom();
-    let frame = camera.rect_to_screen(shape.frame);
-    let colors = shape.swatch.colors(YuragiTheme::current(ui.ctx()));
-    let outline = YuragiCanvas::OUTLINE * zoom.max(0.5);
-    ShapePainter::paint(ui.painter(), shape.kind, frame, colors, outline, zoom, shape.level);
-    if has_words {
-        paint_text(ui, shape, frame, zoom);
+    if state.is_stretched(shape.id) {
+        return;
     }
+    paint_moving(ui.painter(), shape, &state.camera, &state.stage, has_words);
 }
 
 fn answer(ui: &Ui, response: &Response, shape: &Shape, state: &mut EditorState) {
@@ -69,7 +58,9 @@ fn answer(ui: &Ui, response: &Response, shape: &Shape, state: &mut EditorState) 
         let modifiers = input.modifiers;
         (modifiers.shift || modifiers.command, input.key_pressed(Key::Enter))
     });
-    if response.double_clicked() {
+    if response.clicked() && state.held() == Some(Held::Duplicate) {
+        state.split_copy(shape.id);
+    } else if response.double_clicked() {
         state.start_text(shape.id, None);
     } else if response.clicked() {
         let is_only_one = state.selection().single() == Some(shape.id);
@@ -87,7 +78,11 @@ fn answer(ui: &Ui, response: &Response, shape: &Shape, state: &mut EditorState) 
         if !state.selection().contains(shape.id) {
             state.choose(shape.id);
         }
-        state.start_move(start);
+        if state.held() == Some(Held::SelectAll) {
+            state.start_stretch(start);
+        } else {
+            state.start_move(start);
+        }
     }
     follow(ui, response, state);
 }

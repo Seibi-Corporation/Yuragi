@@ -2,8 +2,8 @@ use std::sync::Arc;
 
 use egui::text::LayoutJob;
 use egui::{
-    Align, Align2, Color32, FontId, Frame, Galley, Id, Key, Margin, Modifiers, Rect, TextEdit, Ui,
-    pos2, vec2,
+    Align, Align2, Color32, Context, FontId, Frame, Galley, Id, Key, Margin, Modifiers, Painter,
+    Rect, TextEdit, Ui, pos2, vec2,
 };
 
 use super::super::super::data::models::Shape;
@@ -13,21 +13,21 @@ use crate::core::l10n::YuragiTexts;
 use crate::core::theme::{YuragiCanvas, YuragiColors, YuragiTheme, YuragiTypography};
 
 /// The words of a shape, in its middle.
-pub fn paint_text(ui: &Ui, shape: &Shape, frame: Rect, zoom: f32) {
+pub fn paint_text(painter: &Painter, shape: &Shape, frame: Rect, zoom: f32) {
     if shape.text.is_empty() || font(zoom).size < YuragiCanvas::TEXT_VISIBLE {
         return;
     }
-    let color = color(ui, shape);
-    let galley = lay_out(ui, shape, &shape.text, zoom);
+    let color = color(painter.ctx(), shape);
+    let galley = lay_out(painter, shape, &shape.text, zoom);
     let place = place(shape, frame, galley.size().y, zoom);
     let corner = pos2(place.center().x, place.top());
     if shape.kind.has_words_below() {
         // A connector can pass under the words.
         let band = Align2::CENTER_TOP.anchor_size(corner, galley.size());
-        let background = YuragiColors::of(ui.ctx()).background;
-        ui.painter().rect_filled(band.expand2(vec2(zoom, 0.0)), 0.0, background);
+        let background = YuragiColors::of(painter.ctx()).background;
+        painter.rect_filled(band.expand2(vec2(zoom, 0.0)), 0.0, background);
     }
-    ui.painter().galley(corner, galley, color);
+    painter.galley(corner, galley, color);
 }
 
 /// The field that opens over a shape to write in it.
@@ -49,9 +49,9 @@ pub fn show(ui: &mut Ui, texts: &YuragiTexts, state: &mut EditorState) {
 
     let zoom = state.camera.zoom();
     let frame = state.camera.rect_to_screen(shape.frame);
-    let color = color(ui, &shape);
+    let color = color(ui.ctx(), &shape);
     let width = text_width(&shape) * zoom;
-    let height = lay_out(ui, &shape, &draft.text, zoom).size().y.max(font(zoom).size);
+    let height = lay_out(ui.painter(), &shape, &draft.text, zoom).size().y.max(font(zoom).size);
     let place = place(&shape, frame, height, zoom);
     let mut text = draft.text;
     let id = field_id();
@@ -81,7 +81,7 @@ pub fn show(ui: &mut Ui, texts: &YuragiTexts, state: &mut EditorState) {
         memory.store(ui.ctx(), id);
     } else if done || response.lost_focus() {
         let margin = 2.0 * YuragiCanvas::TEXT_MARGIN;
-        let height = lay_out(ui, &shape, &text, 1.0).size().y + margin;
+        let height = lay_out(ui.painter(), &shape, &text, 1.0).size().y + margin;
         // Words that go below do not need a larger shape.
         let height = if shape.kind.has_words_below() { 0.0 } else { height };
         state.finish_text(height);
@@ -115,11 +115,11 @@ fn place(shape: &Shape, frame: Rect, height: f32, zoom: f32) -> Rect {
 }
 
 /// The color of the words: the one of the shape, or of the canvas under it.
-fn color(ui: &Ui, shape: &Shape) -> Color32 {
+fn color(ctx: &Context, shape: &Shape) -> Color32 {
     if shape.kind.has_words_below() {
-        return YuragiColors::of(ui.ctx()).text;
+        return YuragiColors::of(ctx).text;
     }
-    shape.swatch.colors(YuragiTheme::current(ui.ctx())).text
+    shape.swatch.colors(YuragiTheme::current(ctx)).text
 }
 
 /// How wide a text can be, at 100 %.
@@ -131,10 +131,10 @@ fn text_width(shape: &Shape) -> f32 {
     room.max(YuragiCanvas::TEXT_MARGIN)
 }
 
-fn lay_out(ui: &Ui, shape: &Shape, text: &str, zoom: f32) -> Arc<Galley> {
-    let color = color(ui, shape);
+pub fn lay_out(painter: &Painter, shape: &Shape, text: &str, zoom: f32) -> Arc<Galley> {
+    let color = color(painter.ctx(), shape);
     let width = text_width(shape) * zoom;
     let mut job = LayoutJob::simple(text.to_owned(), font(zoom), color, width);
     job.halign = Align::Center;
-    ui.painter().layout_job(job)
+    painter.layout_job(job)
 }

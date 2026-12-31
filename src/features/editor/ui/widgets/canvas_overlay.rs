@@ -6,9 +6,12 @@ use super::super::super::data::models::{Diagram, Pattern};
 use super::super::super::data::services::ConnectorRoute;
 use super::super::state::{Camera, EditorState, Gesture, NewObject};
 use super::canvas_connectors::paint_route;
+use super::canvas_text::paint_text;
+use super::liquid_shape::LiquidShape;
 use super::shape_painter::ShapePainter;
 use crate::core::theme::{
-    YuragiBorders, YuragiCanvas, YuragiColors, YuragiRadius, YuragiSwatch, YuragiTheme,
+    YuragiBorders, YuragiCanvas, YuragiColors, YuragiMotion, YuragiRadius, YuragiSwatch,
+    YuragiTheme,
 };
 
 /// The dots or lines of the background. They thin out when the canvas is far.
@@ -129,5 +132,20 @@ pub fn picture(painter: &Painter, content: &Diagram, place: Rect, theme: YuragiT
             zoom,
             shape.level,
         );
+    }
+}
+
+/// The shapes that are pulled as liquid: what is left, what has followed the
+/// pointer, and the neck between both.
+pub fn stretched(ui: &Ui, state: &EditorState) {
+    let is_reduced = YuragiMotion::is_reduced(ui.ctx());
+    for (id, from, to, done) in state.stretches() {
+        let Some(shape) = state.diagram().shape(id) else { continue };
+        let done = if is_reduced { 1.0 } else { done };
+        let from = state.camera.rect_to_screen(from).scale_from_center(1.0 - done);
+        let to = state.camera.rect_to_screen(to).scale_from_center(egui::lerp(0.5..=1.0, done));
+        let zoom = state.camera.zoom();
+        LiquidShape { shape, zoom }.paint(ui.painter(), from, to);
+        paint_text(ui.painter(), shape, to, zoom);
     }
 }

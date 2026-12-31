@@ -4,12 +4,12 @@ use egui::{
 
 use super::super::super::data::models::{Diagram, ObjectId, Shape, ShapeKind};
 use super::super::super::data::services::{ConnectorRoute, Player};
-use super::super::state::{Camera, EditorState};
+use super::super::state::{Camera, EditorState, Stage};
 use super::canvas::{navigate, object_id};
 use super::canvas_connectors::paint_route;
 use super::canvas_overlay::pattern;
-use super::canvas_shapes::paint_shape;
 use super::editor_names::shape_name;
+use super::moving_shape::paint_moving;
 use super::part_painter::knob_radius;
 use crate::core::l10n::YuragiTexts;
 use crate::core::theme::{YuragiCanvas, YuragiColors, YuragiRadius};
@@ -28,6 +28,7 @@ impl PlayCanvas {
     pub fn show(ui: &mut Ui, texts: &YuragiTexts, state: &mut EditorState) {
         let view = ui.available_rect_before_wrap();
         state.set_view(view);
+        state.stage.go_on(ui.ctx());
         let ui = &mut ui.new_child(UiBuilder::new().max_rect(view));
         ui.set_clip_rect(view);
         let ctx = ui.ctx().clone();
@@ -35,7 +36,7 @@ impl PlayCanvas {
         let used = backdrop.scope(&ctx, || {
             navigate(ui, view, state);
             let camera = state.camera;
-            state.player().and_then(|player| draw(ui, texts, player, &camera))
+            state.player().and_then(|player| draw(ui, texts, player, &camera, &state.stage))
         });
         if let Some(player) = state.player_mut() {
             match used {
@@ -44,10 +45,17 @@ impl PlayCanvas {
                 None => {}
             }
         }
+        state.follow_cues();
     }
 }
 
-fn draw(ui: &Ui, texts: &YuragiTexts, player: &Player, camera: &Camera) -> Option<Used> {
+fn draw(
+    ui: &Ui,
+    texts: &YuragiTexts,
+    player: &Player,
+    camera: &Camera,
+    stage: &Stage,
+) -> Option<Used> {
     let colors = YuragiColors::of(ui.ctx());
     let diagram = player.diagram();
     ui.painter().rect_filled(camera.view(), 0.0, colors.background);
@@ -56,7 +64,7 @@ fn draw(ui: &Ui, texts: &YuragiTexts, player: &Player, camera: &Camera) -> Optio
     let mut used = None;
     let mut focused = None;
     for shape in diagram.shapes().iter().filter(|shape| !player.is_hidden(shape.id)) {
-        paint_shape(ui, shape, camera, true);
+        paint_moving(ui.painter(), shape, camera, stage, true);
         if player.is_usable(shape) {
             let response = part(ui, texts, shape, camera);
             used = used.or(answer(ui, &response, shape, camera));
@@ -66,7 +74,12 @@ fn draw(ui: &Ui, texts: &YuragiTexts, player: &Player, camera: &Camera) -> Optio
         }
     }
     if let Some(focused) = focused {
-        YuragiFocusRing::show_over_drawing(ui, &focused, YuragiRadius::CONTROL);
+        YuragiFocusRing::show_over_drawing(
+            ui,
+            &focused,
+            YuragiRadius::CONTROL,
+            YuragiColors::of(ui.ctx()).background,
+        );
     }
     used
 }

@@ -2,6 +2,7 @@ use egui::{Frame, Key, Rect, ScrollArea, Ui, vec2};
 
 use super::super::super::data::models::{Shape, ShapeKind};
 use super::super::state::{EditorState, LibraryState};
+use super::animation_fields::AnimationFields;
 use super::editor_names::{kind_name, swatch_name};
 use super::rules_panel::RulesPanel;
 use crate::core::l10n::YuragiTexts;
@@ -48,7 +49,9 @@ impl Inspector {
             }
             if let Some(shape) = &single {
                 ui.add_space(YuragiSpacing::GAP_16);
-                RulesPanel::show(ui, texts, state, shape);
+                AnimationFields::entrance(ui, texts, state, library, shape);
+                ui.add_space(YuragiSpacing::GAP_16);
+                RulesPanel::show(ui, texts, state, library, shape);
                 ui.add_space(YuragiSpacing::GAP_16);
                 let muted = YuragiColors::of(ui.ctx()).muted;
                 for hint in [texts.editor_write_hint, texts.editor_connect_hint] {

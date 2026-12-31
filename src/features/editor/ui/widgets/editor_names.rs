@@ -1,7 +1,8 @@
 //! How things are called, on the screen and by a screen reader.
 
-use super::super::super::data::models::{Connector, Diagram, Shape, ShapeKind};
+use super::super::super::data::models::{Connector, Diagram, Recipe, Shape, ShapeKind};
 use crate::core::l10n::YuragiTexts;
+use crate::core::motion::YuragiCurve;
 use crate::core::theme::{YuragiBackdrop, YuragiSwatch};
 
 pub const fn kind_name(kind: ShapeKind, texts: &YuragiTexts) -> &'static str {
@@ -68,4 +69,31 @@ pub fn connector_name(one: &Connector, diagram: &Diagram, texts: &YuragiTexts) -
         })
     };
     texts.editor_connector_named(end(one.from), end(one.to))
+}
+
+pub const fn recipe_name(recipe: Recipe, texts: &YuragiTexts) -> &'static str {
+    match recipe {
+        Recipe::Fade => texts.editor_fade,
+        Recipe::Pop => texts.editor_pop,
+        Recipe::Slide => texts.editor_slide,
+        Recipe::Drop => texts.editor_drop,
+        Recipe::Jelly => texts.editor_jelly,
+        Recipe::Pulse => texts.editor_pulse,
+        Recipe::Shake => texts.editor_shake,
+        Recipe::Spin => texts.editor_spin,
+        Recipe::Flip => texts.editor_flip,
+        Recipe::Blink => texts.editor_blink,
+    }
+}
+
+/// The curves that come with the app.
+pub const fn preset_curves(texts: &YuragiTexts) -> [(YuragiCurve, &'static str); 6] {
+    [
+        (YuragiCurve::LINEAR, texts.editor_linear),
+        (YuragiCurve::EASE_IN, texts.editor_ease_in),
+        (YuragiCurve::EASE_OUT, texts.editor_ease_out),
+        (YuragiCurve::EASE_IN_OUT, texts.editor_ease_in_out),
+        (YuragiCurve::OVERSHOOT, texts.editor_overshoot),
+        (YuragiCurve::ANTICIPATE, texts.editor_anticipate),
+    ]
 }

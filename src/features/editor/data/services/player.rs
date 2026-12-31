@@ -1,6 +1,9 @@
 use std::collections::{BTreeMap, BTreeSet, VecDeque};
 
-use super::super::models::{Diagram, Effect, Event, ObjectId, Rule, Shape, ShapeKind};
+use egui::Rect;
+
+use super::super::models::{Animation, Diagram, Effect, Event, ObjectId, Rule, Shape, ShapeKind};
+use crate::core::motion::YuragiCurve;
 
 /// How many times one object can change by one action. Two switches that turn
 /// each other on and off would never end.
@@ -12,6 +15,20 @@ const MOST_CHANGES: u32 = 8;
 pub struct Player {
     diagram: Diagram,
     hidden: BTreeSet<ObjectId>,
+    /// The movements that began and nobody has shown yet.
+    cues: Vec<Cue>,
+}
+
+/// A movement that begins now.
+#[derive(Debug, Clone, PartialEq)]
+pub enum Cue {
+    Animate(ObjectId, Animation),
+    /// It was like this, and it already is something else.
+    Morph {
+        was: Shape,
+        seconds: f32,
+        curve: YuragiCurve,
+    },
 }
 
 /// Something that happened and still has to be answered.
@@ -20,7 +37,11 @@ type Happened = (ObjectId, Event);
 impl Player {
     #[must_use]
     pub fn start(diagram: &Diagram) -> Self {
-        let mut player = Self { diagram: diagram.clone(), hidden: BTreeSet::new() };
+        let mut player =
+            Self { diagram: diagram.clone(), hidden: BTreeSet::new(), cues: Vec::new() };
+        for shape in diagram.shapes() {
+            player.cues.extend(shape.entrance.map(|entrance| Cue::Animate(shape.id, entrance)));
+        }
         let objects: Vec<_> =
             diagram.shapes().iter().map(|shape| (shape.id, shape.level)).collect();
         // What starts on already lights what it is joined to.
@@ -34,6 +55,11 @@ impl Player {
     #[must_use]
     pub const fn diagram(&self) -> &Diagram {
         &self.diagram
+    }
+
+    /// The movements that began since the last time.
+    pub fn take_cues(&mut self) -> Vec<Cue> {
+        std::mem::take(&mut self.cues)
     }
 
     #[must_use]
@@ -115,6 +141,14 @@ impl Player {
                 }
                 Vec::new()
             }
+            Effect::Animate(animation) => {
+                self.cues.push(Cue::Animate(target, animation));
+                Vec::new()
+            }
+            Effect::Morph { into, seconds, curve } => {
+                self.morph(target, into, seconds, curve);
+                Vec::new()
+            }
             Effect::Show => {
                 self.hidden.remove(&target);
                 Vec::new()
@@ -122,6 +156,36 @@ impl Player {
             Effect::Hide => {
                 self.hidden.insert(target);
                 Vec::new()
+            }
+        }
+    }
+
+    /// Gives an object the look of another one. With groups, each shape takes
+    /// the look of the one in the same place of the list; the ones that are
+    /// left over hide, and the ones that are missing come out of the last.
+    fn morph(&mut self, target: ObjectId, into: ObjectId, seconds: f32, curve: YuragiCurve) {
+        let shapes = |ids: Vec<ObjectId>| -> Vec<Shape> {
+            ids.into_iter().filter_map(|id| self.diagram.shape(id).cloned()).collect()
+        };
+        let before = shapes(self.diagram.group_of(target));
+        let after = shapes(self.diagram.group_of(into));
+        let around = |shapes: &[Shape]| shapes.iter().map(|shape| shape.frame).reduce(Rect::union);
+        let (Some(here), Some(there)) = (around(&before), around(&after)) else { return };
+        let by = here.center() - there.center();
+        for index in 0..before.len().max(after.len()) {
+            let Some(was) = before.get(index).or(before.last()) else { return };
+            let Some(look) = after.get(index) else {
+                self.hidden.insert(was.id);
+                continue;
+            };
+            let id = if index < before.len() { was.id } else { self.diagram.copy_of(was) };
+            self.hidden.remove(&id);
+            self.cues.push(Cue::Morph { was: Shape { id, ..was.clone() }, seconds, curve });
+            if let Some(shape) = self.diagram.shape_mut(id) {
+                shape.kind = look.kind;
+                shape.frame = look.frame.translate(by);
+                shape.swatch = look.swatch;
+                shape.text.clone_from(&look.text);
             }
         }
     }

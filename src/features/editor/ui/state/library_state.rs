@@ -1,6 +1,7 @@
-use super::super::super::data::models::{Diagram, ObjectId, Widget};
+use super::super::super::data::models::{Diagram, Library, ObjectId, SavedCurve, Widget};
 use super::super::super::data::repositories::WidgetRepository;
 use crate::core::errors::Failure;
+use crate::core::motion::YuragiCurve;
 
 /// What just happened with the widgets.
 #[derive(Debug, Clone, PartialEq)]
@@ -21,7 +22,7 @@ struct NameDraft {
 /// The widgets a person saved, for every diagram.
 pub struct LibraryState {
     repository: Box<dyn WidgetRepository>,
-    widgets: Vec<Widget>,
+    library: Library,
     /// The file could not be read. Writing now would erase what it has.
     unread: Option<Failure>,
     notice: Option<LibraryNotice>,
@@ -31,16 +32,16 @@ pub struct LibraryState {
 impl LibraryState {
     #[must_use]
     pub fn load(repository: Box<dyn WidgetRepository>) -> Self {
-        let (widgets, unread) = match repository.load() {
-            Ok(widgets) => (widgets, None),
-            Err(failure) => (Vec::new(), Some(failure)),
+        let (library, unread) = match repository.load() {
+            Ok(library) => (library, None),
+            Err(failure) => (Library::default(), Some(failure)),
         };
-        Self { repository, widgets, unread, notice: None, draft: NameDraft::default() }
+        Self { repository, library, unread, notice: None, draft: NameDraft::default() }
     }
 
     #[must_use]
     pub fn widgets(&self) -> &[Widget] {
-        &self.widgets
+        &self.library.widgets
     }
 
     #[must_use]
@@ -66,14 +67,14 @@ impl LibraryState {
         if name.is_empty() || content.shapes().is_empty() {
             return;
         }
-        self.widgets.insert(0, Widget { name: name.clone(), content });
+        self.library.widgets.insert(0, Widget { name: name.clone(), content });
         self.notice = Some(LibraryNotice::Saved(name));
         self.store();
     }
 
     pub fn remove(&mut self, index: usize) {
-        if index < self.widgets.len() {
-            let widget = self.widgets.remove(index);
+        if index < self.library.widgets.len() {
+            let widget = self.library.widgets.remove(index);
             self.notice = Some(LibraryNotice::Removed(index, widget));
             self.store();
         }
@@ -82,13 +83,29 @@ impl LibraryState {
     /// Brings back the one that was just removed.
     pub fn bring_back(&mut self) {
         if let Some(LibraryNotice::Removed(index, widget)) = self.notice.take() {
-            self.widgets.insert(index.min(self.widgets.len()), widget);
+            self.library.widgets.insert(index.min(self.library.widgets.len()), widget);
             self.store();
         }
     }
 
+    #[must_use]
+    pub fn curves(&self) -> &[SavedCurve] {
+        &self.library.curves
+    }
+
+    /// Keeps a curve. One with the same name is replaced.
+    pub fn add_curve(&mut self, name: &str, curve: YuragiCurve) {
+        let name = name.trim().to_owned();
+        if name.is_empty() {
+            return;
+        }
+        self.library.curves.retain(|saved| saved.name != name);
+        self.library.curves.push(SavedCurve { name, curve });
+        self.store();
+    }
+
     fn store(&mut self) {
-        let stored = self.unread.map_or_else(|| self.repository.save(&self.widgets), Err);
+        let stored = self.unread.map_or_else(|| self.repository.save(&self.library), Err);
         if let Err(failure) = stored {
             self.notice = Some(LibraryNotice::Failed(failure));
         }

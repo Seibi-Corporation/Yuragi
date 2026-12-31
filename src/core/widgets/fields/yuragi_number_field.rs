@@ -1,23 +1,25 @@
 use egui::{DragValue, Response, Stroke, Ui, vec2};
 
 use crate::core::theme::{
-    YuragiBorders, YuragiColors, YuragiRadius, YuragiSizes, YuragiTextStyle, YuragiTypography,
+    YuragiBorders, YuragiColors, YuragiMotion, YuragiRadius, YuragiSizes, YuragiTextStyle,
+    YuragiTypography,
 };
 use crate::core::widgets::interaction::YuragiFocusRing;
 use crate::core::widgets::text::YuragiText;
 
-/// A whole number with its name above. It can be typed, or dragged sideways.
+/// A number with its name above. It can be typed, or dragged sideways.
 #[must_use]
 pub struct YuragiNumberField<'a> {
     label: &'a str,
     width: f32,
     least: f32,
     most: f32,
+    decimals: usize,
 }
 
 impl<'a> YuragiNumberField<'a> {
     pub const fn new(label: &'a str, width: f32) -> Self {
-        Self { label, width, least: f32::NEG_INFINITY, most: f32::INFINITY }
+        Self { label, width, least: f32::NEG_INFINITY, most: f32::INFINITY, decimals: 0 }
     }
 
     /// The smallest number it takes.
@@ -29,6 +31,12 @@ impl<'a> YuragiNumberField<'a> {
     /// The largest number it takes.
     pub const fn most(mut self, most: f32) -> Self {
         self.most = most;
+        self
+    }
+
+    /// With digits after the point, for seconds.
+    pub const fn decimals(mut self, decimals: usize) -> Self {
+        self.decimals = decimals;
         self
     }
 
@@ -51,7 +59,8 @@ impl<'a> YuragiNumberField<'a> {
             ui.spacing_mut().interact_size = size;
             let field = DragValue::new(value)
                 .range(self.least..=self.most)
-                .max_decimals(0)
+                .speed(if self.decimals == 0 { 1.0 } else { YuragiMotion::SHORTEST / 2.0 })
+                .max_decimals(self.decimals)
                 .update_while_editing(false);
             let response = ui.add_sized(size, field);
             ui.ctx().accesskit_node_builder(response.id, |node| node.set_label(self.label));

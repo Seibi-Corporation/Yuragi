@@ -1,5 +1,5 @@
 use egui::emath::GuiRounding as _;
-use egui::{Response, Stroke, StrokeKind, Ui};
+use egui::{Color32, Response, Stroke, StrokeKind, Ui};
 
 use crate::core::theme::{YuragiBorders, YuragiColors, YuragiSpacing};
 
@@ -8,13 +8,17 @@ use crate::core::theme::{YuragiBorders, YuragiColors, YuragiSpacing};
 pub struct YuragiFocusRing;
 
 impl YuragiFocusRing {
-    /// The same over a drawing: a band of the background on both sides keeps
+    /// The same over a drawing: a band of its background on both sides keeps
     /// the ring apart from any line that crosses it.
-    pub fn show_over_drawing(ui: &Ui, response: &Response, corner_radius: f32) {
+    pub fn show_over_drawing(
+        ui: &Ui,
+        response: &Response,
+        corner_radius: f32,
+        background: Color32,
+    ) {
         if response.has_focus() {
             let edge = response.rect.round_to_pixels(ui.pixels_per_point());
-            let band =
-                Stroke::new(YuragiBorders::FOCUS_BAND, YuragiColors::of(ui.ctx()).background);
+            let band = Stroke::new(YuragiBorders::FOCUS_BAND, background);
             let middle = YuragiBorders::FOCUS_OFFSET + YuragiBorders::FOCUS_RING / 2.0;
             ui.painter().rect_stroke(
                 edge.expand(middle),

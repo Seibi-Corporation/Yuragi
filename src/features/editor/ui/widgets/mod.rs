@@ -1,3 +1,4 @@
+mod animation_fields;
 mod background_panel;
 mod canvas;
 mod canvas_connectors;
@@ -5,12 +6,15 @@ mod canvas_handles;
 mod canvas_overlay;
 mod canvas_shapes;
 mod canvas_text;
+mod curve_editor;
 mod document_keys;
 mod document_toast;
 mod editor_command;
 mod editor_names;
 mod editor_toolbar;
 mod inspector;
+mod liquid_shape;
+mod moving_shape;
 mod panel_tile;
 mod part_painter;
 mod play_bar;
@@ -24,6 +28,7 @@ mod status_bar;
 
 pub use background_panel::BackgroundPanel;
 pub use canvas::Canvas;
+pub use curve_editor::CurveEditor;
 pub use document_keys::DocumentKeys;
 pub use document_toast::DocumentToast;
 pub use editor_command::EditorCommand;

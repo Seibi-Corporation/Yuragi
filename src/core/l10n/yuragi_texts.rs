@@ -231,6 +231,74 @@ pub struct YuragiTexts {
     pub editor_below: &'static str,
     /// A level, from 0 to 100
     pub editor_amount: &'static str,
+    /// Title of how a shape moves
+    pub editor_movement: &'static str,
+    /// How a shape comes in when the diagram is used
+    pub editor_entrance: &'static str,
+    /// No animation
+    pub editor_no_movement: &'static str,
+    /// An animation: comes out of nothing
+    pub editor_fade: &'static str,
+    /// An animation: grows and settles
+    pub editor_pop: &'static str,
+    /// An animation: comes from the left
+    pub editor_slide: &'static str,
+    /// An animation: falls and bounces
+    pub editor_drop: &'static str,
+    /// An animation: trembles
+    pub editor_jelly: &'static str,
+    /// An animation: grows and goes back
+    pub editor_pulse: &'static str,
+    /// An animation: from side to side
+    pub editor_shake: &'static str,
+    /// An animation: a whole turn
+    pub editor_spin: &'static str,
+    /// An animation: turns like a card
+    pub editor_flip: &'static str,
+    /// An animation: goes out and comes back
+    pub editor_blink: &'static str,
+    /// How long an animation takes
+    pub editor_seconds: &'static str,
+    /// How an animation speeds up and slows down
+    pub editor_curve: &'static str,
+    /// Opens the editor of curves
+    pub editor_curve_edit: &'static str,
+    /// A curve with no name
+    pub editor_curve_own: &'static str,
+    /// A curve: the same speed
+    pub editor_linear: &'static str,
+    /// A curve: starts slowly
+    pub editor_ease_in: &'static str,
+    /// A curve: ends slowly
+    pub editor_ease_out: &'static str,
+    /// A curve: starts and ends slowly
+    pub editor_ease_in_out: &'static str,
+    /// A curve: goes past the end
+    pub editor_overshoot: &'static str,
+    /// A curve: steps back first
+    pub editor_anticipate: &'static str,
+    /// Shows an animation once
+    pub editor_preview: &'static str,
+    /// What an object does
+    pub editor_animate: &'static str,
+    /// What an object does: takes the look of another
+    pub editor_morph: &'static str,
+    /// The object whose look is taken
+    pub editor_morph_into: &'static str,
+    /// Title of the editor of curves
+    pub editor_curve_title: &'static str,
+    /// How to use the editor of curves
+    pub editor_curve_hint: &'static str,
+    /// One of the two dots
+    pub editor_curve_start: &'static str,
+    /// One of the two dots
+    pub editor_curve_end: &'static str,
+    /// The name of a curve of the person
+    pub editor_curve_name: &'static str,
+    /// Keeps the curve to use it again
+    pub editor_curve_save: &'static str,
+    /// Puts the curve in the animation
+    pub editor_curve_use: &'static str,
     /// A choice could not be written to disk
     pub error_storage: &'static str,
     /// A file that cannot be understood
@@ -425,6 +493,40 @@ impl YuragiTexts {
         editor_above: "above",
         editor_below: "below",
         editor_amount: "Level",
+        editor_movement: "Movement",
+        editor_entrance: "Entrance",
+        editor_no_movement: "none",
+        editor_fade: "fade",
+        editor_pop: "pop",
+        editor_slide: "slide",
+        editor_drop: "drop",
+        editor_jelly: "jelly",
+        editor_pulse: "pulse",
+        editor_shake: "shake",
+        editor_spin: "spin",
+        editor_flip: "flip",
+        editor_blink: "blink",
+        editor_seconds: "Seconds",
+        editor_curve: "Curve",
+        editor_curve_edit: "Edit curve",
+        editor_curve_own: "your own",
+        editor_linear: "steady",
+        editor_ease_in: "ease in",
+        editor_ease_out: "ease out",
+        editor_ease_in_out: "ease in and out",
+        editor_overshoot: "overshoot",
+        editor_anticipate: "anticipate",
+        editor_preview: "Play",
+        editor_animate: "moves",
+        editor_morph: "turns into",
+        editor_morph_into: "This object",
+        editor_curve_title: "Curve of the movement",
+        editor_curve_hint: "Drag the two dots, or choose one and use the arrows. Across is the time; up, how much has moved.",
+        editor_curve_start: "Start of the curve",
+        editor_curve_end: "End of the curve",
+        editor_curve_name: "Name to save it",
+        editor_curve_save: "Save curve",
+        editor_curve_use: "Use",
         error_storage: "Your settings could not be saved. They work until you close Yuragi.",
         error_unreadable: "This file is not a Yuragi diagram, or it is damaged.",
         error_too_new: "This diagram was made with a newer version of Yuragi. Update the app to open it.",
@@ -580,6 +682,40 @@ impl YuragiTexts {
         editor_above: "por encima de",
         editor_below: "por debajo de",
         editor_amount: "Nivel",
+        editor_movement: "Movimiento",
+        editor_entrance: "Entrada",
+        editor_no_movement: "ninguna",
+        editor_fade: "aparecer",
+        editor_pop: "brotar",
+        editor_slide: "deslizar",
+        editor_drop: "caer",
+        editor_jelly: "gelatina",
+        editor_pulse: "latir",
+        editor_shake: "sacudir",
+        editor_spin: "girar",
+        editor_flip: "voltear",
+        editor_blink: "parpadear",
+        editor_seconds: "Segundos",
+        editor_curve: "Curva",
+        editor_curve_edit: "Editar curva",
+        editor_curve_own: "a tu manera",
+        editor_linear: "constante",
+        editor_ease_in: "entrada suave",
+        editor_ease_out: "salida suave",
+        editor_ease_in_out: "suave en ambas",
+        editor_overshoot: "se pasa y regresa",
+        editor_anticipate: "toma impulso",
+        editor_preview: "Ver",
+        editor_animate: "se mueve",
+        editor_morph: "se convierte en",
+        editor_morph_into: "Este objeto",
+        editor_curve_title: "Curva del movimiento",
+        editor_curve_hint: "Arrastra los dos puntos, o elige uno y usa las flechas. A lo ancho va el tiempo; hacia arriba, cuánto se ha movido.",
+        editor_curve_start: "Inicio de la curva",
+        editor_curve_end: "Final de la curva",
+        editor_curve_name: "Nombre para guardarla",
+        editor_curve_save: "Guardar curva",
+        editor_curve_use: "Usar",
         error_storage: "No se pudieron guardar tus ajustes. Funcionan hasta que cierres Yuragi.",
         error_unreadable: "Este archivo no es un diagrama de Yuragi o está dañado.",
         error_too_new: "Este diagrama se hizo con una versión más nueva de Yuragi. Actualiza la app para abrirlo.",

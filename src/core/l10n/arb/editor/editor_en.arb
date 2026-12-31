@@ -519,5 +519,141 @@
   "editorAmount": "Level",
   "@editorAmount": {
     "description": "A level, from 0 to 100"
+  },
+  "editorMovement": "Movement",
+  "@editorMovement": {
+    "description": "Title of how a shape moves"
+  },
+  "editorEntrance": "Entrance",
+  "@editorEntrance": {
+    "description": "How a shape comes in when the diagram is used"
+  },
+  "editorNoMovement": "none",
+  "@editorNoMovement": {
+    "description": "No animation"
+  },
+  "editorFade": "fade",
+  "@editorFade": {
+    "description": "An animation: comes out of nothing"
+  },
+  "editorPop": "pop",
+  "@editorPop": {
+    "description": "An animation: grows and settles"
+  },
+  "editorSlide": "slide",
+  "@editorSlide": {
+    "description": "An animation: comes from the left"
+  },
+  "editorDrop": "drop",
+  "@editorDrop": {
+    "description": "An animation: falls and bounces"
+  },
+  "editorJelly": "jelly",
+  "@editorJelly": {
+    "description": "An animation: trembles"
+  },
+  "editorPulse": "pulse",
+  "@editorPulse": {
+    "description": "An animation: grows and goes back"
+  },
+  "editorShake": "shake",
+  "@editorShake": {
+    "description": "An animation: from side to side"
+  },
+  "editorSpin": "spin",
+  "@editorSpin": {
+    "description": "An animation: a whole turn"
+  },
+  "editorFlip": "flip",
+  "@editorFlip": {
+    "description": "An animation: turns like a card"
+  },
+  "editorBlink": "blink",
+  "@editorBlink": {
+    "description": "An animation: goes out and comes back"
+  },
+  "editorSeconds": "Seconds",
+  "@editorSeconds": {
+    "description": "How long an animation takes"
+  },
+  "editorCurve": "Curve",
+  "@editorCurve": {
+    "description": "How an animation speeds up and slows down"
+  },
+  "editorCurveEdit": "Edit curve",
+  "@editorCurveEdit": {
+    "description": "Opens the editor of curves"
+  },
+  "editorCurveOwn": "your own",
+  "@editorCurveOwn": {
+    "description": "A curve with no name"
+  },
+  "editorLinear": "steady",
+  "@editorLinear": {
+    "description": "A curve: the same speed"
+  },
+  "editorEaseIn": "ease in",
+  "@editorEaseIn": {
+    "description": "A curve: starts slowly"
+  },
+  "editorEaseOut": "ease out",
+  "@editorEaseOut": {
+    "description": "A curve: ends slowly"
+  },
+  "editorEaseInOut": "ease in and out",
+  "@editorEaseInOut": {
+    "description": "A curve: starts and ends slowly"
+  },
+  "editorOvershoot": "overshoot",
+  "@editorOvershoot": {
+    "description": "A curve: goes past the end"
+  },
+  "editorAnticipate": "anticipate",
+  "@editorAnticipate": {
+    "description": "A curve: steps back first"
+  },
+  "editorPreview": "Play",
+  "@editorPreview": {
+    "description": "Shows an animation once"
+  },
+  "editorAnimate": "moves",
+  "@editorAnimate": {
+    "description": "What an object does"
+  },
+  "editorMorph": "turns into",
+  "@editorMorph": {
+    "description": "What an object does: takes the look of another"
+  },
+  "editorMorphInto": "This object",
+  "@editorMorphInto": {
+    "description": "The object whose look is taken"
+  },
+  "editorCurveTitle": "Curve of the movement",
+  "@editorCurveTitle": {
+    "description": "Title of the editor of curves"
+  },
+  "editorCurveHint": "Drag the two dots, or choose one and use the arrows. Across is the time; up, how much has moved.",
+  "@editorCurveHint": {
+    "description": "How to use the editor of curves"
+  },
+  "editorCurveStart": "Start of the curve",
+  "@editorCurveStart": {
+    "description": "One of the two dots"
+  },
+  "editorCurveEnd": "End of the curve",
+  "@editorCurveEnd": {
+    "description": "One of the two dots"
+  },
+  "editorCurveName": "Name to save it",
+  "@editorCurveName": {
+    "description": "The name of a curve of the person"
+  },
+  "editorCurveSave": "Save curve",
+  "@editorCurveSave": {
+    "description": "Keeps the curve to use it again"
+  },
+  "editorCurveUse": "Use",
+  "@editorCurveUse": {
+    "description": "Puts the curve in the animation"
   }
 }

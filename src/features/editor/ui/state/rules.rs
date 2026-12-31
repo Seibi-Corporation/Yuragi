@@ -1,6 +1,6 @@
 //! What the objects do, and the test that makes them do it.
 
-use super::super::super::data::models::{Effect, Event, ObjectId, Rule};
+use super::super::super::data::models::{Animation, Effect, Event, ObjectId, Rule};
 use super::super::super::data::services::Player;
 use super::{Change, EditorState};
 use crate::core::theme::YuragiSwatch;
@@ -21,11 +21,34 @@ impl EditorState {
         self.cancel_gesture();
         self.cancel_text();
         self.select([]);
+        self.stage.clear();
         self.player = Some(Player::start(&self.diagram));
+        self.follow_cues();
     }
 
     pub fn stop_test(&mut self) {
         self.player = None;
+        self.stage.clear();
+    }
+
+    /// Shows the movements that the test asked for.
+    pub fn follow_cues(&mut self) {
+        for cue in self.player.iter_mut().flat_map(Player::take_cues) {
+            self.stage.follow(cue);
+        }
+    }
+
+    /// Shows an animation while drawing, and changes nothing.
+    pub fn preview(&mut self, id: ObjectId, animation: Animation) {
+        self.stage.animate(id, animation);
+    }
+
+    pub fn set_entrance(&mut self, id: ObjectId, entrance: Option<Animation>) {
+        self.change(Some(Change::Entrance(id)), |diagram| {
+            if let Some(shape) = diagram.shape_mut(id) {
+                shape.entrance = entrance;
+            }
+        });
     }
 
     pub fn set_level(&mut self, id: ObjectId, level: f32) {

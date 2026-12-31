@@ -9,6 +9,7 @@ pub enum Change {
     Nudge(Vec<ObjectId>),
     Frame(ObjectId),
     Level(ObjectId),
+    Entrance(ObjectId),
     Rule(ObjectId),
 }
 

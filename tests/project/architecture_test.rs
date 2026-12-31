@@ -41,6 +41,8 @@ fn features_keep_their_shape() {
             [] | ["mod.rs"] => true,
             ["data" | "ui", "mod.rs"] => true,
             ["data", folder, _] => ["models", "repositories", "services"].contains(folder),
+            // One animation in each file.
+            ["data", "services", "recipes", _] => true,
             ["ui", folder, _] => ["screens", "state", "widgets"].contains(folder),
             _ => false,
         };

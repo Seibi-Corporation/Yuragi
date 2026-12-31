@@ -1,12 +1,16 @@
 use egui::{Frame, Stroke, Ui};
 
-use super::super::super::data::models::{Check, Condition, Effect, Event, ObjectId, Rule, Shape};
-use super::super::state::EditorState;
+use super::super::super::data::models::{
+    Animation, Check, Condition, Effect, Event, ObjectId, Recipe, Rule, SavedCurve, Shape,
+};
+use super::super::state::{CurveTarget, EditorState, LibraryState};
+use super::animation_fields::AnimationFields;
 use super::editor_names::{short_name, swatch_name};
 use crate::core::l10n::YuragiTexts;
+use crate::core::motion::YuragiCurve;
 use crate::core::theme::{
-    YuragiBorders, YuragiCanvas, YuragiColors, YuragiRadius, YuragiSpacing, YuragiSwatch,
-    YuragiTheme, YuragiTypography,
+    YuragiBorders, YuragiCanvas, YuragiColors, YuragiMotion, YuragiRadius, YuragiSpacing,
+    YuragiSwatch, YuragiTheme, YuragiTypography,
 };
 use crate::core::widgets::{
     YuragiButton, YuragiButtonVariant, YuragiChoice, YuragiNumberField, YuragiSelect,
@@ -24,7 +28,13 @@ struct Object {
 }
 
 impl RulesPanel {
-    pub fn show(ui: &mut Ui, texts: &YuragiTexts, state: &mut EditorState, source: &Shape) {
+    pub fn show(
+        ui: &mut Ui,
+        texts: &YuragiTexts,
+        state: &mut EditorState,
+        library: &LibraryState,
+        source: &Shape,
+    ) {
         YuragiText::new(texts.editor_actions, YuragiTypography::LABEL).show(ui);
         let colors = YuragiColors::of(ui.ctx());
         let hint = YuragiText::new(texts.editor_actions_hint, YuragiTypography::CAPTION);
@@ -42,16 +52,22 @@ impl RulesPanel {
         let card = Frame::new().stroke(outline).corner_radius(YuragiRadius::PANEL);
         for rule in rules {
             let mut changed = rule.clone();
-            let removes = card
+            let asked = card
                 .inner_margin(YuragiSpacing::GAP_8)
                 .show(ui, |ui| {
-                    ui.push_id(rule.id, |ui| edit(ui, texts, &objects, source, &mut changed)).inner
+                    let mut lists = Lists { texts, objects: &objects, curves: library.curves() };
+                    ui.push_id(rule.id, |ui| edit(ui, &mut lists, source, &mut changed)).inner
                 })
                 .inner;
-            if removes {
-                state.remove_rule(rule.id);
-            } else if changed != rule {
+            if changed != rule {
                 state.set_rule(&changed);
+            }
+            match asked {
+                Some(Asked::Remove) => state.remove_rule(rule.id),
+                Some(Asked::Curve(curve)) => {
+                    state.edit_curve(CurveTarget::Rule(rule.id), curve);
+                }
+                None => {}
             }
         }
         let add = YuragiButton::new(texts.editor_action_add, YuragiButtonVariant::Secondary);
@@ -61,14 +77,22 @@ impl RulesPanel {
     }
 }
 
-/// The fields of a rule. Says if the person removes it.
-fn edit(
-    ui: &mut Ui,
-    texts: &YuragiTexts,
-    objects: &[Object],
-    source: &Shape,
-    rule: &mut Rule,
-) -> bool {
+/// What the lists of a rule offer.
+struct Lists<'a> {
+    texts: &'a YuragiTexts,
+    objects: &'a [Object],
+    curves: &'a [SavedCurve],
+}
+
+/// What a person asks for besides changing a field.
+enum Asked {
+    Remove,
+    Curve(YuragiCurve),
+}
+
+/// The fields of a rule.
+fn edit(ui: &mut Ui, lists: &mut Lists<'_>, source: &Shape, rule: &mut Rule) -> Option<Asked> {
+    let (texts, objects) = (lists.texts, lists.objects);
     let events = Event::ALL.map(|value| YuragiChoice { value, label: event_name(value, texts) });
     let is_part = source.kind.is_part();
     // A figure has no level that can change.
@@ -86,9 +110,10 @@ fn edit(
     if let Some(target) = YuragiSelect::new(texts.editor_then, &targets).show(ui, rule.target) {
         rule.target = target;
     }
-    effect(ui, texts, objects, rule);
+    let curve = effect(ui, lists, rule).map(Asked::Curve);
     let remove = YuragiButton::new(texts.editor_action_remove, YuragiButtonVariant::Text);
-    remove.show(ui).clicked()
+    let removed = remove.show(ui).clicked();
+    if removed { Some(Asked::Remove) } else { curve }
 }
 
 fn condition(ui: &mut Ui, texts: &YuragiTexts, objects: &[Object], rule: &mut Rule) {
@@ -121,7 +146,23 @@ fn condition(ui: &mut Ui, texts: &YuragiTexts, objects: &[Object], rule: &mut Ru
     }
 }
 
-fn effect(ui: &mut Ui, texts: &YuragiTexts, objects: &[Object], rule: &mut Rule) {
+/// What the target does. Gives back the curve that the person wants to edit.
+fn effect(ui: &mut Ui, lists: &Lists<'_>, rule: &mut Rule) -> Option<YuragiCurve> {
+    let (texts, objects) = (lists.texts, lists.objects);
+    let animation = if let Effect::Animate(animation) = rule.then {
+        animation
+    } else {
+        Animation::new(Recipe::Pulse, YuragiMotion::NORMAL)
+    };
+    let other = objects.iter().find(|one| one.id != rule.target).map(|one| one.id);
+    let morph = match rule.then {
+        Effect::Morph { .. } => Some(rule.then),
+        _ => other.map(|into| Effect::Morph {
+            into,
+            seconds: YuragiMotion::NORMAL,
+            curve: YuragiCurve::EASE_IN_OUT,
+        }),
+    };
     let level = if let Effect::SetLevel(level) = rule.then {
         level
     } else {
@@ -137,11 +178,14 @@ fn effect(ui: &mut Ui, texts: &YuragiTexts, objects: &[Object], rule: &mut Rule)
     ];
     let for_all = [
         YuragiChoice { value: Effect::Paint(swatch), label: texts.editor_paint },
+        YuragiChoice { value: Effect::Animate(animation), label: texts.editor_animate },
         YuragiChoice { value: Effect::Show, label: texts.editor_show },
         YuragiChoice { value: Effect::Hide, label: texts.editor_hide },
     ];
     let is_part = objects.iter().any(|one| one.id == rule.target && one.is_part);
     let choices: Vec<_> = for_parts.into_iter().filter(|_| is_part).chain(for_all).collect();
+    let morph = morph.map(|value| YuragiChoice { value, label: texts.editor_morph });
+    let choices: Vec<_> = choices.into_iter().chain(morph).collect();
     if !choices.iter().any(|choice| choice.value == rule.then) {
         // The new target cannot do what the last one did.
         rule.then = Effect::Paint(swatch);
@@ -151,6 +195,22 @@ fn effect(ui: &mut Ui, texts: &YuragiTexts, objects: &[Object], rule: &mut Rule)
     }
     match &mut rule.then {
         Effect::SetLevel(level) => amount(ui, texts, level),
+        Effect::Animate(animation) => {
+            let asks = AnimationFields::animation(ui, texts, lists.curves, animation);
+            return asks.then_some(animation.curve);
+        }
+        Effect::Morph { into, seconds, curve } => {
+            let others = objects.iter().filter(|one| one.id != rule.target);
+            let others: Vec<_> =
+                others.map(|one| YuragiChoice { value: one.id, label: &one.name }).collect();
+            let select = YuragiSelect::new(texts.editor_morph_into, &others);
+            if let Some(chosen) = select.show(ui, *into) {
+                *into = chosen;
+            }
+            AnimationFields::seconds(ui, texts, seconds);
+            let asks = AnimationFields::curve(ui, texts, lists.curves, curve);
+            return asks.then_some(*curve);
+        }
         Effect::Paint(swatch) => {
             let theme = YuragiTheme::current(ui.ctx());
             let choices = YuragiSwatch::ALL.map(|value| YuragiSwatchChoice {
@@ -165,6 +225,7 @@ fn effect(ui: &mut Ui, texts: &YuragiTexts, objects: &[Object], rule: &mut Rule)
         }
         _ => {}
     }
+    None
 }
 
 fn amount(ui: &mut Ui, texts: &YuragiTexts, level: &mut f32) {

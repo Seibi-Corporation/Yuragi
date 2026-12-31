@@ -1,7 +1,7 @@
 use std::path::PathBuf;
 
-use super::super::models::Widget;
-use super::super::services::WidgetsFile;
+use super::super::models::Library;
+use super::super::services::LibraryFile;
 use super::WidgetRepository;
 use crate::core::errors::Failure;
 use crate::core::storage::JsonFile;
@@ -20,14 +20,14 @@ impl FileWidgetRepository {
 }
 
 impl WidgetRepository for FileWidgetRepository {
-    fn load(&self) -> Result<Vec<Widget>, Failure> {
+    fn load(&self) -> Result<Library, Failure> {
         let path = self.path.as_deref().ok_or(Failure::Storage)?;
-        let file: WidgetsFile = JsonFile::read(path)?.unwrap_or_default();
-        file.into_widgets()
+        let file: LibraryFile = JsonFile::read(path)?.unwrap_or_default();
+        file.into_library()
     }
 
-    fn save(&self, widgets: &[Widget]) -> Result<(), Failure> {
+    fn save(&self, library: &Library) -> Result<(), Failure> {
         let path = self.path.as_deref().ok_or(Failure::Storage)?;
-        JsonFile::write(path, &WidgetsFile::from_widgets(widgets))
+        JsonFile::write(path, &LibraryFile::from_library(library))
     }
 }

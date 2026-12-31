@@ -4,6 +4,7 @@ pub mod config;
 pub mod constants;
 pub mod errors;
 pub mod l10n;
+pub mod motion;
 pub mod platform;
 pub mod storage;
 pub mod theme;

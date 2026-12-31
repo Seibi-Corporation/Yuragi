@@ -63,7 +63,9 @@ impl Diagram {
         let are_joined = connectors
             .iter()
             .all(|one| one.from != one.to && is_shape(one.from) && is_shape(one.to));
-        let have_objects = rules.iter().all(|rule| rule.objects().into_iter().all(is_shape));
+        let have_objects = rules
+            .iter()
+            .all(|rule| rule.then.is_right() && rule.objects().into_iter().all(is_shape));
         let fits = unique.len() == ids.len() && are_joined && have_objects && last_id < u32::MAX;
         fits.then_some(Self { shapes, connectors, rules, last_id, background })
     }
@@ -84,6 +86,7 @@ impl Diagram {
             swatch,
             group: None,
             level: 0.0,
+            entrance: None,
         });
         id
     }
@@ -163,6 +166,13 @@ impl Diagram {
                 shape.group = group;
             }
         }
+    }
+
+    /// Adds a copy of a shape in its same place.
+    pub fn copy_of(&mut self, shape: &Shape) -> ObjectId {
+        let id = self.next_id();
+        self.shapes.push(Shape { id, ..shape.clone() });
+        id
     }
 
     /// Adds a copy of everything another diagram has, moved. Returns the new

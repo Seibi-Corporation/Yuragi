@@ -57,6 +57,15 @@ impl YuragiCanvas {
     pub const DOT: f32 = 6.0;
     pub const DOT_DISTANCE: f32 = 22.0;
 
+    /// The neck of a shape that stretches, in radii of its smaller side.
+    pub const LIQUID_JOIN: f32 = 1.3;
+    /// What an arrow key moves a handle of a curve.
+    pub const CURVE_STEP: f32 = 0.05;
+    /// How large a drop is when it comes out, as a part of its size.
+    pub const LIQUID_DROP: f32 = 0.6;
+    /// How far it is pulled, in its own sizes, until all of it has followed.
+    pub const LIQUID_REACH: f32 = 1.6;
+
     pub const ZOOM_MIN: f32 = 0.1;
     pub const ZOOM_MAX: f32 = 4.0;
     pub const ZOOM_STEP: f32 = 1.25;

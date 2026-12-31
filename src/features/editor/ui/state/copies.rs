@@ -2,10 +2,10 @@
 
 use egui::{Pos2, Rect, Vec2};
 
-use super::super::super::data::models::{Background, Diagram};
+use super::super::super::data::models::{Animation, Background, Diagram, Recipe};
 use super::super::super::data::services::Snapping;
 use super::EditorState;
-use crate::core::theme::YuragiCanvas;
+use crate::core::theme::{YuragiCanvas, YuragiMotion};
 
 impl EditorState {
     pub fn copy_selection(&mut self) {
@@ -41,6 +41,9 @@ impl EditorState {
         self.copy_selection();
         if self.selected_shapes().next().is_some() {
             self.paste();
+            for id in self.selection.ids() {
+                self.stage.animate(*id, Animation::new(Recipe::Pop, YuragiMotion::MEDIUM));
+            }
         }
         self.clipboard = kept;
     }

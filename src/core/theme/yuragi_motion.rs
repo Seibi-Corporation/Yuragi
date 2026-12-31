@@ -15,6 +15,18 @@ impl YuragiMotion {
     /// Full screen, change of page.
     pub const LONG: f32 = 0.40;
 
+    /// What a person can ask an animation to take.
+    pub const SHORTEST: f32 = 0.1;
+    pub const LONGEST: f32 = 10.0;
+    /// A new animation, and the pause of a preview before it starts again.
+    pub const NORMAL: f32 = 0.8;
+    pub const REST: f32 = 0.5;
+
+    /// The tremble of a shape that was pulled and let go.
+    pub const SETTLE: f32 = 0.70;
+    /// A copy that comes out of its original.
+    pub const SPLIT: f32 = 0.60;
+
     /// How fast the drops of the start screen float: turns of a circle, in
     /// radians per second.
     pub const DRIFT: f32 = 0.35;

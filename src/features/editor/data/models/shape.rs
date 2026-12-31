@@ -1,6 +1,7 @@
 use egui::{Rect, Vec2};
 use serde::{Deserialize, Serialize};
 
+use super::Animation;
 use crate::core::theme::{YuragiCanvas, YuragiSwatch};
 
 /// The number of an object, which never changes nor repeats in its diagram.
@@ -91,6 +92,8 @@ pub struct Shape {
     pub group: Option<u32>,
     /// From 0, off, to 100. Only the parts have one.
     pub level: f32,
+    /// How it comes in when the diagram is used.
+    pub entrance: Option<Animation>,
 }
 
 impl Shape {

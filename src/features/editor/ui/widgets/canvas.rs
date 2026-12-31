@@ -4,7 +4,7 @@ use egui::{
 
 use super::super::super::data::models::ObjectId;
 use super::super::state::EditorState;
-use super::canvas_overlay::{gesture, guides, new_object, pattern};
+use super::canvas_overlay::{gesture, guides, new_object, pattern, stretched};
 use super::{canvas_connectors, canvas_handles, canvas_shapes, canvas_text};
 use crate::core::l10n::YuragiTexts;
 use crate::core::theme::{
@@ -19,6 +19,7 @@ impl Canvas {
     pub fn show(ui: &mut Ui, texts: &YuragiTexts, state: &mut EditorState) {
         let view = ui.available_rect_before_wrap();
         state.set_view(view);
+        state.stage.go_on(ui.ctx());
         // The keyboard goes from shape to shape, so the canvas itself is not a
         // stop for the Tab key.
         let sense = Sense::click_and_drag() - Sense::FOCUSABLE;
@@ -38,10 +39,16 @@ impl Canvas {
         pattern(ui.painter(), &state.camera, state.diagram().background.pattern, colors.grid);
         let connector = canvas_connectors::show(ui, texts, state);
         let shape = canvas_shapes::show(ui, texts, state, panning);
+        stretched(ui, state);
         canvas_handles::show(ui, state, panning);
         // After every shape, or the ones on top would cover it.
         if let Some(focused) = shape.or(connector) {
-            YuragiFocusRing::show_over_drawing(ui, &focused, YuragiRadius::CONTROL);
+            YuragiFocusRing::show_over_drawing(
+                ui,
+                &focused,
+                YuragiRadius::CONTROL,
+                YuragiColors::of(ui.ctx()).background,
+            );
         }
         canvas_text::show(ui, texts, state);
 

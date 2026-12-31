@@ -10,9 +10,10 @@
 | 6 | Movement: animations, curves and morph | Next |
 | 7 | Blocks: the actions as pieces that snap together | |
 | 8 | Library page, pictures, and files that carry everything | |
-| 9 | UML, and diagrams from code | |
-| 10 | Pages, layers and exports | |
-| 11 | Polish, installer, video | |
+| 9 | Timeline: animations with sound, live or as a video | |
+| 10 | UML, and diagrams from code | |
+| 11 | Pages, layers, exports and recording | |
+| 12 | Polish, installer, video | |
 
 ## Works today
 
@@ -86,12 +87,27 @@
 - `.yuragi` carries the drawing with its pictures, animations, curves and
   blocks. `.yuragilib` carries widgets, to share them.
 
+**Batch 9, timeline**
+
+- One animation, two uses: live, where it answers to the person who presents, or
+  as a video, which plays on its own and is exported with its sound.
+- A track for each object: a bar says when it appears and when it leaves, and
+  its edges are dragged.
+- Animations as pieces on the track: fade in, blink, fade out, and the rest.
+  They are dragged, stretched and copied.
+- Sound: a file or the voice, drawn as a wave, to place the movement on it.
+- A curve for each property, as opacity, size, place, turn and color, with
+  points and the editor of curves of batch 6.
+- A bar with two handles to look closer at a stretch, and a line for the moment.
+- A panel of code on the left, tied to the same pieces of batches 7 and 10.
+- Everything also with the keyboard: jump between points, move them by a frame.
+
 ## Plan of the advanced options
 
 What people use draw.io for beyond boxes and arrows, taken from its menus and
 written again from zero for Yuragi.
 
-**Batch 9, UML and code**
+**Batch 10, UML and code**
 
 - Shapes: class with attributes and methods, interface, actor, use case,
   package, note, lifeline, state, and database table.
@@ -102,11 +118,13 @@ written again from zero for Yuragi.
   (`CREATE TABLE`), CSV, and a plain list with indents. All of it works offline.
 - Automatic layouts: flow, tree, radial, organic and circle.
 
-**Batch 10, order and exports**
+**Batch 11, order and exports**
 
 - Pages, layers, groups and locks.
 - Align, distribute, find and replace, copy a style.
-- Export to PNG, SVG, PDF, and an animated GIF.
+- Export to PNG, SVG, PDF, an animated GIF, and a video of the timeline.
+- Record Yuragi in a video while it is used, with sound: which microphone, or
+  none, what part of the window, and the quality. A mark shows while it records.
 
 ## Not in the first version
 

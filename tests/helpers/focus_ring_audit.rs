@@ -64,6 +64,7 @@ fn check(harness: &mut AppHarness, title: &str, rect: Rect) {
         let other = node.rect();
         // A dialog or a menu covers the rest on purpose.
         let is_dialog = harness.state().document().question().is_some()
+            || harness.state().editor().curve_editing().is_some()
             || egui::Popup::is_any_open(&harness.ctx);
         if is_dialog || is_under_a_panel(harness, other) {
             continue;

@@ -13,7 +13,7 @@ mod text;
 
 pub use brand::{YuragiIconView, YuragiLivingDrops, YuragiLogo};
 pub use buttons::{YuragiButton, YuragiButtonVariant, YuragiIconButton};
-pub use dialogs::{YuragiDialog, YuragiDialogAnswer};
+pub use dialogs::{YuragiDialog, YuragiDialogAnswer, YuragiModal};
 pub use feedback::{YuragiNotice, YuragiToast, YuragiToastEnd, YuragiTone};
 pub use fields::{YuragiNumberField, YuragiTextField};
 pub use interaction::YuragiFocusRing;

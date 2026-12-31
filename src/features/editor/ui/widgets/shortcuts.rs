@@ -1,7 +1,7 @@
 use egui::{Event, Key, Modifiers, Ui, Vec2};
 
 use super::super::super::data::models::Side;
-use super::super::state::EditorState;
+use super::super::state::{EditorState, Held};
 use super::EditorCommand;
 use super::canvas::object_id;
 use super::canvas_text::field_id;
@@ -16,6 +16,7 @@ impl Shortcuts {
         if ui.ctx().text_edit_focused() || state.draft().is_some() {
             return;
         }
+        held(ui, state);
         // The ones with Shift first: the others would also take them.
         let redo = [YuragiShortcuts::REDO, YuragiShortcuts::REDO_ALTERNATE];
         for (keys, command) in redo
@@ -36,9 +37,6 @@ impl Shortcuts {
         }
         if ui.input_mut(|input| input.consume_shortcut(&YuragiShortcuts::ZOOM_RESET)) {
             state.camera.reset_zoom();
-        }
-        if ui.input_mut(|input| input.consume_shortcut(&YuragiShortcuts::SELECT_ALL)) {
-            state.select_all();
         }
         if ui.input_mut(|input| input.consume_shortcut(&YuragiShortcuts::CANCEL)) {
             if state.gesture().is_some() {
@@ -64,6 +62,29 @@ impl Shortcuts {
         if on_canvas {
             arrows(ui, state);
             write(ui, state);
+        }
+    }
+}
+
+/// The keys that wait: with a drag or a click they do something else.
+fn held(ui: &Ui, state: &mut EditorState) {
+    for (keys, held) in [
+        (YuragiShortcuts::SELECT_ALL, Held::SelectAll),
+        (YuragiShortcuts::DUPLICATE, Held::Duplicate),
+    ] {
+        // A key that is held repeats itself, and that is not another press.
+        let is_new = ui.input(|input| {
+            input.events.iter().any(|event| {
+                matches!(event, Event::Key { key, pressed: true, repeat: false, .. }
+                    if *key == keys.logical_key)
+            })
+        });
+        if ui.input_mut(|input| input.consume_shortcut(&keys)) && is_new {
+            state.hold(held);
+        }
+        let is_down = ui.input(|input| input.key_down(keys.logical_key));
+        if state.held() == Some(held) && !is_down {
+            state.let_go();
         }
     }
 }

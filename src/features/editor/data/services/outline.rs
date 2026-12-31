@@ -1,0 +1,89 @@
+use egui::{Pos2, Rect, Vec2, pos2, vec2};
+
+use super::super::models::ShapeKind;
+
+/// How many points make an outline. A multiple of 4 has the middle of every
+/// side, and of 8 also the corners of a square.
+const POINTS: u16 = 96;
+
+/// The edge of a figure as points that go around it, always from the right and
+/// always the same number, so one can turn into another.
+#[derive(Debug, Clone, PartialEq)]
+pub struct Outline(Vec<Pos2>);
+
+impl Outline {
+    #[must_use]
+    pub fn of(kind: ShapeKind, frame: Rect) -> Self {
+        let half = frame.size() / 2.0;
+        let points = (0..POINTS).map(|index| {
+            let along = f32::from(index) / f32::from(POINTS);
+            // Around the corners of the frame, so long sides get their points.
+            let way = around_square(along);
+            frame.center() + reach(kind, way) * half
+        });
+        Self(points.collect())
+    }
+
+    #[must_use]
+    pub fn points(&self) -> &[Pos2] {
+        &self.0
+    }
+
+    /// Between this one and another: 0 is this, and 1 the other.
+    #[must_use]
+    pub fn toward(&self, other: &Self, done: f32) -> Self {
+        Self(self.0.iter().zip(&other.0).map(|(from, to)| from.lerp(*to, done)).collect())
+    }
+
+    #[must_use]
+    pub fn turned(&self, center: Pos2, angle: f32) -> Self {
+        let turn = egui::emath::Rot2::from_angle(angle);
+        Self(self.0.iter().map(|point| center + turn * (*point - center)).collect())
+    }
+}
+
+/// A point of the square from -1 to 1: 0 is the middle of its right side.
+fn around_square(along: f32) -> Vec2 {
+    let side = (along * 8.0 + 1.0).rem_euclid(8.0);
+    match side {
+        side if side < 2.0 => vec2(1.0, side - 1.0),
+        side if side < 4.0 => vec2(3.0 - side, 1.0),
+        side if side < 6.0 => vec2(-1.0, 5.0 - side),
+        side => vec2(side - 7.0, -1.0),
+    }
+}
+
+/// Where the edge of a figure is in that direction, in halves of its frame.
+fn reach(kind: ShapeKind, way: Vec2) -> Vec2 {
+    let corners: &[(f32, f32)] = match kind {
+        ShapeKind::Ellipse | ShapeKind::Lamp => return way.normalized(),
+        ShapeKind::Rounded | ShapeKind::Button | ShapeKind::Switch => return rounded(way),
+        ShapeKind::Diamond => &[(0.0, -1.0), (1.0, 0.0), (0.0, 1.0), (-1.0, 0.0)],
+        ShapeKind::Triangle => &[(0.0, -1.0), (1.0, 1.0), (-1.0, 1.0)],
+        ShapeKind::Parallelogram => &[(-0.75, -1.0), (1.0, -1.0), (0.75, 1.0), (-1.0, 1.0)],
+        _ => return way,
+    };
+    let sides = corners.iter().zip(corners.iter().cycle().skip(1));
+    let nearest = sides.filter_map(|(a, b)| crossing(way, pos2(a.0, a.1), pos2(b.0, b.1)));
+    way * nearest.fold(1.0, f32::min)
+}
+
+/// The square with its corners taken in a little.
+fn rounded(way: Vec2) -> Vec2 {
+    let round = way.normalized() * 1.25;
+    if round.length() < way.length() { round } else { way }
+}
+
+/// How far along `way`, from the center, it meets the side from `a` to `b`.
+fn crossing(way: Vec2, a: Pos2, b: Pos2) -> Option<f32> {
+    let side = b - a;
+    let cross = |u: Vec2, v: Vec2| u.x * v.y - u.y * v.x;
+    let across = cross(way, side);
+    if across.abs() < f32::EPSILON {
+        return None;
+    }
+    let far = cross(a.to_vec2(), side) / across;
+    let along = cross(a.to_vec2(), way) / across;
+    // A hair more at both ends, for the ones that go through a corner.
+    ((-0.001..=1.001).contains(&along) && far > 0.0).then_some(far)
+}

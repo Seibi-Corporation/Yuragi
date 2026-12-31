@@ -4,7 +4,7 @@ use egui::{Rect, pos2, vec2};
 use serde::{Deserialize, Serialize};
 
 use super::super::models::{
-    Background, Connector, Diagram, ObjectId, Rule, Shape, ShapeKind, WorkDraft,
+    Animation, Background, Connector, Diagram, ObjectId, Rule, Shape, ShapeKind, WorkDraft,
 };
 use crate::core::errors::Failure;
 use crate::core::theme::YuragiSwatch;
@@ -46,6 +46,8 @@ struct ShapeEntry {
     group: Option<u32>,
     #[serde(default, skip_serializing_if = "is_zero")]
     level: f32,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    entrance: Option<Animation>,
 }
 
 /// Most shapes have no level, and their files need not say so.
@@ -68,6 +70,7 @@ impl DiagramFile {
             color: shape.swatch,
             group: shape.group,
             level: shape.level,
+            entrance: shape.entrance,
         });
         Self {
             version: VERSION,
@@ -106,6 +109,7 @@ impl ShapeEntry {
             && self.width > 0.0
             && self.height > 0.0
             && (0.0..=Shape::FULL).contains(&self.level)
+            && self.entrance.is_none_or(|entrance| entrance.is_right())
             && self.group.is_none_or(|group| group < u32::MAX / 2);
         is_right.then(|| Shape {
             id: self.id,
@@ -115,6 +119,7 @@ impl ShapeEntry {
             swatch: self.color,
             group: self.group,
             level: self.level,
+            entrance: self.entrance,
         })
     }
 }

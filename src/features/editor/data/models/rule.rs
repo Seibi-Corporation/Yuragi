@@ -1,6 +1,7 @@
 use serde::{Deserialize, Serialize};
 
-use super::ObjectId;
+use super::{Animation, ObjectId};
+use crate::core::motion::YuragiCurve;
 use crate::core::theme::YuragiSwatch;
 
 /// What an object does when something happens: when, if, then.
@@ -76,6 +77,13 @@ pub enum Effect {
     Paint(YuragiSwatch),
     Show,
     Hide,
+    Animate(Animation),
+    /// Takes the look of another object, and of its group.
+    Morph {
+        into: ObjectId,
+        seconds: f32,
+        curve: YuragiCurve,
+    },
 }
 
 impl Rule {
@@ -83,7 +91,8 @@ impl Rule {
     #[must_use]
     pub fn objects(&self) -> Vec<ObjectId> {
         let condition = self.only_if.map(|condition| condition.object);
-        [Some(self.source), Some(self.target), condition].into_iter().flatten().collect()
+        let into = if let Effect::Morph { into, .. } = self.then { Some(into) } else { None };
+        [Some(self.source), Some(self.target), condition, into].into_iter().flatten().collect()
     }
 
     /// The same rule about other objects, or `None` when one is missing.
@@ -94,6 +103,28 @@ impl Rule {
             None => None,
         };
         let (source, target) = (find(self.source)?, find(self.target)?);
-        Some(Self { id, source, target, only_if, ..self.clone() })
+        let then = match self.then {
+            Effect::Morph { into, seconds, curve } => {
+                Effect::Morph { into: find(into)?, seconds, curve }
+            }
+            then => then,
+        };
+        Some(Self { id, source, target, only_if, then, ..self.clone() })
+    }
+}
+
+impl Effect {
+    /// What a file says can be anything.
+    #[must_use]
+    pub fn is_right(&self) -> bool {
+        match self {
+            Self::Animate(animation) => animation.is_right(),
+            Self::Morph { seconds, curve, .. } => {
+                Animation { recipe: super::Recipe::Fade, seconds: *seconds, curve: *curve }
+                    .is_right()
+            }
+            Self::SetLevel(level) => level.is_finite(),
+            _ => true,
+        }
     }
 }

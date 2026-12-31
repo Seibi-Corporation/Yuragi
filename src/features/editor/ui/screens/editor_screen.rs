@@ -2,8 +2,8 @@ use egui::{CentralPanel, Context, Frame, Panel, Stroke, Ui, ViewportCommand};
 
 use super::super::state::{DocumentAction, DocumentState, EditorState, LibraryState};
 use super::super::widgets::{
-    BackgroundPanel, Canvas, DocumentKeys, DocumentToast, EditorToolbar, Inspector, PlayBar,
-    PlayCanvas, SaveQuestion, ShapesPanel, Shortcuts, StatusBar,
+    BackgroundPanel, Canvas, CurveEditor, DocumentKeys, DocumentToast, EditorToolbar, Inspector,
+    PlayBar, PlayCanvas, SaveQuestion, ShapesPanel, Shortcuts, StatusBar,
 };
 use crate::core::l10n::YuragiTexts;
 use crate::core::theme::{YuragiBorders, YuragiColors, YuragiSizes, YuragiSpacing};
@@ -128,7 +128,8 @@ impl EditorScreen {
             .frame(Frame::new().fill(colors.background))
             .show(ui, |ui| Canvas::show(ui, texts, state));
         DocumentToast::show(ui.ctx(), texts, document, library, state.camera.view());
-        if document.question().is_none() {
+        CurveEditor::show(ui.ctx(), texts, state, library);
+        if document.question().is_none() && state.curve_editing().is_none() {
             DocumentKeys::answer(ui, state, document);
             Shortcuts::answer(ui, state);
         }

@@ -50,7 +50,7 @@ fn every_shape_and_connector_shows_its_ring() {
 fn every_control_of_the_inspector_shows_its_ring() {
     // The same, with 4 more commands, 4 fields, 7 colors, and the name and
     // button of a widget.
-    walk(Scene::open_selected, 51);
+    walk(Scene::open_selected, 52);
 }
 
 #[test]
@@ -76,13 +76,19 @@ fn every_option_of_the_settings_shows_its_ring() {
 fn every_field_of_an_action_shows_its_ring() {
     // The bars, the panel and the drawing, with the 4 lists and 2 buttons of
     // an action.
-    walk(Scene::open_circuit, 56);
+    walk(Scene::open_circuit, 57);
 }
 
 #[test]
 fn every_part_shows_its_ring_while_it_is_used() {
     // Stop, and the 3 that can be used.
     walk(Scene::open_test, 4);
+}
+
+#[test]
+fn every_control_of_the_curves_shows_its_ring() {
+    // 2 handles, 6 curves, the name, use and cancel.
+    walk(Scene::open_curve, 11);
 }
 
 #[test]

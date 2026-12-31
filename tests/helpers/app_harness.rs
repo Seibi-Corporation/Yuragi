@@ -4,7 +4,9 @@ use egui_kittest::kittest::Queryable as _;
 use yuragi::app::{AppScreen, YuragiApp};
 use yuragi::core::config::AppEnvironment;
 use yuragi::core::l10n::AppLanguage;
-use yuragi::features::editor::{DocumentState, LibraryState, Widget, WorkDraft};
+use yuragi::features::editor::{
+    Animation, CurveTarget, DocumentState, LibraryState, Recipe, Widget, WorkDraft,
+};
 use yuragi::features::settings::{AppSettings, Appearance, Motion, SettingsState};
 
 use super::fake_files::FakeFiles;
@@ -132,7 +134,7 @@ impl Scene {
     pub fn open_widgets(self) -> AppHarness {
         let content = self.open_sample().state().editor().diagram().clone();
         let widgets = FakeWidgets::default();
-        widgets.stored.borrow_mut().push(Widget { name: "Lamp circuit".into(), content });
+        widgets.stored.borrow_mut().widgets.push(Widget { name: "Lamp circuit".into(), content });
         let mut harness = self.open_all(FakeSettings::default(), FakeFiles::default(), widgets);
         harness.get_by_label(self.language.texts().welcome_start).focus();
         harness.key_press(Key::Enter);
@@ -168,6 +170,18 @@ impl Scene {
         harness
     }
 
+    /// The editor of curves, for the entrance of the first shape.
+    pub fn open_curve(self) -> AppHarness {
+        let mut harness = self.open_selected();
+        let editor = harness.state_mut().editor_mut();
+        let id = editor.selection().single().unwrap();
+        let entrance = Animation::new(Recipe::Pop, 0.8);
+        editor.set_entrance(id, Some(entrance));
+        editor.edit_curve(CurveTarget::Entrance(id), entrance.curve);
+        harness.run_steps(3);
+        harness
+    }
+
     /// The question before losing changes.
     pub fn open_question(self) -> AppHarness {
         let mut harness = self.open_sample();
@@ -180,9 +194,10 @@ impl Scene {
     fn press(self, label: &str, screen: AppScreen) -> AppHarness {
         let mut harness = self.open();
         harness.get_by_label(label).focus();
-        harness.run();
+        // The start screen of who wants motion never comes to rest.
+        harness.run_steps(3);
         harness.key_press(Key::Enter);
-        harness.run();
+        harness.run_steps(3);
         assert_eq!(harness.state().screen(), screen);
         // What was focused is gone: the keyboard starts again.
         harness.run();

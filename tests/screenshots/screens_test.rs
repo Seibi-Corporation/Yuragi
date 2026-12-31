@@ -123,3 +123,8 @@ fn editor_test() {
         harness
     });
 }
+
+#[test]
+fn editor_curve() {
+    every_scene("editor_curve", Scene::open_curve);
+}

@@ -48,6 +48,12 @@ pub enum Gesture {
         start: Pos2,
         frame: Rect,
     },
+    /// The same, as liquid. The diagram changes only when it ends.
+    Stretch {
+        start: Pos2,
+        pointer: Pos2,
+        frames: Vec<(ObjectId, Rect)>,
+    },
     /// A connector that still looks for its end.
     Connect {
         from: ObjectId,
@@ -88,7 +94,7 @@ impl EditorState {
         self.start(Gesture::New(object));
     }
 
-    fn start(&mut self, gesture: Gesture) {
+    pub(super) fn start(&mut self, gesture: Gesture) {
         self.history.close_step();
         self.before_gesture = Some(self.diagram.clone());
         self.gesture = Some(gesture);
@@ -109,6 +115,9 @@ impl EditorState {
             }
             Some(Gesture::Connect { from, .. }) => {
                 self.gesture = Some(Gesture::Connect { from, pointer });
+            }
+            Some(Gesture::Stretch { start, frames, .. }) => {
+                self.gesture = Some(Gesture::Stretch { start, pointer, frames });
             }
             Some(Gesture::Marquee { start, kept, .. }) => self.select_box(start, pointer, kept),
             Some(Gesture::New(_)) | None => {}
@@ -157,6 +166,9 @@ impl EditorState {
         }
         match gesture {
             Some(Gesture::Connect { from, .. }) => self.finish_connector(from, pointer, target),
+            Some(Gesture::Stretch { start, frames, .. }) => {
+                self.finish_stretch(pointer - start, &frames);
+            }
             Some(Gesture::New(object)) => self.add_new(&object, pointer),
             _ => {}
         }

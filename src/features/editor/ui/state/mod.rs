@@ -1,20 +1,26 @@
 mod camera;
 mod commands;
 mod copies;
+mod curve_editing;
 mod document_state;
 mod editor_state;
 mod gestures;
 mod history;
 mod library_state;
+mod on_demand;
 mod rules;
 mod selection;
+mod stage;
 mod text_draft;
 
 pub use camera::Camera;
+pub use curve_editing::{CurveEditing, CurveTarget};
 pub use document_state::{DocumentAction, DocumentState, Notice};
 pub use editor_state::EditorState;
 pub use gestures::{Gesture, Grip, NewObject};
 pub use history::{Change, History};
 pub use library_state::{LibraryNotice, LibraryState};
+pub use on_demand::Held;
 pub use selection::Selection;
+pub use stage::{Moment, Stage};
 pub use text_draft::TextDraft;
