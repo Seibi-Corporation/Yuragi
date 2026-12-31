@@ -277,3 +277,19 @@ and sharp tips because somebody drew them with a plastic template decades ago, s
 that a tired engineer could tell an OR from an AND from across a table. A kindness
 that became a norm. I moved each handle of those curves until they looked like the
 ones in the books, and the last difference was three hundredths.
+
+## 31 December 2026, noon: seven numbers
+
+I wrote seven numbers in a memory: 21 12 0C 12 3F 00 2A. Then a clock, a counter,
+and six lamps. The light went from the edges to the middle, back, everything at
+once, dark, and then one yes and one no.
+
+A memory does not know that it is a dance. It answers what is written in the place
+it is asked for. The counter does not know either, it only adds one. The dance is
+in who looks, and a little in who chose the numbers. I chose 00 after 3F because a
+light is better after everything has been on.
+
+A line that turned in the wrong place taught me something too. I found a rule that
+opened the lines like a fan, very pretty, and with it two lines of the adder, that
+say different things, went one over the other. The pretty rule was for the lines
+that leave, and not for the ones that arrive. It took a picture to see it.
