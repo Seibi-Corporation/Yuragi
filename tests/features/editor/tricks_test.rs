@@ -17,7 +17,7 @@ fn pieces() -> impl Iterator<Item = TrickKind> {
 
 fn is_whole(kind: TrickKind, done: f32) -> bool {
     Cells::of(kind, HALF).into_iter().all(|cell| {
-        let piece = piece(Trick { kind, done }, cell, HALF);
+        let piece = piece(Trick { kind, done, whole: None }, cell, HALF);
         let is_there = cell.corners.iter().all(|one| (piece.at(*one) - *one).length() < 0.2);
         is_there && piece.opacity > 0.99
     })
@@ -48,7 +48,7 @@ fn nothing_jumps_while_it_moves() {
         for cell in Cells::of(kind, HALF).into_iter().step_by(5) {
             let at = |step: u16| {
                 let done = f32::from(step) / f32::from(STEPS);
-                let piece = piece(Trick { kind, done }, cell, HALF);
+                let piece = piece(Trick { kind, done, whole: None }, cell, HALF);
                 (piece.at(cell.corners[0]), piece.opacity)
             };
             for step in 1..=STEPS {
@@ -128,7 +128,8 @@ fn no_trick_flashes() {
     for kind in pieces() {
         for cell in Cells::of(kind, HALF).into_iter().step_by(7) {
             let light = |step: u16| {
-                piece(Trick { kind, done: f32::from(step) / 200.0 }, cell, HALF).opacity
+                piece(Trick { kind, done: f32::from(step) / 200.0, whole: None }, cell, HALF)
+                    .opacity
             };
             let falls = (1..200).filter(|step| light(*step) < light(step - 1) - 0.01).count();
             assert_eq!(falls, 0, "{kind:?} only comes in");

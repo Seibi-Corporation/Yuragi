@@ -1,6 +1,6 @@
 use std::collections::BTreeSet;
 
-use egui::{Context, Vec2};
+use egui::{Context, Rect, Vec2};
 
 use super::super::super::data::models::ObjectId;
 use super::Stage;
@@ -26,8 +26,9 @@ pub struct Dragged {
 
 impl Stage {
     /// These ones went after the pointer.
-    pub fn drag(&mut self, ids: impl IntoIterator<Item = ObjectId>) {
-        let ids = ids.into_iter().collect();
+    pub fn drag(&mut self, frames: &[(ObjectId, Rect)]) {
+        self.flock.gather(frames);
+        let ids = frames.iter().map(|(id, _)| *id).collect();
         self.dragged = Dragged { ids, has_moved: true };
     }
 
@@ -39,9 +40,11 @@ impl Stage {
         }
         let habits = std::mem::take(&mut self.habits);
         if let Some((animation, own)) = habits.land() {
-            for id in ids {
-                self.animate(id, animation, own);
+            let ids: Vec<_> = ids.into_iter().collect();
+            for id in &ids {
+                self.animate(*id, animation, own);
             }
+            self.flock.join(&ids);
         }
         self.habits = habits;
     }
@@ -58,9 +61,10 @@ impl Stage {
             if !ids.is_empty() {
                 self.heard.extend(habits.gestures.carry.noise);
             }
-            for id in ids {
-                self.animate(id, animation, own);
+            for id in &ids {
+                self.animate(*id, animation, own);
             }
+            self.flock.join(&ids);
         }
         self.habits = habits;
     }
@@ -69,6 +73,7 @@ impl Stage {
         if !self.habits.gestures.is_soft {
             return;
         }
+        self.forget_pointer();
         let ids = ids.into_iter().collect();
         self.carried = Some(Carried { ids, is_held: true, ..Carried::default() });
     }

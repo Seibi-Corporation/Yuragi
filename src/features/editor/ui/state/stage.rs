@@ -1,7 +1,7 @@
 use std::collections::BTreeMap;
 use std::sync::Arc;
 
-use egui::{Context, Rect, vec2};
+use egui::{Context, Rect, Vec2, vec2};
 
 use super::super::super::data::models::{
     Animation, Diagram, ObjectId, OwnAnimation, Pose, ReadyNoise, Shape, Tint,
@@ -9,6 +9,7 @@ use super::super::super::data::models::{
 use super::super::super::data::services::Cue;
 use super::act::{Act, Travel};
 use super::carrying::{Carried, Dragged};
+use super::flock::Flock;
 use super::habits::{Habits, Leave};
 use crate::core::motion::{Glide, SoftBody, YuragiCurve};
 use crate::core::theme::YuragiMotion;
@@ -17,8 +18,9 @@ use crate::core::theme::YuragiMotion;
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub enum Moment<'a> {
     Pose(Pose),
-    /// Out of shape, because it is carried.
-    Soft(SoftBody),
+    /// Out of shape, because it is carried: around the middle of all that is
+    /// carried with it, that is this far.
+    Soft(SoftBody, Vec2),
     /// `done` can go past 1 with a curve that comes back.
     Morph {
         was: &'a Shape,
@@ -48,6 +50,7 @@ pub struct Stage {
     pub(super) now: f64,
     pub(super) carried: Option<Carried>,
     pub(super) dragged: Dragged,
+    pub(super) flock: Flock,
     /// What the gestures of this moment make heard.
     pub(super) heard: Vec<ReadyNoise>,
     /// The new connectors that are being drawn.
@@ -160,6 +163,7 @@ impl Stage {
         if self.is_still {
             return;
         }
+        self.flock.leave(id);
         let act = Act::Animate(animation, own.cloned().map(Arc::new));
         // From how it is seen now, or it would jump.
         if let Some(Moment::Pose(pose)) = self.moment(id) {
@@ -231,7 +235,7 @@ impl Stage {
         let Some((act, started)) = self.acts.get(&id) else {
             let carried = self.carried.as_ref().filter(|carried| carried.ids.contains(&id));
             if let Some(carried) = carried {
-                return Some(Moment::Soft(carried.body));
+                return Some(Moment::Soft(carried.body, self.flock.arm(id)));
             }
             let pose = self.film.as_ref()?.get(&id).copied()?;
             return (pose != Pose::STILL).then_some(Moment::Pose(pose));
@@ -246,7 +250,7 @@ impl Stage {
         Some(match act {
             Act::Animate(..) | Act::Back => {
                 let away = self.left.get(&id).map(Glide::away).unwrap_or_default();
-                Moment::Pose(act.pose(time).away(away))
+                Moment::Pose(self.flock.own(id, act.pose(time).away(away)))
             }
             Act::Morph { was, curve, .. } => Moment::Morph { was, done: curve.at(time) },
             Act::Split { from } => {

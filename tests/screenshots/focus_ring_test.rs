@@ -18,6 +18,10 @@ pub fn walk(open: fn(Scene) -> AppHarness, controls: usize) {
                 let scene = Scene { size, scale, appearance, language, ..Scene::default() };
                 let names = audit(&mut open(scene), &format!("{scene:?}"));
                 assert_eq!(names.len(), controls, "{scene:?}: {names:?}");
+                // Only the first one, to count them while working.
+                if std::env::var_os("YURAGI_QUICK").is_some() {
+                    return;
+                }
             }
         }
     }
@@ -106,7 +110,7 @@ fn every_shortcut_shows_its_ring() {
 
 #[test]
 fn every_piece_shows_its_ring() {
-    walk(Scene::open_blocks, 72);
+    walk(Scene::open_blocks, 75);
 }
 
 #[test]

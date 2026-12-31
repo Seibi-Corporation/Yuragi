@@ -77,6 +77,6 @@ pub use shapes::Shapes;
 pub use side::Side;
 pub use signal::{Reading, Signal};
 pub use sound::{Sound, Wave};
-pub use trick::{Trick, TrickKind, TrickWay};
+pub use trick::{Trick, TrickKind, TrickWay, Whole};
 pub use widget::Widget;
 pub use work_draft::WorkDraft;

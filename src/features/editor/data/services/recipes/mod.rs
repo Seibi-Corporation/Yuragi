@@ -63,7 +63,7 @@ impl Pose {
             Recipe::Float => float::pose(done),
             Recipe::Stretch => stretch::pose(done),
             Recipe::Trick(kind) => {
-                let trick = Trick { kind, done: done.clamp(0.0, 1.0) };
+                let trick = Trick { kind, done: done.clamp(0.0, 1.0), whole: None };
                 Self { trick: Some(trick), ..Self::STILL }
             }
             // The steps of that one are in the diagram.
@@ -82,6 +82,6 @@ impl Pose {
         }
         let done = time.clamp(0.0, 1.0);
         let opacity = 1.0 - done * done;
-        Self { trick: Some(Trick { kind, done }), opacity, ..Self::STILL }
+        Self { trick: Some(Trick { kind, done, whole: None }), opacity, ..Self::STILL }
     }
 }

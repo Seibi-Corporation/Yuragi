@@ -10,6 +10,7 @@ mod copies;
 mod curve_editing;
 mod document_state;
 mod editor_state;
+mod flock;
 mod from_text;
 mod gestures;
 mod habits;

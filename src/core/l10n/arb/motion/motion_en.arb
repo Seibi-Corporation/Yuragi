@@ -336,9 +336,9 @@
   "@motionLeave": {
     "description": "A gesture"
   },
-  "motionCarry": "When a shape is carried with {keys}",
+  "motionCarry": "When shapes are dragged, or carried with {keys}",
   "@motionCarry": {
-    "description": "A gesture",
+    "description": "A gesture: what is dragged leans with its speed, all as one.",
     "placeholders": {
       "keys": {
         "type": "String"

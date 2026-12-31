@@ -1,3 +1,4 @@
+use egui::Vec2;
 use serde::{Deserialize, Serialize};
 
 use crate::core::l10n::YuragiTexts;
@@ -151,4 +152,14 @@ impl TrickKind {
 pub struct Trick {
     pub kind: TrickKind,
     pub done: f32,
+    /// When several do it as one.
+    pub whole: Option<Whole>,
+}
+
+/// The box of the ones that move as one, seen from one of them.
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub struct Whole {
+    /// From the middle of that one to the middle of all.
+    pub arm: Vec2,
+    pub size: Vec2,
 }

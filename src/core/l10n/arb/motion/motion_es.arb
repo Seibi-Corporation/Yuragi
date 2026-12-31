@@ -64,7 +64,7 @@
   "motionGesturesHint": "Elige qué se mueve mientras dibujas.",
   "motionAppear": "Al aparecer una figura",
   "motionLeave": "Al borrar una figura (va al revés)",
-  "motionCarry": "Al llevar una figura con {keys}",
+  "motionCarry": "Al arrastrar figuras, o llevarlas con {keys}",
   "motionSoftBody": "se deforma",
   "motionStiff": "se queda igual",
   "motionFilm": "Línea de tiempo",

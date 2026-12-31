@@ -57,14 +57,14 @@ fn ctrl_a_and_a_drag_carry_the_shape_and_it_trembles_when_it_lands() {
     let now = editor(&harness).diagram().shapes()[0].frame;
     assert!((now.min - before.min - by).length() < 1.0, "it goes with the pointer: {now:?}");
     harness.step();
-    let Some(Moment::Soft(body)) = editor(&harness).stage.moment(id) else { panic!("not soft") };
+    let Some(Moment::Soft(body, _)) = editor(&harness).stage.moment(id) else { panic!("not soft") };
     assert!(!body.is_still());
     let place = first(&harness).1;
     button(&mut harness, place, false);
     harness.step();
     let after = editor(&harness).diagram().shape(id).unwrap().frame;
     assert!((after.min - before.min - by).length() < 8.0, "{after:?}");
-    assert!(matches!(editor(&harness).stage.moment(id), Some(Moment::Soft(_))));
+    assert!(matches!(editor(&harness).stage.moment(id), Some(Moment::Soft(..))));
     key(&mut harness, Key::A, false, false);
     assert_eq!(editor(&harness).selection().ids(), [id], "it did not select everything too");
     harness.run_steps(90);

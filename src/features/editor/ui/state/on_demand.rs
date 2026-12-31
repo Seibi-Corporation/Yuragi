@@ -44,15 +44,8 @@ impl EditorState {
     }
 
     pub(super) fn stretch_to(&mut self, start: Pos2, pointer: Pos2, frames: &[(ObjectId, Rect)]) {
-        let size = frames.iter().map(|(_, frame)| *frame).reduce(Rect::union);
-        let was = match &self.gesture {
-            Some(Gesture::Stretch { pointer, .. }) => *pointer,
-            _ => start,
-        };
-        if let Some(size) = size.map(|frame| frame.size().min_elem().max(1.0)) {
-            self.stage.pull((pointer - was) / size);
-        }
-        self.stage.drag(frames.iter().map(|(id, _)| *id));
+        self.stage.drag(frames);
+        self.stage.pull_to(pointer);
         for (id, frame) in frames {
             if let Some(shape) = self.diagram.shape_mut(*id) {
                 shape.frame = frame.translate(pointer - start);

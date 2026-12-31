@@ -1,8 +1,6 @@
 //! What the timeline does to the objects at the moment that is seen.
 
-use egui::Rect;
-
-use super::super::super::data::models::{ObjectId, Pose, Shape, Tint};
+use super::super::super::data::models::{ObjectId, Pose, Tint};
 use super::Stage;
 
 impl Stage {
@@ -17,18 +15,6 @@ impl Stage {
     #[must_use]
     pub fn tint(&self, id: ObjectId) -> Option<Tint> {
         self.tints.get(&id).copied()
-    }
-
-    /// Where a shape is seen with what the timeline does to it, so its lines go
-    /// to it and not to the place where it rests.
-    #[must_use]
-    pub fn seen(&self, shape: &Shape) -> Rect {
-        let frame = self.frame(shape);
-        let Some(pose) = self.film.as_ref().and_then(|film| film.get(&shape.id)) else {
-            return frame;
-        };
-        let center = frame.center() + pose.offset * frame.size();
-        Rect::from_center_size(center, frame.size() * pose.scale)
     }
 
     /// The timeline has an object out of its usual look now.

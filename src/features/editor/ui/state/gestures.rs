@@ -83,8 +83,10 @@ pub enum Gesture {
 
 impl EditorState {
     pub fn start_move(&mut self, start: Pos2) {
-        let frames = self.selected_shapes().map(|shape| (shape.id, shape.frame)).collect();
+        let frames: Vec<_> = self.selected_shapes().map(|shape| (shape.id, shape.frame)).collect();
+        let ids: Vec<_> = frames.iter().map(|(id, _)| *id).collect();
         self.start(Gesture::Move { start, frames });
+        self.stage.carry(ids);
     }
 
     pub fn start_resize(&mut self, id: ObjectId, grip: Grip, start: Pos2) {
@@ -119,7 +121,8 @@ impl EditorState {
             Some(Gesture::Move { start, frames }) => {
                 self.move_frames(pointer - start, &frames, free);
                 if pointer != start {
-                    self.stage.drag(frames.iter().map(|(id, _)| *id));
+                    self.stage.drag(&frames);
+                    self.stage.pull_to(pointer);
                 }
             }
             Some(Gesture::Resize { id, grip, start, frame }) => {
@@ -178,6 +181,7 @@ impl EditorState {
     pub fn finish_gesture(&mut self, pointer: Pos2, target: Option<ObjectId>) {
         let gesture = self.gesture.take();
         self.stage.land();
+        self.stage.let_go();
         self.guides.clear();
         // Before the step is kept: where it lands is part of it.
         if let Some(Gesture::Stretch { frames, .. }) = &gesture {

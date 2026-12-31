@@ -28,7 +28,9 @@ pub fn paint_moving(
     let zoom = camera.zoom();
     match stage.moment(shape.id) {
         None => paint_in(painter, shape, frame, zoom, has_words),
-        Some(Moment::Soft(body)) => paint_soft(painter, shape, frame, zoom, body, has_words),
+        Some(Moment::Soft(body, arm)) => {
+            paint_soft(painter, shape, frame, zoom, (body, arm * zoom), has_words);
+        }
         Some(Moment::Pose(pose)) => paint_pose(painter, shape, frame, zoom, pose),
         Some(Moment::Morph { was, done }) => {
             paint_morph(painter, was, shape, camera, done);
@@ -75,22 +77,25 @@ fn paint_soft(
     shape: &Shape,
     frame: Rect,
     zoom: f32,
-    body: SoftBody,
+    (body, arm): (SoftBody, Vec2),
     has_words: bool,
 ) {
-    let center = frame.center();
+    // All that is carried bends around the same middle.
+    let center = frame.center() + arm;
+    let bent = center + body.moved(-arm);
+    let words = Rect::from_center_size(bent, frame.size());
     if shape.drawing.is_some() {
         let look = Look::of(shape, painter, zoom);
         let bend = |place: Pos2| center + body.moved(place - center);
         DrawingPainter::paint_with(painter, shape, frame, look, bend);
         if has_words {
-            paint_text(painter, shape, frame, zoom);
+            paint_text(painter, shape, words, zoom);
         }
         return;
     }
     if !Outline::is_whole(shape.kind) {
         // A part has knobs and lids inside, which cannot lean.
-        let here = Rect::from_center_size(center, frame.size() * body.scale());
+        let here = Rect::from_center_size(bent, frame.size() * body.scale());
         paint_in(painter, shape, here, zoom, has_words);
         return;
     }
@@ -101,7 +106,7 @@ fn paint_soft(
     PhotoPainter::paint_in(painter, shape, frame, &rest, &outline, 1.0);
     paint_outline(painter, &outline, colors.fill, stroke);
     if has_words {
-        paint_text(painter, shape, frame, zoom);
+        paint_text(painter, shape, words, zoom);
     }
 }
 

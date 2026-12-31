@@ -1057,7 +1057,7 @@ pub struct YuragiTexts {
     pub motion_appear: &'static str,
     /// A gesture
     pub motion_leave: &'static str,
-    /// A gesture
+    /// A gesture: what is dragged leans with its speed, all as one.
     motion_carry_template: &'static str,
     /// How a shape is carried
     pub motion_soft_body: &'static str,
@@ -2160,7 +2160,7 @@ impl YuragiTexts {
         motion_gestures_hint: "Choose what plays while you draw.",
         motion_appear: "When a shape appears",
         motion_leave: "When a shape is deleted (it plays backwards)",
-        motion_carry_template: "When a shape is carried with {keys}",
+        motion_carry_template: "When shapes are dragged, or carried with {keys}",
         motion_soft_body: "it bends",
         motion_stiff: "it stays as it is",
         motion_film: "Timeline",
@@ -2976,7 +2976,7 @@ impl YuragiTexts {
         motion_gestures_hint: "Elige qué se mueve mientras dibujas.",
         motion_appear: "Al aparecer una figura",
         motion_leave: "Al borrar una figura (va al revés)",
-        motion_carry_template: "Al llevar una figura con {keys}",
+        motion_carry_template: "Al arrastrar figuras, o llevarlas con {keys}",
         motion_soft_body: "se deforma",
         motion_stiff: "se queda igual",
         motion_film: "Línea de tiempo",
@@ -3612,7 +3612,7 @@ impl YuragiTexts {
         self.motion_takes_template.replace("{line}", line).replace("{word}", word).replace("{count}", count)
     }
 
-    /// A gesture
+    /// A gesture: what is dragged leans with its speed, all as one.
     #[must_use]
     pub fn motion_carry(&self, keys: &str) -> String {
         self.motion_carry_template.replace("{keys}", keys)

@@ -1,7 +1,7 @@
 use egui::epaint::{ClippedShape, Primitive};
 use egui::{LayerId, Mesh, Order, Painter, Rect, Stroke};
 
-use super::super::super::data::models::{Shape, Trick, TrickWay};
+use super::super::super::data::models::{Shape, ShapeKind, Trick, TrickWay};
 use super::super::super::data::services::{Cells, LinePath, Outline, cut, piece};
 use super::canvas_text::paint_text;
 use super::mark_painter::MarkPainter;
@@ -32,13 +32,25 @@ impl TrickPainter<'_> {
                 if over.layer_id().order == Order::Background {
                     over.set_layer_id(LayerId::new(Order::Middle, over.layer_id().id));
                 }
-                if trick.kind.way() == TrickWay::Mark {
-                    MarkPainter::paint(&over, self.shape, self.frame, self.zoom, trick);
+                let around = self.around(trick);
+                if trick.kind.way() == TrickWay::Particles {
+                    ParticlePainter::paint(&over, self.shape, around, trick);
+                } else if trick.whole.is_some() {
+                    let common = Shape::sample(ShapeKind::Rounded, around, self.shape.swatch);
+                    MarkPainter::paint(&over, &common, around, self.zoom, trick);
                 } else {
-                    ParticlePainter::paint(&over, self.shape, self.frame, trick);
+                    MarkPainter::paint(&over, self.shape, around, self.zoom, trick);
                 }
             }
         }
+    }
+
+    /// Its frame, or the one of all that do it with it.
+    fn around(&self, trick: Trick) -> Rect {
+        trick.whole.map_or(self.frame, |whole| {
+            let center = self.frame.center() + whole.arm * self.zoom;
+            Rect::from_center_size(center, whole.size * self.zoom)
+        })
     }
 
     fn whole(&self, painter: &Painter, has_words: bool) {
@@ -96,6 +108,9 @@ impl TrickPainter<'_> {
         let bounds = meshes.iter().map(Mesh::calc_bounds).reduce(Rect::union);
         let Some(bounds) = bounds.filter(|bounds| bounds.is_finite()) else { return };
         let bounds = bounds.expand(1.0);
+        // The pieces of all go away from the same middle.
+        let bounds = if trick.whole.is_some() { self.around(trick) } else { bounds };
+        let bounds = bounds.expand(YuragiCanvas::OUTLINE * self.zoom);
         let (middle, half) = (bounds.center(), bounds.size() / 2.0);
         let theme = YuragiTheme::current(self.painter.ctx());
         let line = self.shape.swatch.colors(theme).outline;

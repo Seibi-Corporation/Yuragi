@@ -20,7 +20,7 @@ pub struct Piece {
 /// where it was.
 #[must_use]
 pub fn piece(trick: Trick, cell: Cell, half: Vec2) -> Piece {
-    let Trick { kind, done } = trick;
+    let Trick { kind, done, .. } = trick;
     let out = 1.0 - done;
     // Where it is: 0 at the left or up, 1 at the right or down.
     let along = (cell.center / half.max(Vec2::splat(1.0)) + Vec2::splat(1.0)) / 2.0;

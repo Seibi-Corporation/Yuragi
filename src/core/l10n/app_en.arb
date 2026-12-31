@@ -527,7 +527,7 @@
   "motionGesturesHint": "Choose what plays while you draw.",
   "motionAppear": "When a shape appears",
   "motionLeave": "When a shape is deleted (it plays backwards)",
-  "motionCarry": "When a shape is carried with {keys}",
+  "motionCarry": "When shapes are dragged, or carried with {keys}",
   "motionSoftBody": "it bends",
   "motionStiff": "it stays as it is",
   "motionFilm": "Timeline",
