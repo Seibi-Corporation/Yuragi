@@ -2,7 +2,7 @@
 
 | # | Batch | State |
 |---|---|---|
-| 1 | Base, themes, languages, tests, screenshots, gallery | In review |
+| 1 | Base, themes, languages, tests, screenshots, gallery | Done |
 | 2 | Canvas, shapes, connectors, undo | Next |
 | 3 | Save and open, background, full screen | |
 | 4 | Reusable widgets | |

@@ -39,3 +39,9 @@ that I can measure. "It feels alive" does not, and I can only look at frames,
 not feel the drag in a hand. I will need Isis for that part.
 
 **What I look forward to.** The first time a switch turns on a lamp.
+
+**Later the same day.** Everything passed here and crashed on GitHub: not a
+failed test, the whole test program gone. My best guess is that its software
+graphics card cannot draw several windows at once. Drawing one at a time ended
+the crash, which supports the guess but does not prove it. If it ever comes
+back, start by doubting this note.
