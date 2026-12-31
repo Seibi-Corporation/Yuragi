@@ -18,6 +18,8 @@ impl YuragiIcons {
         ],
         &[],
     );
+    /// Something that is folded, and opens downwards.
+    pub const FOLDED: YuragiIcon = icon("folded", &[&[(9.0, 6.0), (15.0, 12.0), (9.0, 18.0)]], &[]);
     pub const START: YuragiIcon = icon(
         "start",
         &[&[(18.0, 5.0), (9.0, 12.0), (18.0, 19.0), (18.0, 5.0)], &[(5.0, 5.0), (5.0, 19.0)]],

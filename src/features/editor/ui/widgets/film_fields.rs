@@ -1,8 +1,9 @@
 use egui::Ui;
 
 use super::super::super::data::models::{Animation, Film, FilmGrip, FilmPiece, Recipe};
-use super::super::state::{EditorState, LibraryState};
+use super::super::state::{CurveTarget, EditorState, LibraryState};
 use super::animation_fields::{AnimationFields, MoveChoice, move_choices};
+use super::film_values::FilmValues;
 use crate::core::l10n::YuragiTexts;
 use crate::core::theme::{YuragiSpacing, YuragiTypography};
 use crate::core::widgets::{
@@ -15,6 +16,11 @@ pub struct FilmFields;
 
 impl FilmFields {
     pub fn show(ui: &mut Ui, texts: &YuragiTexts, state: &mut EditorState, library: &LibraryState) {
+        Self::piece(ui, texts, state, library);
+        FilmValues::show(ui, texts, state);
+    }
+
+    fn piece(ui: &mut Ui, texts: &YuragiTexts, state: &mut EditorState, library: &LibraryState) {
         let Some(piece) = state.reel.selected.filter(|_| state.reel.is_open) else { return };
         let is_shown = state.selection().contains(piece.object());
         let Some((start, end)) = state.diagram().film().span(piece).filter(|_| is_shown) else {
@@ -23,6 +29,17 @@ impl FilmFields {
         YuragiText::new(texts.motion_film_piece, YuragiTypography::LABEL).show(ui);
         if matches!(piece, FilmPiece::Clip(..)) {
             movement(ui, texts, state, library);
+        }
+        if let FilmPiece::Point(..) = piece {
+            FilmValues::curve(ui, texts, state, library);
+            let mut time = start;
+            let field = YuragiNumberField::new(texts.motion_film_at, ui.available_width());
+            field.least(0.0).most(Film::LONGEST).decimals(2).show(ui, &mut time);
+            if (time - start).abs() > Film::FRAME / 2.0 {
+                state.nudge_piece(piece, FilmGrip::Whole, time - start);
+            }
+            remove(ui, texts, state, piece);
+            return;
         }
         let width = (ui.available_width() - YuragiSpacing::GAP_8) / 2.0;
         let (mut from, mut to) = (start, end);
@@ -47,13 +64,17 @@ impl FilmFields {
         if (seconds - was).abs() > Film::FRAME / 2.0 {
             state.set_film_seconds(seconds);
         }
-        ui.add_space(YuragiSpacing::GAP_4);
-        let remove = YuragiButton::new(texts.motion_film_remove, YuragiButtonVariant::Text);
-        if remove.show(ui).clicked() {
-            state.remove_piece(piece);
-        }
-        ui.add_space(YuragiSpacing::GAP_12);
+        remove(ui, texts, state, piece);
     }
+}
+
+fn remove(ui: &mut Ui, texts: &YuragiTexts, state: &mut EditorState, piece: FilmPiece) {
+    ui.add_space(YuragiSpacing::GAP_4);
+    let remove = YuragiButton::new(texts.motion_film_remove, YuragiButtonVariant::Text);
+    if remove.show(ui).clicked() {
+        state.remove_piece(piece);
+    }
+    ui.add_space(YuragiSpacing::GAP_12);
 }
 
 fn movement(ui: &mut Ui, texts: &YuragiTexts, state: &mut EditorState, library: &LibraryState) {
@@ -75,7 +96,11 @@ fn movement(ui: &mut Ui, texts: &YuragiTexts, state: &mut EditorState, library: 
     if let Some(goes_out) = group.show(ui, new.goes_out) {
         new.goes_out = goes_out;
     }
-    AnimationFields::curve(ui, texts, library.curves(), &mut new.animation.curve);
+    if AnimationFields::curve(ui, texts, library.curves(), &mut new.animation.curve)
+        && let Some(piece) = state.reel.selected
+    {
+        state.edit_curve(CurveTarget::Film(piece), new.animation.curve);
+    }
     if let Some(own) = kept {
         let id = state.keep_own(own);
         new.animation.recipe = Recipe::Own(id);

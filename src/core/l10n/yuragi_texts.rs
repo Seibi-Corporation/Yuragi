@@ -1081,6 +1081,36 @@ pub struct YuragiTexts {
     pub motion_film_remove: &'static str,
     /// A movement that goes backwards, in its piece
     motion_film_goes_out_template: &'static str,
+    /// Title of the values that an object has at a moment
+    pub motion_film_now: &'static str,
+    /// How the values of the timeline work
+    pub motion_film_now_hint: &'static str,
+    /// A value of an object in the timeline
+    pub motion_film_opacity: &'static str,
+    /// A value of an object in the timeline
+    pub motion_film_size: &'static str,
+    /// How far to the right an object is from its place
+    pub motion_film_x: &'static str,
+    /// How far down an object is from its place
+    pub motion_film_y: &'static str,
+    /// A value of an object in the timeline
+    pub motion_film_turn: &'static str,
+    /// A value of an object in the timeline
+    pub motion_film_color: &'static str,
+    /// A point of a value, for who hears the screen
+    motion_film_point_template: &'static str,
+    /// The value of a point
+    pub motion_film_value: &'static str,
+    /// The second of a point
+    pub motion_film_at: &'static str,
+    /// Shows or hides the values of an object
+    motion_film_unfold_template: &'static str,
+    /// The bar that says what part of the timeline is seen
+    pub motion_film_view: &'static str,
+    /// The handle of the start of what is seen
+    pub motion_film_view_from: &'static str,
+    /// The handle of the end of what is seen
+    pub motion_film_view_to: &'static str,
     /// Name of the theme selector
     pub settings_theme: &'static str,
     /// Follows the light or dark mode of the computer
@@ -1688,6 +1718,21 @@ impl YuragiTexts {
         motion_film_out: "goes out",
         motion_film_remove: "Take it out of the timeline",
         motion_film_goes_out_template: "out: {movement}",
+        motion_film_now: "At this moment",
+        motion_film_now_hint: "Change a value and it stays at this moment. Between two moments it goes by itself.",
+        motion_film_opacity: "Opacity (%)",
+        motion_film_size: "Size (%)",
+        motion_film_x: "To the right",
+        motion_film_y: "Down",
+        motion_film_turn: "Turn (°)",
+        motion_film_color: "Color",
+        motion_film_point_template: "{property} of {name}: {value} at {time}",
+        motion_film_value: "Value",
+        motion_film_at: "Moment",
+        motion_film_unfold_template: "Values of {name}",
+        motion_film_view: "Stretch in view",
+        motion_film_view_from: "Start of the stretch",
+        motion_film_view_to: "End of the stretch",
         settings_theme: "Theme",
         settings_theme_system: "System",
         settings_theme_light: "Light",
@@ -2262,6 +2307,21 @@ impl YuragiTexts {
         motion_film_out: "sale",
         motion_film_remove: "Quitar de la línea",
         motion_film_goes_out_template: "sale: {movement}",
+        motion_film_now: "En este momento",
+        motion_film_now_hint: "Cambia un valor y se queda en este momento. Entre dos momentos se mueve solo.",
+        motion_film_opacity: "Opacidad (%)",
+        motion_film_size: "Tamaño (%)",
+        motion_film_x: "A la derecha",
+        motion_film_y: "Hacia abajo",
+        motion_film_turn: "Giro (°)",
+        motion_film_color: "Color",
+        motion_film_point_template: "{property} de {name}: {value} en {time}",
+        motion_film_value: "Valor",
+        motion_film_at: "Momento",
+        motion_film_unfold_template: "Valores de {name}",
+        motion_film_view: "Tramo a la vista",
+        motion_film_view_from: "Inicio del tramo",
+        motion_film_view_to: "Fin del tramo",
         settings_theme: "Tema",
         settings_theme_system: "Sistema",
         settings_theme_light: "Claro",
@@ -2672,6 +2732,18 @@ impl YuragiTexts {
     #[must_use]
     pub fn motion_film_goes_out(&self, movement: &str) -> String {
         self.motion_film_goes_out_template.replace("{movement}", movement)
+    }
+
+    /// A point of a value, for who hears the screen
+    #[must_use]
+    pub fn motion_film_point(&self, property: &str, name: &str, value: &str, time: &str) -> String {
+        self.motion_film_point_template.replace("{property}", property).replace("{name}", name).replace("{value}", value).replace("{time}", time)
+    }
+
+    /// Shows or hides the values of an object
+    #[must_use]
+    pub fn motion_film_unfold(&self, name: &str) -> String {
+        self.motion_film_unfold_template.replace("{name}", name)
     }
 
     /// Name of the button of a shortcut

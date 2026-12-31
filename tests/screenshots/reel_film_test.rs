@@ -1,11 +1,11 @@
 //! The timeline: `cargo test --test yuragi_tests film_of_reel -- --ignored`.
 
 use egui::{Pos2, pos2};
-use yuragi::features::editor::{Diagram, FilmPiece, ObjectId, Recipe};
+use yuragi::features::editor::{Diagram, FilmPiece, FilmProperty, ObjectId, Recipe};
 use yuragi::features::settings::Appearance;
 
 use super::movement_film_test::Film;
-use crate::helpers::sample_film::draw_film;
+use crate::helpers::sample_film::{draw_curves, draw_film};
 
 /// Where a piece is at this part of its width.
 fn piece(film: &Film, piece: FilmPiece, along: f32) -> Pos2 {
@@ -58,4 +58,49 @@ fn film_of_reel() {
     film.wait(8);
     film.harness.state_mut().editor_mut().play_film(true);
     film.wait(160);
+}
+
+/// `cargo test --test yuragi_tests film_of_curves -- --ignored`.
+#[test]
+#[ignore = "it only makes the pictures of a video"]
+fn film_of_curves() {
+    let mut film = Film::new("curves", Appearance::Light);
+    let editor = film.harness.state_mut().editor_mut();
+    editor.replace(Diagram::default());
+    let id = draw_curves(editor);
+    film.harness.key_press_modifiers(egui::Modifiers::COMMAND, egui::Key::T);
+    film.wait(8);
+    let editor = film.harness.state_mut().editor_mut();
+    let place = egui::Rect::from_min_max(pos2(-240.0, -200.0), pos2(560.0, 60.0));
+    editor.camera.fit(place);
+    film.wait(16);
+    film.harness.state_mut().editor_mut().play_film(true);
+    film.wait(130);
+    film.harness.state_mut().editor_mut().play_film(false);
+    film.harness.state_mut().editor_mut().go_to(1.5);
+    film.wait(12);
+
+    // The top of the jump goes higher up, and comes a little later.
+    let top = FilmPiece::Point(id, FilmProperty::Y, 1);
+    let from = piece(&film, top, 0.5);
+    drag(&mut film, from, from + egui::vec2(50.0, 0.0));
+    let x = FilmPiece::Point(id, FilmProperty::X, 1);
+    let from = piece(&film, x, 0.5);
+    drag(&mut film, from, from + egui::vec2(50.0, 0.0));
+    // A closer look with the bar of below, that goes along.
+    let handle = egui::Id::unique("yuragi_film_view").with("to");
+    let from = film.harness.ctx.read_response(handle).unwrap().rect.center();
+    drag(&mut film, from, from - egui::vec2(560.0, 0.0));
+    let whole = egui::Id::unique("yuragi_film_view");
+    let from = film.harness.ctx.read_response(whole).unwrap().rect.center();
+    drag(&mut film, from, from + egui::vec2(260.0, 0.0));
+    drag(&mut film, from + egui::vec2(260.0, 0.0), from - egui::vec2(60.0, 0.0));
+    film.harness.state_mut().editor_mut().set_film_view([0.0, 5.0]);
+    let editor = film.harness.state_mut().editor_mut();
+    editor.select([]);
+    editor.reel.selected = None;
+    editor.go_to(0.0);
+    film.wait(10);
+    film.harness.state_mut().editor_mut().play_film(true);
+    film.wait(155);
 }

@@ -1,5 +1,5 @@
 use super::super::super::data::models::{
-    Animation, BlockKind, Effect, ObjectId, OwnAnimation, Recipe, Step,
+    Animation, BlockKind, Effect, FilmPiece, ObjectId, OwnAnimation, Recipe, Step,
 };
 use super::super::super::data::services::{MotionProblem, MotionText, copy_of};
 use super::{Change, CurveTarget, EditorState};
@@ -211,6 +211,10 @@ impl EditorState {
     fn animation_of(&self, target: CurveTarget) -> Option<Animation> {
         match target {
             CurveTarget::Entrance(id) => self.diagram.shape(id)?.entrance,
+            CurveTarget::Film(FilmPiece::Clip(object, id)) => {
+                self.diagram.film().track(object)?.clip(id).map(|clip| clip.animation)
+            }
+            CurveTarget::Film(_) => None,
             CurveTarget::Block(id) => {
                 self.diagram.block(id).and_then(|block| block.kind.animation()).copied()
             }
@@ -243,7 +247,16 @@ impl EditorState {
         let seconds = seconds.or(was.map(|was| was.seconds)).unwrap_or(YuragiMotion::NORMAL);
         // The curves are in its steps.
         let curve = YuragiCurve::LINEAR;
+        if let CurveTarget::Film(piece) = target {
+            let recipe = Recipe::Own(self.keep_own(animation));
+            self.select_piece(Some(piece));
+            self.change_clip(|clip| {
+                clip.animation = Animation { curve, ..Animation::new(recipe, seconds) };
+            });
+            return;
+        }
         let (change, id): (Change, ObjectId) = match target {
+            CurveTarget::Film(_) => return,
             CurveTarget::Entrance(id) => (Change::Entrance(id), id),
             CurveTarget::Block(id) => (Change::Block(id), id),
         };
@@ -251,6 +264,7 @@ impl EditorState {
             let recipe = Recipe::Own(diagram.keep_animation(animation));
             let used = Animation { curve, ..Animation::new(recipe, seconds) };
             match target {
+                CurveTarget::Film(_) => {}
                 CurveTarget::Entrance(_) => {
                     if let Some(shape) = diagram.shape_mut(id) {
                         shape.entrance = Some(used);

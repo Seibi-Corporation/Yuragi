@@ -44,7 +44,19 @@ fn paint(ui: &Ui, shape: &Shape, state: &EditorState) {
     // The answer of this frame may have moved it, or taken it away.
     let Some(shape) = state.diagram().shape(shape.id) else { return };
     let has_words = state.draft().is_none_or(|draft| draft.id != shape.id);
-    paint_moving(ui.painter(), shape, &state.camera, &state.stage, has_words);
+    let Some(tint) = state.stage.tint(shape.id) else {
+        paint_moving(ui.painter(), shape, &state.camera, &state.stage, has_words);
+        return;
+    };
+    // The second color comes over the first one, little by little.
+    let from = Shape { swatch: tint.from, ..shape.clone() };
+    paint_moving(ui.painter(), &from, &state.camera, &state.stage, has_words);
+    if tint.done > 0.0 && tint.to != tint.from {
+        let mut painter = ui.painter().clone();
+        painter.multiply_opacity(tint.done);
+        let to = Shape { swatch: tint.to, ..shape.clone() };
+        paint_moving(&painter, &to, &state.camera, &state.stage, has_words);
+    }
 }
 
 fn answer(ui: &Ui, response: &Response, shape: &Shape, state: &mut EditorState) {

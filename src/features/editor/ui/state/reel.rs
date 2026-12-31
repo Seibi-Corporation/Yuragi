@@ -1,7 +1,7 @@
 //! The timeline while a person works on it: what moment is seen, and what is
 //! being taken from one place to another.
 
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
 
 use egui::Context;
 
@@ -20,8 +20,12 @@ pub struct Reel {
     pub is_playing: bool,
     pub repeats: bool,
     pub selected: Option<FilmPiece>,
+    /// The objects whose values are in view, one under another.
+    pub unfolded: BTreeSet<ObjectId>,
+    /// The stretch that is seen, or nothing when it is all.
+    pub(super) view: Option<[f32; 2]>,
     /// The piece that is taken, by where, and how all was before.
-    carried: Option<(FilmPiece, FilmGrip, Film)>,
+    pub(super) carried: Option<(FilmPiece, FilmGrip, Film)>,
 }
 
 impl EditorState {
@@ -50,6 +54,7 @@ impl EditorState {
     pub(super) fn go_on_film(&mut self, ctx: &Context) {
         if !self.reel.is_open || self.player.is_some() {
             self.stage.film = None;
+            self.stage.tints.clear();
             return;
         }
         let film = self.diagram.film();
@@ -65,7 +70,15 @@ impl EditorState {
             ctx.request_repaint();
         }
         self.reel.time = self.reel.time.min(film.seconds);
-        self.stage.film = Some(self.poses_at(self.reel.time, !self.reel.is_playing));
+        let time = self.reel.time;
+        if self.reel.is_playing {
+            self.follow_time();
+        }
+        let film = self.diagram.film();
+        let objects = film.tracks.iter().map(|track| track.object);
+        self.stage.tints =
+            objects.filter_map(|object| Some((object, film.tint(object, time)?))).collect();
+        self.stage.film = Some(self.poses_at(time, !self.reel.is_playing));
     }
 
     /// How each object of the timeline is at a moment. While a person works on
@@ -76,13 +89,18 @@ impl EditorState {
         let least = if has_ghosts { YuragiMotion::FILM_GHOST } else { 0.0 };
         let objects = film.tracks.iter().map(|track| track.object);
         let poses = objects.filter_map(|object| {
-            let pose = film.pose(object, time, self.diagram.animations())?;
+            let size = self.diagram.shape(object)?.frame.size();
+            let pose = film.pose(object, time, size, self.diagram.animations())?;
             Some((object, Pose { opacity: pose.opacity.max(least), ..pose }))
         });
         poses.collect()
     }
 
-    fn edit_film<R>(&mut self, change: Option<Change>, edit: impl FnOnce(&mut Film) -> R) -> R {
+    pub(super) fn edit_film<R>(
+        &mut self,
+        change: Option<Change>,
+        edit: impl FnOnce(&mut Film) -> R,
+    ) -> R {
         self.change(change, |diagram| {
             let mut film = diagram.film().clone();
             let result = edit(&mut film);

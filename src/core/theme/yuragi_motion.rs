@@ -25,6 +25,14 @@ impl YuragiMotion {
     pub const FILM_SECONDS: f32 = 5.0;
     pub const FILM_LONGEST: f32 = 3600.0;
     pub const FILM_FRAMES: f32 = 30.0;
+    /// What the values of the timeline are read as, and how far they go.
+    pub const HUNDRED: f32 = 100.0;
+    pub const FILM_FARTHEST: f32 = 10_000.0;
+    pub const FILM_MOST_TURN: f32 = 3600.0;
+    /// The shortest stretch of a timeline that fills the panel, and how much a
+    /// turn of the wheel looks closer.
+    pub const FILM_LEAST_VIEW: f32 = 0.5;
+    pub const FILM_ZOOM: f32 = 0.01;
     /// How many pictures the arrows jump with Shift.
     pub const FILM_STRIDE: f32 = 10.0;
     /// How long a movement is when it is added.

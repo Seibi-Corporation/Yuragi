@@ -1,6 +1,6 @@
 //! Taking the pieces of a timeline from one place to another.
 
-use super::{Animation, Film, ObjectId};
+use super::{Animation, Film, FilmProperty, ObjectId};
 
 /// Something of a timeline that can be taken.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
@@ -8,13 +8,15 @@ pub enum FilmPiece {
     /// The bar that says when an object is seen.
     Bar(ObjectId),
     Clip(ObjectId, u32),
+    /// The value of a property at a moment.
+    Point(ObjectId, FilmProperty, u32),
 }
 
 impl FilmPiece {
     #[must_use]
     pub const fn object(self) -> ObjectId {
         match self {
-            Self::Bar(object) | Self::Clip(object, _) => object,
+            Self::Bar(object) | Self::Clip(object, _) | Self::Point(object, ..) => object,
         }
     }
 }
@@ -35,17 +37,24 @@ impl Film {
         match piece {
             FilmPiece::Bar(_) => Some((track.start, track.end)),
             FilmPiece::Clip(_, id) => track.clip(id).map(|clip| (clip.start, clip.end())),
+            FilmPiece::Point(_, property, id) => {
+                track.line(property)?.point(id).map(|point| (point.time, point.time))
+            }
         }
     }
 
     /// Takes a piece this many seconds away, as far as it can go. What goes
     /// past the end makes the timeline longer.
     pub fn carry(&mut self, piece: FilmPiece, grip: FilmGrip, by: f32) {
+        if let FilmPiece::Point(object, property, id) = piece {
+            self.carry_point((object, property, id), by);
+            return;
+        }
         let Some((start, end)) = self.span(piece) else { return };
         let (long, before) = (end - start, start);
         let (least, most) = match piece {
             FilmPiece::Bar(_) => (Self::FRAME, Self::LONGEST),
-            FilmPiece::Clip(..) => (Animation::SHORTEST, Animation::LONGEST),
+            FilmPiece::Clip(..) | FilmPiece::Point(..) => (Animation::SHORTEST, Animation::LONGEST),
         };
         let (start, end) = match grip {
             FilmGrip::Whole => {
@@ -70,8 +79,12 @@ impl Film {
                     for clip in &mut track.clips {
                         clip.start = Self::on_frame((clip.start + start - was).max(0.0));
                     }
+                    for point in track.lines.iter_mut().flat_map(|line| &mut line.points) {
+                        point.time = Self::on_frame((point.time + start - was).max(0.0));
+                    }
                 }
             }
+            FilmPiece::Point(..) => {}
             FilmPiece::Clip(_, id) => {
                 // The one that brings the object in goes with the start of its
                 // bar, or the object would be seen before it comes.
@@ -92,6 +105,22 @@ impl Film {
         self.seconds = self.seconds.max(end);
     }
 
+    /// Between the points at its sides: two at once would be a jump.
+    fn carry_point(&mut self, (object, property, id): (ObjectId, FilmProperty, u32), by: f32) {
+        let most = self.seconds;
+        let Some(line) = self.track_mut(object).and_then(|track| track.line_mut(property)) else {
+            return;
+        };
+        let Some(index) = line.points.iter().position(|point| point.id == id) else { return };
+        let before = index.checked_sub(1).map(|index| line.points[index].time + Self::FRAME);
+        let after = line.points.get(index + 1).map(|point| point.time - Self::FRAME);
+        let (least, most) = (before.unwrap_or(0.0), after.unwrap_or(most));
+        if least <= most {
+            let time = Self::on_frame(line.points[index].time + by);
+            line.points[index].time = time.clamp(least, most);
+        }
+    }
+
     /// The same distance, or a little more or less to end right beside
     /// something else. `near` is how far that can be.
     #[must_use]
@@ -101,6 +130,12 @@ impl Film {
         for track in &self.tracks {
             // The ones that go with it are no place to stop.
             let goes_along = piece == FilmPiece::Bar(track.object);
+            let lines = track.lines.iter().filter(|_| !goes_along);
+            places.extend(lines.flat_map(|line| {
+                let is_other = move |id| piece != FilmPiece::Point(track.object, line.property, id);
+                let others = line.points.iter().filter(move |point| is_other(point.id));
+                others.map(|point| point.time)
+            }));
             if !goes_along {
                 places.extend([track.start, track.end]);
                 let others = track.clips.iter();
@@ -125,6 +160,15 @@ impl Film {
             FilmPiece::Clip(object, id) => {
                 if let Some(track) = self.track_mut(object) {
                     track.clips.retain(|clip| clip.id != id);
+                }
+            }
+            // Without points, the property is as always.
+            FilmPiece::Point(object, property, id) => {
+                if let Some(track) = self.track_mut(object) {
+                    if let Some(line) = track.line_mut(property) {
+                        line.points.retain(|point| point.id != id);
+                    }
+                    track.lines.retain(|line| !line.points.is_empty());
                 }
             }
         }

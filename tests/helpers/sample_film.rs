@@ -1,6 +1,8 @@
 use egui::pos2;
 use yuragi::core::theme::YuragiSwatch;
-use yuragi::features::editor::{EditorState, FilmGrip, FilmPiece, ObjectId, Recipe, ShapeKind};
+use yuragi::features::editor::{
+    EditorState, FilmGrip, FilmPiece, FilmProperty, ObjectId, Recipe, ShapeKind,
+};
 
 use super::{AppHarness, Scene};
 
@@ -45,7 +47,49 @@ pub fn draw_film(state: &mut EditorState) -> [ObjectId; 3] {
     ids
 }
 
+/// A ball that jumps to the other side while it turns and changes of color.
+pub fn draw_curves(state: &mut EditorState) -> ObjectId {
+    let id = state.add_shape(ShapeKind::Rounded, pos2(0.0, 0.0));
+    state.set_swatch(YuragiSwatch::Blue);
+    state.start_text(id, Some("Salto".to_owned()));
+    state.finish_text(0.0);
+    let color = |swatch: YuragiSwatch| {
+        let place = YuragiSwatch::ALL.iter().position(|one| *one == swatch).unwrap();
+        f32::from(u8::try_from(place).unwrap())
+    };
+    let (blue, amber) = (color(YuragiSwatch::Blue), color(YuragiSwatch::Amber));
+    let lines = [
+        (FilmProperty::Opacity, [(0.0, 0.0), (0.6, 100.0), (5.0, 100.0)]),
+        (FilmProperty::X, [(0.5, 0.0), (1.5, 160.0), (2.5, 320.0)]),
+        (FilmProperty::Y, [(0.5, 0.0), (1.5, -160.0), (2.5, 0.0)]),
+        (FilmProperty::Turn, [(0.5, 0.0), (2.5, 360.0), (4.0, 360.0)]),
+        (FilmProperty::Color, [(0.5, blue), (2.5, amber), (4.0, blue)]),
+    ];
+    for (property, points) in lines {
+        for (time, value) in points {
+            state.set_film_value(id, property, time, value);
+        }
+    }
+    state.close_step();
+    state.go_to(0.0);
+    id
+}
+
 impl Scene {
+    /// The values of an object along the time, and one of them selected.
+    pub fn open_film_curves(self) -> AppHarness {
+        let mut harness = self.open_editor();
+        let editor = harness.state_mut().editor_mut();
+        let id = draw_curves(editor);
+        editor.toggle_film();
+        editor.go_to(1.5);
+        editor.select_piece(Some(FilmPiece::Point(id, FilmProperty::Y, 1)));
+        harness.run();
+        harness.state_mut().editor_mut().fit_all();
+        harness.run();
+        harness
+    }
+
     /// The timeline open with everything in its place, and a movement selected.
     pub fn open_film(self) -> AppHarness {
         let mut harness = self.open_editor();

@@ -240,9 +240,15 @@ fn a_circuit_that_is_selected_shows_its_ring() {
 
 #[test]
 fn every_piece_of_the_timeline_shows_its_ring() {
-    // The timeline has 5 of its own, 3 bars and 7 movements. The fields of the
-    // one that is selected are 9.
-    walk(Scene::open_film, 88);
+    // The timeline has 8 of its own, 3 bars and 7 movements. The fields of the
+    // one that is selected are 9, and the ones of this moment 6.
+    walk(Scene::open_film, 97);
+}
+
+#[test]
+fn every_point_of_a_curve_shows_its_ring() {
+    // The timeline has 8 of its own, a bar, what unfolds it and 15 points.
+    walk(Scene::open_film_curves, 95);
 }
 
 #[test]

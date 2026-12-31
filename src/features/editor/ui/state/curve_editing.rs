@@ -1,4 +1,4 @@
-use super::super::super::data::models::{BlockKind, Effect, ObjectId};
+use super::super::super::data::models::{BlockKind, Effect, FilmPiece, ObjectId};
 use super::EditorState;
 use crate::core::motion::YuragiCurve;
 
@@ -7,6 +7,8 @@ use crate::core::motion::YuragiCurve;
 pub enum CurveTarget {
     Entrance(ObjectId),
     Block(ObjectId),
+    /// A movement or a point of the timeline.
+    Film(FilmPiece),
 }
 
 /// A curve on the table of its editor. Nothing changes until it is used.
@@ -47,6 +49,13 @@ impl EditorState {
                     entrance.curve = curve;
                     self.set_entrance(id, Some(entrance));
                 }
+            }
+            CurveTarget::Film(piece @ FilmPiece::Point(..)) => {
+                self.change_point(piece, |point| point.curve = curve);
+            }
+            CurveTarget::Film(piece) => {
+                self.reel.selected = Some(piece);
+                self.change_clip(|clip| clip.animation.curve = curve);
             }
             CurveTarget::Block(id) => {
                 let Some(mut kind) = self.diagram.block(id).map(|block| block.kind.clone()) else {

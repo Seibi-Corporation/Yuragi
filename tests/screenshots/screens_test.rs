@@ -272,6 +272,11 @@ fn editor_film() {
 }
 
 #[test]
+fn film_curves_shows() {
+    every_scene("editor_film_curves", Scene::open_film_curves);
+}
+
+#[test]
 fn editor_empty_film() {
     every_scene("editor_empty_film", Scene::open_empty_film);
 }

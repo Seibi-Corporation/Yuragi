@@ -113,12 +113,19 @@ fn is_scrolled_away(harness: &AppHarness, rect: Rect) -> bool {
     let film = harness.state().editor().diagram().film();
     let pieces = film.tracks.iter().flat_map(|track| {
         let clips = track.clips.iter().map(|clip| FilmPiece::Clip(track.object, clip.id));
-        clips.chain([FilmPiece::Bar(track.object)])
+        let points = track.lines.iter().flat_map(|line| {
+            let piece = |id| FilmPiece::Point(track.object, line.property, id);
+            line.points.iter().map(move |point| piece(point.id))
+        });
+        clips.chain(points).chain([FilmPiece::Bar(track.object)])
     });
     let ids = pieces.map(|piece| egui::Id::unique(("yuragi_film", piece)));
     let mut responses = ids.filter_map(|id| harness.ctx.read_response(id));
     responses.any(|one| {
-        let is_it = one.rect.center().distance(rect.center()) < 1.0;
+        let is_it = one.rect.center().distance(rect.center()) < 1.0
+            // What shows its values, at its left.
+            || (one.rect.center().y - rect.center().y).abs() < 1.0
+                && rect.right() < one.rect.left();
         is_it && one.interact_rect.height() < one.rect.height()
     })
 }

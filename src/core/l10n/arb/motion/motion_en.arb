@@ -474,5 +474,84 @@
         "type": "String"
       }
     }
+  },
+  "motionFilmNow": "At this moment",
+  "@motionFilmNow": {
+    "description": "Title of the values that an object has at a moment"
+  },
+  "motionFilmNowHint": "Change a value and it stays at this moment. Between two moments it goes by itself.",
+  "@motionFilmNowHint": {
+    "description": "How the values of the timeline work"
+  },
+  "motionFilmOpacity": "Opacity (%)",
+  "@motionFilmOpacity": {
+    "description": "A value of an object in the timeline"
+  },
+  "motionFilmSize": "Size (%)",
+  "@motionFilmSize": {
+    "description": "A value of an object in the timeline"
+  },
+  "motionFilmX": "To the right",
+  "@motionFilmX": {
+    "description": "How far to the right an object is from its place"
+  },
+  "motionFilmY": "Down",
+  "@motionFilmY": {
+    "description": "How far down an object is from its place"
+  },
+  "motionFilmTurn": "Turn (°)",
+  "@motionFilmTurn": {
+    "description": "A value of an object in the timeline"
+  },
+  "motionFilmColor": "Color",
+  "@motionFilmColor": {
+    "description": "A value of an object in the timeline"
+  },
+  "motionFilmPoint": "{property} of {name}: {value} at {time}",
+  "@motionFilmPoint": {
+    "description": "A point of a value, for who hears the screen",
+    "placeholders": {
+      "property": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      },
+      "value": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "motionFilmValue": "Value",
+  "@motionFilmValue": {
+    "description": "The value of a point"
+  },
+  "motionFilmAt": "Moment",
+  "@motionFilmAt": {
+    "description": "The second of a point"
+  },
+  "motionFilmUnfold": "Values of {name}",
+  "@motionFilmUnfold": {
+    "description": "Shows or hides the values of an object",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "motionFilmView": "Stretch in view",
+  "@motionFilmView": {
+    "description": "The bar that says what part of the timeline is seen"
+  },
+  "motionFilmViewFrom": "Start of the stretch",
+  "@motionFilmViewFrom": {
+    "description": "The handle of the start of what is seen"
+  },
+  "motionFilmViewTo": "End of the stretch",
+  "@motionFilmViewTo": {
+    "description": "The handle of the end of what is seen"
   }
 }

@@ -3,7 +3,9 @@ use std::sync::Arc;
 
 use egui::{Context, Rect, vec2};
 
-use super::super::super::data::models::{Animation, Diagram, ObjectId, OwnAnimation, Pose, Shape};
+use super::super::super::data::models::{
+    Animation, Diagram, ObjectId, OwnAnimation, Pose, Shape, Tint,
+};
 use super::super::super::data::services::Cue;
 use super::act::{Act, Travel};
 use super::carrying::Carried;
@@ -47,6 +49,8 @@ pub struct Stage {
     pub(super) carried: Option<Carried>,
     /// How the timeline says that each object is at the moment that is seen.
     pub(super) film: Option<BTreeMap<ObjectId, Pose>>,
+    /// The colors that it changes.
+    pub(super) tints: BTreeMap<ObjectId, Tint>,
 }
 
 impl Stage {

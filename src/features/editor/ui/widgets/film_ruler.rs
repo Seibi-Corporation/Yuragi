@@ -14,8 +14,10 @@ use crate::core::widgets::YuragiFocusRing;
 /// Where each moment of the timeline is in the panel.
 #[derive(Debug, Clone, Copy)]
 pub struct FilmRuler {
-    /// The room of the times, from the first moment to the last one.
+    /// The room of the stretch that is seen.
     pub area: Rect,
+    /// Where it starts, and how long it is.
+    pub start: f32,
     pub seconds: f32,
 }
 
@@ -24,11 +26,11 @@ const STEPS: [u16; 9] = [1, 2, 5, 10, 30, 60, 120, 300, 600];
 
 impl FilmRuler {
     pub fn x(&self, time: f32) -> f32 {
-        egui::lerp(self.area.x_range(), time / self.seconds)
+        egui::lerp(self.area.x_range(), (time - self.start) / self.seconds)
     }
 
     pub fn time(&self, x: f32) -> f32 {
-        (x - self.area.left()) / self.scale()
+        self.start + (x - self.area.left()) / self.scale()
     }
 
     /// How wide a second is.
@@ -43,9 +45,9 @@ impl FilmRuler {
         let step = STEPS.into_iter().map(f32::from);
         let step = step.into_iter().find(|step| step * self.scale() >= YuragiSizes::FILM_TICK);
         let step = step.unwrap_or(self.seconds);
-        let mut time = 0.0;
-        let mut index = 0_u16;
-        while time <= self.seconds {
+        let mut index = (self.start / step).ceil() as u16;
+        while f32::from(index) * step <= self.start + self.seconds {
+            let time = f32::from(index) * step;
             let x = self.x(time);
             let line = Stroke::new(YuragiBorders::THIN, colors.divider);
             painter.vline(x, self.area.center().y..=self.area.bottom(), line);
@@ -55,7 +57,6 @@ impl FilmRuler {
                 painter.text(place, Align2::LEFT_CENTER, time.to_string(), font, colors.muted);
             }
             index += 1;
-            time = f32::from(index) * step;
         }
         let id = Id::unique("yuragi_film_moment");
         let response = ui.interact(self.area, id, Sense::click_and_drag());
@@ -63,6 +64,8 @@ impl FilmRuler {
             && response.is_pointer_button_down_on()
         {
             state.go_to(self.time(place.x));
+        } else if response.has_focus() {
+            state.reveal_moment(state.reel.time);
         }
         if response.hovered() {
             ui.set_cursor_icon(CursorIcon::ResizeHorizontal);
@@ -82,22 +85,46 @@ impl FilmRuler {
                 state.go_to(0.0);
             }
             if end {
-                state.go_to(self.seconds);
+                state.go_to(Film::LONGEST);
             }
         }
         YuragiFocusRing::show(ui, &response, YuragiRadius::CONTROL);
+    }
+
+    /// Paints only in the stretch: a piece that goes on is cut there.
+    pub fn painter(&self, ui: &Ui) -> egui::Painter {
+        let seen = self.area.expand(1.0).x_range();
+        let clip = Rect::from_x_y_ranges(seen, ui.clip_rect().y_range());
+        ui.painter().with_clip_rect(clip.intersect(ui.clip_rect()))
     }
 
     /// The line of the moment, over everything.
     pub fn moment(&self, ui: &Ui, time: f32, bottom: f32) {
         let color = YuragiColors::of(ui.ctx()).selection;
         let x = self.x(time);
+        // Out of the stretch that is seen.
+        if !self.area.expand(1.0).x_range().contains(x) {
+            return;
+        }
         let knob = Rect::from_center_size(
             pos2(x, self.area.bottom() - YuragiSizes::FILM_EDGE),
             vec2(YuragiSizes::FILM_EDGE, YuragiSizes::FILM_EDGE * 2.0),
         );
         let line = Stroke::new(YuragiCanvas::CONNECTOR, color);
-        ui.painter().vline(x, knob.bottom()..=bottom, line);
+        // It opens for the ring of a point, or it would cross it.
+        let focused = ui.memory(egui::Memory::focused);
+        let ring = focused
+            .and_then(|id| ui.ctx().read_response(id))
+            .map(|one| one.rect.expand(YuragiBorders::FOCUS_BAND));
+        let ring = ring.filter(|ring| {
+            let is_point = ring.width() < YuragiSizes::FILM_ROW;
+            is_point && ring.x_range().contains(x) && ring.top() > self.area.bottom()
+        });
+        let end = ring.map_or(bottom, |ring| ring.top().min(bottom));
+        ui.painter().vline(x, knob.bottom()..=end, line);
+        if let Some(ring) = ring.filter(|ring| ring.bottom() < bottom) {
+            ui.painter().vline(x, ring.bottom()..=bottom, line);
+        }
         ui.painter().rect_filled(knob, YuragiSizes::FILM_EDGE / 2.0, color);
     }
 }

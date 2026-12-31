@@ -1,8 +1,9 @@
 use std::collections::{BTreeMap, HashMap, HashSet};
 
+use egui::Vec2;
 use serde::{Deserialize, Serialize};
 
-use super::{Animation, ObjectId, OwnAnimation, OwnId, Pose};
+use super::{Animation, FilmLine, ObjectId, OwnAnimation, OwnId, Pose};
 use crate::core::theme::YuragiMotion;
 
 /// A movement in its place of the timeline.
@@ -49,6 +50,8 @@ pub struct Track {
     pub end: f32,
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub clips: Vec<Clip>,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub lines: Vec<FilmLine>,
 }
 
 impl Track {
@@ -97,12 +100,13 @@ impl Film {
     }
 
     /// How an object is at a moment. `None` when the timeline says nothing of
-    /// it. All its movements go together.
+    /// it. All its movements go together. `size` is the one of the object.
     #[must_use]
     pub fn pose(
         &self,
         object: ObjectId,
         time: f32,
+        size: Vec2,
         own: &BTreeMap<OwnId, OwnAnimation>,
     ) -> Option<Pose> {
         let track = self.track(object)?;
@@ -110,7 +114,7 @@ impl Film {
             return Some(Pose { opacity: 0.0, ..Pose::STILL });
         }
         let poses = track.clips.iter().map(|clip| clip.pose(time, own));
-        Some(poses.fold(Pose::STILL, Pose::with))
+        Some(poses.fold(track.lines_pose(time, size), Pose::with))
     }
 
     /// Gives a track to an object that has none.
@@ -119,7 +123,8 @@ impl Film {
             // At the very end there is no room for anything.
             let start = if start > self.seconds - Self::FRAME { 0.0 } else { start };
             let start = Self::on_frame(start);
-            self.tracks.push(Track { object, start, end: self.seconds, clips: Vec::new() });
+            let end = self.seconds;
+            self.tracks.push(Track { object, start, end, clips: vec![], lines: vec![] });
         }
     }
 
@@ -188,6 +193,8 @@ impl Film {
                     && track.start < track.end
                     && track.end <= Self::LONGEST
                     && track.clips.len() <= Self::MOST_CLIPS
+                    && track.lines.windows(2).all(|pair| pair[0].property < pair[1].property)
+                    && track.lines.iter().all(FilmLine::is_right)
                     && track.clips.iter().all(|clip| {
                         ids.insert(clip.id)
                             && (0.0..=Self::LONGEST).contains(&clip.start)

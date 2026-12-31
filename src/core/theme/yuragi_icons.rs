@@ -266,6 +266,7 @@ impl YuragiIcons {
         Self::FULL_SCREEN,
         Self::SETTINGS,
         Self::EXPAND,
+        Self::FOLDED,
         Self::STOP,
         Self::THEME,
         Self::LANGUAGE,

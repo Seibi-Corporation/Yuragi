@@ -6,10 +6,10 @@ mod ui;
 pub use data::models::{
     Animation, Background, Block, BlockKind, Check, Chip, ChipKind, Clip, Condition, Connector,
     Contour, DevicePlaces, Diagram, Drawing, Effect, End, Event, Expression, Film, FilmGrip,
-    FilmPiece, Flow, Formula, FormulaTarget, GestureKind, GestureMove, Gestures, Knot, Library,
-    Looks, ObjectId, OwnAnimation, OwnId, Paint, Pattern, Picture, Pin, PinId, Pose, Reading,
-    Recipe, Rule, SavedCurve, Script, Shape, ShapeKind, ShiftWay, Side, Signal, Slot, StateTag,
-    Step, Track, WaveForm, Widget, WorkDraft,
+    FilmLine, FilmPiece, FilmPoint, FilmProperty, Flow, Formula, FormulaTarget, GestureKind,
+    GestureMove, Gestures, Knot, Library, Looks, ObjectId, OwnAnimation, OwnId, Paint, Pattern,
+    Picture, Pin, PinId, Pose, Reading, Recipe, Rule, SavedCurve, Script, Shape, ShapeKind,
+    ShiftWay, Side, Signal, Slot, StateTag, Step, Track, WaveForm, Widget, WorkDraft,
 };
 pub use data::repositories::{
     DiagramRepository, FileDiagramRepository, FileWidgetRepository, WidgetRepository,

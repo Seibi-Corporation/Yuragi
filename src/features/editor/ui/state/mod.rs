@@ -21,6 +21,7 @@ mod pictures;
 mod pins;
 mod points;
 mod reel;
+mod reel_values;
 mod scripts;
 mod selection;
 mod stage;

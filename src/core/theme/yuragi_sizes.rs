@@ -76,6 +76,11 @@ impl YuragiSizes {
     pub const FILM_EDGE: f32 = 8.0;
     /// How much of a small one its edge is.
     pub const FILM_EDGE_MOST: f32 = 0.25;
+    /// The row of a value, with room for its curve.
+    pub const FILM_LINE: f32 = 60.0;
+    /// The bar that says what stretch is seen, and its handles.
+    pub const FILM_ZOOM: f32 = 24.0;
+    pub const FILM_HANDLE: f32 = 12.0;
     /// The least room between two numbers.
     pub const FILM_TICK: f32 = 56.0;
     /// The rows of a diagram of times, their names, and how much of the window

@@ -4,8 +4,11 @@ use super::super::state::{EditorState, LibraryState};
 use super::animation_fields::{MoveChoice, move_choices};
 use super::film_ruler::FilmRuler;
 use super::film_tracks::FilmTracks;
+use super::film_zoom::FilmZoom;
 use crate::core::l10n::YuragiTexts;
-use crate::core::theme::{YuragiColors, YuragiIcons, YuragiSizes, YuragiSpacing, YuragiTypography};
+use crate::core::theme::{
+    YuragiColors, YuragiIcons, YuragiMotion, YuragiSizes, YuragiSpacing, YuragiTypography,
+};
 use crate::core::widgets::{
     YuragiButton, YuragiButtonVariant, YuragiChoice, YuragiIconButton, YuragiSelect, YuragiText,
 };
@@ -17,14 +20,19 @@ impl FilmPanel {
     /// As tall as its tracks, up to a part of the window.
     #[must_use]
     pub fn height(state: &EditorState, window: f32) -> f32 {
-        let rows = state.diagram().film().tracks.len().max(1);
-        let rows = f32::from(u16::try_from(rows).unwrap_or(u16::MAX));
-        let all = YuragiSizes::CONTROL
+        let film = state.diagram().film();
+        let unfolded = film.tracks.iter().filter(|one| state.reel.unfolded.contains(&one.object));
+        let lines: usize = unfolded.map(|track| track.lines.len()).sum();
+        let count = |rows: usize| f32::from(u16::try_from(rows).unwrap_or(u16::MAX));
+        let rows = count(film.tracks.len().max(1)) * YuragiSizes::FILM_ROW
+            + count(lines) * YuragiSizes::FILM_LINE;
+        let least = YuragiSizes::CONTROL
             + YuragiSizes::FILM_RULER
-            + rows * YuragiSizes::FILM_ROW
             + YuragiSpacing::GAP_16 * 2.0
-            + YuragiSpacing::GAP_12;
-        all.min(window * YuragiSizes::FILM_MOST)
+            + YuragiSpacing::GAP_12
+            + YuragiSizes::FILM_ZOOM
+            + YuragiSpacing::GAP_8;
+        (least + rows).min(window * YuragiSizes::FILM_MOST)
     }
 
     pub fn show(ui: &mut Ui, texts: &YuragiTexts, state: &mut EditorState, library: &LibraryState) {
@@ -41,19 +49,56 @@ impl FilmPanel {
         // Room at both ends for the pieces and for the knob of the moment.
         let left = row.left() + YuragiSizes::FILM_NAMES + YuragiSizes::FILM_EDGE;
         let right = row.right() - YuragiSpacing::GAP_16;
+        let [start, end] = state.film_view();
         let ruler = FilmRuler {
             area: Rect::from_min_max(pos2(left, row.top()), pos2(right, row.bottom())),
-            seconds: state.diagram().film().seconds,
+            start,
+            seconds: end - start,
         };
+        wheel(ui, state, &ruler);
         ruler.show(ui, texts, state);
-        let bottom = ui.max_rect().bottom();
-        ScrollArea::vertical().auto_shrink(false).show(ui, |ui| {
+        let below = YuragiSizes::FILM_ZOOM + YuragiSpacing::GAP_8;
+        let bottom = ui.max_rect().bottom() - below;
+        let room = ui.available_height() - below;
+        // In a short window the bar goes after the tracks, or they would not fit.
+        let is_short = room < YuragiSizes::FILM_ROW + YuragiSpacing::GAP_16 * 2.0;
+        let (bottom, room) = if is_short { (bottom + below, room + below) } else { (bottom, room) };
+        let wide = ruler.area.x_range();
+        let scroll = ScrollArea::vertical().auto_shrink(false).min_scrolled_height(0.0);
+        scroll.max_height(room).show(ui, |ui| {
             // Room for the focus ring between the numbers and the first bar.
             ui.add_space(YuragiSpacing::GAP_4);
             FilmTracks { ruler }.show(ui, texts, state);
             ui.add_space(YuragiSpacing::GAP_8);
+            if is_short {
+                FilmZoom::show(ui, texts, state, wide);
+                ui.add_space(YuragiSpacing::GAP_8);
+            }
         });
         ruler.moment(ui, state.reel.time, bottom);
+        if !is_short {
+            ui.add_space(YuragiSpacing::GAP_4);
+            FilmZoom::show(ui, texts, state, wide);
+        }
+    }
+}
+
+/// The wheel with Ctrl looks closer where the pointer is. To the sides, or with
+/// Shift, it goes along.
+fn wheel(ui: &Ui, state: &mut EditorState, ruler: &FilmRuler) {
+    let room = Rect::from_x_y_ranges(ruler.area.x_range(), ui.max_rect().y_range());
+    if !ui.rect_contains_pointer(room) {
+        return;
+    }
+    let Some(pointer) = ui.input(|input| input.pointer.hover_pos()) else { return };
+    let (zoom, along) = ui.input(|input| (input.zoom_delta(), input.smooth_scroll_delta().x));
+    if (zoom - 1.0).abs() > YuragiMotion::FILM_ZOOM / 2.0 {
+        state.zoom_film(ruler.time(pointer.x), zoom);
+    }
+    if along.abs() > 0.0 {
+        let by = along / ruler.scale();
+        let [from, to] = state.film_view();
+        state.set_film_view([from - by, to - by]);
     }
 }
 

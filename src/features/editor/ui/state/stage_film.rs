@@ -2,7 +2,7 @@
 
 use egui::Rect;
 
-use super::super::super::data::models::{ObjectId, Pose, Shape};
+use super::super::super::data::models::{ObjectId, Pose, Shape, Tint};
 use super::Stage;
 
 impl Stage {
@@ -11,6 +11,12 @@ impl Stage {
     pub fn presence(&self, id: ObjectId) -> f32 {
         let pose = self.film.as_ref().and_then(|film| film.get(&id));
         pose.map_or(1.0, |pose| pose.opacity)
+    }
+
+    /// The color that the timeline gives to an object now.
+    #[must_use]
+    pub fn tint(&self, id: ObjectId) -> Option<Tint> {
+        self.tints.get(&id).copied()
     }
 
     /// Where a shape is seen with what the timeline does to it, so its lines go

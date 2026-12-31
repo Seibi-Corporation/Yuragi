@@ -18,8 +18,8 @@
 | 11d | Computing: truth table, diagram of times, step by step | Done |
 | 11e | Computing: a circuit as a part, electric parts, lines that keep apart | Done |
 | 12a | Studio: a timeline with tracks and movements | Done |
-| 12b | Studio: curves for each property, and looking closer | Next |
-| 12c | Studio: sound and voice, with their wave | |
+| 12b | Studio: curves for each property, and looking closer | Done |
+| 12c | Studio: sound and voice, with their wave | Next |
 | 12d | Studio: how it is arranged, live or as a video | |
 | 13 | UML, and diagrams from code | |
 | 14 | Pages, layers, exports and recording | |
