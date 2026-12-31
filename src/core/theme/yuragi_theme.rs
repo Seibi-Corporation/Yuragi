@@ -39,6 +39,8 @@ impl YuragiTheme {
             style.text_styles.insert(TextStyle::Body, YuragiTypography::BODY.font());
             style.spacing.item_spacing = egui::Vec2::splat(YuragiSpacing::GAP_8);
             style.spacing.interact_size.y = YuragiSizes::CONTROL;
+            // Shorter, so it never covers the focus ring in a small window.
+            style.spacing.scroll.fade.size = YuragiSpacing::GAP_12;
             style.animation_time = YuragiMotion::FAST;
         });
     }

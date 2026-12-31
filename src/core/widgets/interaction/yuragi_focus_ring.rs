@@ -1,5 +1,5 @@
 use egui::emath::GuiRounding as _;
-use egui::{Color32, Response, Stroke, StrokeKind, Ui};
+use egui::{Color32, Response, Stroke, StrokeKind, Ui, vec2};
 
 use crate::core::theme::{YuragiBorders, YuragiColors, YuragiSpacing};
 
@@ -40,7 +40,10 @@ impl YuragiFocusRing {
         let ring = edge.expand(YuragiBorders::FOCUS_OFFSET);
         if response.gained_focus() {
             // Past the edge of a scroll, where its content fades out.
-            ui.scroll_to_rect(response.rect.expand(YuragiSpacing::GAP_32), None);
+            // In a small one, as far from one edge as from the other.
+            let spare = (ui.clip_rect().height() - response.rect.height()) / 2.0;
+            let away = YuragiSpacing::GAP_32.min(spare.max(YuragiBorders::FOCUS_OUTSET));
+            ui.scroll_to_rect(response.rect.expand2(vec2(YuragiSpacing::GAP_32, away)), None);
         }
         let color = YuragiColors::of(ui.ctx()).focus_ring;
         ui.painter().rect_stroke(
