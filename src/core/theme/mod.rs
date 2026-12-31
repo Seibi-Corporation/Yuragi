@@ -4,6 +4,7 @@ mod yuragi_backdrop;
 mod yuragi_brand;
 mod yuragi_canvas;
 mod yuragi_colors;
+mod yuragi_drawing_icons;
 mod yuragi_drops;
 mod yuragi_icons;
 mod yuragi_motion;

@@ -1,4 +1,5 @@
 use super::super::super::data::models::{Diagram, ObjectId};
+use super::KnotId;
 
 /// How many steps can be undone.
 const STEPS: usize = 200;
@@ -11,6 +12,7 @@ pub enum Change {
     Level(ObjectId),
     Entrance(ObjectId),
     Block(ObjectId),
+    Knot(ObjectId, KnotId),
 }
 
 /// The diagrams before and after the current one.

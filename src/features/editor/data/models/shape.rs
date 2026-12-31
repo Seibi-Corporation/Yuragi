@@ -1,7 +1,7 @@
 use egui::{Rect, Vec2};
 use serde::{Deserialize, Serialize};
 
-use super::{Animation, Picture};
+use super::{Animation, Drawing, Picture};
 use crate::core::theme::{YuragiCanvas, YuragiSwatch};
 
 /// The number of an object, which never changes nor repeats in its diagram.
@@ -22,6 +22,8 @@ pub enum ShapeKind {
     Text,
     /// A photo with its own proportions.
     Picture,
+    /// Points and curves that a person pulls.
+    Drawing,
     /// These answer when the diagram is tested.
     Switch,
     Button,
@@ -80,6 +82,22 @@ impl ShapeKind {
         }
     }
 
+    /// The ones that a person can pull by their points.
+    #[must_use]
+    pub const fn has_points(self) -> bool {
+        matches!(
+            self,
+            Self::Rectangle
+                | Self::Rounded
+                | Self::Ellipse
+                | Self::Diamond
+                | Self::Parallelogram
+                | Self::Triangle
+                | Self::Cylinder
+                | Self::Drawing
+        )
+    }
+
     #[must_use]
     pub fn is_part(self) -> bool {
         Self::PARTS.contains(&self)
@@ -102,6 +120,10 @@ pub struct Shape {
     pub entrance: Option<Animation>,
     /// The photo that fills it.
     pub picture: Option<Picture>,
+    /// The points of a drawing.
+    pub drawing: Option<Drawing>,
+    /// What the person calls it, to find it among the parts.
+    pub name: String,
 }
 
 impl Shape {
@@ -118,6 +140,8 @@ impl Shape {
             level: 0.0,
             entrance: None,
             picture: None,
+            drawing: None,
+            name: String::new(),
         }
     }
 
@@ -132,6 +156,14 @@ impl Shape {
             ShapeKind::Switch | ShapeKind::Slider | ShapeKind::Lamp | ShapeKind::Meter
         );
         speaks || self.picture.is_some()
+    }
+
+    /// Takes the figure of another one, with what fills it.
+    pub fn take_figure(&mut self, other: &Self) {
+        self.kind = other.kind;
+        self.swatch = other.swatch;
+        self.picture.clone_from(&other.picture);
+        self.drawing.clone_from(&other.drawing);
     }
 
     #[must_use]

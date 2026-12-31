@@ -20,6 +20,7 @@ pub enum YuragiAction {
     Undo,
     Redo,
     Write,
+    Points,
     SelectAll,
     Duplicate,
     Delete,
@@ -35,7 +36,7 @@ pub enum YuragiAction {
 }
 
 impl YuragiAction {
-    pub const ALL: [Self; 25] = [
+    pub const ALL: [Self; 26] = [
         Self::New,
         Self::Open,
         Self::Save,
@@ -49,6 +50,7 @@ impl YuragiAction {
         Self::Undo,
         Self::Redo,
         Self::Write,
+        Self::Points,
         Self::SelectAll,
         Self::Duplicate,
         Self::Delete,
@@ -81,6 +83,7 @@ impl YuragiAction {
             Self::Undo => command(Key::Z),
             Self::Redo => command_shift(Key::Z),
             Self::Write => plain(Key::F2),
+            Self::Points => plain(Key::F4),
             Self::SelectAll => command(Key::A),
             Self::Duplicate => command(Key::D),
             Self::Delete => plain(Key::Delete),
@@ -124,6 +127,7 @@ impl YuragiAction {
             Self::Undo => texts.editor_undo,
             Self::Redo => texts.editor_redo,
             Self::Write => texts.settings_write,
+            Self::Points => texts.editor_points,
             Self::SelectAll => texts.settings_select_all,
             Self::Duplicate => texts.editor_duplicate,
             Self::Delete => texts.editor_delete,

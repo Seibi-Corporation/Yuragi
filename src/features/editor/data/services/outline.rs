@@ -1,6 +1,7 @@
 use egui::{Pos2, Rect, Vec2, pos2, vec2};
 
-use super::super::models::ShapeKind;
+use super::super::models::{Shape, ShapeKind};
+use super::DrawingMesh;
 use crate::core::theme::{YuragiCanvas, YuragiRadius};
 
 /// How many points make an outline. A multiple of 4 has the middle of every
@@ -29,6 +30,18 @@ impl Outline {
             frame.center() + round_corner(place, half, radius)
         });
         Self(points.collect())
+    }
+
+    /// The one of any shape. A drawing gives its longest line.
+    #[must_use]
+    pub fn of_shape(shape: &Shape, frame: Rect, zoom: f32) -> Self {
+        let Some(drawing) = &shape.drawing else { return Self::of(shape.kind, frame, zoom) };
+        let long =
+            |line: &[Pos2]| -> f32 { line.windows(2).map(|pair| pair[0].distance(pair[1])).sum() };
+        let lines = DrawingMesh::of(drawing).lines.iter().map(|(line, _)| line.as_slice());
+        let longest = lines.max_by(|one, two| long(one).total_cmp(&long(two))).unwrap_or_default();
+        let place = |at: Pos2| frame.min + at.to_vec2() * frame.size();
+        Self(around(longest).into_iter().map(place).collect())
     }
 
     #[must_use]
@@ -67,6 +80,36 @@ impl Outline {
     pub fn each(&self, change: impl Fn(Pos2) -> Pos2) -> Self {
         Self(self.0.iter().map(|point| change(*point)).collect())
     }
+}
+
+/// The same number of points along a closed line, from the one that is most to
+/// the right and as the clock goes, like every other figure.
+fn around(line: &[Pos2]) -> Vec<Pos2> {
+    let pairs = || line.iter().zip(line.iter().cycle().skip(1));
+    let area: f32 = pairs().map(|(a, b)| a.x * b.y - b.x * a.y).sum();
+    let first = line.iter().enumerate().max_by(|one, two| one.1.x.total_cmp(&two.1.x));
+    let first = first.map_or(0, |(index, _)| index);
+    let count = line.len();
+    let turn = |step: usize| {
+        let step = if area < 0.0 { count - step % count } else { step };
+        line[(first + step) % count]
+    };
+    if count == 0 {
+        return vec![Pos2::ZERO; usize::from(POINTS)];
+    }
+    let length: f32 = pairs().map(|(a, b)| a.distance(*b)).sum();
+    let mut points = Vec::with_capacity(usize::from(POINTS));
+    let (mut step, mut walked) = (0, 0.0);
+    for index in 0..POINTS {
+        let goal = length * f32::from(index) / f32::from(POINTS);
+        while walked + turn(step).distance(turn(step + 1)) < goal && step < count {
+            walked += turn(step).distance(turn(step + 1));
+            step += 1;
+        }
+        let stretch = turn(step).distance(turn(step + 1)).max(f32::EPSILON);
+        points.push(turn(step).lerp(turn(step + 1), ((goal - walked) / stretch).clamp(0.0, 1.0)));
+    }
+    points
 }
 
 /// A point of the square from -1 to 1: 0 is the middle of its right side.

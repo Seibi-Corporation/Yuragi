@@ -3,9 +3,9 @@
 
 use egui::{Pos2, Rect, Vec2, vec2};
 
-use super::super::super::data::models::{Diagram, ObjectId, ShapeKind};
+use super::super::super::data::models::{Contour, Diagram, ObjectId, ShapeKind};
 use super::super::super::data::services::Snapping;
-use super::EditorState;
+use super::{EditorState, KnotId, KnotPart};
 use crate::core::theme::YuragiCanvas;
 
 /// The corner or edge that is dragged: -1, 0 or 1 across and down.
@@ -65,6 +65,15 @@ pub enum Gesture {
         pointer: Pos2,
         kept: Vec<ObjectId>,
     },
+    /// A point of a drawing, or one of its handles.
+    Knot {
+        id: ObjectId,
+        which: KnotId,
+        part: KnotPart,
+        start: Pos2,
+        /// How they were when it began.
+        contours: Vec<Contour>,
+    },
     /// A shape on its way from the panel.
     New(NewObject),
 }
@@ -123,6 +132,7 @@ impl EditorState {
                 self.stretch_to(start, pointer, &frames);
             }
             Some(Gesture::Marquee { start, kept, .. }) => self.select_box(start, pointer, kept),
+            Some(Gesture::Knot { .. }) => self.drag_knot(pointer, free),
             Some(Gesture::New(_)) | None => {}
         }
     }

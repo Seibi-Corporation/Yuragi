@@ -7,15 +7,15 @@ use egui::{Rect, pos2, vec2};
 use serde::{Deserialize, Serialize};
 
 use super::super::models::{
-    Animation, Background, Connector, Diagram, ObjectId, OwnAnimation, OwnId, Picture, Rule,
-    Script, Shape, ShapeKind, WorkDraft,
+    Animation, Background, Connector, Diagram, Drawing, ObjectId, OwnAnimation, OwnId, Picture,
+    Rule, Script, Shape, ShapeKind, WorkDraft,
 };
 use super::PictureReader;
 use crate::core::errors::Failure;
 use crate::core::theme::YuragiSwatch;
 
 /// Goes up when an older app could not understand the file.
-const VERSION: u32 = 3;
+const VERSION: u32 = 4;
 
 /// A diagram as it is written in a file. It is apart from the models, so these
 /// can change and old files still open.
@@ -64,6 +64,10 @@ struct ShapeEntry {
     /// Its place in the list of photos.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     picture: Option<usize>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    drawing: Option<Drawing>,
+    #[serde(default, skip_serializing_if = "String::is_empty")]
+    name: String,
 }
 
 /// Most shapes have no level, and their files need not say so.
@@ -95,6 +99,8 @@ impl DiagramFile {
             level: shape.level,
             entrance: shape.entrance,
             picture: shape.picture.as_ref().map(&mut place),
+            drawing: shape.drawing.clone(),
+            name: shape.name.clone(),
         });
         let shapes = shapes.collect();
         Self {
@@ -164,6 +170,10 @@ impl ShapeEntry {
         if picture == Some(None) || (self.kind == ShapeKind::Picture && picture.is_none()) {
             return None;
         }
+        let is_drawing = self.kind == ShapeKind::Drawing;
+        if is_drawing != self.drawing.as_ref().is_some_and(Drawing::is_right) {
+            return None;
+        }
         let numbers = [self.x, self.y, self.width, self.height, self.level];
         let is_right = numbers.iter().all(|number| number.is_finite())
             && self.width > 0.0
@@ -181,6 +191,8 @@ impl ShapeEntry {
             level: self.level,
             entrance: self.entrance,
             picture: picture.flatten(),
+            drawing: self.drawing,
+            name: self.name,
         })
     }
 }

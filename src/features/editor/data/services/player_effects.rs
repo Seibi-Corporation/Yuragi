@@ -67,9 +67,8 @@ impl Player {
             self.hidden.remove(&id);
             self.cues.push(Cue::Morph { was: Shape { id, ..was.clone() }, seconds, curve });
             if let Some(shape) = self.diagram.shape_mut(id) {
-                shape.kind = look.kind;
                 shape.frame = look.frame.translate(by);
-                shape.swatch = look.swatch;
+                shape.take_figure(look);
                 shape.text.clone_from(&look.text);
             }
         }

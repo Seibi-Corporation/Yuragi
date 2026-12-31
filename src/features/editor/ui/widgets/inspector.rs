@@ -4,6 +4,7 @@ use super::super::super::data::models::{Shape, ShapeKind};
 use super::super::state::{EditorState, LibraryState};
 use super::animation_fields::AnimationFields;
 use super::editor_names::{figure_name, kind_name, swatch_name};
+use super::figure_fields::FigureFields;
 use crate::core::l10n::YuragiTexts;
 use crate::core::theme::{
     YuragiCanvas, YuragiColors, YuragiSpacing, YuragiSwatch, YuragiTheme, YuragiTypography,
@@ -39,6 +40,7 @@ impl Inspector {
                 frame(ui, texts, state, shape);
                 level(ui, texts, state, shape);
                 cut(ui, texts, state, shape);
+                FigureFields::points(ui, texts, state, shape);
                 ui.add_space(YuragiSpacing::GAP_12);
             }
             if state.selected_shapes().next().is_some() {
@@ -46,6 +48,7 @@ impl Inspector {
                 if state.selected_shapes().any(|shape| shape.kind != ShapeKind::Picture) {
                     swatches(ui, texts, state);
                 }
+                FigureFields::combine(ui, texts, state);
                 groups(ui, texts, state);
                 ui.add_space(YuragiSpacing::GAP_12);
                 widget(ui, texts, state, library);
@@ -158,9 +161,12 @@ fn swatches(ui: &mut Ui, texts: &YuragiTexts, state: &mut EditorState) {
         label: swatch_name(value, texts),
         colors: value.colors(theme),
     });
-    let used: Vec<_> = state.selected_shapes().map(|shape| shape.swatch).collect();
+    // The colors that an SVG brought are not one of these.
+    let own = |shape: &Shape| shape.drawing.as_ref().is_some_and(|one| one.paint().is_some());
+    let used: Vec<_> =
+        state.selected_shapes().map(|shape| (!own(shape)).then_some(shape.swatch)).collect();
     let first = used.first().copied();
-    let chosen = first.filter(|first| used.iter().all(|other| other == first));
+    let chosen = first.filter(|first| used.iter().all(|other| other == first)).flatten();
     if let Some(swatch) = YuragiSwatchPicker::new(texts.editor_color, &choices).show(ui, chosen) {
         state.set_swatch(swatch);
     }

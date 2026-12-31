@@ -385,13 +385,41 @@ pub struct YuragiTexts {
     pub editor_cut: &'static str,
     /// Shown while a file is dragged over the canvas
     pub editor_let_go: &'static str,
+    /// A figure made of points, and the tile that starts one
+    pub editor_drawing: &'static str,
+    /// Shows the points of a figure; also its shortcut
+    pub editor_points: &'static str,
+    /// Hides the points of a figure
+    pub editor_points_done: &'static str,
+    /// How to use the points
+    pub editor_points_hint: &'static str,
+    /// A point of a drawing
+    editor_point_template: &'static str,
+    /// A handle that bends the line
+    pub editor_point_before: &'static str,
+    /// A handle that bends the line
+    pub editor_point_after: &'static str,
+    /// Small dot in the middle of a line
+    pub editor_point_add: &'static str,
+    /// How to use the pen
+    pub editor_pen_hint: &'static str,
+    /// Title of the ways to make one figure of several
+    pub editor_combine: &'static str,
+    /// All the figures become one
+    pub editor_combine_join: &'static str,
+    /// The first figure loses what the others cover
+    pub editor_combine_cut: &'static str,
+    /// Intersection of figures
+    pub editor_combine_share: &'static str,
+    /// All except the intersection
+    pub editor_combine_except: &'static str,
     /// The disk refused to write
     pub error_storage: &'static str,
     /// The file cannot be understood
     pub error_unreadable: &'static str,
     /// The file is from a later version
     pub error_too_new: &'static str,
-    /// A photo could not be read
+    /// A photo or a drawing could not be read
     pub error_not_picture: &'static str,
     /// DEV ONLY: title of the gallery
     pub gallery_title: &'static str,
@@ -870,10 +898,24 @@ impl YuragiTexts {
         editor_picture: "Picture",
         editor_cut: "Cut as",
         editor_let_go: "Let go to add it",
+        editor_drawing: "Drawing",
+        editor_points: "Edit points",
+        editor_points_done: "Done with points",
+        editor_points_hint: "Drag a point, or move it with the arrows. The small dots add one. Double click or Enter bends it, and Delete takes it out.",
+        editor_point_template: "Point {number}",
+        editor_point_before: "Handle before the point",
+        editor_point_after: "Handle after the point",
+        editor_point_add: "Add a point",
+        editor_pen_hint: "Click to put a point and drag to bend it. The first point closes the figure; Enter leaves it open.",
+        editor_combine: "Put together",
+        editor_combine_join: "Join",
+        editor_combine_cut: "Cut the first with the others",
+        editor_combine_share: "Keep only what they share",
+        editor_combine_except: "Take out what they share",
         error_storage: "It could not be saved on this computer. What you see stays here until you close Yuragi.",
         error_unreadable: "This file is not from Yuragi, or it is damaged.",
         error_too_new: "This file was made with a newer Yuragi. Update the app to open it.",
-        error_not_picture: "This picture could not be read. Yuragi understands PNG, JPG, WebP, GIF and BMP.",
+        error_not_picture: "This picture could not be read. Yuragi understands PNG, JPG, WebP, GIF, BMP and SVG.",
         gallery_title: "Gallery",
         gallery_intro: "Every piece of the interface, to try it by hand.",
         gallery_brand: "Logo",
@@ -1209,10 +1251,24 @@ impl YuragiTexts {
         editor_picture: "Foto",
         editor_cut: "Recorte",
         editor_let_go: "Suelta para agregar",
+        editor_drawing: "Trazo",
+        editor_points: "Editar puntos",
+        editor_points_done: "Terminar puntos",
+        editor_points_hint: "Arrastra un punto o muévelo con las flechas. Los puntitos agregan otro. Doble clic o Enter lo curva, y Supr lo quita.",
+        editor_point_template: "Punto {number}",
+        editor_point_before: "Manija antes del punto",
+        editor_point_after: "Manija después del punto",
+        editor_point_add: "Agregar un punto",
+        editor_pen_hint: "Haz clic para poner un punto y arrastra para curvarlo. El primer punto cierra la figura; Enter la deja abierta.",
+        editor_combine: "Combinar",
+        editor_combine_join: "Unir",
+        editor_combine_cut: "Recortar la primera con las demás",
+        editor_combine_share: "Dejar solo lo que comparten",
+        editor_combine_except: "Quitar lo que comparten",
         error_storage: "No se pudo guardar en esta computadora. Lo que ves sigue aquí hasta que cierres Yuragi.",
         error_unreadable: "Este archivo no es de Yuragi o está dañado.",
         error_too_new: "Este archivo se hizo con una versión más nueva de Yuragi. Actualiza la app para abrirlo.",
-        error_not_picture: "No se pudo leer esta foto. Yuragi entiende PNG, JPG, WebP, GIF y BMP.",
+        error_not_picture: "No se pudo leer esta imagen. Yuragi entiende PNG, JPG, WebP, GIF, BMP y SVG.",
         gallery_title: "Galería",
         gallery_intro: "Todas las piezas de la interfaz, para probarlas a mano.",
         gallery_brand: "Logo",
@@ -1438,6 +1494,12 @@ impl YuragiTexts {
     #[must_use]
     pub fn editor_numbered(&self, name: &str, number: &str) -> String {
         self.editor_numbered_template.replace("{name}", name).replace("{number}", number)
+    }
+
+    /// A point of a drawing
+    #[must_use]
+    pub fn editor_point(&self, number: &str) -> String {
+        self.editor_point_template.replace("{number}", number)
     }
 
     /// DEV ONLY: names the button that was pressed

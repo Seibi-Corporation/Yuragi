@@ -1,7 +1,7 @@
 use egui::{Event, Key, Modifiers, Ui, Vec2};
 
 use super::super::super::data::models::Side;
-use super::super::super::data::services::PictureSource;
+use super::super::super::data::services::{PictureSource, SvgReader};
 use super::super::state::{Camera, EditorState, Held};
 use super::EditorCommand;
 use super::canvas::object_id;
@@ -33,8 +33,17 @@ impl Shortcuts {
         if ui.input_mut(|input| input.consume_shortcut(&YuragiShortcuts::CANCEL)) {
             if state.gesture().is_some() {
                 state.cancel_gesture();
+            } else if state.points().is_some() {
+                state.stop_points();
             } else {
                 state.select([]);
+            }
+        }
+        if YuragiKeys::pressed(ui, YuragiAction::Points) {
+            match (state.points(), state.single_shape().map(|shape| shape.id)) {
+                (Some(_), _) => state.stop_points(),
+                (None, Some(id)) => state.edit_points(id),
+                (None, None) => state.start_pen(),
             }
         }
         if YuragiKeys::pressed(ui, YuragiAction::Ungroup) {
@@ -89,6 +98,9 @@ fn clipboard(ui: &Ui, state: &mut EditorState) {
                     state.selected_shapes().map(|shape| shape.text.as_str()).collect();
                 ui.ctx().copy_text(texts.join("\n") + "\n");
                 if event == Event::Cut { state.cut_selection() } else { state.copy_selection() }
+            }
+            Event::Paste(text) if SvgReader::is_svg(&text) => {
+                state.arrivals.bring(ui.ctx(), PictureSource::Svg(text), None);
             }
             Event::Paste(_) => state.paste(),
             Event::PasteImage(pixels) => {

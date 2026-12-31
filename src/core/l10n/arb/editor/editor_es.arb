@@ -148,5 +148,19 @@
   "editorCurveUse": "Usar",
   "editorPicture": "Foto",
   "editorCut": "Recorte",
-  "editorLetGo": "Suelta para agregar"
+  "editorLetGo": "Suelta para agregar",
+  "editorDrawing": "Trazo",
+  "editorPoints": "Editar puntos",
+  "editorPointsDone": "Terminar puntos",
+  "editorPointsHint": "Arrastra un punto o muévelo con las flechas. Los puntitos agregan otro. Doble clic o Enter lo curva, y Supr lo quita.",
+  "editorPoint": "Punto {number}",
+  "editorPointBefore": "Manija antes del punto",
+  "editorPointAfter": "Manija después del punto",
+  "editorPointAdd": "Agregar un punto",
+  "editorPenHint": "Haz clic para poner un punto y arrastra para curvarlo. El primer punto cierra la figura; Enter la deja abierta.",
+  "editorCombine": "Combinar",
+  "editorCombineJoin": "Unir",
+  "editorCombineCut": "Recortar la primera con las demás",
+  "editorCombineShare": "Dejar solo lo que comparten",
+  "editorCombineExcept": "Quitar lo que comparten"
 }

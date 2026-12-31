@@ -1,5 +1,8 @@
+mod combining;
 mod connector_route;
 mod diagram_file;
+mod drawing_maker;
+mod drawing_mesh;
 mod formula_text;
 mod library_file;
 mod motion_text;
@@ -11,13 +14,18 @@ mod player_effects;
 mod recipes;
 mod script_run;
 mod snapping;
+mod svg_reader;
 
+pub use combining::Combining;
 pub use connector_route::ConnectorRoute;
 pub use diagram_file::DiagramFile;
+pub use drawing_maker::DrawingMaker;
+pub use drawing_mesh::DrawingMesh;
 pub use library_file::LibraryFile;
 pub use motion_text::{MotionProblem, MotionProblemKind, MotionText};
 pub use outline::Outline;
-pub use picture_reader::{PictureReader, PictureSource};
+pub use picture_reader::{Brought, PictureReader, PictureSource};
 pub use player::{Cue, Player};
 pub use recipes::copy_of;
 pub use snapping::{Guide, Snapping};
+pub use svg_reader::SvgReader;

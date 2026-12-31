@@ -8,6 +8,7 @@ mod curve_editor_test;
 mod diagram_file_test;
 mod diagram_test;
 mod document_state_test;
+mod drawing_test;
 mod editor_command_test;
 mod editor_state_test;
 mod file_diagram_repository_test;

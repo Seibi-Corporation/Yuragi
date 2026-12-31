@@ -30,6 +30,9 @@ impl ShapesPanel {
                 ui.add_space(YuragiSpacing::GAP_12);
             }
             shapes(ui, texts, state, texts.editor_shapes, &ShapeKind::FIGURES);
+            if PanelTile::icon(ui, YuragiIcons::PEN, texts.editor_drawing).clicked() {
+                state.start_pen();
+            }
             if PanelTile::icon(ui, YuragiIcons::PICTURE, texts.editor_picture).clicked() {
                 state.arrivals.want();
             }

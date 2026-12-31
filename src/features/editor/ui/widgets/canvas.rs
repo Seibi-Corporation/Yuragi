@@ -5,7 +5,9 @@ use egui::{
 use super::super::super::data::models::ObjectId;
 use super::super::state::EditorState;
 use super::canvas_overlay::{gesture, guides, new_object, pattern};
-use super::{canvas_connectors, canvas_handles, canvas_shapes, canvas_text};
+use super::{
+    canvas_connectors, canvas_handles, canvas_shapes, canvas_text, pen_canvas, points_handles,
+};
 use crate::core::l10n::YuragiTexts;
 use crate::core::theme::{
     YuragiCanvas, YuragiColors, YuragiRadius, YuragiSpacing, YuragiTypography,
@@ -39,7 +41,11 @@ impl Canvas {
         pattern(ui.painter(), &state.camera, state.diagram().background.pattern, colors.grid);
         let connector = canvas_connectors::show(ui, texts, state);
         let shape = canvas_shapes::show(ui, texts, state, panning);
-        canvas_handles::show(ui, state, panning);
+        if let Some(points) = state.points() {
+            points_handles::show(ui, texts, state, points.id);
+        } else {
+            canvas_handles::show(ui, state, panning);
+        }
         // After every shape, or the ones on top would cover it.
         if let Some(focused) = shape.or(connector) {
             YuragiFocusRing::show_over_drawing(
@@ -51,14 +57,17 @@ impl Canvas {
         }
         canvas_text::show(ui, texts, state);
 
-        if !panning {
+        if state.pen().is_some() && !panning {
+            pen_canvas::show(ui, texts, state);
+        } else if !panning {
             select_box(ui, background, state);
         }
         guides(ui, state);
         gesture(ui, state);
         // Over the panels too: it comes from one of them.
         new_object(ui.ctx(), state);
-        if state.diagram().shapes().is_empty() && state.gesture().is_none() {
+        if state.diagram().shapes().is_empty() && state.gesture().is_none() && state.pen().is_none()
+        {
             empty(ui, view, texts);
         }
     }

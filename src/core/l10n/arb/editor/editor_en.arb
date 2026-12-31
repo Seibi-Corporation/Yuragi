@@ -667,5 +667,66 @@
   "editorLetGo": "Let go to add it",
   "@editorLetGo": {
     "description": "Shown while a file is dragged over the canvas"
+  },
+  "editorDrawing": "Drawing",
+  "@editorDrawing": {
+    "description": "A figure made of points, and the tile that starts one"
+  },
+  "editorPoints": "Edit points",
+  "@editorPoints": {
+    "description": "Shows the points of a figure; also its shortcut"
+  },
+  "editorPointsDone": "Done with points",
+  "@editorPointsDone": {
+    "description": "Hides the points of a figure"
+  },
+  "editorPointsHint": "Drag a point, or move it with the arrows. The small dots add one. Double click or Enter bends it, and Delete takes it out.",
+  "@editorPointsHint": {
+    "description": "How to use the points"
+  },
+  "editorPoint": "Point {number}",
+  "@editorPoint": {
+    "description": "A point of a drawing",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "editorPointBefore": "Handle before the point",
+  "@editorPointBefore": {
+    "description": "A handle that bends the line"
+  },
+  "editorPointAfter": "Handle after the point",
+  "@editorPointAfter": {
+    "description": "A handle that bends the line"
+  },
+  "editorPointAdd": "Add a point",
+  "@editorPointAdd": {
+    "description": "Small dot in the middle of a line"
+  },
+  "editorPenHint": "Click to put a point and drag to bend it. The first point closes the figure; Enter leaves it open.",
+  "@editorPenHint": {
+    "description": "How to use the pen"
+  },
+  "editorCombine": "Put together",
+  "@editorCombine": {
+    "description": "Title of the ways to make one figure of several"
+  },
+  "editorCombineJoin": "Join",
+  "@editorCombineJoin": {
+    "description": "All the figures become one"
+  },
+  "editorCombineCut": "Cut the first with the others",
+  "@editorCombineCut": {
+    "description": "The first figure loses what the others cover"
+  },
+  "editorCombineShare": "Keep only what they share",
+  "@editorCombineShare": {
+    "description": "Intersection of figures"
+  },
+  "editorCombineExcept": "Take out what they share",
+  "@editorCombineExcept": {
+    "description": "All except the intersection"
   }
 }

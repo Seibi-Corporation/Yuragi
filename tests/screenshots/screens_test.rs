@@ -180,3 +180,13 @@ fn library_empty() {
 fn library_detail() {
     every_scene("library_detail", Scene::open_detail);
 }
+
+#[test]
+fn editor_points() {
+    every_scene("editor_points", Scene::open_points);
+}
+
+#[test]
+fn editor_drawings() {
+    every_scene("editor_drawings", Scene::open_drawings);
+}

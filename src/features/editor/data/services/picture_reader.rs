@@ -9,7 +9,8 @@ use image::imageops::FilterType;
 use image::metadata::Orientation;
 use image::{DynamicImage, ImageDecoder, ImageFormat, ImageReader, RgbaImage};
 
-use super::super::models::Picture;
+use super::super::models::{Diagram, Picture};
+use super::SvgReader;
 use crate::core::errors::Failure;
 use crate::core::theme::YuragiCanvas;
 
@@ -19,16 +20,33 @@ pub enum PictureSource {
     File(PathBuf),
     /// What another program copied.
     Pixels(Arc<ColorImage>),
+    /// The code of a drawing.
+    Svg(String),
+}
+
+/// What came out of it.
+#[derive(Debug, Clone, PartialEq)]
+pub enum Brought {
+    Picture(Picture),
+    /// A drawing in parts.
+    Parts(Diagram),
 }
 
 impl PictureSource {
     /// It can take a while with a large photo: not for the thread that draws.
-    pub fn read(&self) -> Result<Picture, Failure> {
+    pub fn read(&self) -> Result<Brought, Failure> {
         match self {
             Self::File(path) => {
-                PictureReader::read(fs::read(path).map_err(|_| Failure::NotPicture)?)
+                let bytes = fs::read(path).map_err(|_| Failure::NotPicture)?;
+                match std::str::from_utf8(&bytes) {
+                    Ok(text) if SvgReader::is_svg(text) => {
+                        SvgReader::read(text).map(Brought::Parts)
+                    }
+                    _ => PictureReader::read(bytes).map(Brought::Picture),
+                }
             }
-            Self::Pixels(pixels) => PictureReader::from_pixels(pixels),
+            Self::Pixels(pixels) => PictureReader::from_pixels(pixels).map(Brought::Picture),
+            Self::Svg(text) => SvgReader::read(text).map(Brought::Parts),
         }
     }
 }

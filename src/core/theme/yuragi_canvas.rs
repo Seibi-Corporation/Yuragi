@@ -34,6 +34,32 @@ impl YuragiCanvas {
     /// How many are read at once, and the seconds one is kept out of view.
     pub const PICTURES_AT_ONCE: usize = 4;
     pub const PICTURE_REST: f64 = 60.0;
+    /// The least width and height of a drawing, and when two points are one.
+    pub const DRAWING_LEAST: f32 = 1.0;
+    pub const DRAWING_NEAR: f32 = 0.01;
+    /// How long a handle is for a quarter of a circle, in radiuses.
+    pub const DRAWING_ROUND: f32 = 0.552_285;
+    /// How far a straight line can be from its curve, in a frame from 0 to 1,
+    /// and the larger square where the triangles are exact.
+    pub const DRAWING_FLAT: f64 = 0.0008;
+    pub const DRAWING_LARGE: f32 = 1000.0;
+    /// To put figures together the curves are cut as lines this close to them,
+    /// and drawn again as curves that miss them by less than the second. A turn
+    /// larger than the last one is a corner.
+    pub const COMBINE_FLAT: f64 = 0.02;
+    pub const COMBINE_MISS: f64 = 0.15;
+    pub const COMBINE_TURN: f64 = 0.24;
+    /// How much two handles can turn and still make one line.
+    pub const HANDLES_LINE: f32 = 0.01;
+    /// The middle of a curve is this far from its ends to its handles.
+    pub const CURVE_MIDDLE: f32 = 0.75;
+    /// How many parts an SVG can have, and how much a small one grows.
+    pub const SVG_PARTS: usize = 3000;
+    pub const SVG_GROWS: f32 = 4.0;
+    /// The dot of a point, the one of its handle, and the one that adds a point.
+    pub const KNOT: f32 = 5.0;
+    pub const KNOT_HANDLE: f32 = 4.0;
+    pub const KNOT_NEW: f32 = 3.0;
     pub const LEVEL_FULL: f32 = 100.0;
     /// Between a knob or a bulb and what is around, in outlines.
     pub const KNOB_GAP: f32 = 3.0;

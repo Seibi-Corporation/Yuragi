@@ -12,8 +12,8 @@
   "@errorTooNew": {
     "description": "The file is from a later version"
   },
-  "errorNotPicture": "This picture could not be read. Yuragi understands PNG, JPG, WebP, GIF and BMP.",
+  "errorNotPicture": "This picture could not be read. Yuragi understands PNG, JPG, WebP, GIF, BMP and SVG.",
   "@errorNotPicture": {
-    "description": "A photo could not be read"
+    "description": "A photo or a drawing could not be read"
   }
 }

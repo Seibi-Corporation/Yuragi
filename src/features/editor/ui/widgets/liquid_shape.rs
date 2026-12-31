@@ -1,6 +1,7 @@
 use egui::{Painter, Pos2, Rect, Vec2};
 
 use super::super::super::data::models::Shape;
+use super::drawing_painter::DrawingPainter;
 use super::photo_painter::PhotoPainter;
 use super::shape_painter::ShapePainter;
 use crate::core::motion::LiquidNeck;
@@ -39,6 +40,7 @@ impl LiquidShape<'_> {
         }
         for frame in [one, other].into_iter().filter(|frame| frame.is_positive()) {
             PhotoPainter::paint(painter, self.shape, frame, self.zoom);
+            DrawingPainter::paint(painter, self.shape, frame, self.zoom);
         }
     }
 }

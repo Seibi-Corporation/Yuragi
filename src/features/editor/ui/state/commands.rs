@@ -30,7 +30,7 @@ impl EditorState {
     pub(super) fn add_connected(&mut self, from: ObjectId, frame: Rect) -> ObjectId {
         let like = self.diagram.shape(from).map(|shape| (shape.kind, shape.swatch));
         let (kind, swatch) = like
-            .filter(|(kind, _)| *kind != ShapeKind::Picture)
+            .filter(|(kind, _)| !matches!(kind, ShapeKind::Picture | ShapeKind::Drawing))
             .unwrap_or((ShapeKind::Rounded, YuragiSwatch::default()));
         let id = self.change(None, |diagram| {
             let id = diagram.add(kind, frame, swatch);
@@ -110,6 +110,12 @@ impl EditorState {
             for id in ids {
                 if let Some(shape) = diagram.shape_mut(id) {
                     shape.swatch = swatch;
+                    // The palette goes over the colors that it brought.
+                    if let Some(drawing) = &shape.drawing
+                        && drawing.paint().is_some()
+                    {
+                        shape.drawing = Some(drawing.painted(None));
+                    }
                 }
             }
         });

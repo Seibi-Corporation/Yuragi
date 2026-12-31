@@ -8,7 +8,9 @@ impl FileNames {
     pub const DIAGRAM: &'static str = "yuragi";
     /// The one of widgets to share.
     pub const LIBRARY: &'static str = "yuragilib";
-    pub const PICTURES: [&'static str; 6] = ["png", "jpg", "jpeg", "webp", "gif", "bmp"];
+    pub const PICTURES: [&'static str; 7] = ["png", "jpg", "jpeg", "webp", "gif", "bmp", "svg"];
+    /// The first tag in the code of a drawing.
+    pub const SVG_TAG: &'static str = "svg";
     /// What a person saved to use again.
     pub const WIDGETS: &'static str = "widgets.json";
     /// The work that was not saved when the app closed by surprise.

@@ -7,6 +7,7 @@ use super::super::super::data::services::ConnectorRoute;
 use super::super::state::{Camera, EditorState, Gesture, NewObject};
 use super::canvas_connectors::paint_route;
 use super::canvas_text::paint_text;
+use super::drawing_painter::DrawingPainter;
 use super::moving_shape::look;
 use super::photo_painter::PhotoPainter;
 use super::shape_painter::ShapePainter;
@@ -134,6 +135,7 @@ pub fn picture(painter: &Painter, content: &Diagram, place: Rect, theme: YuragiT
     for shape in content.shapes() {
         let frame = camera.rect_to_screen(shape.frame);
         PhotoPainter::paint(painter, shape, frame, zoom);
+        DrawingPainter::paint(painter, shape, frame, zoom);
         let colors = look(shape, shape.swatch.colors(theme));
         ShapePainter::paint(painter, shape.kind, frame, colors, outline, zoom, shape.level);
     }

@@ -7,6 +7,7 @@ use super::super::super::data::models::{Pose, Shape, ShapeKind};
 use super::super::super::data::services::Outline;
 use super::super::state::{Camera, Moment, Stage};
 use super::canvas_text::{lay_out, paint_text};
+use super::drawing_painter::{DrawingPainter, Look};
 use super::liquid_shape::LiquidShape;
 use super::photo_painter::{PhotoPainter, fan};
 use super::shape_painter::ShapePainter;
@@ -55,6 +56,7 @@ fn paint_in(painter: &Painter, shape: &Shape, frame: Rect, zoom: f32, has_words:
     let colors = shape.swatch.colors(YuragiTheme::current(painter.ctx()));
     let outline = YuragiCanvas::OUTLINE * zoom.max(0.5);
     PhotoPainter::paint(painter, shape, frame, zoom);
+    DrawingPainter::paint(painter, shape, frame, zoom);
     let colors = look(shape, colors);
     ShapePainter::paint(painter, shape.kind, frame, colors, outline, zoom, shape.level);
     if has_words {
@@ -72,6 +74,15 @@ fn paint_soft(
     has_words: bool,
 ) {
     let center = frame.center();
+    if shape.drawing.is_some() {
+        let look = Look::of(shape, painter, zoom);
+        let bend = |place: Pos2| center + body.moved(place - center);
+        DrawingPainter::paint_with(painter, shape, frame, look, bend);
+        if has_words {
+            paint_text(painter, shape, frame, zoom);
+        }
+        return;
+    }
     if !Outline::is_whole(shape.kind) {
         // A part has knobs and lids inside, which cannot lean.
         let here = Rect::from_center_size(center, frame.size() * body.scale());
@@ -102,7 +113,12 @@ pub fn paint_pose(painter: &Painter, shape: &Shape, frame: Rect, zoom: f32, pose
     }
     let colors = look(shape, shape.swatch.colors(YuragiTheme::current(painter.ctx())));
     let stroke = Stroke::new(YuragiCanvas::OUTLINE * zoom.max(0.5), colors.outline);
-    if shape.kind != ShapeKind::Text {
+    if shape.drawing.is_some() {
+        let turn = egui::emath::Rot2::from_angle(pose.turn);
+        let look = Look::of(shape, &painter, zoom);
+        let turned = |place: Pos2| center + turn * (place - center);
+        DrawingPainter::paint_with(&painter, shape, moved, look, turned);
+    } else if shape.kind != ShapeKind::Text {
         let rest = Outline::of(shape.kind, moved, zoom);
         let outline = rest.turned(center, pose.turn);
         PhotoPainter::paint_in(&painter, shape, moved, &rest, &outline, 1.0);
@@ -129,22 +145,33 @@ pub fn look(shape: &Shape, colors: YuragiSwatchColors) -> YuragiSwatchColors {
 }
 
 fn paint_morph(painter: &Painter, was: &Shape, now: &Shape, camera: &Camera, done: f32) {
-    let theme = YuragiTheme::current(painter.ctx());
-    let [old, new] = [was, now].map(|shape| look(shape, shape.swatch.colors(theme)));
+    let old = Look::of(was, painter, camera.zoom());
+    let new = Look::of(now, painter, camera.zoom());
     // A curve can go past the end; the colors cannot.
     let part = done.clamp(0.0, 1.0);
     let mix = |from: Color32, to: Color32| from.lerp_to_gamma(to, part);
-    let colors = YuragiSwatchColors {
-        fill: mix(old.fill, new.fill),
-        outline: mix(old.outline, new.outline),
-        ..new
+    let clear = |shape: &Shape, color| {
+        if shape.picture.is_some() { Color32::TRANSPARENT } else { color }
     };
+    let fill = mix(clear(was, old.fill), clear(now, new.fill));
+    let line = Stroke::new(
+        egui::lerp(old.line.width..=new.line.width, part),
+        mix(old.line.color, new.line.color),
+    );
     let zoom = camera.zoom();
     let frames = [was.frame, now.frame].map(|frame| camera.rect_to_screen(frame));
-    let ends = [Outline::of(was.kind, frames[0], zoom), Outline::of(now.kind, frames[1], zoom)];
+    let like = was.drawing.as_ref().zip(now.drawing.as_ref());
+    if let Some(drawing) = like.and_then(|(was, now)| was.toward(now, done)) {
+        // Point by point, with its holes.
+        let shape = Shape { drawing: Some(drawing), ..now.clone() };
+        let frame = frames[0].lerp_towards(&frames[1], done);
+        DrawingPainter::paint_with(painter, &shape, frame, Look { fill, line }, |place| place);
+        paint_text(painter, now, frame, zoom);
+        return;
+    }
+    let ends = [Outline::of_shape(was, frames[0], zoom), Outline::of_shape(now, frames[1], zoom)];
     let outline = ends[0].toward(&ends[1], done);
-    let stroke = Stroke::new(YuragiCanvas::OUTLINE * zoom.max(0.5), colors.outline);
-    paint_outline(painter, &outline, colors.fill, stroke);
+    paint_outline(painter, &outline, fill, line);
     for (index, shape, opacity) in [(0, was, 1.0 - part), (1, now, part)] {
         // The same photo in another figure does not fade.
         let is_same = was.picture == now.picture;

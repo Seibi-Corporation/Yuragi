@@ -6,12 +6,12 @@ use std::sync::mpsc::{Receiver, TryRecvError, channel};
 use egui::{Context, Pos2, Rect, Vec2};
 
 use super::super::super::data::models::{ObjectId, Picture, ShapeKind};
-use super::super::super::data::services::{PictureSource, Snapping};
+use super::super::super::data::services::{Brought, PictureSource, Snapping};
 use super::EditorState;
 use crate::core::errors::Failure;
 use crate::core::theme::{YuragiCanvas, YuragiSwatch};
 
-type Reading = Receiver<Result<Picture, Failure>>;
+type Reading = Receiver<Result<Brought, Failure>>;
 
 /// The photos that are being read, and the wish to choose one.
 #[derive(Debug, Default)]
@@ -57,8 +57,8 @@ impl EditorState {
         self.arrivals.arriving.retain(|(place, receiver)| match receiver.try_recv() {
             Err(TryRecvError::Empty) => true,
             Err(TryRecvError::Disconnected) => false,
-            Ok(Ok(picture)) => {
-                ready.push((*place, picture));
+            Ok(Ok(brought)) => {
+                ready.push((*place, brought));
                 false
             }
             Ok(Err(wrong)) => {
@@ -66,9 +66,14 @@ impl EditorState {
                 false
             }
         });
-        for (place, picture) in ready {
+        for (place, brought) in ready {
             let place = place.unwrap_or_else(|| self.camera.center());
-            self.add_picture(picture, place);
+            match brought {
+                Brought::Picture(picture) => {
+                    self.add_picture(picture, place);
+                }
+                Brought::Parts(parts) => self.add_widget(&parts, place),
+            }
         }
         failure
     }

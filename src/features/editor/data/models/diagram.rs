@@ -110,17 +110,7 @@ impl Diagram {
 
     pub fn add(&mut self, kind: ShapeKind, frame: Rect, swatch: YuragiSwatch) -> ObjectId {
         let id = self.next_id();
-        self.shapes.push(Shape {
-            id,
-            kind,
-            frame,
-            text: String::new(),
-            swatch,
-            group: None,
-            level: 0.0,
-            entrance: None,
-            picture: None,
-        });
+        self.shapes.push(Shape { id, ..Shape::sample(kind, frame, swatch) });
         id
     }
 
