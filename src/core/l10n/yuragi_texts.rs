@@ -889,6 +889,8 @@ pub struct YuragiTexts {
     pub error_no_speaker: &'static str,
     /// The voice cannot be recorded
     pub error_no_microphone: &'static str,
+    /// A video could not be exported
+    pub error_video_failed: &'static str,
     /// DEV ONLY: title of the gallery
     pub gallery_title: &'static str,
     /// DEV ONLY: line under the title
@@ -1679,6 +1681,44 @@ pub struct YuragiTexts {
     pub uml_end_words: &'static str,
     /// Changes the direction of a connector
     pub uml_turn: &'static str,
+    /// Title of the window that makes a video, and name of its button
+    pub video_title: &'static str,
+    /// What the video will have
+    pub video_hint: &'static str,
+    /// Name of the choice of quality of a video
+    pub video_quality: &'static str,
+    /// Quality of a small file
+    pub video_light: &'static str,
+    /// Quality of a usual file
+    pub video_good: &'static str,
+    /// Quality of a large file
+    pub video_best: &'static str,
+    /// When to use the light quality
+    pub video_light_hint: &'static str,
+    /// When to use the good quality
+    pub video_good_hint: &'static str,
+    /// When to use the best quality
+    pub video_best_hint: &'static str,
+    /// How long the video is
+    video_lasts_template: &'static str,
+    /// Button that opens the window of files to start the video
+    pub video_start: &'static str,
+    /// There is nothing to export
+    pub video_empty: &'static str,
+    /// Name of the progress of a video
+    pub video_working: &'static str,
+    /// How much of the video is done
+    video_percent_template: &'static str,
+    /// How long the video still takes
+    video_left_template: &'static str,
+    /// The video is made apart
+    pub video_go_on: &'static str,
+    /// The video was saved
+    video_done_template: &'static str,
+    /// Proposed name of a video of a diagram without a name
+    pub video_save_name: &'static str,
+    /// What a screen reader says of the progress of a video
+    video_told_template: &'static str,
     /// Main line of the start screen
     pub welcome_title: &'static str,
     /// Explains what can be done in this version
@@ -2136,6 +2176,7 @@ impl YuragiTexts {
         error_sound_too_long: "That sound is too long. The longest one is 15 minutes.",
         error_no_speaker: "There are no speakers to play the sound. The timeline goes on without it.",
         error_no_microphone: "Yuragi cannot hear the microphone. Check that it is plugged in, and that your system lets apps use it.",
+        error_video_failed: "The video could not be made. Try again, or with another quality.",
         gallery_title: "Gallery",
         gallery_intro: "Every piece of the interface, to try it by hand.",
         gallery_brand: "Logo",
@@ -2531,6 +2572,25 @@ impl YuragiTexts {
         uml_start_words: "Words at the start",
         uml_end_words: "Words at the end",
         uml_turn: "Turn it around",
+        video_title: "Export video",
+        video_hint: "An MP4 of the timeline from start to end, with its sound, in 1080p and at 30 pictures a second.",
+        video_quality: "Quality",
+        video_light: "Light",
+        video_good: "Good",
+        video_best: "Best",
+        video_light_hint: "The smallest file, to send by message.",
+        video_good_hint: "Clear and not heavy. It fits almost everything.",
+        video_best_hint: "The largest file, to edit it later or to publish it.",
+        video_lasts_template: "It lasts {time}",
+        video_start: "Choose where to save it",
+        video_empty: "Draw something first, and it can be a video.",
+        video_working: "Making the video",
+        video_percent_template: "{percent} %",
+        video_left_template: "About {time} left",
+        video_go_on: "You can go on drawing.",
+        video_done_template: "The video is ready: {name}",
+        video_save_name: "Yuragi video",
+        video_told_template: "Making the video, {percent}",
         welcome_title: "Diagrams that move and answer",
         welcome_message: "Draw shapes, join them and make them move.",
         welcome_start: "Start drawing",
@@ -2982,6 +3042,7 @@ impl YuragiTexts {
         error_sound_too_long: "Ese sonido es muy largo. El más largo es de 15 minutos.",
         error_no_speaker: "No hay bocinas para tocar el sonido. La línea de tiempo sigue sin él.",
         error_no_microphone: "Yuragi no puede oír el micrófono. Revisa que esté conectado y que tu sistema deje usarlo a las aplicaciones.",
+        error_video_failed: "No se pudo hacer el video. Inténtalo otra vez o con otra calidad.",
         gallery_title: "Galería",
         gallery_intro: "Todas las piezas de la interfaz, para probarlas a mano.",
         gallery_brand: "Logo",
@@ -3377,6 +3438,25 @@ impl YuragiTexts {
         uml_start_words: "Palabras al inicio",
         uml_end_words: "Palabras al final",
         uml_turn: "Voltear",
+        video_title: "Exportar video",
+        video_hint: "Un MP4 de la línea de tiempo, de principio a fin y con su sonido, en 1080p y a 30 imágenes por segundo.",
+        video_quality: "Calidad",
+        video_light: "Ligera",
+        video_good: "Buena",
+        video_best: "Máxima",
+        video_light_hint: "El archivo más pequeño, para mandarlo por mensaje.",
+        video_good_hint: "Nítido y sin pesar mucho. Sirve para casi todo.",
+        video_best_hint: "El archivo más grande, para editarlo después o publicarlo.",
+        video_lasts_template: "Dura {time}",
+        video_start: "Elegir dónde guardarlo",
+        video_empty: "Primero dibuja algo y podrás hacerlo video.",
+        video_working: "Haciendo el video",
+        video_percent_template: "{percent} %",
+        video_left_template: "Faltan unos {time}",
+        video_go_on: "Puedes seguir dibujando.",
+        video_done_template: "El video está listo: {name}",
+        video_save_name: "Video de Yuragi",
+        video_told_template: "Haciendo el video, {percent}",
         welcome_title: "Diagramas que se mueven y responden",
         welcome_message: "Dibuja figuras, únelas y dales movimiento.",
         welcome_start: "Empezar a dibujar",
@@ -3850,5 +3930,35 @@ impl YuragiTexts {
     #[must_use]
     pub fn settings_not_those(&self, keys: &str) -> String {
         self.settings_not_those_template.replace("{keys}", keys)
+    }
+
+    /// How long the video is
+    #[must_use]
+    pub fn video_lasts(&self, time: &str) -> String {
+        self.video_lasts_template.replace("{time}", time)
+    }
+
+    /// How much of the video is done
+    #[must_use]
+    pub fn video_percent(&self, percent: &str) -> String {
+        self.video_percent_template.replace("{percent}", percent)
+    }
+
+    /// How long the video still takes
+    #[must_use]
+    pub fn video_left(&self, time: &str) -> String {
+        self.video_left_template.replace("{time}", time)
+    }
+
+    /// The video was saved
+    #[must_use]
+    pub fn video_done(&self, name: &str) -> String {
+        self.video_done_template.replace("{name}", name)
+    }
+
+    /// What a screen reader says of the progress of a video
+    #[must_use]
+    pub fn video_told(&self, percent: &str) -> String {
+        self.video_told_template.replace("{percent}", percent)
     }
 }

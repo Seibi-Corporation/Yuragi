@@ -4,7 +4,7 @@ use super::super::state::{EditorState, Habits, LibraryState};
 use super::super::widgets::{
     AnimationEditor, BackgroundPanel, BlocksPanel, Canvas, CurveEditor, DropHint, FilmPanel,
     FromTextWindow, Inspector, PartsPanel, PlayBar, PlayCanvas, ShapesPanel, Shortcuts,
-    SoundFields, TimesPanel, TruthWindow,
+    SoundFields, TimesPanel, TruthWindow, VideoWindow,
 };
 use super::studio_panels::StudioPanels;
 use crate::core::l10n::YuragiTexts;
@@ -116,6 +116,10 @@ impl EditorPanels {
             DropHint::show(ui, texts, state.camera.view());
         }
         FromTextWindow::show(ui.ctx(), texts, state);
+        let place = state.camera.view();
+        let seconds =
+            (!state.diagram().shapes().is_empty()).then(|| state.diagram().film().seconds);
+        VideoWindow::show(ui.ctx(), texts, &mut state.video, seconds, place);
         CurveEditor::show(ui.ctx(), texts, state, library);
         AnimationEditor::show(ui.ctx(), texts, state, library);
     }
@@ -172,6 +176,9 @@ impl EditorPanels {
         }
         if YuragiKeys::pressed(ui, YuragiAction::Studio) {
             state.toggle_studio();
+        }
+        if YuragiKeys::pressed(ui, YuragiAction::Video) {
+            state.video.open();
         }
         if YuragiKeys::pressed(ui, YuragiAction::FromText) {
             state.open_text(None);

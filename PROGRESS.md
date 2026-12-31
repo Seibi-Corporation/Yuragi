@@ -23,12 +23,17 @@
 | 12d | Studio: how it is arranged, live or as a video | Done |
 | 13 | UML, diagrams from text, and shapes that go in order | Done |
 | 13b | Movements on demand: many more, and all that a widget has goes with it | Done |
-| 13e | The video as a file: MP4 at 1080p and 30 pictures a second, with sound | Next |
+| 13e | The video as a file: MP4 at 1080p and 30 pictures a second, with sound | Done |
+| 13g | To learn the app: tooltips that move, lessons and videos with a voice | Next |
+| 13f | Blocks with energy: a system apart, with its own textures, or the ones of a person | |
 | 13c | Movements that explain computing, and examples ready to use | |
 | 13d | A computer from scratch: many more parts, in a tree of the library | |
 | 14 | Pages, layers, exports and recording | |
 
 ## Works today
+- The timeline goes to a file: an MP4 of 1080p at 30 pictures a second, with its
+  sound, in three qualities. It is made apart, faster than it lasts, while the
+  person goes on drawing. Nothing else has to be installed.
 - 23 textures for any figure: wood, stone, brick, metal, water and the rest, in
   any size, or a photo of the person repeated. The words over them stay readable.
 - 26 new movements: explode, draw itself, melt, sparks, confetti and the rest.
@@ -247,6 +252,28 @@ For who explains something live, as in a video: what is done moves by itself.
 - Everything is part of the widget: its movement, its sound, its rules, its
   sparks. It goes with it to the library, to a file, and to another diagram.
 - In the timeline it does the same, with its sound, live or as a video.
+
+**Batch 13g, to learn the app**
+
+- A tooltip shows what its tool does with a small drawing that moves. It is made
+  by the app itself, so it weighs nothing and it is in both languages.
+- A place to learn, from the first screen and with a key: short lessons. The app
+  points at what comes next, and goes on when the person does it.
+- Videos of what can be done, made with the exporter, with the voice of a woman
+  in Spanish. The voice comes from an open model (Kokoro).
+
+**Batch 13f, blocks with energy**
+
+A system apart, in its own group of the library, in blocks and pixels.
+
+- What gives energy: lever, buttons of stone and wood, plate that is stepped on,
+  torch that turns the signal around, block that is always on, observer.
+- What carries it: dust with 15 levels, that loses one in each block, repeater
+  with its delay, comparator.
+- What uses it: lamp, piston, sticky piston, block of notes, door, trap door, a
+  block that explodes.
+- Its own textures, drawn for the app. A person can load their own pack from a
+  folder of their computer. It stays there and never goes to the repository.
 
 **Batch 13c, movements that explain computing**
 

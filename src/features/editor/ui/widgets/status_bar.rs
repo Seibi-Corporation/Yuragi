@@ -3,6 +3,7 @@ use egui::{Align, Layout, Ui};
 use super::super::state::{Camera, DocumentState, EditorState};
 use super::EditorCommand;
 use super::editor_toolbar::{command_button, tip};
+use super::video_strip::VideoStrip;
 use crate::core::l10n::YuragiTexts;
 use crate::core::shortcuts::YuragiAction;
 use crate::core::theme::{YuragiColors, YuragiIcons, YuragiSpacing, YuragiTypography};
@@ -59,6 +60,10 @@ fn bar(ui: &mut Ui, texts: &YuragiTexts, state: &mut EditorState, note: Option<&
             }
             ui.with_layout(Layout::left_to_right(Align::Center), |ui| {
                 ui.spacing_mut().item_spacing.x = YuragiSpacing::GAP_12;
+                if state.video.work.is_some() {
+                    VideoStrip::show(ui, texts, &mut state.video);
+                    return;
+                }
                 if let Some(note) = note {
                     YuragiText::new(note, YuragiTypography::CAPTION).color(muted).show(ui);
                 }

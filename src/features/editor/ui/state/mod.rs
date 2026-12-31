@@ -37,6 +37,7 @@ mod stage_changes;
 mod stage_film;
 mod studio;
 mod text_draft;
+mod video_desk;
 mod widget_states;
 mod workshop;
 
@@ -64,5 +65,6 @@ pub use sound_room::{SoundRoom, Voice};
 pub use stage::{Moment, Stage};
 pub use studio::{Studio, StudioTab};
 pub use text_draft::TextDraft;
+pub use video_desk::{VideoDesk, VideoProgress, VideoWork};
 pub use widget_states::{Order, Parade};
 pub use workshop::Workshop;

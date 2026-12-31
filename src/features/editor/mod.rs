@@ -30,6 +30,7 @@ pub use ui::state::{
     AnimationEditing, BlocksTable, Camera, CurveEditing, CurveTarget, DocumentAction,
     DocumentState, EditorState, FromText, Gesture, Grip, Held, KnotId, KnotPart, LibraryAction,
     LibraryNotice, LibraryPage, LibraryState, Moment, NewObject, Notice, Order, PanelGroup, Parade,
-    Piece, Reel, Show, SoundRoom, Stage, Studio, StudioTab, Voice, Wanted, Workshop,
+    Piece, Reel, Show, SoundRoom, Stage, Studio, StudioTab, VideoDesk, VideoProgress, VideoWork,
+    Voice, Wanted, Workshop,
 };
-pub use ui::widgets::{EditorCommand, PhotoCache};
+pub use ui::widgets::{EditorCommand, FilmCamera, FilmOrder, PhotoCache};

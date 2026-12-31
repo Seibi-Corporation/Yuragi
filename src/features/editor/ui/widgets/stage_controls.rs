@@ -3,7 +3,7 @@ use egui::{Align, Layout, Ui};
 use super::super::state::EditorState;
 use super::document_keys::present;
 use super::editor_toolbar::tip;
-use super::film_panel::{times, transport};
+use super::film_panel::{times, transport, video_button};
 use crate::core::l10n::YuragiTexts;
 use crate::core::shortcuts::YuragiAction;
 use crate::core::theme::{YuragiIcons, YuragiSpacing};
@@ -43,6 +43,7 @@ impl StageControls {
                 if show.show(ui).clicked() {
                     present(ui, state);
                 }
+                video_button(ui, texts, state);
             });
         });
     }

@@ -1,0 +1,104 @@
+{
+  "@@locale": "en",
+  "videoTitle": "Export video",
+  "@videoTitle": {
+    "description": "Title of the window that makes a video, and name of its button"
+  },
+  "videoHint": "An MP4 of the timeline from start to end, with its sound, in 1080p and at 30 pictures a second.",
+  "@videoHint": {
+    "description": "What the video will have"
+  },
+  "videoQuality": "Quality",
+  "@videoQuality": {
+    "description": "Name of the choice of quality of a video"
+  },
+  "videoLight": "Light",
+  "@videoLight": {
+    "description": "Quality of a small file"
+  },
+  "videoGood": "Good",
+  "@videoGood": {
+    "description": "Quality of a usual file"
+  },
+  "videoBest": "Best",
+  "@videoBest": {
+    "description": "Quality of a large file"
+  },
+  "videoLightHint": "The smallest file, to send by message.",
+  "@videoLightHint": {
+    "description": "When to use the light quality"
+  },
+  "videoGoodHint": "Clear and not heavy. It fits almost everything.",
+  "@videoGoodHint": {
+    "description": "When to use the good quality"
+  },
+  "videoBestHint": "The largest file, to edit it later or to publish it.",
+  "@videoBestHint": {
+    "description": "When to use the best quality"
+  },
+  "videoLasts": "It lasts {time}",
+  "@videoLasts": {
+    "description": "How long the video is",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "videoStart": "Choose where to save it",
+  "@videoStart": {
+    "description": "Button that opens the window of files to start the video"
+  },
+  "videoEmpty": "Draw something first, and it can be a video.",
+  "@videoEmpty": {
+    "description": "There is nothing to export"
+  },
+  "videoWorking": "Making the video",
+  "@videoWorking": {
+    "description": "Name of the progress of a video"
+  },
+  "videoPercent": "{percent} %",
+  "@videoPercent": {
+    "description": "How much of the video is done",
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "videoLeft": "About {time} left",
+  "@videoLeft": {
+    "description": "How long the video still takes",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "videoGoOn": "You can go on drawing.",
+  "@videoGoOn": {
+    "description": "The video is made apart"
+  },
+  "videoDone": "The video is ready: {name}",
+  "@videoDone": {
+    "description": "The video was saved",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "videoSaveName": "Yuragi video",
+  "@videoSaveName": {
+    "description": "Proposed name of a video of a diagram without a name"
+  },
+  "videoTold": "Making the video, {percent}",
+  "@videoTold": {
+    "description": "What a screen reader says of the progress of a video",
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  }
+}

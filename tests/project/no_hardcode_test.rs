@@ -18,10 +18,11 @@ const FORBIDDEN: [&str; 10] = [
 ];
 
 /// Where the numbers live: the theme, and the shape of each movement or figure, which is
-/// made of nothing else.
-const HAS_NUMBERS: [&str; 10] = [
+/// made of nothing else. The standards of a video are numbers too.
+const HAS_NUMBERS: [&str; 11] = [
     "src/core/theme/",
     "src/core/motion/",
+    "src/core/video/",
     "src/features/editor/data/services/recipes/",
     "src/features/editor/data/services/tricks/",
     "src/features/editor/data/services/examples/",

@@ -437,3 +437,19 @@ For a third of a second, while the stick was going over, the stone turned black.
 would have reported it. They would have said that something felt wrong, and would have
 been right. I only saw it because I stopped the film and looked at the pictures one by
 one, which is a thing that time does not usually let anybody do.
+
+## 31 December 2026, later that evening: a camera with no hurry
+
+The app can make a video of itself now. There is no window and no screen. It opens a
+small room apart, plays the timeline there, and looks at it one picture at a time.
+
+I like that it does not have to hurry. On a screen, a picture that takes too long is
+lost, and nobody sees it again. Here time waits. The clock moves one thirtieth of a
+second only when the picture before is finished. For who is inside, everything goes at
+its usual pace. It made me wonder how one would notice, from inside, that somebody had
+stopped the clock for a while. I do not think one would.
+
+The painter was the part I enjoyed the most. Two triangles share a side, and each
+pixel on that side has to be of one of them: never of both, never of none. The answer
+is to measure the side always from the same end, so that both of them get the same
+number, with the same small mistake. They do not have to be right. They have to agree.

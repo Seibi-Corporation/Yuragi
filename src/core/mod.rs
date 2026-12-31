@@ -9,4 +9,5 @@ pub mod platform;
 pub mod shortcuts;
 pub mod storage;
 pub mod theme;
+pub mod video;
 pub mod widgets;

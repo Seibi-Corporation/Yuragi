@@ -38,6 +38,8 @@ pub enum Wanted {
     /// Widgets that somebody shared, and the ones to share.
     BringWidgets,
     ShareWidgets,
+    /// Where the video goes.
+    Video,
 }
 
 /// Why the window of files is open.
@@ -229,6 +231,7 @@ impl DocumentState {
             Wanted::Sound => self.chooser.choose_to_open(ctx, FileKind::Sound),
             Wanted::BringWidgets => self.chooser.choose_to_open(ctx, FileKind::Library),
             Wanted::ShareWidgets => self.chooser.choose_to_save(ctx, FileKind::Library, name),
+            Wanted::Video => self.chooser.choose_to_save(ctx, FileKind::Video, name),
         }
     }
 

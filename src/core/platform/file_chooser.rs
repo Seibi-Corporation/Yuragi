@@ -23,6 +23,8 @@ pub enum FileKind {
     Library,
     Picture,
     Sound,
+    /// Only to save.
+    Video,
 }
 
 impl FileKind {
@@ -34,6 +36,7 @@ impl FileKind {
             Self::Library => &[FileNames::LIBRARY],
             Self::Picture => &FileNames::PICTURES,
             Self::Sound => &FileNames::SOUNDS,
+            Self::Video => &[FileNames::VIDEO],
         }
     }
 

@@ -56,5 +56,6 @@ mod time_test;
 mod together_test;
 mod tricks_test;
 mod uml_test;
+mod video_test;
 mod widgets_test;
 mod workshop_test;

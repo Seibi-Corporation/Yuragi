@@ -97,6 +97,12 @@ impl SoundRoom {
         Self { speaker: Some(speaker), microphone: Some(microphone), ..Self::default() }
     }
 
+    /// One that only sounds.
+    #[must_use]
+    pub fn silent_of_voice(speaker: Box<dyn Speaker>) -> Self {
+        Self { speaker: Some(speaker), ..Self::default() }
+    }
+
     /// A person wants to choose a sound.
     pub const fn want(&mut self) {
         self.is_wanted = true;

@@ -8,5 +8,6 @@
   "errorNotSound": "Ese archivo no es un sonido que Yuragi conozca. Prueba con mp3, wav, ogg, flac o m4a.",
   "errorSoundTooLong": "Ese sonido es muy largo. El más largo es de 15 minutos.",
   "errorNoSpeaker": "No hay bocinas para tocar el sonido. La línea de tiempo sigue sin él.",
-  "errorNoMicrophone": "Yuragi no puede oír el micrófono. Revisa que esté conectado y que tu sistema deje usarlo a las aplicaciones."
+  "errorNoMicrophone": "Yuragi no puede oír el micrófono. Revisa que esté conectado y que tu sistema deje usarlo a las aplicaciones.",
+  "errorVideoFailed": "No se pudo hacer el video. Inténtalo otra vez o con otra calidad."
 }

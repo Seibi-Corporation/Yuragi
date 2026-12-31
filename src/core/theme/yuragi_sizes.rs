@@ -112,6 +112,13 @@ impl YuragiSizes {
     pub const OPTION_PICTURE: [f32; 2] = [72.0, 48.0];
     pub const OPTION_FIGURE: [f32; 2] = [34.0, 22.0];
     pub const DIALOG: f32 = 400.0;
+    pub const PROGRESS: f32 = 12.0;
+    /// The room that the row of a video needs to say how long it takes.
+    pub const VIDEO_NOTE: f32 = 420.0;
+    /// The one that the tools of the timeline need to say how long it is.
+    pub const FILM_TIMES: f32 = 720.0;
+    /// The points that a video is tall, whatever its pixels are.
+    pub const VIDEO_HEIGHT: f32 = 720.0;
     /// The window of a diagram from a text, from where it has two columns, the
     /// least and the most of its field, what is over and under it, and the
     /// list of the kinds.

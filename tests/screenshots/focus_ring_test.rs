@@ -105,7 +105,7 @@ fn every_control_of_the_animations_shows_its_ring() {
 #[test]
 fn every_shortcut_shows_its_ring() {
     // The search, 29 actions and done.
-    walk(Scene::open_shortcuts, 33);
+    walk(Scene::open_shortcuts, 34);
 }
 
 #[test]
@@ -246,33 +246,33 @@ fn a_circuit_that_is_selected_shows_its_ring() {
 fn every_piece_of_the_timeline_shows_its_ring() {
     // The timeline has 10 of its own, 3 bars and 7 movements. The fields of the
     // one that is selected are 9, and the ones of this moment 6.
-    walk(Scene::open_film, 102);
+    walk(Scene::open_film, 103);
 }
 
 #[test]
 fn every_point_of_a_curve_shows_its_ring() {
     // The timeline has 10 of its own, a bar, what unfolds it and 15 points.
-    walk(Scene::open_film_curves, 100);
+    walk(Scene::open_film_curves, 101);
 }
 
 #[test]
 fn an_empty_timeline_shows_its_ring() {
     // The timeline has 7 of its own: 3 of the time, 2 of the sound and 2 to add.
-    walk(Scene::open_empty_film, 69);
+    walk(Scene::open_empty_film, 70);
 }
 
 #[test]
 fn every_sound_of_the_timeline_shows_its_ring() {
     // The timeline has 10 of its own, 3 bars, 7 movements and 3 sounds. The
     // fields of the one that is selected are 10.
-    walk(Scene::open_sounds, 71);
+    walk(Scene::open_sounds, 72);
 }
 
 #[test]
 fn the_code_of_the_studio_shows_its_ring() {
     // The bars have 19, the tabs 6, the code, 5 of the drawing, 7 below it and
     // 29 of the figure.
-    walk(Scene::open_studio_rig, 68);
+    walk(Scene::open_studio_rig, 69);
 }
 
 #[test]
@@ -285,7 +285,7 @@ fn the_shapes_of_the_studio_show_their_ring() {
 fn the_tracks_of_the_studio_show_their_ring() {
     // 19 of the bars, 4 tabs, 7 of the timeline, 3 bars, 7 movements, 5 of the
     // drawing, 7 below it and 29 of the figure.
-    walk(Scene::open_studio_assets, 82);
+    walk(Scene::open_studio_assets, 83);
 }
 
 #[test]

@@ -75,3 +75,13 @@ fn editor_text_kinds() {
 fn editor_textures() {
     every_scene("editor_textures", Scene::open_textures);
 }
+
+#[test]
+fn editor_video() {
+    every_scene("editor_video", Scene::open_video);
+}
+
+#[test]
+fn editor_video_strip() {
+    every_scene("editor_video_strip", Scene::open_video_strip);
+}

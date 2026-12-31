@@ -31,5 +31,9 @@
   "errorNoMicrophone": "Yuragi cannot hear the microphone. Check that it is plugged in, and that your system lets apps use it.",
   "@errorNoMicrophone": {
     "description": "The voice cannot be recorded"
+  },
+  "errorVideoFailed": "The video could not be made. Try again, or with another quality.",
+  "@errorVideoFailed": {
+    "description": "A video could not be exported"
   }
 }

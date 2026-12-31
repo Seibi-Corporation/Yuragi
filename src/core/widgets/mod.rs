@@ -14,7 +14,7 @@ mod text;
 pub use brand::{YuragiIconView, YuragiLivingDrops, YuragiLogo};
 pub use buttons::{YuragiButton, YuragiButtonVariant, YuragiIconButton};
 pub use dialogs::{YuragiDialog, YuragiDialogAnswer, YuragiModal};
-pub use feedback::{YuragiNotice, YuragiToast, YuragiToastEnd, YuragiTone};
+pub use feedback::{YuragiNotice, YuragiProgress, YuragiToast, YuragiToastEnd, YuragiTone};
 pub use fields::{YuragiCodeField, YuragiNumberField, YuragiTextField};
 pub use interaction::{YuragiFade, YuragiFocusRing, YuragiTooltip};
 pub use layout::{YuragiPage, YuragiSection};

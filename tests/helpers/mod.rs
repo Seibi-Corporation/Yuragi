@@ -20,6 +20,7 @@ pub mod sample_picture;
 pub mod sample_sound;
 pub mod sample_texts;
 pub mod sample_uml;
+pub mod sample_video;
 pub mod source_files;
 
 pub use app_harness::{AppHarness, Scene, open_menu};

@@ -5,7 +5,7 @@ use super::super::super::data::services::{Arrange, Guide, Player, TruthTable};
 use super::{
     AnimationEditing, Arrivals, BlocksTable, Camera, Change, CurveEditing, FromText, Gesture, Held,
     History, PanelGroup, Parade, Pen, PointsEditing, Reel, Selection, Show, SoundRoom, Stage,
-    Studio, TextDraft,
+    Studio, TextDraft, VideoDesk,
 };
 
 use super::from_text::LastText;
@@ -47,6 +47,8 @@ pub struct EditorState {
     pub arrange_way: Arrange,
     /// The speakers and the microphone.
     pub room: SoundRoom,
+    /// The video of the timeline.
+    pub video: VideoDesk,
     /// What moves by itself now.
     pub stage: Stage,
     pub(super) held: Option<Held>,
@@ -105,9 +107,19 @@ impl EditorState {
         self.room.hush();
         self.room.finish_voice();
         let room = std::mem::take(&mut self.room);
+        let video = std::mem::take(&mut self.video);
         let copied_text = std::mem::take(&mut self.copied_text);
         let studio = self.studio.is_some().then(Studio::default);
-        *self = Self { diagram, clipboard, camera, room, copied_text, studio, ..Self::default() };
+        *self = Self {
+            diagram,
+            clipboard,
+            camera,
+            room,
+            video,
+            copied_text,
+            studio,
+            ..Self::default()
+        };
         self.reel.is_open = self.studio.is_some();
         self.fits_soon = true;
     }

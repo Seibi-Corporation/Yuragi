@@ -140,8 +140,9 @@ pub fn times(ui: &mut Ui, texts: &YuragiTexts, state: &EditorState) {
 }
 
 fn header(ui: &mut Ui, texts: &YuragiTexts, state: &mut EditorState, library: &LibraryState) {
+    let window = ui.available_width();
     ui.horizontal(|ui| {
-        ui.spacing_mut().item_spacing.x = YuragiSpacing::GAP_8;
+        ui.spacing_mut().item_spacing.x = YuragiSpacing::GAP_4;
         // In the studio they are under the canvas.
         let is_alone = state.studio().is_none();
         if is_alone {
@@ -149,7 +150,16 @@ fn header(ui: &mut Ui, texts: &YuragiTexts, state: &mut EditorState, library: &L
         }
         sounds(ui, texts, state);
         if is_alone {
-            times(ui, texts, state);
+            // Apart, or its letters would touch the ring of the one beside.
+            ui.add_space(YuragiSpacing::GAP_4);
+            if window < YuragiSizes::FILM_TIMES {
+                YuragiText::new(&clock(state.reel.time), YuragiTypography::LABEL).show(ui);
+            } else {
+                times(ui, texts, state);
+            }
+            ui.add_space(YuragiSpacing::GAP_8);
+        } else {
+            ui.add_space(YuragiSpacing::GAP_4);
         }
         if state.selected_shapes().next().is_some() {
             add(ui, texts, state, library);
@@ -161,9 +171,19 @@ fn header(ui: &mut Ui, texts: &YuragiTexts, state: &mut EditorState, library: &L
                 if studio.tip(&keys).show(ui).clicked() {
                     state.toggle_studio();
                 }
+                video_button(ui, texts, state);
             });
         }
     });
+}
+
+/// Opens the window that makes a video.
+pub fn video_button(ui: &mut Ui, texts: &YuragiTexts, state: &mut EditorState) {
+    let keys = tip(ui, texts, texts.video_title, YuragiAction::Video);
+    let video = YuragiIconButton::new(YuragiIcons::VIDEO, texts.video_title);
+    if video.tip(&keys).show(ui).clicked() {
+        state.video.open();
+    }
 }
 
 fn add(ui: &mut Ui, texts: &YuragiTexts, state: &mut EditorState, library: &LibraryState) {
@@ -174,6 +194,7 @@ fn add(ui: &mut Ui, texts: &YuragiTexts, state: &mut EditorState, library: &Libr
         if add.show(ui).clicked() {
             state.add_to_film();
         }
+        ui.add_space(YuragiSpacing::GAP_4);
     }
     add_clip(ui, texts, state, library);
 }

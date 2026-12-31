@@ -112,7 +112,6 @@ impl YuragiIcons {
         ],
         &[],
     );
-    pub const MINUS: YuragiIcon = icon("minus", &[&[(5.0, 12.0), (19.0, 12.0)]], &[]);
     pub const FIT: YuragiIcon = icon(
         "fit",
         &[
@@ -238,6 +237,7 @@ impl YuragiIcons {
         Self::CLOSE,
         Self::PLUS,
         Self::SAVE,
+        Self::VIDEO,
         Self::PLAY,
         Self::DELETE,
         Self::GALLERY,

@@ -18,6 +18,8 @@ pub enum Failure {
     NoSpeaker,
     /// There is none, or the system does not let the app use it.
     NoMicrophone,
+    /// The video could not be made.
+    VideoFailed,
 }
 
 impl Failure {
@@ -32,6 +34,7 @@ impl Failure {
             Self::SoundTooLong => texts.error_sound_too_long,
             Self::NoSpeaker => texts.error_no_speaker,
             Self::NoMicrophone => texts.error_no_microphone,
+            Self::VideoFailed => texts.error_video_failed,
         }
     }
 }

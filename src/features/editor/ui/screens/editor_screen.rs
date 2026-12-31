@@ -8,13 +8,16 @@ use super::super::state::{
     Workshop,
 };
 use super::super::widgets::{
-    DocumentKeys, DocumentToast, EditorToolbar, SaveQuestion, ShowCanvas, StatusBar,
+    DocumentKeys, DocumentToast, EditorToolbar, FilmCamera, FilmOrder, SaveQuestion, ShowCanvas,
+    StatusBar,
 };
 use super::editor_panels::{EditorPanels, Side};
 use super::library_screen::LibraryScreen;
 use super::workshop_screen::WorkshopScreen;
 use crate::core::l10n::YuragiTexts;
 use crate::core::shortcuts::{YuragiAction, YuragiKeys};
+use crate::core::theme::YuragiTheme;
+use crate::core::video::VideoSize;
 
 /// What the person asked for. The app decides where it leads.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -133,7 +136,7 @@ impl EditorScreen {
     }
 
     /// Goes on with files and questions, also while another screen shows.
-    pub fn update(&mut self, ctx: &Context, texts: &YuragiTexts) {
+    pub fn update(&mut self, ctx: &Context, texts: &'static YuragiTexts) {
         let found = self.document.update(ctx, &mut self.state, texts.editor_untitled);
         match found {
             Some((Wanted::Picture, path)) => {
@@ -142,6 +145,17 @@ impl EditorScreen {
             Some((Wanted::Sound, path)) => {
                 let time = self.state.reel.time;
                 self.canvas().room.bring_wanted(ctx, path, time);
+            }
+            Some((Wanted::Video, path)) => {
+                let state = self.canvas();
+                let order = FilmOrder {
+                    diagram: state.diagram().clone(),
+                    theme: YuragiTheme::current(ctx),
+                    texts,
+                    size: VideoSize::FULL,
+                    quality: state.video.quality,
+                };
+                state.video.start(FilmCamera::start(ctx, order, path));
             }
             Some((Wanted::BringWidgets, path)) => self.library.bring(&path),
             Some((Wanted::ShareWidgets, path)) => {
@@ -158,6 +172,11 @@ impl EditorScreen {
         }
         if self.canvas().room.take_wish() {
             self.document.ask(ctx, Wanted::Sound, "");
+        }
+        if self.canvas().video.take_wish() {
+            let name = self.document.name();
+            let name = name.as_deref().unwrap_or(texts.video_save_name);
+            self.document.ask(ctx, Wanted::Video, name);
         }
         if self.canvas().arrivals.take_wish() {
             self.document.ask(ctx, Wanted::Picture, "");

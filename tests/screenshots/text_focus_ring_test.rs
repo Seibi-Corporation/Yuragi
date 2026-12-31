@@ -19,3 +19,9 @@ fn the_window_of_a_text_shows_its_ring() {
 fn what_goes_in_order_shows_its_ring() {
     walk(Scene::open_arranged, 74);
 }
+
+#[test]
+fn the_video_shows_its_ring() {
+    walk(Scene::open_video, 5);
+    walk(Scene::open_video_strip, 104);
+}

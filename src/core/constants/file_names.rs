@@ -10,6 +10,9 @@ impl FileNames {
     pub const LIBRARY: &'static str = "yuragilib";
     pub const PICTURES: [&'static str; 7] = ["png", "jpg", "jpeg", "webp", "gif", "bmp", "svg"];
     pub const SOUNDS: [&'static str; 6] = ["mp3", "wav", "ogg", "flac", "m4a", "aac"];
+    pub const VIDEO: &'static str = "mp4";
+    /// The one of a file that is not complete yet.
+    pub const UNDONE: &'static str = "part";
     /// The first tag in the code of a drawing.
     pub const SVG_TAG: &'static str = "svg";
     /// What a person saved to use again.
