@@ -1,13 +1,14 @@
 use egui::Key;
 use egui_kittest::kittest::Queryable as _;
 use yuragi::core::l10n::AppLanguage;
+use yuragi::features::settings::Appearance;
 
-use crate::helpers::Scene;
+use crate::helpers::{Scene, open_menu};
 
 #[test]
 fn it_opens_and_leaves_with_escape_or_with_the_keyboard() {
     let texts = AppLanguage::English.texts();
-    for keys in [vec![Key::Escape], vec![Key::Tab; 9]] {
+    for keys in [vec![Key::Escape], vec![Key::Tab; 5]] {
         let mut harness = Scene::default().open_settings();
         assert!(harness.query_by_label(texts.settings_theme_dark).is_some());
         for key in keys {
@@ -19,10 +20,21 @@ fn it_opens_and_leaves_with_escape_or_with_the_keyboard() {
 }
 
 #[test]
-fn it_stays_open_after_a_choice() {
+fn a_choice_counts_and_closes_the_list() {
     let texts = AppLanguage::English.texts();
     let mut harness = Scene::default().open_settings();
     harness.get_by_label(texts.settings_theme_dark).click();
     harness.run();
-    assert!(harness.query_by_label(texts.settings_theme_light).is_some());
+    assert!(harness.query_by_label(texts.settings_theme_dark).is_none());
+    assert_eq!(harness.state().settings().appearance(), Appearance::Dark);
+}
+
+#[test]
+fn the_editor_has_everything_in_one_menu() {
+    let texts = AppLanguage::English.texts();
+    let mut harness = Scene::default().open_editor();
+    open_menu(&mut harness, texts.settings_open);
+    for label in [texts.settings_theme_dark, texts.settings_language_spanish] {
+        assert!(harness.query_by_label(label).is_some(), "{label}");
+    }
 }

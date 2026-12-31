@@ -97,7 +97,7 @@ pub fn shape_at(state: &EditorState, place: Pos2) -> Option<ObjectId> {
 }
 
 /// Wheel, pinch, middle button, or Space and drag. Says if it is panning now.
-fn navigate(ui: &Ui, view: Rect, state: &mut EditorState) -> bool {
+pub fn navigate(ui: &Ui, view: Rect, state: &mut EditorState) -> bool {
     let place = ui.input(|input| input.pointer.latest_pos()).filter(|place| view.contains(*place));
     let is_ours = place.is_some_and(|place| ui.ctx().layer_id_at(place) == Some(ui.layer_id()));
     let Some(place) = place.filter(|_| is_ours) else { return false };

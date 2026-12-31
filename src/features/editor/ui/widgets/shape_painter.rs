@@ -1,6 +1,7 @@
 use egui::{Color32, Painter, Pos2, Rect, Shape as Drawing, Stroke, StrokeKind, pos2, vec2};
 
 use super::super::super::data::models::ShapeKind;
+use super::part_painter;
 use crate::core::theme::{YuragiRadius, YuragiSwatchColors};
 
 /// How many lines make half of the curve of a cylinder.
@@ -10,7 +11,8 @@ const CURVE_STEPS: u8 = 24;
 pub struct ShapePainter;
 
 impl ShapePainter {
-    /// `zoom` scales what is not in `frame`, as the round corners.
+    /// `zoom` scales what is not in `frame`, as the round corners. `level` is
+    /// the one of a part, from 0 to 100.
     pub fn paint(
         painter: &Painter,
         kind: ShapeKind,
@@ -18,6 +20,7 @@ impl ShapePainter {
         colors: YuragiSwatchColors,
         outline: f32,
         zoom: f32,
+        level: f32,
     ) {
         let stroke = Stroke::new(outline, colors.outline);
         let polygon = |points| {
@@ -60,6 +63,11 @@ impl ShapePainter {
             }
             ShapeKind::Cylinder => cylinder(painter, frame, colors.fill, stroke),
             ShapeKind::Text => {}
+            ShapeKind::Switch => part_painter::switch(painter, frame, colors, stroke, level),
+            ShapeKind::Button => part_painter::button(painter, frame, colors, stroke, zoom),
+            ShapeKind::Slider => part_painter::slider(painter, frame, colors, stroke, level),
+            ShapeKind::Lamp => part_painter::lamp(painter, frame, colors, stroke, level),
+            ShapeKind::Meter => part_painter::meter(painter, frame, colors, stroke, level),
         }
     }
 }

@@ -87,8 +87,14 @@ impl YuragiApp {
         self.apply_theme(ui.ctx());
         let texts = self.settings.language().texts();
         self.answer_window(ui.ctx());
-        let over_drawing = self.screen == AppScreen::Welcome;
-        let settings = |ui: &mut Ui| SettingsMenu::show(ui, &mut self.settings, over_drawing);
+        let is_editor = self.screen == AppScreen::Editor;
+        let settings = |ui: &mut Ui| {
+            if is_editor {
+                SettingsMenu::show(ui, &mut self.settings);
+            } else {
+                SettingsMenu::show_apart(ui, &mut self.settings);
+            }
+        };
         match self.screen {
             AppScreen::Welcome => {
                 let has_gallery = self.environment.has_gallery();

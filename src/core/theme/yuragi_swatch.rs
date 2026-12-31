@@ -25,6 +25,8 @@ pub struct YuragiSwatchColors {
     pub fill: Color32,
     pub outline: Color32,
     pub text: Color32,
+    /// The light of a lamp that is on, and what stands out over `outline`.
+    pub glow: Color32,
 }
 
 impl YuragiSwatch {
@@ -40,6 +42,22 @@ impl YuragiSwatch {
 
     #[must_use]
     pub const fn colors(self, theme: YuragiTheme) -> YuragiSwatchColors {
+        let glow = match self {
+            Self::Paper | Self::Amber => P::AMBER_400,
+            Self::Vermilion => P::VERMILION_400,
+            Self::Green => P::GREEN_300,
+            Self::Blue => P::BLUE_300,
+            Self::Crimson => P::CRIMSON_300,
+            Self::Ink => match theme {
+                YuragiTheme::Dark => P::INK_800,
+                YuragiTheme::Light | YuragiTheme::HighContrast => P::WHITE,
+            },
+        };
+        let base = self.base(theme);
+        YuragiSwatchColors { glow, ..base }
+    }
+
+    const fn base(self, theme: YuragiTheme) -> YuragiSwatchColors {
         match theme {
             YuragiTheme::Light => match self {
                 Self::Paper => colors(P::WHITE, P::INK_800, P::INK_800),
@@ -73,5 +91,5 @@ impl YuragiSwatch {
 }
 
 const fn colors(fill: Color32, outline: Color32, text: Color32) -> YuragiSwatchColors {
-    YuragiSwatchColors { fill, outline, text }
+    YuragiSwatchColors { fill, outline, text, glow: fill }
 }

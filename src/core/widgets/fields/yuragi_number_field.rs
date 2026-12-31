@@ -12,16 +12,23 @@ pub struct YuragiNumberField<'a> {
     label: &'a str,
     width: f32,
     least: f32,
+    most: f32,
 }
 
 impl<'a> YuragiNumberField<'a> {
     pub const fn new(label: &'a str, width: f32) -> Self {
-        Self { label, width, least: f32::NEG_INFINITY }
+        Self { label, width, least: f32::NEG_INFINITY, most: f32::INFINITY }
     }
 
     /// The smallest number it takes.
     pub const fn least(mut self, least: f32) -> Self {
         self.least = least;
+        self
+    }
+
+    /// The largest number it takes.
+    pub const fn most(mut self, most: f32) -> Self {
+        self.most = most;
         self
     }
 
@@ -43,7 +50,7 @@ impl<'a> YuragiNumberField<'a> {
             let size = vec2(self.width, YuragiSizes::CONTROL);
             ui.spacing_mut().interact_size = size;
             let field = DragValue::new(value)
-                .range(self.least..=f32::INFINITY)
+                .range(self.least..=self.most)
                 .max_decimals(0)
                 .update_while_editing(false);
             let response = ui.add_sized(size, field);

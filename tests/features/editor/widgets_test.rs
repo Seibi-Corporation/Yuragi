@@ -27,7 +27,11 @@ fn what_is_selected_becomes_a_widget_and_comes_back_with_a_click() {
     press_label(&mut harness, texts.editor_widget_save);
     assert_eq!(harness.state().library().widgets()[0].name, "Switch", "its first words");
     assert!(harness.query_by_label(&texts.editor_widget_saved("Switch")).is_some());
-    press_label(&mut harness, "Switch");
+    // The first one is the widget: the part with that name goes below.
+    harness.get_all_by_label("Switch").next().unwrap().focus();
+    harness.run();
+    harness.key_press(Key::Enter);
+    harness.run();
     assert_eq!(editor(&harness).diagram().shapes().len(), 8);
     assert_eq!(editor(&harness).selection().ids().len(), 4);
 }

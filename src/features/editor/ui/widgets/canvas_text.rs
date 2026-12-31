@@ -2,23 +2,31 @@ use std::sync::Arc;
 
 use egui::text::LayoutJob;
 use egui::{
-    Align, Align2, FontId, Frame, Galley, Id, Key, Margin, Modifiers, Rect, TextEdit, Ui, vec2,
+    Align, Align2, Color32, FontId, Frame, Galley, Id, Key, Margin, Modifiers, Rect, TextEdit, Ui,
+    pos2, vec2,
 };
 
 use super::super::super::data::models::Shape;
 use super::super::state::EditorState;
 use crate::core::constants::YuragiShortcuts;
 use crate::core::l10n::YuragiTexts;
-use crate::core::theme::{YuragiCanvas, YuragiTheme, YuragiTypography};
+use crate::core::theme::{YuragiCanvas, YuragiColors, YuragiTheme, YuragiTypography};
 
 /// The words of a shape, in its middle.
 pub fn paint_text(ui: &Ui, shape: &Shape, frame: Rect, zoom: f32) {
     if shape.text.is_empty() || font(zoom).size < YuragiCanvas::TEXT_VISIBLE {
         return;
     }
-    let color = shape.swatch.colors(YuragiTheme::current(ui.ctx())).text;
+    let color = color(ui, shape);
     let galley = lay_out(ui, shape, &shape.text, zoom);
-    let corner = frame.center() - vec2(0.0, galley.size().y / 2.0);
+    let place = place(shape, frame, galley.size().y, zoom);
+    let corner = pos2(place.center().x, place.top());
+    if shape.kind.has_words_below() {
+        // A connector can pass under the words.
+        let band = Align2::CENTER_TOP.anchor_size(corner, galley.size());
+        let background = YuragiColors::of(ui.ctx()).background;
+        ui.painter().rect_filled(band.expand2(vec2(zoom, 0.0)), 0.0, background);
+    }
     ui.painter().galley(corner, galley, color);
 }
 
@@ -41,10 +49,10 @@ pub fn show(ui: &mut Ui, texts: &YuragiTexts, state: &mut EditorState) {
 
     let zoom = state.camera.zoom();
     let frame = state.camera.rect_to_screen(shape.frame);
-    let color = shape.swatch.colors(YuragiTheme::current(ui.ctx())).text;
+    let color = color(ui, &shape);
     let width = text_width(&shape) * zoom;
     let height = lay_out(ui, &shape, &draft.text, zoom).size().y.max(font(zoom).size);
-    let place = Rect::from_center_size(frame.center(), vec2(width, height));
+    let place = place(&shape, frame, height, zoom);
     let mut text = draft.text;
     let id = field_id();
     ui.visuals_mut().text_cursor.stroke.color = color;
@@ -74,6 +82,8 @@ pub fn show(ui: &mut Ui, texts: &YuragiTexts, state: &mut EditorState) {
     } else if done || response.lost_focus() {
         let margin = 2.0 * YuragiCanvas::TEXT_MARGIN;
         let height = lay_out(ui, &shape, &text, 1.0).size().y + margin;
+        // Words that go below do not need a larger shape.
+        let height = if shape.kind.has_words_below() { 0.0 } else { height };
         state.finish_text(height);
         // The keyboard stays with the shape.
         if done {
@@ -94,14 +104,35 @@ fn font(zoom: f32) -> FontId {
     font
 }
 
+/// Where words this tall go: in the middle of the shape, or under it.
+fn place(shape: &Shape, frame: Rect, height: f32, zoom: f32) -> Rect {
+    let size = vec2(text_width(shape) * zoom, height);
+    if shape.kind.has_words_below() {
+        let top = frame.center_bottom() + vec2(0.0, YuragiCanvas::TEXT_BELOW * zoom);
+        return Align2::CENTER_TOP.anchor_size(top, size);
+    }
+    Rect::from_center_size(frame.center(), size)
+}
+
+/// The color of the words: the one of the shape, or of the canvas under it.
+fn color(ui: &Ui, shape: &Shape) -> Color32 {
+    if shape.kind.has_words_below() {
+        return YuragiColors::of(ui.ctx()).text;
+    }
+    shape.swatch.colors(YuragiTheme::current(ui.ctx())).text
+}
+
 /// How wide a text can be, at 100 %.
 fn text_width(shape: &Shape) -> f32 {
+    if shape.kind.has_words_below() {
+        return shape.frame.width().max(YuragiCanvas::SHAPE[0]);
+    }
     let room = shape.frame.width() * shape.kind.text_width() - 2.0 * YuragiCanvas::TEXT_MARGIN;
     room.max(YuragiCanvas::TEXT_MARGIN)
 }
 
 fn lay_out(ui: &Ui, shape: &Shape, text: &str, zoom: f32) -> Arc<Galley> {
-    let color = shape.swatch.colors(YuragiTheme::current(ui.ctx())).text;
+    let color = color(ui, shape);
     let width = text_width(shape) * zoom;
     let mut job = LayoutJob::simple(text.to_owned(), font(zoom), color, width);
     job.halign = Align::Center;

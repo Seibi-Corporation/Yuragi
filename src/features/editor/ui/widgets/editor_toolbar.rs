@@ -31,6 +31,10 @@ impl EditorToolbar {
                 command_button(ui, texts, state, command);
             }
             ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
+                let keys = YuragiShortcuts::TEST;
+                if with_keys(ui, texts, YuragiIcons::PLAY, texts.editor_test, keys).clicked() {
+                    state.start_test();
+                }
                 settings(ui);
                 let keys = YuragiShortcuts::FULL_SCREEN;
                 let label = texts.editor_full_screen;

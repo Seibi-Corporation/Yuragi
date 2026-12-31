@@ -10,6 +10,7 @@ use yuragi::features::settings::{AppSettings, Appearance, Motion, SettingsState}
 use super::fake_files::FakeFiles;
 use super::fake_settings::FakeSettings;
 use super::fake_widgets::FakeWidgets;
+use super::sample_circuit::draw_circuit;
 use super::sample_diagram::draw_sample;
 
 /// The app in a window of a test.
@@ -142,10 +143,28 @@ impl Scene {
         harness
     }
 
-    /// The menu of theme, language and motion.
+    /// The menu of the theme.
     pub fn open_settings(self) -> AppHarness {
         let mut harness = self.open();
-        open_menu(&mut harness, self.language.texts().settings_open);
+        open_menu(&mut harness, self.language.texts().settings_theme);
+        harness
+    }
+
+    /// One of each part, with the one that has an action selected.
+    pub fn open_circuit(self) -> AppHarness {
+        let mut harness = self.open_editor();
+        let button = draw_circuit(harness.state_mut().editor_mut());
+        harness.state_mut().editor_mut().select([button]);
+        harness.run();
+        harness
+    }
+
+    /// The same circuit while it is used.
+    pub fn open_test(self) -> AppHarness {
+        let mut harness = self.open_circuit();
+        harness.key_press(Key::F5);
+        harness.run();
+        assert!(harness.state().editor().player().is_some());
         harness
     }
 

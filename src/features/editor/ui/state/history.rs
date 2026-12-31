@@ -8,6 +8,8 @@ const STEPS: usize = 200;
 pub enum Change {
     Nudge(Vec<ObjectId>),
     Frame(ObjectId),
+    Level(ObjectId),
+    Rule(ObjectId),
 }
 
 /// The diagrams before and after the current one.

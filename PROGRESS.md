@@ -6,8 +6,8 @@
 | 2 | Canvas, shapes, connectors, undo | Done |
 | 3 | Save and open, background, full screen | Done |
 | 4 | Reusable widgets | Done |
-| 5 | Actions: when, if, then | Next |
-| 6 | On-demand animations and their panel | |
+| 5 | Actions: when, if, then | Done |
+| 6 | On-demand animations and their panel | Next |
 | 7 | UML, and diagrams from code | |
 | 8 | Pages, layers and exports | |
 | 9 | Polish, installer, video | |
@@ -20,6 +20,10 @@
 - Guides that line shapes up, zoom, and undo for everything.
 - `.yuragi` files. It asks before losing changes, and unsaved work comes back
   after a crash or a power cut.
+- Parts that answer: switch, button, slider, lamp and meter. Join a switch to a
+  lamp and press Test: it turns on, with nothing to program.
+- Actions for the rest: when something happens, only if something is true, then
+  another object turns, changes color, appears or disappears.
 - Your own widgets: select what you drew, save it with a name, and use it again
   in any diagram with a click. A removed one can come back.
 - Groups that move as one.
@@ -46,6 +50,7 @@
 | Ctrl + D, C, X, V | Duplicate, copy, cut, paste |
 | Ctrl + ] and Ctrl + [ | Bring to front, send to back |
 | Ctrl + N, O, S | New, open, save. Ctrl + Shift + S saves in another file |
+| F5 | Test the diagram, and stop |
 | F11 | Full screen |
 | Ctrl + Z, Ctrl + Shift + Z | Undo, redo |
 | Ctrl + plus, minus, 0, 1 | Zoom in, zoom out, actual size, see everything |
@@ -63,6 +68,7 @@ written again from zero for Yuragi.
   package, note, lifeline, state, and database table.
 - Ends of a connector: inheritance, composition, aggregation, one and many.
   Dashed and curved lines, and words on them.
+- Actions written as short code, besides the panel.
 - A diagram from text, seen while it is written: Mermaid, PlantUML, SQL
   (`CREATE TABLE`), CSV, and a plain list with indents. All of it works offline.
 - Automatic layouts: flow, tree, radial, organic and circle.

@@ -2,8 +2,8 @@ use egui::{CentralPanel, Context, Frame, Panel, Stroke, Ui, ViewportCommand};
 
 use super::super::state::{DocumentAction, DocumentState, EditorState, LibraryState};
 use super::super::widgets::{
-    BackgroundPanel, Canvas, DocumentKeys, DocumentToast, EditorToolbar, Inspector, SaveQuestion,
-    ShapesPanel, Shortcuts, StatusBar,
+    BackgroundPanel, Canvas, DocumentKeys, DocumentToast, EditorToolbar, Inspector, PlayBar,
+    PlayCanvas, SaveQuestion, ShapesPanel, Shortcuts, StatusBar,
 };
 use crate::core::l10n::YuragiTexts;
 use crate::core::theme::{YuragiBorders, YuragiColors, YuragiSizes, YuragiSpacing};
@@ -82,6 +82,14 @@ impl EditorScreen {
             .fill(colors.surface)
             .stroke(Stroke::new(YuragiBorders::THIN, colors.divider))
             .inner_margin(YuragiSpacing::GAP_8);
+        if state.player().is_some() {
+            Panel::top("editor_play_bar")
+                .show_separator_line(false)
+                .frame(panel)
+                .show(ui, |ui| PlayBar::show(ui, texts, state));
+            CentralPanel::no_frame().show(ui, |ui| PlayCanvas::show(ui, texts, state));
+            return None;
+        }
         let leaves = Panel::top("editor_toolbar")
             .show_separator_line(false)
             .frame(panel)

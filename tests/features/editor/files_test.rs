@@ -60,7 +60,7 @@ fn a_diagram_opens_from_the_start_screen() {
     harness.run();
     assert_eq!(harness.state().screen(), AppScreen::Editor);
     assert_eq!(harness.state().editor().diagram(), &sample);
-    assert!(harness.query_by_label("Lamp").is_some(), "the name shows");
+    assert!(harness.query_all_by_label("Lamp").count() > 1, "the name shows, besides the part");
 }
 
 #[test]

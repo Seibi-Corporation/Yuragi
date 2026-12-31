@@ -19,5 +19,8 @@ pub use fields::{YuragiNumberField, YuragiTextField};
 pub use interaction::YuragiFocusRing;
 pub use layout::{YuragiPage, YuragiSection};
 pub use menus::YuragiMenu;
-pub use selection::{YuragiChoice, YuragiChoiceGroup, YuragiSwatchChoice, YuragiSwatchPicker};
+pub use selection::{
+    YuragiChoice, YuragiChoiceGroup, YuragiIconSelect, YuragiSelect, YuragiSwatchChoice,
+    YuragiSwatchPicker,
+};
 pub use text::YuragiText;

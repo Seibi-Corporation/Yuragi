@@ -1,8 +1,9 @@
 use egui::{Frame, Key, Rect, ScrollArea, Ui, vec2};
 
-use super::super::super::data::models::Shape;
+use super::super::super::data::models::{Shape, ShapeKind};
 use super::super::state::{EditorState, LibraryState};
 use super::editor_names::{kind_name, swatch_name};
+use super::rules_panel::RulesPanel;
 use crate::core::l10n::YuragiTexts;
 use crate::core::theme::{
     YuragiCanvas, YuragiColors, YuragiSpacing, YuragiSwatch, YuragiTheme, YuragiTypography,
@@ -36,6 +37,7 @@ impl Inspector {
             ui.add_space(YuragiSpacing::GAP_8);
             if let Some(shape) = &single {
                 frame(ui, texts, state, shape);
+                level(ui, texts, state, shape);
                 ui.add_space(YuragiSpacing::GAP_12);
             }
             if state.selected_shapes().next().is_some() {
@@ -44,7 +46,9 @@ impl Inspector {
                 ui.add_space(YuragiSpacing::GAP_12);
                 widget(ui, texts, state, library);
             }
-            if single.is_some() {
+            if let Some(shape) = &single {
+                ui.add_space(YuragiSpacing::GAP_16);
+                RulesPanel::show(ui, texts, state, shape);
                 ui.add_space(YuragiSpacing::GAP_16);
                 let muted = YuragiColors::of(ui.ctx()).muted;
                 for hint in [texts.editor_write_hint, texts.editor_connect_hint] {
@@ -92,6 +96,22 @@ fn frame(ui: &mut Ui, texts: &YuragiTexts, state: &mut EditorState, shape: &Shap
         state.set_frame(shape.id, changed);
     }
     if is_done {
+        state.close_step();
+    }
+}
+
+fn level(ui: &mut Ui, texts: &YuragiTexts, state: &mut EditorState, shape: &Shape) {
+    if !shape.kind.is_part() || shape.kind == ShapeKind::Button {
+        return;
+    }
+    let mut level = shape.level;
+    let width = ui.available_width();
+    let field = YuragiNumberField::new(texts.editor_level, width);
+    let field = field.least(0.0).most(Shape::FULL).show(ui, &mut level);
+    if (level - shape.level).abs() > f32::EPSILON {
+        state.set_level(shape.id, level);
+    }
+    if field.drag_stopped() || field.lost_focus() {
         state.close_step();
     }
 }

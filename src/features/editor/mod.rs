@@ -4,12 +4,13 @@ mod data;
 mod ui;
 
 pub use data::models::{
-    Background, Connector, Diagram, ObjectId, Pattern, Shape, ShapeKind, Side, Widget, WorkDraft,
+    Background, Check, Condition, Connector, Diagram, Effect, Event, ObjectId, Pattern, Rule,
+    Shape, ShapeKind, Side, Widget, WorkDraft,
 };
 pub use data::repositories::{
     DiagramRepository, FileDiagramRepository, FileWidgetRepository, WidgetRepository,
 };
-pub use data::services::{ConnectorRoute, DiagramFile, Guide, Snapping};
+pub use data::services::{ConnectorRoute, DiagramFile, Guide, Player, Snapping};
 pub use ui::screens::{EditorAction, EditorScreen};
 pub use ui::state::{
     Camera, DocumentAction, DocumentState, EditorState, Gesture, Grip, LibraryNotice, LibraryState,

@@ -24,13 +24,25 @@ impl ShapesPanel {
                 widgets(ui, texts, state, library);
                 ui.add_space(YuragiSpacing::GAP_12);
             }
-            YuragiText::new(texts.editor_shapes, YuragiTypography::LABEL).show(ui);
-            for kind in ShapeKind::ALL {
-                let response = PanelTile::shape(ui, kind, kind_name(kind, texts));
-                answer(ui, &response, state, || NewObject::Shape(kind));
-            }
+            shapes(ui, texts, state, texts.editor_shapes, &ShapeKind::FIGURES);
+            ui.add_space(YuragiSpacing::GAP_12);
+            shapes(ui, texts, state, texts.editor_parts, &ShapeKind::PARTS);
             ui.add_space(YuragiSpacing::GAP_4);
         });
+    }
+}
+
+fn shapes(
+    ui: &mut Ui,
+    texts: &YuragiTexts,
+    state: &mut EditorState,
+    title: &str,
+    kinds: &[ShapeKind],
+) {
+    YuragiText::new(title, YuragiTypography::LABEL).show(ui);
+    for kind in kinds.iter().copied() {
+        let response = PanelTile::shape(ui, kind, kind_name(kind, texts));
+        answer(ui, &response, state, || NewObject::Shape(kind));
     }
 }
 

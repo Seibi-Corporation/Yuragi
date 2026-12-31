@@ -2,7 +2,7 @@ use std::collections::{BTreeSet, HashMap};
 
 use egui::{Rect, Vec2};
 
-use super::{Background, Connector, ObjectId, Shape, ShapeKind};
+use super::{Background, Connector, ObjectId, Rule, Shape, ShapeKind};
 use crate::core::theme::YuragiSwatch;
 
 /// Everything a person has drawn. The last shape is the one on top.
@@ -10,6 +10,7 @@ use crate::core::theme::YuragiSwatch;
 pub struct Diagram {
     shapes: Vec<Shape>,
     connectors: Vec<Connector>,
+    rules: Vec<Rule>,
     last_id: u32,
     pub background: Background,
 }
@@ -50,18 +51,21 @@ impl Diagram {
     pub fn from_parts(
         shapes: Vec<Shape>,
         connectors: Vec<Connector>,
+        rules: Vec<Rule>,
         background: Background,
     ) -> Option<Self> {
-        let ids: Vec<_> =
-            shapes.iter().map(|one| one.id).chain(connectors.iter().map(|one| one.id)).collect();
+        let ids = shapes.iter().map(|one| one.id);
+        let ids = ids.chain(connectors.iter().map(|one| one.id));
+        let ids: Vec<_> = ids.chain(rules.iter().map(|one| one.id)).collect();
         let unique: BTreeSet<_> = ids.iter().collect();
         let last_id = ids.iter().map(|id| id.0).max().unwrap_or_default();
         let is_shape = |id| shapes.iter().any(|shape| shape.id == id);
         let are_joined = connectors
             .iter()
             .all(|one| one.from != one.to && is_shape(one.from) && is_shape(one.to));
-        let fits = unique.len() == ids.len() && are_joined && last_id < u32::MAX;
-        fits.then_some(Self { shapes, connectors, last_id, background })
+        let have_objects = rules.iter().all(|rule| rule.objects().into_iter().all(is_shape));
+        let fits = unique.len() == ids.len() && are_joined && have_objects && last_id < u32::MAX;
+        fits.then_some(Self { shapes, connectors, rules, last_id, background })
     }
 
     /// The box around every shape, or `None` when there are none.
@@ -72,7 +76,15 @@ impl Diagram {
 
     pub fn add(&mut self, kind: ShapeKind, frame: Rect, swatch: YuragiSwatch) -> ObjectId {
         let id = self.next_id();
-        self.shapes.push(Shape { id, kind, frame, text: String::new(), swatch, group: None });
+        self.shapes.push(Shape {
+            id,
+            kind,
+            frame,
+            text: String::new(),
+            swatch,
+            group: None,
+            level: 0.0,
+        });
         id
     }
 
@@ -89,10 +101,39 @@ impl Diagram {
         Some(id)
     }
 
-    /// Takes objects out, and the connectors that would be left loose.
+    #[must_use]
+    pub fn rules(&self) -> &[Rule] {
+        &self.rules
+    }
+
+    /// The rules an object starts.
+    pub fn rules_of(&self, source: ObjectId) -> impl Iterator<Item = &Rule> {
+        self.rules.iter().filter(move |rule| rule.source == source)
+    }
+
+    /// Adds a rule, with a number of its own.
+    pub fn add_rule(&mut self, rule: &Rule) {
+        let id = self.next_id();
+        self.rules.push(Rule { id, ..rule.clone() });
+    }
+
+    /// Changes the rule with the same number.
+    pub fn set_rule(&mut self, rule: &Rule) {
+        if let Some(kept) = self.rules.iter_mut().find(|kept| kept.id == rule.id) {
+            kept.clone_from(rule);
+        }
+    }
+
+    pub fn remove_rule(&mut self, id: ObjectId) {
+        self.rules.retain(|rule| rule.id != id);
+    }
+
+    /// Takes objects out, and the connectors and rules that would be left
+    /// loose.
     pub fn remove(&mut self, ids: &[ObjectId]) {
         self.shapes.retain(|shape| !ids.contains(&shape.id));
         self.connectors.retain(|one| ![one.id, one.from, one.to].iter().any(|id| ids.contains(id)));
+        self.rules.retain(|rule| !rule.objects().iter().any(|id| ids.contains(id)));
     }
 
     /// The shapes that move with this one, and itself.
@@ -143,6 +184,10 @@ impl Diagram {
             if let (Some(from), Some(to)) = (new_ids.get(&one.from), new_ids.get(&one.to)) {
                 self.connect(*from, *to);
             }
+        }
+        for rule in &other.rules {
+            let id = self.next_id();
+            self.rules.extend(rule.moved(id, |id| new_ids.get(&id).copied()));
         }
         other.shapes.iter().filter_map(|shape| new_ids.get(&shape.id).copied()).collect()
     }

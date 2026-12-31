@@ -25,7 +25,11 @@ impl PanelTile {
         } else {
             let paper = YuragiSwatch::Paper.colors(YuragiTheme::current(ui.ctx()));
             let zoom = sample.width() / YuragiCanvas::SHAPE[0];
-            ShapePainter::paint(ui.painter(), kind, sample, paper, YuragiCanvas::OUTLINE, zoom);
+            // Half full, to show what each part does.
+            let level = YuragiCanvas::LEVEL_FULL / 2.0;
+            let level = if kind == ShapeKind::Switch { 2.0 * level } else { level };
+            let outline = YuragiCanvas::OUTLINE;
+            ShapePainter::paint(ui.painter(), kind, sample, paper, outline, zoom, level);
         }
         response
     }

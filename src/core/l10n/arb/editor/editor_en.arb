@@ -353,5 +353,171 @@
         "example": "Lamp"
       }
     }
+  },
+  "editorParts": "Interactive",
+  "@editorParts": {
+    "description": "Title of the shapes that answer"
+  },
+  "editorSwitch": "Switch",
+  "@editorSwitch": {
+    "description": "A part: turns on and off"
+  },
+  "editorButton": "Button",
+  "@editorButton": {
+    "description": "A part: turns others with each press"
+  },
+  "editorSlider": "Slider",
+  "@editorSlider": {
+    "description": "A part: gives a level"
+  },
+  "editorLamp": "Lamp",
+  "@editorLamp": {
+    "description": "A part: shines"
+  },
+  "editorMeter": "Meter",
+  "@editorMeter": {
+    "description": "A part: shows a level"
+  },
+  "editorNumbered": "{name} {number}",
+  "@editorNumbered": {
+    "description": "Name of an object with no text, with its number",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Lamp"
+      },
+      "number": {
+        "type": "String",
+        "example": "4"
+      }
+    }
+  },
+  "editorTest": "Test",
+  "@editorTest": {
+    "description": "Starts using the diagram"
+  },
+  "editorStop": "Stop",
+  "@editorStop": {
+    "description": "Goes back to drawing"
+  },
+  "editorTesting": "Testing: use the diagram. Nothing you do here changes the drawing.",
+  "@editorTesting": {
+    "description": "Shown while the diagram is used"
+  },
+  "editorLevel": "Level at the start",
+  "@editorLevel": {
+    "description": "Level of a part, from 0 to 100"
+  },
+  "editorActions": "Actions",
+  "@editorActions": {
+    "description": "Title of what an object does"
+  },
+  "editorActionsHint": "Join it with a connector and the signal goes by itself. Add an action for anything else.",
+  "@editorActionsHint": {
+    "description": "What an action is for"
+  },
+  "editorActionAdd": "Add action",
+  "@editorActionAdd": {
+    "description": "Adds what an object does"
+  },
+  "editorActionRemove": "Remove action",
+  "@editorActionRemove": {
+    "description": "Removes what an object does"
+  },
+  "editorWhen": "When",
+  "@editorWhen": {
+    "description": "What starts an action"
+  },
+  "editorPressed": "it is pressed",
+  "@editorPressed": {
+    "description": "What starts an action"
+  },
+  "editorTurnedOn": "it turns on",
+  "@editorTurnedOn": {
+    "description": "What starts an action"
+  },
+  "editorTurnedOff": "it turns off",
+  "@editorTurnedOff": {
+    "description": "What starts an action"
+  },
+  "editorChanged": "its level changes",
+  "@editorChanged": {
+    "description": "What starts an action"
+  },
+  "editorStarted": "the test starts",
+  "@editorStarted": {
+    "description": "What starts an action"
+  },
+  "editorThen": "Then",
+  "@editorThen": {
+    "description": "The object that changes"
+  },
+  "editorDoes": "does this",
+  "@editorDoes": {
+    "description": "What the object does"
+  },
+  "editorTurnOn": "turns on",
+  "@editorTurnOn": {
+    "description": "What an object does"
+  },
+  "editorTurnOff": "turns off",
+  "@editorTurnOff": {
+    "description": "What an object does"
+  },
+  "editorToggle": "switches",
+  "@editorToggle": {
+    "description": "What an object does: on to off, or off to on"
+  },
+  "editorCopy": "copies the level",
+  "@editorCopy": {
+    "description": "What an object does"
+  },
+  "editorSetLevel": "goes to a level",
+  "@editorSetLevel": {
+    "description": "What an object does"
+  },
+  "editorPaint": "changes color",
+  "@editorPaint": {
+    "description": "What an object does"
+  },
+  "editorShow": "appears",
+  "@editorShow": {
+    "description": "What an object does"
+  },
+  "editorHide": "disappears",
+  "@editorHide": {
+    "description": "What an object does"
+  },
+  "editorOnlyIf": "Only if",
+  "@editorOnlyIf": {
+    "description": "The condition of an action"
+  },
+  "editorAlways": "always",
+  "@editorAlways": {
+    "description": "An action with no condition"
+  },
+  "editorCheck": "it is",
+  "@editorCheck": {
+    "description": "What is asked of an object"
+  },
+  "editorIsOn": "on",
+  "@editorIsOn": {
+    "description": "A condition"
+  },
+  "editorIsOff": "off",
+  "@editorIsOff": {
+    "description": "A condition"
+  },
+  "editorAbove": "above",
+  "@editorAbove": {
+    "description": "A condition, followed by a level"
+  },
+  "editorBelow": "below",
+  "@editorBelow": {
+    "description": "A condition, followed by a level"
+  },
+  "editorAmount": "Level",
+  "@editorAmount": {
+    "description": "A level, from 0 to 100"
   }
 }

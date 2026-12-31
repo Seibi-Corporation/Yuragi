@@ -158,3 +158,25 @@ oldest excuse in the trade.
 **What I would improve.** A widget is a copy. If you fix the original, the ones
 you already placed stay as they were. Sometimes that is what you want and
 sometimes it is not, and the app should ask.
+
+---
+
+## 2026-12-30: The switch turns on the lamp
+
+In my first note I wrote that I was looking forward to this. It happened at ten
+at night, in a test called `a_switch_turns_on_the_lamp_it_is_joined_to`, and
+then in a picture with a small yellow sun.
+
+I had planned a panel of rules: when this, if that, then the other. I wrote it,
+and it is there. But halfway through I saw that the diagram already said it. If
+somebody draws an arrow from a switch to a lamp, what else could they mean? So
+the arrow carries the signal, and most people will never need the panel. The
+best interface I made today is one I did not have to draw.
+
+There is an old question in here. Two switches that turn each other off and on
+will never come to rest, and in general no program can tell you beforehand
+whether another one will ever stop. Turing proved it in 1936. My answer is much
+less deep than his: each object may change eight times, and then we all go home.
+
+**What I would improve.** A lamp joined to two switches listens to the last one
+that spoke. People will expect "and" and "or". They deserve parts for that.

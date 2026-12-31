@@ -3,7 +3,9 @@ use std::path::PathBuf;
 use egui::{Rect, pos2, vec2};
 use serde::{Deserialize, Serialize};
 
-use super::super::models::{Background, Connector, Diagram, ObjectId, Shape, ShapeKind, WorkDraft};
+use super::super::models::{
+    Background, Connector, Diagram, ObjectId, Rule, Shape, ShapeKind, WorkDraft,
+};
 use crate::core::errors::Failure;
 use crate::core::theme::YuragiSwatch;
 
@@ -24,6 +26,8 @@ pub struct DiagramFile {
     shapes: Vec<ShapeEntry>,
     #[serde(default)]
     connectors: Vec<Connector>,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    rules: Vec<Rule>,
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
@@ -40,6 +44,14 @@ struct ShapeEntry {
     color: YuragiSwatch,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     group: Option<u32>,
+    #[serde(default, skip_serializing_if = "is_zero")]
+    level: f32,
+}
+
+/// Most shapes have no level, and their files need not say so.
+#[expect(clippy::trivially_copy_pass_by_ref, reason = "serde")]
+fn is_zero(level: &f32) -> bool {
+    *level <= 0.0
 }
 
 impl DiagramFile {
@@ -55,6 +67,7 @@ impl DiagramFile {
             text: shape.text.clone(),
             color: shape.swatch,
             group: shape.group,
+            level: shape.level,
         });
         Self {
             version: VERSION,
@@ -62,6 +75,7 @@ impl DiagramFile {
             background: diagram.background,
             shapes: shapes.collect(),
             connectors: diagram.connectors().to_vec(),
+            rules: diagram.rules().to_vec(),
         }
     }
 
@@ -77,7 +91,9 @@ impl DiagramFile {
         }
         let shapes: Option<Vec<Shape>> = self.shapes.into_iter().map(ShapeEntry::check).collect();
         let diagram = shapes
-            .and_then(|shapes| Diagram::from_parts(shapes, self.connectors, self.background))
+            .and_then(|shapes| {
+                Diagram::from_parts(shapes, self.connectors, self.rules, self.background)
+            })
             .ok_or(Failure::Unreadable)?;
         Ok(WorkDraft { diagram, path: self.path })
     }
@@ -85,10 +101,11 @@ impl DiagramFile {
 
 impl ShapeEntry {
     fn check(self) -> Option<Shape> {
-        let numbers = [self.x, self.y, self.width, self.height];
+        let numbers = [self.x, self.y, self.width, self.height, self.level];
         let is_right = numbers.iter().all(|number| number.is_finite())
             && self.width > 0.0
             && self.height > 0.0
+            && (0.0..=Shape::FULL).contains(&self.level)
             && self.group.is_none_or(|group| group < u32::MAX / 2);
         is_right.then(|| Shape {
             id: self.id,
@@ -97,6 +114,7 @@ impl ShapeEntry {
             text: self.text,
             swatch: self.color,
             group: self.group,
+            level: self.level,
         })
     }
 }

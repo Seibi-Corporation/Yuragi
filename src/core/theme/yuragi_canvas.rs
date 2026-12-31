@@ -17,6 +17,18 @@ impl YuragiCanvas {
     /// A new shape, and a new text.
     pub const SHAPE: [f32; 2] = [160.0, 80.0];
     pub const TEXT: [f32; 2] = [160.0, 40.0];
+    /// The parts that answer.
+    pub const SWITCH: [f32; 2] = [80.0, 40.0];
+    pub const LAMP: [f32; 2] = [80.0, 80.0];
+    pub const BUTTON: [f32; 2] = [120.0, 48.0];
+    pub const BAR: [f32; 2] = [160.0, 32.0];
+    pub const LEVEL_FULL: f32 = 100.0;
+    /// Between a knob or a bulb and what is around, in outlines.
+    pub const KNOB_GAP: f32 = 3.0;
+    /// What an arrow key moves a slider.
+    pub const LEVEL_STEP: f32 = 5.0;
+    /// Between a part and its words.
+    pub const TEXT_BELOW: f32 = 6.0;
     pub const SHAPE_MIN: f32 = 24.0;
     /// Between a shape and the connected one that a click creates.
     pub const NEIGHBOR_GAP: f32 = 72.0;

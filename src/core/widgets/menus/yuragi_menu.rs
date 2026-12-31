@@ -10,6 +10,11 @@ pub struct YuragiMenu;
 
 impl YuragiMenu {
     pub fn show(button: &Response, content: impl FnOnce(&mut Ui)) {
+        Self::show_wide(button, YuragiSizes::MENU, content);
+    }
+
+    /// With a width of its own.
+    pub fn show_wide(button: &Response, width: f32, content: impl FnOnce(&mut Ui)) {
         let colors = YuragiColors::of(&button.ctx);
         let frame = Frame::new()
             .fill(colors.surface)
@@ -23,7 +28,7 @@ impl YuragiMenu {
             .align(RectAlign::BOTTOM_END)
             .gap(YuragiSpacing::GAP_4)
             .close_behavior(PopupCloseBehavior::CloseOnClickOutside)
-            .width(YuragiSizes::MENU)
+            .width(width)
             .frame(frame)
             .show(|ui| {
                 let scroll = ScrollArea::vertical().max_height(room.min(YuragiSizes::MENU_TALL));
@@ -35,8 +40,13 @@ impl YuragiMenu {
         if let Some(menu) = menu
             && Self::was_left(button, menu.response.layer_id)
         {
-            Popup::close_id(&button.ctx, Popup::default_response_id(button));
+            Self::close(button);
         }
+    }
+
+    /// Closes the menu of a button.
+    pub fn close(button: &Response) {
+        Popup::close_id(&button.ctx, Popup::default_response_id(button));
     }
 
     /// The keyboard went on to something else, which the menu could cover.

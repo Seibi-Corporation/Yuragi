@@ -1,4 +1,4 @@
-use egui::{Align2, Rect, Ui, UiBuilder, Vec2, pos2};
+use egui::{Align, Align2, Layout, Rect, Ui, UiBuilder, Vec2, pos2};
 
 use crate::core::l10n::YuragiTexts;
 use crate::core::theme::{YuragiColors, YuragiIcons, YuragiSizes, YuragiSpacing, YuragiTypography};
@@ -17,7 +17,7 @@ pub enum WelcomeAction {
 pub struct WelcomeScreen;
 
 impl WelcomeScreen {
-    /// `settings` draws the button of the settings, which are another feature.
+    /// `settings` draws the buttons of the settings, which are another feature.
     pub fn show(
         ui: &mut Ui,
         texts: &YuragiTexts,
@@ -27,11 +27,11 @@ impl WelcomeScreen {
         YuragiPage::show(ui, "welcome", |ui| {
             let mut action = None;
             YuragiLivingDrops::paint(ui, drops_area(ui));
-            let corner = Rect::from_min_size(
-                pos2(ui.max_rect().right() - YuragiSizes::CONTROL, ui.cursor().top()),
-                Vec2::splat(YuragiSizes::CONTROL),
-            );
-            settings(&mut ui.new_child(UiBuilder::new().max_rect(corner)));
+            let mut corner = ui.max_rect();
+            corner.min.y = ui.cursor().top();
+            corner.max.y = corner.min.y + YuragiSizes::CONTROL;
+            let from_right = Layout::right_to_left(Align::Center);
+            settings(&mut ui.new_child(UiBuilder::new().max_rect(corner).layout(from_right)));
             ui.add_space(YuragiSpacing::GAP_32);
             YuragiLogo::horizontal(YuragiSizes::LOGO).show(ui);
             ui.add_space(YuragiSpacing::GAP_48);

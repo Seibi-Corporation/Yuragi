@@ -28,6 +28,7 @@ impl YuragiSizes {
     /// A menu that opens from a button. A taller one scrolls.
     pub const MENU: f32 = 280.0;
     pub const MENU_TALL: f32 = 360.0;
+    pub const SELECT_MENU: f32 = 200.0;
     pub const DIALOG: f32 = 400.0;
     /// Width of the horizontal logo on the start screen.
     pub const LOGO: f32 = 260.0;

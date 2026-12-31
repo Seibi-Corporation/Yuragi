@@ -13,5 +13,8 @@ mod files_test;
 mod gestures_test;
 mod groups_test;
 mod library_state_test;
+mod play_test;
+mod player_test;
+mod rules_test;
 mod snapping_test;
 mod widgets_test;

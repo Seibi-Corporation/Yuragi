@@ -23,6 +23,9 @@ impl DocumentKeys {
         if pressed(YuragiShortcuts::NEW) {
             document.request(ctx, state, DocumentAction::New);
         }
+        if pressed(YuragiShortcuts::TEST) {
+            state.start_test();
+        }
         if pressed(YuragiShortcuts::FULL_SCREEN) {
             toggle_full_screen(ui);
         }

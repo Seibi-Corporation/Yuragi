@@ -1,7 +1,7 @@
 use egui::Rect;
 
 use super::super::super::data::models::{Diagram, ObjectId, Shape};
-use super::super::super::data::services::Guide;
+use super::super::super::data::services::{Guide, Player};
 use super::{Camera, Change, Gesture, History, Selection, TextDraft};
 
 /// One diagram while a person works on it. `commands` has what they can do to
@@ -19,6 +19,8 @@ pub struct EditorState {
     pub(super) draft: Option<TextDraft>,
     pub camera: Camera,
     pub(super) fits_soon: bool,
+    /// The diagram while it is used and not drawn.
+    pub(super) player: Option<Player>,
     /// The shape that shows the dots that connect.
     pub dots: Option<ObjectId>,
 }

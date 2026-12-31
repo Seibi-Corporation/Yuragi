@@ -19,10 +19,20 @@ pub enum ShapeKind {
     Triangle,
     Cylinder,
     Text,
+    /// These answer when the diagram is tested.
+    Switch,
+    Button,
+    Slider,
+    Lamp,
+    Meter,
 }
 
 impl ShapeKind {
-    pub const ALL: [Self; 8] = [
+    /// The ones with a level, which can be used and joined.
+    pub const PARTS: [Self; 5] =
+        [Self::Switch, Self::Button, Self::Slider, Self::Lamp, Self::Meter];
+
+    pub const FIGURES: [Self; 8] = [
         Self::Rectangle,
         Self::Rounded,
         Self::Ellipse,
@@ -36,7 +46,15 @@ impl ShapeKind {
     /// How big a new one is.
     #[must_use]
     pub fn size(self) -> Vec2 {
-        if self == Self::Text { YuragiCanvas::TEXT.into() } else { YuragiCanvas::SHAPE.into() }
+        let size = match self {
+            Self::Text => YuragiCanvas::TEXT,
+            Self::Switch => YuragiCanvas::SWITCH,
+            Self::Lamp => YuragiCanvas::LAMP,
+            Self::Button => YuragiCanvas::BUTTON,
+            Self::Slider | Self::Meter => YuragiCanvas::BAR,
+            _ => YuragiCanvas::SHAPE,
+        };
+        size.into()
     }
 
     /// How much of the width a text can use without touching the outline.
@@ -45,8 +63,19 @@ impl ShapeKind {
         match self {
             Self::Diamond | Self::Triangle => YuragiCanvas::TEXT_IN_POINTED,
             Self::Ellipse | Self::Parallelogram => YuragiCanvas::TEXT_IN_SLANTED,
-            Self::Rectangle | Self::Rounded | Self::Cylinder | Self::Text => 1.0,
+            _ => 1.0,
         }
+    }
+
+    #[must_use]
+    pub fn is_part(self) -> bool {
+        Self::PARTS.contains(&self)
+    }
+
+    /// The words go under it, because its drawing says something by itself.
+    #[must_use]
+    pub const fn has_words_below(self) -> bool {
+        matches!(self, Self::Switch | Self::Slider | Self::Lamp | Self::Meter)
     }
 }
 
@@ -60,4 +89,24 @@ pub struct Shape {
     pub swatch: YuragiSwatch,
     /// The shapes with the same number move as one.
     pub group: Option<u32>,
+    /// From 0, off, to 100. Only the parts have one.
+    pub level: f32,
+}
+
+impl Shape {
+    /// The largest level.
+    pub const FULL: f32 = YuragiCanvas::LEVEL_FULL;
+
+    #[must_use]
+    pub fn is_on(&self) -> bool {
+        self.level > 0.0
+    }
+
+    /// Sets the level a part can have: a switch knows nothing in between.
+    pub fn set_level(&mut self, level: f32) {
+        self.level = match self.kind {
+            ShapeKind::Switch if level > 0.0 => Self::FULL,
+            _ => level.clamp(0.0, Self::FULL),
+        };
+    }
 }

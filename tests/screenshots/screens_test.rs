@@ -101,3 +101,25 @@ fn editor_widgets() {
 fn settings() {
     every_scene("settings", Scene::open_settings);
 }
+
+#[test]
+fn editor_circuit() {
+    every_scene("editor_circuit", Scene::open_circuit);
+}
+
+#[test]
+fn editor_test() {
+    every_scene("editor_test", |scene| {
+        let mut harness = scene.open_test();
+        // Light the lamp and give the motor some speed.
+        let ids: Vec<_> = {
+            let shapes = harness.state().editor().diagram().shapes();
+            shapes.iter().map(|shape| shape.id).collect()
+        };
+        let player = harness.state_mut().editor_mut().player_mut().unwrap();
+        player.press(ids[0]);
+        player.slide(ids[2], 65.0);
+        harness.run();
+        harness
+    });
+}

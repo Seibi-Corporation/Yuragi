@@ -14,6 +14,11 @@ pub const fn kind_name(kind: ShapeKind, texts: &YuragiTexts) -> &'static str {
         ShapeKind::Triangle => texts.editor_triangle,
         ShapeKind::Cylinder => texts.editor_cylinder,
         ShapeKind::Text => texts.editor_text,
+        ShapeKind::Switch => texts.editor_switch,
+        ShapeKind::Button => texts.editor_button,
+        ShapeKind::Slider => texts.editor_slider,
+        ShapeKind::Lamp => texts.editor_lamp,
+        ShapeKind::Meter => texts.editor_meter,
     }
 }
 
@@ -45,6 +50,15 @@ pub const fn backdrop_name(backdrop: YuragiBackdrop, texts: &YuragiTexts) -> &'s
 pub fn shape_name(shape: &Shape, texts: &YuragiTexts) -> String {
     let kind = kind_name(shape.kind, texts);
     if shape.text.is_empty() { kind.to_owned() } else { texts.editor_named(kind, &shape.text) }
+}
+
+/// What tells an object from the others in a list.
+pub fn short_name(shape: &Shape, texts: &YuragiTexts) -> String {
+    if shape.text.is_empty() {
+        texts.editor_numbered(kind_name(shape.kind, texts), &shape.id.0.to_string())
+    } else {
+        shape.text.clone()
+    }
 }
 
 pub fn connector_name(one: &Connector, diagram: &Diagram, texts: &YuragiTexts) -> String {

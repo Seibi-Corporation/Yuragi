@@ -6,6 +6,7 @@ mod editor_state;
 mod gestures;
 mod history;
 mod library_state;
+mod rules;
 mod selection;
 mod text_draft;
 

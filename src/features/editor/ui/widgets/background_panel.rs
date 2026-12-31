@@ -30,7 +30,8 @@ fn content(ui: &mut Ui, texts: &YuragiTexts, state: &mut EditorState) {
     let colors = YuragiBackdrop::ALL.map(|value| {
         let on_it = YuragiColors::for_theme(value.theme(app));
         let outline = YuragiColors::for_theme(app).border;
-        let colors = YuragiSwatchColors { fill: value.color(app), outline, text: on_it.text };
+        let fill = value.color(app);
+        let colors = YuragiSwatchColors { fill, outline, text: on_it.text, glow: fill };
         YuragiSwatchChoice { value, label: backdrop_name(value, texts), colors }
     });
     let picker = YuragiSwatchPicker::new(texts.editor_color, &colors);

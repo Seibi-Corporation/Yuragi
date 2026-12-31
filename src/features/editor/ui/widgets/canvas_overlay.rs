@@ -120,6 +120,14 @@ pub fn picture(painter: &Painter, content: &Diagram, place: Rect, theme: YuragiT
     let outline = YuragiCanvas::OUTLINE * zoom.max(0.5);
     for shape in content.shapes() {
         let frame = camera.rect_to_screen(shape.frame);
-        ShapePainter::paint(painter, shape.kind, frame, shape.swatch.colors(theme), outline, zoom);
+        ShapePainter::paint(
+            painter,
+            shape.kind,
+            frame,
+            shape.swatch.colors(theme),
+            outline,
+            zoom,
+            shape.level,
+        );
     }
 }

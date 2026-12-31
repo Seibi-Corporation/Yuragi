@@ -1,7 +1,7 @@
 use egui::{EventFilter, Key, PointerButton, Response, Role, Sense, Ui, WidgetInfo};
 
 use super::super::super::data::models::Shape;
-use super::super::state::EditorState;
+use super::super::state::{Camera, EditorState};
 use super::canvas::{follow, object_id, press};
 use super::canvas_text::paint_text;
 use super::editor_names::shape_name;
@@ -39,15 +39,18 @@ pub fn show(
 fn paint(ui: &Ui, shape: &Shape, state: &EditorState) {
     // The answer of this frame may have moved it, or taken it away.
     let Some(shape) = state.diagram().shape(shape.id) else { return };
-    let zoom = state.camera.zoom();
-    let frame = state.camera.rect_to_screen(shape.frame);
-    if !ui.is_rect_visible(frame) {
-        return;
-    }
+    let has_words = state.draft().is_none_or(|draft| draft.id != shape.id);
+    paint_shape(ui, shape, &state.camera, has_words);
+}
+
+/// A shape where the camera sees it.
+pub fn paint_shape(ui: &Ui, shape: &Shape, camera: &Camera, has_words: bool) {
+    let zoom = camera.zoom();
+    let frame = camera.rect_to_screen(shape.frame);
     let colors = shape.swatch.colors(YuragiTheme::current(ui.ctx()));
     let outline = YuragiCanvas::OUTLINE * zoom.max(0.5);
-    ShapePainter::paint(ui.painter(), shape.kind, frame, colors, outline, zoom);
-    if state.draft().is_none_or(|draft| draft.id != shape.id) {
+    ShapePainter::paint(ui.painter(), shape.kind, frame, colors, outline, zoom, shape.level);
+    if has_words {
         paint_text(ui, shape, frame, zoom);
     }
 }

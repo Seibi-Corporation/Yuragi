@@ -1,0 +1,130 @@
+use egui::{
+    CursorIcon, EventFilter, Key, Modifiers, Response, Role, Sense, Ui, UiBuilder, WidgetInfo,
+};
+
+use super::super::super::data::models::{Diagram, ObjectId, Shape, ShapeKind};
+use super::super::super::data::services::{ConnectorRoute, Player};
+use super::super::state::{Camera, EditorState};
+use super::canvas::{navigate, object_id};
+use super::canvas_connectors::paint_route;
+use super::canvas_overlay::pattern;
+use super::canvas_shapes::paint_shape;
+use super::editor_names::shape_name;
+use super::part_painter::knob_radius;
+use crate::core::l10n::YuragiTexts;
+use crate::core::theme::{YuragiCanvas, YuragiColors, YuragiRadius};
+use crate::core::widgets::YuragiFocusRing;
+
+/// The diagram while it is used: its parts answer to who presses them.
+pub struct PlayCanvas;
+
+/// What the person did in this frame.
+enum Used {
+    Pressed(ObjectId),
+    Slid(ObjectId, f32),
+}
+
+impl PlayCanvas {
+    pub fn show(ui: &mut Ui, texts: &YuragiTexts, state: &mut EditorState) {
+        let view = ui.available_rect_before_wrap();
+        state.set_view(view);
+        let ui = &mut ui.new_child(UiBuilder::new().max_rect(view));
+        ui.set_clip_rect(view);
+        let ctx = ui.ctx().clone();
+        let backdrop = state.diagram().background.color;
+        let used = backdrop.scope(&ctx, || {
+            navigate(ui, view, state);
+            let camera = state.camera;
+            state.player().and_then(|player| draw(ui, texts, player, &camera))
+        });
+        if let Some(player) = state.player_mut() {
+            match used {
+                Some(Used::Pressed(id)) => player.press(id),
+                Some(Used::Slid(id, level)) => player.slide(id, level),
+                None => {}
+            }
+        }
+    }
+}
+
+fn draw(ui: &Ui, texts: &YuragiTexts, player: &Player, camera: &Camera) -> Option<Used> {
+    let colors = YuragiColors::of(ui.ctx());
+    let diagram = player.diagram();
+    ui.painter().rect_filled(camera.view(), 0.0, colors.background);
+    pattern(ui.painter(), camera, diagram.background.pattern, colors.grid);
+    connectors(ui, player, diagram, camera);
+    let mut used = None;
+    let mut focused = None;
+    for shape in diagram.shapes().iter().filter(|shape| !player.is_hidden(shape.id)) {
+        paint_shape(ui, shape, camera, true);
+        if player.is_usable(shape) {
+            let response = part(ui, texts, shape, camera);
+            used = used.or(answer(ui, &response, shape, camera));
+            if response.has_focus() {
+                focused = Some(response);
+            }
+        }
+    }
+    if let Some(focused) = focused {
+        YuragiFocusRing::show_over_drawing(ui, &focused, YuragiRadius::CONTROL);
+    }
+    used
+}
+
+/// A connector that carries a signal shows it.
+fn connectors(ui: &Ui, player: &Player, diagram: &Diagram, camera: &Camera) {
+    let colors = YuragiColors::of(ui.ctx());
+    for one in diagram.connectors() {
+        let ends = (diagram.shape(one.from), diagram.shape(one.to));
+        let (Some(from), Some(to)) = ends else { continue };
+        if player.is_hidden(one.from) || player.is_hidden(one.to) {
+            continue;
+        }
+        let color = if from.is_on() { colors.selection } else { colors.text };
+        paint_route(ui.painter(), camera, &ConnectorRoute::between(from.frame, to.frame), color);
+    }
+}
+
+fn part(ui: &Ui, texts: &YuragiTexts, shape: &Shape, camera: &Camera) -> Response {
+    let is_slider = shape.kind == ShapeKind::Slider;
+    let sense = if is_slider { Sense::click_and_drag() } else { Sense::click() };
+    // Apart from the one of the editor, whose answers are others.
+    let id = object_id(shape.id).with("play");
+    let response = ui.interact(camera.rect_to_screen(shape.frame), id, sense);
+    let name = shape_name(shape, texts);
+    response.widget_info(|| match shape.kind {
+        ShapeKind::Slider => WidgetInfo::slider(true, f64::from(shape.level), &name),
+        ShapeKind::Switch => WidgetInfo::selected(Role::Switch, true, shape.is_on(), &name),
+        _ => WidgetInfo::labeled(Role::Button, true, &name),
+    });
+    if response.hovered() {
+        ui.set_cursor_icon(CursorIcon::PointingHand);
+    }
+    response
+}
+
+fn answer(ui: &Ui, response: &Response, shape: &Shape, camera: &Camera) -> Option<Used> {
+    if shape.kind != ShapeKind::Slider {
+        return response.clicked().then_some(Used::Pressed(shape.id));
+    }
+    let slid = |level| Some(Used::Slid(shape.id, level));
+    if let Some(place) = response.interact_pointer_pos() {
+        let frame = camera.rect_to_screen(shape.frame);
+        let radius = knob_radius(frame);
+        let along = (place.x - frame.left() - radius) / (frame.width() - 2.0 * radius).max(1.0);
+        return slid(along.clamp(0.0, 1.0) * Shape::FULL);
+    }
+    if !response.has_focus() {
+        return None;
+    }
+    let filter = EventFilter { horizontal_arrows: true, ..Default::default() };
+    ui.memory_mut(|memory| memory.set_focus_lock_filter(response.id, filter));
+    let pressed = |key| ui.input_mut(|input| input.consume_key(Modifiers::NONE, key));
+    if pressed(Key::ArrowRight) {
+        return slid(shape.level + YuragiCanvas::LEVEL_STEP);
+    }
+    if pressed(Key::ArrowLeft) {
+        return slid(shape.level - YuragiCanvas::LEVEL_STEP);
+    }
+    None
+}

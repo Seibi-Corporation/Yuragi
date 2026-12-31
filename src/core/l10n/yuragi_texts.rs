@@ -153,6 +153,84 @@ pub struct YuragiTexts {
     editor_widget_remove_template: &'static str,
     /// After removing a widget
     editor_widget_removed_template: &'static str,
+    /// Title of the shapes that answer
+    pub editor_parts: &'static str,
+    /// A part: turns on and off
+    pub editor_switch: &'static str,
+    /// A part: turns others with each press
+    pub editor_button: &'static str,
+    /// A part: gives a level
+    pub editor_slider: &'static str,
+    /// A part: shines
+    pub editor_lamp: &'static str,
+    /// A part: shows a level
+    pub editor_meter: &'static str,
+    /// Name of an object with no text, with its number
+    editor_numbered_template: &'static str,
+    /// Starts using the diagram
+    pub editor_test: &'static str,
+    /// Goes back to drawing
+    pub editor_stop: &'static str,
+    /// Shown while the diagram is used
+    pub editor_testing: &'static str,
+    /// Level of a part, from 0 to 100
+    pub editor_level: &'static str,
+    /// Title of what an object does
+    pub editor_actions: &'static str,
+    /// What an action is for
+    pub editor_actions_hint: &'static str,
+    /// Adds what an object does
+    pub editor_action_add: &'static str,
+    /// Removes what an object does
+    pub editor_action_remove: &'static str,
+    /// What starts an action
+    pub editor_when: &'static str,
+    /// What starts an action
+    pub editor_pressed: &'static str,
+    /// What starts an action
+    pub editor_turned_on: &'static str,
+    /// What starts an action
+    pub editor_turned_off: &'static str,
+    /// What starts an action
+    pub editor_changed: &'static str,
+    /// What starts an action
+    pub editor_started: &'static str,
+    /// The object that changes
+    pub editor_then: &'static str,
+    /// What the object does
+    pub editor_does: &'static str,
+    /// What an object does
+    pub editor_turn_on: &'static str,
+    /// What an object does
+    pub editor_turn_off: &'static str,
+    /// What an object does: on to off, or off to on
+    pub editor_toggle: &'static str,
+    /// What an object does
+    pub editor_copy: &'static str,
+    /// What an object does
+    pub editor_set_level: &'static str,
+    /// What an object does
+    pub editor_paint: &'static str,
+    /// What an object does
+    pub editor_show: &'static str,
+    /// What an object does
+    pub editor_hide: &'static str,
+    /// The condition of an action
+    pub editor_only_if: &'static str,
+    /// An action with no condition
+    pub editor_always: &'static str,
+    /// What is asked of an object
+    pub editor_check: &'static str,
+    /// A condition
+    pub editor_is_on: &'static str,
+    /// A condition
+    pub editor_is_off: &'static str,
+    /// A condition, followed by a level
+    pub editor_above: &'static str,
+    /// A condition, followed by a level
+    pub editor_below: &'static str,
+    /// A level, from 0 to 100
+    pub editor_amount: &'static str,
     /// A choice could not be written to disk
     pub error_storage: &'static str,
     /// A file that cannot be understood
@@ -308,6 +386,45 @@ impl YuragiTexts {
         editor_widget_saved_template: "\"{name}\" is now in your widgets.",
         editor_widget_remove_template: "Remove {name}",
         editor_widget_removed_template: "You removed \"{name}\" from your widgets.",
+        editor_parts: "Interactive",
+        editor_switch: "Switch",
+        editor_button: "Button",
+        editor_slider: "Slider",
+        editor_lamp: "Lamp",
+        editor_meter: "Meter",
+        editor_numbered_template: "{name} {number}",
+        editor_test: "Test",
+        editor_stop: "Stop",
+        editor_testing: "Testing: use the diagram. Nothing you do here changes the drawing.",
+        editor_level: "Level at the start",
+        editor_actions: "Actions",
+        editor_actions_hint: "Join it with a connector and the signal goes by itself. Add an action for anything else.",
+        editor_action_add: "Add action",
+        editor_action_remove: "Remove action",
+        editor_when: "When",
+        editor_pressed: "it is pressed",
+        editor_turned_on: "it turns on",
+        editor_turned_off: "it turns off",
+        editor_changed: "its level changes",
+        editor_started: "the test starts",
+        editor_then: "Then",
+        editor_does: "does this",
+        editor_turn_on: "turns on",
+        editor_turn_off: "turns off",
+        editor_toggle: "switches",
+        editor_copy: "copies the level",
+        editor_set_level: "goes to a level",
+        editor_paint: "changes color",
+        editor_show: "appears",
+        editor_hide: "disappears",
+        editor_only_if: "Only if",
+        editor_always: "always",
+        editor_check: "it is",
+        editor_is_on: "on",
+        editor_is_off: "off",
+        editor_above: "above",
+        editor_below: "below",
+        editor_amount: "Level",
         error_storage: "Your settings could not be saved. They work until you close Yuragi.",
         error_unreadable: "This file is not a Yuragi diagram, or it is damaged.",
         error_too_new: "This diagram was made with a newer version of Yuragi. Update the app to open it.",
@@ -424,6 +541,45 @@ impl YuragiTexts {
         editor_widget_saved_template: "«{name}» ya está en tus widgets.",
         editor_widget_remove_template: "Quitar {name}",
         editor_widget_removed_template: "Quitaste «{name}» de tus widgets.",
+        editor_parts: "Interactivos",
+        editor_switch: "Interruptor",
+        editor_button: "Botón",
+        editor_slider: "Deslizador",
+        editor_lamp: "Lámpara",
+        editor_meter: "Medidor",
+        editor_numbered_template: "{name} {number}",
+        editor_test: "Probar",
+        editor_stop: "Detener",
+        editor_testing: "Probando: usa el diagrama. Nada de lo que hagas aquí cambia el dibujo.",
+        editor_level: "Nivel al empezar",
+        editor_actions: "Acciones",
+        editor_actions_hint: "Únelo con un conector y la señal pasa sola. Agrega una acción para lo demás.",
+        editor_action_add: "Agregar acción",
+        editor_action_remove: "Quitar acción",
+        editor_when: "Cuando",
+        editor_pressed: "se presiona",
+        editor_turned_on: "se enciende",
+        editor_turned_off: "se apaga",
+        editor_changed: "cambia su nivel",
+        editor_started: "empieza la prueba",
+        editor_then: "Entonces",
+        editor_does: "hace esto",
+        editor_turn_on: "se enciende",
+        editor_turn_off: "se apaga",
+        editor_toggle: "cambia",
+        editor_copy: "copia el nivel",
+        editor_set_level: "va a un nivel",
+        editor_paint: "cambia de color",
+        editor_show: "aparece",
+        editor_hide: "desaparece",
+        editor_only_if: "Solo si",
+        editor_always: "siempre",
+        editor_check: "está",
+        editor_is_on: "encendido",
+        editor_is_off: "apagado",
+        editor_above: "por encima de",
+        editor_below: "por debajo de",
+        editor_amount: "Nivel",
         error_storage: "No se pudieron guardar tus ajustes. Funcionan hasta que cierres Yuragi.",
         error_unreadable: "Este archivo no es un diagrama de Yuragi o está dañado.",
         error_too_new: "Este diagrama se hizo con una versión más nueva de Yuragi. Actualiza la app para abrirlo.",
@@ -516,6 +672,12 @@ impl YuragiTexts {
     #[must_use]
     pub fn editor_widget_removed(&self, name: &str) -> String {
         self.editor_widget_removed_template.replace("{name}", name)
+    }
+
+    /// Name of an object with no text, with its number
+    #[must_use]
+    pub fn editor_numbered(&self, name: &str, number: &str) -> String {
+        self.editor_numbered_template.replace("{name}", name).replace("{number}", number)
     }
 
     /// DEV ONLY: names the button that was pressed
