@@ -1157,6 +1157,44 @@ pub struct YuragiTexts {
     pub motion_sound_cut: &'static str,
     /// Puts the same sound right after
     pub motion_sound_repeat: &'static str,
+    /// A word of the language of the timeline, in lower case
+    pub motion_film_word: &'static str,
+    /// A word of the language of the timeline, in lower case
+    pub motion_stop_word: &'static str,
+    /// A word of the language of the timeline, in lower case
+    pub motion_sound_word: &'static str,
+    /// A word of the language of the timeline, in lower case
+    pub motion_from_word: &'static str,
+    /// A word of the language of the timeline, in lower case
+    pub motion_to_word: &'static str,
+    /// A word of the language of the timeline, in lower case
+    pub motion_at_word: &'static str,
+    /// A word of the language of the timeline, in lower case
+    pub motion_leaves_word: &'static str,
+    /// A word of the language of the timeline, in lower case
+    pub motion_lasts_word: &'static str,
+    /// A word of the language of the timeline, in lower case
+    pub motion_volume_word: &'static str,
+    /// A word of the language of the timeline, in lower case
+    pub motion_skips_word: &'static str,
+    /// A word of the language of the timeline, in lower case
+    pub motion_comes_word: &'static str,
+    /// A word of the language of the timeline, in lower case
+    pub motion_goes_word: &'static str,
+    /// A word of the language of the timeline, in lower case
+    pub motion_muted_word: &'static str,
+    /// A word of the language of the timeline, in lower case
+    pub motion_color_word: &'static str,
+    /// Field with the text of the whole timeline
+    pub motion_film_code: &'static str,
+    /// How the code of the timeline works
+    pub motion_film_code_hint: &'static str,
+    /// A name that is not in the diagram
+    motion_no_object_template: &'static str,
+    /// A movement of nobody
+    motion_loose_template: &'static str,
+    /// A word of the language of the timeline, in lower case
+    pub motion_turn_word: &'static str,
     /// Name of the theme selector
     pub settings_theme: &'static str,
     /// Follows the light or dark mode of the computer
@@ -1211,6 +1249,42 @@ pub struct YuragiTexts {
     pub settings_no_results: &'static str,
     /// Keys that cannot be changed
     pub settings_fixed: &'static str,
+    /// A way to arrange the window, to make animations
+    pub studio_title: &'static str,
+    /// Goes back to the usual arrangement
+    pub studio_close: &'static str,
+    /// The tabs on the left of the studio
+    pub studio_tabs: &'static str,
+    /// The tab with the code of the movements
+    pub studio_rig: &'static str,
+    /// The tab with the shapes
+    pub studio_model: &'static str,
+    /// The tab with the tracks, movements and sounds
+    pub studio_assets: &'static str,
+    /// Shows the timeline as code
+    pub studio_code: &'static str,
+    /// Shows the blocks of a figure
+    pub studio_blocks: &'static str,
+    /// Choice between code and blocks
+    pub studio_rig_shows: &'static str,
+    /// Choice between live and video
+    pub studio_way: &'static str,
+    /// It waits in each stop for who presents
+    pub studio_live: &'static str,
+    /// It plays on its own
+    pub studio_video: &'static str,
+    /// Puts a stop in the timeline
+    pub studio_stop: &'static str,
+    /// Takes a stop out
+    pub studio_stop_remove: &'static str,
+    /// Leaves only the canvas
+    pub studio_present: &'static str,
+    /// Next step of a presentation
+    pub studio_next: &'static str,
+    /// Last step of a presentation
+    pub studio_back: &'static str,
+    /// Goes back to the editor
+    pub studio_leave: &'static str,
     /// Main line of the start screen
     pub welcome_title: &'static str,
     /// Explains what can be done in this version
@@ -1802,6 +1876,25 @@ impl YuragiTexts {
         motion_sound_unmute: "Hear it again",
         motion_sound_cut: "Cut at this moment",
         motion_sound_repeat: "Repeat after",
+        motion_film_word: "film",
+        motion_stop_word: "stop",
+        motion_sound_word: "sound",
+        motion_from_word: "from",
+        motion_to_word: "to",
+        motion_at_word: "at",
+        motion_leaves_word: "leaves",
+        motion_lasts_word: "lasts",
+        motion_volume_word: "volume",
+        motion_skips_word: "skips",
+        motion_comes_word: "rises",
+        motion_goes_word: "fades",
+        motion_muted_word: "muted",
+        motion_color_word: "color",
+        motion_film_code: "Code of the timeline",
+        motion_film_code_hint: "What you write moves at once, and what you move is written here. Start with the name of a figure between quotes, and below it what it does.",
+        motion_no_object_template: "Line {line}: there is no figure or sound with the name {word}.",
+        motion_loose_template: "Line {line}: write first the name of a figure between quotes, in a line above.",
+        motion_turn_word: "turn",
         settings_theme: "Theme",
         settings_theme_system: "System",
         settings_theme_light: "Light",
@@ -1829,6 +1922,24 @@ impl YuragiTexts {
         settings_done: "Done",
         settings_no_results: "Nothing has that name.",
         settings_fixed: "Always the same: Esc cancels, Enter writes, the arrows move, Tab goes on, and Ctrl with C, X and V copies, cuts and pastes.",
+        studio_title: "Studio",
+        studio_close: "Leave the studio",
+        studio_tabs: "Editors",
+        studio_rig: "Rig",
+        studio_model: "Model",
+        studio_assets: "Tracks",
+        studio_code: "Code",
+        studio_blocks: "Blocks",
+        studio_rig_shows: "How to write it",
+        studio_way: "Present",
+        studio_live: "Live",
+        studio_video: "As a video",
+        studio_stop: "Wait at this moment",
+        studio_stop_remove: "Do not wait at this moment",
+        studio_present: "Present in full screen",
+        studio_next: "Go on",
+        studio_back: "Step back",
+        studio_leave: "Stop presenting",
         welcome_title: "Diagrams that move and answer",
         welcome_message: "Draw shapes, join them and make them move.",
         welcome_start: "Start drawing",
@@ -2414,6 +2525,25 @@ impl YuragiTexts {
         motion_sound_unmute: "Volver a oír",
         motion_sound_cut: "Cortar en este momento",
         motion_sound_repeat: "Repetir después",
+        motion_film_word: "película",
+        motion_stop_word: "parada",
+        motion_sound_word: "sonido",
+        motion_from_word: "desde",
+        motion_to_word: "hasta",
+        motion_at_word: "en",
+        motion_leaves_word: "sale",
+        motion_lasts_word: "dura",
+        motion_volume_word: "volumen",
+        motion_skips_word: "salta",
+        motion_comes_word: "entra",
+        motion_goes_word: "apaga",
+        motion_muted_word: "callado",
+        motion_color_word: "color",
+        motion_film_code: "Código de la línea de tiempo",
+        motion_film_code_hint: "Lo que escribes se mueve al momento, y lo que mueves se escribe aquí. Empieza con el nombre de una figura entre comillas, y abajo lo que hace.",
+        motion_no_object_template: "Línea {line}: no hay una figura ni un sonido con el nombre {word}.",
+        motion_loose_template: "Línea {line}: escribe primero el nombre de una figura entre comillas, en una línea de arriba.",
+        motion_turn_word: "giro",
         settings_theme: "Tema",
         settings_theme_system: "Sistema",
         settings_theme_light: "Claro",
@@ -2441,6 +2571,24 @@ impl YuragiTexts {
         settings_done: "Listo",
         settings_no_results: "Nada tiene ese nombre.",
         settings_fixed: "Siempre iguales: Esc cancela, Enter escribe, las flechas mueven, Tab avanza y Ctrl con C, X y V copia, corta y pega.",
+        studio_title: "Estudio",
+        studio_close: "Salir del estudio",
+        studio_tabs: "Editores",
+        studio_rig: "Rig",
+        studio_model: "Modelo",
+        studio_assets: "Recursos",
+        studio_code: "Código",
+        studio_blocks: "Bloques",
+        studio_rig_shows: "Cómo escribirlo",
+        studio_way: "Presentar",
+        studio_live: "En vivo",
+        studio_video: "Como video",
+        studio_stop: "Esperar en este momento",
+        studio_stop_remove: "Ya no esperar en este momento",
+        studio_present: "Presentar en pantalla completa",
+        studio_next: "Seguir",
+        studio_back: "Regresar un paso",
+        studio_leave: "Terminar",
         welcome_title: "Diagramas que se mueven y responden",
         welcome_message: "Dibuja figuras, únelas y dales movimiento.",
         welcome_start: "Empezar a dibujar",
@@ -2854,6 +3002,18 @@ impl YuragiTexts {
     #[must_use]
     pub fn motion_sound_clip(&self, name: &str, from: &str, to: &str) -> String {
         self.motion_sound_clip_template.replace("{name}", name).replace("{from}", from).replace("{to}", to)
+    }
+
+    /// A name that is not in the diagram
+    #[must_use]
+    pub fn motion_no_object(&self, line: &str, word: &str) -> String {
+        self.motion_no_object_template.replace("{line}", line).replace("{word}", word)
+    }
+
+    /// A movement of nobody
+    #[must_use]
+    pub fn motion_loose(&self, line: &str) -> String {
+        self.motion_loose_template.replace("{line}", line)
     }
 
     /// Name of the button of a shortcut

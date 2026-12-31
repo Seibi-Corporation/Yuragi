@@ -22,6 +22,9 @@ impl DocumentKeys {
         if pressed(YuragiAction::New) {
             document.request(ctx, state, DocumentAction::New);
         }
+        if pressed(YuragiAction::Present) {
+            present(ui, state);
+        }
         if pressed(YuragiAction::Test) {
             state.start_test();
         }
@@ -35,4 +38,13 @@ impl DocumentKeys {
 pub fn toggle_full_screen(ui: &Ui) {
     let is_full = ui.input(|input| input.viewport().fullscreen.unwrap_or_default());
     ui.ctx().send_viewport_cmd(ViewportCommand::Fullscreen(!is_full));
+}
+
+/// The canvas alone, in the whole screen.
+pub fn present(ui: &Ui, state: &mut EditorState) {
+    let is_full = ui.input(|input| input.viewport().fullscreen.unwrap_or_default());
+    state.start_show(!is_full);
+    if !is_full {
+        ui.ctx().send_viewport_cmd(ViewportCommand::Fullscreen(true));
+    }
 }

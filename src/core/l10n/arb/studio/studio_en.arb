@@ -1,0 +1,75 @@
+{
+  "@@locale": "en",
+  "studioTitle": "Studio",
+  "@studioTitle": {
+    "description": "A way to arrange the window, to make animations"
+  },
+  "studioClose": "Leave the studio",
+  "@studioClose": {
+    "description": "Goes back to the usual arrangement"
+  },
+  "studioTabs": "Editors",
+  "@studioTabs": {
+    "description": "The tabs on the left of the studio"
+  },
+  "studioRig": "Rig",
+  "@studioRig": {
+    "description": "The tab with the code of the movements"
+  },
+  "studioModel": "Model",
+  "@studioModel": {
+    "description": "The tab with the shapes"
+  },
+  "studioAssets": "Tracks",
+  "@studioAssets": {
+    "description": "The tab with the tracks, movements and sounds"
+  },
+  "studioCode": "Code",
+  "@studioCode": {
+    "description": "Shows the timeline as code"
+  },
+  "studioBlocks": "Blocks",
+  "@studioBlocks": {
+    "description": "Shows the blocks of a figure"
+  },
+  "studioRigShows": "How to write it",
+  "@studioRigShows": {
+    "description": "Choice between code and blocks"
+  },
+  "studioWay": "Present",
+  "@studioWay": {
+    "description": "Choice between live and video"
+  },
+  "studioLive": "Live",
+  "@studioLive": {
+    "description": "It waits in each stop for who presents"
+  },
+  "studioVideo": "As a video",
+  "@studioVideo": {
+    "description": "It plays on its own"
+  },
+  "studioStop": "Wait at this moment",
+  "@studioStop": {
+    "description": "Puts a stop in the timeline"
+  },
+  "studioStopRemove": "Do not wait at this moment",
+  "@studioStopRemove": {
+    "description": "Takes a stop out"
+  },
+  "studioPresent": "Present in full screen",
+  "@studioPresent": {
+    "description": "Leaves only the canvas"
+  },
+  "studioNext": "Go on",
+  "@studioNext": {
+    "description": "Next step of a presentation"
+  },
+  "studioBack": "Step back",
+  "@studioBack": {
+    "description": "Last step of a presentation"
+  },
+  "studioLeave": "Stop presenting",
+  "@studioLeave": {
+    "description": "Goes back to the editor"
+  }
+}

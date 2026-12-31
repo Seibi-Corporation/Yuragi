@@ -1,7 +1,7 @@
 use egui::pos2;
 use yuragi::core::theme::YuragiSwatch;
 use yuragi::features::editor::{
-    EditorState, FilmGrip, FilmPiece, FilmProperty, ObjectId, Recipe, ShapeKind,
+    EditorState, FilmGrip, FilmPiece, FilmProperty, ObjectId, Recipe, ShapeKind, StudioTab,
 };
 
 use super::{AppHarness, Scene};
@@ -113,6 +113,47 @@ impl Scene {
         harness.run();
         harness.state_mut().editor_mut().fit_all();
         harness.run();
+        harness
+    }
+}
+
+impl Scene {
+    /// The studio, with one of its editors.
+    fn open_studio(self, tab: StudioTab) -> AppHarness {
+        let mut harness = self.open_editor();
+        let editor = harness.state_mut().editor_mut();
+        let [idea, ..] = draw_film(editor);
+        editor.go_to(1.4);
+        editor.toggle_stop();
+        editor.open_tab(tab);
+        editor.go_to(2.6);
+        editor.select([idea]);
+        harness.run();
+        harness.state_mut().editor_mut().fit_all();
+        harness.run();
+        harness
+    }
+
+    pub fn open_studio_rig(self) -> AppHarness {
+        self.open_studio(StudioTab::Rig)
+    }
+
+    pub fn open_studio_model(self) -> AppHarness {
+        self.open_studio(StudioTab::Model)
+    }
+
+    pub fn open_studio_assets(self) -> AppHarness {
+        self.open_studio(StudioTab::Assets)
+    }
+
+    /// The canvas alone, while it is presented.
+    pub fn open_show(self) -> AppHarness {
+        let mut harness = self.open_studio(StudioTab::Rig);
+        let editor = harness.state_mut().editor_mut();
+        editor.reel.is_live = true;
+        editor.start_show(true);
+        editor.go_next();
+        harness.run_steps(6);
         harness
     }
 }

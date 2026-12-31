@@ -1,0 +1,22 @@
+{
+  "@@locale": "es",
+  "@@x-template": "motion_en.arb",
+  "studioTitle": "Estudio",
+  "studioClose": "Salir del estudio",
+  "studioTabs": "Editores",
+  "studioRig": "Rig",
+  "studioModel": "Modelo",
+  "studioAssets": "Recursos",
+  "studioCode": "Código",
+  "studioBlocks": "Bloques",
+  "studioRigShows": "Cómo escribirlo",
+  "studioWay": "Presentar",
+  "studioLive": "En vivo",
+  "studioVideo": "Como video",
+  "studioStop": "Esperar en este momento",
+  "studioStopRemove": "Ya no esperar en este momento",
+  "studioPresent": "Presentar en pantalla completa",
+  "studioNext": "Seguir",
+  "studioBack": "Regresar un paso",
+  "studioLeave": "Terminar"
+}

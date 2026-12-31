@@ -100,8 +100,8 @@ fn every_control_of_the_animations_shows_its_ring() {
 
 #[test]
 fn every_shortcut_shows_its_ring() {
-    // The search, 26 actions and done.
-    walk(Scene::open_shortcuts, 29);
+    // The search, 29 actions and done.
+    walk(Scene::open_shortcuts, 31);
 }
 
 #[test]
@@ -262,4 +262,29 @@ fn every_sound_of_the_timeline_shows_its_ring() {
     // The timeline has 10 of its own, 3 bars, 7 movements and 3 sounds. The
     // fields of the one that is selected are 10.
     walk(Scene::open_sounds, 69);
+}
+
+#[test]
+fn the_code_of_the_studio_shows_its_ring() {
+    // The bars have 19, the tabs 6, the code, 5 of the drawing, 7 below it and
+    // 29 of the figure.
+    walk(Scene::open_studio_rig, 67);
+}
+
+#[test]
+fn the_shapes_of_the_studio_show_their_ring() {
+    // It ends in the canvas: there the names of the list are said again.
+    walk(Scene::open_studio_model, 45);
+}
+
+#[test]
+fn the_tracks_of_the_studio_show_their_ring() {
+    // 19 of the bars, 4 tabs, 7 of the timeline, 3 bars, 7 movements, 5 of the
+    // drawing, 7 below it and 29 of the figure.
+    walk(Scene::open_studio_assets, 81);
+}
+
+#[test]
+fn the_bar_of_a_presentation_shows_its_ring() {
+    walk(Scene::open_show, 4);
 }

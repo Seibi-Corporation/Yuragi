@@ -4,7 +4,8 @@ use super::super::super::data::models::{Diagram, ObjectId, Shape};
 use super::super::super::data::services::{Guide, Player, TruthTable};
 use super::{
     AnimationEditing, Arrivals, BlocksTable, Camera, Change, CurveEditing, Gesture, Held, History,
-    PanelGroup, Parade, Pen, PointsEditing, Reel, Selection, SoundRoom, Stage, TextDraft,
+    PanelGroup, Parade, Pen, PointsEditing, Reel, Selection, Show, SoundRoom, Stage, Studio,
+    TextDraft,
 };
 
 /// One diagram while a person works on it. `commands` has what they can do to
@@ -30,6 +31,11 @@ pub struct EditorState {
     pub table: Option<TruthTable>,
     /// The timeline.
     pub reel: Reel,
+    pub(super) studio: Option<Studio>,
+    pub(super) show: Option<Show>,
+    pub(super) before_show: Option<super::show::Before>,
+    /// The text that was given to the computer with the last copy.
+    pub copied_text: String,
     /// The speakers and the microphone.
     pub room: SoundRoom,
     /// What moves by itself now.
@@ -90,7 +96,10 @@ impl EditorState {
         self.room.hush();
         self.room.finish_voice();
         let room = std::mem::take(&mut self.room);
-        *self = Self { diagram, clipboard, camera, room, ..Self::default() };
+        let copied_text = std::mem::take(&mut self.copied_text);
+        let studio = self.studio.is_some().then(Studio::default);
+        *self = Self { diagram, clipboard, camera, room, copied_text, studio, ..Self::default() };
+        self.reel.is_open = self.studio.is_some();
         self.fits_soon = true;
     }
 

@@ -6,6 +6,7 @@ use super::super::widgets::{
     Inspector, PartsPanel, PlayBar, PlayCanvas, ShapesPanel, Shortcuts, SoundFields, TimesPanel,
     TruthWindow,
 };
+use super::studio_panels::StudioPanels;
 use crate::core::l10n::YuragiTexts;
 use crate::core::shortcuts::{YuragiAction, YuragiKeys};
 use crate::core::theme::{YuragiBorders, YuragiColors, YuragiSizes, YuragiSpacing};
@@ -75,6 +76,9 @@ impl EditorPanels {
         library: &mut LibraryState,
         side: Side,
     ) -> bool {
+        if state.studio().is_some() {
+            return StudioPanels::show(self, ui, texts, state, library);
+        }
         if state.reel.is_open {
             let window = ui.ctx().content_rect().height();
             Panel::bottom("editor_film")
@@ -96,12 +100,27 @@ impl EditorPanels {
         CentralPanel::default()
             .frame(Frame::new().fill(background))
             .show(ui, |ui| Canvas::show(ui, texts, state));
+        self.floating(ui, texts, state, library);
+        wants_library
+    }
+
+    /// What goes over the rest.
+    pub fn floating(
+        &self,
+        ui: &Ui,
+        texts: &YuragiTexts,
+        state: &mut EditorState,
+        library: &mut LibraryState,
+    ) {
         if ui.input(|input| !input.raw.hovered_files.is_empty()) {
             DropHint::show(ui, texts, state.camera.view());
         }
         CurveEditor::show(ui.ctx(), texts, state, library);
         AnimationEditor::show(ui.ctx(), texts, state, library);
-        wants_library
+    }
+
+    pub const fn frame(&self) -> Frame {
+        self.frame
     }
 
     /// Only when it has something to say: the canvas keeps its corner, so
@@ -150,9 +169,12 @@ impl EditorPanels {
         if YuragiKeys::pressed(ui, YuragiAction::Film) {
             state.toggle_film();
         }
+        if YuragiKeys::pressed(ui, YuragiAction::Studio) {
+            state.toggle_studio();
+        }
         if YuragiKeys::pressed(ui, YuragiAction::Blocks) {
             state.toggle_blocks();
         }
-        Shortcuts::answer(ui, state);
+        Shortcuts::answer(ui, texts, state);
     }
 }

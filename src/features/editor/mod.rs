@@ -17,16 +17,16 @@ pub use data::repositories::{
 };
 pub use data::services::{
     Assembler, Brought, CellsText, ChipSymbol, Circuit, CodeProblem, CodeProblemKind, Combining,
-    ConnectorRoute, Cue, Devices, DiagramFile, DigitShape, DrawingMaker, DrawingMesh, Fork, Guide,
-    Lanes, Logic, MotionProblem, MotionProblemKind, MotionText, Outline, PictureReader,
-    PictureSource, Player, Snapping, SoundMixer, SoundReader, SvgReader, Tone, ToneMixer, Trace,
-    Traces, TruthTable, copy_of,
+    ConnectorRoute, Cue, Devices, DiagramFile, DigitShape, DrawingMaker, DrawingMesh, FilmText,
+    Fork, Guide, Lanes, Logic, MotionProblem, MotionProblemKind, MotionText, Outline,
+    PictureReader, PictureSource, Player, Snapping, SoundMixer, SoundReader, SvgReader, Tone,
+    ToneMixer, Trace, Traces, TruthTable, copy_of,
 };
 pub use ui::screens::{EditorAction, EditorScreen};
 pub use ui::state::{
     AnimationEditing, BlocksTable, Camera, CurveEditing, CurveTarget, DocumentAction,
     DocumentState, EditorState, Gesture, Grip, Held, KnotId, KnotPart, LibraryAction,
     LibraryNotice, LibraryPage, LibraryState, Moment, NewObject, Notice, Order, PanelGroup, Parade,
-    Piece, Reel, SoundRoom, Stage, Voice, Wanted, Workshop,
+    Piece, Reel, Show, SoundRoom, Stage, Studio, StudioTab, Voice, Wanted, Workshop,
 };
 pub use ui::widgets::{EditorCommand, PhotoCache};

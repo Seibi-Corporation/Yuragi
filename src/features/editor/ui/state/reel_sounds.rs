@@ -3,7 +3,7 @@
 use egui::Context;
 
 use super::super::super::data::models::{Film, FilmPiece, Sound, SoundClip};
-use super::super::super::data::services::SoundReader;
+use super::super::super::data::services::{SoundReader, Tone};
 use super::{Change, EditorState};
 use crate::core::errors::Failure;
 use crate::core::theme::YuragiMotion;
@@ -91,8 +91,13 @@ impl EditorState {
             let film = self.diagram.film();
             let time = self.room.follow(&film.sounds, self.reel.time);
             self.reel.time = time.clamp(0.0, film.seconds);
+        } else if self.player.is_some() {
+            self.room.rest();
         } else {
             self.room.hush();
+        }
+        if let Some(player) = &self.player {
+            self.room.buzz(&Tone::of(player));
         }
         self.room.hear();
         let Some(voice) = self.room.voice() else { return };

@@ -9,7 +9,7 @@ use super::super::super::data::models::{
     Animation, Clip, Film, FilmGrip, FilmPiece, ObjectId, OwnAnimation, OwnId, Pose, Recipe,
 };
 use super::super::super::data::services::Tone;
-use super::{Change, EditorState};
+use super::{Change, EditorState, StudioTab};
 use crate::core::theme::YuragiMotion;
 
 /// The timeline of the diagram, open or not.
@@ -20,6 +20,8 @@ pub struct Reel {
     pub time: f32,
     pub is_playing: bool,
     pub repeats: bool,
+    /// It is presented step by step, and not as a video.
+    pub is_live: bool,
     pub selected: Option<FilmPiece>,
     /// The objects whose values are in view, one under another.
     pub unfolded: BTreeSet<ObjectId>,
@@ -31,6 +33,11 @@ pub struct Reel {
 
 impl EditorState {
     pub fn toggle_film(&mut self) {
+        // There it has its own place.
+        if self.studio.is_some() {
+            self.open_tab(StudioTab::Assets);
+            return;
+        }
         self.finish_voice();
         self.reel.is_open = !self.reel.is_open;
         self.reel.is_playing = false;
@@ -56,7 +63,8 @@ impl EditorState {
 
     /// Lets the time of the timeline go on, and puts each object as it is then.
     pub(super) fn go_on_film(&mut self, ctx: &Context) {
-        if !self.reel.is_open || self.player.is_some() {
+        let is_seen = if self.player.is_some() { self.show.is_some() } else { self.reel.is_open };
+        if !is_seen {
             self.stage.film = None;
             self.stage.tints.clear();
             match &self.player {
@@ -65,11 +73,13 @@ impl EditorState {
             }
             return;
         }
-        let film = self.diagram.film();
         if self.reel.is_playing {
             // A long pause of the window is not a jump of the film.
             let passed = ctx.input(|input| input.stable_dt).min(YuragiMotion::FILM_CLIP);
             self.reel.time += passed;
+            let from = self.reel.time - passed;
+            self.reel.time = self.show_until(from, self.reel.time);
+            let film = self.diagram.film();
             if self.reel.time >= film.seconds {
                 // While a voice is recorded, it does not start again.
                 let repeats = self.reel.repeats && self.room.voice().is_none();
@@ -79,7 +89,7 @@ impl EditorState {
             }
             ctx.request_repaint();
         }
-        self.reel.time = self.reel.time.min(film.seconds);
+        self.reel.time = self.reel.time.min(self.diagram.film().seconds);
         self.follow_sound(ctx);
         let time = self.reel.time;
         if self.reel.is_playing {
@@ -89,7 +99,7 @@ impl EditorState {
         let objects = film.tracks.iter().map(|track| track.object);
         self.stage.tints =
             objects.filter_map(|object| Some((object, film.tint(object, time)?))).collect();
-        self.stage.film = Some(self.poses_at(time, !self.reel.is_playing));
+        self.stage.film = Some(self.poses_at(time, !self.reel.is_playing && self.show.is_none()));
     }
 
     /// How each object of the timeline is at a moment. While a person works on

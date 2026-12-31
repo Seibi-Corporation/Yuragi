@@ -385,3 +385,19 @@ wave that is cut where it was high makes a click, and the ear, that forgives a w
 note, does not forgive a click. So everything here comes in and goes out in a few
 thousandths of a second, and nobody will ever notice it. That is how one knows that
 it is right.
+
+## 31 December 2026, the last hours: stage directions
+
+Now the timeline can be read. `"Plan" from 1. At 1: slide.` It is what a play has
+between the lines that are said: who comes in, from where, when the light goes out.
+I like those texts more than I expected to. They are orders that sound like a
+description.
+
+While I was filming it, I wrote "giro" and the app told me that it did not know the
+word, and asked if I meant "gira". It was polite and it was wrong. The panel beside
+it says "Giro" in every figure. A person would have written the same as I did, and
+would have thought that the mistake was theirs. It was mine, so now both words are
+good.
+
+A presentation that waits for a click is a small courtesy. The machine is ready,
+it could go on, and it stands there until the person has finished the sentence.

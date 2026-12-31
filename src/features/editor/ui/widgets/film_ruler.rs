@@ -59,6 +59,7 @@ impl FilmRuler {
             }
             index += 1;
         }
+        self.stops(ui, state);
         let id = Id::unique("yuragi_film_moment");
         let response = ui.interact(self.area, id, Sense::click_and_drag());
         if let Some(place) = response.interact_pointer_pos()
@@ -67,6 +68,9 @@ impl FilmRuler {
             state.go_to(self.time(place.x));
         } else if response.has_focus() {
             state.reveal_moment(state.reel.time);
+        }
+        if response.double_clicked() {
+            state.toggle_stop();
         }
         if response.hovered() {
             ui.set_cursor_icon(CursorIcon::ResizeHorizontal);
@@ -82,6 +86,10 @@ impl FilmRuler {
             }
             let (home, end) =
                 ui.input(|input| (input.key_pressed(Key::Home), input.key_pressed(Key::End)));
+            let adds = ui.input_mut(|input| input.consume_key(egui::Modifiers::NONE, Key::Enter));
+            if adds {
+                state.toggle_stop();
+            }
             if home {
                 state.go_to(0.0);
             }
@@ -90,6 +98,21 @@ impl FilmRuler {
             }
         }
         YuragiFocusRing::show(ui, &response, YuragiRadius::CONTROL);
+    }
+
+    /// A little flag where it waits for who presents. It goes to the left: the
+    /// number of the second is on the right.
+    fn stops(&self, ui: &Ui, state: &EditorState) {
+        let color = YuragiColors::of(ui.ctx()).selection;
+        let painter = self.painter(ui);
+        let size = YuragiSizes::FILM_EDGE;
+        for stop in &state.diagram().film().stops {
+            let foot = pos2(self.x(*stop), self.area.bottom());
+            let top = foot - vec2(0.0, self.area.height() / 2.0 + size);
+            painter.line_segment([foot, top], Stroke::new(YuragiCanvas::CONNECTOR, color));
+            let flag = [top, top + vec2(-size, size / 2.0), top + vec2(0.0, size)];
+            painter.add(egui::Shape::convex_polygon(flag.to_vec(), color, Stroke::NONE));
+        }
     }
 
     /// How far a place is from the first moment, that can be out of view.

@@ -182,7 +182,7 @@ pub fn plain(word: &str) -> String {
 }
 
 /// How many letters have to change, come in or go out to make one the other.
-fn distance(one: &str, other: &str) -> usize {
+pub(super) fn distance(one: &str, other: &str) -> usize {
     let other: Vec<char> = other.chars().collect();
     let mut row: Vec<usize> = (0..=other.len()).collect();
     for (index, letter) in one.chars().enumerate() {

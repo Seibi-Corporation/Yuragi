@@ -272,6 +272,18 @@ fn editor_film() {
 }
 
 #[test]
+fn studio_shows() {
+    every_scene("editor_studio_rig", Scene::open_studio_rig);
+    every_scene("editor_studio_model", Scene::open_studio_model);
+    every_scene("editor_studio_assets", Scene::open_studio_assets);
+}
+
+#[test]
+fn show_shows() {
+    every_scene("editor_show", Scene::open_show);
+}
+
+#[test]
 fn film_sounds_shows() {
     every_scene("editor_sounds", Scene::open_sounds);
 }

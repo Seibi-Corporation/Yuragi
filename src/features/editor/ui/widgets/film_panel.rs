@@ -1,11 +1,13 @@
-use egui::{Rect, ScrollArea, Sense, Ui, pos2, vec2};
+use egui::{Align, Layout, Rect, ScrollArea, Sense, Ui, pos2, vec2};
 
 use super::super::state::{EditorState, LibraryState};
 use super::animation_fields::{MoveChoice, move_choices};
+use super::editor_toolbar::tip;
 use super::film_ruler::FilmRuler;
 use super::film_tracks::FilmTracks;
 use super::film_zoom::FilmZoom;
 use crate::core::l10n::YuragiTexts;
+use crate::core::shortcuts::YuragiAction;
 use crate::core::theme::{
     YuragiColors, YuragiIcons, YuragiMotion, YuragiSizes, YuragiSpacing, YuragiTypography,
 };
@@ -109,42 +111,69 @@ pub fn clock(time: f32) -> String {
     [two(minutes), ':'.to_string(), two(seconds), '.'.to_string(), two(hundredths % 100)].concat()
 }
 
+/// The first moment, to play, to repeat, and what time it is.
+pub fn transport(ui: &mut Ui, texts: &YuragiTexts, state: &mut EditorState) {
+    if YuragiIconButton::new(YuragiIcons::START, texts.motion_film_start).show(ui).clicked() {
+        state.go_to(0.0);
+    }
+    let is_playing = state.reel.is_playing;
+    let (icon, words) = if is_playing {
+        (YuragiIcons::PAUSE, texts.motion_film_pause)
+    } else {
+        (YuragiIcons::PLAY, texts.motion_film_play)
+    };
+    if YuragiIconButton::new(icon, words).show(ui).clicked() {
+        state.play_film(!is_playing);
+    }
+    let repeat = YuragiIconButton::new(YuragiIcons::REPEAT, texts.motion_film_repeat);
+    if repeat.selected(state.reel.repeats).show(ui).clicked() {
+        state.reel.repeats = !state.reel.repeats;
+    }
+}
+
+pub fn times(ui: &mut Ui, texts: &YuragiTexts, state: &EditorState) {
+    let [now, all] = [state.reel.time, state.diagram().film().seconds].map(clock);
+    let times = texts.motion_film_times(&now, &all);
+    YuragiText::new(&times, YuragiTypography::LABEL).show(ui);
+}
+
 fn header(ui: &mut Ui, texts: &YuragiTexts, state: &mut EditorState, library: &LibraryState) {
     ui.horizontal(|ui| {
         ui.spacing_mut().item_spacing.x = YuragiSpacing::GAP_8;
-        if YuragiIconButton::new(YuragiIcons::START, texts.motion_film_start).show(ui).clicked() {
-            state.go_to(0.0);
-        }
-        let is_playing = state.reel.is_playing;
-        let (icon, words) = if is_playing {
-            (YuragiIcons::PAUSE, texts.motion_film_pause)
-        } else {
-            (YuragiIcons::PLAY, texts.motion_film_play)
-        };
-        if YuragiIconButton::new(icon, words).show(ui).clicked() {
-            state.play_film(!is_playing);
-        }
-        let repeat = YuragiIconButton::new(YuragiIcons::REPEAT, texts.motion_film_repeat);
-        if repeat.selected(state.reel.repeats).show(ui).clicked() {
-            state.reel.repeats = !state.reel.repeats;
+        // In the studio they are under the canvas.
+        let is_alone = state.studio().is_none();
+        if is_alone {
+            transport(ui, texts, state);
         }
         sounds(ui, texts, state);
-        let [now, all] = [state.reel.time, state.diagram().film().seconds].map(clock);
-        let times = texts.motion_film_times(&now, &all);
-        YuragiText::new(&times, YuragiTypography::LABEL).show(ui);
-        if state.selected_shapes().next().is_none() {
-            return;
+        if is_alone {
+            times(ui, texts, state);
         }
-        let film = state.diagram().film();
-        let is_new = state.selected_shapes().any(|shape| film.track(shape.id).is_none());
-        if is_new {
-            let add = YuragiIconButton::new(YuragiIcons::PLUS, texts.motion_film_add);
-            if add.show(ui).clicked() {
-                state.add_to_film();
-            }
+        if state.selected_shapes().next().is_some() {
+            add(ui, texts, state, library);
         }
-        add_clip(ui, texts, state, library);
+        if is_alone {
+            ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
+                let keys = tip(ui, texts, texts.studio_title, YuragiAction::Studio);
+                let studio = YuragiIconButton::new(YuragiIcons::STUDIO, texts.studio_title);
+                if studio.tip(&keys).show(ui).clicked() {
+                    state.toggle_studio();
+                }
+            });
+        }
     });
+}
+
+fn add(ui: &mut Ui, texts: &YuragiTexts, state: &mut EditorState, library: &LibraryState) {
+    let film = state.diagram().film();
+    let is_new = state.selected_shapes().any(|shape| film.track(shape.id).is_none());
+    if is_new {
+        let add = YuragiIconButton::new(YuragiIcons::PLUS, texts.motion_film_add);
+        if add.show(ui).clicked() {
+            state.add_to_film();
+        }
+    }
+    add_clip(ui, texts, state, library);
 }
 
 /// To bring a sound, and to record a voice.

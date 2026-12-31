@@ -23,6 +23,10 @@ pub enum MotionProblemKind {
     Order,
     TooMany,
     Empty,
+    /// Nobody has that name.
+    NoObject(String),
+    /// A movement before any name.
+    Loose,
     /// In a formula.
     Unexpected(String),
     NotClosed,
@@ -227,14 +231,14 @@ fn value(word: &str, part: f32) -> String {
     text
 }
 
-fn join(word: &str, rest: &str) -> String {
+pub(super) fn join(word: &str, rest: &str) -> String {
     let mut text = word.to_owned();
     text.push(' ');
     text.push_str(rest);
     text
 }
 
-fn curve(curve: YuragiCurve, words: &MotionWords) -> String {
+pub(super) fn curve(curve: YuragiCurve, words: &MotionWords) -> String {
     let word = words.word(MotionWord::Curve);
     let known = MotionWord::CURVES.into_iter().find(|name| name.curve() == Some(curve));
     if let Some(known) = known {

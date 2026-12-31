@@ -78,6 +78,17 @@ impl YuragiSizes {
     pub const FILM_EDGE_MOST: f32 = 0.25;
     /// The row of a value, with room for its curve.
     pub const FILM_LINE: f32 = 60.0;
+    /// How much of the window the canvas of the studio takes, from side to side
+    /// and from top to bottom at most, and its proportion.
+    pub const STUDIO_CANVAS: f32 = 0.55;
+    pub const STUDIO_MOST: f32 = 0.62;
+    /// The least room of what goes below it: the controls and a field.
+    pub const STUDIO_BELOW: f32 = 204.0;
+    pub const STUDIO_WIDE: f32 = 16.0 / 9.0;
+    /// The lines of room for what is wrong in a code.
+    pub const STUDIO_LINES: f32 = 4.0;
+    /// The bar of a presentation, and how far it is from the edge.
+    pub const SHOW_BAR: f32 = 24.0;
     /// The lines of a wave: how far apart they are, and how thick.
     pub const WAVE_STEP: f32 = 3.0;
     pub const WAVE_LINE: f32 = 2.0;

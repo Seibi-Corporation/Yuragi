@@ -638,5 +638,94 @@
   "motionSoundRepeat": "Repeat after",
   "@motionSoundRepeat": {
     "description": "Puts the same sound right after"
+  },
+  "motionFilmWord": "film",
+  "@motionFilmWord": {
+    "description": "A word of the language of the timeline, in lower case"
+  },
+  "motionStopWord": "stop",
+  "@motionStopWord": {
+    "description": "A word of the language of the timeline, in lower case"
+  },
+  "motionSoundWord": "sound",
+  "@motionSoundWord": {
+    "description": "A word of the language of the timeline, in lower case"
+  },
+  "motionFromWord": "from",
+  "@motionFromWord": {
+    "description": "A word of the language of the timeline, in lower case"
+  },
+  "motionToWord": "to",
+  "@motionToWord": {
+    "description": "A word of the language of the timeline, in lower case"
+  },
+  "motionAtWord": "at",
+  "@motionAtWord": {
+    "description": "A word of the language of the timeline, in lower case"
+  },
+  "motionLeavesWord": "leaves",
+  "@motionLeavesWord": {
+    "description": "A word of the language of the timeline, in lower case"
+  },
+  "motionLastsWord": "lasts",
+  "@motionLastsWord": {
+    "description": "A word of the language of the timeline, in lower case"
+  },
+  "motionVolumeWord": "volume",
+  "@motionVolumeWord": {
+    "description": "A word of the language of the timeline, in lower case"
+  },
+  "motionSkipsWord": "skips",
+  "@motionSkipsWord": {
+    "description": "A word of the language of the timeline, in lower case"
+  },
+  "motionComesWord": "rises",
+  "@motionComesWord": {
+    "description": "A word of the language of the timeline, in lower case"
+  },
+  "motionGoesWord": "fades",
+  "@motionGoesWord": {
+    "description": "A word of the language of the timeline, in lower case"
+  },
+  "motionMutedWord": "muted",
+  "@motionMutedWord": {
+    "description": "A word of the language of the timeline, in lower case"
+  },
+  "motionColorWord": "color",
+  "@motionColorWord": {
+    "description": "A word of the language of the timeline, in lower case"
+  },
+  "motionFilmCode": "Code of the timeline",
+  "@motionFilmCode": {
+    "description": "Field with the text of the whole timeline"
+  },
+  "motionFilmCodeHint": "What you write moves at once, and what you move is written here. Start with the name of a figure between quotes, and below it what it does.",
+  "@motionFilmCodeHint": {
+    "description": "How the code of the timeline works"
+  },
+  "motionNoObject": "Line {line}: there is no figure or sound with the name {word}.",
+  "@motionNoObject": {
+    "description": "A name that is not in the diagram",
+    "placeholders": {
+      "line": {
+        "type": "String"
+      },
+      "word": {
+        "type": "String"
+      }
+    }
+  },
+  "motionLoose": "Line {line}: write first the name of a figure between quotes, in a line above.",
+  "@motionLoose": {
+    "description": "A movement of nobody",
+    "placeholders": {
+      "line": {
+        "type": "String"
+      }
+    }
+  },
+  "motionTurnWord": "turn",
+  "@motionTurnWord": {
+    "description": "A word of the language of the timeline, in lower case"
   }
 }

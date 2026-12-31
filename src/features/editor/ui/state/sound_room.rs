@@ -134,8 +134,7 @@ impl SoundRoom {
     /// Plays the sounds of this moment. Gives the moment that the picture
     /// should show, to go along with what is heard.
     pub fn follow(&mut self, clips: &[SoundClip], time: f32) -> f32 {
-        if clips.is_empty() {
-            self.hush();
+        if clips.is_empty() && !self.is_on {
             return time;
         }
         if self.is_broken {
@@ -174,11 +173,8 @@ impl SoundRoom {
         let source = move |out: &mut [f32], format: SoundFormat| match tape.lock() {
             Ok(mut tape) => {
                 let now = tape.time;
-                if tape.mixer.clips.is_empty() {
-                    tape.buzzers.fill(format, out);
-                } else {
-                    tape.time = tape.mixer.fill(now, format, out);
-                }
+                tape.time = tape.mixer.fill(now, format, out);
+                tape.buzzers.fill(format, out);
             }
             Err(_) => out.fill(0.0),
         };
@@ -190,6 +186,13 @@ impl SoundRoom {
                 self.is_broken = true;
             }
             None => self.is_broken = true,
+        }
+    }
+
+    /// The film stops, and the buzzers of a circuit go on.
+    pub fn rest(&mut self) {
+        if let Ok(mut tape) = self.tape.lock() {
+            tape.mixer.clips.clear();
         }
     }
 

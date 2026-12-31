@@ -179,4 +179,6 @@ impl YuragiCanvas {
     pub const ZOOM_STEP: f32 = 1.25;
     /// Free space around everything when the diagram is fitted in the window.
     pub const FIT_MARGIN: f32 = 48.0;
+    /// And how much of a small view it takes at most, on each side.
+    pub const FIT_MARGIN_MOST: f32 = 0.15;
 }

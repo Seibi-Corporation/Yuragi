@@ -66,6 +66,7 @@ impl ToneMixer {
         }
     }
 
+    /// Adds them to what is heard already.
     pub fn fill(&mut self, format: SoundFormat, out: &mut [f32]) {
         let rate = f64::from(format.rate.max(1));
         let step = 1.0 / (YuragiMotion::BUZZER_EDGE * format.rate.max(1) as f32);
@@ -78,7 +79,9 @@ impl ToneMixer {
                 let height = (one.tone.wave.height(one.along) * 2.0 - 1.0) as f32;
                 sample += height * one.loud * YuragiMotion::BUZZER_LOUD;
             }
-            frame.fill(soft(sample));
+            for heard in frame {
+                *heard = (*heard + soft(sample)).clamp(-1.0, 1.0);
+            }
         }
         self.ringing.retain(|one| one.is_on || one.loud > 0.0);
     }

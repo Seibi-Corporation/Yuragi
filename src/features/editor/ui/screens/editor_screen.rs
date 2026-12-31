@@ -1,13 +1,15 @@
 use std::path::PathBuf;
 
-use egui::{Context, Ui, ViewportCommand};
+use egui::{CentralPanel, Context, Ui, ViewportCommand};
 
 use super::super::super::data::services::PictureSource;
 use super::super::state::{
     DocumentAction, DocumentState, EditorState, LibraryAction, LibraryPage, LibraryState, Wanted,
     Workshop,
 };
-use super::super::widgets::{DocumentKeys, DocumentToast, EditorToolbar, SaveQuestion, StatusBar};
+use super::super::widgets::{
+    DocumentKeys, DocumentToast, EditorToolbar, SaveQuestion, ShowCanvas, StatusBar,
+};
 use super::editor_panels::{EditorPanels, Side};
 use super::library_screen::LibraryScreen;
 use super::workshop_screen::WorkshopScreen;
@@ -171,6 +173,10 @@ impl EditorScreen {
         settings: impl FnOnce(&mut Ui),
     ) -> Option<EditorAction> {
         let Self { state, document, library, shows_background, .. } = self;
+        if state.show().is_some() {
+            CentralPanel::no_frame().show(ui, |ui| ShowCanvas::show(ui, texts, state));
+            return None;
+        }
         let panels = EditorPanels::new(ui.ctx(), state, library);
         if state.player().is_some() {
             panels.play(ui, texts, state);

@@ -21,6 +21,7 @@ mod film;
 mod film_lines;
 mod film_moves;
 mod film_sounds;
+mod film_stops;
 mod formula;
 mod gestures;
 mod library;

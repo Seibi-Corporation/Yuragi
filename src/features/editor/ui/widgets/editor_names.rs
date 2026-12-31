@@ -29,15 +29,7 @@ pub const fn kind_name(kind: ShapeKind, texts: &YuragiTexts) -> &'static str {
 }
 
 pub const fn swatch_name(swatch: YuragiSwatch, texts: &YuragiTexts) -> &'static str {
-    match swatch {
-        YuragiSwatch::Paper => texts.editor_paper,
-        YuragiSwatch::Vermilion => texts.editor_vermilion,
-        YuragiSwatch::Amber => texts.editor_amber,
-        YuragiSwatch::Green => texts.editor_green,
-        YuragiSwatch::Blue => texts.editor_blue,
-        YuragiSwatch::Crimson => texts.editor_crimson,
-        YuragiSwatch::Ink => texts.editor_ink,
-    }
+    swatch.name(texts)
 }
 
 pub const fn backdrop_name(backdrop: YuragiBackdrop, texts: &YuragiTexts) -> &'static str {
@@ -105,20 +97,7 @@ pub fn connector_name(one: &Connector, diagram: &Diagram, texts: &YuragiTexts) -
 }
 
 pub const fn recipe_name(recipe: Recipe, texts: &YuragiTexts) -> &'static str {
-    match recipe {
-        Recipe::Fade => texts.editor_fade,
-        Recipe::Pop => texts.editor_pop,
-        Recipe::Slide => texts.editor_slide,
-        Recipe::Drop => texts.editor_drop,
-        Recipe::Jelly => texts.editor_jelly,
-        Recipe::Pulse => texts.editor_pulse,
-        Recipe::Shake => texts.editor_shake,
-        Recipe::Spin => texts.editor_spin,
-        Recipe::Flip => texts.editor_flip,
-        Recipe::Blink => texts.editor_blink,
-        // Its name is the one that the person gave it.
-        Recipe::Own(_) => texts.editor_curve_own,
-    }
+    recipe.name(texts)
 }
 
 /// The curves that come with the app.
@@ -149,5 +128,7 @@ pub fn problem_text(problem: &MotionProblem, texts: &YuragiTexts) -> String {
         MotionProblemKind::Unfinished => texts.motion_unfinished(line),
         MotionProblemKind::Takes(word, count) => texts.motion_takes(line, word, &count.to_string()),
         MotionProblemKind::Empty => texts.motion_empty.to_owned(),
+        MotionProblemKind::NoObject(word) => texts.motion_no_object(line, word),
+        MotionProblemKind::Loose => texts.motion_loose(line),
     }
 }

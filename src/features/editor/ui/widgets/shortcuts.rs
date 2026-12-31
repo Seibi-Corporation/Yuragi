@@ -1,12 +1,14 @@
 use egui::{Event, Key, Modifiers, Ui, Vec2};
 
 use super::super::super::data::models::Side;
-use super::super::super::data::services::{PictureSource, SvgReader};
-use super::super::state::{Camera, EditorState, Held};
+use super::super::super::data::services::{FilmText, MotionText, PictureSource, SvgReader};
+use super::super::state::{Camera, EditorState, Held, StudioTab};
 use super::EditorCommand;
 use super::canvas::object_id;
 use super::canvas_text::field_id;
+use super::editor_names::short_name;
 use crate::core::constants::YuragiShortcuts;
+use crate::core::l10n::YuragiTexts;
 use crate::core::shortcuts::{YuragiAction, YuragiKeys};
 use crate::core::theme::YuragiCanvas;
 
@@ -14,7 +16,7 @@ use crate::core::theme::YuragiCanvas;
 pub struct Shortcuts;
 
 impl Shortcuts {
-    pub fn answer(ui: &Ui, state: &mut EditorState) {
+    pub fn answer(ui: &Ui, texts: &YuragiTexts, state: &mut EditorState) {
         if ui.ctx().text_edit_focused() || state.draft().is_some() {
             return;
         }
@@ -52,7 +54,7 @@ impl Shortcuts {
         if YuragiKeys::pressed(ui, YuragiAction::Group) {
             state.group_selection();
         }
-        clipboard(ui, state);
+        clipboard(ui, texts, state);
         // Arrows and letters are for the canvas only when it is in use, not
         // while the keyboard is on a button or a field.
         let focused = ui.memory(egui::Memory::focused);
@@ -89,25 +91,49 @@ fn held(ui: &Ui, state: &mut EditorState) {
     }
 }
 
-fn clipboard(ui: &Ui, state: &mut EditorState) {
+fn clipboard(ui: &Ui, texts: &YuragiTexts, state: &mut EditorState) {
     for event in ui.input(|input| input.events.clone()) {
         match event {
             Event::Copy | Event::Cut if !state.selection().is_empty() => {
                 // The computer only tells of a paste when it has some text.
                 let texts: Vec<_> =
                     state.selected_shapes().map(|shape| shape.text.as_str()).collect();
-                ui.ctx().copy_text(texts.join("\n") + "\n");
+                state.copied_text = texts.join("\n") + "\n";
+                ui.ctx().copy_text(state.copied_text.clone());
                 if event == Event::Cut { state.cut_selection() } else { state.copy_selection() }
             }
             Event::Paste(text) if SvgReader::is_svg(&text) => {
                 state.arrivals.bring(ui.ctx(), PictureSource::Svg(text), None);
             }
-            Event::Paste(_) => state.paste(),
+            Event::Paste(text) => paste(texts, state, &text),
             Event::PasteImage(pixels) => {
                 state.arrivals.bring(ui.ctx(), PictureSource::Pixels(pixels), None);
             }
             _ => {}
         }
+    }
+}
+
+/// What comes can be what was copied here, code, or only words.
+fn paste(texts: &YuragiTexts, state: &mut EditorState, text: &str) {
+    // Some systems change how the lines end.
+    let same = |one: &str| one.lines().map(str::trim_end).collect::<Vec<_>>().join("\n");
+    if text.trim().is_empty() || same(text) == same(&state.copied_text) {
+        state.paste();
+        return;
+    }
+    if FilmText::is_film(text) {
+        state.open_tab(StudioTab::Rig);
+        let shapes = state.diagram().shapes().iter();
+        let names: Vec<_> = shapes.map(|shape| (shape.id, short_name(shape, texts))).collect();
+        state.set_film_code(text.to_owned(), &names);
+    } else if let Ok(animation) = MotionText::read(text) {
+        state.edit_animation(None, texts);
+        if let Some(editing) = state.animation_editing_mut() {
+            editing.load(animation, texts);
+        }
+    } else {
+        state.add_words(text);
     }
 }
 

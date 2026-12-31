@@ -15,7 +15,7 @@ pub use brand::{YuragiIconView, YuragiLivingDrops, YuragiLogo};
 pub use buttons::{YuragiButton, YuragiButtonVariant, YuragiIconButton};
 pub use dialogs::{YuragiDialog, YuragiDialogAnswer, YuragiModal};
 pub use feedback::{YuragiNotice, YuragiToast, YuragiToastEnd, YuragiTone};
-pub use fields::{YuragiNumberField, YuragiTextField};
+pub use fields::{YuragiCodeField, YuragiNumberField, YuragiTextField};
 pub use interaction::{YuragiFade, YuragiFocusRing};
 pub use layout::{YuragiPage, YuragiSection};
 pub use menus::YuragiMenu;

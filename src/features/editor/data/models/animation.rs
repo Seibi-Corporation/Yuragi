@@ -1,3 +1,4 @@
+use crate::core::l10n::YuragiTexts;
 use serde::{Deserialize, Serialize};
 
 use super::OwnId;
@@ -24,6 +25,24 @@ pub enum Recipe {
 }
 
 impl Recipe {
+    #[must_use]
+    pub const fn name(self, texts: &YuragiTexts) -> &'static str {
+        match self {
+            Self::Fade => texts.editor_fade,
+            Self::Pop => texts.editor_pop,
+            Self::Slide => texts.editor_slide,
+            Self::Drop => texts.editor_drop,
+            Self::Jelly => texts.editor_jelly,
+            Self::Pulse => texts.editor_pulse,
+            Self::Shake => texts.editor_shake,
+            Self::Spin => texts.editor_spin,
+            Self::Flip => texts.editor_flip,
+            Self::Blink => texts.editor_blink,
+            // Its name is the one that the person gave it.
+            Self::Own(_) => texts.editor_curve_own,
+        }
+    }
+
     /// The ones that come with the app.
     pub const ALL: [Self; 10] = [
         Self::Fade,

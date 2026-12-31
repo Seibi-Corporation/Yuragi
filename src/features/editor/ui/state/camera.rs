@@ -127,7 +127,10 @@ impl Camera {
 
     /// Shows all of `bounds`, never larger than 100 %.
     pub fn fit(&mut self, bounds: Rect) {
-        let room = self.view.shrink(YuragiCanvas::FIT_MARGIN).size().max(Vec2::splat(1.0));
+        // In a very small view the margin does not take all the room.
+        let least = self.view.size() * YuragiCanvas::FIT_MARGIN_MOST;
+        let margin = Vec2::splat(YuragiCanvas::FIT_MARGIN).min(least);
+        let room = self.view.shrink2(margin).size().max(Vec2::splat(1.0));
         let zoom = (room / bounds.size().max(Vec2::splat(1.0))).min_elem();
         self.zoom = zoom.clamp(YuragiCanvas::ZOOM_MIN, 1.0);
         self.corner = bounds.center() - self.view.size() / 2.0 / self.zoom;

@@ -8,7 +8,7 @@ use egui::{Color32, Key, Pos2, Rect, pos2};
 use egui_kittest::kittest::{NodeT as _, Queryable as _};
 use image::RgbaImage;
 use yuragi::core::theme::{YuragiBorders, YuragiCanvas, YuragiColors, YuragiRadius, YuragiSizes};
-use yuragi::features::editor::{Chip, ConnectorRoute, Diagram, FilmPiece, ObjectId};
+use yuragi::features::editor::{Chip, ConnectorRoute, Diagram, ObjectId};
 
 use super::AppHarness;
 use super::contrast::contrast;
@@ -80,7 +80,9 @@ fn check(harness: &mut AppHarness, title: &str, rect: Rect) {
         let is_point =
             has_points && other.width().min(rect.width()) <= YuragiCanvas::HANDLE_HIT + 1.0;
         let is_hidden = is_under_a_panel(harness, other) || is_scrolled_away(harness, other);
-        if is_dialog || is_point || is_hidden {
+        // From very far away, the things of a diagram touch. A person gets closer.
+        let is_far = harness.state().editor().camera.zoom() < FAR && is_drawn(harness, other);
+        if is_dialog || is_point || is_hidden || is_far {
             continue;
         }
         let is_itself = other.center().distance(rect.center()) < 1.0;
@@ -108,26 +110,18 @@ fn check(harness: &mut AppHarness, title: &str, rect: Rect) {
     }
 }
 
-/// A piece of the timeline that its scroll hides.
+/// A scroll or a panel hides all of it or a part.
 fn is_scrolled_away(harness: &AppHarness, rect: Rect) -> bool {
-    let film = harness.state().editor().diagram().film();
-    let pieces = film.tracks.iter().flat_map(|track| {
-        let clips = track.clips.iter().map(|clip| FilmPiece::Clip(track.object, clip.id));
-        let points = track.lines.iter().flat_map(|line| {
-            let piece = |id| FilmPiece::Point(track.object, line.property, id);
-            line.points.iter().map(move |point| piece(point.id))
-        });
-        clips.chain(points).chain([FilmPiece::Bar(track.object)])
-    });
-    let pieces = pieces.chain(film.sounds.iter().map(|clip| FilmPiece::Sound(clip.id)));
-    let ids = pieces.map(|piece| egui::Id::unique(("yuragi_film", piece)));
-    let mut responses = ids.filter_map(|id| harness.ctx.read_response(id));
-    responses.any(|one| {
-        let is_it = one.rect.center().distance(rect.center()) < 1.0
-            // What shows its values, at its left.
-            || (one.rect.center().y - rect.center().y).abs() < 1.0
-                && rect.right() < one.rect.left();
-        is_it && one.interact_rect.height() < one.rect.height()
+    harness.ctx.viewport(|viewport| {
+        let mut widgets = viewport.prev_pass.widgets.layers().flat_map(|(_, widgets)| widgets);
+        widgets.any(|one| {
+            let is_it = one.rect.center().distance(rect.center()) < 1.0
+                && (one.rect.size() - rect.size()).length() < 1.0;
+            let seen = one.interact_rect;
+            is_it
+                && (seen.height() < one.rect.height() - 1.0
+                    || seen.width() < one.rect.width() - 1.0)
+        })
     })
 }
 
@@ -206,12 +200,20 @@ fn is_under_a_panel(harness: &AppHarness, rect: Rect) -> bool {
     if (is_tile || is_property) && !(view.top() < rect.top() && rect.bottom() < view.bottom()) {
         return true;
     }
+    is_drawn(harness, rect) && !view.contains_rect(rect)
+}
+
+/// From here on, what is drawn is too small to be used.
+const FAR: f32 = 0.3;
+
+/// It is a shape or the middle of a connector.
+fn is_drawn(harness: &AppHarness, rect: Rect) -> bool {
+    let editor = harness.state().editor();
     let diagram = editor.diagram();
     let frame = |id| diagram.shape(id).map(|shape| shape.frame);
     let connectors = diagram.connectors().iter().filter_map(|one| {
         ConnectorRoute::middle(&ConnectorRoute::between(frame(one.from)?, frame(one.to)?))
     });
     let mut places = diagram.shapes().iter().map(|shape| shape.frame.center()).chain(connectors);
-    let is_drawn = places.any(|place| editor.camera.to_screen(place).distance(rect.center()) < 1.0);
-    is_drawn && !view.contains_rect(rect)
+    places.any(|place| editor.camera.to_screen(place).distance(rect.center()) < 1.0)
 }

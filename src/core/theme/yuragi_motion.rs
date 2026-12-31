@@ -33,6 +33,8 @@ impl YuragiMotion {
     /// how long the softest edge of a cut is.
     pub const SOUND_PEAKS: f32 = 200.0;
     pub const SOUND_EDGE: f32 = 0.004;
+    /// How long the bar of a presentation stays after the pointer rests.
+    pub const SHOW_BAR: f64 = 2.5;
     /// The lowest and the highest tone that a person hears, how loud a buzzer
     /// is, and how fast it comes and goes, to make no click.
     pub const TONES: [f32; 2] = [20.0, 20_000.0];

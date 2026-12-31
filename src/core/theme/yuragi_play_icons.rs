@@ -83,6 +83,29 @@ impl YuragiIcons {
         ],
         &[],
     );
+    /// The editors on one side, and the canvas on the other.
+    pub const STUDIO: YuragiIcon = icon(
+        "studio",
+        &[
+            &[(3.0, 4.0), (21.0, 4.0), (21.0, 20.0), (3.0, 20.0), (3.0, 4.0)],
+            &[(11.0, 4.0), (11.0, 20.0)],
+            &[(11.0, 14.0), (21.0, 14.0)],
+        ],
+        &[],
+    );
+    /// A flag: here it waits.
+    pub const WAIT: YuragiIcon =
+        icon("wait", &[&[(6.0, 21.0), (6.0, 4.0), (18.0, 8.5), (6.0, 13.0)]], &[]);
+    pub const PRESENT: YuragiIcon = icon(
+        "present",
+        &[
+            &[(3.0, 4.0), (21.0, 4.0), (21.0, 16.0), (3.0, 16.0), (3.0, 4.0)],
+            &[(10.0, 7.5), (15.0, 10.0), (10.0, 12.5), (10.0, 7.5)],
+            &[(12.0, 16.0), (12.0, 20.0)],
+            &[(8.0, 20.0), (16.0, 20.0)],
+        ],
+        &[],
+    );
     pub const TABLE: YuragiIcon = icon(
         "table",
         &[

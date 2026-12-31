@@ -55,3 +55,34 @@ sense, as a division by zero, changes nothing.
 
 When something would flash more than three times in a second, the panel says so:
 it can hurt some people.
+
+# The timeline as text
+
+The studio (Ctrl+Shift+T) writes the whole timeline as text, in the language of
+the app, and moves what you change in it at once. You can copy it, and paste one
+over the canvas. Times are in seconds.
+
+```
+film 5
+stop 1, 2.5
+
+"Idea" from 0 to 4
+  at 0: pop 0.6
+  at 3.4: leaves fade 0.6, curve soft
+  turn: 1 = 0, 2 = 90 curve past
+  color: 0 = blue, 3 = amber
+sound "Koto" at 0, lasts 4, volume 60, fades 1.2
+```
+
+| English | Español | What it is |
+|---|---|---|
+| `film` | `película` | How long it is |
+| `stop` | `parada` | Where it waits for you when you present it live |
+| `"Idea" from … to …` | `desde … hasta …` | When a figure is seen. Two with the same name are told apart by the number after it |
+| `at 1: pop 0.6` | `en 1: brotar 0.6` | A movement, and how long it takes. One of yours goes between quotes |
+| `leaves` | `sale` | The movement takes it out |
+| `opacity`, `size`, `x`, `y`, `turn`, `color` | `opacidad`, `tamaño`, `x`, `y`, `giro`, `color` | A value at each moment. `x` and `y` are in pixels |
+| `sound "…" at …` | `sonido "…" en …` | A sound that is already in the timeline |
+| `skips`, `lasts`, `volume`, `rises`, `fades`, `muted` | `salta`, `dura`, `volumen`, `entra`, `apaga`, `callado` | What is cut before, how long, how loud, and its ends |
+
+Commas, colons and equals are only to read it better. `#` starts a comment.

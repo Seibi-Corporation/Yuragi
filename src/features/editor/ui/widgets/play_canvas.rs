@@ -135,7 +135,7 @@ fn connectors(
 ) {
     let colors = YuragiColors::of(ui.ctx());
     let mut forks = ForkPainter::default();
-    let lanes = Lanes::of(diagram, |shape| stage.frame(shape));
+    let lanes = Lanes::of(diagram, |shape| stage.seen(shape));
     for one in diagram.connectors() {
         let ends = (diagram.shape(one.from), diagram.shape(one.to));
         let (Some(from), Some(to)) = ends else { continue };
@@ -143,7 +143,7 @@ fn connectors(
         if is_hidden || !area.intersects(from.frame.union(to.frame)) {
             continue;
         }
-        let route = lanes.route(one, (from, stage.frame(from)), (to, stage.frame(to)));
+        let route = lanes.route(one, (from, stage.seen(from)), (to, stage.seen(to)));
         if let Some((color, words)) =
             signal_painter::line(ui.painter(), camera, player, one, &route)
         {
@@ -154,6 +154,8 @@ fn connectors(
             continue;
         }
         let color = if from.is_on() { colors.selection } else { colors.text };
+        let presence = stage.presence(one.from).min(stage.presence(one.to));
+        let color = color.gamma_multiply(presence);
         paint_route(ui.painter(), camera, &route, color);
     }
     forks.paint(ui.painter(), camera);

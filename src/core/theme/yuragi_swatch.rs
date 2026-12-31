@@ -1,5 +1,6 @@
 //! The colors a person gives to what they draw.
 
+use crate::core::l10n::YuragiTexts;
 use egui::Color32;
 use serde::{Deserialize, Serialize};
 
@@ -30,6 +31,19 @@ pub struct YuragiSwatchColors {
 }
 
 impl YuragiSwatch {
+    #[must_use]
+    pub const fn name(self, texts: &YuragiTexts) -> &'static str {
+        match self {
+            Self::Paper => texts.editor_paper,
+            Self::Vermilion => texts.editor_vermilion,
+            Self::Amber => texts.editor_amber,
+            Self::Green => texts.editor_green,
+            Self::Blue => texts.editor_blue,
+            Self::Crimson => texts.editor_crimson,
+            Self::Ink => texts.editor_ink,
+        }
+    }
+
     pub const ALL: [Self; 7] = [
         Self::Paper,
         Self::Vermilion,

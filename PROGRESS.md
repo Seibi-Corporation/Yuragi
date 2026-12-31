@@ -20,11 +20,19 @@
 | 12a | Studio: a timeline with tracks and movements | Done |
 | 12b | Studio: curves for each property, and looking closer | Done |
 | 12c | Studio: sound and voice, with their wave | Done |
-| 12d | Studio: how it is arranged, live or as a video | Next |
-| 13 | UML, and diagrams from code | |
+| 12d | Studio: how it is arranged, live or as a video | Done |
+| 13 | UML, and diagrams from code | Next |
 | 14 | Pages, layers, exports and recording | |
 
 ## Works today
+- The studio: on the left the editors, in tabs (the timeline as code or the
+  blocks, what can be drawn and what is drawn, and the tracks). On the right the
+  canvas, of 16:9 and 55 % of the width, with its controls below.
+- To present: the canvas alone, in the whole screen. Live, it waits in each stop
+  for a click, the space bar or an arrow, and its parts answer. As a video, it
+  goes on alone.
+- Paste knows what comes: a photo, a drawing in SVG, the code of a timeline, the
+  code of a movement, or only words.
 - Sound in the timeline: mp3, wav, ogg, flac or m4a from a button or dropped on
   the window, and the voice with the microphone while everything plays. Each one
   shows its wave, and can be cut, moved, repeated, made softer at its ends or

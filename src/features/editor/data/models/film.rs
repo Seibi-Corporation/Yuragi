@@ -71,6 +71,9 @@ pub struct Film {
     pub seconds: f32,
     #[serde(default)]
     pub tracks: Vec<Track>,
+    /// Where it waits for who presents, in their order.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub stops: Vec<f32>,
     /// The file keeps them apart, each sound once.
     #[serde(skip)]
     pub sounds: Vec<SoundClip>,
@@ -78,7 +81,12 @@ pub struct Film {
 
 impl Default for Film {
     fn default() -> Self {
-        Self { seconds: YuragiMotion::FILM_SECONDS, tracks: Vec::new(), sounds: Vec::new() }
+        Self {
+            seconds: YuragiMotion::FILM_SECONDS,
+            tracks: Vec::new(),
+            stops: Vec::new(),
+            sounds: Vec::new(),
+        }
     }
 }
 
@@ -189,6 +197,7 @@ impl Film {
         let mut seen = HashSet::new();
         (Self::FRAME..=Self::LONGEST).contains(&self.seconds)
             && self.has_right_sounds()
+            && self.has_right_stops()
             && self.tracks.iter().all(|track| {
                 let mut ids = HashSet::new();
                 is_shape(track.object)

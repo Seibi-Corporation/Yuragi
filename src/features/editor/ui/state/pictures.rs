@@ -78,6 +78,15 @@ impl EditorState {
         failure
     }
 
+    /// Words from another program, as a text in the middle of the view.
+    pub fn add_words(&mut self, words: &str) {
+        let place = self.camera.center();
+        let id = self.add_shape(ShapeKind::Text, place);
+        self.start_text(id, Some(words.trim().to_owned()));
+        self.finish_text(0.0);
+        self.select([id]);
+    }
+
     /// Adds a photo around a point, with its own proportions, and selects it.
     pub fn add_picture(&mut self, picture: Picture, center: Pos2) -> ObjectId {
         let wide = picture.proportion();
