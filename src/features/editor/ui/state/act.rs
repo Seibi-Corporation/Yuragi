@@ -42,3 +42,19 @@ impl Act {
         }
     }
 }
+
+/// The way of an object that a script moves.
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub struct Travel {
+    pub from: Rect,
+    pub seconds: f32,
+    pub curve: YuragiCurve,
+}
+
+impl Travel {
+    /// Where it is seen at a moment, from 0 to 1.
+    #[must_use]
+    pub fn frame(&self, to: Rect, time: f32) -> Rect {
+        self.from.lerp_towards(&to, self.curve.at(time))
+    }
+}

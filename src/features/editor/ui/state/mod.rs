@@ -1,6 +1,8 @@
 mod act;
 mod animation_editing;
+mod blocks_table;
 mod camera;
+mod carrying;
 mod commands;
 mod copies;
 mod curve_editing;
@@ -11,12 +13,14 @@ mod habits;
 mod history;
 mod library_state;
 mod on_demand;
-mod rules;
+
+mod scripts;
 mod selection;
 mod stage;
 mod text_draft;
 
 pub use animation_editing::AnimationEditing;
+pub use blocks_table::{BlocksTable, Dragged, Piece};
 pub use camera::Camera;
 pub use curve_editing::{CurveEditing, CurveTarget};
 pub use document_state::{DocumentAction, DocumentState, Notice};

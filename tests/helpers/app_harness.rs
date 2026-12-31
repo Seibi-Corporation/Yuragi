@@ -194,6 +194,15 @@ impl Scene {
         harness
     }
 
+    /// The blocks of the button of the circuit.
+    pub fn open_blocks(self) -> AppHarness {
+        let mut harness = self.open_circuit();
+        harness.key_press_modifiers(egui::Modifiers::COMMAND, Key::B);
+        harness.run();
+        assert!(harness.state().editor().blocks().is_open);
+        harness
+    }
+
     /// The panel of the shortcuts, from the start screen.
     pub fn open_shortcuts(self) -> AppHarness {
         let mut harness = self.open();

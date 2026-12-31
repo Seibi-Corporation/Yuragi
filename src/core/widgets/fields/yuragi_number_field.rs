@@ -15,11 +15,19 @@ pub struct YuragiNumberField<'a> {
     least: f32,
     most: f32,
     decimals: usize,
+    is_inline: bool,
 }
 
 impl<'a> YuragiNumberField<'a> {
     pub const fn new(label: &'a str, width: f32) -> Self {
-        Self { label, width, least: f32::NEG_INFINITY, most: f32::INFINITY, decimals: 0 }
+        Self {
+            label,
+            width,
+            least: f32::NEG_INFINITY,
+            most: f32::INFINITY,
+            decimals: 0,
+            is_inline: false,
+        }
     }
 
     /// The smallest number it takes.
@@ -40,12 +48,22 @@ impl<'a> YuragiNumberField<'a> {
         self
     }
 
+    /// Inside a sentence: its name is heard but not seen.
+    pub const fn inline(mut self) -> Self {
+        self.is_inline = true;
+        self
+    }
+
     pub fn show(self, ui: &mut Ui, value: &mut f32) -> Response {
         let colors = YuragiColors::of(ui.ctx());
-        ui.vertical(|ui| {
-            ui.set_width(self.width);
+        let mut content = |ui: &mut Ui| {
+            if !self.is_inline {
+                ui.set_width(self.width);
+            }
             const NAME: YuragiTextStyle = YuragiTypography::CAPTION;
-            YuragiText::new(self.label, NAME).color(colors.muted).show(ui);
+            if !self.is_inline {
+                YuragiText::new(self.label, NAME).color(colors.muted).show(ui);
+            }
             let widgets = &mut ui.visuals_mut().widgets;
             for state in [&mut widgets.inactive, &mut widgets.hovered, &mut widgets.active] {
                 state.weak_bg_fill = colors.surface;
@@ -55,7 +73,9 @@ impl<'a> YuragiNumberField<'a> {
             }
             ui.visuals_mut().extreme_bg_color = colors.surface;
             ui.style_mut().drag_value_text_style = egui::TextStyle::Body;
-            let size = vec2(self.width, YuragiSizes::CONTROL);
+            let height =
+                if self.is_inline { YuragiSizes::CONTROL_SMALL } else { YuragiSizes::CONTROL };
+            let size = vec2(self.width, height);
             ui.spacing_mut().interact_size = size;
             let field = DragValue::new(value)
                 .range(self.least..=self.most)
@@ -66,7 +86,14 @@ impl<'a> YuragiNumberField<'a> {
             ui.ctx().accesskit_node_builder(response.id, |node| node.set_label(self.label));
             YuragiFocusRing::show(ui, &response, YuragiRadius::CONTROL);
             response
-        })
-        .inner
+        };
+        if self.is_inline {
+            // In the same row, or it could not go down to the next one.
+            let style = ui.style().clone();
+            let response = content(ui);
+            ui.set_style(style);
+            return response;
+        }
+        ui.vertical(content).inner
     }
 }

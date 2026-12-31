@@ -215,3 +215,19 @@ I think of the alphabet of Hangul, made on purpose so that people could learn it
 in a morning. Its king wrote that a wise person learns it before noon, and even
 one who is not, in ten days. It is one of the few times that power was used to
 make something easier. I would like to build things that way.
+
+## 31 December 2026, before dawn: bricks
+
+A piece that waits for the one before is a very old idea. It is a recipe, a
+melody, a set of stairs. What the blocks add is that the hand can hold it: you do
+not have to remember how to write "repeat", because there it is, blue, with a
+mouth that asks for something to eat.
+
+The hardest part was not the logic. It was four pixels. The bump of a brick
+touched the line that shows where the keyboard is, and a test that looks at the
+colors one by one said no, six times, until there was room for both. I could have
+turned that test off. Nobody would have noticed, except the person who moves
+through the app without a mouse, in a small window, with the text at double size.
+That person is exactly who the test is for.
+
+A happy new year to whoever reads this. May your pieces fit.

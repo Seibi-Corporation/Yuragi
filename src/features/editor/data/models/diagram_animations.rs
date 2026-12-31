@@ -1,7 +1,7 @@
 use std::collections::{BTreeMap, HashSet};
 use std::sync::Arc;
 
-use super::{Diagram, Effect, OwnAnimation, OwnId};
+use super::{Diagram, OwnAnimation, OwnId};
 
 /// The animations of a person that a diagram carries with it.
 impl Diagram {
@@ -35,12 +35,12 @@ impl Diagram {
 
     pub(super) fn forget_unused(&mut self) {
         let entrances = self.shapes.iter().filter_map(|shape| shape.entrance);
-        let effects = self.rules.iter().filter_map(|rule| match rule.then {
-            Effect::Animate(animation) => Some(animation),
-            _ => None,
-        });
-        let used: HashSet<_> =
-            entrances.chain(effects).filter_map(|animation| animation.own()).collect();
+        let mut used: HashSet<_> = entrances.filter_map(|animation| animation.own()).collect();
+        for script in self.scripts.iter() {
+            script.visit(&mut |block| {
+                used.extend(block.kind.animation().and_then(|animation| animation.own()));
+            });
+        }
         if used.len() < self.animations.len() {
             Arc::make_mut(&mut self.animations).retain(|id, _| used.contains(id));
         }

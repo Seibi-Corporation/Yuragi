@@ -265,6 +265,8 @@ impl YuragiIcons {
         Self::MOTION,
         Self::ANIMATION,
         Self::KEYBOARD,
+        Self::CURVE,
+        Self::BLOCKS,
     ];
 }
 

@@ -2,8 +2,9 @@ use egui::{CentralPanel, Context, Frame, Panel, Stroke, Ui, ViewportCommand};
 
 use super::super::state::{DocumentAction, DocumentState, EditorState, Habits, LibraryState};
 use super::super::widgets::{
-    AnimationEditor, BackgroundPanel, Canvas, CurveEditor, DocumentKeys, DocumentToast,
-    EditorToolbar, Inspector, PlayBar, PlayCanvas, SaveQuestion, ShapesPanel, Shortcuts, StatusBar,
+    AnimationEditor, BackgroundPanel, BlocksPanel, Canvas, CurveEditor, DocumentKeys,
+    DocumentToast, EditorToolbar, Inspector, PlayBar, PlayCanvas, SaveQuestion, ShapesPanel,
+    Shortcuts, StatusBar,
 };
 use crate::core::l10n::YuragiTexts;
 use crate::core::shortcuts::{YuragiAction, YuragiKeys};
@@ -118,7 +119,15 @@ impl EditorScreen {
         // Only when it has something to say: the canvas keeps its corner, so
         // nothing on it moves when the panel comes and goes.
         let shows_selection = !state.selection().is_empty();
-        if shows_selection || *shows_background {
+        if state.blocks().is_open {
+            let most = ui.ctx().content_rect().width() * YuragiSizes::BLOCKS_MOST;
+            Panel::right("editor_blocks")
+                .exact_size(YuragiSizes::BLOCKS.min(most))
+                .resizable(false)
+                .show_separator_line(false)
+                .frame(panel)
+                .show(ui, |ui| BlocksPanel::show(ui, texts, state, library));
+        } else if shows_selection || *shows_background {
             Panel::right("editor_inspector")
                 .exact_size(YuragiSizes::INSPECTOR)
                 .resizable(false)
@@ -142,6 +151,9 @@ impl EditorScreen {
         if ui.memory(egui::Memory::top_modal_layer).is_none() {
             if YuragiKeys::pressed(ui, YuragiAction::Animations) {
                 state.edit_animation(None, texts);
+            }
+            if YuragiKeys::pressed(ui, YuragiAction::Blocks) {
+                state.toggle_blocks();
             }
             DocumentKeys::answer(ui, state, document);
             Shortcuts::answer(ui, state);

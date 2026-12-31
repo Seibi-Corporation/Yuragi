@@ -6,7 +6,9 @@ mod motion_text;
 mod motion_words;
 mod outline;
 mod player;
+mod player_effects;
 mod recipes;
+mod script_run;
 mod snapping;
 
 pub use connector_route::ConnectorRoute;

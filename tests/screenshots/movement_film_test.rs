@@ -4,19 +4,21 @@
 use std::fs;
 use std::path::PathBuf;
 
-use egui::{Color32, Event, Key, Modifiers, PointerButton, Pos2, Rect, pos2, vec2};
+use egui::{Color32, Event as Input, Key, Modifiers, PointerButton, Pos2, Rect, pos2, vec2};
 use egui_kittest::kittest::Queryable as _;
 use yuragi::core::l10n::AppLanguage;
 use yuragi::core::motion::YuragiCurve;
 use yuragi::core::theme::YuragiSwatch;
-use yuragi::features::editor::{Animation, CurveTarget, Effect, Recipe, ShapeKind};
+use yuragi::features::editor::{
+    Animation, BlockKind, CurveTarget, Effect, Event, Recipe, ShapeKind, Slot,
+};
 use yuragi::features::settings::{Appearance, Motion};
 
 use crate::helpers::{AppHarness, Scene};
 
 /// A person at work, with a camera on them.
-struct Film {
-    harness: AppHarness,
+pub struct Film {
+    pub harness: AppHarness,
     folder: PathBuf,
     pictures: u32,
     pointer: Pos2,
@@ -24,7 +26,7 @@ struct Film {
 }
 
 impl Film {
-    fn new(name: &str, appearance: Appearance) -> Self {
+    pub fn new(name: &str, appearance: Appearance) -> Self {
         let folder = PathBuf::from("build/films").join(name);
         let _ = fs::remove_dir_all(&folder);
         fs::create_dir_all(&folder).unwrap();
@@ -63,11 +65,11 @@ impl Film {
         self.pictures += 1;
     }
 
-    fn wait(&mut self, pictures: u32) {
+    pub fn wait(&mut self, pictures: u32) {
         (0..pictures).for_each(|_| self.step());
     }
 
-    fn go(&mut self, to: Pos2, pictures: u32) {
+    pub fn go(&mut self, to: Pos2, pictures: u32) {
         let from = self.pointer;
         for number in 1..=pictures {
             let done = number as f32 / pictures as f32;
@@ -76,18 +78,18 @@ impl Film {
         }
     }
 
-    fn button(&mut self, pressed: bool) {
+    pub fn button(&mut self, pressed: bool) {
         let (pos, modifiers) = (self.pointer, self.modifiers);
         let button = PointerButton::Primary;
-        self.harness.event(Event::PointerButton { pos, button, pressed, modifiers });
+        self.harness.event(Input::PointerButton { pos, button, pressed, modifiers });
         self.step();
     }
 
     fn key(&mut self, key: Key, pressed: bool) {
         self.modifiers = if pressed { Modifiers::COMMAND } else { Modifiers::NONE };
         let modifiers = self.modifiers;
-        self.harness.event(Event::ModifiersChanged(modifiers));
-        self.harness.event(Event::Key {
+        self.harness.event(Input::ModifiersChanged(modifiers));
+        self.harness.event(Input::Key {
             key,
             physical_key: None,
             pressed,
@@ -97,7 +99,7 @@ impl Film {
         self.step();
     }
 
-    fn click(&mut self) {
+    pub fn click(&mut self) {
         self.button(true);
         self.button(false);
     }
@@ -153,11 +155,10 @@ fn film_of_morph() {
     let size = vec2(176.0, 96.0);
     let from = add(ShapeKind::Rounded, 260.0, size, YuragiSwatch::Vermilion, "Haz clic");
     let into = add(ShapeKind::Diamond, 700.0, vec2(224.0, 208.0), YuragiSwatch::Blue, "Listo");
-    editor.add_rule(from);
-    let mut rule = editor.diagram().rules()[0].clone();
-    rule.then = Effect::Morph { into, seconds: 1.0, curve: YuragiCurve::OVERSHOOT };
-    rule.target = from;
-    editor.set_rule(&rule);
+    let script = editor.add_script(from, Event::Pressed);
+    let effect = Effect::Morph { into, seconds: 1.0, curve: YuragiCurve::OVERSHOOT };
+    let slot = Slot { script, within: None, index: 0 };
+    editor.add_block(slot, BlockKind::Do { target: from, effect });
     editor.select([]);
     editor.start_test();
     film.wait(3);

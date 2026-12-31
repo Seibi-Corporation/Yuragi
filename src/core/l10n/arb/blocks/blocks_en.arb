@@ -1,0 +1,186 @@
+{
+  "@@locale": "en",
+  "blocksTitle": "Blocks",
+  "@blocksTitle": {
+    "description": "Title of the panel, and its shortcut"
+  },
+  "blocksOpen": "Open the blocks ({count})",
+  "@blocksOpen": {
+    "description": "Button of the panel of a shape",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "blocksHint": "Drag a piece, or choose it to add it at the end. The next one waits until it ends.",
+  "@blocksHint": {
+    "description": "How to use the panel"
+  },
+  "blocksNothing": "Select a shape to say what it does.",
+  "@blocksNothing": {
+    "description": "There is no shape to program"
+  },
+  "blocksEmpty": "Start with an event: when does it happen?",
+  "@blocksEmpty": {
+    "description": "The shape does nothing yet"
+  },
+  "blocksEvents": "Events",
+  "@blocksEvents": {
+    "description": "Group of pieces"
+  },
+  "blocksControl": "Control",
+  "@blocksControl": {
+    "description": "Group of pieces"
+  },
+  "blocksParts": "Parts",
+  "@blocksParts": {
+    "description": "Group of pieces"
+  },
+  "blocksLook": "Look",
+  "@blocksLook": {
+    "description": "Group of pieces"
+  },
+  "blocksMotion": "Movement",
+  "@blocksMotion": {
+    "description": "Group of pieces"
+  },
+  "blocksWhen": "when {object}",
+  "@blocksWhen": {
+    "description": "Start of an event, before what happens",
+    "placeholders": {
+      "object": {
+        "type": "String"
+      }
+    }
+  },
+  "blocksWait": "wait",
+  "@blocksWait": {
+    "description": "A piece"
+  },
+  "blocksSeconds": "seconds",
+  "@blocksSeconds": {
+    "description": "After a number"
+  },
+  "blocksRepeat": "repeat",
+  "@blocksRepeat": {
+    "description": "A piece"
+  },
+  "blocksTimes": "times",
+  "@blocksTimes": {
+    "description": "After a number"
+  },
+  "blocksForever": "repeat forever",
+  "@blocksForever": {
+    "description": "A piece"
+  },
+  "blocksIf": "if",
+  "@blocksIf": {
+    "description": "A piece"
+  },
+  "blocksIfElse": "if and if not",
+  "@blocksIfElse": {
+    "description": "A piece"
+  },
+  "blocksElse": "if not",
+  "@blocksElse": {
+    "description": "The other part of a piece"
+  },
+  "blocksMove": "move",
+  "@blocksMove": {
+    "description": "A piece"
+  },
+  "blocksRight": "right",
+  "@blocksRight": {
+    "description": "Before how far it goes. A negative number goes left"
+  },
+  "blocksDown": "down",
+  "@blocksDown": {
+    "description": "Before how far it goes. A negative number goes up"
+  },
+  "blocksIn": "in",
+  "@blocksIn": {
+    "description": "Before the seconds or the object it turns into"
+  },
+  "blocksPiece": "{action}: {object}",
+  "@blocksPiece": {
+    "description": "What a piece does, for who hears it",
+    "placeholders": {
+      "action": {
+        "type": "String"
+      },
+      "object": {
+        "type": "String"
+      }
+    }
+  },
+  "blocksObject": "Object",
+  "@blocksObject": {
+    "description": "Field: who changes"
+  },
+  "blocksDelete": "Delete the piece",
+  "@blocksDelete": {
+    "description": "Button"
+  },
+  "blocksDeleteEvent": "Delete the event and its pieces",
+  "@blocksDeleteEvent": {
+    "description": "Button"
+  },
+  "blocksClose": "Close the blocks",
+  "@blocksClose": {
+    "description": "Button"
+  },
+  "blocksTurnOn": "turn on",
+  "@blocksTurnOn": {
+    "description": "A piece. The object comes after it"
+  },
+  "blocksTurnOff": "turn off",
+  "@blocksTurnOff": {
+    "description": "A piece. The object comes after it"
+  },
+  "blocksToggle": "switch",
+  "@blocksToggle": {
+    "description": "A piece. The object comes after it"
+  },
+  "blocksCopy": "give its level to",
+  "@blocksCopy": {
+    "description": "A piece. The object comes after it"
+  },
+  "blocksSetLevel": "set the level of",
+  "@blocksSetLevel": {
+    "description": "A piece. The object comes after it"
+  },
+  "blocksPaint": "paint",
+  "@blocksPaint": {
+    "description": "A piece. The object comes after it"
+  },
+  "blocksShow": "show",
+  "@blocksShow": {
+    "description": "A piece. The object comes after it"
+  },
+  "blocksHide": "hide",
+  "@blocksHide": {
+    "description": "A piece. The object comes after it"
+  },
+  "blocksAnimate": "animate",
+  "@blocksAnimate": {
+    "description": "A piece. The object comes after it"
+  },
+  "blocksMorph": "turn",
+  "@blocksMorph": {
+    "description": "A piece. The object comes after it"
+  },
+  "blocksAdd": "Add “{piece}”",
+  "@blocksAdd": {
+    "description": "Name of a piece that can be taken",
+    "placeholders": {
+      "piece": {
+        "type": "String"
+      }
+    }
+  },
+  "blocksInto": "into",
+  "@blocksInto": {
+    "description": "Before the object it turns into"
+  }
+}

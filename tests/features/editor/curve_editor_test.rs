@@ -3,7 +3,7 @@ use egui_kittest::kittest::Queryable as _;
 use yuragi::core::l10n::AppLanguage;
 use yuragi::core::motion::YuragiCurve;
 use yuragi::features::editor::{
-    Animation, CurveTarget, DiagramFile, EditorState, Effect, Recipe, ShapeKind,
+    Animation, BlockKind, CurveTarget, DiagramFile, EditorState, Effect, Recipe, ShapeKind, Slot,
 };
 
 use crate::helpers::{AppHarness, Scene};
@@ -82,16 +82,19 @@ fn the_curve_of_a_morph_is_edited_too_and_goes_to_the_file() {
     let mut state = EditorState::default();
     let a = state.add_shape(ShapeKind::Rectangle, egui::pos2(80.0, 40.0));
     let b = state.add_shape(ShapeKind::Ellipse, egui::pos2(480.0, 40.0));
-    state.add_rule(a);
-    let mut rule = state.diagram().rules()[0].clone();
-    rule.then = Effect::Morph { into: b, seconds: 0.5, curve: YuragiCurve::LINEAR };
-    state.set_rule(&rule);
+    let script = state.add_action(a);
+    let effect = Effect::Morph { into: b, seconds: 0.5, curve: YuragiCurve::LINEAR };
+    let kind = BlockKind::Do { target: a, effect };
+    let block = state.add_block(Slot { script, within: None, index: 0 }, kind).unwrap();
     state.set_entrance(b, Some(Animation::new(Recipe::Drop, 1.5)));
-    state.edit_curve(CurveTarget::Rule(rule.id), YuragiCurve::LINEAR);
+    state.edit_curve(CurveTarget::Block(block), YuragiCurve::LINEAR);
     state.curve_editing_mut().unwrap().curve = YuragiCurve::OVERSHOOT;
     state.use_curve();
-    let then = state.diagram().rules()[0].then;
-    assert!(matches!(then, Effect::Morph { curve: YuragiCurve::OVERSHOOT, .. }), "{then:?}");
+    let kind = &state.diagram().block(block).unwrap().kind;
+    let BlockKind::Do { effect: Effect::Morph { curve, .. }, .. } = kind else {
+        panic!("{kind:?}")
+    };
+    assert_eq!(*curve, YuragiCurve::OVERSHOOT);
     let text = serde_json::to_string(&DiagramFile::from_diagram(state.diagram())).unwrap();
     let file: DiagramFile = serde_json::from_str(&text).unwrap();
     assert_eq!(&file.into_draft().unwrap().diagram, state.diagram());

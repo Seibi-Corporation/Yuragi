@@ -9,8 +9,8 @@
 | 5 | Actions: when, if, then | Done |
 | 6 | Movement: animations, curves and morph. Large diagrams | Done |
 | 7 | Your own animations, and shortcuts that can be changed | Done |
-| 8 | Blocks: the actions as pieces that snap together | Next |
-| 9 | Library page, pictures, and files that carry everything | |
+| 8 | Blocks: the actions as pieces that snap together | Done |
+| 9 | Library page, pictures, and files that carry everything | Next |
 | 10 | Editor of widgets: part by part, from an SVG, with movement | |
 | 11 | Computing: gates, buses, memory and signals that light the lines | |
 | 12 | Studio: a timeline with sound, live or as a video | |
@@ -27,8 +27,10 @@
   after a crash or a power cut.
 - Parts that answer: switch, button, slider, lamp and meter. Join a switch to a
   lamp and press Test: it turns on, with nothing to program.
-- Actions for the rest: when something happens, only if something is true, then
-  another object turns, changes color, appears or disappears.
+- Blocks: pieces that snap together say what each object does. Events, waits,
+  repeats, conditions, and what changes: move, animate, turn into, paint, show,
+  hide and switch. Each piece waits for the one before. They are dragged, or
+  moved with the arrows. Files with the old lists open as pieces.
 - Movement: ten ways to come in, with their seconds and their curve. An editor
   bends the curve with two handles, and keeps it with a name.
 - Actions that animate an object, or turn it into another one.
@@ -75,6 +77,7 @@ These are the first ones. F1 opens the list to change them.
 | Ctrl + D, C, X, V | Duplicate, copy, cut, paste |
 | Ctrl + ] and Ctrl + [ | Bring to front, send to back |
 | Ctrl + N, O, S | New, open, save. Ctrl + Shift + S saves in another file |
+| Ctrl + B | The blocks. On a piece: arrows move it, Ctrl + D copies it, Delete removes it |
 | Ctrl + M | Your animations |
 | F1 | The shortcuts |
 | F5 | Test the diagram, and stop |
@@ -85,14 +88,6 @@ These are the first ones. F1 opens the list to change them.
 | Space and drag, or the wheel | Move around |
 
 ## Plan of the next batches
-
-**Batch 8, blocks**
-
-- A wide panel on the right with pieces that snap together, like bricks: events,
-  conditions, waits, repeats, and effects as move, turn on, change color, animate
-  with a curve, and morph.
-- They replace the lists of the actions, and old files keep working.
-- Every piece can also be placed and moved with the keyboard.
 
 **Batch 9, library and files**
 

@@ -1,6 +1,9 @@
 use egui::pos2;
+use yuragi::core::motion::YuragiCurve;
 use yuragi::core::theme::YuragiSwatch;
-use yuragi::features::editor::{EditorState, ObjectId, ShapeKind};
+use yuragi::features::editor::{
+    BlockKind, Check, Condition, EditorState, Effect, ObjectId, ShapeKind, Slot,
+};
 
 /// Draws one of each part: a switch that lights a lamp, and a slider that moves
 /// a meter. The button has an action of its own. Returns the button.
@@ -21,7 +24,26 @@ pub fn draw_circuit(state: &mut EditorState) -> ObjectId {
         state.select(pair);
         state.connect_selection();
     }
-    state.add_rule(button);
+    state.add_action(button);
     state.select([]);
     button
+}
+
+/// Adds to the event of the button some pieces inside others.
+pub fn draw_script(state: &mut EditorState) {
+    let script = state.diagram().scripts()[0].id;
+    let source = state.diagram().scripts()[0].source;
+    let lamp = state.diagram().shapes()[1].id;
+    let mut add =
+        |within, index, kind| state.add_block(Slot { script, within, index }, kind).unwrap();
+    let holder = add(None, 1, BlockKind::Repeat { times: 3, blocks: vec![] });
+    let within = Some((holder, false));
+    let curve = YuragiCurve::EASE_IN_OUT;
+    add(within, 0, BlockKind::Move { target: source, by: [72.0, 0.0], seconds: 0.8, curve });
+    add(within, 1, BlockKind::Wait { seconds: 0.5 });
+    let condition = Condition { object: lamp, check: Check::IsOn };
+    let choice = BlockKind::If { condition, blocks: vec![], otherwise: Some(vec![]) };
+    let choice = add(None, 2, choice);
+    let paint = Effect::Paint(YuragiSwatch::Green);
+    add(Some((choice, false)), 0, BlockKind::Do { target: source, effect: paint });
 }

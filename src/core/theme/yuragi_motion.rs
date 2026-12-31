@@ -24,6 +24,8 @@ impl YuragiMotion {
 
     /// How many of its own sizes an animation can go, grow or turn.
     pub const FARTHEST: f32 = 10.0;
+    /// How far a piece of a script can move an object.
+    pub const FAR_AWAY: f32 = 10_000.0;
     /// More flashes than these in a second can hurt who looks at them.
     pub const FLASHES: f32 = 3.0;
     /// A change of opacity from here on is a flash.

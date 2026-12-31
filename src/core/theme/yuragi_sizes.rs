@@ -32,6 +32,20 @@ impl YuragiSizes {
     /// The editor of curves, and the square where the curve is.
     pub const CURVE_EDITOR: f32 = 480.0;
     pub const CURVE_PLOT: f32 = 200.0;
+    /// The panel of the blocks, and the most of the window it takes.
+    pub const BLOCKS: f32 = 452.0;
+    pub const BLOCKS_MOST: f32 = 0.54;
+    pub const BLOCK_PALETTE: f32 = 132.0;
+    pub const BLOCK_NUMBER: f32 = 52.0;
+    /// Over and under its fields: room for their ring.
+    pub const BLOCK_MARGIN: f32 = 8.0;
+    /// The side of a piece that holds others, and its foot.
+    pub const BLOCK_SIDE: f32 = 12.0;
+    pub const BLOCK_FOOT: f32 = 14.0;
+    /// The bump that goes into the next piece.
+    pub const BLOCK_BUMP: [f32; 2] = [18.0, 4.0];
+    /// How near a piece has to be to snap.
+    pub const BLOCK_REACH: f32 = 64.0;
     pub const ANIMATION_EDITOR: f32 = 800.0;
     /// From here on, its code goes at the side of its fields.
     pub const ANIMATION_COLUMNS: f32 = 640.0;

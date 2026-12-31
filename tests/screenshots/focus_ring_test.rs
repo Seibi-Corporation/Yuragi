@@ -76,7 +76,7 @@ fn every_option_of_the_settings_shows_its_ring() {
 fn every_field_of_an_action_shows_its_ring() {
     // The bars, the panel and the drawing, with the 4 lists and 2 buttons of
     // an action.
-    walk(Scene::open_circuit, 58);
+    walk(Scene::open_circuit, 53);
 }
 
 #[test]
@@ -100,8 +100,13 @@ fn every_control_of_the_animations_shows_its_ring() {
 
 #[test]
 fn every_shortcut_shows_its_ring() {
-    // The search, 23 actions and done.
-    walk(Scene::open_shortcuts, 25);
+    // The search, 24 actions and done.
+    walk(Scene::open_shortcuts, 26);
+}
+
+#[test]
+fn every_piece_shows_its_ring() {
+    walk(Scene::open_blocks, 66);
 }
 
 #[test]

@@ -1,10 +1,11 @@
 use serde::{Deserialize, Serialize};
 
-use super::{Animation, ObjectId, OwnId};
+use super::{Animation, ObjectId};
 use crate::core::motion::YuragiCurve;
 use crate::core::theme::YuragiSwatch;
 
-/// What an object does when something happens: when, if, then.
+/// How the first files wrote what an object does: when, if, then. Now it is a
+/// `Script`, and this is still a short way to make one.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct Rule {
     pub id: ObjectId,
@@ -84,39 +85,6 @@ pub enum Effect {
         seconds: f32,
         curve: YuragiCurve,
     },
-}
-
-impl Rule {
-    /// Every object it speaks of.
-    #[must_use]
-    pub fn objects(&self) -> Vec<ObjectId> {
-        let condition = self.only_if.map(|condition| condition.object);
-        let into = if let Effect::Morph { into, .. } = self.then { Some(into) } else { None };
-        [Some(self.source), Some(self.target), condition, into].into_iter().flatten().collect()
-    }
-
-    /// The same rule about other objects, or `None` when one is missing.
-    #[must_use]
-    pub fn moved(
-        &self,
-        id: ObjectId,
-        find: impl Fn(ObjectId) -> Option<ObjectId>,
-        own: impl Fn(OwnId) -> OwnId,
-    ) -> Option<Self> {
-        let only_if = match self.only_if {
-            Some(condition) => Some(Condition { object: find(condition.object)?, ..condition }),
-            None => None,
-        };
-        let (source, target) = (find(self.source)?, find(self.target)?);
-        let then = match self.then {
-            Effect::Morph { into, seconds, curve } => {
-                Effect::Morph { into: find(into)?, seconds, curve }
-            }
-            Effect::Animate(animation) => Effect::Animate(animation.renumbered(own)),
-            then => then,
-        };
-        Some(Self { id, source, target, only_if, then, ..self.clone() })
-    }
 }
 
 impl Effect {

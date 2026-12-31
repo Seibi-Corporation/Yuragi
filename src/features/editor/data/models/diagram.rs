@@ -4,8 +4,8 @@ use std::sync::Arc;
 use egui::{Rect, Vec2};
 
 use super::{
-    Animation, Background, Connector, Effect, ObjectId, OwnAnimation, OwnId, Rule, Shape,
-    ShapeKind, Shapes,
+    Animation, Background, Connector, ObjectId, OwnAnimation, OwnId, Script, Shape, ShapeKind,
+    Shapes,
 };
 use crate::core::theme::YuragiSwatch;
 
@@ -14,7 +14,7 @@ use crate::core::theme::YuragiSwatch;
 pub struct Diagram {
     pub(super) shapes: Shapes,
     connectors: Arc<Vec<Connector>>,
-    pub(super) rules: Arc<Vec<Rule>>,
+    pub(super) scripts: Arc<Vec<Script>>,
     /// The animations of the person that something here uses.
     pub(super) animations: Arc<BTreeMap<OwnId, OwnAnimation>>,
     last_id: u32,
@@ -58,29 +58,34 @@ impl Diagram {
         animations: BTreeMap<OwnId, OwnAnimation>,
         shapes: Vec<Shape>,
         connectors: Vec<Connector>,
-        rules: Vec<Rule>,
+        scripts: Vec<Script>,
         background: Background,
     ) -> Option<Self> {
         let places: HashSet<_> = shapes.iter().map(|one| one.id).collect();
         let ids = shapes.iter().map(|one| one.id);
         let ids = ids.chain(connectors.iter().map(|one| one.id));
-        let ids: Vec<_> = ids.chain(rules.iter().map(|one| one.id)).collect();
+        let mut ids: Vec<_> = ids.collect();
+        for script in &scripts {
+            ids.push(script.id);
+            script.visit(&mut |block| ids.push(block.id));
+        }
         let unique: HashSet<_> = ids.iter().collect();
         let last_id = ids.iter().map(|id| id.0).max().unwrap_or_default();
         let is_shape = |id| places.contains(&id);
         let are_joined = connectors
             .iter()
             .all(|one| one.from != one.to && is_shape(one.from) && is_shape(one.to));
-        let have_objects = rules
-            .iter()
-            .all(|rule| rule.then.is_right() && rule.objects().into_iter().all(is_shape));
         let is_known =
             |animation: &Animation| animation.own().is_none_or(|own| animations.contains_key(&own));
+        let mut have_objects = true;
+        for script in &scripts {
+            have_objects &= is_shape(script.source) && script.is_right();
+            script.visit(&mut |block| {
+                have_objects &= block.kind.objects().into_iter().all(is_shape);
+                have_objects &= block.kind.animation().is_none_or(is_known);
+            });
+        }
         let are_known = shapes.iter().filter_map(|shape| shape.entrance.as_ref()).all(is_known)
-            && rules.iter().all(|rule| match &rule.then {
-                Effect::Animate(animation) => is_known(animation),
-                _ => true,
-            })
             && animations.values().all(OwnAnimation::is_right);
         let fits = are_known
             && unique.len() == ids.len()
@@ -90,7 +95,7 @@ impl Diagram {
         fits.then(|| Self {
             shapes: shapes.into_iter().collect(),
             connectors: Arc::new(connectors),
-            rules: Arc::new(rules),
+            scripts: Arc::new(scripts),
             animations: Arc::new(animations),
             last_id,
             background,
@@ -131,35 +136,6 @@ impl Diagram {
         Some(id)
     }
 
-    #[must_use]
-    pub fn rules(&self) -> &[Rule] {
-        &self.rules
-    }
-
-    /// The rules an object starts.
-    pub fn rules_of(&self, source: ObjectId) -> impl Iterator<Item = &Rule> {
-        self.rules.iter().filter(move |rule| rule.source == source)
-    }
-
-    /// Adds a rule, with a number of its own.
-    pub fn add_rule(&mut self, rule: &Rule) {
-        let id = self.next_id();
-        Arc::make_mut(&mut self.rules).push(Rule { id, ..rule.clone() });
-    }
-
-    /// Changes the rule with the same number.
-    pub fn set_rule(&mut self, rule: &Rule) {
-        if let Some(kept) =
-            Arc::make_mut(&mut self.rules).iter_mut().find(|kept| kept.id == rule.id)
-        {
-            kept.clone_from(rule);
-        }
-    }
-
-    pub fn remove_rule(&mut self, id: ObjectId) {
-        Arc::make_mut(&mut self.rules).retain(|rule| rule.id != id);
-    }
-
     /// Takes objects out, and the connectors and rules that would be left
     /// loose.
     pub fn remove(&mut self, ids: &[ObjectId]) {
@@ -167,8 +143,8 @@ impl Diagram {
         self.shapes.retain(|shape| !ids.contains(&shape.id));
         Arc::make_mut(&mut self.connectors)
             .retain(|one| ![one.id, one.from, one.to].iter().any(|id| ids.contains(id)));
-        Arc::make_mut(&mut self.rules)
-            .retain(|rule| !rule.objects().iter().any(|id| ids.contains(id)));
+        Arc::make_mut(&mut self.scripts)
+            .retain_mut(|script| script.without(|id| ids.contains(&id)));
     }
 
     /// The shapes that move with this one, and itself.
@@ -236,10 +212,10 @@ impl Diagram {
                 Arc::make_mut(&mut self.connectors).push(connector);
             }
         }
-        for rule in other.rules.iter() {
-            let id = self.next_id();
-            let moved = rule.moved(id, |id| new_ids.get(&id).copied(), new_own);
-            Arc::make_mut(&mut self.rules).extend(moved);
+        for script in other.scripts.iter() {
+            let find = |id| new_ids.get(&id).copied();
+            let moved = script.moved(find, new_own, || self.next_id());
+            Arc::make_mut(&mut self.scripts).extend(moved);
         }
         other.shapes.iter().filter_map(|shape| new_ids.get(&shape.id).copied()).collect()
     }
@@ -267,7 +243,7 @@ impl Diagram {
         self.shapes.sort_by_key(|shape| !ids.contains(&shape.id));
     }
 
-    const fn next_id(&mut self) -> ObjectId {
+    pub(super) const fn next_id(&mut self) -> ObjectId {
         self.last_id += 1;
         ObjectId(self.last_id)
     }

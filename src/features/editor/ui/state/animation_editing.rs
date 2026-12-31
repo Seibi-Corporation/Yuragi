@@ -1,4 +1,6 @@
-use super::super::super::data::models::{Animation, Effect, ObjectId, OwnAnimation, Recipe, Step};
+use super::super::super::data::models::{
+    Animation, BlockKind, Effect, ObjectId, OwnAnimation, Recipe, Step,
+};
 use super::super::super::data::services::{MotionProblem, MotionText, copy_of};
 use super::{Change, CurveTarget, EditorState};
 use crate::core::l10n::YuragiTexts;
@@ -209,9 +211,8 @@ impl EditorState {
     fn animation_of(&self, target: CurveTarget) -> Option<Animation> {
         match target {
             CurveTarget::Entrance(id) => self.diagram.shape(id)?.entrance,
-            CurveTarget::Rule(id) => {
-                let rule = self.diagram.rules().iter().find(|rule| rule.id == id)?;
-                if let Effect::Animate(animation) = rule.then { Some(animation) } else { None }
+            CurveTarget::Block(id) => {
+                self.diagram.block(id).and_then(|block| block.kind.animation()).copied()
             }
         }
     }
@@ -244,7 +245,7 @@ impl EditorState {
         let curve = YuragiCurve::LINEAR;
         let (change, id): (Change, ObjectId) = match target {
             CurveTarget::Entrance(id) => (Change::Entrance(id), id),
-            CurveTarget::Rule(id) => (Change::Rule(id), id),
+            CurveTarget::Block(id) => (Change::Block(id), id),
         };
         self.change(Some(change), |diagram| {
             let recipe = Recipe::Own(diagram.keep_animation(animation));
@@ -255,11 +256,13 @@ impl EditorState {
                         shape.entrance = Some(used);
                     }
                 }
-                CurveTarget::Rule(_) => {
-                    let rule = diagram.rules().iter().find(|rule| rule.id == id).cloned();
-                    if let Some(mut rule) = rule {
-                        rule.then = Effect::Animate(used);
-                        diagram.set_rule(&rule);
+                CurveTarget::Block(_) => {
+                    let mut kind = diagram.block(id).map(|block| block.kind.clone());
+                    if let Some(BlockKind::Do { effect, .. }) = &mut kind {
+                        *effect = Effect::Animate(used);
+                    }
+                    if let Some(kind) = kind {
+                        diagram.set_block(id, kind);
                     }
                 }
             }

@@ -10,7 +10,7 @@ pub enum Change {
     Frame(ObjectId),
     Level(ObjectId),
     Entrance(ObjectId),
-    Rule(ObjectId),
+    Block(ObjectId),
 }
 
 /// The diagrams before and after the current one.

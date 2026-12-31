@@ -1,6 +1,6 @@
 //! What the objects do, and the test that makes them do it.
 
-use super::super::super::data::models::{Animation, Effect, Event, ObjectId, Rule};
+use super::super::super::data::models::{Animation, BlockKind, Effect, Event, ObjectId, Slot};
 use super::super::super::data::services::Player;
 use super::{Change, EditorState};
 use crate::core::theme::YuragiSwatch;
@@ -62,20 +62,50 @@ impl EditorState {
 
     /// Adds an action that already does something: it turns the first part
     /// there is, or paints the object itself.
-    pub fn add_rule(&mut self, source: ObjectId) {
+    pub fn add_action(&mut self, source: ObjectId) -> ObjectId {
+        let kind = self.first_block(source);
+        self.change(None, |diagram| {
+            let script = diagram.add_script(source, Event::Pressed);
+            diagram.add_block(Slot { script, within: None, index: 0 }, kind);
+            script
+        })
+    }
+
+    /// The most useful piece for an object.
+    fn first_block(&self, source: ObjectId) -> BlockKind {
         let mut parts = self.diagram.shapes().iter().filter(|shape| shape.kind.is_part());
         let part = parts.find(|shape| shape.id != source).map(|shape| shape.id);
-        let (target, then) = part
-            .map_or((source, Effect::Paint(YuragiSwatch::Amber)), |part| (part, Effect::Toggle));
-        let rule = Rule { id: source, source, when: Event::Pressed, only_if: None, then, target };
-        self.change(None, |diagram| diagram.add_rule(&rule));
+        part.map_or(
+            BlockKind::Do { target: source, effect: Effect::Paint(YuragiSwatch::Amber) },
+            |target| BlockKind::Do { target, effect: Effect::Toggle },
+        )
     }
 
-    pub fn set_rule(&mut self, rule: &Rule) {
-        self.change(Some(Change::Rule(rule.id)), |diagram| diagram.set_rule(rule));
+    pub fn add_script(&mut self, source: ObjectId, when: Event) -> ObjectId {
+        self.change(None, |diagram| diagram.add_script(source, when))
     }
 
-    pub fn remove_rule(&mut self, id: ObjectId) {
-        self.change(None, |diagram| diagram.remove_rule(id));
+    pub fn set_event(&mut self, script: ObjectId, when: Event) {
+        self.change(None, |diagram| diagram.set_event(script, when));
+    }
+
+    pub fn remove_script(&mut self, id: ObjectId) {
+        self.change(None, |diagram| diagram.remove_script(id));
+    }
+
+    pub fn add_block(&mut self, slot: Slot, kind: BlockKind) -> Option<ObjectId> {
+        self.change(None, |diagram| diagram.add_block(slot, kind))
+    }
+
+    pub fn set_block(&mut self, id: ObjectId, kind: BlockKind) {
+        self.change(Some(Change::Block(id)), |diagram| diagram.set_block(id, kind));
+    }
+
+    pub fn move_block(&mut self, id: ObjectId, slot: Slot) -> bool {
+        self.change(None, |diagram| diagram.move_block(id, slot))
+    }
+
+    pub fn remove_block(&mut self, id: ObjectId) {
+        self.change(None, |diagram| diagram.take_block(id));
     }
 }

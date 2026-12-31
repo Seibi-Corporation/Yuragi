@@ -3,8 +3,8 @@ use egui::accesskit::Role;
 use egui_kittest::kittest::{NodeT as _, Queryable as _};
 use yuragi::core::l10n::{AppLanguage, YuragiTexts};
 use yuragi::features::editor::{
-    AnimationEditing, CurveTarget, DiagramFile, EditorState, Effect, MotionText, OwnAnimation,
-    Recipe, ShapeKind, copy_of,
+    AnimationEditing, BlockKind, CurveTarget, DiagramFile, EditorState, Effect, MotionText,
+    OwnAnimation, Recipe, ShapeKind, Slot, copy_of,
 };
 
 use crate::helpers::{AppHarness, Scene};
@@ -121,10 +121,10 @@ fn it_travels_with_the_file_and_with_the_copies() {
     let mut state = EditorState::default();
     let id = state.add_shape(ShapeKind::Rectangle, egui::pos2(80.0, 40.0));
     state.use_animation(CurveTarget::Entrance(id), &own("Mine", "50%: turn 30"), Some(0.5));
-    state.add_rule(id);
-    let mut rule = state.diagram().rules()[0].clone();
-    rule.then = Effect::Animate(state.diagram().shape(id).unwrap().entrance.unwrap());
-    state.set_rule(&rule);
+    let script = state.add_action(id);
+    let effect = Effect::Animate(state.diagram().shape(id).unwrap().entrance.unwrap());
+    let kind = BlockKind::Do { target: id, effect };
+    state.add_block(Slot { script, within: None, index: 0 }, kind).unwrap();
     let text = serde_json::to_string(&DiagramFile::from_diagram(state.diagram())).unwrap();
     let file: DiagramFile = serde_json::from_str(&text).unwrap();
     assert_eq!(&file.into_draft().unwrap().diagram, state.diagram());
@@ -137,8 +137,8 @@ fn it_travels_with_the_file_and_with_the_copies() {
     let new = other.single_shape().unwrap().entrance.unwrap().own().unwrap();
     assert_eq!(other.diagram().animations()[&new].name, "Mine");
     assert_eq!(other.diagram().animations().len(), 2);
-    let rule = other.diagram().rules()[0].clone();
-    assert!(matches!(rule.then, Effect::Animate(used) if used.own() == Some(new)));
+    let block = &other.diagram().scripts()[0].blocks[0];
+    assert_eq!(block.kind.animation().unwrap().own(), Some(new));
 }
 
 #[test]

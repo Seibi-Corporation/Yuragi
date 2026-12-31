@@ -1,4 +1,4 @@
-use super::super::super::data::models::{Effect, ObjectId};
+use super::super::super::data::models::{BlockKind, Effect, ObjectId};
 use super::EditorState;
 use crate::core::motion::YuragiCurve;
 
@@ -6,7 +6,7 @@ use crate::core::motion::YuragiCurve;
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum CurveTarget {
     Entrance(ObjectId),
-    Rule(ObjectId),
+    Block(ObjectId),
 }
 
 /// A curve on the table of its editor. Nothing changes until it is used.
@@ -48,15 +48,19 @@ impl EditorState {
                     self.set_entrance(id, Some(entrance));
                 }
             }
-            CurveTarget::Rule(id) => {
-                let rule = self.diagram.rules().iter().find(|rule| rule.id == id).cloned();
-                let Some(mut rule) = rule else { return };
-                match &mut rule.then {
-                    Effect::Animate(animation) => animation.curve = curve,
-                    Effect::Morph { curve: kept, .. } => *kept = curve,
+            CurveTarget::Block(id) => {
+                let Some(mut kind) = self.diagram.block(id).map(|block| block.kind.clone()) else {
+                    return;
+                };
+                match &mut kind {
+                    BlockKind::Do { effect: Effect::Animate(animation), .. } => {
+                        animation.curve = curve;
+                    }
+                    BlockKind::Do { effect: Effect::Morph { curve: kept, .. }, .. }
+                    | BlockKind::Move { curve: kept, .. } => *kept = curve,
                     _ => return,
                 }
-                self.set_rule(&rule);
+                self.set_block(id, kind);
             }
         }
     }

@@ -19,22 +19,35 @@ use crate::core::widgets::text::YuragiText;
 pub struct YuragiSelect<'a, T> {
     label: &'a str,
     choices: &'a [YuragiChoice<'a, T>],
+    is_inline: bool,
 }
 
 impl<'a, T: Copy + PartialEq> YuragiSelect<'a, T> {
     pub const fn new(label: &'a str, choices: &'a [YuragiChoice<'a, T>]) -> Self {
-        Self { label, choices }
+        Self { label, choices, is_inline: false }
+    }
+
+    /// Inside a sentence: only as wide as its words, and its name is heard but
+    /// not seen.
+    pub const fn inline(mut self) -> Self {
+        self.is_inline = true;
+        self
     }
 
     /// The new value when the person chooses another one.
     pub fn show(self, ui: &mut Ui, chosen: T) -> Option<T> {
         let colors = YuragiColors::of(ui.ctx());
         let mut picked = None;
-        ui.vertical(|ui| {
-            YuragiText::new(self.label, YuragiTypography::CAPTION).color(colors.muted).show(ui);
+        let is_inline = self.is_inline;
+        let mut content = |ui: &mut Ui| {
+            if !is_inline {
+                let label = YuragiText::new(self.label, YuragiTypography::CAPTION);
+                label.color(colors.muted).show(ui);
+            }
             let current = self.choices.iter().find(|choice| choice.value == chosen);
             let words = current.map(|choice| choice.label).unwrap_or_default();
-            let field = row(ui, words, Some(YuragiIcons::EXPAND), Look::Field);
+            let look = if is_inline { Look::Inline } else { Look::Field };
+            let field = row(ui, words, Some(YuragiIcons::EXPAND), look);
             field.widget_info(|| {
                 let mut info = WidgetInfo::labeled(Role::ComboBox, ui.is_enabled(), self.label);
                 info.current_text_value = Some(words.to_owned());
@@ -43,7 +56,13 @@ impl<'a, T: Copy + PartialEq> YuragiSelect<'a, T> {
             YuragiMenu::show_wide(&field, YuragiSizes::SELECT_MENU, |ui| {
                 picked = options(ui, &field, self.choices, chosen);
             });
-        });
+        };
+        // In a sentence it goes on in the same line.
+        if is_inline {
+            content(ui);
+        } else {
+            ui.vertical(content);
+        }
         picked
     }
 }
@@ -98,17 +117,26 @@ impl<'a, T: Copy + PartialEq> YuragiIconSelect<'a, T> {
 #[derive(Clone, Copy, PartialEq, Eq)]
 enum Look {
     Field,
+    Inline,
     Option,
 }
 
 /// Words on the left, cut when they do not fit, and an icon on the right.
 fn row(ui: &mut Ui, words: &str, icon: Option<YuragiIcon>, look: Look) -> Response {
     let colors = YuragiColors::of(ui.ctx());
-    let size = vec2(ui.available_width(), YuragiSizes::CONTROL);
+    let font = YuragiTypography::BODY.font();
+    let mut job = LayoutJob::simple_singleline(words.to_owned(), font, colors.text);
+    let sides = 2.0 * YuragiSpacing::GAP_8 + YuragiSizes::ICON;
+    let size = if look == Look::Inline {
+        let own = ui.painter().layout_job(job.clone()).size().x.ceil() + sides;
+        vec2(own.min(ui.max_rect().width()), YuragiSizes::CONTROL_SMALL)
+    } else {
+        vec2(ui.available_width(), YuragiSizes::CONTROL)
+    };
     let (rect, response) = ui.allocate_exact_size(size, Sense::click());
-    let rest = if look == Look::Field { colors.surface } else { Color32::TRANSPARENT };
+    let rest = if look != Look::Option { colors.surface } else { Color32::TRANSPARENT };
     let fill = YuragiFade::color(&response, rest, colors.hover, colors.pressed);
-    let is_field = look == Look::Field;
+    let is_field = look != Look::Option;
     let border =
         if is_field { Stroke::new(YuragiBorders::THIN, colors.border) } else { Stroke::NONE };
     ui.painter().rect(rect, YuragiRadius::CONTROL, fill, border, StrokeKind::Inside);
@@ -119,8 +147,6 @@ fn row(ui: &mut Ui, words: &str, icon: Option<YuragiIcon>, look: Look) -> Respon
     if let Some(icon) = icon {
         YuragiIconView::paint(ui.painter(), icon, place, colors.text);
     }
-    let font = YuragiTypography::BODY.font();
-    let mut job = LayoutJob::simple_singleline(words.to_owned(), font, colors.text);
     job.wrap = TextWrapping::truncate_at_width(place.left() - inner.left());
     let galley = ui.painter().layout_job(job);
     let corner = inner.left_center() - vec2(0.0, galley.size().y / 2.0);

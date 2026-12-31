@@ -4,7 +4,6 @@ use super::super::super::data::models::{Shape, ShapeKind};
 use super::super::state::{EditorState, LibraryState};
 use super::animation_fields::AnimationFields;
 use super::editor_names::{kind_name, swatch_name};
-use super::rules_panel::RulesPanel;
 use crate::core::l10n::YuragiTexts;
 use crate::core::theme::{
     YuragiCanvas, YuragiColors, YuragiSpacing, YuragiSwatch, YuragiTheme, YuragiTypography,
@@ -51,7 +50,7 @@ impl Inspector {
                 ui.add_space(YuragiSpacing::GAP_16);
                 AnimationFields::entrance(ui, texts, state, library, shape);
                 ui.add_space(YuragiSpacing::GAP_16);
-                RulesPanel::show(ui, texts, state, library, shape);
+                actions(ui, texts, state, shape);
                 ui.add_space(YuragiSpacing::GAP_16);
                 let muted = YuragiColors::of(ui.ctx()).muted;
                 for hint in [texts.editor_write_hint, texts.editor_connect_hint] {
@@ -62,6 +61,20 @@ impl Inspector {
         };
         let scroll = ScrollArea::vertical().auto_shrink(false);
         scroll.show(ui, |ui| inset.show(ui, content));
+    }
+}
+
+/// What it does is told in the panel of the blocks.
+fn actions(ui: &mut Ui, texts: &YuragiTexts, state: &mut EditorState, shape: &Shape) {
+    YuragiText::new(texts.editor_actions, YuragiTypography::LABEL).show(ui);
+    let muted = YuragiColors::of(ui.ctx()).muted;
+    let hint = YuragiText::new(texts.editor_actions_hint, YuragiTypography::CAPTION);
+    hint.color(muted).show(ui);
+    let count = state.diagram().scripts_of(shape.id).count().to_string();
+    let label = texts.blocks_open(&count);
+    let open = YuragiButton::new(&label, YuragiButtonVariant::Secondary);
+    if open.show(ui).clicked() {
+        state.toggle_blocks();
     }
 }
 

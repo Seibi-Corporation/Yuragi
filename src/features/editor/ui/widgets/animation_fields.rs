@@ -71,30 +71,6 @@ impl AnimationFields {
         }
     }
 
-    /// Which movement it is, how long and with what curve. Says what the
-    /// person asks for besides that.
-    pub fn animation(
-        ui: &mut Ui,
-        texts: &YuragiTexts,
-        choices: &[YuragiChoice<'_, MoveChoice>],
-        curves: &[SavedCurve],
-        animation: &mut Animation,
-    ) -> Option<AnimationAsk> {
-        let select = YuragiSelect::new(texts.editor_movement, choices);
-        match select.show(ui, MoveChoice::Recipe(animation.recipe)) {
-            Some(MoveChoice::Library(index)) => return Some(AnimationAsk::Use(index)),
-            Some(MoveChoice::Recipe(recipe)) => animation.recipe = recipe,
-            None => {}
-        }
-        Self::seconds(ui, texts, &mut animation.seconds);
-        let curve = Self::curve(ui, texts, curves, &mut animation.curve);
-        let steps = Self::steps(ui, texts);
-        if curve {
-            return Some(AnimationAsk::Curve(animation.curve));
-        }
-        steps.then_some(AnimationAsk::Steps)
-    }
-
     /// Says if the person wants to edit its steps.
     fn steps(ui: &mut Ui, texts: &YuragiTexts) -> bool {
         let edit = YuragiButton::new(texts.motion_edit, YuragiButtonVariant::Secondary);

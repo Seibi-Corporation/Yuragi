@@ -9,6 +9,7 @@ use egui_kittest::kittest::{NodeT as _, Queryable as _};
 use yuragi::core::l10n::AppLanguage;
 use yuragi::features::settings::Appearance;
 
+use crate::helpers::sample_circuit::draw_script;
 use crate::helpers::{AppHarness, Scene};
 
 /// Name, size and scale. The last one is text at 200% (WCAG 1.4.4).
@@ -146,6 +147,16 @@ fn editor_gestures() {
         let editor = harness.state_mut().editor_mut();
         editor.animation_editing_mut().unwrap().shows_gestures = true;
         harness.run_steps(3);
+        harness
+    });
+}
+
+#[test]
+fn editor_blocks() {
+    every_scene("editor_blocks", |scene| {
+        let mut harness = scene.open_blocks();
+        draw_script(harness.state_mut().editor_mut());
+        harness.run();
         harness
     });
 }

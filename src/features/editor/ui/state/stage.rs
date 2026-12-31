@@ -1,11 +1,12 @@
-use std::collections::{BTreeMap, BTreeSet};
+use std::collections::BTreeMap;
 use std::sync::Arc;
 
-use egui::{Context, Rect, Vec2, vec2};
+use egui::{Context, Rect, vec2};
 
 use super::super::super::data::models::{Animation, Diagram, ObjectId, OwnAnimation, Pose, Shape};
 use super::super::super::data::services::Cue;
-use super::act::Act;
+use super::act::{Act, Travel};
+use super::carrying::Carried;
 use super::habits::{Habits, Leave};
 use crate::core::motion::{Glide, SoftBody, YuragiCurve};
 use crate::core::theme::YuragiMotion;
@@ -36,22 +37,14 @@ pub struct Stage {
     left: BTreeMap<ObjectId, Glide<6>>,
     /// The frames that are on their way to their place.
     slides: BTreeMap<ObjectId, Glide<4>>,
+    /// The ones that a script moves, with their own time.
+    travels: BTreeMap<ObjectId, (Travel, Option<f64>)>,
     leaving: Vec<(Arc<Shape>, Leave, Option<f64>)>,
     pub habits: Habits,
     /// The person asked for less movement.
     is_still: bool,
     now: f64,
-    carried: Option<Carried>,
-}
-
-/// What is carried as something soft, and still trembles after it lands.
-#[derive(Debug, Default)]
-struct Carried {
-    ids: BTreeSet<ObjectId>,
-    body: SoftBody,
-    /// How far it went since the last frame, in its own sizes.
-    went: Vec2,
-    is_held: bool,
+    pub(super) carried: Option<Carried>,
 }
 
 impl Stage {
@@ -77,17 +70,27 @@ impl Stage {
             started.get_or_insert(now);
         }
         self.finish(now);
+        self.travels.retain(|_, (travel, started)| {
+            now - *started.get_or_insert(now) < f64::from(travel.seconds)
+        });
         self.leaving.retain_mut(|(_, leave, started)| {
             now - *started.get_or_insert(now) < f64::from(leave.seconds())
         });
-        if !(self.acts.is_empty() && self.slides.is_empty() && self.leaving.is_empty()) {
+        if !(self.acts.is_empty()
+            && self.slides.is_empty()
+            && self.leaving.is_empty()
+            && self.travels.is_empty())
+        {
             ctx.request_repaint();
         }
     }
 
     #[must_use]
     pub fn is_empty(&self) -> bool {
-        !self.is_acting() && self.slides.is_empty() && self.leaving.is_empty()
+        !self.is_acting()
+            && self.slides.is_empty()
+            && self.leaving.is_empty()
+            && self.travels.is_empty()
     }
 
     /// Something is out of its usual look, and not only on its way.
@@ -144,9 +147,13 @@ impl Stage {
     /// Where a shape is seen now.
     #[must_use]
     pub fn frame(&self, shape: &Shape) -> Rect {
-        let Some(glide) = self.slides.get(&shape.id) else { return shape.frame };
+        let travel = self.travels.get(&shape.id);
+        let frame = travel.map_or(shape.frame, |(travel, started)| {
+            let time = self.now - started.unwrap_or(self.now);
+            travel.frame(shape.frame, part(time / f64::from(travel.seconds)))
+        });
+        let Some(glide) = self.slides.get(&shape.id) else { return frame };
         let [left, top, right, bottom] = glide.away();
-        let frame = shape.frame;
         Rect::from_min_max(frame.min + vec2(left, top), frame.max + vec2(right, bottom))
     }
 
@@ -159,44 +166,12 @@ impl Stage {
         })
     }
 
-    pub fn carry(&mut self, ids: impl IntoIterator<Item = ObjectId>) {
-        if !self.habits.gestures.is_soft {
-            return;
-        }
-        let ids = ids.into_iter().collect();
-        self.carried = Some(Carried { ids, is_held: true, ..Carried::default() });
-    }
-
-    /// It was moved this much, in its own sizes.
-    pub fn pull(&mut self, by: Vec2) {
-        if let Some(carried) = &mut self.carried {
-            carried.went += by;
-        }
-    }
-
-    pub const fn let_go(&mut self) {
-        if let Some(carried) = &mut self.carried {
-            carried.is_held = false;
-        }
-    }
-
-    fn bend(&mut self, ctx: &Context) {
-        let Some(carried) = &mut self.carried else { return };
-        let seconds = ctx.input(|input| input.stable_dt).max(f32::EPSILON);
-        let travel = std::mem::take(&mut carried.went) / seconds;
-        carried.body.go_on(travel, seconds);
-        if !carried.body.is_still() {
-            ctx.request_repaint();
-        } else if !carried.is_held {
-            self.carried = None;
-        }
-    }
-
     pub fn clear(&mut self) {
         self.acts.clear();
         self.left.clear();
         self.slides.clear();
         self.leaving.clear();
+        self.travels.clear();
         self.carried = None;
     }
 
@@ -248,6 +223,17 @@ impl Stage {
             Cue::Animate(id, animation) => {
                 let own = animation.own().and_then(|own| diagram.animations().get(&own));
                 self.animate(id, animation, own);
+            }
+            Cue::Move { id, from, seconds, curve } => {
+                if self.is_still || seconds <= 0.0 {
+                    return;
+                }
+                // From where it is seen, when another one has not ended.
+                let now = self.travels.get(&id).map_or(from, |(travel, started)| {
+                    let time = self.now - started.unwrap_or(self.now);
+                    travel.frame(from, part(time / f64::from(travel.seconds)))
+                });
+                self.travels.insert(id, (Travel { from: now, seconds, curve }, None));
             }
             Cue::Morph { was, seconds, curve } => {
                 let act = Act::Morph { was: Box::new(was.clone()), seconds, curve };

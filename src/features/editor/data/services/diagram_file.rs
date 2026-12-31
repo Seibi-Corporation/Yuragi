@@ -5,14 +5,14 @@ use egui::{Rect, pos2, vec2};
 use serde::{Deserialize, Serialize};
 
 use super::super::models::{
-    Animation, Background, Connector, Diagram, ObjectId, OwnAnimation, OwnId, Rule, Shape,
+    Animation, Background, Connector, Diagram, ObjectId, OwnAnimation, OwnId, Rule, Script, Shape,
     ShapeKind, WorkDraft,
 };
 use crate::core::errors::Failure;
 use crate::core::theme::YuragiSwatch;
 
 /// Goes up when an older app could not understand the file.
-const VERSION: u32 = 1;
+const VERSION: u32 = 2;
 
 /// A diagram as it is written in a file. It is apart from the models, so these
 /// can change and old files still open.
@@ -28,8 +28,11 @@ pub struct DiagramFile {
     shapes: Vec<ShapeEntry>,
     #[serde(default)]
     connectors: Vec<Connector>,
-    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    /// Only in files of the first version.
+    #[serde(default, skip_serializing)]
     rules: Vec<Rule>,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    scripts: Vec<Script>,
     #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
     animations: BTreeMap<OwnId, OwnAnimation>,
 }
@@ -82,7 +85,8 @@ impl DiagramFile {
             background: diagram.background,
             shapes: shapes.collect(),
             connectors: diagram.connectors().to_vec(),
-            rules: diagram.rules().to_vec(),
+            rules: Vec::new(),
+            scripts: diagram.scripts().to_vec(),
             animations: diagram.animations().clone(),
         }
     }
@@ -92,11 +96,26 @@ impl DiagramFile {
         Self { path: draft.path.clone(), ..Self::from_diagram(&draft.diagram) }
     }
 
+    fn last_id(&self) -> u32 {
+        let shapes = self.shapes.iter().map(|one| one.id.0);
+        let connectors = self.connectors.iter().map(|one| one.id.0);
+        let rules = self.rules.iter().map(|one| one.id.0);
+        shapes.chain(connectors).chain(rules).max().unwrap_or_default()
+    }
+
     /// Checks it all: a file can come from anywhere.
     pub fn into_draft(self) -> Result<WorkDraft, Failure> {
         if self.version > VERSION {
             return Err(Failure::TooNew);
         }
+        let mut last = self.last_id();
+        let mut scripts = self.scripts;
+        scripts.extend(self.rules.iter().map(|rule| {
+            Script::from_rule(rule, || {
+                last = last.saturating_add(1);
+                ObjectId(last)
+            })
+        }));
         let shapes: Option<Vec<Shape>> = self.shapes.into_iter().map(ShapeEntry::check).collect();
         let diagram = shapes
             .and_then(|shapes| {
@@ -104,7 +123,7 @@ impl DiagramFile {
                     self.animations,
                     shapes,
                     self.connectors,
-                    self.rules,
+                    scripts,
                     self.background,
                 )
             })

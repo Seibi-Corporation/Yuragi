@@ -1,3 +1,5 @@
+use std::time::Duration;
+
 use egui::{
     CursorIcon, EventFilter, Key, Modifiers, Rect, Response, Role, Sense, Ui, UiBuilder, WidgetInfo,
 };
@@ -32,6 +34,12 @@ impl PlayCanvas {
         let view = ui.available_rect_before_wrap();
         state.set_view(view);
         state.go_on(ui.ctx());
+        if let Some(player) = state.player_mut() {
+            player.go_on(ui.input(|input| input.time));
+            if let Some(rests) = player.rests() {
+                ui.ctx().request_repaint_after(Duration::from_secs_f64(rests));
+            }
+        }
         let ui = &mut ui.new_child(UiBuilder::new().max_rect(view));
         ui.set_clip_rect(view);
         let ctx = ui.ctx().clone();
@@ -67,7 +75,7 @@ fn draw(
     ui.painter().rect_filled(camera.view(), 0.0, colors.background);
     pattern(ui.painter(), camera, diagram.background.pattern, colors.grid);
     let area = InView::area(camera);
-    connectors(ui, player, diagram, camera, area);
+    connectors(ui, player, diagram, camera, stage, area);
     let mut used = None;
     let mut focused = None;
     for shape in diagram.shapes().iter().filter(|shape| !player.is_hidden(shape.id)) {
@@ -75,7 +83,7 @@ fn draw(
             paint_moving(ui.painter(), shape, camera, stage, true);
         }
         if player.is_usable(shape) {
-            let response = part(ui, texts, shape, camera);
+            let response = part(ui, texts, shape, camera.rect_to_screen(stage.frame(shape)));
             used = used.or(answer(ui, &response, shape, camera));
             if response.has_focus() {
                 focused = Some(response);
@@ -94,7 +102,14 @@ fn draw(
 }
 
 /// A connector that carries a signal shows it.
-fn connectors(ui: &Ui, player: &Player, diagram: &Diagram, camera: &Camera, area: Rect) {
+fn connectors(
+    ui: &Ui,
+    player: &Player,
+    diagram: &Diagram,
+    camera: &Camera,
+    stage: &Stage,
+    area: Rect,
+) {
     let colors = YuragiColors::of(ui.ctx());
     for one in diagram.connectors() {
         let ends = (diagram.shape(one.from), diagram.shape(one.to));
@@ -104,16 +119,21 @@ fn connectors(ui: &Ui, player: &Player, diagram: &Diagram, camera: &Camera, area
             continue;
         }
         let color = if from.is_on() { colors.selection } else { colors.text };
-        paint_route(ui.painter(), camera, &ConnectorRoute::between(from.frame, to.frame), color);
+        paint_route(
+            ui.painter(),
+            camera,
+            &ConnectorRoute::between(stage.frame(from), stage.frame(to)),
+            color,
+        );
     }
 }
 
-fn part(ui: &Ui, texts: &YuragiTexts, shape: &Shape, camera: &Camera) -> Response {
+fn part(ui: &Ui, texts: &YuragiTexts, shape: &Shape, frame: Rect) -> Response {
     let is_slider = shape.kind == ShapeKind::Slider;
     let sense = if is_slider { Sense::click_and_drag() } else { Sense::click() };
     // Apart from the one of the editor, whose answers are others.
     let id = object_id(shape.id).with("play");
-    let response = ui.interact(camera.rect_to_screen(shape.frame), id, sense);
+    let response = ui.interact(frame, id, sense);
     let name = shape_name(shape, texts);
     response.widget_info(|| match shape.kind {
         ShapeKind::Slider => WidgetInfo::slider(true, f64::from(shape.level), &name),

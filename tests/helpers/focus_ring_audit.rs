@@ -8,7 +8,7 @@ use egui::{Color32, Key, Pos2, Rect, pos2};
 use egui_kittest::kittest::{NodeT as _, Queryable as _};
 use image::RgbaImage;
 use yuragi::core::theme::{YuragiBorders, YuragiColors, YuragiRadius, YuragiSizes};
-use yuragi::features::editor::ConnectorRoute;
+use yuragi::features::editor::{ConnectorRoute, ObjectId};
 
 use super::AppHarness;
 use super::contrast::contrast;
@@ -60,8 +60,15 @@ fn check(harness: &mut AppHarness, title: &str, rect: Rect) {
     let outside = rect.expand(YuragiBorders::FOCUS_OUTSET);
     assert!(window.contains_rect(outside), "{title}: the ring is cut at {outside:?}");
 
+    let pieces = pieces(harness);
+    let is_piece =
+        |rect: Rect| pieces.iter().any(|piece| piece.center().distance(rect.center()) < 1.0);
     for node in harness.query_all_by(|node| CONTROLS.contains(&node.role())) {
         let other = node.rect();
+        // The pieces of a script touch, and the ring goes over all of them.
+        if is_piece(rect) && pieces.iter().any(|piece| piece.contains_rect(other)) {
+            continue;
+        }
         // A dialog or a menu covers the rest on purpose.
         let is_dialog = harness.state().document().question().is_some()
             || harness.state().editor().curve_editing().is_some()
@@ -89,8 +96,27 @@ fn check(harness: &mut AppHarness, title: &str, rect: Rect) {
         assert!(near(found, color), "{title}: no ring at {point:?}, there is {found:?}");
         let beside = pixel(&picture, point + outward * 2.5, scale);
         let ratio = contrast(found, beside);
-        assert!(ratio >= GRAPHIC, "{title}: the ring has {ratio:.2} beside {beside:?}");
+        assert!(
+            ratio >= GRAPHIC,
+            "{title}: the ring has {ratio:.2} beside {beside:?} at {point:?}"
+        );
     }
+}
+
+/// Where the pieces of the scripts are.
+fn pieces(harness: &AppHarness) -> Vec<Rect> {
+    let editor = harness.state().editor();
+    if !editor.blocks().is_open {
+        return Vec::new();
+    }
+    let mut ids = Vec::new();
+    for script in editor.diagram().scripts() {
+        ids.push(script.id);
+        script.visit(&mut |block| ids.push(block.id));
+    }
+    let id = |id: ObjectId| egui::Id::unique(("yuragi_object", id.0)).with("piece");
+    let responses = ids.into_iter().filter_map(|one| harness.ctx.read_response(id(one)));
+    responses.map(|response| response.rect).collect()
 }
 
 /// Points in the middle of the ring, every few pixels along its straight
@@ -142,5 +168,5 @@ fn is_under_a_panel(harness: &AppHarness, rect: Rect) -> bool {
     });
     let mut places = diagram.shapes().iter().map(|shape| shape.frame.center()).chain(connectors);
     let is_drawn = places.any(|place| editor.camera.to_screen(place).distance(rect.center()) < 1.0);
-    is_drawn && !view.contains(rect.center())
+    is_drawn && !view.contains_rect(rect)
 }

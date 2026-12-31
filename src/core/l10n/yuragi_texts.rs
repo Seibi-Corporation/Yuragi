@@ -9,6 +9,86 @@ pub struct YuragiTexts {
     pub common_cancel: &'static str,
     /// Hides a message
     pub common_close: &'static str,
+    /// Title of the panel, and its shortcut
+    pub blocks_title: &'static str,
+    /// Button of the panel of a shape
+    blocks_open_template: &'static str,
+    /// How to use the panel
+    pub blocks_hint: &'static str,
+    /// There is no shape to program
+    pub blocks_nothing: &'static str,
+    /// The shape does nothing yet
+    pub blocks_empty: &'static str,
+    /// Group of pieces
+    pub blocks_events: &'static str,
+    /// Group of pieces
+    pub blocks_control: &'static str,
+    /// Group of pieces
+    pub blocks_parts: &'static str,
+    /// Group of pieces
+    pub blocks_look: &'static str,
+    /// Group of pieces
+    pub blocks_motion: &'static str,
+    /// Start of an event, before what happens
+    blocks_when_template: &'static str,
+    /// A piece
+    pub blocks_wait: &'static str,
+    /// After a number
+    pub blocks_seconds: &'static str,
+    /// A piece
+    pub blocks_repeat: &'static str,
+    /// After a number
+    pub blocks_times: &'static str,
+    /// A piece
+    pub blocks_forever: &'static str,
+    /// A piece
+    pub blocks_if: &'static str,
+    /// A piece
+    pub blocks_if_else: &'static str,
+    /// The other part of a piece
+    pub blocks_else: &'static str,
+    /// A piece
+    pub blocks_move: &'static str,
+    /// Before how far it goes. A negative number goes left
+    pub blocks_right: &'static str,
+    /// Before how far it goes. A negative number goes up
+    pub blocks_down: &'static str,
+    /// Before the seconds or the object it turns into
+    pub blocks_in: &'static str,
+    /// What a piece does, for who hears it
+    blocks_piece_template: &'static str,
+    /// Field: who changes
+    pub blocks_object: &'static str,
+    /// Button
+    pub blocks_delete: &'static str,
+    /// Button
+    pub blocks_delete_event: &'static str,
+    /// Button
+    pub blocks_close: &'static str,
+    /// A piece. The object comes after it
+    pub blocks_turn_on: &'static str,
+    /// A piece. The object comes after it
+    pub blocks_turn_off: &'static str,
+    /// A piece. The object comes after it
+    pub blocks_toggle: &'static str,
+    /// A piece. The object comes after it
+    pub blocks_copy: &'static str,
+    /// A piece. The object comes after it
+    pub blocks_set_level: &'static str,
+    /// A piece. The object comes after it
+    pub blocks_paint: &'static str,
+    /// A piece. The object comes after it
+    pub blocks_show: &'static str,
+    /// A piece. The object comes after it
+    pub blocks_hide: &'static str,
+    /// A piece. The object comes after it
+    pub blocks_animate: &'static str,
+    /// A piece. The object comes after it
+    pub blocks_morph: &'static str,
+    /// Name of a piece that can be taken
+    blocks_add_template: &'static str,
+    /// Before the object it turns into
+    pub blocks_into: &'static str,
     /// Goes back to the start screen
     pub editor_home: &'static str,
     /// Takes back the last change
@@ -544,6 +624,46 @@ impl YuragiTexts {
         common_back: "Back",
         common_cancel: "Cancel",
         common_close: "Close",
+        blocks_title: "Blocks",
+        blocks_open_template: "Open the blocks ({count})",
+        blocks_hint: "Drag a piece, or choose it to add it at the end. The next one waits until it ends.",
+        blocks_nothing: "Select a shape to say what it does.",
+        blocks_empty: "Start with an event: when does it happen?",
+        blocks_events: "Events",
+        blocks_control: "Control",
+        blocks_parts: "Parts",
+        blocks_look: "Look",
+        blocks_motion: "Movement",
+        blocks_when_template: "when {object}",
+        blocks_wait: "wait",
+        blocks_seconds: "seconds",
+        blocks_repeat: "repeat",
+        blocks_times: "times",
+        blocks_forever: "repeat forever",
+        blocks_if: "if",
+        blocks_if_else: "if and if not",
+        blocks_else: "if not",
+        blocks_move: "move",
+        blocks_right: "right",
+        blocks_down: "down",
+        blocks_in: "in",
+        blocks_piece_template: "{action}: {object}",
+        blocks_object: "Object",
+        blocks_delete: "Delete the piece",
+        blocks_delete_event: "Delete the event and its pieces",
+        blocks_close: "Close the blocks",
+        blocks_turn_on: "turn on",
+        blocks_turn_off: "turn off",
+        blocks_toggle: "switch",
+        blocks_copy: "give its level to",
+        blocks_set_level: "set the level of",
+        blocks_paint: "paint",
+        blocks_show: "show",
+        blocks_hide: "hide",
+        blocks_animate: "animate",
+        blocks_morph: "turn",
+        blocks_add_template: "Add “{piece}”",
+        blocks_into: "into",
         editor_home: "Home",
         editor_undo: "Undo",
         editor_redo: "Redo",
@@ -814,6 +934,46 @@ impl YuragiTexts {
         common_back: "Volver",
         common_cancel: "Cancelar",
         common_close: "Cerrar",
+        blocks_title: "Bloques",
+        blocks_open_template: "Abrir los bloques ({count})",
+        blocks_hint: "Arrastra una pieza, o elígela para agregarla al final. La que sigue espera a que termine.",
+        blocks_nothing: "Selecciona una figura para decir qué hace.",
+        blocks_empty: "Empieza con un evento: ¿cuándo pasa?",
+        blocks_events: "Eventos",
+        blocks_control: "Control",
+        blocks_parts: "Partes",
+        blocks_look: "Aspecto",
+        blocks_motion: "Movimiento",
+        blocks_when_template: "cuando {object}",
+        blocks_wait: "esperar",
+        blocks_seconds: "segundos",
+        blocks_repeat: "repetir",
+        blocks_times: "veces",
+        blocks_forever: "repetir siempre",
+        blocks_if: "si",
+        blocks_if_else: "si y si no",
+        blocks_else: "si no",
+        blocks_move: "mover",
+        blocks_right: "derecha",
+        blocks_down: "abajo",
+        blocks_in: "en",
+        blocks_piece_template: "{action}: {object}",
+        blocks_object: "Objeto",
+        blocks_delete: "Quitar la pieza",
+        blocks_delete_event: "Quitar el evento y sus piezas",
+        blocks_close: "Cerrar los bloques",
+        blocks_turn_on: "encender",
+        blocks_turn_off: "apagar",
+        blocks_toggle: "alternar",
+        blocks_copy: "dar su nivel a",
+        blocks_set_level: "poner el nivel de",
+        blocks_paint: "pintar",
+        blocks_show: "mostrar",
+        blocks_hide: "ocultar",
+        blocks_animate: "animar",
+        blocks_morph: "transformar",
+        blocks_add_template: "Agregar «{piece}»",
+        blocks_into: "en",
         editor_home: "Inicio",
         editor_undo: "Deshacer",
         editor_redo: "Rehacer",
@@ -1079,6 +1239,30 @@ impl YuragiTexts {
         welcome_open_gallery: "Abrir la galería",
         welcome_open: "Abrir un diagrama",
     };
+
+    /// Button of the panel of a shape
+    #[must_use]
+    pub fn blocks_open(&self, count: &str) -> String {
+        self.blocks_open_template.replace("{count}", count)
+    }
+
+    /// Start of an event, before what happens
+    #[must_use]
+    pub fn blocks_when(&self, object: &str) -> String {
+        self.blocks_when_template.replace("{object}", object)
+    }
+
+    /// What a piece does, for who hears it
+    #[must_use]
+    pub fn blocks_piece(&self, action: &str, object: &str) -> String {
+        self.blocks_piece_template.replace("{action}", action).replace("{object}", object)
+    }
+
+    /// Name of a piece that can be taken
+    #[must_use]
+    pub fn blocks_add(&self, piece: &str) -> String {
+        self.blocks_add_template.replace("{piece}", piece)
+    }
 
     /// The current zoom
     #[must_use]

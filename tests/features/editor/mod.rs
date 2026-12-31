@@ -1,4 +1,5 @@
 mod animation_editor_test;
+mod blocks_panel_test;
 mod camera_test;
 mod canvas_keyboard_test;
 mod canvas_pointer_test;
@@ -26,5 +27,6 @@ mod play_test;
 mod player_test;
 mod recipes_test;
 mod rules_test;
+mod script_test;
 mod snapping_test;
 mod widgets_test;

@@ -2,27 +2,44 @@ use std::collections::{BTreeMap, BTreeSet, VecDeque};
 
 use egui::Rect;
 
-use super::super::models::{Animation, Diagram, Effect, Event, ObjectId, Rule, Shape, ShapeKind};
+use super::super::models::{
+    Animation, BlockKind, Condition, Diagram, Effect, Event, ObjectId, Shape, ShapeKind,
+};
+use super::script_run::{Run, Step};
 use crate::core::motion::YuragiCurve;
 
 /// How many times one object can change by one action. Two switches that turn
 /// each other on and off would never end.
 const MOST_CHANGES: u32 = 8;
+/// How many pieces a script can go through at once. The rest waits for the
+/// next frame, so a large repetition does not stop the window.
+const MOST_STEPS: u32 = 2000;
 
 /// A diagram that is being used: its parts answer, and the one that is drawn
 /// stays as it was.
 #[derive(Debug, Clone, PartialEq)]
 pub struct Player {
-    diagram: Diagram,
-    hidden: BTreeSet<ObjectId>,
+    pub(super) diagram: Diagram,
+    runs: Vec<Run>,
+    now: f64,
+    /// The clock of the app when this one was at zero.
+    zero: Option<f64>,
+    pub(super) hidden: BTreeSet<ObjectId>,
     /// The movements that began and nobody has shown yet.
-    cues: Vec<Cue>,
+    pub(super) cues: Vec<Cue>,
 }
 
 /// A movement that begins now.
 #[derive(Debug, Clone, PartialEq)]
 pub enum Cue {
     Animate(ObjectId, Animation),
+    /// It was seen here, and it already is in its new place.
+    Move {
+        id: ObjectId,
+        from: Rect,
+        seconds: f32,
+        curve: YuragiCurve,
+    },
     /// It was like this, and it already is something else.
     Morph {
         was: Shape,
@@ -32,13 +49,19 @@ pub enum Cue {
 }
 
 /// Something that happened and still has to be answered.
-type Happened = (ObjectId, Event);
+pub type Happened = (ObjectId, Event);
 
 impl Player {
     #[must_use]
     pub fn start(diagram: &Diagram) -> Self {
-        let mut player =
-            Self { diagram: diagram.clone(), hidden: BTreeSet::new(), cues: Vec::new() };
+        let mut player = Self {
+            diagram: diagram.clone(),
+            runs: Vec::new(),
+            now: 0.0,
+            zero: None,
+            hidden: BTreeSet::new(),
+            cues: Vec::new(),
+        };
         for shape in diagram.shapes() {
             player.cues.extend(shape.entrance.map(|entrance| Cue::Animate(shape.id, entrance)));
         }
@@ -72,7 +95,7 @@ impl Player {
     pub fn is_usable(&self, shape: &Shape) -> bool {
         let is_control =
             matches!(shape.kind, ShapeKind::Switch | ShapeKind::Button | ShapeKind::Slider);
-        is_control || self.diagram.rules_of(shape.id).any(|rule| rule.when == Event::Pressed)
+        is_control || self.diagram.scripts_of(shape.id).any(|script| script.when == Event::Pressed)
     }
 
     /// The person pressed an object. A switch turns, and a button turns what
@@ -114,125 +137,84 @@ impl Player {
                     waiting.extend(self.set_level(target, level));
                 }
             }
-            let rules: Vec<Rule> =
-                self.diagram.rules_of(id).filter(|rule| rule.when == event).cloned().collect();
-            for rule in rules {
-                let is_true = rule
-                    .only_if
-                    .is_none_or(|condition| condition.check.is_true(self.level(condition.object)));
-                if is_true {
-                    waiting.extend(self.apply(&rule));
-                }
+            let scripts = self.diagram.scripts_of(id).filter(|script| script.when == event);
+            let begins: Vec<Run> = scripts.map(|script| Run::of(script, self.now)).collect();
+            for run in begins {
+                // One that is still going begins again.
+                self.runs.retain(|other| other.script != run.script);
+                waiting.extend(self.advance(run));
             }
         }
     }
 
-    fn apply(&mut self, rule: &Rule) -> Vec<Happened> {
-        let target = rule.target;
-        match rule.then {
-            Effect::TurnOn => self.set_level(target, Shape::FULL),
-            Effect::TurnOff => self.set_level(target, 0.0),
-            Effect::Toggle => self.toggle(target),
-            Effect::Copy => self.set_level(target, self.level(rule.source)),
-            Effect::SetLevel(level) => self.set_level(target, level),
-            Effect::Paint(swatch) => {
-                if let Some(shape) = self.diagram.shape_mut(target) {
-                    shape.swatch = swatch;
-                }
-                Vec::new()
-            }
-            Effect::Animate(animation) => {
-                self.cues.push(Cue::Animate(target, animation));
-                Vec::new()
-            }
-            Effect::Morph { into, seconds, curve } => {
-                self.morph(target, into, seconds, curve);
-                Vec::new()
-            }
-            Effect::Show => {
-                self.hidden.remove(&target);
-                Vec::new()
-            }
-            Effect::Hide => {
-                self.hidden.insert(target);
-                Vec::new()
-            }
+    /// Lets the time go on, with the clock of the app.
+    pub fn go_on(&mut self, clock: f64) {
+        self.now = clock - *self.zero.get_or_insert(clock);
+        let ready = |run: &Run| run.wakes <= self.now;
+        let (ready, asleep): (Vec<_>, Vec<_>) = self.runs.drain(..).partition(ready);
+        self.runs = asleep;
+        for run in ready {
+            let happened = self.advance(run);
+            self.answer(happened);
         }
     }
 
-    /// Gives an object the look of another one. With groups, each shape takes
-    /// the look of the one in the same place of the list; the ones that are
-    /// left over hide, and the ones that are missing come out of the last.
-    fn morph(&mut self, target: ObjectId, into: ObjectId, seconds: f32, curve: YuragiCurve) {
-        let shapes = |ids: Vec<ObjectId>| -> Vec<Shape> {
-            ids.into_iter().filter_map(|id| self.diagram.shape(id).cloned()).collect()
-        };
-        let before = shapes(self.diagram.group_of(target));
-        let after = shapes(self.diagram.group_of(into));
-        let around = |shapes: &[Shape]| shapes.iter().map(|shape| shape.frame).reduce(Rect::union);
-        let (Some(here), Some(there)) = (around(&before), around(&after)) else { return };
-        let by = here.center() - there.center();
-        for index in 0..before.len().max(after.len()) {
-            let Some(was) = before.get(index).or(before.last()) else { return };
-            let Some(look) = after.get(index) else {
-                self.hidden.insert(was.id);
-                continue;
+    /// How long until the next piece. `None` when nothing is going on.
+    #[must_use]
+    pub fn rests(&self) -> Option<f64> {
+        let wakes = self.runs.iter().map(|run| run.wakes).min_by(f64::total_cmp)?;
+        Some((wakes - self.now).max(0.0))
+    }
+
+    /// Goes piece by piece until one takes time.
+    fn advance(&mut self, mut run: Run) -> Vec<Happened> {
+        let mut happened = Vec::new();
+        let mut steps = 0;
+        loop {
+            steps += 1;
+            let is_true =
+                |condition: Condition| condition.check.is_true(self.level(condition.object));
+            let seconds = match run.step(is_true) {
+                Step::End => return happened,
+                Step::Rest => 0.0,
+                Step::Wait(seconds) => seconds,
+                Step::Do(kind) => {
+                    let (more, seconds) = self.apply(&kind, run.source);
+                    happened.extend(more);
+                    if seconds <= 0.0 && steps < MOST_STEPS {
+                        continue;
+                    }
+                    seconds
+                }
             };
-            let id = if index < before.len() { was.id } else { self.diagram.copy_of(was) };
-            self.hidden.remove(&id);
-            self.cues.push(Cue::Morph { was: Shape { id, ..was.clone() }, seconds, curve });
-            if let Some(shape) = self.diagram.shape_mut(id) {
-                shape.kind = look.kind;
-                shape.frame = look.frame.translate(by);
-                shape.swatch = look.swatch;
-                shape.text.clone_from(&look.text);
+            run.wakes = self.now + f64::from(seconds);
+            self.runs.push(run);
+            return happened;
+        }
+    }
+
+    /// Says what happened, and how long it takes.
+    fn apply(&mut self, kind: &BlockKind, source: ObjectId) -> (Vec<Happened>, f32) {
+        match kind {
+            BlockKind::Do { target, effect } => {
+                let seconds = match effect {
+                    Effect::Animate(animation) => animation.seconds,
+                    Effect::Morph { seconds, .. } => *seconds,
+                    _ => 0.0,
+                };
+                (self.change(*effect, *target, source), seconds)
             }
-        }
-    }
-
-    fn level(&self, id: ObjectId) -> f32 {
-        self.diagram.shape(id).map_or(0.0, |shape| shape.level)
-    }
-
-    fn toggle(&mut self, id: ObjectId) -> Vec<Happened> {
-        let level = if self.level(id) > 0.0 { 0.0 } else { Shape::FULL };
-        self.set_level(id, level)
-    }
-
-    /// Says what happened, which is nothing when the level was the same.
-    fn set_level(&mut self, id: ObjectId, level: f32) -> Vec<Happened> {
-        let Some(shape) = self.diagram.shape_mut(id).filter(|shape| shape.kind.is_part()) else {
-            return Vec::new();
-        };
-        let (was_on, before) = (shape.is_on(), shape.level);
-        shape.set_level(level);
-        if (shape.level - before).abs() < f32::EPSILON {
-            return Vec::new();
-        }
-        let mut happened = vec![(id, Event::Changed)];
-        match (was_on, shape.is_on()) {
-            (false, true) => happened.push((id, Event::TurnedOn)),
-            (true, false) => happened.push((id, Event::TurnedOff)),
-            _ => {}
-        }
-        happened
-    }
-
-    /// The parts at the end of its connectors. A figure in between lets the
-    /// signal go on.
-    fn joined(&self, from: ObjectId) -> Vec<ObjectId> {
-        let mut found = Vec::new();
-        let mut seen = BTreeSet::from([from]);
-        let mut waiting = VecDeque::from([from]);
-        while let Some(id) = waiting.pop_front() {
-            for one in self.diagram.connectors().iter().filter(|one| one.from == id) {
-                if !seen.insert(one.to) {
-                    continue;
+            BlockKind::Move { target, by, seconds, curve } => {
+                for id in self.diagram.group_of(*target) {
+                    if let Some(shape) = self.diagram.shape_mut(id) {
+                        let from = shape.frame;
+                        shape.frame = from.translate(egui::Vec2::from(*by));
+                        self.cues.push(Cue::Move { id, from, seconds: *seconds, curve: *curve });
+                    }
                 }
-                let is_part = self.diagram.shape(one.to).is_some_and(|shape| shape.kind.is_part());
-                if is_part { found.push(one.to) } else { waiting.push_back(one.to) }
+                (Vec::new(), *seconds)
             }
+            _ => (Vec::new(), 0.0),
         }
-        found
     }
 }
