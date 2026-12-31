@@ -1,4 +1,4 @@
-use egui::Rect;
+use egui::{Context, Rect};
 
 use super::super::super::data::models::{Diagram, ObjectId, Shape};
 use super::super::super::data::services::{Guide, Player};
@@ -78,7 +78,14 @@ impl EditorState {
         self.camera.set_view(view);
         if std::mem::take(&mut self.fits_soon) {
             self.fit_all();
+            self.camera.arrive();
         }
+    }
+
+    /// Lets the time go on for everything that moves.
+    pub fn go_on(&mut self, ctx: &Context) {
+        self.stage.go_on(ctx);
+        self.camera.go_on(ctx);
     }
 
     /// The selected shapes, in the order they were chosen.
@@ -137,6 +144,7 @@ impl EditorState {
         let before = self.diagram.clone();
         let result = edit(&mut self.diagram);
         if self.diagram != before {
+            self.stage.follow_change(&before, &self.diagram);
             self.history.record(before, change);
         }
         result

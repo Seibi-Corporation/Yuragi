@@ -8,7 +8,7 @@ use crate::core::theme::{
     YuragiCanvas, YuragiColors, YuragiIcons, YuragiRadius, YuragiSizes, YuragiSpacing,
     YuragiSwatch, YuragiTheme, YuragiTypography,
 };
-use crate::core::widgets::{YuragiFocusRing, YuragiIconButton};
+use crate::core::widgets::{YuragiFade, YuragiFocusRing, YuragiIconButton};
 
 /// Something of the panel: a small drawing over its name.
 pub struct PanelTile;
@@ -64,13 +64,7 @@ fn frame(ui: &mut Ui, name: &str) -> (Response, Rect) {
     let (rect, response) = place.inner;
     response.widget_info(|| WidgetInfo::labeled(Role::Button, ui.is_enabled(), name));
 
-    let fill = if response.is_pointer_button_down_on() {
-        colors.pressed
-    } else if response.hovered() {
-        colors.hover
-    } else {
-        colors.surface
-    };
+    let fill = YuragiFade::color(&response, colors.surface, colors.hover, colors.pressed);
     ui.painter().rect_filled(rect, YuragiRadius::CONTROL, fill);
     let font = YuragiTypography::CAPTION.font();
     let mut words = LayoutJob::simple_singleline(name.to_owned(), font, colors.text);

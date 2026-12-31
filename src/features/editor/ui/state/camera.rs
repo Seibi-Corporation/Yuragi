@@ -1,6 +1,6 @@
-use egui::{Pos2, Rect, Vec2};
+use egui::{Context, Pos2, Rect, Vec2};
 
-use crate::core::theme::YuragiCanvas;
+use crate::core::theme::{YuragiCanvas, YuragiMotion};
 
 /// Which part of the canvas is in view, and how large.
 #[derive(Debug, Clone, Copy, PartialEq)]
@@ -10,11 +10,15 @@ pub struct Camera {
     zoom: f32,
     /// Where the view is in the window.
     view: Rect,
+    /// Where it is going, when it does not go with the pointer.
+    goal: Option<(Pos2, f32)>,
+    /// The person asked for less movement.
+    is_still: bool,
 }
 
 impl Default for Camera {
     fn default() -> Self {
-        Self { corner: Pos2::ZERO, zoom: 1.0, view: Rect::ZERO }
+        Self { corner: Pos2::ZERO, zoom: 1.0, view: Rect::ZERO, goal: None, is_still: false }
     }
 }
 
@@ -25,7 +29,45 @@ impl Camera {
     pub fn picture(view: Rect, bounds: Rect) -> Self {
         let zoom = (view.size() / bounds.size().max(Vec2::splat(1.0))).min_elem();
         let corner = bounds.center() - view.size() / 2.0 / zoom;
-        Self { corner, zoom, view }
+        Self { corner, zoom, view, ..Self::default() }
+    }
+
+    /// Changes what is in view little by little. Asked again before it ends, it
+    /// counts from where it was going.
+    pub fn glide(&mut self, change: impl FnOnce(&mut Self)) {
+        let mut goal = *self;
+        goal.arrive();
+        change(&mut goal);
+        self.goal = Some((goal.corner, goal.zoom));
+        if self.is_still {
+            self.arrive();
+        }
+    }
+
+    /// Skips the rest of the way.
+    pub const fn arrive(&mut self) {
+        if let Some((corner, zoom)) = self.goal.take() {
+            self.corner = corner;
+            self.zoom = zoom;
+        }
+    }
+
+    pub fn go_on(&mut self, ctx: &Context) {
+        self.is_still = YuragiMotion::is_reduced(ctx);
+        let Some((corner, zoom)) = self.goal else { return };
+        let done = 1.0 - (-ctx.input(|input| input.stable_dt) / YuragiMotion::CAMERA).exp();
+        // How much is seen changes evenly with the corner: so the point under
+        // the pointer stays where it is all the way.
+        let seen = egui::lerp(self.zoom.recip()..=zoom.recip(), done);
+        self.zoom = seen.recip();
+        self.corner = self.corner.lerp(corner, done);
+        let is_near = (self.corner - corner).length() * zoom < 0.5
+            && (self.zoom / zoom - 1.0).abs() * self.view.width() < 0.5;
+        if self.is_still || is_near {
+            self.arrive();
+        } else {
+            ctx.request_repaint();
+        }
     }
 
     #[must_use]
@@ -64,11 +106,15 @@ impl Camera {
     }
 
     pub fn pan(&mut self, pixels: Vec2) {
+        if pixels != Vec2::ZERO {
+            self.goal = None;
+        }
         self.corner -= pixels / self.zoom;
     }
 
     /// Zooms and leaves the point under `anchor` where it was.
     pub fn zoom_by(&mut self, factor: f32, anchor: Pos2) {
+        self.goal = None;
         let fixed = self.to_diagram(anchor);
         self.zoom = (self.zoom * factor).clamp(YuragiCanvas::ZOOM_MIN, YuragiCanvas::ZOOM_MAX);
         self.corner = fixed - (anchor - self.view.min) / self.zoom;

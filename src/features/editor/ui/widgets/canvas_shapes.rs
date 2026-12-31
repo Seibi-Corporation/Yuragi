@@ -5,7 +5,7 @@ use super::super::state::{EditorState, Held};
 use super::canvas::{follow, object_id, press};
 use super::editor_names::shape_name;
 use super::in_view::InView;
-use super::moving_shape::paint_moving;
+use super::moving_shape::{paint_leaving, paint_moving};
 use crate::core::l10n::YuragiTexts;
 
 /// Draws the shapes and lets them be chosen, moved and written on. Returns the
@@ -17,10 +17,13 @@ pub fn show(
     panning: bool,
 ) -> Option<Response> {
     let mut focused = None;
+    for (shape, done) in state.stage.leaving() {
+        paint_leaving(ui.painter(), shape, &state.camera, done);
+    }
     let in_view = InView::of(ui, &state.camera);
     let shapes = in_view.pick(state.diagram().shapes(), |shape| shape.id, |one| Some(one.frame));
     for shape in &shapes {
-        let frame = state.camera.rect_to_screen(shape.frame);
+        let frame = state.camera.rect_to_screen(state.stage.frame(shape));
         let response = ui.interact(frame, object_id(shape.id), Sense::click_and_drag());
         let is_selected = state.selection().contains(shape.id);
         response.widget_info(|| {
@@ -46,7 +49,7 @@ fn paint(ui: &Ui, shape: &Shape, state: &EditorState) {
 
 fn answer(ui: &Ui, response: &Response, shape: &Shape, state: &mut EditorState) {
     if response.gained_focus() {
-        state.camera.reveal(shape.frame);
+        state.camera.glide(|camera| camera.reveal(shape.frame));
     }
     if response.has_focus() {
         // The arrows move the shape instead of the focus.

@@ -2,7 +2,7 @@
   "@@locale": "es",
   "@@x-template": "welcome_en.arb",
   "welcomeTitle": "Diagramas que se mueven y responden",
-  "welcomeMessage": "Dibuja figuras, únelas y muévelas. Las animaciones vienen en camino.",
+  "welcomeMessage": "Dibuja figuras, únelas y dales movimiento.",
   "welcomeStart": "Empezar a dibujar",
   "welcomeOpenGallery": "Abrir la galería",
   "welcomeOpen": "Abrir un diagrama"

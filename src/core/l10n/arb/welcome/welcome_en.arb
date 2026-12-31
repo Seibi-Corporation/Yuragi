@@ -4,7 +4,7 @@
   "@welcomeTitle": {
     "description": "Main line of the start screen"
   },
-  "welcomeMessage": "Draw shapes, join them and move them around. The animations are on their way.",
+  "welcomeMessage": "Draw shapes, join them and make them move.",
   "@welcomeMessage": {
     "description": "Explains what can be done in this version"
   },

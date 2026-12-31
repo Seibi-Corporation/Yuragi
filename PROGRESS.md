@@ -34,6 +34,9 @@
 - Actions that animate an object, or turn it into another one.
 - A shape that is carried as something soft: longer when it speeds up, squashed
   when it stops. Copies come out like a drop.
+- Everything goes to its place little by little: what moves, what comes in, what
+  goes out, undo, zoom, and the colors of the buttons. An interrupted movement
+  goes on from where it was.
 - Large diagrams: only what is in view is drawn. With 10,000 shapes and 10,000
   connectors, a frame went from 328 to 1.3 ms, and a file opens in 5 ms.
 - Your own widgets: select what you drew, save it with a name, and use it again
@@ -75,7 +78,7 @@
 
 **Batch 7, your own animations and shortcuts**
 
-- Fluid everywhere: a movement that is interrupted goes on from where it was and
+- Done: fluid everywhere. A movement that is interrupted goes on from where it was and
   with its speed, nothing jumps, and it looks the same at 60, 120 or 144 Hz.
 - A short language that reads as what happens: `at 30%: width 130%, height 80%,
   turn 5, curve soft`. It can also be made with fields and points, and both ways

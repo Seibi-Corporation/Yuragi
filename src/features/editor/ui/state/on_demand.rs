@@ -66,7 +66,9 @@ impl EditorState {
             if let Some(shape) = self.diagram.shape_mut(*id) {
                 let corner = shape.frame.min;
                 let corner = Pos2::new(Snapping::on_grid(corner.x), Snapping::on_grid(corner.y));
-                shape.frame = Rect::from_min_size(corner, shape.frame.size());
+                let was = shape.frame;
+                shape.frame = Rect::from_min_size(corner, was.size());
+                self.stage.slide(*id, was, shape.frame);
             }
         }
         self.stage.let_go();

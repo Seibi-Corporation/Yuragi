@@ -108,8 +108,13 @@ impl EditorCommand {
             Self::Front => state.bring_to_front(),
             Self::SendBack => state.send_to_back(),
             Self::Delete => state.delete_selection(),
-            Self::ZoomOut => state.camera.zoom_by(YuragiCanvas::ZOOM_STEP.recip(), middle),
-            Self::ZoomIn => state.camera.zoom_by(YuragiCanvas::ZOOM_STEP, middle),
+            Self::ZoomOut => {
+                let step = YuragiCanvas::ZOOM_STEP.recip();
+                state.camera.glide(|camera| camera.zoom_by(step, middle));
+            }
+            Self::ZoomIn => {
+                state.camera.glide(|camera| camera.zoom_by(YuragiCanvas::ZOOM_STEP, middle));
+            }
             Self::Fit => state.fit_all(),
         }
     }

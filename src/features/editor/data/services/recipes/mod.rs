@@ -54,4 +54,23 @@ impl Pose {
         // A curve that goes past its end must not ask for more than all.
         Self { opacity: pose.opacity.clamp(0.0, 1.0), scale: pose.scale.max(Vec2::ZERO), ..pose }
     }
+
+    /// The numbers of the pose, to go from one to another.
+    #[must_use]
+    pub const fn numbers(self) -> [f32; 6] {
+        let Self { offset, scale, turn, opacity } = self;
+        [offset.x, offset.y, scale.x, scale.y, turn, opacity]
+    }
+
+    /// The same pose, this far away from it.
+    #[must_use]
+    pub fn away(self, by: [f32; 6]) -> Self {
+        let [x, y, wide, tall, turn, opacity] = by;
+        Self {
+            offset: self.offset + Vec2::new(x, y),
+            scale: (self.scale + Vec2::new(wide, tall)).max(Vec2::ZERO),
+            turn: self.turn + turn,
+            opacity: (self.opacity + opacity).clamp(0.0, 1.0),
+        }
+    }
 }

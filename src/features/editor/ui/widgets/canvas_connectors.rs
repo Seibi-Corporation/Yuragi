@@ -27,7 +27,7 @@ pub fn show(ui: &Ui, texts: &YuragiTexts, state: &mut EditorState) -> Option<Res
     for one in connectors {
         let ends = (state.diagram().shape(one.from), state.diagram().shape(one.to));
         let (Some(from), Some(to)) = ends else { continue };
-        let route = ConnectorRoute::between(from.frame, to.frame);
+        let route = ConnectorRoute::between(state.stage.frame(from), state.stage.frame(to));
         let Some(middle) = ConnectorRoute::middle(&route) else { continue };
 
         // Each stretch answers to the pointer; the middle, also to the keyboard.
@@ -53,7 +53,7 @@ pub fn show(ui: &Ui, texts: &YuragiTexts, state: &mut EditorState) -> Option<Res
             WidgetInfo::selected(Role::Button, true, is_selected, name)
         });
         if response.gained_focus() {
-            state.camera.reveal(Rect::from_pos(middle));
+            state.camera.glide(|camera| camera.reveal(Rect::from_pos(middle)));
         }
         if pressed || response.clicked() {
             if ui.input(|input| input.modifiers.shift) {

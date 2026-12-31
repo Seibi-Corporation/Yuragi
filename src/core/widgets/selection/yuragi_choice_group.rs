@@ -5,7 +5,7 @@ use crate::core::theme::{
     YuragiTypography,
 };
 use crate::core::widgets::brand::YuragiIconView;
-use crate::core::widgets::interaction::YuragiFocusRing;
+use crate::core::widgets::interaction::{YuragiFade, YuragiFocusRing};
 use crate::core::widgets::text::YuragiText;
 
 /// One option of a [`YuragiChoiceGroup`].
@@ -51,30 +51,36 @@ fn option(ui: &mut Ui, label: &str, chosen: bool) -> Response {
     let text_color = if chosen { colors.primary.text } else { colors.text };
     let font = YuragiTypography::LABEL.font();
     let galley = ui.painter().layout_no_wrap(label.to_owned(), font, text_color);
-    let mark = if chosen { YuragiSizes::ICON + YuragiSpacing::GAP_4 } else { 0.0 };
+    // The room of the mark is always there, so choosing moves nothing.
+    let mark = YuragiSizes::ICON + YuragiSpacing::GAP_4;
     let width = mark + galley.size().x + 2.0 * YuragiSpacing::GAP_12;
     let (rect, response) =
         ui.allocate_exact_size(vec2(width, YuragiSizes::CONTROL), Sense::click());
     response
         .widget_info(|| WidgetInfo::selected(Role::RadioButton, ui.is_enabled(), chosen, label));
 
-    let fill = match (chosen, response.is_pointer_button_down_on(), response.hovered()) {
-        (true, true, _) => colors.primary.pressed,
-        (true, _, true) => colors.primary.hover,
-        (true, ..) => colors.primary.rest,
-        (false, true, _) => colors.pressed,
-        (false, _, true) => colors.hover,
-        (false, ..) => colors.surface,
-    };
+    let there = YuragiFade::part(&response, "chosen", chosen);
+    let rest = YuragiFade::color(&response, colors.surface, colors.hover, colors.pressed);
+    let primary = colors.primary;
+    let full = YuragiFade::color(&response, primary.rest, primary.hover, primary.pressed);
+    let fill = rest.lerp_to_gamma(full, there);
     let border = Stroke::new(YuragiBorders::THIN, if chosen { fill } else { colors.border });
     ui.painter().rect(rect, YuragiRadius::CONTROL, fill, border, StrokeKind::Inside);
     let start = rect.left_center() + vec2(YuragiSpacing::GAP_12, 0.0);
+    // The words leave the middle when the mark comes.
+    let aside = egui::lerp(0.5..=1.0, there) * mark;
+    let words = start + vec2(aside, -galley.size().y / 2.0);
     if chosen {
         let square = vec2(YuragiSizes::ICON, YuragiSizes::ICON);
         let place = egui::Align2::LEFT_CENTER.anchor_size(start, square);
-        YuragiIconView::paint(ui.painter(), YuragiIcons::CHECK, place, text_color);
+        YuragiIconView::paint(
+            ui.painter(),
+            YuragiIcons::CHECK,
+            place,
+            text_color.gamma_multiply(there),
+        );
     }
-    ui.painter().galley(start + vec2(mark, -galley.size().y / 2.0), galley, text_color);
+    ui.painter().galley(words, galley, text_color);
     YuragiFocusRing::show(ui, &response, YuragiRadius::CONTROL);
     response
 }

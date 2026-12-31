@@ -19,7 +19,7 @@ pub fn paint_moving(
     stage: &Stage,
     has_words: bool,
 ) {
-    let frame = camera.rect_to_screen(shape.frame);
+    let frame = camera.rect_to_screen(stage.frame(shape));
     let zoom = camera.zoom();
     match stage.moment(shape.id) {
         None => paint_in(painter, shape, frame, zoom, has_words),
@@ -42,6 +42,13 @@ pub fn paint_moving(
             }
         }
     }
+}
+
+/// A shape that is not in the diagram any more, on its way out.
+pub fn paint_leaving(painter: &Painter, shape: &Shape, camera: &Camera, done: f32) {
+    let scale = Vec2::splat(egui::lerp(1.0..=YuragiCanvas::LIQUID_DROP, done));
+    let pose = Pose { scale, opacity: 1.0 - done, ..Pose::STILL };
+    paint_pose(painter, shape, camera.rect_to_screen(shape.frame), camera.zoom(), pose);
 }
 
 /// A shape in a frame of the screen.

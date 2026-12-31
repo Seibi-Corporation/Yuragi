@@ -10,7 +10,7 @@ use crate::core::theme::{
 };
 use crate::core::widgets::brand::YuragiIconView;
 use crate::core::widgets::buttons::YuragiIconButton;
-use crate::core::widgets::interaction::YuragiFocusRing;
+use crate::core::widgets::interaction::{YuragiFade, YuragiFocusRing};
 use crate::core::widgets::menus::YuragiMenu;
 use crate::core::widgets::text::YuragiText;
 
@@ -106,15 +106,8 @@ fn row(ui: &mut Ui, words: &str, icon: Option<YuragiIcon>, look: Look) -> Respon
     let colors = YuragiColors::of(ui.ctx());
     let size = vec2(ui.available_width(), YuragiSizes::CONTROL);
     let (rect, response) = ui.allocate_exact_size(size, Sense::click());
-    let fill = if response.is_pointer_button_down_on() {
-        colors.pressed
-    } else if response.hovered() {
-        colors.hover
-    } else if look == Look::Field {
-        colors.surface
-    } else {
-        Color32::TRANSPARENT
-    };
+    let rest = if look == Look::Field { colors.surface } else { Color32::TRANSPARENT };
+    let fill = YuragiFade::color(&response, rest, colors.hover, colors.pressed);
     let is_field = look == Look::Field;
     let border =
         if is_field { Stroke::new(YuragiBorders::THIN, colors.border) } else { Stroke::NONE };

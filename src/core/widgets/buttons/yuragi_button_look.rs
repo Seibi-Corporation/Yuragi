@@ -1,6 +1,7 @@
 use egui::{Color32, Response, Stroke};
 
 use crate::core::theme::{YuragiBorders, YuragiColors, YuragiFill};
+use crate::core::widgets::interaction::YuragiFade;
 
 /// How important the action of a button is.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -36,12 +37,12 @@ impl YuragiButtonLook {
             return Self::disabled(variant, colors);
         }
         let solid = |fill: YuragiFill| Self {
-            fill: pick(response, fill.rest, fill.hover, fill.pressed),
+            fill: YuragiFade::color(response, fill.rest, fill.hover, fill.pressed),
             text: fill.text,
             border: Stroke::NONE,
         };
         let open = |rest, border| Self {
-            fill: pick(response, rest, colors.hover, colors.pressed),
+            fill: YuragiFade::color(response, rest, colors.hover, colors.pressed),
             text: colors.text,
             border,
         };
@@ -61,15 +62,5 @@ impl YuragiButtonLook {
             text: colors.disabled_text,
             border: Stroke::NONE,
         }
-    }
-}
-
-fn pick(response: &Response, rest: Color32, hover: Color32, pressed: Color32) -> Color32 {
-    if response.is_pointer_button_down_on() {
-        pressed
-    } else if response.hovered() {
-        hover
-    } else {
-        rest
     }
 }

@@ -1,7 +1,7 @@
 use egui::{Event, Key, Modifiers, Ui, Vec2};
 
 use super::super::super::data::models::Side;
-use super::super::state::{EditorState, Held};
+use super::super::state::{Camera, EditorState, Held};
 use super::EditorCommand;
 use super::canvas::object_id;
 use super::canvas_text::field_id;
@@ -36,7 +36,7 @@ impl Shortcuts {
             }
         }
         if ui.input_mut(|input| input.consume_shortcut(&YuragiShortcuts::ZOOM_RESET)) {
-            state.camera.reset_zoom();
+            state.camera.glide(Camera::reset_zoom);
         }
         if ui.input_mut(|input| input.consume_shortcut(&YuragiShortcuts::CANCEL)) {
             if state.gesture().is_some() {

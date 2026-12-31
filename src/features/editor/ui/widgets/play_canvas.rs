@@ -31,7 +31,7 @@ impl PlayCanvas {
     pub fn show(ui: &mut Ui, texts: &YuragiTexts, state: &mut EditorState) {
         let view = ui.available_rect_before_wrap();
         state.set_view(view);
-        state.stage.go_on(ui.ctx());
+        state.go_on(ui.ctx());
         let ui = &mut ui.new_child(UiBuilder::new().max_rect(view));
         ui.set_clip_rect(view);
         let ctx = ui.ctx().clone();
@@ -42,7 +42,7 @@ impl PlayCanvas {
             state.player().and_then(|player| draw(ui, texts, player, &camera, &state.stage))
         });
         if let Some(Used::Reached(frame)) = used {
-            state.camera.reveal(frame);
+            state.camera.glide(|camera| camera.reveal(frame));
         }
         if let Some(player) = state.player_mut() {
             match used {

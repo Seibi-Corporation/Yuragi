@@ -4,7 +4,7 @@ use egui::{Pos2, Rect, Vec2};
 
 use super::super::super::data::models::{Background, ObjectId, ShapeKind, Side};
 use super::super::super::data::services::Snapping;
-use super::{Change, EditorState, TextDraft};
+use super::{Camera, Change, EditorState, TextDraft};
 use crate::core::theme::{YuragiCanvas, YuragiSwatch};
 
 impl EditorState {
@@ -128,12 +128,16 @@ impl EditorState {
     }
 
     pub fn undo(&mut self) {
+        let before = self.diagram.clone();
         self.history.undo(&mut self.diagram);
+        self.stage.follow_change(&before, &self.diagram);
         self.forget_missing();
     }
 
     pub fn redo(&mut self) {
+        let before = self.diagram.clone();
         self.history.redo(&mut self.diagram);
+        self.stage.follow_change(&before, &self.diagram);
         self.forget_missing();
     }
 
@@ -173,8 +177,8 @@ impl EditorState {
 
     pub fn fit_all(&mut self) {
         match self.diagram.bounds() {
-            Some(bounds) => self.camera.fit(bounds),
-            None => self.camera.reset_zoom(),
+            Some(bounds) => self.camera.glide(|camera| camera.fit(bounds)),
+            None => self.camera.glide(Camera::reset_zoom),
         }
     }
 }

@@ -11,6 +11,7 @@ mod editor_state_test;
 mod file_diagram_repository_test;
 mod file_widget_repository_test;
 mod files_test;
+mod fluid_test;
 mod gestures_test;
 mod groups_test;
 mod library_state_test;

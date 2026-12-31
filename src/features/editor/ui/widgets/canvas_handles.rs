@@ -13,10 +13,11 @@ pub fn show(ui: &Ui, state: &mut EditorState, panning: bool) {
     // Not around what moves: the outline would stay behind.
     let still = state.selected_shapes().filter(|shape| state.stage.moment(shape.id).is_none());
     for shape in still {
-        let frame = state.camera.rect_to_screen(shape.frame).expand(YuragiBorders::THICK);
+        let frame =
+            state.camera.rect_to_screen(state.stage.frame(shape)).expand(YuragiBorders::THICK);
         ui.painter().rect_stroke(frame, 0.0, stroke, StrokeKind::Middle);
     }
-    if panning || state.draft().is_some() || !state.stage.is_empty() {
+    if panning || state.draft().is_some() || state.stage.is_acting() {
         return;
     }
     if let Some(shape) = state.single_shape().cloned() {
@@ -29,7 +30,7 @@ pub fn show(ui: &Ui, state: &mut EditorState, panning: bool) {
 
 fn grips(ui: &Ui, state: &mut EditorState, shape: &Shape) {
     let colors = YuragiColors::of(ui.ctx());
-    let frame = state.camera.rect_to_screen(shape.frame);
+    let frame = state.camera.rect_to_screen(state.stage.frame(shape));
     for grip in Grip::EDGES.into_iter().chain(Grip::CORNERS) {
         let is_corner = grip.x != 0 && grip.y != 0;
         let across = if grip.x == 0 { frame.width() } else { YuragiCanvas::EDGE_HIT };
@@ -89,7 +90,7 @@ fn under_pointer<'a>(ui: &Ui, state: &'a EditorState) -> Option<&'a Shape> {
 
 fn dots(ui: &Ui, state: &mut EditorState, shape: &Shape) {
     let colors = YuragiColors::of(ui.ctx());
-    let frame = state.camera.rect_to_screen(shape.frame);
+    let frame = state.camera.rect_to_screen(state.stage.frame(shape));
     for side in Side::ALL {
         let place: Pos2 = side.middle(frame) + side.direction() * YuragiCanvas::DOT_DISTANCE;
         let area = Rect::from_center_size(place, Vec2::splat(YuragiCanvas::HANDLE_HIT));

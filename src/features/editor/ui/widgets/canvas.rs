@@ -19,7 +19,7 @@ impl Canvas {
     pub fn show(ui: &mut Ui, texts: &YuragiTexts, state: &mut EditorState) {
         let view = ui.available_rect_before_wrap();
         state.set_view(view);
-        state.stage.go_on(ui.ctx());
+        state.go_on(ui.ctx());
         // The keyboard goes from shape to shape, so the canvas itself is not a
         // stop for the Tab key.
         let sense = Sense::click_and_drag() - Sense::FOCUSABLE;

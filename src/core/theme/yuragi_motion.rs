@@ -22,8 +22,15 @@ impl YuragiMotion {
     pub const NORMAL: f32 = 0.8;
     pub const REST: f32 = 0.5;
 
+    /// When more objects than these change at once, they do not move one by one.
+    pub const CROWD: usize = 300;
+
     /// A copy that comes out of its original.
     pub const SPLIT: f32 = 0.60;
+
+    /// How soon the canvas gets where it was sent: most of the way is done in
+    /// this time.
+    pub const CAMERA: f32 = 0.07;
 
     /// How fast the drops of the start screen float: turns of a circle, in
     /// radians per second.
