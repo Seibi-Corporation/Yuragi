@@ -51,6 +51,7 @@ mod sound_reader;
 mod svg_reader;
 mod tone_mixer;
 mod traces;
+mod tricks;
 mod truth_table;
 
 pub use arrange::{Arrange, Graph, Toward};
@@ -86,4 +87,5 @@ pub use sound_reader::SoundReader;
 pub use svg_reader::SvgReader;
 pub use tone_mixer::{Tone, ToneMixer};
 pub use traces::{Trace, Traces};
+pub use tricks::{Cells, Particle, ParticleShape, cut, particles, piece};
 pub use truth_table::TruthTable;

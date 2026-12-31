@@ -13,6 +13,7 @@ use super::liquid_shape::LiquidShape;
 use super::photo_painter::{PhotoPainter, fan};
 use super::pin_painter::PinPainter;
 use super::shape_painter::ShapePainter;
+use super::trick_painter::TrickPainter;
 use crate::core::motion::SoftBody;
 use crate::core::theme::{YuragiCanvas, YuragiSwatchColors, YuragiTheme};
 
@@ -54,7 +55,7 @@ pub fn paint_leaving(painter: &Painter, shape: &Shape, camera: &Camera, pose: Po
 }
 
 /// A shape in a frame of the screen.
-fn paint_in(painter: &Painter, shape: &Shape, frame: Rect, zoom: f32, has_words: bool) {
+pub fn paint_in(painter: &Painter, shape: &Shape, frame: Rect, zoom: f32, has_words: bool) {
     let colors = shape.swatch.colors(YuragiTheme::current(painter.ctx()));
     let outline = YuragiCanvas::OUTLINE * zoom.max(0.5);
     PhotoPainter::paint(painter, shape, frame, zoom);
@@ -111,6 +112,11 @@ pub fn paint_pose(painter: &Painter, shape: &Shape, frame: Rect, zoom: f32, pose
     let size = frame.size() * pose.scale;
     let center = frame.center() + pose.offset * frame.size();
     let moved = Rect::from_center_size(center, size);
+    if let Some(trick) = pose.trick {
+        let zoom = zoom * pose.scale.min_elem();
+        TrickPainter { painter: &painter, shape, frame: moved, zoom }.paint(trick);
+        return;
+    }
     // The legs of a part do not turn: they would let go of their lines.
     if pose.turn.abs() < f32::EPSILON || shape.chip.is_some() {
         paint_in(&painter, shape, moved, zoom * pose.scale.min_elem(), true);

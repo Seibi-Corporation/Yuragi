@@ -197,6 +197,7 @@ impl Track {
             scale: Vec2::splat(part(FilmProperty::Size).max(0.0)),
             turn: value(FilmProperty::Turn).to_radians(),
             opacity: part(FilmProperty::Opacity).clamp(0.0, 1.0),
+            trick: None,
         }
     }
 }

@@ -1,7 +1,7 @@
 use crate::core::l10n::YuragiTexts;
 use serde::{Deserialize, Serialize};
 
-use super::OwnId;
+use super::{OwnId, TrickKind};
 use crate::core::motion::YuragiCurve;
 use crate::core::theme::YuragiMotion;
 
@@ -20,6 +20,20 @@ pub enum Recipe {
     Spin,
     Flip,
     Blink,
+    Bounce,
+    Swing,
+    Heartbeat,
+    Tada,
+    Rise,
+    Zoom,
+    Whirl,
+    Tumble,
+    Nod,
+    Wobble,
+    Float,
+    Stretch,
+    /// These ones are more than a pose. See `TrickKind`.
+    Trick(TrickKind),
     /// One that a person made. The diagram has its steps.
     Own(OwnId),
 }
@@ -38,13 +52,26 @@ impl Recipe {
             Self::Spin => texts.editor_spin,
             Self::Flip => texts.editor_flip,
             Self::Blink => texts.editor_blink,
+            Self::Bounce => texts.motion_bounce_move,
+            Self::Swing => texts.motion_swing_move,
+            Self::Heartbeat => texts.motion_heartbeat_move,
+            Self::Tada => texts.motion_tada_move,
+            Self::Rise => texts.motion_rise_move,
+            Self::Zoom => texts.motion_zoom_move,
+            Self::Whirl => texts.motion_whirl_move,
+            Self::Tumble => texts.motion_tumble_move,
+            Self::Nod => texts.motion_nod_move,
+            Self::Wobble => texts.motion_wobble_move,
+            Self::Float => texts.motion_float_move,
+            Self::Stretch => texts.motion_stretch_move,
+            Self::Trick(kind) => kind.name(texts),
             // Its name is the one that the person gave it.
             Self::Own(_) => texts.editor_curve_own,
         }
     }
 
-    /// The ones that come with the app.
-    pub const ALL: [Self; 10] = [
+    /// The ones that are only a pose, and so can be written in steps.
+    pub const POSES: [Self; 22] = [
         Self::Fade,
         Self::Pop,
         Self::Slide,
@@ -55,6 +82,70 @@ impl Recipe {
         Self::Spin,
         Self::Flip,
         Self::Blink,
+        Self::Bounce,
+        Self::Swing,
+        Self::Heartbeat,
+        Self::Tada,
+        Self::Rise,
+        Self::Zoom,
+        Self::Whirl,
+        Self::Tumble,
+        Self::Nod,
+        Self::Wobble,
+        Self::Float,
+        Self::Stretch,
+    ];
+
+    /// The ones that come with the app.
+    pub const ALL: [Self; 48] = [
+        Self::Fade,
+        Self::Pop,
+        Self::Slide,
+        Self::Drop,
+        Self::Jelly,
+        Self::Pulse,
+        Self::Shake,
+        Self::Spin,
+        Self::Flip,
+        Self::Blink,
+        Self::Bounce,
+        Self::Swing,
+        Self::Heartbeat,
+        Self::Tada,
+        Self::Rise,
+        Self::Zoom,
+        Self::Whirl,
+        Self::Tumble,
+        Self::Nod,
+        Self::Wobble,
+        Self::Float,
+        Self::Stretch,
+        Self::Trick(TrickKind::Draw),
+        Self::Trick(TrickKind::Write),
+        Self::Trick(TrickKind::Explode),
+        Self::Trick(TrickKind::Crumble),
+        Self::Trick(TrickKind::Melt),
+        Self::Trick(TrickKind::Ripple),
+        Self::Trick(TrickKind::Twist),
+        Self::Trick(TrickKind::Unroll),
+        Self::Trick(TrickKind::Fold),
+        Self::Trick(TrickKind::Blinds),
+        Self::Trick(TrickKind::Pixels),
+        Self::Trick(TrickKind::Evaporate),
+        Self::Trick(TrickKind::Wind),
+        Self::Trick(TrickKind::Glitch),
+        Self::Trick(TrickKind::Sparks),
+        Self::Trick(TrickKind::Confetti),
+        Self::Trick(TrickKind::Smoke),
+        Self::Trick(TrickKind::Dust),
+        Self::Trick(TrickKind::Splash),
+        Self::Trick(TrickKind::Stars),
+        Self::Trick(TrickKind::Bubbles),
+        Self::Trick(TrickKind::Ring),
+        Self::Trick(TrickKind::Glow),
+        Self::Trick(TrickKind::Underline),
+        Self::Trick(TrickKind::Circle),
+        Self::Trick(TrickKind::Rays),
     ];
 }
 

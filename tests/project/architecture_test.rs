@@ -42,7 +42,7 @@ fn features_keep_their_shape() {
             ["data" | "ui", "mod.rs"] => true,
             ["data", folder, _] => ["models", "repositories", "services"].contains(folder),
             // One animation, one kind of text and one way to put in order in each file.
-            ["data", "services", "recipes" | "reading" | "arrange", _] => true,
+            ["data", "services", "recipes" | "reading" | "arrange" | "tricks", _] => true,
             ["ui", folder, _] => ["screens", "state", "widgets"].contains(folder),
             _ => false,
         };

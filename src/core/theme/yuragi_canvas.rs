@@ -150,6 +150,24 @@ impl YuragiCanvas {
     /// next.
     pub const NODE: [f32; 2] = [96.0, 48.0];
     pub const GROUP_MARGIN: f32 = 24.0;
+    /// The pen that draws a figure, in widths of its line.
+    pub const PEN_TIP: f32 = 2.5;
+    /// A mark by hand: how thick, how far a ring opens and a light goes, how
+    /// long a ray is, and how much of a circle is drawn, a little open.
+    pub const MARK: f32 = 5.0;
+    pub const RING: f32 = 40.0;
+    pub const GLOW: f32 = 22.0;
+    pub const RAY: f32 = 9.0;
+    /// How much of the color of its line a loose piece takes, to be seen.
+    pub const LOOSE: f32 = 0.45;
+    pub const LOOP: f32 = 1.08;
+    pub const LOOP_OUT: f32 = 0.06;
+    /// A spark, how large it is with that thickness, how long a paper is for
+    /// its width, and how thin a star gets.
+    pub const SPARK: f32 = 2.0;
+    pub const SPARK_SIZE: f32 = 10.0;
+    pub const PAPER: f32 = 0.6;
+    pub const STAR_WAIST: f32 = 0.3;
     /// How much is seen of a drawing whose text is half written.
     pub const STALE: f32 = 0.45;
     pub const PERSON: [f32; 2] = [128.0, 48.0];

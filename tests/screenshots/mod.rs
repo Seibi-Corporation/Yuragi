@@ -12,4 +12,5 @@ mod studio_film_test;
 mod studio_screens_test;
 mod text_film_test;
 mod text_focus_ring_test;
+mod tricks_film_test;
 mod workshop_film_test;

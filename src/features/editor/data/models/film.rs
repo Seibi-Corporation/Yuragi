@@ -31,6 +31,9 @@ impl Clip {
             return Pose::STILL;
         }
         let along = ((time - self.start) / self.animation.seconds).min(1.0);
+        if self.goes_out && self.animation.own().is_none() {
+            return Pose::leaving(&self.animation, along);
+        }
         let along = if self.goes_out { 1.0 - along } else { along };
         match self.animation.own() {
             Some(id) => {

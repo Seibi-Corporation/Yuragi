@@ -6,6 +6,7 @@ fn every_recipe_moves_and_ends_as_it_was() {
     for recipe in Recipe::ALL {
         let animation = Animation { curve: YuragiCurve::LINEAR, ..Animation::new(recipe, 1.0) };
         assert_eq!(Pose::of(&animation, 1.0), Pose::STILL, "{recipe:?}");
+        assert!(animation.is_right(), "{recipe:?}");
         let near = Pose::of(&animation, 0.999);
         let far = (near.offset.length() + (near.scale - Pose::STILL.scale).length()).abs();
         assert!(far < 0.05 && near.opacity > 0.95, "{recipe:?} jumps at the end: {near:?}");

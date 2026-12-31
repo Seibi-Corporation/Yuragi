@@ -40,6 +40,7 @@ mod shapes;
 mod side;
 mod signal;
 mod sound;
+mod trick;
 mod widget;
 mod work_draft;
 
@@ -73,5 +74,6 @@ pub use shapes::Shapes;
 pub use side::Side;
 pub use signal::{Reading, Signal};
 pub use sound::{Sound, Wave};
+pub use trick::{Trick, TrickKind, TrickWay};
 pub use widget::Widget;
 pub use work_draft::WorkDraft;

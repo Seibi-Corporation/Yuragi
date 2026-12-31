@@ -90,6 +90,13 @@ impl YuragiMotion {
     pub const FLASH: f32 = 0.1;
     /// Back to rest, when an animation ends in another pose.
     pub const BACK: f32 = 0.4;
+    /// When the line of a figure that draws itself is done, and when its color
+    /// begins.
+    pub const DRAWN: [f32; 2] = [0.7, 0.55];
+    /// When a mark by hand is done, and when it begins to go away.
+    pub const MARKED: [f32; 2] = [0.4, 0.82];
+    /// How late the second ring comes.
+    pub const SECOND_RING: f32 = 0.25;
     /// The smallest step of time in a line of points.
     pub const POINT_STEP: f32 = 0.01;
 

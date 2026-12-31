@@ -38,7 +38,7 @@ fn every_language_is_read_and_capitals_and_accents_do_not_matter() {
 #[test]
 fn what_is_written_reads_the_same() {
     for language in AppLanguage::ALL {
-        for recipe in Recipe::ALL {
+        for recipe in Recipe::POSES {
             let copy = copy_of(recipe);
             let text = MotionText::write(&copy, language.texts());
             let (steps, again) = (copy.steps, MotionText::read(&text).unwrap().steps);
@@ -91,7 +91,7 @@ fn between_two_steps_it_goes_little_by_little() {
 
 #[test]
 fn the_copy_of_a_recipe_looks_like_it() {
-    for recipe in Recipe::ALL {
+    for recipe in Recipe::POSES {
         let own = copy_of(recipe);
         assert!(own.is_right(), "{recipe:?}");
         assert!(!own.flashes(0.8), "{recipe:?}");

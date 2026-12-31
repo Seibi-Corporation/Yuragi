@@ -10,18 +10,18 @@ pub use data::models::{
     GestureKind, GestureMove, Gestures, Knot, Library, LineStyle, LineWay, Looks, ObjectId,
     OwnAnimation, OwnId, Paint, Pattern, Picture, Pin, PinId, Pose, Reading, Recipe, Rule,
     SavedCurve, Script, Shape, ShapeKind, ShiftWay, Side, Signal, Slot, Sound, SoundClip, StateTag,
-    Step, Tip, Track, Wave, WaveForm, Widget, WorkDraft,
+    Step, Tip, Track, Trick, TrickKind, TrickWay, Wave, WaveForm, Widget, WorkDraft,
 };
 pub use data::repositories::{
     DiagramRepository, FileDiagramRepository, FileWidgetRepository, WidgetRepository,
 };
 pub use data::services::{
-    Arrange, Assembler, Brought, CellsText, ChipSymbol, Circuit, CodeProblem, CodeProblemKind,
-    Combining, ConnectorRoute, Cue, Devices, DiagramFile, DigitShape, DrawingMaker, DrawingMesh,
-    FilmText, Fork, Graph, Guide, Lanes, LinePath, Logic, MotionProblem, MotionProblemKind,
-    MotionText, Outline, PictureReader, PictureSource, Player, Sections, Snapping, SoundMixer,
-    SoundReader, SvgReader, TextKind, TextProblem, TextProblemKind, Tone, ToneMixer, Toward, Trace,
-    Traces, TruthTable, copy_of,
+    Arrange, Assembler, Brought, Cells, CellsText, ChipSymbol, Circuit, CodeProblem,
+    CodeProblemKind, Combining, ConnectorRoute, Cue, Devices, DiagramFile, DigitShape,
+    DrawingMaker, DrawingMesh, FilmText, Fork, Graph, Guide, Lanes, LinePath, Logic, MotionProblem,
+    MotionProblemKind, MotionText, Outline, PictureReader, PictureSource, Player, Sections,
+    Snapping, SoundMixer, SoundReader, SvgReader, TextKind, TextProblem, TextProblemKind, Tone,
+    ToneMixer, Toward, Trace, Traces, TruthTable, copy_of, cut, particles, piece,
 };
 pub use ui::screens::{EditorAction, EditorScreen};
 pub use ui::state::{

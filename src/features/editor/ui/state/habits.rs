@@ -55,6 +55,9 @@ impl Leave {
 
     #[must_use]
     pub fn pose(&self, done: f32) -> Pose {
+        if let Act::Animate(animation, None) = &self.0 {
+            return Pose::leaving(animation, done);
+        }
         self.0.pose(1.0 - done)
     }
 }

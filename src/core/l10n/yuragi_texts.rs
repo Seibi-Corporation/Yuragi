@@ -1195,6 +1195,82 @@ pub struct YuragiTexts {
     motion_loose_template: &'static str,
     /// A word of the language of the timeline, in lower case
     pub motion_turn_word: &'static str,
+    /// Name of a movement. In the code of the timeline it is written the same.
+    pub motion_bounce_move: &'static str,
+    /// Name of a movement. In the code of the timeline it is written the same.
+    pub motion_swing_move: &'static str,
+    /// Name of a movement. In the code of the timeline it is written the same.
+    pub motion_heartbeat_move: &'static str,
+    /// Name of a movement. In the code of the timeline it is written the same.
+    pub motion_tada_move: &'static str,
+    /// Name of a movement. In the code of the timeline it is written the same.
+    pub motion_rise_move: &'static str,
+    /// Name of a movement. In the code of the timeline it is written the same.
+    pub motion_zoom_move: &'static str,
+    /// Name of a movement. In the code of the timeline it is written the same.
+    pub motion_whirl_move: &'static str,
+    /// Name of a movement. In the code of the timeline it is written the same.
+    pub motion_tumble_move: &'static str,
+    /// Name of a movement. In the code of the timeline it is written the same.
+    pub motion_nod_move: &'static str,
+    /// Name of a movement. In the code of the timeline it is written the same.
+    pub motion_wobble_move: &'static str,
+    /// Name of a movement. In the code of the timeline it is written the same.
+    pub motion_float_move: &'static str,
+    /// Name of a movement. In the code of the timeline it is written the same.
+    pub motion_stretch_move: &'static str,
+    /// Name of a movement. In the code of the timeline it is written the same.
+    pub motion_draw_move: &'static str,
+    /// Name of a movement. In the code of the timeline it is written the same.
+    pub motion_write_move: &'static str,
+    /// Name of a movement. In the code of the timeline it is written the same.
+    pub motion_explode_move: &'static str,
+    /// Name of a movement. In the code of the timeline it is written the same.
+    pub motion_crumble_move: &'static str,
+    /// Name of a movement. In the code of the timeline it is written the same.
+    pub motion_melt_move: &'static str,
+    /// Name of a movement. In the code of the timeline it is written the same.
+    pub motion_ripple_move: &'static str,
+    /// Name of a movement. In the code of the timeline it is written the same.
+    pub motion_twist_move: &'static str,
+    /// Name of a movement. In the code of the timeline it is written the same.
+    pub motion_unroll_move: &'static str,
+    /// Name of a movement. In the code of the timeline it is written the same.
+    pub motion_fold_move: &'static str,
+    /// Name of a movement. In the code of the timeline it is written the same.
+    pub motion_blinds_move: &'static str,
+    /// Name of a movement. In the code of the timeline it is written the same.
+    pub motion_pixels_move: &'static str,
+    /// Name of a movement. In the code of the timeline it is written the same.
+    pub motion_evaporate_move: &'static str,
+    /// Name of a movement. In the code of the timeline it is written the same.
+    pub motion_wind_move: &'static str,
+    /// Name of a movement. In the code of the timeline it is written the same.
+    pub motion_glitch_move: &'static str,
+    /// Name of a movement. In the code of the timeline it is written the same.
+    pub motion_sparks_move: &'static str,
+    /// Name of a movement. In the code of the timeline it is written the same.
+    pub motion_confetti_move: &'static str,
+    /// Name of a movement. In the code of the timeline it is written the same.
+    pub motion_smoke_move: &'static str,
+    /// Name of a movement. In the code of the timeline it is written the same.
+    pub motion_dust_move: &'static str,
+    /// Name of a movement. In the code of the timeline it is written the same.
+    pub motion_splash_move: &'static str,
+    /// Name of a movement. In the code of the timeline it is written the same.
+    pub motion_stars_move: &'static str,
+    /// Name of a movement. In the code of the timeline it is written the same.
+    pub motion_bubbles_move: &'static str,
+    /// Name of a movement. In the code of the timeline it is written the same.
+    pub motion_ring_move: &'static str,
+    /// Name of a movement. In the code of the timeline it is written the same.
+    pub motion_glow_move: &'static str,
+    /// Name of a movement. In the code of the timeline it is written the same.
+    pub motion_underline_move: &'static str,
+    /// Name of a movement. In the code of the timeline it is written the same.
+    pub motion_circle_move: &'static str,
+    /// Name of a movement. In the code of the timeline it is written the same.
+    pub motion_rays_move: &'static str,
     /// Title of the window that draws what a text says, and its button.
     pub reading_title: &'static str,
     /// Under the title of the window.
@@ -2081,6 +2157,44 @@ impl YuragiTexts {
         motion_no_object_template: "Line {line}: there is no figure or sound with the name {word}.",
         motion_loose_template: "Line {line}: write first the name of a figure between quotes, in a line above.",
         motion_turn_word: "turn",
+        motion_bounce_move: "bounce",
+        motion_swing_move: "swing",
+        motion_heartbeat_move: "heartbeat",
+        motion_tada_move: "celebrate",
+        motion_rise_move: "rise",
+        motion_zoom_move: "approach",
+        motion_whirl_move: "whirl",
+        motion_tumble_move: "tumble",
+        motion_nod_move: "nod",
+        motion_wobble_move: "wobble",
+        motion_float_move: "float",
+        motion_stretch_move: "stretch",
+        motion_draw_move: "draw itself",
+        motion_write_move: "be written",
+        motion_explode_move: "explode",
+        motion_crumble_move: "crumble",
+        motion_melt_move: "melt",
+        motion_ripple_move: "ripple",
+        motion_twist_move: "twist",
+        motion_unroll_move: "unroll",
+        motion_fold_move: "unfold",
+        motion_blinds_move: "blinds",
+        motion_pixels_move: "pixels",
+        motion_evaporate_move: "evaporate",
+        motion_wind_move: "wind",
+        motion_glitch_move: "interference",
+        motion_sparks_move: "sparks",
+        motion_confetti_move: "confetti",
+        motion_smoke_move: "smoke",
+        motion_dust_move: "dust",
+        motion_splash_move: "splash",
+        motion_stars_move: "stars",
+        motion_bubbles_move: "bubbles",
+        motion_ring_move: "ring",
+        motion_glow_move: "glow",
+        motion_underline_move: "underline",
+        motion_circle_move: "circle it",
+        motion_rays_move: "rays",
         reading_title: "Diagram from text",
         reading_hint: "Write or paste Mermaid, PlantUML, SQL, a table or a list. It is drawn as you write.",
         reading_text: "Text",
@@ -2823,6 +2937,44 @@ impl YuragiTexts {
         motion_no_object_template: "Línea {line}: no hay una figura ni un sonido con el nombre {word}.",
         motion_loose_template: "Línea {line}: escribe primero el nombre de una figura entre comillas, en una línea de arriba.",
         motion_turn_word: "giro",
+        motion_bounce_move: "saltar",
+        motion_swing_move: "mecer",
+        motion_heartbeat_move: "palpitar",
+        motion_tada_move: "festejar",
+        motion_rise_move: "subir",
+        motion_zoom_move: "acercar",
+        motion_whirl_move: "remolino",
+        motion_tumble_move: "rodar",
+        motion_nod_move: "asentir",
+        motion_wobble_move: "tambalear",
+        motion_float_move: "flotar",
+        motion_stretch_move: "estirar",
+        motion_draw_move: "dibujarse",
+        motion_write_move: "escribirse",
+        motion_explode_move: "explotar",
+        motion_crumble_move: "desmoronarse",
+        motion_melt_move: "derretirse",
+        motion_ripple_move: "ondular",
+        motion_twist_move: "torcerse",
+        motion_unroll_move: "desenrollar",
+        motion_fold_move: "desdoblar",
+        motion_blinds_move: "persiana",
+        motion_pixels_move: "pixeles",
+        motion_evaporate_move: "evaporarse",
+        motion_wind_move: "viento",
+        motion_glitch_move: "interferencia",
+        motion_sparks_move: "chispas",
+        motion_confetti_move: "confeti",
+        motion_smoke_move: "humo",
+        motion_dust_move: "polvo",
+        motion_splash_move: "salpicar",
+        motion_stars_move: "estrellas",
+        motion_bubbles_move: "burbujas",
+        motion_ring_move: "anillo",
+        motion_glow_move: "brillar",
+        motion_underline_move: "subrayar",
+        motion_circle_move: "encerrar",
+        motion_rays_move: "rayos",
         reading_title: "Diagrama desde texto",
         reading_hint: "Escribe o pega Mermaid, PlantUML, SQL, una tabla o una lista. Se dibuja mientras escribes.",
         reading_text: "Texto",

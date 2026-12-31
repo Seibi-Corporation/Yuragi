@@ -727,5 +727,157 @@
   "motionTurnWord": "turn",
   "@motionTurnWord": {
     "description": "A word of the language of the timeline, in lower case"
+  },
+  "motionBounceMove": "bounce",
+  "@motionBounceMove": {
+    "description": "Name of a movement. In the code of the timeline it is written the same."
+  },
+  "motionSwingMove": "swing",
+  "@motionSwingMove": {
+    "description": "Name of a movement. In the code of the timeline it is written the same."
+  },
+  "motionHeartbeatMove": "heartbeat",
+  "@motionHeartbeatMove": {
+    "description": "Name of a movement. In the code of the timeline it is written the same."
+  },
+  "motionTadaMove": "celebrate",
+  "@motionTadaMove": {
+    "description": "Name of a movement. In the code of the timeline it is written the same."
+  },
+  "motionRiseMove": "rise",
+  "@motionRiseMove": {
+    "description": "Name of a movement. In the code of the timeline it is written the same."
+  },
+  "motionZoomMove": "approach",
+  "@motionZoomMove": {
+    "description": "Name of a movement. In the code of the timeline it is written the same."
+  },
+  "motionWhirlMove": "whirl",
+  "@motionWhirlMove": {
+    "description": "Name of a movement. In the code of the timeline it is written the same."
+  },
+  "motionTumbleMove": "tumble",
+  "@motionTumbleMove": {
+    "description": "Name of a movement. In the code of the timeline it is written the same."
+  },
+  "motionNodMove": "nod",
+  "@motionNodMove": {
+    "description": "Name of a movement. In the code of the timeline it is written the same."
+  },
+  "motionWobbleMove": "wobble",
+  "@motionWobbleMove": {
+    "description": "Name of a movement. In the code of the timeline it is written the same."
+  },
+  "motionFloatMove": "float",
+  "@motionFloatMove": {
+    "description": "Name of a movement. In the code of the timeline it is written the same."
+  },
+  "motionStretchMove": "stretch",
+  "@motionStretchMove": {
+    "description": "Name of a movement. In the code of the timeline it is written the same."
+  },
+  "motionDrawMove": "draw itself",
+  "@motionDrawMove": {
+    "description": "Name of a movement. In the code of the timeline it is written the same."
+  },
+  "motionWriteMove": "be written",
+  "@motionWriteMove": {
+    "description": "Name of a movement. In the code of the timeline it is written the same."
+  },
+  "motionExplodeMove": "explode",
+  "@motionExplodeMove": {
+    "description": "Name of a movement. In the code of the timeline it is written the same."
+  },
+  "motionCrumbleMove": "crumble",
+  "@motionCrumbleMove": {
+    "description": "Name of a movement. In the code of the timeline it is written the same."
+  },
+  "motionMeltMove": "melt",
+  "@motionMeltMove": {
+    "description": "Name of a movement. In the code of the timeline it is written the same."
+  },
+  "motionRippleMove": "ripple",
+  "@motionRippleMove": {
+    "description": "Name of a movement. In the code of the timeline it is written the same."
+  },
+  "motionTwistMove": "twist",
+  "@motionTwistMove": {
+    "description": "Name of a movement. In the code of the timeline it is written the same."
+  },
+  "motionUnrollMove": "unroll",
+  "@motionUnrollMove": {
+    "description": "Name of a movement. In the code of the timeline it is written the same."
+  },
+  "motionFoldMove": "unfold",
+  "@motionFoldMove": {
+    "description": "Name of a movement. In the code of the timeline it is written the same."
+  },
+  "motionBlindsMove": "blinds",
+  "@motionBlindsMove": {
+    "description": "Name of a movement. In the code of the timeline it is written the same."
+  },
+  "motionPixelsMove": "pixels",
+  "@motionPixelsMove": {
+    "description": "Name of a movement. In the code of the timeline it is written the same."
+  },
+  "motionEvaporateMove": "evaporate",
+  "@motionEvaporateMove": {
+    "description": "Name of a movement. In the code of the timeline it is written the same."
+  },
+  "motionWindMove": "wind",
+  "@motionWindMove": {
+    "description": "Name of a movement. In the code of the timeline it is written the same."
+  },
+  "motionGlitchMove": "interference",
+  "@motionGlitchMove": {
+    "description": "Name of a movement. In the code of the timeline it is written the same."
+  },
+  "motionSparksMove": "sparks",
+  "@motionSparksMove": {
+    "description": "Name of a movement. In the code of the timeline it is written the same."
+  },
+  "motionConfettiMove": "confetti",
+  "@motionConfettiMove": {
+    "description": "Name of a movement. In the code of the timeline it is written the same."
+  },
+  "motionSmokeMove": "smoke",
+  "@motionSmokeMove": {
+    "description": "Name of a movement. In the code of the timeline it is written the same."
+  },
+  "motionDustMove": "dust",
+  "@motionDustMove": {
+    "description": "Name of a movement. In the code of the timeline it is written the same."
+  },
+  "motionSplashMove": "splash",
+  "@motionSplashMove": {
+    "description": "Name of a movement. In the code of the timeline it is written the same."
+  },
+  "motionStarsMove": "stars",
+  "@motionStarsMove": {
+    "description": "Name of a movement. In the code of the timeline it is written the same."
+  },
+  "motionBubblesMove": "bubbles",
+  "@motionBubblesMove": {
+    "description": "Name of a movement. In the code of the timeline it is written the same."
+  },
+  "motionRingMove": "ring",
+  "@motionRingMove": {
+    "description": "Name of a movement. In the code of the timeline it is written the same."
+  },
+  "motionGlowMove": "glow",
+  "@motionGlowMove": {
+    "description": "Name of a movement. In the code of the timeline it is written the same."
+  },
+  "motionUnderlineMove": "underline",
+  "@motionUnderlineMove": {
+    "description": "Name of a movement. In the code of the timeline it is written the same."
+  },
+  "motionCircleMove": "circle it",
+  "@motionCircleMove": {
+    "description": "Name of a movement. In the code of the timeline it is written the same."
+  },
+  "motionRaysMove": "rays",
+  "@motionRaysMove": {
+    "description": "Name of a movement. In the code of the timeline it is written the same."
   }
 }

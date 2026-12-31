@@ -170,7 +170,7 @@ fn start(ui: &mut Ui, texts: &YuragiTexts, editing: &mut AnimationEditing, kept:
         });
         half_wide(ui, &mut |ui| {
             let mut choices = vec![YuragiChoice { value: None, label: texts.motion_nothing }];
-            choices.extend(Recipe::ALL.map(|recipe| YuragiChoice {
+            choices.extend(Recipe::POSES.map(|recipe| YuragiChoice {
                 value: Some(recipe),
                 label: recipe_name(recipe, texts),
             }));
