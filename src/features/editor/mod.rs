@@ -5,18 +5,19 @@ mod ui;
 
 pub use data::models::{
     Animation, Background, Block, BlockKind, Check, Chip, ChipKind, Condition, Connector, Contour,
-    Diagram, Drawing, Effect, End, Event, Expression, Flow, Formula, FormulaTarget, GestureKind,
-    GestureMove, Gestures, Knot, Library, Looks, ObjectId, OwnAnimation, OwnId, Paint, Pattern,
-    Picture, Pin, PinId, Pose, Reading, Recipe, Rule, SavedCurve, Script, Shape, ShapeKind,
-    ShiftWay, Side, Signal, Slot, StateTag, Step, WaveForm, Widget, WorkDraft,
+    DevicePlaces, Diagram, Drawing, Effect, End, Event, Expression, Flow, Formula, FormulaTarget,
+    GestureKind, GestureMove, Gestures, Knot, Library, Looks, ObjectId, OwnAnimation, OwnId, Paint,
+    Pattern, Picture, Pin, PinId, Pose, Reading, Recipe, Rule, SavedCurve, Script, Shape,
+    ShapeKind, ShiftWay, Side, Signal, Slot, StateTag, Step, WaveForm, Widget, WorkDraft,
 };
 pub use data::repositories::{
     DiagramRepository, FileDiagramRepository, FileWidgetRepository, WidgetRepository,
 };
 pub use data::services::{
-    Brought, CellsText, ChipSymbol, Circuit, Combining, ConnectorRoute, Cue, DiagramFile,
-    DrawingMaker, DrawingMesh, Fork, Guide, Logic, MotionProblem, MotionProblemKind, MotionText,
-    Outline, PictureReader, PictureSource, Player, Snapping, SvgReader, copy_of,
+    Assembler, Brought, CellsText, ChipSymbol, Circuit, CodeProblem, CodeProblemKind, Combining,
+    ConnectorRoute, Cue, Devices, DiagramFile, DigitShape, DrawingMaker, DrawingMesh, Fork, Guide,
+    Logic, MotionProblem, MotionProblemKind, MotionText, Outline, PictureReader, PictureSource,
+    Player, Snapping, SvgReader, copy_of,
 };
 pub use ui::screens::{EditorAction, EditorScreen};
 pub use ui::state::{

@@ -136,6 +136,8 @@ pub struct Shape {
     pub pins: Vec<Pin>,
     /// What a memory has written from the start.
     pub cells: Vec<u64>,
+    /// The program of a processor.
+    pub code: String,
     /// What it is when it works with signals.
     pub chip: Option<Chip>,
 }
@@ -160,12 +162,18 @@ impl Shape {
             is_asked: false,
             pins: Vec::new(),
             cells: Vec::new(),
+            code: String::new(),
             chip: None,
         }
     }
 
     /// The largest level.
     pub const FULL: f32 = YuragiCanvas::LEVEL_FULL;
+
+    /// Only a tunnel has its name inside.
+    const fn has_chip_below(&self) -> bool {
+        matches!(self.chip, Some(chip) if !matches!(chip.kind, super::ChipKind::Tunnel))
+    }
 
     /// The words go under it, because its drawing says something by itself.
     #[must_use]
@@ -174,7 +182,7 @@ impl Shape {
             self.kind,
             ShapeKind::Switch | ShapeKind::Slider | ShapeKind::Lamp | ShapeKind::Meter
         );
-        speaks || self.picture.is_some() || self.chip.is_some()
+        speaks || self.picture.is_some() || self.has_chip_below()
     }
 
     /// Takes the figure of another one, with what fills it.
@@ -186,6 +194,7 @@ impl Shape {
         self.chip = other.chip;
         self.pins.clone_from(&other.pins);
         self.cells.clone_from(&other.cells);
+        self.code.clone_from(&other.code);
     }
 
     #[must_use]

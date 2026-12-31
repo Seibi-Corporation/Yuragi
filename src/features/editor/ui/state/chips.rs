@@ -3,7 +3,7 @@
 
 use egui::{Pos2, Rect, vec2};
 
-use super::super::super::data::models::{Chip, End, Flow, ObjectId, ShapeKind};
+use super::super::super::data::models::{Chip, ChipKind, End, Flow, ObjectId, ShapeKind};
 use super::super::super::data::services::Snapping;
 use super::{Change, EditorState};
 use crate::core::theme::{YuragiCanvas, YuragiSwatch};
@@ -16,7 +16,11 @@ pub enum PanelGroup {
     Logic,
     Sums,
     Memory,
+    Devices,
 }
+
+/// It counts, so something is seen from the start.
+const FIRST_PROGRAM: &str = include_str!("count.asm");
 
 impl EditorState {
     pub fn add_chip(&mut self, chip: Chip, center: Pos2) -> ObjectId {
@@ -26,6 +30,11 @@ impl EditorState {
         let id = self.change(None, |diagram| {
             let id = diagram.add(ShapeKind::Chip, frame, YuragiSwatch::default());
             diagram.set_chip(id, chip);
+            if chip.kind == ChipKind::Cpu
+                && let Some(shape) = diagram.shape_mut(id)
+            {
+                FIRST_PROGRAM.clone_into(&mut shape.code);
+            }
             id
         });
         self.select([id]);
@@ -51,6 +60,15 @@ impl EditorState {
         self.change(Some(Change::Chip(id)), |diagram| {
             if let Some(shape) = diagram.shape_mut(id) {
                 shape.cells = cells;
+            }
+        });
+    }
+
+    /// The program of a processor.
+    pub fn set_code(&mut self, id: ObjectId, code: String) {
+        self.change(Some(Change::Chip(id)), |diagram| {
+            if let Some(shape) = diagram.shape_mut(id) {
+                shape.code = code;
             }
         });
     }

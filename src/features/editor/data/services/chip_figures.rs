@@ -161,8 +161,9 @@ pub(super) fn resistor(goes_up: bool) -> Vec<Contour> {
 }
 
 /// A label that points to its line.
-pub(super) fn flag() -> Contour {
-    closed(&[(0.0, 0.5), (0.18, 0.1), (1.0, 0.1), (1.0, 0.9), (0.18, 0.9)])
+pub(super) fn flag(is_reversed: bool) -> Contour {
+    let place = |(x, y): (f32, f32)| (if is_reversed { 1.0 - x } else { x }, y);
+    closed(&[(0.0, 0.5), (0.18, 0.0), (1.0, 0.0), (1.0, 1.0), (0.18, 1.0)].map(place))
 }
 
 /// The long side where there are more lines.
@@ -193,8 +194,8 @@ pub(super) fn bar(is_left: bool) -> Contour {
 /// One triangle that goes and another one that comes.
 pub(super) fn both_ways() -> Vec<Contour> {
     vec![
-        closed(&[(0.32, 0.12), (0.68, 0.28), (0.32, 0.44)]),
-        closed(&[(0.68, 0.56), (0.32, 0.72), (0.68, 0.88)]),
+        closed(&[(0.34, 0.1), (0.66, 0.24), (0.34, 0.38)]),
+        closed(&[(0.66, 0.44), (0.34, 0.58), (0.66, 0.72)]),
     ]
 }
 
@@ -227,6 +228,22 @@ pub(super) const fn sign(kind: ChipKind) -> &'static str {
         ChipKind::Rom => "rom",
         ChipKind::Fifo => "fifo",
         ChipKind::Stack => "stack",
+        ChipKind::Cpu => "cpu",
         _ => "1",
     }
 }
+
+/// The seven strokes of a digit, from the top and as a clock goes, and the one
+/// of the middle.
+pub(super) const STROKES: [[Pos2; 2]; 7] = [
+    [pos2(0.22, 0.1), pos2(0.78, 0.1)],
+    [pos2(0.82, 0.14), pos2(0.82, 0.46)],
+    [pos2(0.82, 0.54), pos2(0.82, 0.86)],
+    [pos2(0.22, 0.9), pos2(0.78, 0.9)],
+    [pos2(0.18, 0.54), pos2(0.18, 0.86)],
+    [pos2(0.18, 0.14), pos2(0.18, 0.46)],
+    [pos2(0.22, 0.5), pos2(0.78, 0.5)],
+];
+/// How thick they are, from the width of the digit.
+pub(super) const STROKE: f32 = 0.12;
+pub(super) const DOT: Pos2 = pos2(0.96, 0.92);

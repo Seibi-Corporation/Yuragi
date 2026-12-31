@@ -72,6 +72,29 @@ impl YuragiCanvas {
     pub const CHIP_CARD: [f32; 2] = [136.0, 72.0];
     pub const CHIP_HEADER: f32 = 24.0;
     pub const CHIP_CARD_GAP: f32 = 24.0;
+    pub const CHIP_TUNNEL: [f32; 2] = [88.0, 32.0];
+    pub const CHIP_TRANSCEIVER: [f32; 2] = [128.0, 96.0];
+    pub const CHIP_CPU: [f32; 2] = [216.0, 136.0];
+    /// The lights, the letters and the keys of the devices.
+    pub const DIGIT: [f32; 2] = [32.0, 56.0];
+    pub const DIGIT_LARGE: [f32; 2] = [56.0, 88.0];
+    pub const BAR_LIGHT: [f32; 2] = [16.0, 40.0];
+    pub const MATRIX_LIGHT: [f32; 2] = [16.0, 16.0];
+    pub const LETTER: [f32; 2] = [12.0, 24.0];
+    pub const DIP_KEY: [f32; 2] = [24.0, 48.0];
+    pub const KEY: [f32; 2] = [32.0, 32.0];
+    pub const KEYBOARD: [f32; 2] = [112.0, 48.0];
+    pub const RGB_LIGHT: [f32; 2] = [64.0, 64.0];
+    /// At each side of a digit, from its width.
+    pub const DIGIT_GAP: f32 = 0.12;
+    /// Between two lights or two keys.
+    pub const LIGHT_GAP: f32 = 2.0;
+    /// The keys that a keyboard is drawn with, and what fits of what waits.
+    pub const KEYBOARD_KEYS: [u8; 2] = [9, 3];
+    pub const WAITING_LETTERS: usize = 10;
+    /// Around a screen, and the room for the names beside it.
+    pub const DEVICE_EDGE: f32 = 8.0;
+    pub const DEVICE_NAMES: f32 = 32.0;
     pub const CHIP_ALU: [f32; 2] = [128.0, 128.0];
     pub const CHIP_SPLIT: [f32; 2] = [72.0, 24.0];
     pub const CHIP_CHOOSER: [f32; 2] = [80.0, 64.0];

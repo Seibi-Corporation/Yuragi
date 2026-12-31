@@ -1,13 +1,17 @@
 //! Gates that work: `cargo test --test yuragi_tests film_of_logic -- --ignored`.
 
 use egui::{Pos2, pos2};
+use yuragi::core::theme::YuragiCanvas;
 use yuragi::features::editor::{
-    Chip, ChipKind, Diagram, EditorState, End, Flow, ObjectId, PanelGroup, ShapeKind,
+    Chip, ChipKind, DevicePlaces, Diagram, EditorState, End, Flow, ObjectId, PanelGroup, PinId,
+    ShapeKind,
 };
 use yuragi::features::settings::Appearance;
 
 use super::movement_film_test::Film;
-use crate::helpers::sample_logic::{draw_adder, draw_gates, draw_lights, draw_parts, gate, wire};
+use crate::helpers::sample_logic::{
+    draw_adder, draw_computer, draw_gates, draw_lights, draw_parts, gate, wire,
+};
 
 fn place(film: &Film, id: ObjectId) -> Pos2 {
     let editor = film.harness.state().editor();
@@ -40,6 +44,69 @@ fn fresh(film: &mut Film) -> &mut EditorState {
     editor.replace(Diagram::default());
     editor.panel = PanelGroup::Logic;
     editor
+}
+
+#[test]
+#[ignore = "it only makes the pictures of a video"]
+fn film_of_computer() {
+    let mut film = Film::new("computer", Appearance::Light);
+    let editor = fresh(&mut film);
+    editor.panel = PanelGroup::Devices;
+    // Every key moves something else.
+    let [dip, bar, digits] = [
+        (ChipKind::Dip, 120.0, 60.0),
+        (ChipKind::LedBar, 420.0, 60.0),
+        (ChipKind::Digits, 420.0, 160.0),
+    ]
+    .map(|(kind, x, y)| gate(editor, kind, x, y));
+    let pad = gate(editor, ChipKind::Keypad, 110.0, 280.0);
+    let number = gate(editor, ChipKind::Segments, 420.0, 260.0);
+    wire(editor, dip, bar, 1);
+    for target in [digits, number] {
+        let from = End { shape: dip, pin: Some(PinId::OUT) };
+        editor.start_connector(from, pos2(0.0, 0.0));
+        let shape = editor.diagram().shape(target).unwrap();
+        let place = shape.pin(Some(1)).unwrap().place(shape.frame);
+        editor.finish_gesture(place, Some(target));
+    }
+    let other = gate(editor, ChipKind::Digits, 420.0, 380.0);
+    wire(editor, pad, other, 1);
+    editor.select([]);
+    editor.fit_all();
+    film.wait(40);
+    film.harness.key_press(egui::Key::F5);
+    film.wait(16);
+    for index in [7, 5, 0, 2] {
+        press_key(&mut film, dip, index);
+    }
+    for index in [7, 10] {
+        press_key(&mut film, pad, index);
+    }
+
+    let editor = fresh(&mut film);
+    editor.panel = PanelGroup::Devices;
+    let [_, cpu, ..] = draw_computer(editor);
+    editor.select([cpu]);
+    editor.fit_all();
+    film.wait(60);
+    film.harness.state_mut().editor_mut().select([]);
+    film.harness.key_press(egui::Key::F5);
+    film.wait(150);
+}
+
+fn press_key(film: &mut Film, id: ObjectId, index: usize) {
+    let editor = film.harness.state().editor();
+    let shape = editor.diagram().shape(id).unwrap();
+    let chip = shape.chip.unwrap();
+    let mut body = shape.frame;
+    body.max.x -= YuragiCanvas::CHIP_LEG;
+    let key = DevicePlaces::place(&chip, DevicePlaces::screen(&chip, body), index);
+    let place = editor.camera.to_screen(key.center());
+    film.go(place, 14);
+    film.button(true);
+    film.wait(8);
+    film.button(false);
+    film.wait(12);
 }
 
 #[test]

@@ -1,4 +1,5 @@
-use super::super::models::{Chip, ChipKind, PinId, Signal};
+use super::super::models::{Chip, ChipKind, PinId, Shape, Signal};
+use super::processor::Processor;
 use super::reads::Reads;
 
 /// What a part keeps from one moment to the next.
@@ -10,25 +11,41 @@ pub struct Keep {
     /// `None` when what came in was not known.
     pub value: Option<u64>,
     pub cells: Vec<u64>,
+    pub processor: Option<Box<Processor>>,
 }
 
 impl Keep {
     #[must_use]
-    pub fn new(chip: &Chip, cells: &[u64]) -> Self {
+    pub fn new(chip: &Chip, shape: &Shape) -> Self {
         let count = match chip.kind {
-            ChipKind::Bank | ChipKind::Ram | ChipKind::Rom => chip.ways(),
+            ChipKind::Bank | ChipKind::Ram | ChipKind::Rom | ChipKind::Matrix => chip.ways(),
             _ => 0,
         };
         let mask = Signal::mask(chip.bits);
-        let mut cells: Vec<_> = cells.iter().map(|cell| cell & mask).collect();
+        let mut cells: Vec<_> = shape.cells.iter().map(|cell| cell & mask).collect();
         cells.resize(count, 0);
-        Self { clock: None, value: Some(0), cells }
+        let processor =
+            (chip.kind == ChipKind::Cpu).then(|| Box::new(Processor::new(chip, &shape.code)));
+        Self { clock: None, value: Some(0), cells, processor }
     }
 
     /// The clock went up just now.
-    fn ticks(&mut self, reads: &Reads) -> bool {
+    pub(super) fn ticks(&mut self, reads: &Reads) -> bool {
         let Some(now) = reads.is_on(PinId::CLOCK, false) else { return false };
         self.clock.replace(now) == Some(false) && now
+    }
+}
+
+impl Keep {
+    /// Takes the number that comes to the place that an address tells.
+    pub(super) fn write(&mut self, reads: &Reads, pin: u32) {
+        if reads.is_on(PinId::WRITE, false) == Some(true)
+            && let Some(index) = place(reads, pin)
+            && let Some(value) = reads.number(PinId::FIRST, 0)
+            && let Some(cell) = self.cells.get_mut(index)
+        {
+            *cell = value;
+        }
     }
 }
 
@@ -68,14 +85,14 @@ impl Memory {
             ChipKind::Counter => Self::count(reads, keep, ticks),
             ChipKind::Bank => {
                 if ticks {
-                    write(reads, PinId::WRITE_ADDRESS, keep);
+                    keep.write(reads, PinId::WRITE_ADDRESS);
                 }
                 let read = |pin| shown(cell(reads, pin, keep), bits);
                 vec![read(PinId::ADDRESS), read(PinId::ADDRESS_B)]
             }
             ChipKind::Ram | ChipKind::Rom => {
                 if ticks {
-                    write(reads, PinId::ADDRESS, keep);
+                    keep.write(reads, PinId::ADDRESS);
                 }
                 vec![shown(cell(reads, PinId::ADDRESS, keep), bits)]
             }
@@ -169,14 +186,4 @@ fn place(reads: &Reads, pin: u32) -> Option<usize> {
 
 fn cell(reads: &Reads, pin: u32, keep: &Keep) -> Option<u64> {
     keep.cells.get(place(reads, pin)?).copied()
-}
-
-fn write(reads: &Reads, pin: u32, keep: &mut Keep) {
-    if reads.is_on(PinId::WRITE, false) == Some(true)
-        && let Some(index) = place(reads, pin)
-        && let Some(value) = reads.number(PinId::FIRST, 0)
-        && let Some(cell) = keep.cells.get_mut(index)
-    {
-        *cell = value;
-    }
 }

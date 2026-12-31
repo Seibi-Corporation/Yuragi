@@ -186,3 +186,22 @@ fn a_circuit_with_a_memory_shows_its_ring() {
     // Stop and the button.
     walk(Scene::open_lights, 2);
 }
+
+#[test]
+fn every_device_shows_its_ring() {
+    // 20 of the bars and the panel, 10 to add, 22 of the processor and the 10
+    // devices.
+    walk(Scene::open_devices, 62);
+}
+
+#[test]
+fn every_key_of_a_device_shows_its_ring() {
+    // Stop, 8 switches, 16 keys and the keyboard.
+    walk(Scene::open_devices_in_use, 26);
+}
+
+#[test]
+fn a_circuit_with_a_processor_shows_its_ring() {
+    // Stop and the button.
+    walk(Scene::open_computer, 2);
+}

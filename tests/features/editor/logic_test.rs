@@ -147,6 +147,19 @@ fn a_line_is_let_go_shared_and_fought_over() {
 }
 
 #[test]
+fn a_small_number_fits_in_a_large_line() {
+    let mut state = EditorState::default();
+    let push = gate(&mut state, ChipKind::Push, 0.0, 0.0);
+    let probe = gate(&mut state, ChipKind::Probe, 200.0, 0.0);
+    state.set_chip(probe, Chip { bits: 8, ..Chip::new(ChipKind::Probe) });
+    wire(&mut state, push, probe, 1);
+    let mut player = Player::start(state.diagram());
+    assert_eq!(reads(&player, probe, 1), Reading::Value(0));
+    player.hold(push, true);
+    assert_eq!(reads(&player, probe, 1), Reading::Value(1));
+}
+
+#[test]
 fn a_clock_goes_with_the_time() {
     let mut state = EditorState::default();
     let clock = gate(&mut state, ChipKind::Clock, 0.0, 0.0);

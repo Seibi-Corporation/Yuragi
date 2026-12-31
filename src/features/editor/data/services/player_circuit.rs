@@ -28,6 +28,21 @@ impl Player {
         }
     }
 
+    /// The keys of a device that are down now, one in each bit.
+    pub fn set_keys(&mut self, id: ObjectId, keys: u64) {
+        if let Some(circuit) = &mut self.circuit {
+            circuit.set_keys(id, keys);
+            self.run_circuit();
+        }
+    }
+
+    pub fn type_in(&mut self, id: ObjectId, letters: &[u8]) {
+        if let Some(circuit) = &mut self.circuit {
+            circuit.type_in(id, letters.iter().copied());
+            self.run_circuit();
+        }
+    }
+
     /// Takes what the switches say to the circuit, and what the circuit says to
     /// the lamps.
     pub(super) fn run_circuit(&mut self) {

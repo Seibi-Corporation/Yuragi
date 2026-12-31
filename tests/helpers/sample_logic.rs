@@ -79,6 +79,56 @@ pub fn draw_lights(state: &mut EditorState) -> [ObjectId; 3] {
     [clock, counter, rom]
 }
 
+/// A processor that writes in a screen, and a number that counts the letters.
+pub const GREETING: &str = "mov b, 0
+mov [0], 'H'
+mov [1], 'o'
+mov [2], 'l'
+mov [3], 'a'
+next:
+mov a, [b]
+out a
+inc b
+cmp b, 4
+jnz next
+hlt
+";
+
+pub fn draw_computer(state: &mut EditorState) -> [ObjectId; 4] {
+    let clock = Chip { hertz: 8.0, ..Chip::new(ChipKind::Clock) };
+    let clock = state.add_chip(clock, pos2(0.0, 120.0));
+    let cpu = gate(state, ChipKind::Cpu, 220.0, 100.0);
+    state.set_code(cpu, GREETING.to_owned());
+    let screen = gate(state, ChipKind::TextScreen, 620.0, 60.0);
+    let digits = gate(state, ChipKind::Digits, 560.0, 200.0);
+    let row = gate(state, ChipKind::LedBar, 590.0, 300.0);
+    // The clock goes to the screen without a line across everything.
+    let tunnels = [(120.0, 260.0, false), (430.0, 0.0, true)].map(|(x, y, is_reversed)| {
+        let chip = Chip { is_reversed, ..Chip::new(ChipKind::Tunnel) };
+        let id = state.add_chip(chip, pos2(x, y));
+        named(state, id, "clk")
+    });
+    wire(state, clock, cpu, PinId::CLOCK);
+    wire(state, clock, tunnels[0], 1);
+    wire(state, tunnels[1], screen, PinId::CLOCK);
+    wire(state, cpu, screen, PinId::FIRST);
+    let writes = End { shape: cpu, pin: Some(PinId::OUT_C) };
+    let place = state.diagram().shape(cpu).unwrap().frame.right_center();
+    state.start_connector(writes, place);
+    let to = state.diagram().shape(screen).unwrap();
+    let to = to.pin(Some(PinId::WRITE)).unwrap().place(to.frame);
+    state.finish_gesture(to, Some(screen));
+    for target in [digits, row] {
+        let first = End { shape: cpu, pin: Some(PinId::OUT) };
+        state.start_connector(first, place);
+        let to = state.diagram().shape(target).unwrap();
+        let to = to.pin(Some(1)).unwrap().place(to.frame);
+        state.finish_gesture(to, Some(target));
+    }
+    state.select([]);
+    [clock, cpu, screen, digits]
+}
+
 /// The parts of these groups, in rows.
 pub fn draw_parts(state: &mut EditorState, kinds: impl IntoIterator<Item = ChipKind>) {
     let (mut x, mut y, mut tallest) = (0.0, 0.0, 0.0_f32);
@@ -140,6 +190,49 @@ impl Scene {
         self.open_parts(PanelGroup::Memory, ChipKind::Ram, |state| {
             draw_parts(state, ChipKind::FLIPS.into_iter().chain(ChipKind::MEMORY));
         })
+    }
+
+    pub fn open_devices(self) -> AppHarness {
+        self.open_parts(PanelGroup::Devices, ChipKind::Cpu, |state| {
+            draw_parts(state, ChipKind::DEVICES.into_iter().chain(ChipKind::COMPUTER));
+        })
+    }
+
+    /// All the devices in use: some keys down and some letters written.
+    pub fn open_devices_in_use(self) -> AppHarness {
+        let mut harness = self.open_devices();
+        harness.key_press(egui::Key::F5);
+        harness.run();
+        let editor = harness.state_mut().editor_mut();
+        let id = |kind| {
+            let is_it = |shape: &Shape| shape.chip.is_some_and(|chip| chip.kind == kind);
+            editor.diagram().shapes().iter().find(|shape| is_it(shape)).unwrap().id
+        };
+        let [dip, keyboard] = [ChipKind::Dip, ChipKind::Keyboard].map(id);
+        let player = editor.player_mut().unwrap();
+        player.set_keys(dip, 0b1010_0110);
+        player.type_in(keyboard, b"hola");
+        harness.run();
+        harness
+    }
+
+    /// The processor after it wrote its word.
+    pub fn open_computer(self) -> AppHarness {
+        let mut harness = self.open_editor();
+        let editor = harness.state_mut().editor_mut();
+        let [clock, ..] = draw_computer(editor);
+        editor.set_chip(clock, Chip::new(ChipKind::Push));
+        editor.fit_all();
+        harness.run();
+        harness.key_press(egui::Key::F5);
+        harness.run();
+        let player = harness.state_mut().editor_mut().player_mut().unwrap();
+        for _ in 0..28 {
+            player.hold(clock, true);
+            player.hold(clock, false);
+        }
+        harness.run();
+        harness
     }
 
     fn open_parts(

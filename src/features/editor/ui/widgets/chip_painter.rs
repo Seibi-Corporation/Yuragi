@@ -2,6 +2,7 @@ use egui::{Align2, Color32, Painter, Pos2, Rect, Stroke, pos2, vec2};
 
 use super::super::super::data::models::{Chip, ChipKind, Pin, Shape, ShapeKind, Side};
 use super::super::super::data::services::ChipSymbol;
+use super::device_painter::DevicePainter;
 use super::drawing_painter::{DrawingPainter, Look};
 use super::pin_labels::PinLabels;
 use crate::core::theme::{YuragiCanvas, YuragiTheme, YuragiTypography};
@@ -44,6 +45,7 @@ impl ChipPainter {
         }
         Self::words(painter, room, &shown(&chip, words), colors.text, zoom);
         PinLabels::paint(painter, shape, frame, zoom);
+        DevicePainter::paint(painter, None, shape, frame, zoom);
     }
 
     /// Some letters in the middle of the body.

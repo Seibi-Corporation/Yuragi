@@ -6,6 +6,7 @@ mod canvas_pointer_test;
 mod chips_test;
 mod connector_route_test;
 mod curve_editor_test;
+mod devices_test;
 mod diagram_file_test;
 mod diagram_test;
 mod document_state_test;

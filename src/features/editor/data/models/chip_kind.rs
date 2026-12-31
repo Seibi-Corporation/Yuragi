@@ -71,66 +71,27 @@ pub enum ChipKind {
     Fifo,
     /// The last that came is the first that leaves.
     Stack,
+    /// Seven lights and a dot, one for each bit.
+    Segments,
+    /// A number, with one digit for each four bits.
+    Digits,
+    LedBar,
+    Rgb,
+    /// Lights in rows, that are written row by row.
+    Matrix,
+    /// Letters, one after another.
+    TextScreen,
+    /// Several small switches together.
+    Dip,
+    /// Sixteen keys, from 0 to F.
+    Keypad,
+    /// What is typed waits until somebody takes it.
+    Keyboard,
+    /// Follows a program.
+    Cpu,
 }
 
 impl ChipKind {
-    pub const SOURCES: [Self; 6] =
-        [Self::Push, Self::Clock, Self::Wave, Self::Constant, Self::Power, Self::Ground];
-    pub const GATES: [Self; 11] = [
-        Self::And,
-        Self::Or,
-        Self::Xor,
-        Self::Not,
-        Self::Nand,
-        Self::Nor,
-        Self::Xnor,
-        Self::Buffer,
-        Self::Parity,
-        Self::TriState,
-        Self::Schmitt,
-    ];
-    pub const LINES: [Self; 7] = [
-        Self::Probe,
-        Self::Tunnel,
-        Self::Splitter,
-        Self::Joiner,
-        Self::Transceiver,
-        Self::PullUp,
-        Self::PullDown,
-    ];
-    pub const CHOOSERS: [Self; 4] = [Self::Mux, Self::Demux, Self::Decoder, Self::Encoder];
-    pub const ARITHMETIC: [Self; 11] = [
-        Self::HalfAdder,
-        Self::FullAdder,
-        Self::Adder,
-        Self::Subtractor,
-        Self::Multiplier,
-        Self::Divider,
-        Self::Comparator,
-        Self::Shifter,
-        Self::Negator,
-        Self::Extender,
-        Self::Alu,
-    ];
-    /// One bit, and its opposite.
-    pub const FLIPS: [Self; 6] =
-        [Self::FlipD, Self::FlipT, Self::FlipJk, Self::FlipSr, Self::LatchD, Self::LatchSr];
-    pub const MEMORY: [Self; 8] = [
-        Self::Register,
-        Self::ShiftRegister,
-        Self::Counter,
-        Self::Bank,
-        Self::Ram,
-        Self::Rom,
-        Self::Fifo,
-        Self::Stack,
-    ];
-
-    pub fn all() -> impl Iterator<Item = Self> {
-        let first = Self::GATES.into_iter().chain(Self::SOURCES).chain(Self::LINES);
-        first.chain(Self::CHOOSERS).chain(Self::ARITHMETIC).chain(Self::FLIPS).chain(Self::MEMORY)
-    }
-
     /// It can have more than two inputs.
     #[must_use]
     pub const fn has_inputs(self) -> bool {
@@ -165,7 +126,22 @@ impl ChipKind {
                     | Self::Encoder
                     | Self::HalfAdder
                     | Self::FullAdder
+                    | Self::Segments
+                    | Self::TextScreen
+                    | Self::Keypad
+                    | Self::Keyboard
             )
+    }
+
+    /// How many bits its lines can have.
+    #[must_use]
+    pub const fn most_bits(self) -> u8 {
+        match self {
+            Self::LedBar | Self::Matrix | Self::Dip => 16,
+            Self::Rgb => 8,
+            Self::Cpu => 32,
+            _ => 64,
+        }
     }
 
     /// How many bits the line that chooses can have, or nothing when it has no
@@ -174,6 +150,7 @@ impl ChipKind {
     pub const fn most_choice(self) -> Option<u8> {
         match self {
             Self::Mux | Self::Demux | Self::Decoder | Self::Encoder => Some(5),
+            Self::Matrix => Some(4),
             Self::Bank => Some(8),
             Self::Ram | Self::Rom | Self::Fifo | Self::Stack => Some(16),
             _ => None,
@@ -236,6 +213,7 @@ impl ChipKind {
                 | Self::Rom
                 | Self::Fifo
                 | Self::Stack
+                | Self::Cpu
         )
     }
 
@@ -249,6 +227,23 @@ impl ChipKind {
     #[must_use]
     pub const fn has_cells(self) -> bool {
         matches!(self, Self::Ram | Self::Rom)
+    }
+
+    /// It is there to be seen or touched, more than to answer.
+    #[must_use]
+    pub const fn is_device(self) -> bool {
+        matches!(
+            self,
+            Self::Digits
+                | Self::Segments
+                | Self::LedBar
+                | Self::Rgb
+                | Self::Matrix
+                | Self::TextScreen
+                | Self::Dip
+                | Self::Keypad
+                | Self::Keyboard
+        )
     }
 
     /// It keeps something from one moment to another.
@@ -265,6 +260,11 @@ impl ChipKind {
                     | Self::Rom
                     | Self::Fifo
                     | Self::Stack
+                    | Self::Matrix
+                    | Self::TextScreen
+                    | Self::Keypad
+                    | Self::Keyboard
+                    | Self::Cpu
             )
     }
 }

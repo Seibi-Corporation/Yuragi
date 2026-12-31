@@ -16,8 +16,10 @@ impl Arithmetic {
         let b = reads.number(PinId::SECOND, 0)?;
         let carried = reads.number(PinId::CARRY, 0)?;
         let answer = match chip.kind {
-            ChipKind::HalfAdder | ChipKind::FullAdder | ChipKind::Adder => add(a, b, carried, bits),
-            ChipKind::Subtractor => subtract(a, b, carried, bits),
+            ChipKind::HalfAdder | ChipKind::FullAdder | ChipKind::Adder => {
+                Self::add(a, b, carried, bits).to_vec()
+            }
+            ChipKind::Subtractor => Self::subtract(a, b, carried, bits).to_vec(),
             ChipKind::Multiplier => multiply(chip, a, b),
             ChipKind::Divider => divide(chip, a, b)?,
             ChipKind::Comparator => {
@@ -27,7 +29,7 @@ impl Arithmetic {
                     .map(|one| u64::from(order == one))
                     .to_vec()
             }
-            ChipKind::Shifter => vec![shift(chip.shift, a, b, bits)],
+            ChipKind::Shifter => vec![Self::shift(chip.shift, a, b, bits)],
             ChipKind::Negator => vec![a.wrapping_neg() & Signal::mask(bits)],
             ChipKind::Extender => {
                 let value = if chip.is_signed { low(signed(a, bits)) } else { a };
@@ -38,35 +40,58 @@ impl Arithmetic {
         Some(answer)
     }
 
+    #[must_use]
+    pub fn add(a: u64, b: u64, carried: u64, bits: u8) -> [u64; 2] {
+        let sum = i128::from(a) + i128::from(b) + i128::from(carried);
+        [low(sum) & Signal::mask(bits), low(sum >> bits) & 1]
+    }
+
+    #[must_use]
+    pub fn subtract(a: u64, b: u64, carried: u64, bits: u8) -> [u64; 2] {
+        let rest = i128::from(a) - i128::from(b) - i128::from(carried);
+        [low(rest) & Signal::mask(bits), u64::from(rest < 0)]
+    }
+
+    #[must_use]
+    pub fn shift(way: ShiftWay, value: u64, by: u64, bits: u8) -> u64 {
+        let mask = Signal::mask(bits);
+        let all = u64::from(bits);
+        let is_out = by >= all;
+        match way {
+            ShiftWay::Left if is_out => 0,
+            ShiftWay::Left => (value << by) & mask,
+            ShiftWay::Right if is_out => 0,
+            ShiftWay::Right => value >> by,
+            ShiftWay::Signed => low(signed(value, bits) >> by.min(all)) & mask,
+            ShiftWay::Around => match by % all {
+                0 => value,
+                by => ((value << by) | (value >> (all - by))) & mask,
+            },
+        }
+    }
+
     /// Adds, takes away, AND, OR, XOR, to the left, to the right, or if it is
     /// less. Then if the answer is zero, and what is carried.
     #[must_use]
     pub fn alu(operation: u64, a: u64, b: u64, bits: u8) -> Vec<u64> {
         let (value, carried) = match operation {
             0 | 1 => {
-                let both =
-                    if operation == 0 { add(a, b, 0, bits) } else { subtract(a, b, 0, bits) };
+                let both = if operation == 0 {
+                    Self::add(a, b, 0, bits)
+                } else {
+                    Self::subtract(a, b, 0, bits)
+                };
                 (both[0], both[1])
             }
             2 => (a & b, 0),
             3 => (a | b, 0),
             4 => (a ^ b, 0),
-            5 => (shift(ShiftWay::Left, a, b, bits), 0),
-            6 => (shift(ShiftWay::Right, a, b, bits), 0),
+            5 => (Self::shift(ShiftWay::Left, a, b, bits), 0),
+            6 => (Self::shift(ShiftWay::Right, a, b, bits), 0),
             _ => (u64::from(signed(a, bits) < signed(b, bits)), 0),
         };
         vec![value, u64::from(value == 0), carried]
     }
-}
-
-fn add(a: u64, b: u64, carried: u64, bits: u8) -> Vec<u64> {
-    let sum = i128::from(a) + i128::from(b) + i128::from(carried);
-    vec![low(sum) & Signal::mask(bits), low(sum >> bits) & 1]
-}
-
-fn subtract(a: u64, b: u64, carried: u64, bits: u8) -> Vec<u64> {
-    let rest = i128::from(a) - i128::from(b) - i128::from(carried);
-    vec![low(rest) & Signal::mask(bits), u64::from(rest < 0)]
 }
 
 fn multiply(chip: &Chip, a: u64, b: u64) -> Vec<u64> {
@@ -92,23 +117,6 @@ fn divide(chip: &Chip, a: u64, b: u64) -> Option<Vec<u64>> {
     let mask = Signal::mask(chip.bits);
     let (a, b) = (signed(a, chip.bits), signed(b, chip.bits));
     Some(vec![low(a / b) & mask, low(a % b) & mask])
-}
-
-fn shift(way: ShiftWay, value: u64, by: u64, bits: u8) -> u64 {
-    let mask = Signal::mask(bits);
-    let all = u64::from(bits);
-    let is_out = by >= all;
-    match way {
-        ShiftWay::Left if is_out => 0,
-        ShiftWay::Left => (value << by) & mask,
-        ShiftWay::Right if is_out => 0,
-        ShiftWay::Right => value >> by,
-        ShiftWay::Signed => low(signed(value, bits) >> by.min(all)) & mask,
-        ShiftWay::Around => match by % all {
-            0 => value,
-            by => ((value << by) | (value >> (all - by))) & mask,
-        },
-    }
 }
 
 /// The same bits, when the last one says that it is under zero.

@@ -74,6 +74,9 @@ pub struct Chip {
     /// Its numbers can go under zero.
     #[serde(default, skip_serializing_if = "std::ops::Not::not")]
     pub is_signed: bool,
+    /// Its line is on the other side.
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub is_reversed: bool,
     /// Drawn as a rectangle with its sign, and not with its own shape.
     #[serde(default, skip_serializing_if = "std::ops::Not::not")]
     pub is_box: bool,
@@ -107,12 +110,14 @@ impl Chip {
         let bits = match kind {
             ChipKind::Splitter | ChipKind::Joiner => 4,
             ChipKind::Wave | ChipKind::Transceiver => 8,
+            _ if kind.is_device() && kind.has_bits() => 8,
             _ if kind.has_bits() && (kind.is_card() || matches!(kind, ChipKind::Alu)) => 8,
             _ => 1,
         };
         let choice = match kind {
             ChipKind::Ram | ChipKind::Rom | ChipKind::Fifo | ChipKind::Stack => 4,
             ChipKind::Decoder | ChipKind::Encoder | ChipKind::Bank => 2,
+            ChipKind::Matrix => 3,
             _ => 1,
         };
         Self {
@@ -126,6 +131,7 @@ impl Chip {
             wide: 16,
             shift: ShiftWay::Left,
             is_signed: false,
+            is_reversed: false,
             is_box: false,
         }
     }
@@ -134,7 +140,7 @@ impl Chip {
     #[must_use]
     pub fn is_right(&self) -> bool {
         (2..=Self::MOST_INPUTS).contains(&self.inputs)
-            && (1..=Signal::MOST_BITS).contains(&self.bits)
+            && (1..=self.kind.most_bits()).contains(&self.bits)
             && (1..=Signal::MOST_BITS).contains(&self.wide)
             && (1..=self.kind.most_choice().unwrap_or(u8::MAX)).contains(&self.choice)
             && (!self.kind.has_parts() || self.bits >= self.inputs)

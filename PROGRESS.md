@@ -14,7 +14,8 @@
 | 10 | Editor of widgets: part by part, from an SVG, with movement | Done |
 | 11a | Computing: gates with their own shapes, clocks, waves, and lines that light up | Done |
 | 11b | Computing: buses, choosers, arithmetic and memory | Done |
-| 11c | Computing: a CPU, the parts of a computer, input and output, truth table | Next |
+| 11c | Computing: a processor with its program, screens and keys | Done |
+| 11d | Computing: truth table, diagram of times, step by step, a circuit as a part, electric parts, parts of a computer | Next |
 | 12 | Studio: a timeline with sound, live or as a video | |
 | 13 | UML, and diagrams from code | |
 | 14 | Pages, layers, exports and recording | |
@@ -27,6 +28,11 @@
 - Buses that go in parts and come back, choosers, sums with and without sign, an
   ALU, flip-flops, registers, counters, RAM and ROM, queues and stacks. What a
   memory has is written in hexadecimal.
+- A processor that runs the program that a person writes, one line each time its
+  clock goes up. A mistake says its line. While it works it shows what it is going
+  to do and what it has.
+- Screens of digits, lights and letters, a color, small switches, a keypad and a
+  keyboard. They work with the pointer and with the keyboard.
 - A dot says where a line goes to two places, and lines that leave together do
   not cross.
 - They work with the rest: a switch, a slider, a lamp or a meter joined to a gate

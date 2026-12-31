@@ -19,7 +19,7 @@ pub struct ChipSymbol {
     pub sign: &'static str,
 }
 
-/// The kind, if it is a rectangle, and its wave.
+/// The kind, if it is a rectangle, and its wave or its side.
 type Key = (ChipKind, bool, u8);
 
 static SYMBOLS: LazyLock<BTreeMap<Key, ChipSymbol>> = LazyLock::new(|| {
@@ -27,7 +27,8 @@ static SYMBOLS: LazyLock<BTreeMap<Key, ChipSymbol>> = LazyLock::new(|| {
     for kind in ChipKind::all() {
         for is_box in [false, true] {
             for wave in WaveForm::ALL {
-                let chip = Chip { is_box, wave, ..Chip::new(kind) };
+                let is_reversed = is_box;
+                let chip = Chip { is_box, wave, is_reversed, ..Chip::new(kind) };
                 all.entry(key(&chip)).or_insert_with(|| make(&chip));
             }
         }
@@ -36,7 +37,11 @@ static SYMBOLS: LazyLock<BTreeMap<Key, ChipSymbol>> = LazyLock::new(|| {
 });
 
 fn key(chip: &Chip) -> Key {
-    let wave = if chip.kind == ChipKind::Wave { chip.wave as u8 } else { 0 };
+    let wave = match chip.kind {
+        ChipKind::Wave => chip.wave as u8,
+        ChipKind::Tunnel => u8::from(chip.is_reversed),
+        _ => 0,
+    };
     (chip.kind, chip.is_box && chip.kind.has_shape(), wave)
 }
 
@@ -95,7 +100,8 @@ fn make(chip: &Chip) -> ChipSymbol {
         ChipKind::Ground => symbol(vec![], ground(), ""),
         ChipKind::PullUp => symbol(vec![], resistor(true), ""),
         ChipKind::PullDown => symbol(vec![], resistor(false), ""),
-        ChipKind::Tunnel => symbol(vec![flag()], vec![], ""),
+        ChipKind::Tunnel => symbol(vec![flag(chip.is_reversed)], vec![], ""),
+        kind if kind.is_device() => symbol(vec![rectangle()], vec![], ""),
         ChipKind::Splitter => symbol(vec![bar(true)], vec![], ""),
         ChipKind::Joiner => symbol(vec![bar(false)], vec![], ""),
         ChipKind::Transceiver => symbol(vec![rectangle()], both_ways(), ""),

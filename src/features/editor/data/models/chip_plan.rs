@@ -28,6 +28,7 @@ impl PinId {
     pub const OUT: u32 = 101;
     pub const OUT_B: u32 = 102;
     pub const OUT_C: u32 = 103;
+    pub const OUT_D: u32 = 104;
     /// What chooses, or tells what to do.
     pub const CONTROL: u32 = 201;
     pub const CONTROL_B: u32 = 202;
@@ -102,6 +103,9 @@ impl Chip {
             }
             ChipKind::Push | ChipKind::Clock => vec![out(Id::OUT, "", 1)],
             ChipKind::Wave | ChipKind::Constant => vec![out(Id::OUT, "", bits)],
+            ChipKind::Tunnel if self.is_reversed => {
+                vec![PinPlan { side: Side::Right, ..into(Id::FIRST, "", bits) }]
+            }
             ChipKind::Probe | ChipKind::Tunnel => vec![into(Id::FIRST, "", bits)],
             ChipKind::Buffer | ChipKind::Not => {
                 vec![into(Id::FIRST, "", bits), out(Id::OUT, "", bits)]
@@ -154,6 +158,7 @@ impl Chip {
             ChipKind::FlipSr => {
                 flip(vec![into(Id::SET, "s", 1), clock(), into(Id::RESET, "r", 1), clear()])
             }
+            kind if kind.is_device() || kind == ChipKind::Cpu => self.device_plan(),
             _ if self.kind.remembers() => self.memory_plan(),
             _ => self.sums_plan(),
         }

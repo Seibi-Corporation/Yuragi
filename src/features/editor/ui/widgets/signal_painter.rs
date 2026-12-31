@@ -9,6 +9,7 @@ use super::super::state::Camera;
 use super::canvas_connectors::paint_line;
 use super::chip_names::short_reading;
 use super::chip_painter::ChipPainter;
+use super::device_painter::DevicePainter;
 use crate::core::theme::{
     YuragiCanvas, YuragiColors, YuragiRadius, YuragiSpacing, YuragiTypography,
 };
@@ -109,6 +110,7 @@ pub fn chip(painter: &Painter, player: &Player, shape: &Shape, frame: Rect, zoom
         painter.line_segment(leg, stroke);
         painter.circle_filled(leg[0], YuragiCanvas::PIN * zoom, color);
     }
+    DevicePainter::paint(painter, Some(player), shape, frame, zoom);
     let body = ChipPainter::body(shape, frame, zoom);
     if chip.kind == ChipKind::Probe
         && let Some((reading, bits)) = player.reading(shape.id, Some(1))

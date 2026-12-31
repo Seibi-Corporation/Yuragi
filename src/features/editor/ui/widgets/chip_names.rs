@@ -56,6 +56,16 @@ pub const fn chip_name(kind: ChipKind, texts: &YuragiTexts) -> &'static str {
         ChipKind::Rom => texts.chips_rom,
         ChipKind::Fifo => texts.chips_fifo,
         ChipKind::Stack => texts.chips_stack,
+        ChipKind::Segments => texts.chips_segments,
+        ChipKind::Digits => texts.chips_digits,
+        ChipKind::LedBar => texts.chips_led_bar,
+        ChipKind::Rgb => texts.chips_rgb,
+        ChipKind::Matrix => texts.chips_matrix,
+        ChipKind::TextScreen => texts.chips_text_screen,
+        ChipKind::Dip => texts.chips_dip,
+        ChipKind::Keypad => texts.chips_keypad,
+        ChipKind::Keyboard => texts.chips_keyboard,
+        ChipKind::Cpu => texts.chips_cpu,
     }
 }
 
@@ -89,7 +99,7 @@ pub fn short_reading(reading: Reading, bits: u8) -> String {
 }
 
 /// Four bits in each letter, with the zeros on the left.
-fn letters(value: u64, bits: u8) -> String {
+pub fn letters(value: u64, bits: u8) -> String {
     let places = (0..bits.div_ceil(4)).rev();
     let digits = places.map(|place| (value >> (place * 4)) & 15);
     let letter = |digit| u32::try_from(digit).ok().and_then(|digit| char::from_digit(digit, 16));

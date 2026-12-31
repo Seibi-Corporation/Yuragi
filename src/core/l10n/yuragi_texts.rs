@@ -289,6 +289,60 @@ pub struct YuragiTexts {
     chips_cells_wrong_template: &'static str,
     /// What each number does in an ALU
     pub chips_alu_hint: &'static str,
+    /// Name of a part that works with signals
+    pub chips_segments: &'static str,
+    /// Name of a part that works with signals
+    pub chips_digits: &'static str,
+    /// Name of a part that works with signals
+    pub chips_led_bar: &'static str,
+    /// Name of a part that works with signals
+    pub chips_rgb: &'static str,
+    /// Name of a part that works with signals
+    pub chips_matrix: &'static str,
+    /// Name of a part that works with signals
+    pub chips_text_screen: &'static str,
+    /// Name of a part that works with signals
+    pub chips_dip: &'static str,
+    /// Name of a part that works with signals
+    pub chips_keypad: &'static str,
+    /// Name of a part that works with signals
+    pub chips_keyboard: &'static str,
+    /// Name of a part that works with signals
+    pub chips_cpu: &'static str,
+    /// A group of the panel: screens, keys and the processor
+    pub chips_panel_devices: &'static str,
+    /// Title of a group of parts
+    pub chips_screens: &'static str,
+    /// Title of a group of parts
+    pub chips_computer: &'static str,
+    /// How many lights a row has
+    pub chips_columns: &'static str,
+    /// How many bits tell the row of a matrix
+    pub chips_row_bits: &'static str,
+    /// How many rows a matrix has
+    chips_ways_rows_template: &'static str,
+    /// A key of a keypad, for who hears the screen
+    chips_key_template: &'static str,
+    /// A switch of a DIP, for who hears the screen
+    chips_switch_of_template: &'static str,
+    /// A keyboard of a diagram, for who hears the screen
+    chips_type_in_template: &'static str,
+    /// Field with the program of a processor
+    pub chips_code: &'static str,
+    /// How to write a program
+    pub chips_code_hint: &'static str,
+    /// A mistake in a program
+    chips_code_unknown_order_template: &'static str,
+    /// A mistake in a program
+    chips_code_unknown_word_template: &'static str,
+    /// A mistake in a program
+    chips_code_wrong_operands_template: &'static str,
+    /// On what side of a tunnel its line is
+    pub chips_tunnel_side: &'static str,
+    /// A side of a tunnel
+    pub chips_tunnel_left: &'static str,
+    /// A side of a tunnel
+    pub chips_tunnel_right: &'static str,
     /// Goes back to the start screen
     pub editor_home: &'static str,
     /// Takes back the last change
@@ -1140,6 +1194,33 @@ impl YuragiTexts {
         chips_cells_hint: "Numbers with spaces, like 3F 0A. The rest are zero.",
         chips_cells_wrong_template: "“{word}” is not a number that fits.",
         chips_alu_hint: "OP: 0 adds, 1 takes away, 2 AND, 3 OR, 4 XOR, 5 moves left, 6 moves right, 7 says if A is less.",
+        chips_segments: "Seven segments",
+        chips_digits: "Digits",
+        chips_led_bar: "Row of LEDs",
+        chips_rgb: "RGB light",
+        chips_matrix: "LED matrix",
+        chips_text_screen: "Text screen",
+        chips_dip: "DIP switch",
+        chips_keypad: "Keypad",
+        chips_keyboard: "Keyboard",
+        chips_cpu: "Processor",
+        chips_panel_devices: "Devices",
+        chips_screens: "Screens and keys",
+        chips_computer: "Computer",
+        chips_columns: "Columns",
+        chips_row_bits: "Row bits",
+        chips_ways_rows_template: "{count} rows",
+        chips_key_template: "Key {key} of {name}",
+        chips_switch_of_template: "Switch {key} of {name}",
+        chips_type_in_template: "{name}: type here",
+        chips_code: "Program",
+        chips_code_hint: "One order in each line. Registers: a, b, c, d. Memory: [16] or [b]. Orders: mov, add, sub, mul, div, and, or, xor, not, shl, shr, inc, dec, cmp, jmp, jz, jnz, jc, jnc, call, ret, push, pop, in, out, nop, hlt.",
+        chips_code_unknown_order_template: "Line {line}: “{word}” is not an order.",
+        chips_code_unknown_word_template: "Line {line}: I do not know what “{word}” is.",
+        chips_code_wrong_operands_template: "Line {line}: “{word}” needs something else after it.",
+        chips_tunnel_side: "Its line",
+        chips_tunnel_left: "on the left",
+        chips_tunnel_right: "on the right",
         editor_home: "Home",
         editor_undo: "Undo",
         editor_redo: "Redo",
@@ -1638,6 +1719,33 @@ impl YuragiTexts {
         chips_cells_hint: "Números con espacios, como 3F 0A. Los demás son cero.",
         chips_cells_wrong_template: "«{word}» no es un número que quepa.",
         chips_alu_hint: "OP: 0 suma, 1 resta, 2 AND, 3 OR, 4 XOR, 5 mueve a la izquierda, 6 a la derecha, 7 dice si A es menor.",
+        chips_segments: "Siete segmentos",
+        chips_digits: "Dígitos",
+        chips_led_bar: "Barra de LED",
+        chips_rgb: "Luz RGB",
+        chips_matrix: "Matriz de LED",
+        chips_text_screen: "Pantalla de texto",
+        chips_dip: "Interruptor DIP",
+        chips_keypad: "Teclado de números",
+        chips_keyboard: "Teclado",
+        chips_cpu: "Procesador",
+        chips_panel_devices: "Aparatos",
+        chips_screens: "Pantallas y teclas",
+        chips_computer: "Computadora",
+        chips_columns: "Columnas",
+        chips_row_bits: "Bits de fila",
+        chips_ways_rows_template: "{count} filas",
+        chips_key_template: "Tecla {key} de {name}",
+        chips_switch_of_template: "Interruptor {key} de {name}",
+        chips_type_in_template: "{name}: escribe aquí",
+        chips_code: "Programa",
+        chips_code_hint: "Una orden en cada línea. Registros: a, b, c, d. Memoria: [16] o [b]. Órdenes: mov, add, sub, mul, div, and, or, xor, not, shl, shr, inc, dec, cmp, jmp, jz, jnz, jc, jnc, call, ret, push, pop, in, out, nop, hlt.",
+        chips_code_unknown_order_template: "Línea {line}: «{word}» no es una orden.",
+        chips_code_unknown_word_template: "Línea {line}: no sé qué es «{word}».",
+        chips_code_wrong_operands_template: "Línea {line}: a «{word}» le falta algo, o ahí no se puede escribir.",
+        chips_tunnel_side: "Su línea",
+        chips_tunnel_left: "a la izquierda",
+        chips_tunnel_right: "a la derecha",
         editor_home: "Inicio",
         editor_undo: "Deshacer",
         editor_redo: "Rehacer",
@@ -2038,6 +2146,48 @@ impl YuragiTexts {
     #[must_use]
     pub fn chips_cells_wrong(&self, word: &str) -> String {
         self.chips_cells_wrong_template.replace("{word}", word)
+    }
+
+    /// How many rows a matrix has
+    #[must_use]
+    pub fn chips_ways_rows(&self, count: &str) -> String {
+        self.chips_ways_rows_template.replace("{count}", count)
+    }
+
+    /// A key of a keypad, for who hears the screen
+    #[must_use]
+    pub fn chips_key(&self, key: &str, name: &str) -> String {
+        self.chips_key_template.replace("{key}", key).replace("{name}", name)
+    }
+
+    /// A switch of a DIP, for who hears the screen
+    #[must_use]
+    pub fn chips_switch_of(&self, key: &str, name: &str) -> String {
+        self.chips_switch_of_template.replace("{key}", key).replace("{name}", name)
+    }
+
+    /// A keyboard of a diagram, for who hears the screen
+    #[must_use]
+    pub fn chips_type_in(&self, name: &str) -> String {
+        self.chips_type_in_template.replace("{name}", name)
+    }
+
+    /// A mistake in a program
+    #[must_use]
+    pub fn chips_code_unknown_order(&self, line: &str, word: &str) -> String {
+        self.chips_code_unknown_order_template.replace("{line}", line).replace("{word}", word)
+    }
+
+    /// A mistake in a program
+    #[must_use]
+    pub fn chips_code_unknown_word(&self, line: &str, word: &str) -> String {
+        self.chips_code_unknown_word_template.replace("{line}", line).replace("{word}", word)
+    }
+
+    /// A mistake in a program
+    #[must_use]
+    pub fn chips_code_wrong_operands(&self, line: &str, word: &str) -> String {
+        self.chips_code_wrong_operands_template.replace("{line}", line).replace("{word}", word)
     }
 
     /// The current zoom

@@ -3,6 +3,7 @@ use std::collections::{BTreeSet, HashMap};
 use super::super::models::{Chip, ChipKind, ObjectId, PinId, Signal};
 use super::arithmetic::Arithmetic;
 use super::choosing::Choosing;
+use super::devices::Devices;
 use super::logic::Logic;
 use super::memory::{Keep, Memory};
 use super::reads::Reads;
@@ -58,6 +59,8 @@ pub struct Circuit {
     pub(super) shown: Vec<(ObjectId, Line)>,
     pub(super) pins: HashMap<(ObjectId, Option<u32>), Line>,
     pub(super) pressed: BTreeSet<ObjectId>,
+    /// The keys that are down in each device, one in each bit.
+    pub(super) keys: HashMap<ObjectId, u64>,
     /// The parts that have to answer.
     pub(super) awake: BTreeSet<usize>,
     pub(super) now: f64,
@@ -93,8 +96,32 @@ impl Circuit {
     pub fn press(&mut self, id: ObjectId, is_down: bool) {
         let changed = if is_down { self.pressed.insert(id) } else { self.pressed.remove(&id) };
         if changed {
-            let parts = self.parts.iter().enumerate();
-            self.awake.extend(parts.filter(|(_, part)| part.id == id).map(|(index, _)| index));
+            self.wake(id);
+        }
+    }
+
+    fn wake(&mut self, id: ObjectId) {
+        let parts = self.parts.iter().enumerate();
+        self.awake.extend(parts.filter(|(_, part)| part.id == id).map(|(index, _)| index));
+    }
+
+    /// The keys of a device that are down, one in each bit.
+    #[must_use]
+    pub fn keys(&self, id: ObjectId) -> u64 {
+        self.keys.get(&id).copied().unwrap_or_default()
+    }
+
+    pub fn set_keys(&mut self, id: ObjectId, keys: u64) {
+        if self.keys.insert(id, keys) != Some(keys) {
+            self.wake(id);
+        }
+    }
+
+    /// Letters for a keyboard, that wait there.
+    pub fn type_in(&mut self, id: ObjectId, letters: impl IntoIterator<Item = u8>) {
+        if let Some(part) = self.parts.iter_mut().find(|part| part.id == id) {
+            part.keep.cells.extend(letters.into_iter().map(u64::from));
+            self.wake(id);
         }
     }
 
@@ -175,11 +202,23 @@ impl Circuit {
 
     /// Puts together what everybody says in a line, and wakes who reads it.
     pub(super) fn hear(&mut self, line: Line) {
-        let writers =
-            self.writers[line].iter().map(|(part, output)| self.parts[*part].says[*output]);
+        let says = |&(part, output): &(usize, usize)| {
+            let part: &CircuitPart = &self.parts[part];
+            (part.says[output], part.outputs[output].bits)
+        };
         let outside = self.outside.values().filter(|(other, _)| *other == line);
-        let all = writers.chain(outside.map(|(_, says)| *says));
-        let heard = all.fold(Signal::LOOSE, Signal::with).pulled(self.pulls[line]);
+        let outside = outside.map(|(_, says)| (*says, self.widths[line]));
+        let all = self.writers[line].iter().map(says).chain(outside);
+        let (mut heard, mut widest) = (Signal::LOOSE, None);
+        for (says, bits) in all.filter(|(says, _)| *says != Signal::LOOSE) {
+            heard = heard.with(says);
+            widest = widest.max(Some(bits));
+        }
+        // A small number in a large line has zeros on its left.
+        if let Some(bits) = widest {
+            heard = heard.pulled(Signal::of(0, Signal::MOST_BITS).at(bits));
+        }
+        let heard = heard.pulled(self.pulls[line]);
         if self.lines[line] != heard {
             self.lines[line] = heard;
             self.awake.extend(self.readers[line].iter().copied());
@@ -210,6 +249,10 @@ impl Circuit {
             }
             kind if kind.has_parts() || kind.is_chooser() || kind == ChipKind::Transceiver => {
                 return Choosing::answer(&reads);
+            }
+            kind if kind.is_device() || kind == ChipKind::Cpu => {
+                let keys = self.keys.get(&part.id).copied().unwrap_or_default();
+                return Devices::answer(&reads, &mut part.keep, keys);
             }
             kind if kind.remembers() => return Memory::answer(&reads, &mut part.keep),
             kind if kind.is_card() || kind == ChipKind::Alu => {

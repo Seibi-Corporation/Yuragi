@@ -35,6 +35,7 @@ impl ShapesPanel {
                 YuragiChoice { value: PanelGroup::Logic, label: texts.chips_panel_logic },
                 YuragiChoice { value: PanelGroup::Sums, label: texts.chips_panel_sums },
                 YuragiChoice { value: PanelGroup::Memory, label: texts.chips_panel_memory },
+                YuragiChoice { value: PanelGroup::Devices, label: texts.chips_panel_devices },
             ];
             let select = YuragiSelect::new(texts.chips_panel, &groups);
             if let Some(group) = select.show(ui, state.panel) {
@@ -90,6 +91,10 @@ fn chips(ui: &mut Ui, texts: &YuragiTexts, state: &mut EditorState) {
         PanelGroup::Memory => {
             &[(texts.chips_flips, &ChipKind::FLIPS), (texts.chips_words, &ChipKind::MEMORY)]
         }
+        PanelGroup::Devices => &[
+            (texts.chips_screens, &ChipKind::DEVICES),
+            (texts.chips_computer, &ChipKind::COMPUTER),
+        ],
     };
     for (title, kinds) in groups {
         YuragiText::new(title, YuragiTypography::LABEL).show(ui);

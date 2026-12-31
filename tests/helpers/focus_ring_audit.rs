@@ -8,7 +8,7 @@ use egui::{Color32, Key, Pos2, Rect, pos2};
 use egui_kittest::kittest::{NodeT as _, Queryable as _};
 use image::RgbaImage;
 use yuragi::core::theme::{YuragiBorders, YuragiCanvas, YuragiColors, YuragiRadius, YuragiSizes};
-use yuragi::features::editor::{ConnectorRoute, ObjectId};
+use yuragi::features::editor::{Chip, ConnectorRoute, Diagram, ObjectId};
 
 use super::AppHarness;
 use super::contrast::contrast;
@@ -107,9 +107,23 @@ fn check(harness: &mut AppHarness, title: &str, rect: Rect) {
     }
 }
 
+/// Where the keys of the devices are, that touch too.
+fn keys(harness: &AppHarness, diagram: &Diagram) -> Vec<Rect> {
+    let devices = diagram.shapes().iter().filter(|shape| shape.chip.is_some());
+    let ids = devices.flat_map(|shape| {
+        let id = egui::Id::unique(("yuragi_object", shape.id.0)).with("key");
+        (0..usize::from(Chip::KEYS)).map(move |index| id.with(index))
+    });
+    let responses = ids.filter_map(|id| harness.ctx.read_response(id));
+    responses.map(|response| response.rect).collect()
+}
+
 /// Where the pieces of the scripts are.
 fn pieces(harness: &AppHarness) -> Vec<Rect> {
     let editor = harness.state().editor();
+    if let Some(player) = editor.player() {
+        return keys(harness, player.diagram());
+    }
     if !editor.blocks().is_open {
         return Vec::new();
     }

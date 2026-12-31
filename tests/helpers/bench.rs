@@ -43,6 +43,10 @@ impl Bench {
         self.player.slide(id, (value as f64 / most) as f32 * Shape::FULL);
     }
 
+    pub const fn player(&self) -> &Player {
+        &self.player
+    }
+
     pub fn tick(&mut self) {
         self.set(PinId::CLOCK, 1);
         self.set(PinId::CLOCK, 0);

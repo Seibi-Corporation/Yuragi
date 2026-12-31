@@ -5,12 +5,13 @@ use egui::{
 };
 
 use super::super::super::data::models::{ChipKind, Diagram, ObjectId, Shape, ShapeKind};
-use super::super::super::data::services::{ConnectorRoute, Player};
+use super::super::super::data::services::{ConnectorRoute, Devices, Player};
 use super::super::state::{Camera, EditorState, Stage};
 use super::canvas::{navigate, object_id};
 use super::canvas_connectors::paint_route;
 use super::canvas_overlay::pattern;
 use super::chip_names::spoken_reading;
+use super::device_keys;
 use super::editor_names::shape_name;
 use super::fork_painter::ForkPainter;
 use super::in_view::InView;
@@ -25,10 +26,13 @@ use crate::core::widgets::YuragiFocusRing;
 pub struct PlayCanvas;
 
 /// What the person did in this frame.
-enum Used {
+pub enum Used {
     Pressed(ObjectId),
     Slid(ObjectId, f32),
     Held(ObjectId, bool),
+    /// The keys of a device that are down now, one in each bit.
+    Keys(ObjectId, u64),
+    Typed(ObjectId, Vec<u8>),
     /// The keyboard went to a part, that can be out of view.
     Reached(Rect),
 }
@@ -61,6 +65,8 @@ impl PlayCanvas {
                 Some(Used::Pressed(id)) => player.press(id),
                 Some(Used::Slid(id, level)) => player.slide(id, level),
                 Some(Used::Held(id, is_down)) => player.hold(id, is_down),
+                Some(Used::Keys(id, keys)) => player.set_keys(id, keys),
+                Some(Used::Typed(id, letters)) => player.type_in(id, &letters),
                 Some(Used::Reached(_)) | None => {}
             }
         }
@@ -91,6 +97,12 @@ fn draw(
                 signal_painter::chip(ui.painter(), player, shape, frame, camera.zoom());
             }
             tell(ui, texts, player, shape, camera);
+        }
+        if shape.chip.is_some_and(|chip| chip.kind.is_device()) {
+            let frame = camera.rect_to_screen(stage.frame(shape));
+            let (what, key) = device_keys::show(ui, texts, player, shape, frame, camera.zoom());
+            used = used.or(what);
+            focused = focused.or(key);
         }
         if player.is_usable(shape) {
             let response = part(ui, texts, shape, camera.rect_to_screen(stage.frame(shape)));
@@ -169,16 +181,25 @@ fn hold(ui: &Ui, response: &Response, shape: &Shape, player: &Player) -> Option<
     (is_down != was).then_some(Used::Held(shape.id, is_down))
 }
 
-/// Says what a probe shows to who hears the screen.
+/// Says what a probe or a screen shows to who hears it.
 fn tell(ui: &Ui, texts: &YuragiTexts, player: &Player, shape: &Shape, camera: &Camera) {
-    if shape.chip.is_none_or(|chip| chip.kind != ChipKind::Probe) {
-        return;
-    }
-    let Some((reading, _)) = player.reading(shape.id, Some(1)) else { return };
+    let Some(kind) = shape.chip.map(|chip| chip.kind) else { return };
+    let words = match kind {
+        ChipKind::Probe | ChipKind::Digits | ChipKind::Segments | ChipKind::LedBar => {
+            let Some((reading, _)) = player.reading(shape.id, Some(1)) else { return };
+            spoken_reading(reading, texts)
+        }
+        ChipKind::TextScreen => {
+            let Some(keep) = player.circuit().and_then(|circuit| circuit.keeps(shape.id)) else {
+                return;
+            };
+            Devices::lines(&keep.cells).join("\n")
+        }
+        _ => return,
+    };
     let sense = Sense::hover();
     let place = camera.rect_to_screen(shape.frame);
     let response = ui.interact(place, object_id(shape.id).with("probe"), sense);
-    let words = spoken_reading(reading, texts);
     response.widget_info(|| {
         WidgetInfo::labeled(Role::Label, true, texts.chips_reads(&shape_name(shape, texts), &words))
     });

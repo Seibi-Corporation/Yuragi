@@ -2,7 +2,7 @@
 
 use egui::{Vec2, vec2};
 
-use super::{Chip, ChipKind, Pin, PinPlan, Side};
+use super::{Chip, ChipKind, DevicePlaces, Pin, PinPlan, Side};
 use crate::core::theme::YuragiCanvas;
 
 impl Chip {
@@ -21,6 +21,14 @@ impl Chip {
                 (YuragiCanvas::CHIP_SOURCE, 0.0, 0.0)
             }
             ChipKind::Alu => (YuragiCanvas::CHIP_ALU, 0.0, 0.0),
+            ChipKind::Tunnel => (YuragiCanvas::CHIP_TUNNEL, 0.0, 0.0),
+            ChipKind::Transceiver => (YuragiCanvas::CHIP_TRANSCEIVER, 0.0, 0.0),
+            ChipKind::Cpu => {
+                (YuragiCanvas::CHIP_CPU, YuragiCanvas::CHIP_CARD_GAP, YuragiCanvas::CHIP_HEADER)
+            }
+            kind if kind.is_device() => {
+                (DevicePlaces::size(self), YuragiCanvas::CHIP_CARD_GAP, 0.0)
+            }
             kind if kind.has_parts() => {
                 (YuragiCanvas::CHIP_SPLIT, YuragiCanvas::CHIP_CARD_GAP, 0.0)
             }

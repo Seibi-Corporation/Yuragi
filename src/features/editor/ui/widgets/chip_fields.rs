@@ -4,6 +4,7 @@ use super::super::super::data::models::{Chip, ChipKind, Shape, ShiftWay, Signal,
 use super::super::state::EditorState;
 use super::cells_field::CellsField;
 use super::chip_names::{shift_name, wave_name};
+use super::code_field::CodeField;
 use crate::core::l10n::YuragiTexts;
 use crate::core::theme::{YuragiColors, YuragiSpacing, YuragiTypography};
 use crate::core::widgets::{
@@ -26,9 +27,11 @@ impl ChipFields {
             whole(ui, texts.chips_parts, &mut chip.inputs, [2.0, most]);
         }
         if chip.kind.has_bits() {
-            let most = f32::from(Signal::MOST_BITS);
+            let most = f32::from(chip.kind.most_bits());
             let least = if chip.kind.has_parts() { f32::from(chip.inputs) } else { 1.0 };
-            whole(ui, texts.chips_bits, &mut chip.bits, [least, most]);
+            let is_matrix = chip.kind == ChipKind::Matrix;
+            let label = if is_matrix { texts.chips_columns } else { texts.chips_bits };
+            whole(ui, label, &mut chip.bits, [least, most]);
         }
         numbers(ui, texts, &mut chip);
         let width = ui.available_width();
@@ -61,7 +64,17 @@ impl ChipFields {
             }
         }
         match chip.kind {
-            ChipKind::Tunnel => hint(ui, texts.chips_tunnel_hint),
+            ChipKind::Tunnel => {
+                let sides = [
+                    YuragiChoice { value: false, label: texts.chips_tunnel_left },
+                    YuragiChoice { value: true, label: texts.chips_tunnel_right },
+                ];
+                let group = YuragiChoiceGroup::new(texts.chips_tunnel_side, &sides);
+                if let Some(is_reversed) = group.show(ui, chip.is_reversed) {
+                    chip.is_reversed = is_reversed;
+                }
+                hint(ui, texts.chips_tunnel_hint);
+            }
             ChipKind::Alu => hint(ui, texts.chips_alu_hint),
             _ => {}
         }
@@ -70,6 +83,9 @@ impl ChipFields {
         }
         if chip.kind.has_cells() {
             CellsField::show(ui, texts, state, shape);
+        }
+        if chip.kind == ChipKind::Cpu {
+            CodeField::show(ui, texts, state, shape);
         }
     }
 }
@@ -83,12 +99,18 @@ pub fn hint(ui: &mut Ui, words: &str) {
 /// What the choosers, the sums and the memories have.
 fn numbers(ui: &mut Ui, texts: &YuragiTexts, chip: &mut Chip) {
     if let Some(most) = chip.kind.most_choice() {
-        let is_chooser = chip.kind.is_chooser();
-        let label = if is_chooser { texts.chips_choice_bits } else { texts.chips_address_bits };
+        let ways = |chip: &Chip| chip.ways().to_string();
+        let label = match chip.kind {
+            ChipKind::Matrix => texts.chips_row_bits,
+            kind if kind.is_chooser() => texts.chips_choice_bits,
+            _ => texts.chips_address_bits,
+        };
         whole(ui, label, &mut chip.choice, [1.0, f32::from(most)]);
-        let ways = chip.ways().to_string();
-        let ways =
-            if is_chooser { texts.chips_ways_lines(&ways) } else { texts.chips_ways_words(&ways) };
+        let ways = match chip.kind {
+            ChipKind::Matrix => texts.chips_ways_rows(&ways(chip)),
+            kind if kind.is_chooser() => texts.chips_ways_lines(&ways(chip)),
+            _ => texts.chips_ways_words(&ways(chip)),
+        };
         hint(ui, &ways);
     }
     if chip.kind == ChipKind::Extender {

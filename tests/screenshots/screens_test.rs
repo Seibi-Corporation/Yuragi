@@ -225,3 +225,18 @@ fn editor_memory() {
 fn editor_lights() {
     every_scene("editor_lights", Scene::open_lights);
 }
+
+#[test]
+fn editor_devices() {
+    every_scene("editor_devices", Scene::open_devices);
+}
+
+#[test]
+fn editor_devices_in_use() {
+    every_scene("editor_devices_in_use", Scene::open_devices_in_use);
+}
+
+#[test]
+fn editor_computer() {
+    every_scene("editor_computer", Scene::open_computer);
+}

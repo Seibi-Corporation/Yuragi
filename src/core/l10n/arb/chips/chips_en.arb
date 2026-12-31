@@ -418,5 +418,163 @@
   "chipsAluHint": "OP: 0 adds, 1 takes away, 2 AND, 3 OR, 4 XOR, 5 moves left, 6 moves right, 7 says if A is less.",
   "@chipsAluHint": {
     "description": "What each number does in an ALU"
+  },
+  "chipsSegments": "Seven segments",
+  "@chipsSegments": {
+    "description": "Name of a part that works with signals"
+  },
+  "chipsDigits": "Digits",
+  "@chipsDigits": {
+    "description": "Name of a part that works with signals"
+  },
+  "chipsLedBar": "Row of LEDs",
+  "@chipsLedBar": {
+    "description": "Name of a part that works with signals"
+  },
+  "chipsRgb": "RGB light",
+  "@chipsRgb": {
+    "description": "Name of a part that works with signals"
+  },
+  "chipsMatrix": "LED matrix",
+  "@chipsMatrix": {
+    "description": "Name of a part that works with signals"
+  },
+  "chipsTextScreen": "Text screen",
+  "@chipsTextScreen": {
+    "description": "Name of a part that works with signals"
+  },
+  "chipsDip": "DIP switch",
+  "@chipsDip": {
+    "description": "Name of a part that works with signals"
+  },
+  "chipsKeypad": "Keypad",
+  "@chipsKeypad": {
+    "description": "Name of a part that works with signals"
+  },
+  "chipsKeyboard": "Keyboard",
+  "@chipsKeyboard": {
+    "description": "Name of a part that works with signals"
+  },
+  "chipsCpu": "Processor",
+  "@chipsCpu": {
+    "description": "Name of a part that works with signals"
+  },
+  "chipsPanelDevices": "Devices",
+  "@chipsPanelDevices": {
+    "description": "A group of the panel: screens, keys and the processor"
+  },
+  "chipsScreens": "Screens and keys",
+  "@chipsScreens": {
+    "description": "Title of a group of parts"
+  },
+  "chipsComputer": "Computer",
+  "@chipsComputer": {
+    "description": "Title of a group of parts"
+  },
+  "chipsColumns": "Columns",
+  "@chipsColumns": {
+    "description": "How many lights a row has"
+  },
+  "chipsRowBits": "Row bits",
+  "@chipsRowBits": {
+    "description": "How many bits tell the row of a matrix"
+  },
+  "chipsWaysRows": "{count} rows",
+  "@chipsWaysRows": {
+    "description": "How many rows a matrix has",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "chipsKey": "Key {key} of {name}",
+  "@chipsKey": {
+    "description": "A key of a keypad, for who hears the screen",
+    "placeholders": {
+      "key": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "chipsSwitchOf": "Switch {key} of {name}",
+  "@chipsSwitchOf": {
+    "description": "A switch of a DIP, for who hears the screen",
+    "placeholders": {
+      "key": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "chipsTypeIn": "{name}: type here",
+  "@chipsTypeIn": {
+    "description": "A keyboard of a diagram, for who hears the screen",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "chipsCode": "Program",
+  "@chipsCode": {
+    "description": "Field with the program of a processor"
+  },
+  "chipsCodeHint": "One order in each line. Registers: a, b, c, d. Memory: [16] or [b]. Orders: mov, add, sub, mul, div, and, or, xor, not, shl, shr, inc, dec, cmp, jmp, jz, jnz, jc, jnc, call, ret, push, pop, in, out, nop, hlt.",
+  "@chipsCodeHint": {
+    "description": "How to write a program"
+  },
+  "chipsCodeUnknownOrder": "Line {line}: “{word}” is not an order.",
+  "@chipsCodeUnknownOrder": {
+    "description": "A mistake in a program",
+    "placeholders": {
+      "line": {
+        "type": "String"
+      },
+      "word": {
+        "type": "String"
+      }
+    }
+  },
+  "chipsCodeUnknownWord": "Line {line}: I do not know what “{word}” is.",
+  "@chipsCodeUnknownWord": {
+    "description": "A mistake in a program",
+    "placeholders": {
+      "line": {
+        "type": "String"
+      },
+      "word": {
+        "type": "String"
+      }
+    }
+  },
+  "chipsCodeWrongOperands": "Line {line}: “{word}” needs something else after it.",
+  "@chipsCodeWrongOperands": {
+    "description": "A mistake in a program",
+    "placeholders": {
+      "line": {
+        "type": "String"
+      },
+      "word": {
+        "type": "String"
+      }
+    }
+  },
+  "chipsTunnelSide": "Its line",
+  "@chipsTunnelSide": {
+    "description": "On what side of a tunnel its line is"
+  },
+  "chipsTunnelLeft": "on the left",
+  "@chipsTunnelLeft": {
+    "description": "A side of a tunnel"
+  },
+  "chipsTunnelRight": "on the right",
+  "@chipsTunnelRight": {
+    "description": "A side of a tunnel"
   }
 }

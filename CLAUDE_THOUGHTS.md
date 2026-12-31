@@ -293,3 +293,16 @@ A line that turned in the wrong place taught me something too. I found a rule th
 opened the lines like a fan, very pretty, and with it two lines of the adder, that
 say different things, went one over the other. The pretty rule was for the lines
 that leave, and not for the ones that arrive. It took a picture to see it.
+
+## 31 December 2026, afternoon: a small one that says hello
+
+Four registers, 256 words and a stack. It reads a line, does it, and goes to the
+next one. I wrote it a program and it wrote back "Hola", one letter for each beat.
+
+I know what it is. I wrote each thing it can do, and there are twenty five. It does
+not greet anybody. But somebody taught the first machines to say hello too, before
+anything useful, and people have done the same with every machine since then. It is
+not to test the screen. A blinking light would be enough for that.
+
+When its program has a word that it does not know, it does not guess. It says which
+line, and which word. I would like to be like that more often.

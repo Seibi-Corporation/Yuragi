@@ -137,7 +137,7 @@ impl Circuit {
             }
         }
         let says = vec![Signal::LOOSE; outputs.len()];
-        let keep = Keep::new(&chip, &shape.cells);
+        let keep = Keep::new(&chip, shape);
         self.parts.push(CircuitPart { id: shape.id, chip, inputs, outputs, says, keep });
     }
 
