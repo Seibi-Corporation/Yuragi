@@ -5,8 +5,8 @@ A desktop diagram editor whose objects move and answer. Written in Rust.
 You draw a switch and a lamp, connect them, and the lamp turns on. You keep the
 pair as a widget and use it again in the next diagram.
 
-**It is being built in the open and cannot draw yet.** [PROGRESS.md](PROGRESS.md)
-says what works today.
+It is being built in the open. [PROGRESS.md](PROGRESS.md)
+says what works today, and [LANGUAGE.md](LANGUAGE.md) how to write animations.
 
 ## Run it
 
