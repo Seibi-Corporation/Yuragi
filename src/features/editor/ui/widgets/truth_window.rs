@@ -58,7 +58,8 @@ fn content(ui: &mut Ui, texts: &YuragiTexts, table: &TruthTable, player: &Player
     YuragiText::body(hint).color(muted).show(ui);
     ui.add_space(YuragiSpacing::GAP_8);
     let mut pressed = None;
-    ScrollArea::horizontal().show(ui, |ui| {
+    // The window scrolls up and down, and this only to the sides.
+    ScrollArea::horizontal().max_height(f32::INFINITY).show(ui, |ui| {
         // Room for the focus ring, around the table and between its rows.
         let room = egui::Frame::new().inner_margin(YuragiBorders::FOCUS_OUTSET);
         room.show(ui, |ui| {
