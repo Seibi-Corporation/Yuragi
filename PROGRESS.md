@@ -16,7 +16,6 @@
 | 12 | Studio: a timeline with sound, live or as a video | |
 | 13 | UML, and diagrams from code | |
 | 14 | Pages, layers, exports and recording | |
-| 15 | Polish, installer, video | |
 
 ## Works today
 
@@ -76,6 +75,8 @@
 
 **Batch 7, your own animations and shortcuts**
 
+- Fluid everywhere: a movement that is interrupted goes on from where it was and
+  with its speed, nothing jumps, and it looks the same at 60, 120 or 144 Hz.
 - A short language that reads as what happens: `at 30%: width 130%, height 80%,
   turn 5, curve soft`. It can also be made with fields and points, and both ways
   always say the same.
