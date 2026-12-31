@@ -7,10 +7,12 @@
 | 3 | Save and open, background, full screen | Done |
 | 4 | Reusable widgets | Done |
 | 5 | Actions: when, if, then | Done |
-| 6 | On-demand animations and their panel | Next |
-| 7 | UML, and diagrams from code | |
-| 8 | Pages, layers and exports | |
-| 9 | Polish, installer, video | |
+| 6 | Movement: animations, curves and morph | Next |
+| 7 | Blocks: the actions as pieces that snap together | |
+| 8 | Library page, pictures, and files that carry everything | |
+| 9 | UML, and diagrams from code | |
+| 10 | Pages, layers and exports | |
+| 11 | Polish, installer, video | |
 
 ## Works today
 
@@ -57,12 +59,39 @@
 | Alt while dragging | Ignore the guides |
 | Space and drag, or the wheel | Move around |
 
+## Plan of movement, blocks and library
+
+**Batch 6, movement**
+
+- On demand: hold Ctrl + A and drag to stretch like liquid, Ctrl + D and click
+  for an animated copy, and more, each in a file of its own.
+- An editor of curves with two handles, as in ease in and ease out, with a
+  preview, and curves that can be saved with a name.
+- Morph: a widget turns into another one.
+- Everything rests when the person asks for less motion.
+
+**Batch 7, blocks**
+
+- A wide panel on the right with pieces that snap together, like bricks: events,
+  conditions, waits, repeats, and effects as move, turn on, change color, animate
+  with a curve, and morph.
+- They replace the lists of the actions, and old files keep working.
+- Every piece can also be placed and moved with the keyboard.
+
+**Batch 8, library and files**
+
+- A page for the widgets: large pictures, search, groups, rename, and a preview
+  that moves.
+- Pictures: paste, drop or choose them, and copy them between diagrams.
+- `.yuragi` carries the drawing with its pictures, animations, curves and
+  blocks. `.yuragilib` carries widgets, to share them.
+
 ## Plan of the advanced options
 
 What people use draw.io for beyond boxes and arrows, taken from its menus and
 written again from zero for Yuragi.
 
-**Batch 7, UML and code**
+**Batch 9, UML and code**
 
 - Shapes: class with attributes and methods, interface, actor, use case,
   package, note, lifeline, state, and database table.
@@ -73,7 +102,7 @@ written again from zero for Yuragi.
   (`CREATE TABLE`), CSV, and a plain list with indents. All of it works offline.
 - Automatic layouts: flow, tree, radial, organic and circle.
 
-**Batch 8, order and exports**
+**Batch 10, order and exports**
 
 - Pages, layers, groups and locks.
 - Align, distribute, find and replace, copy a style.
