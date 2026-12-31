@@ -57,7 +57,7 @@ fn content(ui: &mut Ui, texts: &YuragiTexts, table: &TruthTable, player: &Player
     let hint = if table.remembers { texts.chips_table_remembers } else { texts.chips_table_hint };
     YuragiText::body(hint).color(muted).show(ui);
     ui.add_space(YuragiSpacing::GAP_8);
-    let mut pressed = None;
+    let (mut pressed, mut reached) = (None, None);
     // The window scrolls up and down, and this only to the sides.
     ScrollArea::horizontal().max_height(f32::INFINITY).show(ui, |ui| {
         // Room for the focus ring, around the table and between its rows.
@@ -68,12 +68,20 @@ fn content(ui: &mut Ui, texts: &YuragiTexts, table: &TruthTable, player: &Player
             ui.add_space(YuragiSpacing::GAP_4);
             let now = now(table, player);
             for row in 0..table.rows.len() {
-                if line(ui, texts, table, player.diagram(), row, now == Some(row)) {
+                let response = line(ui, texts, table, player.diagram(), row, now == Some(row));
+                if response.clicked() {
                     pressed = Some(row);
+                }
+                if response.gained_focus() {
+                    reached = Some(response.rect);
                 }
             }
         });
     });
+    // A scroll to the sides keeps for itself what it is asked, up and down too.
+    if let Some(reached) = reached {
+        ui.scroll_to_rect(reached.expand(YuragiSpacing::GAP_32), None);
+    }
     pressed
 }
 
@@ -138,7 +146,6 @@ fn divider(ui: &Ui, table: &TruthTable, places: &[Rect]) {
     ui.painter().vline(first.left(), range, line);
 }
 
-/// Says if it was pressed.
 fn line(
     ui: &mut Ui,
     texts: &YuragiTexts,
@@ -146,7 +153,7 @@ fn line(
     diagram: &Diagram,
     row: usize,
     is_now: bool,
-) -> bool {
+) -> egui::Response {
     let colors = YuragiColors::of(ui.ctx());
     let inputs =
         (0..table.inputs.len()).map(|index| Reading::Value(table.is_on(row, index).into()));
@@ -185,5 +192,5 @@ fn line(
     }
     divider(ui, table, &places);
     YuragiFocusRing::show(ui, &response, YuragiRadius::CONTROL);
-    response.clicked()
+    response
 }
