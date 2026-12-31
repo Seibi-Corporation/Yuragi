@@ -14,9 +14,20 @@ concurrency:
 
 jobs:
   check:
-    name: Format, rules, tests and screenshots
+    name: ${{ matrix.part.name }}
     runs-on: ubuntu-latest
     timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        # Together they are every test, each one once.
+        part:
+          - name: Format, rules and tests
+            tests: --skip screenshots::
+          - name: Screenshots
+            tests: screenshots:: --skip focus_ring_test
+          - name: Focus ring
+            tests: focus_ring_test
     steps:
       - uses: actions/checkout@v7
       - name: Install the software graphics card and the window libraries
@@ -26,11 +37,11 @@ jobs:
       - run: rustup toolchain install stable --profile minimal --component rustfmt,clippy && rustup default stable
       - run: cargo fmt --all --check
       - run: cargo clippy --workspace --all-targets --locked -- -D warnings
-      - run: cargo test --workspace --locked
+      - run: cargo test --workspace --locked -- ${{ matrix.part.tests }}
       - if: always()
         uses: actions/upload-artifact@v7
         with:
-          name: screenshots
+          name: screenshots-${{ strategy.job-index }}
           path: build/screenshots
           if-no-files-found: ignore
 

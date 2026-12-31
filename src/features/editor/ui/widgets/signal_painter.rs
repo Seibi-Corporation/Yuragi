@@ -4,7 +4,7 @@
 use egui::{Align2, Color32, Painter, Pos2, Rect, Shape as Drawn, Stroke, vec2};
 
 use super::super::super::data::models::{ChipKind, Connector, Reading, Shape};
-use super::super::super::data::services::{ConnectorRoute, Player};
+use super::super::super::data::services::Player;
 use super::super::state::Camera;
 use super::canvas_connectors::paint_line;
 use super::chip_names::short_reading;
@@ -24,14 +24,15 @@ fn look(reading: Reading, colors: YuragiColors) -> (Color32, f32) {
     }
 }
 
-/// A connector of a circuit. Says its color, or nothing if it is not one.
+/// A connector of a circuit. Says its color and its number, or
+/// nothing if it is not one.
 pub fn line(
     painter: &Painter,
     camera: &Camera,
     player: &Player,
     one: &Connector,
     route: &[Pos2],
-) -> Option<Color32> {
+) -> Option<(Color32, Option<String>)> {
     let from = player.reading(one.from, one.from_pin);
     let (reading, bits) = from.or_else(|| player.reading(one.to, one.to_pin))?;
     let colors = YuragiColors::of(painter.ctx());
@@ -46,11 +47,10 @@ pub fn line(
     } else {
         paint_line(painter, camera, route, color, thick, has_arrow);
     }
+    // The number goes after all the lines, so none covers it.
     let tells = bits > 1 || reading == Reading::Fight;
-    if tells && let Some(middle) = ConnectorRoute::middle(route) {
-        tag(painter, camera, middle, &short_reading(reading, bits), color);
-    }
-    Some(color)
+    let words = tells.then(|| short_reading(reading, bits));
+    Some((color, words))
 }
 
 /// Between how many and how many of all.
@@ -75,7 +75,7 @@ fn kept(player: &Player, shape: &Shape, colors: YuragiColors) -> Option<(String,
 }
 
 /// A number over a line.
-fn tag(painter: &Painter, camera: &Camera, place: Pos2, words: &str, color: Color32) {
+pub fn tag(painter: &Painter, camera: &Camera, place: Pos2, words: &str, color: Color32) {
     tag_at(painter, camera.to_screen(place), words, color, camera.zoom());
 }
 

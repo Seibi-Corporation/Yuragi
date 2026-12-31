@@ -143,7 +143,12 @@ fn connectors(
             continue;
         }
         let route = ConnectorRoute::of(one, (from, stage.frame(from)), (to, stage.frame(to)));
-        if let Some(color) = signal_painter::line(ui.painter(), camera, player, one, &route) {
+        if let Some((color, words)) =
+            signal_painter::line(ui.painter(), camera, player, one, &route)
+        {
+            if let Some(words) = words {
+                forks.tell(one, &route, words, color);
+            }
             forks.add(one, &route, color);
             continue;
         }
