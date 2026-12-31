@@ -1,7 +1,7 @@
 use super::yuragi_icons::icon;
 use super::{YuragiIcon, YuragiIcons};
 
-/// The icons of what moves.
+/// The icons of what moves, and of the keys.
 impl YuragiIcons {
     pub const MOTION: YuragiIcon = icon(
         "motion",
@@ -28,6 +28,17 @@ impl YuragiIcons {
         &[],
     );
 
+    pub const KEYBOARD: YuragiIcon = icon(
+        "keyboard",
+        &[
+            &[(3.0, 6.0), (21.0, 6.0), (21.0, 18.0), (3.0, 18.0), (3.0, 6.0)],
+            &[(7.0, 10.0), (7.5, 10.0)],
+            &[(11.75, 10.0), (12.25, 10.0)],
+            &[(16.5, 10.0), (17.0, 10.0)],
+            &[(8.0, 14.0), (16.0, 14.0)],
+        ],
+        &[],
+    );
     /// A line of time with its points.
     pub const ANIMATION: YuragiIcon = icon(
         "animation",

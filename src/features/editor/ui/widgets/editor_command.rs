@@ -1,8 +1,6 @@
-use egui::KeyboardShortcut;
-
 use super::super::state::EditorState;
-use crate::core::constants::YuragiShortcuts;
 use crate::core::l10n::YuragiTexts;
+use crate::core::shortcuts::YuragiAction;
 use crate::core::theme::{YuragiCanvas, YuragiIcon, YuragiIcons};
 
 /// An action with a button, a name and keys.
@@ -63,19 +61,20 @@ impl EditorCommand {
         }
     }
 
+    /// What has its keys.
     #[must_use]
-    pub const fn keys(self) -> KeyboardShortcut {
+    pub const fn action(self) -> YuragiAction {
         match self {
-            Self::Undo => YuragiShortcuts::UNDO,
-            Self::Redo => YuragiShortcuts::REDO,
-            Self::Connect => YuragiShortcuts::CONNECT,
-            Self::Duplicate => YuragiShortcuts::DUPLICATE,
-            Self::Front => YuragiShortcuts::FRONT,
-            Self::SendBack => YuragiShortcuts::SEND_BACK,
-            Self::Delete => YuragiShortcuts::DELETE,
-            Self::ZoomOut => YuragiShortcuts::ZOOM_OUT,
-            Self::ZoomIn => YuragiShortcuts::ZOOM_IN,
-            Self::Fit => YuragiShortcuts::FIT,
+            Self::Undo => YuragiAction::Undo,
+            Self::Redo => YuragiAction::Redo,
+            Self::Connect => YuragiAction::Connect,
+            Self::Duplicate => YuragiAction::Duplicate,
+            Self::Front => YuragiAction::Front,
+            Self::SendBack => YuragiAction::SendBack,
+            Self::Delete => YuragiAction::Delete,
+            Self::ZoomOut => YuragiAction::ZoomOut,
+            Self::ZoomIn => YuragiAction::ZoomIn,
+            Self::Fit => YuragiAction::Fit,
         }
     }
 

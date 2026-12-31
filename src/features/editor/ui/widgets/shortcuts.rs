@@ -6,6 +6,7 @@ use super::EditorCommand;
 use super::canvas::object_id;
 use super::canvas_text::field_id;
 use crate::core::constants::YuragiShortcuts;
+use crate::core::shortcuts::{YuragiAction, YuragiKeys};
 use crate::core::theme::YuragiCanvas;
 
 /// The keys of the canvas. They rest while a person writes in a field.
@@ -17,25 +18,15 @@ impl Shortcuts {
             return;
         }
         held(ui, state);
-        // The ones with Shift first: the others would also take them.
-        let redo = [YuragiShortcuts::REDO, YuragiShortcuts::REDO_ALTERNATE];
-        for (keys, command) in redo
-            .map(|keys| (keys, EditorCommand::Redo))
-            .into_iter()
-            .chain(EditorCommand::EDIT.map(|command| (command.keys(), command)))
-            .chain([
-                (YuragiShortcuts::DELETE_ALTERNATE, EditorCommand::Delete),
-                (YuragiShortcuts::ZOOM_IN, EditorCommand::ZoomIn),
-                (YuragiShortcuts::ZOOM_IN_ALTERNATE, EditorCommand::ZoomIn),
-                (YuragiShortcuts::ZOOM_OUT, EditorCommand::ZoomOut),
-                (YuragiShortcuts::FIT, EditorCommand::Fit),
-            ])
-        {
-            if ui.input_mut(|input| input.consume_shortcut(&keys)) {
+        let zoom = [EditorCommand::ZoomIn, EditorCommand::ZoomOut, EditorCommand::Fit];
+        let commands = EditorCommand::EDIT.into_iter().chain(zoom);
+        // The one that waits is apart, in `held`.
+        for command in commands.filter(|command| *command != EditorCommand::Duplicate) {
+            if YuragiKeys::pressed(ui, command.action()) {
                 command.run(state);
             }
         }
-        if ui.input_mut(|input| input.consume_shortcut(&YuragiShortcuts::ZOOM_RESET)) {
+        if YuragiKeys::pressed(ui, YuragiAction::ZoomReset) {
             state.camera.glide(Camera::reset_zoom);
         }
         if ui.input_mut(|input| input.consume_shortcut(&YuragiShortcuts::CANCEL)) {
@@ -45,11 +36,10 @@ impl Shortcuts {
                 state.select([]);
             }
         }
-        // The one with Shift first, as above.
-        if ui.input_mut(|input| input.consume_shortcut(&YuragiShortcuts::UNGROUP)) {
+        if YuragiKeys::pressed(ui, YuragiAction::Ungroup) {
             state.ungroup_selection();
         }
-        if ui.input_mut(|input| input.consume_shortcut(&YuragiShortcuts::GROUP)) {
+        if YuragiKeys::pressed(ui, YuragiAction::Group) {
             state.group_selection();
         }
         clipboard(ui, state);
@@ -68,10 +58,10 @@ impl Shortcuts {
 
 /// The keys that wait: with a drag or a click they do something else.
 fn held(ui: &Ui, state: &mut EditorState) {
-    for (keys, held) in [
-        (YuragiShortcuts::SELECT_ALL, Held::SelectAll),
-        (YuragiShortcuts::DUPLICATE, Held::Duplicate),
-    ] {
+    for (action, held) in
+        [(YuragiAction::SelectAll, Held::SelectAll), (YuragiAction::Duplicate, Held::Duplicate)]
+    {
+        let keys = YuragiKeys::now(ui.ctx(), action);
         // A key that is held repeats itself, and that is not another press.
         let is_new = ui.input(|input| {
             input.events.iter().any(|event| {
@@ -79,7 +69,7 @@ fn held(ui: &Ui, state: &mut EditorState) {
                     if *key == keys.logical_key)
             })
         });
-        if ui.input_mut(|input| input.consume_shortcut(&keys)) && is_new {
+        if YuragiKeys::pressed(ui, action) && is_new {
             state.hold(held);
         }
         let is_down = ui.input(|input| input.key_down(keys.logical_key));
@@ -140,7 +130,7 @@ fn arrows(ui: &Ui, state: &mut EditorState) {
 /// Opens the text of the selected shape, with what was typed already in it.
 fn write(ui: &Ui, state: &mut EditorState) {
     let Some(id) = state.single_shape().map(|shape| shape.id) else { return };
-    if ui.input_mut(|input| input.consume_shortcut(&YuragiShortcuts::WRITE)) {
+    if YuragiKeys::pressed(ui, YuragiAction::Write) {
         state.start_text(id, None);
         return;
     }

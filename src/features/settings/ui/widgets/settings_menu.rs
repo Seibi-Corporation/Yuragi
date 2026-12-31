@@ -16,6 +16,11 @@ impl SettingsMenu {
     pub fn show_apart(ui: &mut Ui, state: &mut SettingsState) {
         ui.spacing_mut().item_spacing.x = YuragiSpacing::GAP_8;
         let texts = state.language().texts();
+        let label = texts.settings_shortcuts;
+        let shortcuts = YuragiIconButton::new(YuragiIcons::KEYBOARD, label).outlined();
+        if shortcuts.show(ui).clicked() {
+            state.open_shortcuts();
+        }
         let motions = motions(texts);
         let motion = YuragiIconSelect::new(YuragiIcons::MOTION, texts.settings_motion, &motions);
         if let Some(chosen) = motion.show(ui, state.motion()) {

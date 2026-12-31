@@ -3,8 +3,8 @@ use egui::{Align, Layout, Ui};
 use super::super::state::{Camera, DocumentState, EditorState};
 use super::EditorCommand;
 use super::editor_toolbar::{command_button, tip};
-use crate::core::constants::YuragiShortcuts;
 use crate::core::l10n::YuragiTexts;
+use crate::core::shortcuts::YuragiAction;
 use crate::core::theme::{YuragiColors, YuragiIcons, YuragiSpacing, YuragiTypography};
 use crate::core::widgets::{YuragiButton, YuragiButtonVariant, YuragiIconButton, YuragiText};
 
@@ -32,7 +32,7 @@ impl StatusBar {
                 zoom(ui, texts, state);
                 command_button(ui, texts, state, EditorCommand::ZoomOut);
                 let label = texts.motion_title;
-                let tip = tip(ui, texts, label, YuragiShortcuts::ANIMATIONS);
+                let tip = tip(ui, texts, label, YuragiAction::Animations);
                 let button = YuragiIconButton::new(YuragiIcons::ANIMATION, label);
                 if button.tip(&tip).show(ui).clicked() {
                     state.edit_animation(None, texts);
@@ -51,7 +51,7 @@ fn zoom(ui: &mut Ui, texts: &YuragiTexts, state: &mut EditorState) {
     let percent = (state.camera.zoom() * f32::from(PERCENT)).round().to_string();
     let label = texts.editor_percent(&percent);
     let button = YuragiButton::new(&label, YuragiButtonVariant::Text).compact();
-    let tip = tip(ui, texts, texts.editor_zoom_reset, YuragiShortcuts::ZOOM_RESET);
+    let tip = tip(ui, texts, texts.editor_zoom_reset, YuragiAction::ZoomReset);
     if button.show(ui).on_hover_text(tip).clicked() {
         state.camera.glide(Camera::reset_zoom);
     }

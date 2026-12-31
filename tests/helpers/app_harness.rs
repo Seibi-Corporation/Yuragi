@@ -66,6 +66,7 @@ impl Scene {
             appearance: self.appearance,
             language: Some(self.language),
             motion: self.motion,
+            ..AppSettings::default()
         };
         let mut harness = Harness::builder()
             .with_size(self.size)
@@ -190,6 +191,15 @@ impl Scene {
         editor.set_entrance(id, Some(Animation::new(Recipe::Drop, 1.0)));
         editor.edit_animation(Some(CurveTarget::Entrance(id)), self.language.texts());
         harness.run_steps(3);
+        harness
+    }
+
+    /// The panel of the shortcuts, from the start screen.
+    pub fn open_shortcuts(self) -> AppHarness {
+        let mut harness = self.open();
+        harness.key_press(Key::F1);
+        harness.run_steps(3);
+        assert!(harness.state().settings().shortcuts().is_some());
         harness
     }
 

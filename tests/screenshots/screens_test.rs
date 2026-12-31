@@ -133,3 +133,8 @@ fn editor_curve() {
 fn editor_animation() {
     every_scene("editor_animation", Scene::open_animation);
 }
+
+#[test]
+fn shortcuts() {
+    every_scene("shortcuts", Scene::open_shortcuts);
+}

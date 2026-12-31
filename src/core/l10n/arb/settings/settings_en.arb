@@ -47,5 +47,86 @@
   "settingsOpen": "Settings",
   "@settingsOpen": {
     "description": "Button that opens the menu of theme, language and motion"
+  },
+  "settingsShortcuts": "Keyboard shortcuts",
+  "@settingsShortcuts": {
+    "description": "Title of the panel of keys"
+  },
+  "settingsShortcutsHint": "Choose one and press the new keys.",
+  "@settingsShortcutsHint": {
+    "description": "How to use the panel"
+  },
+  "settingsWrite": "Write in the shape",
+  "@settingsWrite": {
+    "description": "An action with keys"
+  },
+  "settingsSelectAll": "Select everything",
+  "@settingsSelectAll": {
+    "description": "An action with keys"
+  },
+  "settingsSearch": "Search",
+  "@settingsSearch": {
+    "description": "Field over a list"
+  },
+  "settingsPress": "Press the keys…",
+  "@settingsPress": {
+    "description": "A shortcut waits for its new keys"
+  },
+  "settingsKeysOf": "{action}: {keys}",
+  "@settingsKeysOf": {
+    "description": "Name of the button of a shortcut",
+    "placeholders": {
+      "action": {
+        "type": "String"
+      },
+      "keys": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsTaken": "{keys} is of “{action}”.",
+  "@settingsTaken": {
+    "description": "The keys have another action",
+    "placeholders": {
+      "keys": {
+        "type": "String"
+      },
+      "action": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsExchange": "Exchange them",
+  "@settingsExchange": {
+    "description": "Button: each action gets the keys of the other"
+  },
+  "settingsNotThose": "{keys} cannot be used: it needs Ctrl or Alt, or it already has a use in every program.",
+  "@settingsNotThose": {
+    "description": "The keys are not allowed",
+    "placeholders": {
+      "keys": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsFirstOne": "Back to the first one",
+  "@settingsFirstOne": {
+    "description": "Button at the side of a changed shortcut"
+  },
+  "settingsFirstAll": "Restore all",
+  "@settingsFirstAll": {
+    "description": "Button: every shortcut as it was"
+  },
+  "settingsDone": "Done",
+  "@settingsDone": {
+    "description": "Button: closes the panel"
+  },
+  "settingsNoResults": "Nothing has that name.",
+  "@settingsNoResults": {
+    "description": "The search found nothing"
+  },
+  "settingsFixed": "Always the same: Esc cancels, Enter writes, the arrows move, Tab goes on, and Ctrl with C, X and V copies, cuts and pastes.",
+  "@settingsFixed": {
+    "description": "Keys that cannot be changed"
   }
 }

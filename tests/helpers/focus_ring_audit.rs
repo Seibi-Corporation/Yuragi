@@ -66,6 +66,7 @@ fn check(harness: &mut AppHarness, title: &str, rect: Rect) {
         let is_dialog = harness.state().document().question().is_some()
             || harness.state().editor().curve_editing().is_some()
             || harness.state().editor().animation_editing().is_some()
+            || harness.state().settings().shortcuts().is_some()
             || egui::Popup::is_any_open(&harness.ctx);
         if is_dialog || is_under_a_panel(harness, other) {
             continue;

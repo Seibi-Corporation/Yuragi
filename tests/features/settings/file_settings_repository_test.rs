@@ -10,6 +10,7 @@ const CHOSEN: AppSettings = AppSettings {
     appearance: Appearance::HighContrast,
     language: Some(AppLanguage::Spanish),
     motion: Motion::Reduced,
+    shortcuts: std::collections::BTreeMap::new(),
 };
 
 #[test]

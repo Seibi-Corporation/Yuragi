@@ -4,12 +4,13 @@ use egui::{Context, Theme, Ui, ViewportCommand};
 
 use super::AppScreen;
 use crate::core::config::AppEnvironment;
+use crate::core::shortcuts::{YuragiAction, YuragiKeys};
 use crate::core::theme::{YuragiBrand, YuragiMotion, YuragiTypography};
 use crate::features::editor::{
     DocumentAction, DocumentState, EditorAction, EditorScreen, EditorState, LibraryState,
 };
 use crate::features::gallery::{GalleryAction, GalleryScreen};
-use crate::features::settings::{Motion, SettingsMenu, SettingsState};
+use crate::features::settings::{Motion, SettingsMenu, SettingsState, ShortcutsEditor};
 use crate::features::welcome::{WelcomeAction, WelcomeScreen};
 
 /// The whole app: which screen shows, with the theme and language chosen.
@@ -117,6 +118,10 @@ impl YuragiApp {
                 None => {}
             },
         }
+        if YuragiKeys::pressed(ui, YuragiAction::Shortcuts) {
+            self.settings.open_shortcuts();
+        }
+        ShortcutsEditor::show(ui.ctx(), &mut self.settings);
         self.editor.update(ui.ctx(), self.settings.language().texts());
     }
 
@@ -142,6 +147,7 @@ impl YuragiApp {
     fn apply_theme(&self, ctx: &Context) {
         let system_is_dark = ctx.system_theme() == Some(Theme::Dark);
         self.settings.appearance().theme(system_is_dark).apply(ctx);
+        self.settings.keys().install(ctx);
         YuragiMotion::set_reduced(ctx, self.settings.motion() == Motion::Reduced);
     }
 }

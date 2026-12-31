@@ -3,7 +3,9 @@ use egui::Ui;
 use super::super::state::SettingsState;
 use super::settings_choices::{languages, motions, themes};
 use crate::core::theme::YuragiSpacing;
-use crate::core::widgets::{YuragiChoiceGroup, YuragiNotice, YuragiTone};
+use crate::core::widgets::{
+    YuragiButton, YuragiButtonVariant, YuragiChoiceGroup, YuragiNotice, YuragiTone,
+};
 
 /// Theme, language and motion together, all in view.
 pub struct SettingsControls;
@@ -27,6 +29,11 @@ impl SettingsControls {
         let motion = YuragiChoiceGroup::new(texts.settings_motion, &motions);
         if let Some(chosen) = motion.show(ui, state.motion()) {
             state.set_motion(chosen);
+        }
+        ui.add_space(YuragiSpacing::GAP_12);
+        let label = texts.settings_shortcuts;
+        if YuragiButton::new(label, YuragiButtonVariant::Secondary).show(ui).clicked() {
+            state.open_shortcuts();
         }
         if let Some(failure) = state.failure() {
             ui.add_space(YuragiSpacing::GAP_12);

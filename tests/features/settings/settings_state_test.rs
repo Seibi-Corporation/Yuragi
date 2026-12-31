@@ -18,6 +18,7 @@ fn a_choice_counts_at_once_and_is_stored() {
             appearance: Appearance::Dark,
             language: Some(AppLanguage::Spanish),
             motion: Motion::Reduced,
+            ..AppSettings::default()
         }
     );
     assert_eq!(*repository.saves.borrow(), 3);

@@ -12,5 +12,20 @@
   "settingsMotion": "Movimiento",
   "settingsMotionFull": "Completo",
   "settingsMotionReduced": "Reducido",
-  "settingsOpen": "Ajustes"
+  "settingsOpen": "Ajustes",
+  "settingsShortcuts": "Atajos del teclado",
+  "settingsShortcutsHint": "Elige uno y presiona las teclas nuevas.",
+  "settingsWrite": "Escribir en la figura",
+  "settingsSelectAll": "Seleccionar todo",
+  "settingsSearch": "Buscar",
+  "settingsPress": "Presiona las teclas…",
+  "settingsKeysOf": "{action}: {keys}",
+  "settingsTaken": "{keys} es de «{action}».",
+  "settingsExchange": "Intercambiarlos",
+  "settingsNotThose": "{keys} no se puede usar: necesita Ctrl o Alt, o ya tiene un uso en todos los programas.",
+  "settingsFirstOne": "Volver al original",
+  "settingsFirstAll": "Restaurar todos",
+  "settingsDone": "Listo",
+  "settingsNoResults": "Nada tiene ese nombre.",
+  "settingsFixed": "Siempre iguales: Esc cancela, Enter escribe, las flechas mueven, Tab avanza y Ctrl con C, X y V copia, corta y pega."
 }

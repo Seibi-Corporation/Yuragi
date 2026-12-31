@@ -1,0 +1,145 @@
+use egui::{Key, KeyboardShortcut, Modifiers};
+use serde::{Deserialize, Serialize};
+
+use crate::core::l10n::YuragiTexts;
+
+/// Everything that has keys of its own, which a person can change.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum YuragiAction {
+    New,
+    Open,
+    Save,
+    SaveAs,
+    Test,
+    FullScreen,
+    Animations,
+    Shortcuts,
+    Undo,
+    Redo,
+    Write,
+    SelectAll,
+    Duplicate,
+    Delete,
+    Connect,
+    Group,
+    Ungroup,
+    Front,
+    SendBack,
+    ZoomIn,
+    ZoomOut,
+    ZoomReset,
+    Fit,
+}
+
+impl YuragiAction {
+    pub const ALL: [Self; 23] = [
+        Self::New,
+        Self::Open,
+        Self::Save,
+        Self::SaveAs,
+        Self::Test,
+        Self::FullScreen,
+        Self::Animations,
+        Self::Shortcuts,
+        Self::Undo,
+        Self::Redo,
+        Self::Write,
+        Self::SelectAll,
+        Self::Duplicate,
+        Self::Delete,
+        Self::Connect,
+        Self::Group,
+        Self::Ungroup,
+        Self::Front,
+        Self::SendBack,
+        Self::ZoomIn,
+        Self::ZoomOut,
+        Self::ZoomReset,
+        Self::Fit,
+    ];
+
+    /// The keys it has until the person chooses others. `COMMAND` is Ctrl, or
+    /// ⌘ on a Mac.
+    #[must_use]
+    pub const fn first_keys(self) -> KeyboardShortcut {
+        match self {
+            Self::New => command(Key::N),
+            Self::Open => command(Key::O),
+            Self::Save => command(Key::S),
+            Self::SaveAs => command_shift(Key::S),
+            Self::Test => plain(Key::F5),
+            Self::FullScreen => plain(Key::F11),
+            Self::Animations => command(Key::M),
+            Self::Shortcuts => plain(Key::F1),
+            Self::Undo => command(Key::Z),
+            Self::Redo => command_shift(Key::Z),
+            Self::Write => plain(Key::F2),
+            Self::SelectAll => command(Key::A),
+            Self::Duplicate => command(Key::D),
+            Self::Delete => plain(Key::Delete),
+            Self::Connect => command(Key::L),
+            Self::Group => command(Key::G),
+            Self::Ungroup => command_shift(Key::G),
+            Self::Front => command(Key::CloseBracket),
+            Self::SendBack => command(Key::OpenBracket),
+            Self::ZoomIn => command(Key::Plus),
+            Self::ZoomOut => command(Key::Minus),
+            Self::ZoomReset => command(Key::Num0),
+            Self::Fit => command(Key::Num1),
+        }
+    }
+
+    /// Other keys that people try. They answer while nothing else has them.
+    #[must_use]
+    pub const fn other_keys(self) -> Option<KeyboardShortcut> {
+        match self {
+            Self::Redo => Some(command(Key::Y)),
+            Self::Delete => Some(plain(Key::Backspace)),
+            // Plus without Shift, on most keyboards.
+            Self::ZoomIn => Some(command(Key::Equals)),
+            _ => None,
+        }
+    }
+
+    #[must_use]
+    pub const fn label(self, texts: &YuragiTexts) -> &'static str {
+        match self {
+            Self::New => texts.editor_new,
+            Self::Open => texts.editor_open,
+            Self::Save => texts.editor_save,
+            Self::SaveAs => texts.editor_save_as,
+            Self::Test => texts.editor_test,
+            Self::FullScreen => texts.editor_full_screen,
+            Self::Animations => texts.motion_title,
+            Self::Shortcuts => texts.settings_shortcuts,
+            Self::Undo => texts.editor_undo,
+            Self::Redo => texts.editor_redo,
+            Self::Write => texts.settings_write,
+            Self::SelectAll => texts.settings_select_all,
+            Self::Duplicate => texts.editor_duplicate,
+            Self::Delete => texts.editor_delete,
+            Self::Connect => texts.editor_connect,
+            Self::Group => texts.editor_group,
+            Self::Ungroup => texts.editor_ungroup,
+            Self::Front => texts.editor_front,
+            Self::SendBack => texts.editor_send_back,
+            Self::ZoomIn => texts.editor_zoom_in,
+            Self::ZoomOut => texts.editor_zoom_out,
+            Self::ZoomReset => texts.editor_zoom_reset,
+            Self::Fit => texts.editor_fit,
+        }
+    }
+}
+
+const fn plain(key: Key) -> KeyboardShortcut {
+    KeyboardShortcut::new(Modifiers::NONE, key)
+}
+
+const fn command(key: Key) -> KeyboardShortcut {
+    KeyboardShortcut::new(Modifiers::COMMAND, key)
+}
+
+const fn command_shift(key: Key) -> KeyboardShortcut {
+    KeyboardShortcut::new(Modifiers::COMMAND.plus(Modifiers::SHIFT), key)
+}

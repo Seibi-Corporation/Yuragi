@@ -5,8 +5,8 @@ use super::super::widgets::{
     AnimationEditor, BackgroundPanel, Canvas, CurveEditor, DocumentKeys, DocumentToast,
     EditorToolbar, Inspector, PlayBar, PlayCanvas, SaveQuestion, ShapesPanel, Shortcuts, StatusBar,
 };
-use crate::core::constants::YuragiShortcuts;
 use crate::core::l10n::YuragiTexts;
+use crate::core::shortcuts::{YuragiAction, YuragiKeys};
 use crate::core::theme::{YuragiBorders, YuragiColors, YuragiSizes, YuragiSpacing};
 
 /// What the person asked for. The app decides where it leads.
@@ -131,9 +131,9 @@ impl EditorScreen {
         DocumentToast::show(ui.ctx(), texts, document, library, state.camera.view());
         CurveEditor::show(ui.ctx(), texts, state, library);
         AnimationEditor::show(ui.ctx(), texts, state, library);
-        let is_editing = state.curve_editing().is_some() || state.animation_editing().is_some();
-        if document.question().is_none() && !is_editing {
-            if ui.input_mut(|input| input.consume_shortcut(&YuragiShortcuts::ANIMATIONS)) {
+        // A window over everything keeps the keys for itself.
+        if ui.memory(egui::Memory::top_modal_layer).is_none() {
+            if YuragiKeys::pressed(ui, YuragiAction::Animations) {
                 state.edit_animation(None, texts);
             }
             DocumentKeys::answer(ui, state, document);

@@ -453,6 +453,36 @@ pub struct YuragiTexts {
     pub settings_motion_reduced: &'static str,
     /// Button that opens the menu of theme, language and motion
     pub settings_open: &'static str,
+    /// Title of the panel of keys
+    pub settings_shortcuts: &'static str,
+    /// How to use the panel
+    pub settings_shortcuts_hint: &'static str,
+    /// An action with keys
+    pub settings_write: &'static str,
+    /// An action with keys
+    pub settings_select_all: &'static str,
+    /// Field over a list
+    pub settings_search: &'static str,
+    /// A shortcut waits for its new keys
+    pub settings_press: &'static str,
+    /// Name of the button of a shortcut
+    settings_keys_of_template: &'static str,
+    /// The keys have another action
+    settings_taken_template: &'static str,
+    /// Button: each action gets the keys of the other
+    pub settings_exchange: &'static str,
+    /// The keys are not allowed
+    settings_not_those_template: &'static str,
+    /// Button at the side of a changed shortcut
+    pub settings_first_one: &'static str,
+    /// Button: every shortcut as it was
+    pub settings_first_all: &'static str,
+    /// Button: closes the panel
+    pub settings_done: &'static str,
+    /// The search found nothing
+    pub settings_no_results: &'static str,
+    /// Keys that cannot be changed
+    pub settings_fixed: &'static str,
     /// Main line of the start screen
     pub welcome_title: &'static str,
     /// Explains what can be done in this version
@@ -692,6 +722,21 @@ impl YuragiTexts {
         settings_motion_full: "Full",
         settings_motion_reduced: "Reduced",
         settings_open: "Settings",
+        settings_shortcuts: "Keyboard shortcuts",
+        settings_shortcuts_hint: "Choose one and press the new keys.",
+        settings_write: "Write in the shape",
+        settings_select_all: "Select everything",
+        settings_search: "Search",
+        settings_press: "Press the keys…",
+        settings_keys_of_template: "{action}: {keys}",
+        settings_taken_template: "{keys} is of “{action}”.",
+        settings_exchange: "Exchange them",
+        settings_not_those_template: "{keys} cannot be used: it needs Ctrl or Alt, or it already has a use in every program.",
+        settings_first_one: "Back to the first one",
+        settings_first_all: "Restore all",
+        settings_done: "Done",
+        settings_no_results: "Nothing has that name.",
+        settings_fixed: "Always the same: Esc cancels, Enter writes, the arrows move, Tab goes on, and Ctrl with C, X and V copies, cuts and pastes.",
         welcome_title: "Diagrams that move and answer",
         welcome_message: "Draw shapes, join them and make them move.",
         welcome_start: "Start drawing",
@@ -925,6 +970,21 @@ impl YuragiTexts {
         settings_motion_full: "Completo",
         settings_motion_reduced: "Reducido",
         settings_open: "Ajustes",
+        settings_shortcuts: "Atajos del teclado",
+        settings_shortcuts_hint: "Elige uno y presiona las teclas nuevas.",
+        settings_write: "Escribir en la figura",
+        settings_select_all: "Seleccionar todo",
+        settings_search: "Buscar",
+        settings_press: "Presiona las teclas…",
+        settings_keys_of_template: "{action}: {keys}",
+        settings_taken_template: "{keys} es de «{action}».",
+        settings_exchange: "Intercambiarlos",
+        settings_not_those_template: "{keys} no se puede usar: necesita Ctrl o Alt, o ya tiene un uso en todos los programas.",
+        settings_first_one: "Volver al original",
+        settings_first_all: "Restaurar todos",
+        settings_done: "Listo",
+        settings_no_results: "Nada tiene ese nombre.",
+        settings_fixed: "Siempre iguales: Esc cancela, Enter escribe, las flechas mueven, Tab avanza y Ctrl con C, X y V copia, corta y pega.",
         welcome_title: "Diagramas que se mueven y responden",
         welcome_message: "Dibuja figuras, únelas y dales movimiento.",
         welcome_start: "Empezar a dibujar",
@@ -1044,5 +1104,23 @@ impl YuragiTexts {
     #[must_use]
     pub fn motion_point(&self, moment: &str) -> String {
         self.motion_point_template.replace("{moment}", moment)
+    }
+
+    /// Name of the button of a shortcut
+    #[must_use]
+    pub fn settings_keys_of(&self, action: &str, keys: &str) -> String {
+        self.settings_keys_of_template.replace("{action}", action).replace("{keys}", keys)
+    }
+
+    /// The keys have another action
+    #[must_use]
+    pub fn settings_taken(&self, keys: &str, action: &str) -> String {
+        self.settings_taken_template.replace("{keys}", keys).replace("{action}", action)
+    }
+
+    /// The keys are not allowed
+    #[must_use]
+    pub fn settings_not_those(&self, keys: &str) -> String {
+        self.settings_not_those_template.replace("{keys}", keys)
     }
 }

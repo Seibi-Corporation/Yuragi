@@ -13,7 +13,8 @@ fn every_command_has_its_own_name_icon_and_keys() {
     let texts = AppLanguage::English.texts();
     let names: BTreeSet<_> = all().map(|command| command.label(texts)).collect();
     let icons: BTreeSet<_> = all().map(|command| command.icon().name).collect();
-    let keys: BTreeSet<_> = all().map(|command| format!("{:?}", command.keys())).collect();
+    let keys: BTreeSet<_> =
+        all().map(|command| format!("{:?}", command.action().first_keys())).collect();
     assert_eq!([names.len(), icons.len(), keys.len()], [all().count(); 3]);
 }
 

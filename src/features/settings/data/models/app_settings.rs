@@ -1,6 +1,9 @@
+use std::collections::BTreeMap;
+
 use serde::{Deserialize, Serialize};
 
 use crate::core::l10n::AppLanguage;
+use crate::core::shortcuts::KeysEntry;
 use crate::core::theme::YuragiTheme;
 
 /// The theme a person asks for. `System` follows the computer.
@@ -38,11 +41,13 @@ pub enum Motion {
 
 /// Everything a person has chosen. A missing field keeps its default, so an
 /// old file still opens.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Default, Serialize, Deserialize)]
+#[derive(Debug, Clone, PartialEq, Eq, Default, Serialize, Deserialize)]
 #[serde(default)]
 pub struct AppSettings {
     pub appearance: Appearance,
     pub motion: Motion,
     /// `None` until it is chosen: the language of the computer.
     pub language: Option<AppLanguage>,
+    /// Only the ones that are not as they came.
+    pub shortcuts: BTreeMap<String, KeysEntry>,
 }

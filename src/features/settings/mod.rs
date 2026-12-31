@@ -5,5 +5,5 @@ mod ui;
 
 pub use data::models::{AppSettings, Appearance, Motion};
 pub use data::repositories::{FileSettingsRepository, SettingsRepository};
-pub use ui::state::SettingsState;
-pub use ui::widgets::SettingsMenu;
+pub use ui::state::{Doubt, SettingsState, ShortcutsEditing};
+pub use ui::widgets::{SettingsMenu, ShortcutsEditor};

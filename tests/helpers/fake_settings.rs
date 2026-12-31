@@ -21,14 +21,14 @@ impl FakeSettings {
 
 impl SettingsRepository for FakeSettings {
     fn load(&self) -> Result<AppSettings, Failure> {
-        Ok(*self.stored.borrow())
+        Ok(self.stored.borrow().clone())
     }
 
     fn save(&self, settings: &AppSettings) -> Result<(), Failure> {
         if self.broken {
             return Err(Failure::Storage);
         }
-        *self.stored.borrow_mut() = *settings;
+        *self.stored.borrow_mut() = settings.clone();
         *self.saves.borrow_mut() += 1;
         Ok(())
     }

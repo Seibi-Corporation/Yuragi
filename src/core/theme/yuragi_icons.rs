@@ -264,6 +264,7 @@ impl YuragiIcons {
         Self::LANGUAGE,
         Self::MOTION,
         Self::ANIMATION,
+        Self::KEYBOARD,
     ];
 }
 
