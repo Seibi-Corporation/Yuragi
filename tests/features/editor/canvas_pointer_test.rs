@@ -55,10 +55,10 @@ fn right_dot(harness: &AppHarness, text: &str) -> Pos2 {
 #[test]
 fn a_shape_is_dragged_from_the_panel_to_its_place() {
     let mut harness = Scene::default().open_editor();
-    let from = harness.get_by_label("Triangle").rect().center();
+    let from = harness.get_by_label("Rectangle").rect().center();
     drag(&mut harness, from, pos2(600.0, 400.0));
     let new = editor(&harness).single_shape().unwrap();
-    assert_eq!(new.kind, ShapeKind::Triangle);
+    assert_eq!(new.kind, ShapeKind::Rectangle);
     let center = editor(&harness).camera.to_screen(new.frame.center());
     assert!(center.distance(pos2(600.0, 400.0)) < 8.0, "{center:?}");
 }
@@ -66,7 +66,7 @@ fn a_shape_is_dragged_from_the_panel_to_its_place() {
 #[test]
 fn a_shape_dropped_on_a_panel_is_not_added() {
     let mut harness = Scene::default().open_editor();
-    let from = harness.get_by_label("Triangle").rect().center();
+    let from = harness.get_by_label("Rectangle").rect().center();
     drag(&mut harness, from, pos2(500.0, 20.0));
     assert!(editor(&harness).diagram().shapes().is_empty());
 }

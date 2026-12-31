@@ -158,9 +158,9 @@ fn every_control_of_the_workshop_shows_its_ring() {
 
 #[test]
 fn every_gate_shows_its_ring() {
-    // 20 of the bars and the panel, 21 to add, 24 of the selection and the 21
+    // 20 of the bars and the panel, 24 to add, 24 of the selection and the 24
     // gates of the diagram, that are told apart by their numbers.
-    walk(Scene::open_gates, 86);
+    walk(Scene::open_gates, 92);
 }
 
 #[test]
