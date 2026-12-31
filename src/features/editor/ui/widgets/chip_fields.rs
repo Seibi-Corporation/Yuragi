@@ -1,8 +1,9 @@
 use egui::Ui;
 
-use super::super::super::data::models::{Chip, ChipKind, Shape, Signal, WaveForm};
+use super::super::super::data::models::{Chip, ChipKind, Shape, ShiftWay, Signal, WaveForm};
 use super::super::state::EditorState;
-use super::chip_names::wave_name;
+use super::cells_field::CellsField;
+use super::chip_names::{shift_name, wave_name};
 use crate::core::l10n::YuragiTexts;
 use crate::core::theme::{YuragiColors, YuragiSpacing, YuragiTypography};
 use crate::core::widgets::{
@@ -20,10 +21,16 @@ impl ChipFields {
             let most = f32::from(Chip::MOST_INPUTS);
             whole(ui, texts.chips_inputs, &mut chip.inputs, [2.0, most]);
         }
+        if chip.kind.has_parts() {
+            let most = f32::from(chip.bits.clamp(2, Chip::MOST_INPUTS));
+            whole(ui, texts.chips_parts, &mut chip.inputs, [2.0, most]);
+        }
         if chip.kind.has_bits() {
             let most = f32::from(Signal::MOST_BITS);
-            whole(ui, texts.chips_bits, &mut chip.bits, [1.0, most]);
+            let least = if chip.kind.has_parts() { f32::from(chip.inputs) } else { 1.0 };
+            whole(ui, texts.chips_bits, &mut chip.bits, [least, most]);
         }
+        numbers(ui, texts, &mut chip);
         let width = ui.available_width();
         if chip.kind.has_hertz() {
             YuragiNumberField::new(texts.chips_hertz, width)
@@ -53,13 +60,56 @@ impl ChipFields {
                 chip.is_box = is_box;
             }
         }
-        if chip.kind == ChipKind::Tunnel {
-            let muted = YuragiColors::of(ui.ctx()).muted;
-            let hint = YuragiText::new(texts.chips_tunnel_hint, YuragiTypography::CAPTION);
-            hint.color(muted).show(ui);
+        match chip.kind {
+            ChipKind::Tunnel => hint(ui, texts.chips_tunnel_hint),
+            ChipKind::Alu => hint(ui, texts.chips_alu_hint),
+            _ => {}
         }
         if chip != was {
             state.set_chip(shape.id, chip);
+        }
+        if chip.kind.has_cells() {
+            CellsField::show(ui, texts, state, shape);
+        }
+    }
+}
+
+/// A few words below a field.
+pub fn hint(ui: &mut Ui, words: &str) {
+    let muted = YuragiColors::of(ui.ctx()).muted;
+    YuragiText::new(words, YuragiTypography::CAPTION).color(muted).show(ui);
+}
+
+/// What the choosers, the sums and the memories have.
+fn numbers(ui: &mut Ui, texts: &YuragiTexts, chip: &mut Chip) {
+    if let Some(most) = chip.kind.most_choice() {
+        let is_chooser = chip.kind.is_chooser();
+        let label = if is_chooser { texts.chips_choice_bits } else { texts.chips_address_bits };
+        whole(ui, label, &mut chip.choice, [1.0, f32::from(most)]);
+        let ways = chip.ways().to_string();
+        let ways =
+            if is_chooser { texts.chips_ways_lines(&ways) } else { texts.chips_ways_words(&ways) };
+        hint(ui, &ways);
+    }
+    if chip.kind == ChipKind::Extender {
+        let most = f32::from(Signal::MOST_BITS);
+        whole(ui, texts.chips_wide, &mut chip.wide, [1.0, most]);
+    }
+    if chip.kind == ChipKind::Shifter {
+        let ways =
+            ShiftWay::ALL.map(|value| YuragiChoice { value, label: shift_name(value, texts) });
+        if let Some(way) = YuragiSelect::new(texts.chips_shift, &ways).show(ui, chip.shift) {
+            chip.shift = way;
+        }
+    }
+    if chip.kind.has_sign() {
+        let signs = [
+            YuragiChoice { value: false, label: texts.chips_unsigned },
+            YuragiChoice { value: true, label: texts.chips_signed },
+        ];
+        let group = YuragiChoiceGroup::new(texts.chips_numbers, &signs);
+        if let Some(is_signed) = group.show(ui, chip.is_signed) {
+            chip.is_signed = is_signed;
         }
     }
 }

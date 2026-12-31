@@ -12,6 +12,7 @@ use super::canvas_connectors::paint_route;
 use super::canvas_overlay::pattern;
 use super::chip_names::spoken_reading;
 use super::editor_names::shape_name;
+use super::fork_painter::ForkPainter;
 use super::in_view::InView;
 use super::moving_shape::paint_moving;
 use super::part_painter::knob_radius;
@@ -121,6 +122,7 @@ fn connectors(
     area: Rect,
 ) {
     let colors = YuragiColors::of(ui.ctx());
+    let mut forks = ForkPainter::default();
     for one in diagram.connectors() {
         let ends = (diagram.shape(one.from), diagram.shape(one.to));
         let (Some(from), Some(to)) = ends else { continue };
@@ -129,12 +131,14 @@ fn connectors(
             continue;
         }
         let route = ConnectorRoute::of(one, (from, stage.frame(from)), (to, stage.frame(to)));
-        if signal_painter::line(ui.painter(), camera, player, one, &route) {
+        if let Some(color) = signal_painter::line(ui.painter(), camera, player, one, &route) {
+            forks.add(one, &route, color);
             continue;
         }
         let color = if from.is_on() { colors.selection } else { colors.text };
         paint_route(ui.painter(), camera, &route, color);
     }
+    forks.paint(ui.painter(), camera);
 }
 
 fn part(ui: &Ui, texts: &YuragiTexts, shape: &Shape, frame: Rect) -> Response {

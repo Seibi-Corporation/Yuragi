@@ -74,6 +74,8 @@ struct ShapeEntry {
     asks: bool,
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pins: Vec<Pin>,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    cells: Vec<u64>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     chip: Option<Chip>,
 }
@@ -112,6 +114,7 @@ impl DiagramFile {
             states: shape.looks.clone(),
             asks: shape.is_asked,
             // The ones of a chip come from what it is.
+            cells: shape.cells.clone(),
             pins: if shape.chip.is_some() { Vec::new() } else { shape.pins.clone() },
             chip: shape.chip,
         });
@@ -198,6 +201,7 @@ impl ShapeEntry {
             && self.pins.iter().all(Pin::is_right)
             && self.chip.is_some() == (self.kind == ShapeKind::Chip)
             && self.chip.is_none_or(|chip| chip.is_right())
+            && self.cells.len() <= Chip::MOST_CELLS
             && self.group.is_none_or(|group| group < u32::MAX / 2);
         is_right.then(|| Shape {
             id: self.id,
@@ -215,6 +219,7 @@ impl ShapeEntry {
             is_asked: self.asks,
             pins: self.chip.map_or(self.pins, |chip| chip.pins()),
             chip: self.chip,
+            cells: self.cells,
         })
     }
 }

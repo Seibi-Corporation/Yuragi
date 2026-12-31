@@ -11,7 +11,7 @@ impl YuragiSizes {
     pub const ICON: f32 = 20.0;
     pub const ICON_LARGE: f32 = 32.0;
     /// The panel with the shapes, and one of them.
-    pub const SHAPES_PANEL: f32 = 104.0;
+    pub const SHAPES_PANEL: f32 = 120.0;
     pub const SHAPE_TILE: f32 = 64.0;
     pub const SHAPE_SAMPLE: [f32; 2] = [36.0, 24.0];
     /// The panel of what is selected.

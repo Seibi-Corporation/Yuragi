@@ -14,6 +14,8 @@ pub enum PanelGroup {
     #[default]
     Shapes,
     Logic,
+    Sums,
+    Memory,
 }
 
 impl EditorState {
@@ -41,6 +43,15 @@ impl EditorState {
                 shape.frame = Rect::from_min_size(shape.frame.min, size);
             }
             diagram.set_chip(id, chip);
+        });
+    }
+
+    /// What a memory has from the start.
+    pub fn set_cells(&mut self, id: ObjectId, cells: Vec<u64>) {
+        self.change(Some(Change::Chip(id)), |diagram| {
+            if let Some(shape) = diagram.shape_mut(id) {
+                shape.cells = cells;
+            }
         });
     }
 

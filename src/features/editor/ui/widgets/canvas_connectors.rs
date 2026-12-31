@@ -8,6 +8,7 @@ use super::super::super::data::services::ConnectorRoute;
 use super::super::state::{Camera, EditorState};
 use super::canvas::object_id;
 use super::editor_names::connector_name;
+use super::fork_painter::ForkPainter;
 use super::in_view::InView;
 use crate::core::l10n::YuragiTexts;
 use crate::core::theme::{YuragiCanvas, YuragiColors};
@@ -24,6 +25,7 @@ pub fn show(ui: &Ui, texts: &YuragiTexts, state: &mut EditorState) -> Option<Res
     };
     let in_view = InView::of(ui, &state.camera);
     let connectors = in_view.pick(diagram.connectors(), |one| one.id, place);
+    let mut forks = ForkPainter::default();
     for one in connectors {
         let ends = (state.diagram().shape(one.from), state.diagram().shape(one.to));
         let (Some(from), Some(to)) = ends else { continue };
@@ -67,10 +69,12 @@ pub fn show(ui: &Ui, texts: &YuragiTexts, state: &mut EditorState) -> Option<Res
         let color = if is_marked { colors.selection } else { colors.text };
         let has_arrow = one.to_pin.is_none();
         paint_line(ui.painter(), &state.camera, &route, color, 1.0, has_arrow);
+        forks.add(&one, &route, color);
         if response.has_focus() {
             focused = Some(response);
         }
     }
+    forks.paint(ui.painter(), &state.camera);
     focused
 }
 

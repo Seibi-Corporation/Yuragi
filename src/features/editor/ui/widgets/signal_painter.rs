@@ -23,18 +23,16 @@ fn look(reading: Reading, colors: YuragiColors) -> (Color32, f32) {
     }
 }
 
-/// A connector of a circuit. Says if it was one.
+/// A connector of a circuit. Says its color, or nothing if it is not one.
 pub fn line(
     painter: &Painter,
     camera: &Camera,
     player: &Player,
     one: &Connector,
     route: &[Pos2],
-) -> bool {
+) -> Option<Color32> {
     let from = player.reading(one.from, one.from_pin);
-    let Some((reading, bits)) = from.or_else(|| player.reading(one.to, one.to_pin)) else {
-        return false;
-    };
+    let (reading, bits) = from.or_else(|| player.reading(one.to, one.to_pin))?;
     let colors = YuragiColors::of(painter.ctx());
     let (color, thick) = look(reading, colors);
     let is_dashed = reading == Reading::Loose;
@@ -51,22 +49,47 @@ pub fn line(
     if tells && let Some(middle) = ConnectorRoute::middle(route) {
         tag(painter, camera, middle, &short_reading(reading, bits), color);
     }
-    true
+    Some(color)
+}
+
+/// Between how many and how many of all.
+const OF: char = '/';
+
+/// What a part remembers, as short as it can be painted.
+fn kept(player: &Player, shape: &Shape, colors: YuragiColors) -> Option<(String, Color32)> {
+    let chip = shape.chip?;
+    let keep = player.circuit()?.keeps(shape.id)?;
+    let words = match chip.kind {
+        // How many of all.
+        ChipKind::Fifo | ChipKind::Stack => {
+            [keep.cells.len(), chip.ways()].map(|count| count.to_string()).join(&OF.to_string())
+        }
+        ChipKind::Register | ChipKind::ShiftRegister | ChipKind::Counter => {
+            short_reading(keep.value.map_or(Reading::Fight, Reading::Value), chip.bits)
+        }
+        _ => return None,
+    };
+    let is_empty = keep.value == Some(0) && keep.cells.is_empty();
+    Some((words, if is_empty { colors.border } else { colors.selection }))
 }
 
 /// A number over a line.
 fn tag(painter: &Painter, camera: &Camera, place: Pos2, words: &str, color: Color32) {
+    tag_at(painter, camera.to_screen(place), words, color, camera.zoom());
+}
+
+fn tag_at(painter: &Painter, place: Pos2, words: &str, color: Color32, zoom: f32) {
     let mut font = YuragiTypography::CAPTION.font();
-    font.size *= camera.zoom();
+    font.size *= zoom;
     if font.size < YuragiCanvas::TEXT_VISIBLE {
         return;
     }
     let colors = YuragiColors::of(painter.ctx());
     let words = painter.layout_no_wrap(words.to_owned(), font, colors.text);
-    let place = Align2::CENTER_CENTER.anchor_size(camera.to_screen(place), words.size());
-    let card = place.expand2(vec2(YuragiSpacing::GAP_4, 0.0) * camera.zoom());
+    let place = Align2::CENTER_CENTER.anchor_size(place, words.size());
+    let card = place.expand2(vec2(YuragiSpacing::GAP_4, 0.0) * zoom);
     let border = Stroke::new(1.0, color);
-    let radius = YuragiRadius::CONTROL * camera.zoom() / 2.0;
+    let radius = YuragiRadius::CONTROL * zoom / 2.0;
     painter.rect(card, radius, colors.surface, border, egui::StrokeKind::Outside);
     painter.galley(place.min, words, colors.text);
 }
@@ -93,6 +116,9 @@ pub fn chip(painter: &Painter, player: &Player, shape: &Shape, frame: Rect, zoom
         let words = short_reading(reading, bits);
         let own = shape.swatch.colors(crate::core::theme::YuragiTheme::current(painter.ctx()));
         ChipPainter::words(painter, body, &words, own.text, zoom);
+    }
+    if let Some((words, color)) = kept(player, shape, colors) {
+        tag_at(painter, body.center_bottom(), &words, color, zoom);
     }
     let is_down = player.circuit().is_some_and(|circuit| circuit.is_pressed(shape.id));
     if chip.kind == ChipKind::Push && is_down {

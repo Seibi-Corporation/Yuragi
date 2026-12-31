@@ -1,7 +1,11 @@
 use std::collections::{BTreeSet, HashMap};
 
-use super::super::models::{Chip, ChipKind, ObjectId, Signal};
-use super::Logic;
+use super::super::models::{Chip, ChipKind, ObjectId, PinId, Signal};
+use super::arithmetic::Arithmetic;
+use super::choosing::Choosing;
+use super::logic::Logic;
+use super::memory::{Keep, Memory};
+use super::reads::Reads;
 use crate::core::theme::YuragiMotion;
 
 /// How many turns a change can take at once. A ring that never rests goes on in
@@ -10,17 +14,26 @@ const MOST_TURNS: u32 = 1000;
 /// The number of a line in the list.
 pub type Line = usize;
 
+/// Where a part touches a line.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct PartPin {
+    pub id: u32,
+    /// `None` when it is not joined.
+    pub line: Option<Line>,
+    pub bits: u8,
+}
+
 /// A part and the lines it touches.
 #[derive(Debug, Clone, PartialEq)]
 pub struct CircuitPart {
     pub id: ObjectId,
     pub chip: Chip,
-    /// By the order of its pins. `None` is a pin that is not joined.
-    pub inputs: Vec<Option<Line>>,
-    pub control: Option<Line>,
-    pub output: Option<Line>,
-    /// What it says now.
-    pub says: Signal,
+    /// What it reads, by the order of its pins.
+    pub inputs: Vec<PartPin>,
+    /// Where it speaks, and what it says now in each one.
+    pub outputs: Vec<PartPin>,
+    pub says: Vec<Signal>,
+    pub keep: Keep,
 }
 
 /// All the lines and parts of a diagram, working. Every part takes one turn to
@@ -35,8 +48,9 @@ pub struct Circuit {
     /// What resistors say, for when nobody else does.
     pub(super) pulls: Vec<Signal>,
     pub(super) parts: Vec<CircuitPart>,
-    /// The parts that write in each line, and the ones that read it.
-    pub(super) writers: Vec<Vec<usize>>,
+    /// The parts that write in each line, with the number of their output, and
+    /// the ones that read it.
+    pub(super) writers: Vec<Vec<(usize, usize)>>,
     pub(super) readers: Vec<Vec<usize>>,
     /// What comes from outside: the switches and the sliders.
     pub(super) outside: HashMap<ObjectId, (Line, Signal)>,
@@ -57,10 +71,11 @@ impl Circuit {
         Some((self.lines[line], self.widths[line]))
     }
 
-    /// What a part says.
+    /// What a part remembers.
     #[must_use]
-    pub fn says(&self, id: ObjectId) -> Option<Signal> {
-        self.parts.iter().find(|part| part.id == id).map(|part| part.says)
+    pub fn keeps(&self, id: ObjectId) -> Option<&Keep> {
+        let part = self.parts.iter().find(|part| part.id == id)?;
+        part.chip.kind.remembers().then_some(&part.keep)
     }
 
     #[must_use]
@@ -142,15 +157,15 @@ impl Circuit {
             }
             // First all answer to the same moment, and then all speak.
             let awake = std::mem::take(&mut self.awake);
-            let said: Vec<_> = awake
-                .into_iter()
-                .map(|index| (index, self.answer(&self.parts[index])))
-                .filter(|(index, says)| self.parts[*index].says != *says)
-                .collect();
+            let said: Vec<_> = awake.into_iter().map(|index| (index, self.answer(index))).collect();
             let mut changed = BTreeSet::new();
             for (index, says) in said {
-                self.parts[index].says = says;
-                changed.extend(self.parts[index].output);
+                let part = &mut self.parts[index];
+                let both = part.says.iter().zip(&says).zip(&part.outputs);
+                changed.extend(
+                    both.filter(|((was, now), _)| was != now).filter_map(|(_, pin)| pin.line),
+                );
+                part.says = says;
             }
             for line in changed {
                 self.hear(line);
@@ -160,7 +175,8 @@ impl Circuit {
 
     /// Puts together what everybody says in a line, and wakes who reads it.
     pub(super) fn hear(&mut self, line: Line) {
-        let writers = self.writers[line].iter().map(|part| self.parts[*part].says);
+        let writers =
+            self.writers[line].iter().map(|(part, output)| self.parts[*part].says[*output]);
         let outside = self.outside.values().filter(|(other, _)| *other == line);
         let all = writers.chain(outside.map(|(_, says)| *says));
         let heard = all.fold(Signal::LOOSE, Signal::with).pulled(self.pulls[line]);
@@ -170,39 +186,45 @@ impl Circuit {
         }
     }
 
-    fn answer(&self, part: &CircuitPart) -> Signal {
+    /// What a part says now in each output.
+    fn answer(&mut self, index: usize) -> Vec<Signal> {
+        let part = &mut self.parts[index];
+        let reads = Reads { chip: &part.chip, pins: &part.inputs, lines: &self.lines };
         let chip = &part.chip;
-        let read = |line: Option<Line>| line.map(|line| self.lines[line]);
-        let first = || part.inputs.first().copied().and_then(read);
-        match chip.kind {
-            ChipKind::Power => Signal::bit(true),
-            ChipKind::Ground => Signal::bit(false),
+        let first = || reads.signal(PinId::FIRST).unwrap_or(Signal::LOOSE);
+        let along = || (self.now * f64::from(chip.hertz)).rem_euclid(1.0);
+        let one = match chip.kind {
+            ChipKind::Power => Signal::of(u64::MAX, Signal::MOST_BITS),
+            ChipKind::Ground => Signal::of(0, Signal::MOST_BITS),
             ChipKind::Constant => Signal::of(chip.value, chip.bits),
             ChipKind::Push => Signal::bit(self.pressed.contains(&part.id)),
-            ChipKind::Clock => {
-                let along = (self.now * f64::from(chip.hertz)).rem_euclid(1.0);
-                Signal::bit(along >= 0.5)
-            }
-            ChipKind::Wave => {
-                let along = (self.now * f64::from(chip.hertz)).rem_euclid(1.0);
-                Signal::of(portion(chip.wave.height(along), chip.bits), chip.bits)
-            }
+            ChipKind::Clock => Signal::bit(along() >= 0.5),
+            ChipKind::Wave => Signal::of(portion(chip.wave.height(along()), chip.bits), chip.bits),
             ChipKind::TriState => {
-                let control = read(part.control).unwrap_or(Signal::unknown(1));
-                Logic::three_states(first().unwrap_or(Signal::LOOSE), control, chip.bits)
+                let control = reads.signal(PinId::CONTROL).unwrap_or(Signal::unknown(1));
+                Logic::three_states(first(), control, chip.bits)
             }
-            ChipKind::Schmitt => {
-                Logic::schmitt(first().unwrap_or(Signal::LOOSE), part.says, chip.bits)
-            }
+            ChipKind::Schmitt => Logic::schmitt(first(), part.says[0], chip.bits),
             ChipKind::Probe | ChipKind::Tunnel | ChipKind::PullUp | ChipKind::PullDown => {
-                Signal::LOOSE
+                return Vec::new();
             }
-            kind => {
-                // A pin with nothing joined does not count.
-                let inputs: Vec<_> = part.inputs.iter().filter_map(|line| read(*line)).collect();
-                Logic::gate(kind, &inputs, chip.bits)
+            kind if kind.has_parts() || kind.is_chooser() || kind == ChipKind::Transceiver => {
+                return Choosing::answer(&reads);
             }
-        }
+            kind if kind.remembers() => return Memory::answer(&reads, &mut part.keep),
+            kind if kind.is_card() || kind == ChipKind::Alu => {
+                let answers = Arithmetic::answer(&reads);
+                let outputs = part.outputs.iter().enumerate();
+                let says = outputs.map(|(index, pin)| match &answers {
+                    Some(answers) => Signal::of(answers[index], pin.bits),
+                    None => Signal::unknown(pin.bits),
+                });
+                return says.collect();
+            }
+            // A pin with nothing joined does not count.
+            kind => Logic::gate(kind, &reads.joined(), chip.bits),
+        };
+        vec![one]
     }
 }
 

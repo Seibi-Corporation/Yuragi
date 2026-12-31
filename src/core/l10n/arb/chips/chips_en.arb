@@ -179,5 +179,244 @@
         "type": "String"
       }
     }
+  },
+  "chipsSplitter": "Splitter",
+  "@chipsSplitter": {
+    "description": "Name of a part that works with signals"
+  },
+  "chipsJoiner": "Joiner",
+  "@chipsJoiner": {
+    "description": "Name of a part that works with signals"
+  },
+  "chipsTransceiver": "Transceiver",
+  "@chipsTransceiver": {
+    "description": "Name of a part that works with signals"
+  },
+  "chipsMux": "Multiplexer",
+  "@chipsMux": {
+    "description": "Name of a part that works with signals"
+  },
+  "chipsDemux": "Demultiplexer",
+  "@chipsDemux": {
+    "description": "Name of a part that works with signals"
+  },
+  "chipsDecoder": "Decoder",
+  "@chipsDecoder": {
+    "description": "Name of a part that works with signals"
+  },
+  "chipsEncoder": "Encoder",
+  "@chipsEncoder": {
+    "description": "Name of a part that works with signals"
+  },
+  "chipsHalfAdder": "Half adder",
+  "@chipsHalfAdder": {
+    "description": "Name of a part that works with signals"
+  },
+  "chipsFullAdder": "Full adder",
+  "@chipsFullAdder": {
+    "description": "Name of a part that works with signals"
+  },
+  "chipsAdder": "Adder",
+  "@chipsAdder": {
+    "description": "Name of a part that works with signals"
+  },
+  "chipsSubtractor": "Subtractor",
+  "@chipsSubtractor": {
+    "description": "Name of a part that works with signals"
+  },
+  "chipsMultiplier": "Multiplier",
+  "@chipsMultiplier": {
+    "description": "Name of a part that works with signals"
+  },
+  "chipsDivider": "Divider",
+  "@chipsDivider": {
+    "description": "Name of a part that works with signals"
+  },
+  "chipsComparator": "Comparator",
+  "@chipsComparator": {
+    "description": "Name of a part that works with signals"
+  },
+  "chipsShifter": "Shifter",
+  "@chipsShifter": {
+    "description": "Name of a part that works with signals"
+  },
+  "chipsNegator": "Negator",
+  "@chipsNegator": {
+    "description": "Name of a part that works with signals"
+  },
+  "chipsExtender": "Extender",
+  "@chipsExtender": {
+    "description": "Name of a part that works with signals"
+  },
+  "chipsAlu": "ALU",
+  "@chipsAlu": {
+    "description": "Name of a part that works with signals"
+  },
+  "chipsLatchSr": "SR latch",
+  "@chipsLatchSr": {
+    "description": "Name of a part that works with signals"
+  },
+  "chipsLatchD": "D latch",
+  "@chipsLatchD": {
+    "description": "Name of a part that works with signals"
+  },
+  "chipsFlipD": "D flip-flop",
+  "@chipsFlipD": {
+    "description": "Name of a part that works with signals"
+  },
+  "chipsFlipT": "T flip-flop",
+  "@chipsFlipT": {
+    "description": "Name of a part that works with signals"
+  },
+  "chipsFlipJk": "JK flip-flop",
+  "@chipsFlipJk": {
+    "description": "Name of a part that works with signals"
+  },
+  "chipsFlipSr": "SR flip-flop",
+  "@chipsFlipSr": {
+    "description": "Name of a part that works with signals"
+  },
+  "chipsRegister": "Register",
+  "@chipsRegister": {
+    "description": "Name of a part that works with signals"
+  },
+  "chipsShiftRegister": "Shift register",
+  "@chipsShiftRegister": {
+    "description": "Name of a part that works with signals"
+  },
+  "chipsCounter": "Counter",
+  "@chipsCounter": {
+    "description": "Name of a part that works with signals"
+  },
+  "chipsBank": "Register bank",
+  "@chipsBank": {
+    "description": "Name of a part that works with signals"
+  },
+  "chipsRam": "RAM",
+  "@chipsRam": {
+    "description": "Name of a part that works with signals"
+  },
+  "chipsRom": "ROM",
+  "@chipsRom": {
+    "description": "Name of a part that works with signals"
+  },
+  "chipsFifo": "Queue (FIFO)",
+  "@chipsFifo": {
+    "description": "Name of a part that works with signals"
+  },
+  "chipsStack": "Stack",
+  "@chipsStack": {
+    "description": "Name of a part that works with signals"
+  },
+  "chipsPanelSums": "Numbers",
+  "@chipsPanelSums": {
+    "description": "A group of the panel: choosers and arithmetic"
+  },
+  "chipsPanelMemory": "Memory",
+  "@chipsPanelMemory": {
+    "description": "A group of the panel"
+  },
+  "chipsChoosers": "Choosers",
+  "@chipsChoosers": {
+    "description": "Title of a group of parts"
+  },
+  "chipsArithmetic": "Arithmetic",
+  "@chipsArithmetic": {
+    "description": "Title of a group of parts"
+  },
+  "chipsFlips": "One bit",
+  "@chipsFlips": {
+    "description": "Title of a group of parts that remember"
+  },
+  "chipsWords": "Several bits",
+  "@chipsWords": {
+    "description": "Title of a group of parts that remember"
+  },
+  "chipsParts": "Parts of the bus",
+  "@chipsParts": {
+    "description": "How many lines a bus is divided in"
+  },
+  "chipsChoiceBits": "Bits to choose",
+  "@chipsChoiceBits": {
+    "description": "How many bits the line that chooses has"
+  },
+  "chipsAddressBits": "Address bits",
+  "@chipsAddressBits": {
+    "description": "How many bits the address of a memory has"
+  },
+  "chipsWaysLines": "{count} lines",
+  "@chipsWaysLines": {
+    "description": "How many lines a chooser has",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "chipsWaysWords": "{count} words",
+  "@chipsWaysWords": {
+    "description": "How many words fit in a memory",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "chipsWide": "Bits that leave",
+  "@chipsWide": {
+    "description": "How many bits leave an extender"
+  },
+  "chipsShift": "It moves",
+  "@chipsShift": {
+    "description": "Where a shifter moves the bits"
+  },
+  "chipsShiftLeft": "to the left",
+  "@chipsShiftLeft": {
+    "description": "A way to move bits"
+  },
+  "chipsShiftRight": "to the right",
+  "@chipsShiftRight": {
+    "description": "A way to move bits"
+  },
+  "chipsShiftSigned": "to the right, with its sign",
+  "@chipsShiftSigned": {
+    "description": "A way to move bits"
+  },
+  "chipsShiftAround": "around",
+  "@chipsShiftAround": {
+    "description": "A way to move bits"
+  },
+  "chipsNumbers": "Its numbers",
+  "@chipsNumbers": {
+    "description": "If a part works with numbers under zero"
+  },
+  "chipsUnsigned": "from zero up",
+  "@chipsUnsigned": {
+    "description": "Numbers that are never under zero"
+  },
+  "chipsSigned": "with sign",
+  "@chipsSigned": {
+    "description": "Numbers that can be under zero"
+  },
+  "chipsCells": "What it has, in hexadecimal",
+  "@chipsCells": {
+    "description": "Field with the content of a memory"
+  },
+  "chipsCellsHint": "Numbers with spaces, like 3F 0A. The rest are zero.",
+  "@chipsCellsHint": {
+    "description": "How to write the content of a memory"
+  },
+  "chipsCellsWrong": "“{word}” is not a number that fits.",
+  "@chipsCellsWrong": {
+    "description": "A mistake in the content of a memory",
+    "placeholders": {
+      "word": {
+        "type": "String"
+      }
+    }
+  },
+  "chipsAluHint": "OP: 0 adds, 1 takes away, 2 AND, 3 OR, 4 XOR, 5 moves left, 6 moves right, 7 says if A is less.",
+  "@chipsAluHint": {
+    "description": "What each number does in an ALU"
   }
 }

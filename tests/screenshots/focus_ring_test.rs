@@ -168,3 +168,21 @@ fn every_part_of_a_circuit_shows_its_ring() {
     // Stop and the two switches.
     walk(Scene::open_logic, 3);
 }
+
+#[test]
+fn every_sum_shows_its_ring() {
+    // 20 of the bars and the panel, 15 to add, 21 of the ALU and the 15 parts.
+    walk(Scene::open_sums, 71);
+}
+
+#[test]
+fn every_memory_shows_its_ring() {
+    // 20 of the bars and the panel, 14 to add, 23 of the RAM and the 14 parts.
+    walk(Scene::open_memory, 71);
+}
+
+#[test]
+fn a_circuit_with_a_memory_shows_its_ring() {
+    // Stop and the button.
+    walk(Scene::open_lights, 2);
+}

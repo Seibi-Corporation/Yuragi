@@ -210,3 +210,18 @@ fn editor_gates() {
 fn editor_logic() {
     every_scene("editor_logic", Scene::open_logic);
 }
+
+#[test]
+fn editor_sums() {
+    every_scene("editor_sums", Scene::open_sums);
+}
+
+#[test]
+fn editor_memory() {
+    every_scene("editor_memory", Scene::open_memory);
+}
+
+#[test]
+fn editor_lights() {
+    every_scene("editor_lights", Scene::open_lights);
+}

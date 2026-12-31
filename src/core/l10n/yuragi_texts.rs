@@ -177,6 +177,118 @@ pub struct YuragiTexts {
     pub chips_fight: &'static str,
     /// What a part shows, for a screen reader
     chips_reads_template: &'static str,
+    /// Name of a part that works with signals
+    pub chips_splitter: &'static str,
+    /// Name of a part that works with signals
+    pub chips_joiner: &'static str,
+    /// Name of a part that works with signals
+    pub chips_transceiver: &'static str,
+    /// Name of a part that works with signals
+    pub chips_mux: &'static str,
+    /// Name of a part that works with signals
+    pub chips_demux: &'static str,
+    /// Name of a part that works with signals
+    pub chips_decoder: &'static str,
+    /// Name of a part that works with signals
+    pub chips_encoder: &'static str,
+    /// Name of a part that works with signals
+    pub chips_half_adder: &'static str,
+    /// Name of a part that works with signals
+    pub chips_full_adder: &'static str,
+    /// Name of a part that works with signals
+    pub chips_adder: &'static str,
+    /// Name of a part that works with signals
+    pub chips_subtractor: &'static str,
+    /// Name of a part that works with signals
+    pub chips_multiplier: &'static str,
+    /// Name of a part that works with signals
+    pub chips_divider: &'static str,
+    /// Name of a part that works with signals
+    pub chips_comparator: &'static str,
+    /// Name of a part that works with signals
+    pub chips_shifter: &'static str,
+    /// Name of a part that works with signals
+    pub chips_negator: &'static str,
+    /// Name of a part that works with signals
+    pub chips_extender: &'static str,
+    /// Name of a part that works with signals
+    pub chips_alu: &'static str,
+    /// Name of a part that works with signals
+    pub chips_latch_sr: &'static str,
+    /// Name of a part that works with signals
+    pub chips_latch_d: &'static str,
+    /// Name of a part that works with signals
+    pub chips_flip_d: &'static str,
+    /// Name of a part that works with signals
+    pub chips_flip_t: &'static str,
+    /// Name of a part that works with signals
+    pub chips_flip_jk: &'static str,
+    /// Name of a part that works with signals
+    pub chips_flip_sr: &'static str,
+    /// Name of a part that works with signals
+    pub chips_register: &'static str,
+    /// Name of a part that works with signals
+    pub chips_shift_register: &'static str,
+    /// Name of a part that works with signals
+    pub chips_counter: &'static str,
+    /// Name of a part that works with signals
+    pub chips_bank: &'static str,
+    /// Name of a part that works with signals
+    pub chips_ram: &'static str,
+    /// Name of a part that works with signals
+    pub chips_rom: &'static str,
+    /// Name of a part that works with signals
+    pub chips_fifo: &'static str,
+    /// Name of a part that works with signals
+    pub chips_stack: &'static str,
+    /// A group of the panel: choosers and arithmetic
+    pub chips_panel_sums: &'static str,
+    /// A group of the panel
+    pub chips_panel_memory: &'static str,
+    /// Title of a group of parts
+    pub chips_choosers: &'static str,
+    /// Title of a group of parts
+    pub chips_arithmetic: &'static str,
+    /// Title of a group of parts that remember
+    pub chips_flips: &'static str,
+    /// Title of a group of parts that remember
+    pub chips_words: &'static str,
+    /// How many lines a bus is divided in
+    pub chips_parts: &'static str,
+    /// How many bits the line that chooses has
+    pub chips_choice_bits: &'static str,
+    /// How many bits the address of a memory has
+    pub chips_address_bits: &'static str,
+    /// How many lines a chooser has
+    chips_ways_lines_template: &'static str,
+    /// How many words fit in a memory
+    chips_ways_words_template: &'static str,
+    /// How many bits leave an extender
+    pub chips_wide: &'static str,
+    /// Where a shifter moves the bits
+    pub chips_shift: &'static str,
+    /// A way to move bits
+    pub chips_shift_left: &'static str,
+    /// A way to move bits
+    pub chips_shift_right: &'static str,
+    /// A way to move bits
+    pub chips_shift_signed: &'static str,
+    /// A way to move bits
+    pub chips_shift_around: &'static str,
+    /// If a part works with numbers under zero
+    pub chips_numbers: &'static str,
+    /// Numbers that are never under zero
+    pub chips_unsigned: &'static str,
+    /// Numbers that can be under zero
+    pub chips_signed: &'static str,
+    /// Field with the content of a memory
+    pub chips_cells: &'static str,
+    /// How to write the content of a memory
+    pub chips_cells_hint: &'static str,
+    /// A mistake in the content of a memory
+    chips_cells_wrong_template: &'static str,
+    /// What each number does in an ALU
+    pub chips_alu_hint: &'static str,
     /// Goes back to the start screen
     pub editor_home: &'static str,
     /// Takes back the last change
@@ -972,6 +1084,62 @@ impl YuragiTexts {
         chips_loose: "loose",
         chips_fight: "in conflict",
         chips_reads_template: "{name}: {value}",
+        chips_splitter: "Splitter",
+        chips_joiner: "Joiner",
+        chips_transceiver: "Transceiver",
+        chips_mux: "Multiplexer",
+        chips_demux: "Demultiplexer",
+        chips_decoder: "Decoder",
+        chips_encoder: "Encoder",
+        chips_half_adder: "Half adder",
+        chips_full_adder: "Full adder",
+        chips_adder: "Adder",
+        chips_subtractor: "Subtractor",
+        chips_multiplier: "Multiplier",
+        chips_divider: "Divider",
+        chips_comparator: "Comparator",
+        chips_shifter: "Shifter",
+        chips_negator: "Negator",
+        chips_extender: "Extender",
+        chips_alu: "ALU",
+        chips_latch_sr: "SR latch",
+        chips_latch_d: "D latch",
+        chips_flip_d: "D flip-flop",
+        chips_flip_t: "T flip-flop",
+        chips_flip_jk: "JK flip-flop",
+        chips_flip_sr: "SR flip-flop",
+        chips_register: "Register",
+        chips_shift_register: "Shift register",
+        chips_counter: "Counter",
+        chips_bank: "Register bank",
+        chips_ram: "RAM",
+        chips_rom: "ROM",
+        chips_fifo: "Queue (FIFO)",
+        chips_stack: "Stack",
+        chips_panel_sums: "Numbers",
+        chips_panel_memory: "Memory",
+        chips_choosers: "Choosers",
+        chips_arithmetic: "Arithmetic",
+        chips_flips: "One bit",
+        chips_words: "Several bits",
+        chips_parts: "Parts of the bus",
+        chips_choice_bits: "Bits to choose",
+        chips_address_bits: "Address bits",
+        chips_ways_lines_template: "{count} lines",
+        chips_ways_words_template: "{count} words",
+        chips_wide: "Bits that leave",
+        chips_shift: "It moves",
+        chips_shift_left: "to the left",
+        chips_shift_right: "to the right",
+        chips_shift_signed: "to the right, with its sign",
+        chips_shift_around: "around",
+        chips_numbers: "Its numbers",
+        chips_unsigned: "from zero up",
+        chips_signed: "with sign",
+        chips_cells: "What it has, in hexadecimal",
+        chips_cells_hint: "Numbers with spaces, like 3F 0A. The rest are zero.",
+        chips_cells_wrong_template: "“{word}” is not a number that fits.",
+        chips_alu_hint: "OP: 0 adds, 1 takes away, 2 AND, 3 OR, 4 XOR, 5 moves left, 6 moves right, 7 says if A is less.",
         editor_home: "Home",
         editor_undo: "Undo",
         editor_redo: "Redo",
@@ -1414,6 +1582,62 @@ impl YuragiTexts {
         chips_loose: "suelta",
         chips_fight: "en conflicto",
         chips_reads_template: "{name}: {value}",
+        chips_splitter: "Separador",
+        chips_joiner: "Unión",
+        chips_transceiver: "Transceptor",
+        chips_mux: "Multiplexor",
+        chips_demux: "Demultiplexor",
+        chips_decoder: "Decodificador",
+        chips_encoder: "Codificador",
+        chips_half_adder: "Medio sumador",
+        chips_full_adder: "Sumador completo",
+        chips_adder: "Sumador",
+        chips_subtractor: "Restador",
+        chips_multiplier: "Multiplicador",
+        chips_divider: "Divisor",
+        chips_comparator: "Comparador",
+        chips_shifter: "Desplazador",
+        chips_negator: "Cambio de signo",
+        chips_extender: "Extensor",
+        chips_alu: "ALU",
+        chips_latch_sr: "Latch SR",
+        chips_latch_d: "Latch D",
+        chips_flip_d: "Flip-flop D",
+        chips_flip_t: "Flip-flop T",
+        chips_flip_jk: "Flip-flop JK",
+        chips_flip_sr: "Flip-flop SR",
+        chips_register: "Registro",
+        chips_shift_register: "Registro de corrimiento",
+        chips_counter: "Contador",
+        chips_bank: "Banco de registros",
+        chips_ram: "RAM",
+        chips_rom: "ROM",
+        chips_fifo: "Fila (FIFO)",
+        chips_stack: "Pila",
+        chips_panel_sums: "Números",
+        chips_panel_memory: "Memoria",
+        chips_choosers: "Selectores",
+        chips_arithmetic: "Aritmética",
+        chips_flips: "Un bit",
+        chips_words: "Varios bits",
+        chips_parts: "Partes del bus",
+        chips_choice_bits: "Bits para elegir",
+        chips_address_bits: "Bits de dirección",
+        chips_ways_lines_template: "{count} líneas",
+        chips_ways_words_template: "{count} palabras",
+        chips_wide: "Bits que salen",
+        chips_shift: "Mueve",
+        chips_shift_left: "a la izquierda",
+        chips_shift_right: "a la derecha",
+        chips_shift_signed: "a la derecha, con su signo",
+        chips_shift_around: "en círculo",
+        chips_numbers: "Sus números",
+        chips_unsigned: "desde cero",
+        chips_signed: "con signo",
+        chips_cells: "Lo que tiene, en hexadecimal",
+        chips_cells_hint: "Números con espacios, como 3F 0A. Los demás son cero.",
+        chips_cells_wrong_template: "«{word}» no es un número que quepa.",
+        chips_alu_hint: "OP: 0 suma, 1 resta, 2 AND, 3 OR, 4 XOR, 5 mueve a la izquierda, 6 a la derecha, 7 dice si A es menor.",
         editor_home: "Inicio",
         editor_undo: "Deshacer",
         editor_redo: "Rehacer",
@@ -1796,6 +2020,24 @@ impl YuragiTexts {
     #[must_use]
     pub fn chips_reads(&self, name: &str, value: &str) -> String {
         self.chips_reads_template.replace("{name}", name).replace("{value}", value)
+    }
+
+    /// How many lines a chooser has
+    #[must_use]
+    pub fn chips_ways_lines(&self, count: &str) -> String {
+        self.chips_ways_lines_template.replace("{count}", count)
+    }
+
+    /// How many words fit in a memory
+    #[must_use]
+    pub fn chips_ways_words(&self, count: &str) -> String {
+        self.chips_ways_words_template.replace("{count}", count)
+    }
+
+    /// A mistake in the content of a memory
+    #[must_use]
+    pub fn chips_cells_wrong(&self, word: &str) -> String {
+        self.chips_cells_wrong_template.replace("{word}", word)
     }
 
     /// The current zoom

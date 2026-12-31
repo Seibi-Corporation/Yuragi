@@ -68,15 +68,24 @@ impl YuragiCanvas {
     pub const CHIP: [f32; 2] = [96.0, 64.0];
     pub const CHIP_SOURCE: [f32; 2] = [72.0, 48.0];
     pub const CHIP_SMALL: [f32; 2] = [32.0, 40.0];
+    /// The ones with the name of each line inside.
+    pub const CHIP_CARD: [f32; 2] = [136.0, 72.0];
+    pub const CHIP_HEADER: f32 = 24.0;
+    pub const CHIP_CARD_GAP: f32 = 24.0;
+    pub const CHIP_ALU: [f32; 2] = [128.0, 128.0];
+    pub const CHIP_SPLIT: [f32; 2] = [72.0, 24.0];
+    pub const CHIP_CHOOSER: [f32; 2] = [80.0, 64.0];
     /// Between two inputs.
     pub const CHIP_PIN_GAP: f32 = 16.0;
     /// The leg between a pin and its part.
     pub const CHIP_LEG: f32 = 16.0;
     pub const CHIP_LEG_MOST: f32 = 0.25;
-    /// Where the side of a triangle is under its middle, from its height.
-    pub const CHIP_SLOPE: f32 = 0.25;
     /// How big the button of a push is while it is down, from its height.
     pub const PUSH_DOWN: f32 = 0.33;
+    /// The dot where a line goes to two places.
+    pub const FORK: f32 = 4.0;
+    /// The triangle of the line of a clock.
+    pub const CHIP_CLOCK: f32 = 6.0;
     /// The bubble that negates.
     pub const CHIP_BUBBLE: f32 = 5.0;
     /// How far the turns of the first and the last line of a part are.

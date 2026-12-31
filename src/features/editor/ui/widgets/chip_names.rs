@@ -1,4 +1,4 @@
-use super::super::super::data::models::{ChipKind, Reading, WaveForm};
+use super::super::super::data::models::{ChipKind, Reading, ShiftWay, WaveForm};
 use crate::core::l10n::YuragiTexts;
 
 pub const fn chip_name(kind: ChipKind, texts: &YuragiTexts) -> &'static str {
@@ -24,6 +24,38 @@ pub const fn chip_name(kind: ChipKind, texts: &YuragiTexts) -> &'static str {
         ChipKind::PullDown => texts.chips_pull_down,
         ChipKind::Tunnel => texts.chips_tunnel,
         ChipKind::Probe => texts.chips_probe,
+        ChipKind::Splitter => texts.chips_splitter,
+        ChipKind::Joiner => texts.chips_joiner,
+        ChipKind::Transceiver => texts.chips_transceiver,
+        ChipKind::Mux => texts.chips_mux,
+        ChipKind::Demux => texts.chips_demux,
+        ChipKind::Decoder => texts.chips_decoder,
+        ChipKind::Encoder => texts.chips_encoder,
+        ChipKind::HalfAdder => texts.chips_half_adder,
+        ChipKind::FullAdder => texts.chips_full_adder,
+        ChipKind::Adder => texts.chips_adder,
+        ChipKind::Subtractor => texts.chips_subtractor,
+        ChipKind::Multiplier => texts.chips_multiplier,
+        ChipKind::Divider => texts.chips_divider,
+        ChipKind::Comparator => texts.chips_comparator,
+        ChipKind::Shifter => texts.chips_shifter,
+        ChipKind::Negator => texts.chips_negator,
+        ChipKind::Extender => texts.chips_extender,
+        ChipKind::Alu => texts.chips_alu,
+        ChipKind::LatchSr => texts.chips_latch_sr,
+        ChipKind::LatchD => texts.chips_latch_d,
+        ChipKind::FlipD => texts.chips_flip_d,
+        ChipKind::FlipT => texts.chips_flip_t,
+        ChipKind::FlipJk => texts.chips_flip_jk,
+        ChipKind::FlipSr => texts.chips_flip_sr,
+        ChipKind::Register => texts.chips_register,
+        ChipKind::ShiftRegister => texts.chips_shift_register,
+        ChipKind::Counter => texts.chips_counter,
+        ChipKind::Bank => texts.chips_bank,
+        ChipKind::Ram => texts.chips_ram,
+        ChipKind::Rom => texts.chips_rom,
+        ChipKind::Fifo => texts.chips_fifo,
+        ChipKind::Stack => texts.chips_stack,
     }
 }
 
@@ -33,6 +65,15 @@ pub const fn wave_name(wave: WaveForm, texts: &YuragiTexts) -> &'static str {
         WaveForm::Square => texts.chips_square,
         WaveForm::Triangle => texts.chips_triangle,
         WaveForm::Saw => texts.chips_saw,
+    }
+}
+
+pub const fn shift_name(way: ShiftWay, texts: &YuragiTexts) -> &'static str {
+    match way {
+        ShiftWay::Left => texts.chips_shift_left,
+        ShiftWay::Right => texts.chips_shift_right,
+        ShiftWay::Signed => texts.chips_shift_signed,
+        ShiftWay::Around => texts.chips_shift_around,
     }
 }
 

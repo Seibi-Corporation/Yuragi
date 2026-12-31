@@ -134,6 +134,8 @@ pub struct Shape {
     pub is_asked: bool,
     /// Where the connectors arrive, besides the middle of its sides.
     pub pins: Vec<Pin>,
+    /// What a memory has written from the start.
+    pub cells: Vec<u64>,
     /// What it is when it works with signals.
     pub chip: Option<Chip>,
 }
@@ -157,6 +159,7 @@ impl Shape {
             looks: Looks::NONE,
             is_asked: false,
             pins: Vec::new(),
+            cells: Vec::new(),
             chip: None,
         }
     }
@@ -182,6 +185,7 @@ impl Shape {
         self.drawing.clone_from(&other.drawing);
         self.chip = other.chip;
         self.pins.clone_from(&other.pins);
+        self.cells.clone_from(&other.cells);
     }
 
     #[must_use]

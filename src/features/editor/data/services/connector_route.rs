@@ -22,8 +22,14 @@ impl ConnectorRoute {
         let end = end.unwrap_or((end_side.middle(to.1), end_side));
         // The lines of different pins turn at different places, or they would
         // look like one.
-        let shift = to.0.pin(one.to_pin).map_or(0.0, |pin| 0.5 - pin.along);
-        Self::shifted(start, end, shift * YuragiCanvas::LINES_APART)
+        let away = |shape: &Shape, frame: Rect, pin: Option<u32>| {
+            let along = shape.pin(pin).map_or(0.5, |pin| pin.along);
+            (0.5 - along) * YuragiCanvas::LINES_APART.max(frame.height() / 2.0)
+        };
+        // The ones that leave together open like a fan, and do not cross.
+        let fan = away(from.0, from.1, one.from_pin);
+        let fan = if end.0.y < start.0.y { -fan } else { fan };
+        Self::shifted(start, end, fan + away(to.0, to.1, one.to_pin))
     }
 
     /// From a point that looks to one side, to another one. It leaves and

@@ -1,9 +1,10 @@
 use std::collections::{BTreeSet, HashMap};
 
 use super::super::models::{
-    Chip, ChipKind, Connector, Diagram, Flow, ObjectId, Shape, ShapeKind, Signal,
+    Chip, ChipKind, Connector, Diagram, Flow, ObjectId, PinPlan, Shape, ShapeKind, Signal,
 };
-use super::circuit::{Circuit, CircuitPart, Line};
+use super::circuit::{Circuit, CircuitPart, Line, PartPin};
+use super::memory::Keep;
 
 /// One end of a connector. A shape without pins is a point by itself.
 type Place = (ObjectId, Option<u32>);
@@ -97,34 +98,47 @@ impl Circuit {
 
     fn add_chip(&mut self, shape: &Shape, chip: Chip) {
         let index = self.parts.len();
-        let line = |pin: u32| self.pins.get(&(shape.id, Some(pin))).copied();
+        let plan = chip.plan();
         // More than its own pin is there.
         let is_joined = |line: &Line| self.joined[*line] > 1;
-        let ins = shape.pins.iter().filter(|pin| pin.flow == Flow::In && pin.id < Chip::OUT);
-        let inputs: Vec<_> = ins.map(|pin| line(pin.id).filter(is_joined)).collect();
-        let control = line(Chip::CONTROL).filter(is_joined);
-        let output = line(Chip::OUT);
-        for one in inputs.iter().chain([&control]).flatten() {
-            self.readers[*one].push(index);
+        let pin = |plan: &PinPlan| {
+            let line = self.pins.get(&(shape.id, Some(plan.id))).copied();
+            PartPin { id: plan.id, line: line.filter(is_joined), bits: plan.bits }
+        };
+        // The two ends of a transceiver do both things.
+        let is_both =
+            |plan: &PinPlan| chip.kind == ChipKind::Transceiver && plan.side.is_horizontal();
+        let inputs = plan.iter().filter(|plan| plan.flow == Flow::In || is_both(plan));
+        let inputs: Vec<_> = inputs.map(pin).collect();
+        let outputs = plan.iter().filter(|plan| plan.flow == Flow::Out || is_both(plan));
+        let mut outputs: Vec<_> = outputs.map(pin).collect();
+        for one in &mut outputs {
+            one.line = self.pins.get(&(shape.id, Some(one.id))).copied();
         }
-        for one in inputs.iter().chain([&output]).flatten() {
-            let bits =
-                if chip.kind == ChipKind::Schmitt && Some(*one) == output { 1 } else { chip.bits };
-            self.widths[*one] = self.widths[*one].max(bits);
+        for (line, bits) in
+            inputs.iter().chain(&outputs).filter_map(|pin| Some((pin.line?, pin.bits)))
+        {
+            self.widths[line] = self.widths[line].max(bits);
         }
-        if let Some(output) = output {
-            let resistor = match chip.kind {
-                ChipKind::PullUp => Some(Signal::of(u64::MAX, Signal::MOST_BITS)),
-                ChipKind::PullDown => Some(Signal::of(0, Signal::MOST_BITS)),
-                _ => None,
-            };
+        for line in inputs.iter().filter_map(|pin| pin.line) {
+            self.readers[line].push(index);
+        }
+        let resistor = match chip.kind {
+            ChipKind::PullUp => Some(Signal::of(u64::MAX, Signal::MOST_BITS)),
+            ChipKind::PullDown => Some(Signal::of(0, Signal::MOST_BITS)),
+            _ => None,
+        };
+        for (output, line) in
+            outputs.iter().enumerate().filter_map(|(index, pin)| Some((index, pin.line?)))
+        {
             match resistor {
-                Some(resistor) => self.pulls[output] = self.pulls[output].with(resistor),
-                None => self.writers[output].push(index),
+                Some(resistor) => self.pulls[line] = self.pulls[line].with(resistor),
+                None => self.writers[line].push((index, output)),
             }
         }
-        let says = Signal::LOOSE;
-        self.parts.push(CircuitPart { id: shape.id, chip, inputs, control, output, says });
+        let says = vec![Signal::LOOSE; outputs.len()];
+        let keep = Keep::new(&chip, &shape.cells);
+        self.parts.push(CircuitPart { id: shape.id, chip, inputs, outputs, says, keep });
     }
 
     /// The lamps and the switches take part only where a line has a chip. The

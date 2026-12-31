@@ -208,6 +208,20 @@ fn two_lines_to_one_gate_never_look_like_one() {
         ConnectorRoute::of(one, (from, from.frame), (to, to.frame))[1].x
     };
     assert!((turn(a, 1) - turn(b, 2)).abs() >= 12.0);
+    let up_and_down: Vec<_> = diagram
+        .connectors()
+        .iter()
+        .filter(|one| one.to_pin.is_some())
+        .map(|one| {
+            let [from, to] = [one.from, one.to].map(|id| diagram.shape(id).unwrap());
+            let route = ConnectorRoute::of(one, (from, from.frame), (to, to.frame));
+            (one.from, route[1].x)
+        })
+        .collect();
+    for (one, x) in &up_and_down {
+        let others = up_and_down.iter().filter(|(other, _)| other != one);
+        assert!(others.into_iter().all(|(_, other)| (x - other).abs() >= 12.0));
+    }
 }
 
 #[test]

@@ -1,6 +1,7 @@
 //! Shared by the tests.
 
 pub mod app_harness;
+pub mod bench;
 pub mod contrast;
 pub mod fake_files;
 pub mod fake_settings;

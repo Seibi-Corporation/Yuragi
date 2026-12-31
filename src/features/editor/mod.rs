@@ -7,16 +7,16 @@ pub use data::models::{
     Animation, Background, Block, BlockKind, Check, Chip, ChipKind, Condition, Connector, Contour,
     Diagram, Drawing, Effect, End, Event, Expression, Flow, Formula, FormulaTarget, GestureKind,
     GestureMove, Gestures, Knot, Library, Looks, ObjectId, OwnAnimation, OwnId, Paint, Pattern,
-    Picture, Pin, Pose, Reading, Recipe, Rule, SavedCurve, Script, Shape, ShapeKind, Side, Signal,
-    Slot, StateTag, Step, WaveForm, Widget, WorkDraft,
+    Picture, Pin, PinId, Pose, Reading, Recipe, Rule, SavedCurve, Script, Shape, ShapeKind,
+    ShiftWay, Side, Signal, Slot, StateTag, Step, WaveForm, Widget, WorkDraft,
 };
 pub use data::repositories::{
     DiagramRepository, FileDiagramRepository, FileWidgetRepository, WidgetRepository,
 };
 pub use data::services::{
-    Brought, ChipSymbol, Circuit, Combining, ConnectorRoute, Cue, DiagramFile, DrawingMaker,
-    DrawingMesh, Guide, Logic, MotionProblem, MotionProblemKind, MotionText, Outline,
-    PictureReader, PictureSource, Player, Snapping, SvgReader, copy_of,
+    Brought, CellsText, ChipSymbol, Circuit, Combining, ConnectorRoute, Cue, DiagramFile,
+    DrawingMaker, DrawingMesh, Fork, Guide, Logic, MotionProblem, MotionProblemKind, MotionText,
+    Outline, PictureReader, PictureSource, Player, Snapping, SvgReader, copy_of,
 };
 pub use ui::screens::{EditorAction, EditorScreen};
 pub use ui::state::{

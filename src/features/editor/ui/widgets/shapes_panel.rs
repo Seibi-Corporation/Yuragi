@@ -33,14 +33,16 @@ impl ShapesPanel {
             let groups = [
                 YuragiChoice { value: PanelGroup::Shapes, label: texts.chips_panel_shapes },
                 YuragiChoice { value: PanelGroup::Logic, label: texts.chips_panel_logic },
+                YuragiChoice { value: PanelGroup::Sums, label: texts.chips_panel_sums },
+                YuragiChoice { value: PanelGroup::Memory, label: texts.chips_panel_memory },
             ];
             let select = YuragiSelect::new(texts.chips_panel, &groups);
             if let Some(group) = select.show(ui, state.panel) {
                 state.panel = group;
             }
             ui.add_space(YuragiSpacing::GAP_8);
-            if state.panel == PanelGroup::Logic {
-                logic(ui, texts, state);
+            if state.panel != PanelGroup::Shapes {
+                chips(ui, texts, state);
                 return opens;
             }
             shapes(ui, texts, state, texts.editor_shapes, &ShapeKind::FIGURES);
@@ -73,15 +75,25 @@ fn shapes(
     }
 }
 
-fn logic(ui: &mut Ui, texts: &YuragiTexts, state: &mut EditorState) {
-    let groups: [(&str, &[ChipKind]); 3] = [
-        (texts.chips_gates, &ChipKind::GATES),
-        (texts.chips_sources, &ChipKind::SOURCES),
-        (texts.chips_lines, &ChipKind::LINES),
-    ];
+fn chips(ui: &mut Ui, texts: &YuragiTexts, state: &mut EditorState) {
+    let groups: &[(&str, &[ChipKind])] = match state.panel {
+        PanelGroup::Shapes => &[],
+        PanelGroup::Logic => &[
+            (texts.chips_gates, &ChipKind::GATES),
+            (texts.chips_sources, &ChipKind::SOURCES),
+            (texts.chips_lines, &ChipKind::LINES),
+        ],
+        PanelGroup::Sums => &[
+            (texts.chips_choosers, &ChipKind::CHOOSERS),
+            (texts.chips_arithmetic, &ChipKind::ARITHMETIC),
+        ],
+        PanelGroup::Memory => {
+            &[(texts.chips_flips, &ChipKind::FLIPS), (texts.chips_words, &ChipKind::MEMORY)]
+        }
+    };
     for (title, kinds) in groups {
         YuragiText::new(title, YuragiTypography::LABEL).show(ui);
-        for kind in kinds {
+        for kind in *kinds {
             let chip = Chip::new(*kind);
             let response = PanelTile::chip(ui, chip, chip_name(*kind, texts));
             answer(ui, &response, state, || NewObject::Chip(chip));

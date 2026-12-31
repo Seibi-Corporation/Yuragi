@@ -7,7 +7,7 @@ use yuragi::features::editor::{
 use yuragi::features::settings::Appearance;
 
 use super::movement_film_test::Film;
-use crate::helpers::sample_logic::{draw_adder, draw_gates, gate, wire};
+use crate::helpers::sample_logic::{draw_adder, draw_gates, draw_lights, draw_parts, gate, wire};
 
 fn place(film: &Film, id: ObjectId) -> Pos2 {
     let editor = film.harness.state().editor();
@@ -40,6 +40,30 @@ fn fresh(film: &mut Film) -> &mut EditorState {
     editor.replace(Diagram::default());
     editor.panel = PanelGroup::Logic;
     editor
+}
+
+#[test]
+#[ignore = "it only makes the pictures of a video"]
+fn film_of_memory() {
+    let mut film = Film::new("memory", Appearance::Light);
+    let editor = fresh(&mut film);
+    editor.panel = PanelGroup::Sums;
+    draw_parts(editor, ChipKind::CHOOSERS.into_iter().chain(ChipKind::ARITHMETIC));
+    editor.fit_all();
+    film.wait(55);
+    let editor = fresh(&mut film);
+    editor.panel = PanelGroup::Memory;
+    draw_parts(editor, ChipKind::FLIPS.into_iter().chain(ChipKind::MEMORY));
+    editor.fit_all();
+    film.wait(55);
+    let editor = fresh(&mut film);
+    let [.., rom] = draw_lights(editor);
+    editor.select([rom]);
+    editor.fit_all();
+    film.wait(50);
+    film.harness.state_mut().editor_mut().select([]);
+    film.harness.key_press(egui::Key::F5);
+    film.wait(170);
 }
 
 #[test]
