@@ -150,6 +150,15 @@ impl YuragiCanvas {
     /// next.
     pub const NODE: [f32; 2] = [96.0, 48.0];
     pub const GROUP_MARGIN: f32 = 24.0;
+    /// How large a point of a texture is, and how small and how large it can be,
+    /// in parts of a hundred.
+    pub const TEXTURE_POINT: f32 = 4.0;
+    pub const TEXTURE_LEAST: f32 = 20.0;
+    pub const TEXTURE_MOST: f32 = 800.0;
+    /// How much of the color of the line a tinted one has.
+    pub const TEXTURE_TINT: f32 = 0.35;
+    /// The side of a photo that is repeated.
+    pub const TEXTURE_PHOTO: f32 = 96.0;
     /// The pen that draws a figure, in widths of its line.
     pub const PEN_TIP: f32 = 2.5;
     /// A mark by hand: how thick, how far a ring opens and a light goes, how

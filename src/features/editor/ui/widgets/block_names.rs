@@ -86,6 +86,7 @@ pub const fn effect_name(effect: Effect, texts: &YuragiTexts) -> &'static str {
         Effect::Sound { .. } => texts.blocks_sound,
         Effect::Morph { .. } => texts.blocks_morph,
         Effect::GoTo { .. } => texts.blocks_go_to,
+        Effect::NextState { .. } => texts.blocks_next_state,
     }
 }
 
@@ -123,7 +124,11 @@ pub const fn block_swatch(kind: &BlockKind) -> YuragiSwatch {
             YuragiSwatch::Crimson
         }
         BlockKind::Do {
-            effect: Effect::Animate(_) | Effect::Morph { .. } | Effect::GoTo { .. },
+            effect:
+                Effect::Animate(_)
+                | Effect::Morph { .. }
+                | Effect::GoTo { .. }
+                | Effect::NextState { .. },
             ..
         }
         | BlockKind::Move { .. } => YuragiSwatch::Vermilion,

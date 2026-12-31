@@ -70,3 +70,8 @@ fn editor_text_kinds() {
         harness.render().unwrap().save(path).unwrap();
     }
 }
+
+#[test]
+fn editor_textures() {
+    every_scene("editor_textures", Scene::open_textures);
+}

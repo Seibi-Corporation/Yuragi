@@ -59,7 +59,7 @@ impl YuragiSizes {
     pub const LIBRARY_PREVIEW: f32 = 260.0;
     pub const SEARCH: f32 = 220.0;
     /// From here on the search and its buttons share a line.
-    pub const SEARCH_LINE: f32 = 740.0;
+    pub const SEARCH_LINE: f32 = 880.0;
     pub const SHORTCUTS: f32 = 480.0;
     /// The cells of a truth table.
     pub const TABLE_CELL: f32 = 72.0;

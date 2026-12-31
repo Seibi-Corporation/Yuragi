@@ -3,6 +3,7 @@ use egui::{Color32, Mesh, Painter, Pos2, Rect, Shape as Drawn, Stroke};
 
 use super::super::super::data::models::{Paint, Shape};
 use super::super::super::data::services::DrawingMesh;
+use super::texture_painter::Cover;
 use crate::core::theme::{YuragiCanvas, YuragiSwatchColors, YuragiTheme};
 
 /// Paints a figure made of points, with its holes.
@@ -45,6 +46,11 @@ impl DrawingPainter {
         Self::paint_with(painter, shape, frame, Look::of(shape, painter, zoom), |place| place);
     }
 
+    /// How much larger it is seen than it is.
+    fn zoom_of(shape: &Shape, frame: Rect) -> f32 {
+        frame.width() / shape.frame.width().max(1.0)
+    }
+
     /// `change` moves each point of the screen, to turn it or bend it.
     pub fn paint_with(
         painter: &Painter,
@@ -55,6 +61,7 @@ impl DrawingPainter {
     ) {
         let Some(drawing) = &shape.drawing else { return };
         let flat = DrawingMesh::of(drawing);
+        let cover = Cover::of(painter, shape, frame, Self::zoom_of(shape, frame));
         let place = |at: &Pos2| change(frame.min + at.to_vec2() * frame.size());
         if look.fill != Color32::TRANSPARENT && !flat.triangles.is_empty() {
             let corners = flat.corners.iter();
@@ -64,6 +71,18 @@ impl DrawingPainter {
                 vertices: vertices.collect(),
                 indices: flat.triangles.clone(),
                 ..Mesh::default()
+            });
+        }
+        if let Some(cover) = &cover {
+            let vertices = flat.corners.iter().map(|at| Vertex {
+                pos: place(at),
+                uv: cover.at(frame.min + at.to_vec2() * frame.size()),
+                color: cover.color,
+            });
+            painter.add(Mesh {
+                vertices: vertices.collect(),
+                indices: flat.triangles.clone(),
+                texture_id: cover.id,
             });
         }
         let has_line = look.line.width > 0.0 && look.line.color != Color32::TRANSPARENT;

@@ -164,6 +164,10 @@ fn deed(
             time(ui, texts, seconds);
             return curve_field(ui, lists, curve);
         }
+        Effect::NextState { seconds, curve } => {
+            time(ui, texts, seconds);
+            return curve_field(ui, lists, curve);
+        }
         Effect::GoTo { state, seconds, curve } => {
             let states = lists.states(*target).iter();
             let states: Vec<_> =

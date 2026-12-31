@@ -2,7 +2,9 @@ use super::super::super::data::models::{
     Diagram, Gestures, Library, ObjectId, OwnAnimation, SavedCurve, Widget,
 };
 use super::super::super::data::repositories::WidgetRepository;
+use super::super::super::data::services::Example;
 use crate::core::errors::Failure;
+use crate::core::l10n::YuragiTexts;
 use crate::core::motion::YuragiCurve;
 
 /// What just happened with the widgets.
@@ -77,6 +79,18 @@ impl LibraryState {
             .insert(0, Widget { name: name.clone(), group: String::new(), content });
         self.notice = Some(LibraryNotice::Saved(name));
         self.store();
+    }
+
+    /// Brings the examples that are not here yet.
+    pub fn bring_examples(&mut self, texts: &YuragiTexts) {
+        let all = Example::ALL.map(|example| example.widget(texts));
+        let is_new = |one: &Widget| self.library.widgets.iter().all(|kept| kept.name != one.name);
+        let new: Vec<_> = all.into_iter().filter(is_new).collect();
+        self.notice = Some(LibraryNotice::Brought(new.len()));
+        if !new.is_empty() {
+            self.library.widgets.splice(0..0, new);
+            self.store();
+        }
     }
 
     pub fn remove(&mut self, index: usize) {

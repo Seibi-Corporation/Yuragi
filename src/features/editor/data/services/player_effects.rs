@@ -38,6 +38,16 @@ impl Player {
                 self.morph(target, into, seconds, curve);
                 Vec::new()
             }
+            Effect::NextState { seconds, curve } => {
+                let group = self.diagram.group_of(target);
+                let states = self.diagram.states(&group);
+                let now = self.diagram.state_now(&group).id;
+                let place = states.iter().position(|state| state.id == now).unwrap_or_default();
+                let Some(next) = states.get((place + 1) % states.len().max(1)) else {
+                    return Vec::new();
+                };
+                self.change(Effect::GoTo { state: next.id, seconds, curve }, target, source)
+            }
             Effect::GoTo { state, seconds, curve } => {
                 let group = self.diagram.group_of(target);
                 let was: Vec<_> =

@@ -3,7 +3,7 @@ use std::sync::Arc;
 use egui::{Rect, Vec2};
 use serde::{Deserialize, Serialize};
 
-use super::{Animation, Chip, Diagram, Drawing, Looks, Picture, Pin};
+use super::{Animation, Chip, Diagram, Drawing, Looks, Picture, Pin, Texture};
 use crate::core::theme::{YuragiCanvas, YuragiSwatch};
 
 /// The number of an object, which never changes nor repeats in its diagram.
@@ -148,6 +148,7 @@ pub struct Shape {
     pub entrance: Option<Animation>,
     /// The photo that fills it.
     pub picture: Option<Picture>,
+    pub texture: Option<Texture>,
     /// The points of a drawing.
     pub drawing: Option<Drawing>,
     /// What the person calls it, to find it among the parts.
@@ -182,6 +183,7 @@ impl Shape {
             level: 0.0,
             entrance: None,
             picture: None,
+            texture: None,
             drawing: None,
             name: String::new(),
             looks: Looks::NONE,
@@ -235,6 +237,7 @@ impl Shape {
         self.kind = other.kind;
         self.swatch = other.swatch;
         self.picture.clone_from(&other.picture);
+        self.texture = other.texture;
         self.drawing.clone_from(&other.drawing);
         self.chip = other.chip;
         self.pins.clone_from(&other.pins);

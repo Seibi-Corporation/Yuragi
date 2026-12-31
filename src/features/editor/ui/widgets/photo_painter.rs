@@ -1,6 +1,6 @@
 use egui::{Color32, Id, Mesh, Painter, Pos2, Rect, Vec2, pos2};
 
-use super::super::super::data::models::Shape;
+use super::super::super::data::models::{Shape, Skin};
 use super::super::super::data::services::Outline;
 use super::photo_cache::PhotoCache;
 use crate::core::theme::{YuragiCanvas, YuragiColors};
@@ -29,6 +29,10 @@ impl PhotoPainter {
         opacity: f32,
     ) {
         let Some(picture) = &shape.picture else { return };
+        // Repeated, it is a texture.
+        if shape.texture.is_some_and(|texture| texture.skin == Skin::Photo) {
+            return;
+        }
         let texture = PhotoCache::texture(painter.ctx(), picture);
         let id = Id::unique(("yuragi_photo", picture.key()));
         let there = YuragiFade::open(painter.ctx(), id, texture.is_some());

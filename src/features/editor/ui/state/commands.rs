@@ -2,7 +2,9 @@
 
 use egui::{Pos2, Rect, Vec2};
 
-use super::super::super::data::models::{Background, End, Flow, ObjectId, ShapeKind, Side};
+use super::super::super::data::models::{
+    Background, End, Flow, ObjectId, ShapeKind, Side, Texture,
+};
 use super::super::super::data::services::Snapping;
 use super::{Camera, Change, EditorState, TextDraft};
 use crate::core::theme::{YuragiCanvas, YuragiSwatch};
@@ -114,6 +116,18 @@ impl EditorState {
     pub fn set_swatch(&mut self, swatch: YuragiSwatch) {
         let ids = self.selection.ids().to_vec();
         self.paint(&ids, swatch);
+    }
+
+    /// Covers the selected figures with a texture, or takes it off.
+    pub fn set_texture(&mut self, texture: Option<Texture>) {
+        let ids = self.selection.ids().to_vec();
+        self.change(Some(Change::Texture), |diagram| {
+            for id in ids {
+                if let Some(shape) = diagram.shape_mut(id) {
+                    shape.texture = texture;
+                }
+            }
+        });
     }
 
     pub fn paint(&mut self, ids: &[ObjectId], swatch: YuragiSwatch) {

@@ -97,6 +97,8 @@ pub struct YuragiTexts {
     pub blocks_sounds: &'static str,
     /// How loud a sound is, in parts of a hundred.
     pub blocks_volume: &'static str,
+    /// A piece: the widget goes from one of its states to the next one, and from the last to the first.
+    pub blocks_next_state: &'static str,
     /// Name of a part that works with signals
     pub chips_power: &'static str,
     /// Name of a part that works with signals
@@ -817,6 +819,60 @@ pub struct YuragiTexts {
     pub editor_dragged: &'static str,
     /// An event: a person lets go of it.
     pub editor_dropped: &'static str,
+    /// Name of a texture that fills a figure.
+    pub editor_skin_wood: &'static str,
+    /// Name of a texture that fills a figure.
+    pub editor_skin_planks: &'static str,
+    /// Name of a texture that fills a figure.
+    pub editor_skin_stone: &'static str,
+    /// Name of a texture that fills a figure.
+    pub editor_skin_cobble: &'static str,
+    /// Name of a texture that fills a figure.
+    pub editor_skin_brick: &'static str,
+    /// Name of a texture that fills a figure.
+    pub editor_skin_metal: &'static str,
+    /// Name of a texture that fills a figure.
+    pub editor_skin_gold: &'static str,
+    /// Name of a texture that fills a figure.
+    pub editor_skin_grass: &'static str,
+    /// Name of a texture that fills a figure.
+    pub editor_skin_dirt: &'static str,
+    /// Name of a texture that fills a figure.
+    pub editor_skin_sand: &'static str,
+    /// Name of a texture that fills a figure.
+    pub editor_skin_leaves: &'static str,
+    /// Name of a texture that fills a figure.
+    pub editor_skin_water: &'static str,
+    /// Name of a texture that fills a figure.
+    pub editor_skin_lava: &'static str,
+    /// Name of a texture that fills a figure.
+    pub editor_skin_ice: &'static str,
+    /// Name of a texture that fills a figure.
+    pub editor_skin_fabric: &'static str,
+    /// Name of a texture that fills a figure.
+    pub editor_skin_paper: &'static str,
+    /// Name of a texture that fills a figure.
+    pub editor_skin_carbon: &'static str,
+    /// Name of a texture that fills a figure.
+    pub editor_skin_circuit: &'static str,
+    /// Name of a texture that fills a figure.
+    pub editor_skin_checker: &'static str,
+    /// Name of a texture that fills a figure.
+    pub editor_skin_stripes: &'static str,
+    /// Name of a texture that fills a figure.
+    pub editor_skin_dots: &'static str,
+    /// Name of a texture that fills a figure.
+    pub editor_skin_hatch: &'static str,
+    /// Name of a texture that fills a figure.
+    pub editor_skin_bricks: &'static str,
+    /// A texture: the photo of the figure, one beside another.
+    pub editor_skin_photo: &'static str,
+    /// Name of the list of textures.
+    pub editor_texture: &'static str,
+    /// The figure has only its color.
+    pub editor_no_texture: &'static str,
+    /// How large each piece of a texture is, in parts of a hundred.
+    pub editor_texture_size: &'static str,
     /// The disk refused to write
     pub error_storage: &'static str,
     /// The file cannot be understood
@@ -931,6 +987,10 @@ pub struct YuragiTexts {
     pub library_question: &'static str,
     /// Under the question
     library_question_message_template: &'static str,
+    /// Button that brings the widgets of example, and the name of their group.
+    pub library_examples: &'static str,
+    /// Name of a widget of example.
+    pub library_lever: &'static str,
     /// Word of the language of animations. One word, no spaces
     pub motion_width: &'static str,
     /// Word of the language of animations. One word, no spaces
@@ -1680,6 +1740,7 @@ impl YuragiTexts {
         blocks_sound: "play",
         blocks_sounds: "Sound",
         blocks_volume: "volume",
+        blocks_next_state: "go to the next state",
         chips_power: "Always on",
         chips_ground: "Ground",
         chips_constant: "Constant",
@@ -2040,6 +2101,33 @@ impl YuragiTexts {
         editor_side_left: "left",
         editor_dragged: "it is dragged",
         editor_dropped: "it is let go",
+        editor_skin_wood: "wood",
+        editor_skin_planks: "planks",
+        editor_skin_stone: "stone",
+        editor_skin_cobble: "cobblestone",
+        editor_skin_brick: "brick",
+        editor_skin_metal: "metal",
+        editor_skin_gold: "gold",
+        editor_skin_grass: "grass",
+        editor_skin_dirt: "dirt",
+        editor_skin_sand: "sand",
+        editor_skin_leaves: "leaves",
+        editor_skin_water: "water",
+        editor_skin_lava: "lava",
+        editor_skin_ice: "ice",
+        editor_skin_fabric: "fabric",
+        editor_skin_paper: "paper",
+        editor_skin_carbon: "carbon fiber",
+        editor_skin_circuit: "circuit",
+        editor_skin_checker: "squares",
+        editor_skin_stripes: "stripes",
+        editor_skin_dots: "dots",
+        editor_skin_hatch: "hatching",
+        editor_skin_bricks: "blocks",
+        editor_skin_photo: "its photo, repeated",
+        editor_texture: "Texture",
+        editor_no_texture: "none",
+        editor_texture_size: "Size of the texture (%)",
         error_storage: "It could not be saved on this computer. What you see stays here until you close Yuragi.",
         error_unreadable: "This file is not from Yuragi, or it is damaged.",
         error_too_new: "This file was made with a newer Yuragi. Update the app to open it.",
@@ -2097,6 +2185,8 @@ impl YuragiTexts {
         library_save: "Save widget",
         library_question: "Keep the changes of the widget?",
         library_question_message_template: "If you leave without saving, “{name}” stays as it was.",
+        library_examples: "Examples",
+        library_lever: "Lever",
         motion_width: "width",
         motion_height: "height",
         motion_size: "size",
@@ -2496,6 +2586,7 @@ impl YuragiTexts {
         blocks_sound: "suena",
         blocks_sounds: "Sonido",
         blocks_volume: "volumen",
+        blocks_next_state: "pasar al siguiente estado",
         chips_power: "Siempre encendido",
         chips_ground: "Tierra",
         chips_constant: "Constante",
@@ -2856,6 +2947,33 @@ impl YuragiTexts {
         editor_side_left: "izquierda",
         editor_dragged: "se arrastra",
         editor_dropped: "se suelta",
+        editor_skin_wood: "madera",
+        editor_skin_planks: "tablas",
+        editor_skin_stone: "piedra",
+        editor_skin_cobble: "empedrado",
+        editor_skin_brick: "ladrillo",
+        editor_skin_metal: "metal",
+        editor_skin_gold: "oro",
+        editor_skin_grass: "pasto",
+        editor_skin_dirt: "tierra",
+        editor_skin_sand: "arena",
+        editor_skin_leaves: "hojas",
+        editor_skin_water: "agua",
+        editor_skin_lava: "lava",
+        editor_skin_ice: "hielo",
+        editor_skin_fabric: "tela",
+        editor_skin_paper: "papel",
+        editor_skin_carbon: "fibra de carbono",
+        editor_skin_circuit: "circuito",
+        editor_skin_checker: "cuadros",
+        editor_skin_stripes: "rayas",
+        editor_skin_dots: "puntos",
+        editor_skin_hatch: "achurado",
+        editor_skin_bricks: "bloques",
+        editor_skin_photo: "su foto, repetida",
+        editor_texture: "Textura",
+        editor_no_texture: "ninguna",
+        editor_texture_size: "Tamaño de la textura (%)",
         error_storage: "No se pudo guardar en esta computadora. Lo que ves sigue aquí hasta que cierres Yuragi.",
         error_unreadable: "Este archivo no es de Yuragi o está dañado.",
         error_too_new: "Este archivo se hizo con una versión más nueva de Yuragi. Actualiza la app para abrirlo.",
@@ -2913,6 +3031,8 @@ impl YuragiTexts {
         library_save: "Guardar widget",
         library_question: "¿Guardar los cambios del widget?",
         library_question_message_template: "Si sales sin guardar, «{name}» se queda como estaba.",
+        library_examples: "Ejemplos",
+        library_lever: "Palanca",
         motion_width: "ancho",
         motion_height: "alto",
         motion_size: "tamaño",

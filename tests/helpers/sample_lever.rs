@@ -1,10 +1,12 @@
-use egui::pos2;
+use egui::{pos2, vec2};
 use yuragi::core::motion::YuragiCurve;
 use yuragi::core::theme::YuragiSwatch;
 use yuragi::features::editor::{
-    Animation, BlockKind, EditorState, Effect, Event, Noise, ObjectId, Piece, ReadyNoise, Recipe,
-    ShapeKind, Slot, Sound, TrickKind,
+    Animation, BlockKind, EditorState, Effect, Event, Example, Noise, ObjectId, Piece, ReadyNoise,
+    Recipe, ShapeKind, Skin, Slot, Sound, Texture, TrickKind,
 };
+
+use super::{AppHarness, Scene};
 
 /// A lever that swings, sounds and goes a little to the side when it is
 /// pressed. It lets sparks out while it is dragged, and jumps when it lands.
@@ -54,4 +56,30 @@ pub fn draw_lever(state: &mut EditorState, own: Option<&Sound>) -> ObjectId {
     state.select([base, lever]);
     state.group_selection();
     lever
+}
+
+impl Scene {
+    /// Every texture with its name, and the lever of the examples.
+    pub fn open_textures(self) -> AppHarness {
+        let texts = self.language.texts();
+        let mut harness = self.open_editor();
+        let editor = harness.state_mut().editor_mut();
+        let kinds = [ShapeKind::Rounded, ShapeKind::Ellipse, ShapeKind::Rectangle];
+        for (index, skin) in Skin::ALL.into_iter().enumerate() {
+            let place = vec2((index % 6) as f32 * 190.0, (index / 6) as f32 * 130.0);
+            let id = editor.add_shape(kinds[index % kinds.len()], place.to_pos2());
+            editor.start_text(id, Some(skin.name(texts).to_owned()));
+            editor.finish_text(0.0);
+            if skin.is_tinted() {
+                editor.set_swatch(YuragiSwatch::Blue);
+            }
+            editor.set_texture(Some(Texture::new(skin)));
+        }
+        editor.add_widget(&Example::Lever.content(), pos2(1040.0, 420.0));
+        let first = editor.diagram().shapes()[0].id;
+        editor.select([first]);
+        editor.fit_all();
+        harness.run();
+        harness
+    }
 }

@@ -111,6 +111,9 @@ fn groups<'a>(lists: &BlockLists<'a>, source: ObjectId) -> [(&'a str, Vec<BlockK
         target: source,
         effect: Effect::GoTo { state: *state, seconds, curve },
     });
+    let next = state
+        .as_ref()
+        .map(|_| BlockKind::Do { target: source, effect: Effect::NextState { seconds, curve } });
     let by = [YuragiCanvas::NEIGHBOR_GAP, 0.0];
     let motion = [
         BlockKind::Move { target: source, by, seconds, curve },
@@ -130,7 +133,7 @@ fn groups<'a>(lists: &BlockLists<'a>, source: ObjectId) -> [(&'a str, Vec<BlockK
         BlockKind::Forever { blocks: Vec::new() },
     ];
     [
-        (texts.blocks_motion, motion.into_iter().chain(state).chain(morph).collect()),
+        (texts.blocks_motion, motion.into_iter().chain(state).chain(next).chain(morph).collect()),
         (texts.blocks_sounds, vec![BlockKind::Do { target: source, effect: sound }]),
         (texts.blocks_look, look.map(|effect| BlockKind::Do { target: source, effect }).to_vec()),
         (texts.blocks_parts, part.map(on_part).unwrap_or_default()),

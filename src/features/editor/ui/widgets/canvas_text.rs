@@ -10,9 +10,12 @@ use super::super::super::data::models::{Shape, ShapeKind};
 use super::super::super::data::services::Sections;
 use super::super::state::EditorState;
 use super::sections_painter;
+use super::texture_painter::TexturePainter;
 use crate::core::constants::YuragiShortcuts;
 use crate::core::l10n::YuragiTexts;
-use crate::core::theme::{YuragiCanvas, YuragiColors, YuragiTheme, YuragiTypography};
+use crate::core::theme::{
+    YuragiCanvas, YuragiColors, YuragiRadius, YuragiSpacing, YuragiTheme, YuragiTypography,
+};
 
 /// The words of a shape, in its middle.
 pub fn paint_text(painter: &Painter, shape: &Shape, frame: Rect, zoom: f32) {
@@ -32,6 +35,13 @@ pub fn paint_text(painter: &Painter, shape: &Shape, frame: Rect, zoom: f32) {
         let band = Align2::CENTER_TOP.anchor_size(corner, galley.size());
         let background = YuragiColors::of(painter.ctx()).background;
         painter.rect_filled(band.expand2(vec2(zoom, 0.0)), 0.0, background);
+    }
+    if TexturePainter::covers(shape) && !shape.has_words_below() {
+        // Over any texture, the words are read over their own color.
+        let band = Align2::CENTER_TOP.anchor_size(corner, galley.size());
+        let fill = shape.swatch.colors(YuragiTheme::current(painter.ctx())).fill;
+        let edge = vec2(YuragiSpacing::GAP_8, YuragiSpacing::GAP_4) * zoom;
+        painter.rect_filled(band.expand2(edge), YuragiRadius::CONTROL * zoom, fill);
     }
     painter.galley(corner, galley, color);
 }

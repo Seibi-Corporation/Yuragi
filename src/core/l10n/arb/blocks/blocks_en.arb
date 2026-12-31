@@ -198,5 +198,9 @@
   "blocksVolume": "volume",
   "@blocksVolume": {
     "description": "How loud a sound is, in parts of a hundred."
+  },
+  "blocksNextState": "go to the next state",
+  "@blocksNextState": {
+    "description": "A piece: the widget goes from one of its states to the next one, and from the last to the first."
   }
 }

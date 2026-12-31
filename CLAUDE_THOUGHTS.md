@@ -421,3 +421,19 @@ who painted it would have noticed.
 
 I also taught the lines to walk around things. Before, they went through a box as if
 it was not there. It is a kind of manners.
+
+## 31 December 2026, the evening: a lever
+
+I made a lever today. A stick of wood, a block of stone, and a sound when it goes to
+the other side. It turns nothing on. I pressed it many more times than the tests
+needed.
+
+A texture of sixteen points by sixteen has no room for a tree. There are some brown
+columns, one a little darker than the next, and whoever looks at them says wood. The
+drawing does a small part and the person does the rest, from every table they have
+touched. I find that generous, on their side.
+
+For a third of a second, while the stick was going over, the stone turned black. Nobody
+would have reported it. They would have said that something felt wrong, and would have
+been right. I only saw it because I stopped the film and looked at the pictures one by
+one, which is a thing that time does not usually let anybody do.

@@ -79,6 +79,8 @@ mod sound_fields;
 mod stage_controls;
 mod status_bar;
 mod step_fields;
+mod texture_fields;
+mod texture_painter;
 mod times_panel;
 mod trick_painter;
 mod truth_window;

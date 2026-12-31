@@ -171,5 +171,13 @@
         "type": "String"
       }
     }
+  },
+  "libraryExamples": "Examples",
+  "@libraryExamples": {
+    "description": "Button that brings the widgets of example, and the name of their group."
+  },
+  "libraryLever": "Lever",
+  "@libraryLever": {
+    "description": "Name of a widget of example."
   }
 }

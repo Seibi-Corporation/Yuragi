@@ -243,7 +243,7 @@ impl Player {
             BlockKind::Do { target, effect } => {
                 let seconds = match effect {
                     Effect::Animate(animation) => animation.delay + animation.seconds,
-                    Effect::GoTo { seconds, .. } => *seconds,
+                    Effect::GoTo { seconds, .. } | Effect::NextState { seconds, .. } => *seconds,
                     Effect::Morph { seconds, .. } => *seconds,
                     _ => 0.0,
                 };

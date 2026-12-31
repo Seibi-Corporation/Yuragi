@@ -10,6 +10,7 @@ use super::editor_names::{figure_name, kind_name, swatch_name};
 use super::figure_fields::FigureFields;
 use super::film_fields::FilmFields;
 use super::pin_fields::PinFields;
+use super::texture_fields::TextureFields;
 use super::widget_fields::WidgetFields;
 use crate::core::l10n::YuragiTexts;
 use crate::core::theme::{
@@ -60,6 +61,7 @@ impl Inspector {
                 if state.selected_shapes().any(|shape| shape.kind != ShapeKind::Picture) {
                     swatches(ui, texts, state);
                 }
+                TextureFields::show(ui, texts, state);
                 FigureFields::combine(ui, texts, state);
                 groups(ui, texts, state);
                 if state.selected_shapes().nth(1).is_some() {

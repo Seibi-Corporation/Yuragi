@@ -59,7 +59,7 @@ impl Habits {
     /// How long a new connector takes to be drawn.
     #[must_use]
     pub fn line(&self) -> Option<f32> {
-        self.gestures.draws_lines.then(|| YuragiMotion::LINE_DRAWN / self.gestures.pace)
+        self.gestures.draws_lines.then_some(YuragiMotion::LINE_DRAWN / self.gestures.pace)
     }
 }
 

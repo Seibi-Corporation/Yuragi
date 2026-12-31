@@ -19,15 +19,17 @@ const FORBIDDEN: [&str; 10] = [
 
 /// Where the numbers live: the theme, and the shape of each movement or figure, which is
 /// made of nothing else.
-const HAS_NUMBERS: [&str; 8] = [
+const HAS_NUMBERS: [&str; 10] = [
     "src/core/theme/",
     "src/core/motion/",
     "src/features/editor/data/services/recipes/",
     "src/features/editor/data/services/tricks/",
+    "src/features/editor/data/services/examples/",
     "src/features/editor/data/services/chip_figures.rs",
     "src/features/editor/data/services/electric_figures.rs",
     "src/features/editor/data/services/noise_maker.rs",
     "src/features/editor/data/services/outline.rs",
+    "src/features/editor/data/services/skin_maker.rs",
 ];
 
 /// The texts of other tools, that bring their own words and signs.

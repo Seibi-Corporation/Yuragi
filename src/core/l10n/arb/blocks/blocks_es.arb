@@ -44,5 +44,6 @@
   "blocksGoTo": "cambiar de estado",
   "blocksSound": "suena",
   "blocksSounds": "Sonido",
-  "blocksVolume": "volumen"
+  "blocksVolume": "volumen",
+  "blocksNextState": "pasar al siguiente estado"
 }

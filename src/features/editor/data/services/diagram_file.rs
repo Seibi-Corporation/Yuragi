@@ -9,7 +9,7 @@ use serde::{Deserialize, Serialize};
 
 use super::super::models::{
     Animation, Background, Chip, ChipKind, Connector, Diagram, Drawing, Film, Looks, ObjectId,
-    OwnAnimation, OwnId, Picture, Pin, Rule, Script, Shape, ShapeKind, WorkDraft,
+    OwnAnimation, OwnId, Picture, Pin, Rule, Script, Shape, ShapeKind, Texture, WorkDraft,
 };
 use super::{PictureReader, SoundsFile};
 use crate::core::errors::Failure;
@@ -71,6 +71,8 @@ struct ShapeEntry {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     picture: Option<usize>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
+    texture: Option<Texture>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
     drawing: Option<Drawing>,
     #[serde(default, skip_serializing_if = "String::is_empty")]
     name: String,
@@ -120,6 +122,7 @@ impl DiagramFile {
             level: shape.level,
             entrance: shape.entrance,
             picture: shape.picture.as_ref().map(&mut place),
+            texture: shape.texture,
             drawing: shape.drawing.clone(),
             name: shape.name.clone(),
             states: shape.looks.clone(),
@@ -235,6 +238,7 @@ impl ShapeEntry {
             && self.height > 0.0
             && (0.0..=Shape::FULL).contains(&self.level)
             && self.entrance.is_none_or(|entrance| entrance.is_right())
+            && self.texture.is_none_or(|texture| texture.is_right())
             && self.states.is_right(has_picture)
             && self.pins.iter().all(Pin::is_right)
             && self.chip.is_some() == (self.kind == ShapeKind::Chip)
@@ -252,6 +256,7 @@ impl ShapeEntry {
             level: self.level,
             entrance: self.entrance,
             picture: picture.flatten(),
+            texture: self.texture,
             drawing: self.drawing,
             name: self.name,
             looks: self.states,

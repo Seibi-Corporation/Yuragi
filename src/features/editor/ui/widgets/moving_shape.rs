@@ -13,6 +13,7 @@ use super::liquid_shape::LiquidShape;
 use super::photo_painter::{PhotoPainter, fan};
 use super::pin_painter::PinPainter;
 use super::shape_painter::ShapePainter;
+use super::texture_painter::TexturePainter;
 use super::trick_painter::TrickPainter;
 use crate::core::motion::SoftBody;
 use crate::core::theme::{YuragiCanvas, YuragiSwatchColors, YuragiTheme};
@@ -63,6 +64,13 @@ pub fn paint_in(painter: &Painter, shape: &Shape, frame: Rect, zoom: f32, has_wo
     PhotoPainter::paint(painter, shape, frame, zoom);
     DrawingPainter::paint(painter, shape, frame, zoom);
     let colors = look(shape, colors);
+    if TexturePainter::covers(shape) && shape.drawing.is_none() {
+        // Its color goes under, for the ones that let it be seen.
+        let under = Outline::of(shape.kind, frame, zoom);
+        painter.add(fan(under.points(), Mesh::default(), |_| (WHITE_UV, colors.fill)));
+        TexturePainter::paint(painter, shape, frame, zoom);
+    }
+    let colors = uncovered(shape, colors);
     ShapePainter::paint(painter, shape.kind, frame, colors, outline, zoom, shape.level);
     ChipPainter::paint(painter, shape, frame, zoom);
     PinPainter::paint(painter, shape, frame, zoom);
@@ -104,7 +112,8 @@ fn paint_soft(
     let rest = Outline::of(shape.kind, frame, zoom);
     let outline = rest.each(|point| center + body.moved(point - center));
     PhotoPainter::paint_in(painter, shape, frame, &rest, &outline, 1.0);
-    paint_outline(painter, &outline, colors.fill, stroke);
+    covered(painter, shape, frame, zoom, (&rest, &outline), colors);
+    paint_outline(painter, &outline, uncovered(shape, colors).fill, stroke);
     if has_words {
         paint_text(painter, shape, words, zoom);
     }
@@ -138,7 +147,8 @@ pub fn paint_pose(painter: &Painter, shape: &Shape, frame: Rect, zoom: f32, pose
         let rest = Outline::of(shape.kind, moved, zoom);
         let outline = rest.turned(center, pose.turn);
         PhotoPainter::paint_in(&painter, shape, moved, &rest, &outline, 1.0);
-        paint_outline(&painter, &outline, colors.fill, stroke);
+        covered(&painter, shape, moved, zoom, (&rest, &outline), colors);
+        paint_outline(&painter, &outline, uncovered(shape, colors).fill, stroke);
     }
     if !shape.text.is_empty() {
         let galley = lay_out(&painter, shape, &shape.text, zoom);
@@ -148,6 +158,12 @@ pub fn paint_pose(painter: &Painter, shape: &Shape, frame: Rect, zoom: f32, pose
         let place = center + egui::emath::Rot2::from_angle(pose.turn) * corner;
         painter.add(TextShape::new(place, galley, colors.text).with_angle(pose.turn));
     }
+}
+
+/// Over a texture, only the line is left to paint.
+pub fn uncovered(shape: &Shape, colors: YuragiSwatchColors) -> YuragiSwatchColors {
+    let fill = if TexturePainter::covers(shape) { Color32::TRANSPARENT } else { colors.fill };
+    YuragiSwatchColors { fill, ..colors }
 }
 
 /// The colors under a photo: nothing fills it, and only a figure has a line.
@@ -187,7 +203,15 @@ fn paint_morph(painter: &Painter, was: &Shape, now: &Shape, camera: &Camera, don
     }
     let ends = [Outline::of_shape(was, frames[0], zoom), Outline::of_shape(now, frames[1], zoom)];
     let outline = ends[0].toward(&ends[1], done);
-    paint_outline(painter, &outline, fill, line);
+    painter.add(fan(outline.points(), Mesh::default(), |_| (WHITE_UV, fill)));
+    for (index, shape, opacity) in [(0, was, 1.0 - part), (1, now, part)] {
+        // The new texture comes over the old one, so nothing is seen through.
+        let is_kept = was.texture == now.texture || (index == 0 && now.texture.is_some());
+        let mut painter = painter.clone();
+        painter.multiply_opacity(if is_kept { 1.0 } else { opacity });
+        TexturePainter::paint_in(&painter, shape, frames[index], zoom, &ends[index], &outline);
+    }
+    paint_outline(painter, &outline, Color32::TRANSPARENT, line);
     for (index, shape, opacity) in [(0, was, 1.0 - part), (1, now, part)] {
         // The same photo in another figure does not fade.
         let is_same = was.picture == now.picture;
@@ -202,6 +226,21 @@ fn paint_morph(painter: &Painter, was: &Shape, now: &Shape, camera: &Camera, don
     let mut painter = painter.clone();
     painter.multiply_opacity(opacity);
     paint_text(&painter, shape, here, zoom);
+}
+
+/// A texture out of shape, with its color under it.
+fn covered(
+    painter: &Painter,
+    shape: &Shape,
+    frame: Rect,
+    zoom: f32,
+    (rest, now): (&Outline, &Outline),
+    colors: YuragiSwatchColors,
+) {
+    if TexturePainter::covers(shape) {
+        painter.add(fan(now.points(), Mesh::default(), |_| (WHITE_UV, colors.fill)));
+        TexturePainter::paint_in(painter, shape, frame, zoom, rest, now);
+    }
 }
 
 fn paint_outline(painter: &Painter, outline: &Outline, fill: Color32, stroke: Stroke) {

@@ -22,12 +22,22 @@
 | 12c | Studio: sound and voice, with their wave | Done |
 | 12d | Studio: how it is arranged, live or as a video | Done |
 | 13 | UML, diagrams from text, and shapes that go in order | Done |
-| 13b | Movements on demand: many more, and all that a widget has goes with it | Next |
+| 13b | Movements on demand: many more, and all that a widget has goes with it | Done |
+| 13e | The video as a file: MP4 at 1080p and 30 pictures a second, with sound | Next |
 | 13c | Movements that explain computing, and examples ready to use | |
 | 13d | A computer from scratch: many more parts, in a tree of the library | |
 | 14 | Pages, layers, exports and recording | |
 
 ## Works today
+- 23 textures for any figure: wood, stone, brick, metal, water and the rest, in
+  any size, or a photo of the person repeated. The words over them stay readable.
+- 26 new movements: explode, draw itself, melt, sparks, confetti and the rest.
+  They answer to a click, a drag, or to what is done while drawing.
+- A widget keeps its movement, its sounds and its rules in the library, in a file
+  and in the timeline.
+- What is dragged together moves as one, more the faster it goes.
+- Widgets of example in the library. The first one is a lever.
+- A tooltip in every button with only an icon, with the pointer and the keyboard.
 - A diagram from a text, seen while it is written: flows, classes, sequences,
   states and tables of Mermaid, PlantUML, SQL, a table with commas and a list. A
   problem says its line, and the last drawing stays in view. Paste knows them.

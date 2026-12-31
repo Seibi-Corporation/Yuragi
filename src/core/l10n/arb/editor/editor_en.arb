@@ -927,5 +927,113 @@
   "editorDropped": "it is let go",
   "@editorDropped": {
     "description": "An event: a person lets go of it."
+  },
+  "editorSkinWood": "wood",
+  "@editorSkinWood": {
+    "description": "Name of a texture that fills a figure."
+  },
+  "editorSkinPlanks": "planks",
+  "@editorSkinPlanks": {
+    "description": "Name of a texture that fills a figure."
+  },
+  "editorSkinStone": "stone",
+  "@editorSkinStone": {
+    "description": "Name of a texture that fills a figure."
+  },
+  "editorSkinCobble": "cobblestone",
+  "@editorSkinCobble": {
+    "description": "Name of a texture that fills a figure."
+  },
+  "editorSkinBrick": "brick",
+  "@editorSkinBrick": {
+    "description": "Name of a texture that fills a figure."
+  },
+  "editorSkinMetal": "metal",
+  "@editorSkinMetal": {
+    "description": "Name of a texture that fills a figure."
+  },
+  "editorSkinGold": "gold",
+  "@editorSkinGold": {
+    "description": "Name of a texture that fills a figure."
+  },
+  "editorSkinGrass": "grass",
+  "@editorSkinGrass": {
+    "description": "Name of a texture that fills a figure."
+  },
+  "editorSkinDirt": "dirt",
+  "@editorSkinDirt": {
+    "description": "Name of a texture that fills a figure."
+  },
+  "editorSkinSand": "sand",
+  "@editorSkinSand": {
+    "description": "Name of a texture that fills a figure."
+  },
+  "editorSkinLeaves": "leaves",
+  "@editorSkinLeaves": {
+    "description": "Name of a texture that fills a figure."
+  },
+  "editorSkinWater": "water",
+  "@editorSkinWater": {
+    "description": "Name of a texture that fills a figure."
+  },
+  "editorSkinLava": "lava",
+  "@editorSkinLava": {
+    "description": "Name of a texture that fills a figure."
+  },
+  "editorSkinIce": "ice",
+  "@editorSkinIce": {
+    "description": "Name of a texture that fills a figure."
+  },
+  "editorSkinFabric": "fabric",
+  "@editorSkinFabric": {
+    "description": "Name of a texture that fills a figure."
+  },
+  "editorSkinPaper": "paper",
+  "@editorSkinPaper": {
+    "description": "Name of a texture that fills a figure."
+  },
+  "editorSkinCarbon": "carbon fiber",
+  "@editorSkinCarbon": {
+    "description": "Name of a texture that fills a figure."
+  },
+  "editorSkinCircuit": "circuit",
+  "@editorSkinCircuit": {
+    "description": "Name of a texture that fills a figure."
+  },
+  "editorSkinChecker": "squares",
+  "@editorSkinChecker": {
+    "description": "Name of a texture that fills a figure."
+  },
+  "editorSkinStripes": "stripes",
+  "@editorSkinStripes": {
+    "description": "Name of a texture that fills a figure."
+  },
+  "editorSkinDots": "dots",
+  "@editorSkinDots": {
+    "description": "Name of a texture that fills a figure."
+  },
+  "editorSkinHatch": "hatching",
+  "@editorSkinHatch": {
+    "description": "Name of a texture that fills a figure."
+  },
+  "editorSkinBricks": "blocks",
+  "@editorSkinBricks": {
+    "description": "Name of a texture that fills a figure."
+  },
+  "editorSkinPhoto": "its photo, repeated",
+  "@editorSkinPhoto": {
+    "description": "A texture: the photo of the figure, one beside another."
+  },
+  "editorTexture": "Texture",
+  "@editorTexture": {
+    "description": "Name of the list of textures."
+  },
+  "editorNoTexture": "none",
+  "@editorNoTexture": {
+    "description": "The figure has only its color."
+  },
+  "editorTextureSize": "Size of the texture (%)",
+  "@editorTextureSize": {
+    "description": "How large each piece of a texture is, in parts of a hundred."
   }
 }

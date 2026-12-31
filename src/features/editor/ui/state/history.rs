@@ -20,6 +20,7 @@ pub enum Change {
     Words(ObjectId),
     Look(ObjectId),
     Film,
+    Texture,
 }
 
 /// The diagrams before and after the current one.

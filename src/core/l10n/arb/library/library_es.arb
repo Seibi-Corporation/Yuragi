@@ -31,5 +31,7 @@
   "libraryEditing": "Editando: {name}",
   "librarySave": "Guardar widget",
   "libraryQuestion": "¿Guardar los cambios del widget?",
-  "libraryQuestionMessage": "Si sales sin guardar, «{name}» se queda como estaba."
+  "libraryQuestionMessage": "Si sales sin guardar, «{name}» se queda como estaba.",
+  "libraryExamples": "Ejemplos",
+  "libraryLever": "Palanca"
 }

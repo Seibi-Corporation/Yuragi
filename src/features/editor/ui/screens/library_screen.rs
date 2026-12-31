@@ -37,8 +37,10 @@ impl LibraryScreen {
             ui.add_space(YuragiSpacing::GAP_16);
             let shown = library.found(&page.search, page.group.as_deref());
             let is_empty = library.widgets().is_empty();
-            if tools(ui, texts, page, document, is_empty, shown.len()) {
-                made = Some(LibraryAction::New);
+            match tools(ui, texts, page, document, is_empty, shown.len()) {
+                Some(Tool::New) => made = Some(LibraryAction::New),
+                Some(Tool::Examples) => library.bring_examples(texts),
+                None => {}
             }
             groups(ui, texts, page, library);
             ui.add_space(YuragiSpacing::GAP_16);
@@ -57,8 +59,14 @@ impl LibraryScreen {
     }
 }
 
-/// The search, and the files to bring and to share. Says if the person wants a
-/// new widget.
+/// What a person asks for with the buttons of the page.
+#[derive(Clone, Copy)]
+enum Tool {
+    New,
+    Examples,
+}
+
+/// The search, and the files to bring and to share.
 fn tools(
     ui: &mut Ui,
     texts: &YuragiTexts,
@@ -66,8 +74,8 @@ fn tools(
     document: &mut DocumentState,
     is_empty: bool,
     count: usize,
-) -> bool {
-    let mut is_new = false;
+) -> Option<Tool> {
+    let mut asked = None;
     let search = |ui: &mut Ui, page: &mut LibraryPage| {
         if !is_empty {
             ui.set_max_width(YuragiSizes::SEARCH.min(ui.available_width()));
@@ -76,10 +84,16 @@ fn tools(
     };
     let mut buttons = |ui: &mut Ui| {
         let new = YuragiButton::new(texts.library_new, YuragiButtonVariant::Primary);
-        is_new = new.icon(YuragiIcons::PLUS).show(ui).clicked();
+        if new.icon(YuragiIcons::PLUS).show(ui).clicked() {
+            asked = Some(Tool::New);
+        }
         let bring = YuragiButton::new(texts.library_bring, YuragiButtonVariant::Secondary);
         if bring.icon(YuragiIcons::OPEN).show(ui).clicked() {
             document.ask(ui.ctx(), Wanted::BringWidgets, "");
+        }
+        let examples = YuragiButton::new(texts.library_examples, YuragiButtonVariant::Secondary);
+        if examples.icon(YuragiIcons::LIBRARY).show(ui).clicked() {
+            asked = Some(Tool::Examples);
         }
         if count > 0 {
             let label = texts.library_share(&count.to_string());
@@ -92,7 +106,7 @@ fn tools(
     if is_empty || ui.available_width() < YuragiSizes::SEARCH_LINE {
         ui.scope(|ui| search(ui, page));
         ui.horizontal_wrapped(buttons);
-        return is_new;
+        return asked;
     }
     // The buttons stand on the same line as the field, under its name.
     let start = ui.cursor().min;
@@ -101,7 +115,7 @@ fn tools(
     let row = Rect::from_min_max(corner, pos2(start.x + ui.available_width(), field.bottom()));
     let layout = Layout::left_to_right(Align::Center);
     buttons(&mut ui.new_child(UiBuilder::new().max_rect(row).layout(layout)));
-    is_new
+    asked
 }
 
 /// One option for each group, and one for all.
