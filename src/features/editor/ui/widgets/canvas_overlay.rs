@@ -2,11 +2,12 @@
 
 use egui::{Context, LayerId, Order, Painter, Pos2, Rect, Stroke, StrokeKind, Ui};
 
-use super::super::super::data::models::{Diagram, Pattern, Side};
+use super::super::super::data::models::{Diagram, Pattern, ShapeKind, Side};
 use super::super::super::data::services::ConnectorRoute;
 use super::super::state::{Camera, EditorState, Gesture, NewObject};
 use super::canvas_connectors::paint_route;
 use super::canvas_text::paint_text;
+use super::chip_painter::ChipPainter;
 use super::drawing_painter::DrawingPainter;
 use super::moving_shape::look;
 use super::photo_painter::PhotoPainter;
@@ -135,6 +136,13 @@ pub fn new_object(ctx: &Context, state: &EditorState) {
     let Some(place) = ctx.pointer_latest_pos() else { return };
     let content = match object {
         NewObject::Widget(content) => content.clone(),
+        NewObject::Chip(chip) => {
+            let mut content = Diagram::default();
+            let frame = Rect::from_min_size(egui::Pos2::ZERO, chip.size());
+            let id = content.add(ShapeKind::Chip, frame, YuragiSwatch::default());
+            content.set_chip(id, *chip);
+            content
+        }
         NewObject::Shape(kind) => {
             let mut content = Diagram::default();
             let frame = Rect::from_min_size(egui::Pos2::ZERO, kind.size());
@@ -179,6 +187,7 @@ pub fn picture(painter: &Painter, content: &Diagram, place: Rect, theme: YuragiT
         DrawingPainter::paint(painter, shape, frame, zoom);
         let colors = look(shape, shape.swatch.colors(theme));
         ShapePainter::paint(painter, shape.kind, frame, colors, outline, zoom, shape.level);
+        ChipPainter::paint(painter, shape, frame, zoom);
         PinPainter::paint(painter, shape, frame, zoom);
     }
 }

@@ -5,6 +5,7 @@ use egui::Rect;
 use super::super::models::{
     Animation, BlockKind, Condition, Diagram, Effect, Event, ObjectId, Shape, ShapeKind,
 };
+use super::circuit::Circuit;
 use super::script_run::{Run, Step};
 use crate::core::motion::YuragiCurve;
 
@@ -27,6 +28,7 @@ pub struct Player {
     pub(super) hidden: BTreeSet<ObjectId>,
     /// The movements that began and nobody has shown yet.
     pub(super) cues: Vec<Cue>,
+    pub(super) circuit: Option<Circuit>,
 }
 
 /// A movement that begins now.
@@ -42,7 +44,7 @@ pub enum Cue {
     },
     /// It was like this, and it already is something else.
     Morph {
-        was: Shape,
+        was: Box<Shape>,
         seconds: f32,
         curve: YuragiCurve,
     },
@@ -61,6 +63,7 @@ impl Player {
             zero: None,
             hidden: BTreeSet::new(),
             cues: Vec::new(),
+            circuit: Circuit::of(diagram),
         };
         for shape in diagram.shapes() {
             player.cues.extend(shape.entrance.map(|entrance| Cue::Animate(shape.id, entrance)));
@@ -71,7 +74,9 @@ impl Player {
         for (id, _) in objects.iter().filter(|(_, level)| *level > 0.0) {
             player.answer(vec![(*id, Event::Changed)]);
         }
+        player.run_circuit();
         player.answer(objects.iter().map(|(id, _)| (*id, Event::Started)).collect());
+        player.run_circuit();
         player
     }
 
@@ -95,7 +100,10 @@ impl Player {
     pub fn is_usable(&self, shape: &Shape) -> bool {
         let is_control =
             matches!(shape.kind, ShapeKind::Switch | ShapeKind::Button | ShapeKind::Slider);
-        is_control || self.diagram.scripts_of(shape.id).any(|script| script.when == Event::Pressed)
+        let is_pressed = shape.chip.is_some_and(|chip| chip.kind.is_pressed());
+        is_control
+            || is_pressed
+            || self.diagram.scripts_of(shape.id).any(|script| script.when == Event::Pressed)
     }
 
     /// The person pressed an object. A switch turns, and a button turns what
@@ -105,6 +113,7 @@ impl Player {
         let mut happened = vec![(id, Event::Pressed)];
         match kind {
             ShapeKind::Switch => happened.extend(self.toggle(id)),
+            ShapeKind::Button if self.is_in_circuit(id) => happened.extend(self.toggle(id)),
             ShapeKind::Button => {
                 for target in self.joined(id) {
                     happened.extend(self.toggle(target));
@@ -113,16 +122,18 @@ impl Player {
             _ => {}
         }
         self.answer(happened);
+        self.run_circuit();
     }
 
     /// The person moved a slider.
     pub fn slide(&mut self, id: ObjectId, level: f32) {
         let happened = self.set_level(id, level);
         self.answer(happened);
+        self.run_circuit();
     }
 
     /// Follows everything that comes from what happened, until it is quiet.
-    fn answer(&mut self, happened: Vec<Happened>) {
+    pub(super) fn answer(&mut self, happened: Vec<Happened>) {
         let mut waiting = VecDeque::from(happened);
         let mut changes: BTreeMap<ObjectId, u32> = BTreeMap::new();
         while let Some((id, event)) = waiting.pop_front() {
@@ -157,13 +168,18 @@ impl Player {
             let happened = self.advance(run);
             self.answer(happened);
         }
+        if let Some(circuit) = &mut self.circuit {
+            circuit.go_to(self.now);
+            self.run_circuit();
+        }
     }
 
     /// How long until the next piece. `None` when nothing is going on.
     #[must_use]
     pub fn rests(&self) -> Option<f64> {
-        let wakes = self.runs.iter().map(|run| run.wakes).min_by(f64::total_cmp)?;
-        Some((wakes - self.now).max(0.0))
+        let wakes = self.runs.iter().map(|run| (run.wakes - self.now).max(0.0));
+        let clock = self.circuit.as_ref().and_then(Circuit::rests);
+        wakes.chain(clock).min_by(f64::total_cmp)
     }
 
     /// Goes piece by piece until one takes time.

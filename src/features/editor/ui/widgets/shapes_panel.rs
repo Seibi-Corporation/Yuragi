@@ -1,12 +1,13 @@
 use egui::{Response, ScrollArea, Ui};
 
-use super::super::super::data::models::ShapeKind;
-use super::super::state::{EditorState, LibraryState, NewObject};
+use super::super::super::data::models::{Chip, ChipKind, ShapeKind};
+use super::super::state::{EditorState, LibraryState, NewObject, PanelGroup};
+use super::chip_names::chip_name;
 use super::editor_names::kind_name;
 use super::panel_tile::PanelTile;
 use crate::core::l10n::YuragiTexts;
 use crate::core::theme::{YuragiIcons, YuragiSpacing, YuragiTypography};
-use crate::core::widgets::YuragiText;
+use crate::core::widgets::{YuragiChoice, YuragiSelect, YuragiText};
 
 /// What can be added, with a click or dragged to a place: the widgets of the
 /// person first, and then the shapes.
@@ -28,6 +29,19 @@ impl ShapesPanel {
             if !library.widgets().is_empty() {
                 widgets(ui, texts, state, library);
                 ui.add_space(YuragiSpacing::GAP_12);
+            }
+            let groups = [
+                YuragiChoice { value: PanelGroup::Shapes, label: texts.chips_panel_shapes },
+                YuragiChoice { value: PanelGroup::Logic, label: texts.chips_panel_logic },
+            ];
+            let select = YuragiSelect::new(texts.chips_panel, &groups);
+            if let Some(group) = select.show(ui, state.panel) {
+                state.panel = group;
+            }
+            ui.add_space(YuragiSpacing::GAP_8);
+            if state.panel == PanelGroup::Logic {
+                logic(ui, texts, state);
+                return opens;
             }
             shapes(ui, texts, state, texts.editor_shapes, &ShapeKind::FIGURES);
             if PanelTile::icon(ui, YuragiIcons::PEN, texts.editor_drawing).clicked() {
@@ -56,6 +70,23 @@ fn shapes(
     for kind in kinds.iter().copied() {
         let response = PanelTile::shape(ui, kind, kind_name(kind, texts));
         answer(ui, &response, state, || NewObject::Shape(kind));
+    }
+}
+
+fn logic(ui: &mut Ui, texts: &YuragiTexts, state: &mut EditorState) {
+    let groups: [(&str, &[ChipKind]); 3] = [
+        (texts.chips_gates, &ChipKind::GATES),
+        (texts.chips_sources, &ChipKind::SOURCES),
+        (texts.chips_lines, &ChipKind::LINES),
+    ];
+    for (title, kinds) in groups {
+        YuragiText::new(title, YuragiTypography::LABEL).show(ui);
+        for kind in kinds {
+            let chip = Chip::new(*kind);
+            let response = PanelTile::chip(ui, chip, chip_name(*kind, texts));
+            answer(ui, &response, state, || NewObject::Chip(chip));
+        }
+        ui.add_space(YuragiSpacing::GAP_12);
     }
 }
 

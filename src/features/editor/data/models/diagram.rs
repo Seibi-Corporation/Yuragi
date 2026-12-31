@@ -4,7 +4,7 @@ use std::sync::Arc;
 use egui::{Rect, Vec2};
 
 use super::{
-    Animation, Background, Connector, End, ObjectId, OwnAnimation, OwnId, Pin, Script, Shape,
+    Animation, Background, Chip, Connector, End, ObjectId, OwnAnimation, OwnId, Pin, Script, Shape,
     ShapeKind, Shapes,
 };
 use crate::core::theme::YuragiSwatch;
@@ -141,6 +141,22 @@ impl Diagram {
         [(one.from, one.from_pin), (one.to, one.to_pin)].into_iter().all(|(id, pin)| {
             self.shape(id).is_some_and(|shape| pin.is_none() || shape.pin(pin).is_some())
         })
+    }
+
+    /// Changes what a part is. The connectors of the pins that go away go too:
+    /// in a circuit they would join nothing.
+    pub fn set_chip(&mut self, id: ObjectId, chip: Chip) {
+        let pins = chip.pins();
+        let is_there = |pin: Option<u32>| pins.iter().any(|one| Some(one.id) == pin);
+        if self.connectors.iter().any(|one| one.from == id || one.to == id) {
+            Arc::make_mut(&mut self.connectors).retain(|one| {
+                (one.from != id || is_there(one.from_pin)) && (one.to != id || is_there(one.to_pin))
+            });
+        }
+        if let Some(shape) = self.shapes.get_mut(id) {
+            shape.chip = Some(chip);
+            shape.pins = pins;
+        }
     }
 
     /// Changes the pins of a shape. The connectors of the ones that go away

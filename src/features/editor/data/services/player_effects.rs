@@ -41,7 +41,7 @@ impl Player {
                 self.diagram.show_state(&group, state);
                 for was in was {
                     if self.diagram.shape(was.id).is_some_and(|now| *now != was) {
-                        self.cues.push(Cue::Morph { was, seconds, curve });
+                        self.cues.push(Cue::Morph { was: Box::new(was), seconds, curve });
                     }
                 }
                 Vec::new()
@@ -77,7 +77,11 @@ impl Player {
             };
             let id = if index < before.len() { was.id } else { self.diagram.copy_of(was) };
             self.hidden.remove(&id);
-            self.cues.push(Cue::Morph { was: Shape { id, ..was.clone() }, seconds, curve });
+            self.cues.push(Cue::Morph {
+                was: Box::new(Shape { id, ..was.clone() }),
+                seconds,
+                curve,
+            });
             if let Some(shape) = self.diagram.shape_mut(id) {
                 shape.frame = look.frame.translate(by);
                 shape.take_figure(look);

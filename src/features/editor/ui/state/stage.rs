@@ -237,7 +237,7 @@ impl Stage {
                 self.travels.insert(id, (Travel { from: now, seconds, curve }, None));
             }
             Cue::Morph { was, seconds, curve } => {
-                let act = Act::Morph { was: Box::new(was.clone()), seconds, curve };
+                let act = Act::Morph { was: was.clone(), seconds, curve };
                 self.acts.insert(was.id, (act, None));
             }
         }

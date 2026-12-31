@@ -18,6 +18,11 @@ impl YuragiMotion {
     /// What a person can ask an animation to take.
     pub const SHORTEST: f32 = 0.1;
     pub const LONGEST: f32 = 10.0;
+    /// How many times a second a clock can go.
+    pub const CLOCK_FASTEST: f32 = 1000.0;
+    pub const CLOCK_SLOWEST: f32 = 0.05;
+    /// How often a wave is looked at, each second.
+    pub const WAVE_LOOKS: f64 = 30.0;
     /// Between one part and the next when several come in.
     pub const PARADE: f32 = 0.12;
     /// A new animation, and the pause of a preview before it starts again.

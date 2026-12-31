@@ -200,3 +200,13 @@ fn workshop() {
 fn editor_pins() {
     every_scene("editor_pins", Scene::open_pins);
 }
+
+#[test]
+fn editor_gates() {
+    every_scene("editor_gates", Scene::open_gates);
+}
+
+#[test]
+fn editor_logic() {
+    every_scene("editor_logic", Scene::open_logic);
+}

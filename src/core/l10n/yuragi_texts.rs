@@ -91,6 +91,92 @@ pub struct YuragiTexts {
     pub blocks_into: &'static str,
     /// A piece: a widget goes to another of its states
     pub blocks_go_to: &'static str,
+    /// Name of a part that works with signals
+    pub chips_power: &'static str,
+    /// Name of a part that works with signals
+    pub chips_ground: &'static str,
+    /// Name of a part that works with signals
+    pub chips_constant: &'static str,
+    /// Name of a part that works with signals
+    pub chips_push: &'static str,
+    /// Name of a part that works with signals
+    pub chips_clock: &'static str,
+    /// Name of a part that works with signals
+    pub chips_wave: &'static str,
+    /// Name of a part that works with signals
+    pub chips_buffer: &'static str,
+    /// Name of a part that works with signals
+    pub chips_not: &'static str,
+    /// Name of a part that works with signals
+    pub chips_and: &'static str,
+    /// Name of a part that works with signals
+    pub chips_nand: &'static str,
+    /// Name of a part that works with signals
+    pub chips_or: &'static str,
+    /// Name of a part that works with signals
+    pub chips_nor: &'static str,
+    /// Name of a part that works with signals
+    pub chips_xor: &'static str,
+    /// Name of a part that works with signals
+    pub chips_xnor: &'static str,
+    /// Name of a part that works with signals
+    pub chips_parity: &'static str,
+    /// Name of a part that works with signals
+    pub chips_tri_state: &'static str,
+    /// Name of a part that works with signals
+    pub chips_schmitt: &'static str,
+    /// Name of a part that works with signals
+    pub chips_pull_up: &'static str,
+    /// Name of a part that works with signals
+    pub chips_pull_down: &'static str,
+    /// Name of a part that works with signals
+    pub chips_tunnel: &'static str,
+    /// Name of a part that works with signals
+    pub chips_probe: &'static str,
+    /// List of what the panel of shapes offers
+    pub chips_panel: &'static str,
+    /// A group of the panel
+    pub chips_panel_shapes: &'static str,
+    /// A group of the panel: gates and signals
+    pub chips_panel_logic: &'static str,
+    /// Title: parts that make signals
+    pub chips_sources: &'static str,
+    /// Title of a group of parts
+    pub chips_gates: &'static str,
+    /// Title: parts for the lines
+    pub chips_lines: &'static str,
+    /// How many inputs a gate has
+    pub chips_inputs: &'static str,
+    /// How wide the lines are
+    pub chips_bits: &'static str,
+    /// How fast a clock or a wave goes
+    pub chips_hertz: &'static str,
+    /// List
+    pub chips_form: &'static str,
+    /// A wave
+    pub chips_sine: &'static str,
+    /// A wave
+    pub chips_square: &'static str,
+    /// A wave
+    pub chips_triangle: &'static str,
+    /// A wave
+    pub chips_saw: &'static str,
+    /// What a constant says
+    pub chips_value: &'static str,
+    /// How a gate looks
+    pub chips_look: &'static str,
+    /// The usual shape of a gate
+    pub chips_own_shape: &'static str,
+    /// The rectangular sign of a gate
+    pub chips_box: &'static str,
+    /// How to use a tunnel
+    pub chips_tunnel_hint: &'static str,
+    /// Nobody says what a line is
+    pub chips_loose: &'static str,
+    /// Two parts say different things on a line
+    pub chips_fight: &'static str,
+    /// What a part shows, for a screen reader
+    chips_reads_template: &'static str,
     /// Goes back to the start screen
     pub editor_home: &'static str,
     /// Takes back the last change
@@ -843,6 +929,49 @@ impl YuragiTexts {
         blocks_add_template: "Add “{piece}”",
         blocks_into: "into",
         blocks_go_to: "go to state of",
+        chips_power: "Always on",
+        chips_ground: "Ground",
+        chips_constant: "Constant",
+        chips_push: "Push button",
+        chips_clock: "Clock",
+        chips_wave: "Wave",
+        chips_buffer: "Buffer",
+        chips_not: "NOT",
+        chips_and: "AND",
+        chips_nand: "NAND",
+        chips_or: "OR",
+        chips_nor: "NOR",
+        chips_xor: "XOR",
+        chips_xnor: "XNOR",
+        chips_parity: "Parity",
+        chips_tri_state: "Three states",
+        chips_schmitt: "Schmitt",
+        chips_pull_up: "Pull up",
+        chips_pull_down: "Pull down",
+        chips_tunnel: "Tunnel",
+        chips_probe: "Probe",
+        chips_panel: "Show",
+        chips_panel_shapes: "Shapes",
+        chips_panel_logic: "Logic",
+        chips_sources: "Signals",
+        chips_gates: "Gates",
+        chips_lines: "Lines",
+        chips_inputs: "Inputs",
+        chips_bits: "Bits in each line",
+        chips_hertz: "Times a second",
+        chips_form: "Form of the wave",
+        chips_sine: "sine",
+        chips_square: "square",
+        chips_triangle: "triangle",
+        chips_saw: "saw",
+        chips_value: "Number",
+        chips_look: "Drawn as",
+        chips_own_shape: "its shape",
+        chips_box: "a rectangle",
+        chips_tunnel_hint: "Write the same name on two tunnels and they are one line.",
+        chips_loose: "loose",
+        chips_fight: "in conflict",
+        chips_reads_template: "{name}: {value}",
         editor_home: "Home",
         editor_undo: "Undo",
         editor_redo: "Redo",
@@ -1242,6 +1371,49 @@ impl YuragiTexts {
         blocks_add_template: "Agregar «{piece}»",
         blocks_into: "en",
         blocks_go_to: "cambiar de estado",
+        chips_power: "Siempre encendido",
+        chips_ground: "Tierra",
+        chips_constant: "Constante",
+        chips_push: "Pulsador",
+        chips_clock: "Reloj",
+        chips_wave: "Onda",
+        chips_buffer: "Buffer",
+        chips_not: "NOT",
+        chips_and: "AND",
+        chips_nand: "NAND",
+        chips_or: "OR",
+        chips_nor: "NOR",
+        chips_xor: "XOR",
+        chips_xnor: "XNOR",
+        chips_parity: "Paridad",
+        chips_tri_state: "Tres estados",
+        chips_schmitt: "Schmitt",
+        chips_pull_up: "Pull up",
+        chips_pull_down: "Pull down",
+        chips_tunnel: "Túnel",
+        chips_probe: "Sonda",
+        chips_panel: "Mostrar",
+        chips_panel_shapes: "Figuras",
+        chips_panel_logic: "Lógica",
+        chips_sources: "Señales",
+        chips_gates: "Compuertas",
+        chips_lines: "Líneas",
+        chips_inputs: "Entradas",
+        chips_bits: "Bits en cada línea",
+        chips_hertz: "Veces por segundo",
+        chips_form: "Forma de la onda",
+        chips_sine: "senoidal",
+        chips_square: "cuadrada",
+        chips_triangle: "triangular",
+        chips_saw: "diente de sierra",
+        chips_value: "Número",
+        chips_look: "Se dibuja",
+        chips_own_shape: "con su forma",
+        chips_box: "en rectángulo",
+        chips_tunnel_hint: "Escribe el mismo nombre en dos túneles y son una sola línea.",
+        chips_loose: "suelta",
+        chips_fight: "en conflicto",
+        chips_reads_template: "{name}: {value}",
         editor_home: "Inicio",
         editor_undo: "Deshacer",
         editor_redo: "Rehacer",
@@ -1618,6 +1790,12 @@ impl YuragiTexts {
     #[must_use]
     pub fn blocks_add(&self, piece: &str) -> String {
         self.blocks_add_template.replace("{piece}", piece)
+    }
+
+    /// What a part shows, for a screen reader
+    #[must_use]
+    pub fn chips_reads(&self, name: &str, value: &str) -> String {
+        self.chips_reads_template.replace("{name}", name).replace("{value}", value)
     }
 
     /// The current zoom

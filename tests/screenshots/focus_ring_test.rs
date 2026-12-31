@@ -155,3 +155,14 @@ fn every_control_of_the_pins_shows_its_ring() {
 fn every_control_of_the_workshop_shows_its_ring() {
     walk(Scene::open_workshop, 43);
 }
+
+#[test]
+fn every_gate_shows_its_ring() {
+    walk(Scene::open_gates, 0);
+}
+
+#[test]
+fn every_part_of_a_circuit_shows_its_ring() {
+    // Stop and the two switches.
+    walk(Scene::open_logic, 3);
+}

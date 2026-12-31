@@ -1,4 +1,4 @@
-use egui::{Pos2, Rect, pos2};
+use egui::{Pos2, Rect, Vec2, pos2};
 
 use super::super::models::{Connector, Shape, Side};
 use crate::core::theme::YuragiCanvas;
@@ -20,16 +20,26 @@ impl ConnectorRoute {
         let (start_side, end_side) = Self::sides(from.1, to.1);
         let start = start.unwrap_or((start_side.middle(from.1), start_side));
         let end = end.unwrap_or((end_side.middle(to.1), end_side));
-        Self::joined(start, end)
+        // The lines of different pins turn at different places, or they would
+        // look like one.
+        let shift = to.0.pin(one.to_pin).map_or(0.0, |pin| 0.5 - pin.along);
+        Self::shifted(start, end, shift * YuragiCanvas::LINES_APART)
     }
 
     /// From a point that looks to one side, to another one. It leaves and
     /// arrives straight.
     #[must_use]
-    pub fn joined((start, out): (Pos2, Side), (end, into): (Pos2, Side)) -> Vec<Pos2> {
+    pub fn joined(start: (Pos2, Side), end: (Pos2, Side)) -> Vec<Pos2> {
+        Self::shifted(start, end, 0.0)
+    }
+
+    /// The same, with its turn this far from the middle.
+    fn shifted((start, out): (Pos2, Side), (end, into): (Pos2, Side), shift: f32) -> Vec<Pos2> {
         let leave = start + out.direction() * YuragiCanvas::STUB;
         let arrive = end + into.direction() * YuragiCanvas::STUB;
-        let middle = leave + (arrive - leave) / 2.0;
+        let room = (arrive - leave).abs() / 2.0;
+        let shift = Vec2::splat(shift).clamp(-room, room);
+        let middle = leave + (arrive - leave) / 2.0 + shift;
         // How much is ahead of a point that looks to a side.
         let ahead = |side: Side, from: Pos2, to: Pos2| side.direction().dot(to - from) >= 0.0;
         let turns = match (out.is_horizontal(), into.is_horizontal()) {

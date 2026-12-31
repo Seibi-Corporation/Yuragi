@@ -21,6 +21,7 @@ mod groups_test;
 mod habits_test;
 mod library_state_test;
 mod library_test;
+mod logic_test;
 mod morph_test;
 mod motion_text_test;
 mod movement_test;

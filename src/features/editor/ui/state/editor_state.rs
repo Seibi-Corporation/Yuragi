@@ -4,7 +4,7 @@ use super::super::super::data::models::{Diagram, ObjectId, Shape};
 use super::super::super::data::services::{Guide, Player};
 use super::{
     AnimationEditing, Arrivals, BlocksTable, Camera, Change, CurveEditing, Gesture, Held, History,
-    Parade, Pen, PointsEditing, Selection, Stage, TextDraft,
+    PanelGroup, Parade, Pen, PointsEditing, Selection, Stage, TextDraft,
 };
 
 /// One diagram while a person works on it. `commands` has what they can do to
@@ -35,6 +35,7 @@ pub struct EditorState {
     pub(super) pen: Option<Pen>,
     /// How the parts come in, while it is chosen.
     pub parade: Parade,
+    pub panel: PanelGroup,
     /// The shape that shows the dots that connect.
     pub dots: Option<ObjectId>,
 }

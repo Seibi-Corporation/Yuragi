@@ -76,7 +76,7 @@ impl EditorState {
         let (seconds, curve) = (YuragiMotion::NORMAL, YuragiCurve::EASE_IN_OUT);
         self.stage.clear();
         for was in was.into_iter().filter(|was| self.diagram.shape(was.id) != Some(was)) {
-            self.stage.follow(Cue::Morph { was, seconds, curve }, &self.diagram);
+            self.stage.follow(Cue::Morph { was: Box::new(was), seconds, curve }, &self.diagram);
         }
     }
 

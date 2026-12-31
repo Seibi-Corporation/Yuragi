@@ -3,6 +3,7 @@ use egui::{Frame, Key, Rect, ScrollArea, Ui, vec2};
 use super::super::super::data::models::{Shape, ShapeKind};
 use super::super::state::{EditorState, LibraryState};
 use super::animation_fields::AnimationFields;
+use super::chip_fields::ChipFields;
 use super::editor_names::{figure_name, kind_name, swatch_name};
 use super::figure_fields::FigureFields;
 use super::pin_fields::PinFields;
@@ -43,6 +44,7 @@ impl Inspector {
                 level(ui, texts, state, shape);
                 cut(ui, texts, state, shape);
                 FigureFields::points(ui, texts, state, shape);
+                ChipFields::show(ui, texts, state, shape);
                 ui.add_space(YuragiSpacing::GAP_12);
             }
             if state.selected_shapes().next().is_some() {
@@ -64,8 +66,10 @@ impl Inspector {
                 ui.add_space(YuragiSpacing::GAP_16);
                 WidgetFields::part(ui, texts, state, shape);
                 ui.add_space(YuragiSpacing::GAP_16);
-                PinFields::show(ui, texts, state, shape);
-                ui.add_space(YuragiSpacing::GAP_16);
+                if shape.chip.is_none() {
+                    PinFields::show(ui, texts, state, shape);
+                    ui.add_space(YuragiSpacing::GAP_16);
+                }
                 AnimationFields::entrance(ui, texts, state, library, shape);
                 ui.add_space(YuragiSpacing::GAP_16);
                 actions(ui, texts, state, shape);

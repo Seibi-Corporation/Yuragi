@@ -65,7 +65,8 @@ pub fn show(ui: &Ui, texts: &YuragiTexts, state: &mut EditorState) -> Option<Res
         }
         let is_marked = hovered || response.hovered() || state.selection().contains(one.id);
         let color = if is_marked { colors.selection } else { colors.text };
-        paint_route(ui.painter(), &state.camera, &route, color);
+        let has_arrow = one.to_pin.is_none();
+        paint_line(ui.painter(), &state.camera, &route, color, 1.0, has_arrow);
         if response.has_focus() {
             focused = Some(response);
         }
@@ -75,7 +76,19 @@ pub fn show(ui: &Ui, texts: &YuragiTexts, state: &mut EditorState) -> Option<Res
 
 /// The line with round corners and an arrow at the end.
 pub fn paint_route(painter: &Painter, camera: &Camera, route: &[Pos2], color: Color32) {
-    let stroke = Stroke::new(YuragiCanvas::CONNECTOR * camera.zoom().max(0.5), color);
+    paint_line(painter, camera, route, color, 1.0, true);
+}
+
+/// The same, that many times thicker. The lines of a circuit have no arrow.
+pub fn paint_line(
+    painter: &Painter,
+    camera: &Camera,
+    route: &[Pos2],
+    color: Color32,
+    thick: f32,
+    has_arrow: bool,
+) {
+    let stroke = Stroke::new(YuragiCanvas::CONNECTOR * camera.zoom().max(0.5) * thick, color);
     let points: Vec<Pos2> = route.iter().map(|point| camera.to_screen(*point)).collect();
     let [.., before, end] = points.as_slice() else { return };
     let arrow = YuragiCanvas::ARROW * camera.zoom();
@@ -103,6 +116,10 @@ pub fn paint_route(painter: &Painter, camera: &Camera, route: &[Pos2], color: Co
             stroke,
         ));
         start = leave;
+    }
+    if !has_arrow {
+        painter.line_segment([start, *end], stroke);
+        return;
     }
     painter.line_segment([start, base], stroke);
     let wing = way.rot90() * arrow / 2.0;

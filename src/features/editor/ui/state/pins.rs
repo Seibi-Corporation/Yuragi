@@ -56,9 +56,10 @@ impl EditorState {
     /// On a pin or a shape it joins both; on nothing, it adds the shape that is
     /// missing.
     pub(super) fn finish_connector(&mut self, from: End, pointer: Pos2, target: Option<ObjectId>) {
-        let target = self.pin_at(pointer).or(target.map(End::from));
+        let flow = |end: End| self.diagram.shape(end.shape)?.pin(end.pin).map(|pin| pin.flow);
+        let wanted = if flow(from) == Some(Flow::In) { Flow::Out } else { Flow::In };
+        let target = self.pin_at(pointer).or_else(|| target.map(|id| self.end_on(id, wanted)));
         if let Some(target) = target {
-            let flow = |end: End| self.diagram.shape(end.shape)?.pin(end.pin).map(|pin| pin.flow);
             // Drawn from the end to the start, it still goes the right way.
             let is_backwards = match (flow(from), flow(target)) {
                 (Some(Flow::In), other) => other != Some(Flow::In),

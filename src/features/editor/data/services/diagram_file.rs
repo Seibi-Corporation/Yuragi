@@ -7,7 +7,7 @@ use egui::{Rect, pos2, vec2};
 use serde::{Deserialize, Serialize};
 
 use super::super::models::{
-    Animation, Background, Connector, Diagram, Drawing, Looks, ObjectId, OwnAnimation, OwnId,
+    Animation, Background, Chip, Connector, Diagram, Drawing, Looks, ObjectId, OwnAnimation, OwnId,
     Picture, Pin, Rule, Script, Shape, ShapeKind, WorkDraft,
 };
 use super::PictureReader;
@@ -15,7 +15,7 @@ use crate::core::errors::Failure;
 use crate::core::theme::YuragiSwatch;
 
 /// Goes up when an older app could not understand the file.
-const VERSION: u32 = 4;
+const VERSION: u32 = 5;
 
 /// A diagram as it is written in a file. It is apart from the models, so these
 /// can change and old files still open.
@@ -74,6 +74,8 @@ struct ShapeEntry {
     asks: bool,
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pins: Vec<Pin>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    chip: Option<Chip>,
 }
 
 /// Most shapes have no level, and their files need not say so.
@@ -109,7 +111,9 @@ impl DiagramFile {
             name: shape.name.clone(),
             states: shape.looks.clone(),
             asks: shape.is_asked,
-            pins: shape.pins.clone(),
+            // The ones of a chip come from what it is.
+            pins: if shape.chip.is_some() { Vec::new() } else { shape.pins.clone() },
+            chip: shape.chip,
         });
         let shapes = shapes.collect();
         Self {
@@ -192,6 +196,8 @@ impl ShapeEntry {
             && self.entrance.is_none_or(|entrance| entrance.is_right())
             && self.states.is_right(has_picture)
             && self.pins.iter().all(Pin::is_right)
+            && self.chip.is_some() == (self.kind == ShapeKind::Chip)
+            && self.chip.is_none_or(|chip| chip.is_right())
             && self.group.is_none_or(|group| group < u32::MAX / 2);
         is_right.then(|| Shape {
             id: self.id,
@@ -207,7 +213,8 @@ impl ShapeEntry {
             name: self.name,
             looks: self.states,
             is_asked: self.asks,
-            pins: self.pins,
+            pins: self.chip.map_or(self.pins, |chip| chip.pins()),
+            chip: self.chip,
         })
     }
 }

@@ -64,6 +64,22 @@ impl YuragiCanvas {
     pub const KNOT: f32 = 5.0;
     pub const KNOT_HANDLE: f32 = 4.0;
     pub const KNOT_NEW: f32 = 3.0;
+    /// The parts that work with signals: a gate, a source, and a small one.
+    pub const CHIP: [f32; 2] = [96.0, 64.0];
+    pub const CHIP_SOURCE: [f32; 2] = [72.0, 48.0];
+    pub const CHIP_SMALL: [f32; 2] = [32.0, 40.0];
+    /// Between two inputs.
+    pub const CHIP_PIN_GAP: f32 = 16.0;
+    /// The leg between a pin and its part, and the bubble that negates.
+    pub const CHIP_LEG: f32 = 16.0;
+    pub const CHIP_LEG_MOST: f32 = 0.25;
+    /// Where the side of a triangle is under its middle, from its height.
+    pub const CHIP_SLOPE: f32 = 0.25;
+    pub const CHIP_BUBBLE: f32 = 5.0;
+    /// How far the turns of the first and the last line of a part are.
+    pub const LINES_APART: f32 = 48.0;
+    /// How much thicker a line is while a signal goes through it.
+    pub const SIGNAL_LINE: f32 = 2.0;
     pub const LEVEL_FULL: f32 = 100.0;
     /// Between a knob or a bulb and what is around, in outlines.
     pub const KNOB_GAP: f32 = 3.0;

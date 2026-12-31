@@ -1,7 +1,7 @@
 use egui::{Rect, Vec2};
 use serde::{Deserialize, Serialize};
 
-use super::{Animation, Drawing, Looks, Picture, Pin};
+use super::{Animation, Chip, Drawing, Looks, Picture, Pin};
 use crate::core::theme::{YuragiCanvas, YuragiSwatch};
 
 /// The number of an object, which never changes nor repeats in its diagram.
@@ -26,6 +26,8 @@ pub enum ShapeKind {
     Picture,
     /// Points and curves that a person pulls.
     Drawing,
+    /// A part that works with signals.
+    Chip,
     /// These answer when the diagram is tested.
     Switch,
     Button,
@@ -132,6 +134,8 @@ pub struct Shape {
     pub is_asked: bool,
     /// Where the connectors arrive, besides the middle of its sides.
     pub pins: Vec<Pin>,
+    /// What it is when it works with signals.
+    pub chip: Option<Chip>,
 }
 
 impl Shape {
@@ -153,6 +157,7 @@ impl Shape {
             looks: Looks::NONE,
             is_asked: false,
             pins: Vec::new(),
+            chip: None,
         }
     }
 
@@ -166,7 +171,7 @@ impl Shape {
             self.kind,
             ShapeKind::Switch | ShapeKind::Slider | ShapeKind::Lamp | ShapeKind::Meter
         );
-        speaks || self.picture.is_some()
+        speaks || self.picture.is_some() || self.chip.is_some()
     }
 
     /// Takes the figure of another one, with what fills it.
@@ -175,6 +180,8 @@ impl Shape {
         self.swatch = other.swatch;
         self.picture.clone_from(&other.picture);
         self.drawing.clone_from(&other.drawing);
+        self.chip = other.chip;
+        self.pins.clone_from(&other.pins);
     }
 
     #[must_use]

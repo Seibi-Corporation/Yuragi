@@ -10,6 +10,7 @@ pub mod sample_circuit;
 pub mod sample_diagram;
 pub mod sample_drawing;
 pub mod sample_library;
+pub mod sample_logic;
 pub mod sample_picture;
 pub mod source_files;
 

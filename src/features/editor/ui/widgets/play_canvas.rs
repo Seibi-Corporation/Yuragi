@@ -4,16 +4,18 @@ use egui::{
     CursorIcon, EventFilter, Key, Modifiers, Rect, Response, Role, Sense, Ui, UiBuilder, WidgetInfo,
 };
 
-use super::super::super::data::models::{Diagram, ObjectId, Shape, ShapeKind};
+use super::super::super::data::models::{ChipKind, Diagram, ObjectId, Shape, ShapeKind};
 use super::super::super::data::services::{ConnectorRoute, Player};
 use super::super::state::{Camera, EditorState, Stage};
 use super::canvas::{navigate, object_id};
 use super::canvas_connectors::paint_route;
 use super::canvas_overlay::pattern;
+use super::chip_names::spoken_reading;
 use super::editor_names::shape_name;
 use super::in_view::InView;
 use super::moving_shape::paint_moving;
 use super::part_painter::knob_radius;
+use super::signal_painter;
 use crate::core::l10n::YuragiTexts;
 use crate::core::theme::{YuragiCanvas, YuragiColors, YuragiRadius};
 use crate::core::widgets::YuragiFocusRing;
@@ -25,6 +27,7 @@ pub struct PlayCanvas;
 enum Used {
     Pressed(ObjectId),
     Slid(ObjectId, f32),
+    Held(ObjectId, bool),
     /// The keyboard went to a part, that can be out of view.
     Reached(Rect),
 }
@@ -56,6 +59,7 @@ impl PlayCanvas {
             match used {
                 Some(Used::Pressed(id)) => player.press(id),
                 Some(Used::Slid(id, level)) => player.slide(id, level),
+                Some(Used::Held(id, is_down)) => player.hold(id, is_down),
                 Some(Used::Reached(_)) | None => {}
             }
         }
@@ -81,9 +85,15 @@ fn draw(
     for shape in diagram.shapes().iter().filter(|shape| !player.is_hidden(shape.id)) {
         if area.intersects(shape.frame) || !stage.is_empty() {
             paint_moving(ui.painter(), shape, camera, stage, true);
+            if stage.moment(shape.id).is_none() {
+                let frame = camera.rect_to_screen(stage.frame(shape));
+                signal_painter::chip(ui.painter(), player, shape, frame, camera.zoom());
+            }
+            tell(ui, texts, player, shape, camera);
         }
         if player.is_usable(shape) {
             let response = part(ui, texts, shape, camera.rect_to_screen(stage.frame(shape)));
+            used = used.or(hold(ui, &response, shape, player));
             used = used.or(answer(ui, &response, shape, camera));
             if response.has_focus() {
                 focused = Some(response);
@@ -118,13 +128,12 @@ fn connectors(
         if is_hidden || !area.intersects(from.frame.union(to.frame)) {
             continue;
         }
+        let route = ConnectorRoute::of(one, (from, stage.frame(from)), (to, stage.frame(to)));
+        if signal_painter::line(ui.painter(), camera, player, one, &route) {
+            continue;
+        }
         let color = if from.is_on() { colors.selection } else { colors.text };
-        paint_route(
-            ui.painter(),
-            camera,
-            &ConnectorRoute::of(one, (from, stage.frame(from)), (to, stage.frame(to))),
-            color,
-        );
+        paint_route(ui.painter(), camera, &route, color);
     }
 }
 
@@ -144,6 +153,31 @@ fn part(ui: &Ui, texts: &YuragiTexts, shape: &Shape, frame: Rect) -> Response {
         ui.set_cursor_icon(CursorIcon::PointingHand);
     }
     response
+}
+
+/// A button that is on only while it is held, with the pointer or the keyboard.
+fn hold(ui: &Ui, response: &Response, shape: &Shape, player: &Player) -> Option<Used> {
+    shape.chip.filter(|chip| chip.kind.is_pressed())?;
+    let by_keys = response.has_focus()
+        && ui.input(|input| input.key_down(Key::Space) || input.key_down(Key::Enter));
+    let is_down = response.is_pointer_button_down_on() || by_keys;
+    let was = player.circuit().is_some_and(|circuit| circuit.is_pressed(shape.id));
+    (is_down != was).then_some(Used::Held(shape.id, is_down))
+}
+
+/// Says what a probe shows to who hears the screen.
+fn tell(ui: &Ui, texts: &YuragiTexts, player: &Player, shape: &Shape, camera: &Camera) {
+    if shape.chip.is_none_or(|chip| chip.kind != ChipKind::Probe) {
+        return;
+    }
+    let Some((reading, _)) = player.reading(shape.id, Some(1)) else { return };
+    let sense = Sense::hover();
+    let place = camera.rect_to_screen(shape.frame);
+    let response = ui.interact(place, object_id(shape.id).with("probe"), sense);
+    let words = spoken_reading(reading, texts);
+    response.widget_info(|| {
+        WidgetInfo::labeled(Role::Label, true, texts.chips_reads(&shape_name(shape, texts), &words))
+    });
 }
 
 fn answer(ui: &Ui, response: &Response, shape: &Shape, camera: &Camera) -> Option<Used> {

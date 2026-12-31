@@ -3,7 +3,7 @@
 
 use egui::{Pos2, Rect, Vec2, vec2};
 
-use super::super::super::data::models::{Contour, Diagram, End, ObjectId, ShapeKind};
+use super::super::super::data::models::{Chip, Contour, Diagram, End, ObjectId, ShapeKind};
 use super::super::super::data::services::Snapping;
 use super::{EditorState, KnotId, KnotPart};
 use crate::core::theme::YuragiCanvas;
@@ -33,6 +33,7 @@ impl Grip {
 pub enum NewObject {
     Shape(ShapeKind),
     Widget(Diagram),
+    Chip(Chip),
 }
 
 /// A drag that has not ended.
@@ -197,6 +198,9 @@ impl EditorState {
                 self.add_shape(*kind, center);
             }
             NewObject::Widget(content) => self.add_widget(content, center),
+            NewObject::Chip(chip) => {
+                self.add_chip(*chip, center);
+            }
         }
     }
 

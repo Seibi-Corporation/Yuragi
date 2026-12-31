@@ -9,7 +9,8 @@ pub struct PinPainter;
 
 impl PinPainter {
     pub fn paint(painter: &Painter, shape: &Shape, frame: Rect, zoom: f32) {
-        if shape.pins.is_empty() {
+        // The ones of a chip are the ends of its legs.
+        if shape.pins.is_empty() || shape.chip.is_some() {
             return;
         }
         let colors = shape.swatch.colors(YuragiTheme::current(painter.ctx()));

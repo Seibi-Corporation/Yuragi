@@ -7,6 +7,7 @@ use super::super::super::data::models::{Pose, Shape, ShapeKind};
 use super::super::super::data::services::Outline;
 use super::super::state::{Camera, Moment, Stage};
 use super::canvas_text::{lay_out, paint_text};
+use super::chip_painter::ChipPainter;
 use super::drawing_painter::{DrawingPainter, Look};
 use super::liquid_shape::LiquidShape;
 use super::photo_painter::{PhotoPainter, fan};
@@ -60,6 +61,7 @@ fn paint_in(painter: &Painter, shape: &Shape, frame: Rect, zoom: f32, has_words:
     DrawingPainter::paint(painter, shape, frame, zoom);
     let colors = look(shape, colors);
     ShapePainter::paint(painter, shape.kind, frame, colors, outline, zoom, shape.level);
+    ChipPainter::paint(painter, shape, frame, zoom);
     PinPainter::paint(painter, shape, frame, zoom);
     if has_words {
         paint_text(painter, shape, frame, zoom);
@@ -109,7 +111,8 @@ pub fn paint_pose(painter: &Painter, shape: &Shape, frame: Rect, zoom: f32, pose
     let size = frame.size() * pose.scale;
     let center = frame.center() + pose.offset * frame.size();
     let moved = Rect::from_center_size(center, size);
-    if pose.turn.abs() < f32::EPSILON {
+    // The legs of a part do not turn: they would let go of their lines.
+    if pose.turn.abs() < f32::EPSILON || shape.chip.is_some() {
         paint_in(&painter, shape, moved, zoom * pose.scale.min_elem(), true);
         return;
     }

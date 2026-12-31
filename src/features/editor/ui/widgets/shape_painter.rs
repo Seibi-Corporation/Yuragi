@@ -63,7 +63,7 @@ impl ShapePainter {
             }
             ShapeKind::Cylinder => cylinder(painter, frame, colors.fill, stroke),
             // The photos and the drawings have their own painters.
-            ShapeKind::Text | ShapeKind::Picture | ShapeKind::Drawing => {}
+            ShapeKind::Text | ShapeKind::Picture | ShapeKind::Drawing | ShapeKind::Chip => {}
             ShapeKind::Switch => part_painter::switch(painter, frame, colors, stroke, level),
             ShapeKind::Button => part_painter::button(painter, frame, colors, stroke, zoom),
             ShapeKind::Slider => part_painter::slider(painter, frame, colors, stroke, level),

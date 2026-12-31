@@ -2,7 +2,7 @@
 
 use egui::{Pos2, Rect, Vec2};
 
-use super::super::super::data::models::{Background, End, ObjectId, ShapeKind, Side};
+use super::super::super::data::models::{Background, End, Flow, ObjectId, ShapeKind, Side};
 use super::super::super::data::services::Snapping;
 use super::{Camera, Change, EditorState, TextDraft};
 use crate::core::theme::{YuragiCanvas, YuragiSwatch};
@@ -31,7 +31,9 @@ impl EditorState {
         let from = from.into();
         let like = self.diagram.shape(from.shape).map(|shape| (shape.kind, shape.swatch));
         let (kind, swatch) = like
-            .filter(|(kind, _)| !matches!(kind, ShapeKind::Picture | ShapeKind::Drawing))
+            .filter(|(kind, _)| {
+                !matches!(kind, ShapeKind::Picture | ShapeKind::Drawing | ShapeKind::Chip)
+            })
             .unwrap_or((ShapeKind::Rounded, YuragiSwatch::default()));
         let id = self.change(None, |diagram| {
             let id = diagram.add(kind, frame, swatch);
@@ -66,9 +68,13 @@ impl EditorState {
     /// Joins the selected shapes in the order they were chosen.
     pub fn connect_selection(&mut self) {
         let ids: Vec<_> = self.selected_shapes().map(|shape| shape.id).collect();
+        let ends = ids
+            .windows(2)
+            .map(|pair| (self.end_on(pair[0], Flow::Out), self.end_on(pair[1], Flow::In)));
+        let ends: Vec<_> = ends.collect();
         self.change(None, |diagram| {
-            for pair in ids.windows(2) {
-                diagram.connect(pair[0], pair[1]);
+            for (from, to) in ends {
+                diagram.connect(from, to);
             }
         });
     }

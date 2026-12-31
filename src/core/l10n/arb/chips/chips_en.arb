@@ -1,0 +1,183 @@
+{
+  "@@locale": "en",
+  "chipsPower": "Always on",
+  "@chipsPower": {
+    "description": "Name of a part that works with signals"
+  },
+  "chipsGround": "Ground",
+  "@chipsGround": {
+    "description": "Name of a part that works with signals"
+  },
+  "chipsConstant": "Constant",
+  "@chipsConstant": {
+    "description": "Name of a part that works with signals"
+  },
+  "chipsPush": "Push button",
+  "@chipsPush": {
+    "description": "Name of a part that works with signals"
+  },
+  "chipsClock": "Clock",
+  "@chipsClock": {
+    "description": "Name of a part that works with signals"
+  },
+  "chipsWave": "Wave",
+  "@chipsWave": {
+    "description": "Name of a part that works with signals"
+  },
+  "chipsBuffer": "Buffer",
+  "@chipsBuffer": {
+    "description": "Name of a part that works with signals"
+  },
+  "chipsNot": "NOT",
+  "@chipsNot": {
+    "description": "Name of a part that works with signals"
+  },
+  "chipsAnd": "AND",
+  "@chipsAnd": {
+    "description": "Name of a part that works with signals"
+  },
+  "chipsNand": "NAND",
+  "@chipsNand": {
+    "description": "Name of a part that works with signals"
+  },
+  "chipsOr": "OR",
+  "@chipsOr": {
+    "description": "Name of a part that works with signals"
+  },
+  "chipsNor": "NOR",
+  "@chipsNor": {
+    "description": "Name of a part that works with signals"
+  },
+  "chipsXor": "XOR",
+  "@chipsXor": {
+    "description": "Name of a part that works with signals"
+  },
+  "chipsXnor": "XNOR",
+  "@chipsXnor": {
+    "description": "Name of a part that works with signals"
+  },
+  "chipsParity": "Parity",
+  "@chipsParity": {
+    "description": "Name of a part that works with signals"
+  },
+  "chipsTriState": "Three states",
+  "@chipsTriState": {
+    "description": "Name of a part that works with signals"
+  },
+  "chipsSchmitt": "Schmitt",
+  "@chipsSchmitt": {
+    "description": "Name of a part that works with signals"
+  },
+  "chipsPullUp": "Pull up",
+  "@chipsPullUp": {
+    "description": "Name of a part that works with signals"
+  },
+  "chipsPullDown": "Pull down",
+  "@chipsPullDown": {
+    "description": "Name of a part that works with signals"
+  },
+  "chipsTunnel": "Tunnel",
+  "@chipsTunnel": {
+    "description": "Name of a part that works with signals"
+  },
+  "chipsProbe": "Probe",
+  "@chipsProbe": {
+    "description": "Name of a part that works with signals"
+  },
+  "chipsPanel": "Show",
+  "@chipsPanel": {
+    "description": "List of what the panel of shapes offers"
+  },
+  "chipsPanelShapes": "Shapes",
+  "@chipsPanelShapes": {
+    "description": "A group of the panel"
+  },
+  "chipsPanelLogic": "Logic",
+  "@chipsPanelLogic": {
+    "description": "A group of the panel: gates and signals"
+  },
+  "chipsSources": "Signals",
+  "@chipsSources": {
+    "description": "Title: parts that make signals"
+  },
+  "chipsGates": "Gates",
+  "@chipsGates": {
+    "description": "Title of a group of parts"
+  },
+  "chipsLines": "Lines",
+  "@chipsLines": {
+    "description": "Title: parts for the lines"
+  },
+  "chipsInputs": "Inputs",
+  "@chipsInputs": {
+    "description": "How many inputs a gate has"
+  },
+  "chipsBits": "Bits in each line",
+  "@chipsBits": {
+    "description": "How wide the lines are"
+  },
+  "chipsHertz": "Times a second",
+  "@chipsHertz": {
+    "description": "How fast a clock or a wave goes"
+  },
+  "chipsForm": "Form of the wave",
+  "@chipsForm": {
+    "description": "List"
+  },
+  "chipsSine": "sine",
+  "@chipsSine": {
+    "description": "A wave"
+  },
+  "chipsSquare": "square",
+  "@chipsSquare": {
+    "description": "A wave"
+  },
+  "chipsTriangle": "triangle",
+  "@chipsTriangle": {
+    "description": "A wave"
+  },
+  "chipsSaw": "saw",
+  "@chipsSaw": {
+    "description": "A wave"
+  },
+  "chipsValue": "Number",
+  "@chipsValue": {
+    "description": "What a constant says"
+  },
+  "chipsLook": "Drawn as",
+  "@chipsLook": {
+    "description": "How a gate looks"
+  },
+  "chipsOwnShape": "its shape",
+  "@chipsOwnShape": {
+    "description": "The usual shape of a gate"
+  },
+  "chipsBox": "a rectangle",
+  "@chipsBox": {
+    "description": "The rectangular sign of a gate"
+  },
+  "chipsTunnelHint": "Write the same name on two tunnels and they are one line.",
+  "@chipsTunnelHint": {
+    "description": "How to use a tunnel"
+  },
+  "chipsLoose": "loose",
+  "@chipsLoose": {
+    "description": "Nobody says what a line is"
+  },
+  "chipsFight": "in conflict",
+  "@chipsFight": {
+    "description": "Two parts say different things on a line"
+  },
+  "chipsReads": "{name}: {value}",
+  "@chipsReads": {
+    "description": "What a part shows, for a screen reader",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "value": {
+        "type": "String"
+      }
+    }
+  }
+}

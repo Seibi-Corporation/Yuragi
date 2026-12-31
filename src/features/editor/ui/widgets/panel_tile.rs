@@ -1,8 +1,9 @@
 use egui::text::{LayoutJob, TextWrapping};
 use egui::{Align2, Rect, Response, Role, Sense, Ui, UiBuilder, Vec2, WidgetInfo, pos2, vec2};
 
-use super::super::super::data::models::{ShapeKind, Widget};
+use super::super::super::data::models::{Chip, Shape, ShapeKind, Widget};
 use super::canvas_overlay::picture;
+use super::chip_painter::ChipPainter;
 use super::shape_painter::ShapePainter;
 use crate::core::theme::{
     YuragiCanvas, YuragiColors, YuragiIcon, YuragiIcons, YuragiRadius, YuragiSizes, YuragiSpacing,
@@ -40,6 +41,20 @@ impl PanelTile {
             let outline = YuragiCanvas::OUTLINE;
             ShapePainter::paint(ui.painter(), kind, sample, paper, outline, zoom, level);
         }
+        response
+    }
+
+    /// A part that works with signals, drawn as it is.
+    pub fn chip(ui: &mut Ui, chip: Chip, name: &str) -> Response {
+        let (response, room) = frame(ui, name);
+        let size = chip.size();
+        let room = room.shrink(YuragiSpacing::GAP_4);
+        let zoom = (room.width() / size.x).min(room.height() / size.y);
+        let place = Rect::from_center_size(room.center(), size * zoom);
+        let mut shape = Shape::sample(ShapeKind::Chip, place, YuragiSwatch::Paper);
+        shape.chip = Some(chip);
+        shape.pins = chip.pins();
+        ChipPainter::paint(ui.painter(), &shape, place, zoom);
         response
     }
 
