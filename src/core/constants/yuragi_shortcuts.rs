@@ -4,6 +4,11 @@ use egui::{Key, KeyboardShortcut, Modifiers};
 pub struct YuragiShortcuts;
 
 impl YuragiShortcuts {
+    pub const NEW: KeyboardShortcut = command(Key::N);
+    pub const OPEN: KeyboardShortcut = command(Key::O);
+    pub const SAVE: KeyboardShortcut = command(Key::S);
+    pub const SAVE_AS: KeyboardShortcut = command_shift(Key::S);
+    pub const FULL_SCREEN: KeyboardShortcut = plain(Key::F11);
     pub const UNDO: KeyboardShortcut = command(Key::Z);
     pub const REDO: KeyboardShortcut = command_shift(Key::Z);
     /// The other one that people try.

@@ -1,4 +1,6 @@
-use egui::{Response, Role, Sense, StrokeKind, Ui, WidgetInfo, vec2};
+use std::sync::Arc;
+
+use egui::{Galley, Response, Role, Sense, StrokeKind, Ui, WidgetInfo, vec2};
 
 use super::yuragi_button_look::{YuragiButtonLook, YuragiButtonVariant};
 use crate::core::theme::{
@@ -38,17 +40,27 @@ impl<'a> YuragiButton<'a> {
         self
     }
 
+    /// How wide it will be.
+    #[must_use]
+    pub fn width(&self, ui: &Ui) -> f32 {
+        self.icon_width() + self.lay_out(ui).size().x + 2.0 * self.margin
+    }
+
+    fn icon_width(&self) -> f32 {
+        self.icon.map_or(0.0, |_| YuragiSizes::ICON + YuragiSpacing::GAP_8)
+    }
+
+    fn lay_out(&self, ui: &Ui) -> Arc<Galley> {
+        let color = YuragiColors::of(ui.ctx()).text;
+        ui.painter().layout_no_wrap(self.label.to_owned(), YuragiTypography::LABEL.font(), color)
+    }
+
     pub fn show(self, ui: &mut Ui) -> Response {
         let enabled = self.enabled && ui.is_enabled();
         let colors = YuragiColors::of(ui.ctx());
-        let galley = ui.painter().layout_no_wrap(
-            self.label.to_owned(),
-            YuragiTypography::LABEL.font(),
-            colors.text,
-        );
-        let icon_width = self.icon.map_or(0.0, |_| YuragiSizes::ICON + YuragiSpacing::GAP_8);
-        let content = icon_width + galley.size().x;
-        let size = vec2(content + 2.0 * self.margin, YuragiSizes::CONTROL);
+        let galley = self.lay_out(ui);
+        let icon_width = self.icon_width();
+        let size = vec2(self.width(ui), YuragiSizes::CONTROL);
         let (rect, response) =
             ui.allocate_exact_size(size, if enabled { Sense::click() } else { Sense::hover() });
         response.widget_info(|| WidgetInfo::labeled(Role::Button, enabled, self.label));

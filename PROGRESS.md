@@ -4,11 +4,13 @@
 |---|---|---|
 | 1 | Base, themes, languages, tests, screenshots, gallery | Done |
 | 2 | Canvas, shapes, connectors, undo | Done |
-| 3 | Save and open, background, full screen | Next |
-| 4 | Reusable widgets | |
+| 3 | Save and open, background, full screen | Done |
+| 4 | Reusable widgets | Next |
 | 5 | Actions: when, if, then | |
 | 6 | On-demand animations and their panel | |
-| 7 | Polish, installer, video | |
+| 7 | UML, and diagrams from code | |
+| 8 | Pages, layers and exports | |
+| 9 | Polish, installer, video | |
 
 ## Works today
 
@@ -16,9 +18,15 @@
 - Connectors that find their own way. Drag a dot to join two shapes, or click it
   to add the next one.
 - Guides that line shapes up, zoom, and undo for everything.
+- `.yuragi` files. It asks before losing changes, and unsaved work comes back
+  after a crash or a power cut.
+- Eight backgrounds and three patterns for each diagram, and full screen.
 - Three themes: light, dark and high contrast, or the one of the computer.
 - English and Mexican Spanish.
 - The choices are kept for the next time.
+- A start screen with drops that float, meet and part. They rest for who asks
+  for less motion.
+- Messages that float over the canvas and leave with a swipe or their button.
 - Everything can be used with the keyboard alone.
 
 ## Keys of the canvas
@@ -32,10 +40,33 @@
 | Ctrl + L | Connect the selected shapes |
 | Ctrl + D, C, X, V | Duplicate, copy, cut, paste |
 | Ctrl + ] and Ctrl + [ | Bring to front, send to back |
+| Ctrl + N, O, S | New, open, save. Ctrl + Shift + S saves in another file |
+| F11 | Full screen |
 | Ctrl + Z, Ctrl + Shift + Z | Undo, redo |
 | Ctrl + plus, minus, 0, 1 | Zoom in, zoom out, actual size, see everything |
 | Alt while dragging | Ignore the guides |
 | Space and drag, or the wheel | Move around |
+
+## Plan of the advanced options
+
+What people use draw.io for beyond boxes and arrows, taken from its menus and
+written again from zero for Yuragi.
+
+**Batch 7, UML and code**
+
+- Shapes: class with attributes and methods, interface, actor, use case,
+  package, note, lifeline, state, and database table.
+- Ends of a connector: inheritance, composition, aggregation, one and many.
+  Dashed and curved lines, and words on them.
+- A diagram from text, seen while it is written: Mermaid, PlantUML, SQL
+  (`CREATE TABLE`), CSV, and a plain list with indents. All of it works offline.
+- Automatic layouts: flow, tree, radial, organic and circle.
+
+**Batch 8, order and exports**
+
+- Pages, layers, groups and locks.
+- Align, distribute, find and replace, copy a style.
+- Export to PNG, SVG, PDF, and an animated GIF.
 
 ## Not in the first version
 

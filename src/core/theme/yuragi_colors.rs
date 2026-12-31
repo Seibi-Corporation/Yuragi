@@ -2,7 +2,7 @@
 
 use egui::Color32;
 
-use super::{YuragiPalette as P, YuragiTheme};
+use super::{YuragiBackdrop, YuragiPalette as P, YuragiTheme};
 
 /// The color of every role. Screens read it with `YuragiColors::of(ui.ctx())`.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -52,7 +52,12 @@ impl YuragiColors {
     /// The colors of the theme the app shows now.
     #[must_use]
     pub fn of(ctx: &egui::Context) -> Self {
-        Self::for_theme(YuragiTheme::current(ctx))
+        let colors = Self::for_theme(YuragiTheme::current(ctx));
+        // On the canvas, the background is the one of the diagram.
+        match YuragiBackdrop::current(ctx) {
+            Some(background) => Self { background, ..colors },
+            None => colors,
+        }
     }
 
     #[must_use]
@@ -87,7 +92,7 @@ const LIGHT: YuragiColors = YuragiColors {
     disabled_fill: P::INK_100,
     disabled_text: P::INK_400,
     focus_ring: P::BLUE_500,
-    selection: P::VERMILION_500,
+    selection: P::VERMILION_600,
     primary: fill(P::INK_800, P::INK_700, P::INK_900, P::WHITE),
     accent: fill(P::VERMILION_500, P::VERMILION_400, P::VERMILION_300, P::INK_800),
     danger: fill(P::CRIMSON_500, P::CRIMSON_600, P::CRIMSON_700, P::WHITE),

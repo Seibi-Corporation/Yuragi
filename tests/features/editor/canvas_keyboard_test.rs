@@ -54,6 +54,17 @@ fn typing_writes_in_the_selected_shape() {
 }
 
 #[test]
+fn no_letter_is_lost_when_typing_fast() {
+    let mut harness = Scene::default().open_selected();
+    for letter in "Trabajo".chars() {
+        harness.event(Event::Text(letter.into()));
+        harness.step();
+    }
+    press(&mut harness, Modifiers::NONE, Key::Enter);
+    assert_eq!(editor(&harness).single_shape().unwrap().text, "Trabajo");
+}
+
+#[test]
 fn escape_leaves_the_text_and_then_the_selection() {
     let mut harness = Scene::default().open_selected();
     harness.event(Event::Text("X".into()));

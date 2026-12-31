@@ -4,8 +4,10 @@ use egui_kittest::kittest::Queryable as _;
 use yuragi::app::{AppScreen, YuragiApp};
 use yuragi::core::config::AppEnvironment;
 use yuragi::core::l10n::AppLanguage;
-use yuragi::features::settings::{AppSettings, Appearance, SettingsState};
+use yuragi::features::editor::{DocumentState, WorkDraft};
+use yuragi::features::settings::{AppSettings, Appearance, Motion, SettingsState};
 
+use super::fake_files::FakeFiles;
 use super::fake_settings::FakeSettings;
 use super::sample_diagram::draw_sample;
 
@@ -20,6 +22,7 @@ pub struct Scene {
     pub appearance: Appearance,
     pub language: AppLanguage,
     pub environment: AppEnvironment,
+    pub motion: Motion,
 }
 
 impl Default for Scene {
@@ -30,6 +33,8 @@ impl Default for Scene {
             appearance: Appearance::Light,
             language: AppLanguage::English,
             environment: AppEnvironment::Dev,
+            // Still, so a screen can come to rest.
+            motion: Motion::Reduced,
         }
     }
 }
@@ -40,8 +45,19 @@ impl Scene {
     }
 
     pub fn open_with(self, repository: FakeSettings) -> AppHarness {
-        *repository.stored.borrow_mut() =
-            AppSettings { appearance: self.appearance, language: Some(self.language) };
+        self.open_all(repository, FakeFiles::default())
+    }
+
+    pub fn open_files(self, files: FakeFiles) -> AppHarness {
+        self.open_all(FakeSettings::default(), files)
+    }
+
+    fn open_all(self, repository: FakeSettings, files: FakeFiles) -> AppHarness {
+        *repository.stored.borrow_mut() = AppSettings {
+            appearance: self.appearance,
+            language: Some(self.language),
+            motion: self.motion,
+        };
         let mut harness = Harness::builder()
             .with_size(self.size)
             .with_pixels_per_point(self.scale)
@@ -51,9 +67,14 @@ impl Scene {
             .wgpu()
             .build_eframe(move |cc| {
                 let settings = SettingsState::load(Box::new(repository));
-                YuragiApp::new(&cc.egui_ctx, settings, self.environment)
+                let document = DocumentState::new(Box::new(files.clone()), Box::new(files));
+                YuragiApp::new(&cc.egui_ctx, settings, document, self.environment)
             });
-        harness.run();
+        if self.motion == Motion::Reduced {
+            harness.run();
+        } else {
+            harness.run_steps(2);
+        }
         harness
     }
 
@@ -78,6 +99,31 @@ impl Scene {
         let mut harness = self.open_editor();
         let [first, _] = draw_sample(harness.state_mut().editor_mut());
         harness.state_mut().editor_mut().select([first]);
+        harness.run();
+        harness
+    }
+
+    /// The panel of the background, over the same diagram.
+    pub fn open_background(self) -> AppHarness {
+        let mut harness = self.open_sample();
+        harness.get_by_label(self.language.texts().editor_background).focus();
+        harness.key_press(Key::Enter);
+        harness.run();
+        harness
+    }
+
+    /// The work that comes back, with its notice.
+    pub fn open_recovered(self) -> AppHarness {
+        let files = FakeFiles::default();
+        let diagram = self.open_sample().state().editor().diagram().clone();
+        *files.draft.borrow_mut() = Some(WorkDraft { diagram, path: None });
+        self.open_files(files)
+    }
+
+    /// The question before losing changes.
+    pub fn open_question(self) -> AppHarness {
+        let mut harness = self.open_sample();
+        harness.key_press_modifiers(egui::Modifiers::COMMAND, Key::N);
         harness.run();
         harness
     }

@@ -1,7 +1,10 @@
-use egui::{CentralPanel, Frame, Panel, Stroke, Ui};
+use egui::{CentralPanel, Context, Frame, Panel, Stroke, Ui, ViewportCommand};
 
-use super::super::state::EditorState;
-use super::super::widgets::{Canvas, EditorToolbar, Inspector, ShapesPanel, Shortcuts};
+use super::super::state::{DocumentAction, DocumentState, EditorState};
+use super::super::widgets::{
+    BackgroundPanel, Canvas, DocumentKeys, DocumentToast, EditorToolbar, Inspector, SaveQuestion,
+    ShapesPanel, Shortcuts, StatusBar,
+};
 use crate::core::l10n::YuragiTexts;
 use crate::core::theme::{YuragiBorders, YuragiColors, YuragiSizes, YuragiSpacing};
 
@@ -11,10 +14,57 @@ pub enum EditorAction {
     Leave,
 }
 
-pub struct EditorScreen;
+/// The canvas with its panels, and the file it comes from.
+pub struct EditorScreen {
+    state: EditorState,
+    document: DocumentState,
+    shows_background: bool,
+}
 
 impl EditorScreen {
-    pub fn show(ui: &mut Ui, texts: &YuragiTexts, state: &mut EditorState) -> Option<EditorAction> {
+    #[must_use]
+    pub fn new(document: DocumentState) -> Self {
+        Self { state: EditorState::default(), document, shows_background: false }
+    }
+
+    #[must_use]
+    pub const fn state(&self) -> &EditorState {
+        &self.state
+    }
+
+    pub const fn state_mut(&mut self) -> &mut EditorState {
+        &mut self.state
+    }
+
+    #[must_use]
+    pub const fn document(&self) -> &DocumentState {
+        &self.document
+    }
+
+    /// Brings back the work of a surprise close. Says if there was some.
+    pub fn recover(&mut self) -> bool {
+        self.document.recover(&mut self.state)
+    }
+
+    pub fn request(&mut self, ctx: &Context, action: DocumentAction) {
+        self.document.request(ctx, &mut self.state, action);
+    }
+
+    /// Goes on with files and questions, also while another screen shows.
+    pub fn update(&mut self, ctx: &Context, texts: &YuragiTexts) {
+        self.document.update(ctx, &mut self.state, texts.editor_untitled);
+        if self.document.question().is_some()
+            && let Some(answer) = SaveQuestion::show(ctx, texts, &self.document)
+        {
+            self.document.answer(ctx, &mut self.state, answer);
+        }
+        if self.document.is_closing() {
+            ctx.send_viewport_cmd(ViewportCommand::Close);
+        }
+    }
+
+    pub fn show(&mut self, ui: &mut Ui, texts: &YuragiTexts) -> Option<EditorAction> {
+        let Self { state, document, shows_background } = self;
         let colors = YuragiColors::of(ui.ctx());
         let panel = Frame::new()
             .fill(colors.surface)
@@ -23,28 +73,43 @@ impl EditorScreen {
         let leaves = Panel::top("editor_toolbar")
             .show_separator_line(false)
             .frame(panel)
-            .show(ui, |ui| EditorToolbar::show(ui, texts, state))
+            .show(ui, |ui| EditorToolbar::show(ui, texts, state, document, shows_background))
             .inner;
+        Panel::bottom("editor_status")
+            .show_separator_line(false)
+            .frame(panel)
+            .show(ui, |ui| StatusBar::show(ui, texts, state, document));
         Panel::left("editor_shapes")
             .exact_size(YuragiSizes::SHAPES_PANEL)
             .resizable(false)
             .show_separator_line(false)
             .frame(panel)
             .show(ui, |ui| ShapesPanel::show(ui, texts, state));
-        // Only with something selected: the canvas keeps its corner, so
+        // Only when it has something to say: the canvas keeps its corner, so
         // nothing on it moves when the panel comes and goes.
-        if !state.selection().is_empty() {
+        let shows_selection = !state.selection().is_empty();
+        if shows_selection || *shows_background {
             Panel::right("editor_inspector")
                 .exact_size(YuragiSizes::INSPECTOR)
                 .resizable(false)
                 .show_separator_line(false)
                 .frame(panel.inner_margin(YuragiSpacing::GAP_12))
-                .show(ui, |ui| Inspector::show(ui, texts, state));
+                .show(ui, |ui| {
+                    if shows_selection {
+                        Inspector::show(ui, texts, state);
+                    } else {
+                        BackgroundPanel::show(ui, texts, state);
+                    }
+                });
         }
         CentralPanel::default()
             .frame(Frame::new().fill(colors.background))
             .show(ui, |ui| Canvas::show(ui, texts, state));
-        Shortcuts::answer(ui, state);
+        DocumentToast::show(ui.ctx(), texts, document, state.camera.view());
+        if document.question().is_none() {
+            DocumentKeys::answer(ui, state, document);
+            Shortcuts::answer(ui, state);
+        }
         leaves.then_some(EditorAction::Leave)
     }
 }

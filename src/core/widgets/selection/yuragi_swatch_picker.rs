@@ -1,29 +1,35 @@
 use egui::{Rect, Response, Role, Sense, Stroke, StrokeKind, Ui, Vec2, WidgetInfo};
 
-use super::YuragiChoice;
 use crate::core::theme::{
-    YuragiBorders, YuragiIcons, YuragiRadius, YuragiSizes, YuragiSwatch, YuragiTheme,
-    YuragiTypography,
+    YuragiBorders, YuragiIcons, YuragiRadius, YuragiSizes, YuragiSwatchColors, YuragiTypography,
 };
 use crate::core::widgets::brand::YuragiIconView;
 use crate::core::widgets::interaction::YuragiFocusRing;
 use crate::core::widgets::text::YuragiText;
 
-/// The colors a shape can have. The chosen one has a check.
-#[must_use]
-pub struct YuragiSwatchPicker<'a> {
-    label: &'a str,
-    choices: &'a [YuragiChoice<'a, YuragiSwatch>],
+/// A color to choose, and how it looks.
+#[derive(Debug, Clone, Copy)]
+pub struct YuragiSwatchChoice<'a, T> {
+    pub value: T,
+    pub label: &'a str,
+    pub colors: YuragiSwatchColors,
 }
 
-impl<'a> YuragiSwatchPicker<'a> {
-    pub const fn new(label: &'a str, choices: &'a [YuragiChoice<'a, YuragiSwatch>]) -> Self {
+/// A few colors, all in view. The chosen one has a check.
+#[must_use]
+pub struct YuragiSwatchPicker<'a, T> {
+    label: &'a str,
+    choices: &'a [YuragiSwatchChoice<'a, T>],
+}
+
+impl<'a, T: Copy + PartialEq> YuragiSwatchPicker<'a, T> {
+    pub const fn new(label: &'a str, choices: &'a [YuragiSwatchChoice<'a, T>]) -> Self {
         Self { label, choices }
     }
 
     /// The new color when the person chooses another one. `chosen` is `None`
-    /// when the selected shapes have different colors.
-    pub fn show(self, ui: &mut Ui, chosen: Option<YuragiSwatch>) -> Option<YuragiSwatch> {
+    /// when there is no single answer.
+    pub fn show(self, ui: &mut Ui, chosen: Option<T>) -> Option<T> {
         let mut picked = None;
         ui.vertical(|ui| {
             YuragiText::new(self.label, YuragiTypography::LABEL).show(ui);
@@ -41,13 +47,13 @@ impl<'a> YuragiSwatchPicker<'a> {
     }
 }
 
-fn swatch(ui: &mut Ui, choice: &YuragiChoice<'_, YuragiSwatch>, chosen: bool) -> Response {
+fn swatch<T>(ui: &mut Ui, choice: &YuragiSwatchChoice<'_, T>, chosen: bool) -> Response {
     let size = Vec2::splat(YuragiSizes::CONTROL_SMALL);
     let (rect, response) = ui.allocate_exact_size(size, Sense::click());
     response.widget_info(|| {
         WidgetInfo::selected(Role::RadioButton, ui.is_enabled(), chosen, choice.label)
     });
-    let colors = choice.value.colors(YuragiTheme::current(ui.ctx()));
+    let colors = choice.colors;
     let border = Stroke::new(YuragiBorders::THICK, colors.outline);
     ui.painter().rect(rect, YuragiRadius::CONTROL, colors.fill, border, StrokeKind::Inside);
     if chosen {

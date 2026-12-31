@@ -9,6 +9,7 @@ use yuragi::features::settings::{AppSettings, SettingsRepository};
 pub struct FakeSettings {
     pub stored: Rc<RefCell<AppSettings>>,
     pub saves: Rc<RefCell<u32>>,
+    /// It can be read, but not written.
     pub broken: bool,
 }
 
@@ -20,7 +21,7 @@ impl FakeSettings {
 
 impl SettingsRepository for FakeSettings {
     fn load(&self) -> Result<AppSettings, Failure> {
-        if self.broken { Err(Failure::Storage) } else { Ok(*self.stored.borrow()) }
+        Ok(*self.stored.borrow())
     }
 
     fn save(&self, settings: &AppSettings) -> Result<(), Failure> {

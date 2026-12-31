@@ -31,7 +31,7 @@ impl YuragiTheme {
         if applied == Some(self) {
             return;
         }
-        ctx.data_mut(|data| data.insert_temp(Self::id(), self));
+        self.set_current(ctx);
         let visuals = self.visuals();
         ctx.all_styles_mut(|style| {
             style.visuals = visuals.clone();
@@ -41,6 +41,11 @@ impl YuragiTheme {
             style.spacing.interact_size.y = YuragiSizes::CONTROL;
             style.animation_time = YuragiMotion::FAST;
         });
+    }
+
+    /// Changes which colors are read, and not the style of egui.
+    pub(super) fn set_current(self, ctx: &Context) {
+        ctx.data_mut(|data| data.insert_temp(Self::id(), self));
     }
 
     fn id() -> Id {

@@ -25,30 +25,41 @@ fn walk(open: fn(Scene) -> AppHarness, controls: usize) {
 
 #[test]
 fn every_control_of_the_welcome_screen_shows_its_ring() {
-    walk(Scene::open, 8);
+    walk(Scene::open, 11);
 }
 
 #[test]
 fn every_control_of_the_gallery_shows_its_ring() {
-    walk(Scene::open_gallery, 12);
+    walk(Scene::open_gallery, 14);
 }
 
 #[test]
 fn every_control_of_the_empty_editor_shows_its_ring() {
-    // Home, 4 of zoom less the disabled one, and 8 shapes.
-    walk(Scene::open_editor, 12);
+    // Home, 3 of files, background, full screen, 3 of zoom and 8 shapes.
+    walk(Scene::open_editor, 17);
 }
 
 #[test]
 fn every_shape_and_connector_shows_its_ring() {
-    // Home, undo, 4 of zoom, 8 shapes of the panel, 4 drawn and 3 connectors.
-    walk(Scene::open_sample, 21);
+    // The same, with undo, see everything, 4 shapes and 3 connectors.
+    walk(Scene::open_sample, 26);
 }
 
 #[test]
 fn every_control_of_the_inspector_shows_its_ring() {
     // The same, with 4 more commands, 4 fields and 7 colors.
-    walk(Scene::open_selected, 36);
+    walk(Scene::open_selected, 41);
+}
+
+#[test]
+fn every_control_of_the_background_shows_its_ring() {
+    // The ones of the drawn diagram, 8 colors and 3 patterns.
+    walk(Scene::open_background, 37);
+}
+
+#[test]
+fn the_keyboard_does_not_leave_the_question() {
+    walk(Scene::open_question, 3);
 }
 
 #[test]

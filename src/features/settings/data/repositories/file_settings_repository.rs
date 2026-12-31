@@ -1,9 +1,9 @@
 use std::path::PathBuf;
 
 use super::super::models::AppSettings;
-use super::super::services::JsonFileService;
 use super::SettingsRepository;
 use crate::core::errors::Failure;
+use crate::core::storage::JsonFile;
 
 /// Settings in a file of the computer.
 pub struct FileSettingsRepository {
@@ -21,11 +21,11 @@ impl FileSettingsRepository {
 impl SettingsRepository for FileSettingsRepository {
     fn load(&self) -> Result<AppSettings, Failure> {
         let path = self.path.as_deref().ok_or(Failure::Storage)?;
-        Ok(JsonFileService::read(path)?.unwrap_or_default())
+        Ok(JsonFile::read(path)?.unwrap_or_default())
     }
 
     fn save(&self, settings: &AppSettings) -> Result<(), Failure> {
         let path = self.path.as_deref().ok_or(Failure::Storage)?;
-        JsonFileService::write(path, settings)
+        JsonFile::write(path, settings)
     }
 }

@@ -5,6 +5,10 @@
 pub struct YuragiTexts {
     /// Button that returns to the previous screen
     pub common_back: &'static str,
+    /// Leaves everything as it is
+    pub common_cancel: &'static str,
+    /// Hides a message
+    pub common_close: &'static str,
     /// Goes back to the start screen
     pub editor_home: &'static str,
     /// Takes back the last change
@@ -93,8 +97,50 @@ pub struct YuragiTexts {
     pub editor_write_hint: &'static str,
     /// How to connect shapes
     pub editor_connect_hint: &'static str,
+    /// Starts an empty diagram
+    pub editor_new: &'static str,
+    /// Chooses a diagram to open
+    pub editor_open: &'static str,
+    /// Saves the diagram
+    pub editor_save: &'static str,
+    /// Saves the diagram in another file
+    pub editor_save_as: &'static str,
+    /// Shows how the background can be changed
+    pub editor_background: &'static str,
+    /// Uses the whole screen, or stops
+    pub editor_full_screen: &'static str,
+    /// What the background has
+    pub editor_pattern: &'static str,
+    /// A pattern
+    pub editor_dots: &'static str,
+    /// A pattern: squares
+    pub editor_lines: &'static str,
+    /// A pattern: nothing
+    pub editor_plain: &'static str,
+    /// A background: the one of the theme
+    pub editor_automatic: &'static str,
+    /// A background
+    pub editor_white: &'static str,
+    /// Name of a diagram with no file
+    pub editor_untitled: &'static str,
+    /// State of the diagram
+    pub editor_saved: &'static str,
+    /// State of the diagram
+    pub editor_unsaved: &'static str,
+    /// Shown after a crash or a power cut
+    pub editor_recovered: &'static str,
+    /// Before losing changes
+    pub editor_question_title: &'static str,
+    /// Before losing changes
+    editor_question_message_template: &'static str,
+    /// Goes on and loses the changes
+    pub editor_discard: &'static str,
     /// A choice could not be written to disk
     pub error_storage: &'static str,
+    /// A file that cannot be understood
+    pub error_unreadable: &'static str,
+    /// A file from a later version
+    pub error_too_new: &'static str,
     /// DEV ONLY: title of the gallery
     pub gallery_title: &'static str,
     /// DEV ONLY: line under the title
@@ -147,6 +193,12 @@ pub struct YuragiTexts {
     pub settings_language_english: &'static str,
     /// The Spanish language, in Spanish
     pub settings_language_spanish: &'static str,
+    /// Title of the options of movement
+    pub settings_motion: &'static str,
+    /// Everything moves
+    pub settings_motion_full: &'static str,
+    /// Nothing moves by itself
+    pub settings_motion_reduced: &'static str,
     /// Main line of the start screen
     pub welcome_title: &'static str,
     /// Explains what can be done in this version
@@ -155,11 +207,15 @@ pub struct YuragiTexts {
     pub welcome_start: &'static str,
     /// DEV ONLY: opens the gallery of pieces
     pub welcome_open_gallery: &'static str,
+    /// Chooses a file to open
+    pub welcome_open: &'static str,
 }
 
 impl YuragiTexts {
     pub const EN: Self = Self {
         common_back: "Back",
+        common_cancel: "Cancel",
+        common_close: "Close",
         editor_home: "Home",
         editor_undo: "Undo",
         editor_redo: "Redo",
@@ -204,7 +260,28 @@ impl YuragiTexts {
         editor_ink: "Ink",
         editor_write_hint: "To write in it, double-click it or just type.",
         editor_connect_hint: "Drag a dot to join it with another. Click the dot to add one.",
+        editor_new: "New",
+        editor_open: "Open",
+        editor_save: "Save",
+        editor_save_as: "Save as",
+        editor_background: "Background",
+        editor_full_screen: "Full screen",
+        editor_pattern: "Pattern",
+        editor_dots: "Dots",
+        editor_lines: "Lines",
+        editor_plain: "Plain",
+        editor_automatic: "As the app",
+        editor_white: "White",
+        editor_untitled: "Untitled",
+        editor_saved: "Saved",
+        editor_unsaved: "Not saved",
+        editor_recovered: "Yuragi closed by surprise. Your work is back, but it is not saved yet.",
+        editor_question_title: "Save the changes?",
+        editor_question_message_template: "If you go on without saving, the changes of \"{name}\" are lost.",
+        editor_discard: "Do not save",
         error_storage: "Your settings could not be saved. They work until you close Yuragi.",
+        error_unreadable: "This file is not a Yuragi diagram, or it is damaged.",
+        error_too_new: "This diagram was made with a newer version of Yuragi. Update the app to open it.",
         gallery_title: "Gallery",
         gallery_intro: "Every piece of the interface, to try it by hand.",
         gallery_brand: "Logo",
@@ -231,14 +308,20 @@ impl YuragiTexts {
         settings_language: "Language",
         settings_language_english: "English",
         settings_language_spanish: "Español",
+        settings_motion: "Motion",
+        settings_motion_full: "Full",
+        settings_motion_reduced: "Reduced",
         welcome_title: "Diagrams that move and answer",
         welcome_message: "Draw shapes, join them and move them around. The animations are on their way.",
         welcome_start: "Start drawing",
         welcome_open_gallery: "Open the gallery",
+        welcome_open: "Open a diagram",
     };
 
     pub const ES: Self = Self {
         common_back: "Volver",
+        common_cancel: "Cancelar",
+        common_close: "Cerrar",
         editor_home: "Inicio",
         editor_undo: "Deshacer",
         editor_redo: "Rehacer",
@@ -283,7 +366,28 @@ impl YuragiTexts {
         editor_ink: "Tinta",
         editor_write_hint: "Para escribir en ella, haz doble clic o solo teclea.",
         editor_connect_hint: "Arrastra un punto para unirla con otra. Haz clic en el punto para agregar una.",
+        editor_new: "Nuevo",
+        editor_open: "Abrir",
+        editor_save: "Guardar",
+        editor_save_as: "Guardar como",
+        editor_background: "Fondo",
+        editor_full_screen: "Pantalla completa",
+        editor_pattern: "Trama",
+        editor_dots: "Puntos",
+        editor_lines: "Líneas",
+        editor_plain: "Liso",
+        editor_automatic: "Como la app",
+        editor_white: "Blanco",
+        editor_untitled: "Sin título",
+        editor_saved: "Guardado",
+        editor_unsaved: "Sin guardar",
+        editor_recovered: "Yuragi se cerró de repente. Tu trabajo está de vuelta, pero todavía no está guardado.",
+        editor_question_title: "¿Guardar los cambios?",
+        editor_question_message_template: "Si sigues sin guardar, se pierden los cambios de «{name}».",
+        editor_discard: "No guardar",
         error_storage: "No se pudieron guardar tus ajustes. Funcionan hasta que cierres Yuragi.",
+        error_unreadable: "Este archivo no es un diagrama de Yuragi o está dañado.",
+        error_too_new: "Este diagrama se hizo con una versión más nueva de Yuragi. Actualiza la app para abrirlo.",
         gallery_title: "Galería",
         gallery_intro: "Todas las piezas de la interfaz, para probarlas a mano.",
         gallery_brand: "Logo",
@@ -310,10 +414,14 @@ impl YuragiTexts {
         settings_language: "Idioma",
         settings_language_english: "English",
         settings_language_spanish: "Español",
+        settings_motion: "Movimiento",
+        settings_motion_full: "Completo",
+        settings_motion_reduced: "Reducido",
         welcome_title: "Diagramas que se mueven y responden",
         welcome_message: "Dibuja figuras, únelas y muévelas. Las animaciones vienen en camino.",
         welcome_start: "Empezar a dibujar",
         welcome_open_gallery: "Abrir la galería",
+        welcome_open: "Abrir un diagrama",
     };
 
     /// The current zoom
@@ -344,6 +452,12 @@ impl YuragiTexts {
     #[must_use]
     pub fn editor_selected(&self, count: &str) -> String {
         self.editor_selected_template.replace("{count}", count)
+    }
+
+    /// Before losing changes
+    #[must_use]
+    pub fn editor_question_message(&self, name: &str) -> String {
+        self.editor_question_message_template.replace("{name}", name)
     }
 
     /// DEV ONLY: names the button that was pressed

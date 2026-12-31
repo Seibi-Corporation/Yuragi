@@ -29,6 +29,16 @@ A Windows build is attached to every run of the CI workflow.
 
 [ARCHITECTURE.md](ARCHITECTURE.md) explains where everything goes.
 
+## Support
+
+Yuragi is free. If it helps you, a donation helps to keep making it and more
+apps in Rust.
+
+- **Bitcoin (BTC):** `16spvTKVFYFY1eogsqmbuLuLGo32LHqbB4`
+- **Tether (USDT), only on BNB Smart Chain (BEP20):**
+  `0x4ba450034fa2c16ce499269f9390d8696176d028`. Money sent on another network
+  can be lost.
+
 ## License
 
 Apache 2.0, see [LICENSE](LICENSE). The Outfit typeface has its own license, in

@@ -2,6 +2,7 @@
 
 use egui::{Context, LayerId, Order, Painter, Rect, Stroke, StrokeKind, Ui};
 
+use super::super::super::data::models::Pattern;
 use super::super::super::data::services::ConnectorRoute;
 use super::super::state::{Camera, EditorState, Gesture};
 use super::canvas_connectors::paint_route;
@@ -10,8 +11,11 @@ use crate::core::theme::{
     YuragiBorders, YuragiCanvas, YuragiColors, YuragiRadius, YuragiSwatch, YuragiTheme,
 };
 
-/// The dots of the background. They thin out when the canvas is far away.
-pub fn grid(painter: &Painter, camera: &Camera, color: egui::Color32) {
+/// The dots or lines of the background. They thin out when the canvas is far.
+pub fn pattern(painter: &Painter, camera: &Camera, pattern: Pattern, color: egui::Color32) {
+    if pattern == Pattern::Plain {
+        return;
+    }
     let mut step = YuragiCanvas::GRID;
     while step * camera.zoom() < YuragiCanvas::GRID_MIN {
         step *= 2.0;
@@ -19,6 +23,19 @@ pub fn grid(painter: &Painter, camera: &Camera, color: egui::Color32) {
     let view = camera.view();
     let first = (camera.to_diagram(view.min) / step).ceil() * step;
     let last = camera.to_diagram(view.max);
+    if pattern == Pattern::Lines {
+        let stroke = Stroke::new(YuragiBorders::THIN, color);
+        let mut line = first;
+        while line.x <= last.x {
+            painter.vline(camera.to_screen(line).x, view.y_range(), stroke);
+            line.x += step;
+        }
+        while line.y <= last.y {
+            painter.hline(view.x_range(), camera.to_screen(line).y, stroke);
+            line.y += step;
+        }
+        return;
+    }
     let mut y = first.y;
     while y <= last.y {
         let mut x = first.x;

@@ -2,7 +2,7 @@
 
 use super::super::super::data::models::{Connector, Diagram, Shape, ShapeKind};
 use crate::core::l10n::YuragiTexts;
-use crate::core::theme::YuragiSwatch;
+use crate::core::theme::{YuragiBackdrop, YuragiSwatch};
 
 pub const fn kind_name(kind: ShapeKind, texts: &YuragiTexts) -> &'static str {
     match kind {
@@ -26,6 +26,19 @@ pub const fn swatch_name(swatch: YuragiSwatch, texts: &YuragiTexts) -> &'static 
         YuragiSwatch::Blue => texts.editor_blue,
         YuragiSwatch::Crimson => texts.editor_crimson,
         YuragiSwatch::Ink => texts.editor_ink,
+    }
+}
+
+pub const fn backdrop_name(backdrop: YuragiBackdrop, texts: &YuragiTexts) -> &'static str {
+    match backdrop {
+        YuragiBackdrop::Automatic => texts.editor_automatic,
+        YuragiBackdrop::White => texts.editor_white,
+        YuragiBackdrop::Vermilion => texts.editor_vermilion,
+        YuragiBackdrop::Amber => texts.editor_amber,
+        YuragiBackdrop::Green => texts.editor_green,
+        YuragiBackdrop::Blue => texts.editor_blue,
+        YuragiBackdrop::Crimson => texts.editor_crimson,
+        YuragiBackdrop::Ink => texts.editor_ink,
     }
 }
 

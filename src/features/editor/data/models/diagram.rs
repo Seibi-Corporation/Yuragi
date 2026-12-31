@@ -1,6 +1,8 @@
+use std::collections::BTreeSet;
+
 use egui::Rect;
 
-use super::{Connector, ObjectId, Shape, ShapeKind};
+use super::{Background, Connector, ObjectId, Shape, ShapeKind};
 use crate::core::theme::YuragiSwatch;
 
 /// Everything a person has drawn. The last shape is the one on top.
@@ -9,6 +11,7 @@ pub struct Diagram {
     shapes: Vec<Shape>,
     connectors: Vec<Connector>,
     last_id: u32,
+    pub background: Background,
 }
 
 impl Diagram {
@@ -39,6 +42,26 @@ impl Diagram {
     #[must_use]
     pub fn contains(&self, id: ObjectId) -> bool {
         self.shape(id).is_some() || self.connector(id).is_some()
+    }
+
+    /// Puts together what a file has. `None` when it does not fit: a repeated
+    /// number, or a connector with a missing end.
+    #[must_use]
+    pub fn from_parts(
+        shapes: Vec<Shape>,
+        connectors: Vec<Connector>,
+        background: Background,
+    ) -> Option<Self> {
+        let ids: Vec<_> =
+            shapes.iter().map(|one| one.id).chain(connectors.iter().map(|one| one.id)).collect();
+        let unique: BTreeSet<_> = ids.iter().collect();
+        let last_id = ids.iter().map(|id| id.0).max().unwrap_or_default();
+        let is_shape = |id| shapes.iter().any(|shape| shape.id == id);
+        let are_joined = connectors
+            .iter()
+            .all(|one| one.from != one.to && is_shape(one.from) && is_shape(one.to));
+        let fits = unique.len() == ids.len() && are_joined && last_id < u32::MAX;
+        fits.then_some(Self { shapes, connectors, last_id, background })
     }
 
     /// The box around every shape, or `None` when there are none.

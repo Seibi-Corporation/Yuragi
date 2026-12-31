@@ -2,4 +2,4 @@ mod yuragi_choice_group;
 mod yuragi_swatch_picker;
 
 pub use yuragi_choice_group::{YuragiChoice, YuragiChoiceGroup};
-pub use yuragi_swatch_picker::YuragiSwatchPicker;
+pub use yuragi_swatch_picker::{YuragiSwatchChoice, YuragiSwatchPicker};

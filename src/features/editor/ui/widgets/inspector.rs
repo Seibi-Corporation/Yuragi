@@ -5,9 +5,9 @@ use super::super::state::EditorState;
 use super::editor_names::{kind_name, swatch_name};
 use crate::core::l10n::YuragiTexts;
 use crate::core::theme::{
-    YuragiCanvas, YuragiColors, YuragiSpacing, YuragiSwatch, YuragiTypography,
+    YuragiCanvas, YuragiColors, YuragiSpacing, YuragiSwatch, YuragiTheme, YuragiTypography,
 };
-use crate::core::widgets::{YuragiChoice, YuragiNumberField, YuragiSwatchPicker, YuragiText};
+use crate::core::widgets::{YuragiNumberField, YuragiSwatchChoice, YuragiSwatchPicker, YuragiText};
 
 /// What can be changed in the selection.
 pub struct Inspector;
@@ -86,8 +86,13 @@ fn frame(ui: &mut Ui, texts: &YuragiTexts, state: &mut EditorState, shape: &Shap
 }
 
 fn swatches(ui: &mut Ui, texts: &YuragiTexts, state: &mut EditorState) {
-    let choices =
-        YuragiSwatch::ALL.map(|value| YuragiChoice { value, label: swatch_name(value, texts) });
+    // As they look on the canvas, which can be dark in a light app.
+    let theme = state.diagram().background.color.theme(YuragiTheme::current(ui.ctx()));
+    let choices = YuragiSwatch::ALL.map(|value| YuragiSwatchChoice {
+        value,
+        label: swatch_name(value, texts),
+        colors: value.colors(theme),
+    });
     let used: Vec<_> = state.selected_shapes().map(|shape| shape.swatch).collect();
     let first = used.first().copied();
     let chosen = first.filter(|first| used.iter().all(|other| other == first));

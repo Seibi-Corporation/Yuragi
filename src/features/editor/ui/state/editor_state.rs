@@ -18,6 +18,7 @@ pub struct EditorState {
     pub(super) clipboard: Diagram,
     pub(super) draft: Option<TextDraft>,
     pub camera: Camera,
+    pub(super) fits_soon: bool,
     /// The shape that shows the dots that connect.
     pub dots: Option<ObjectId>,
 }
@@ -55,6 +56,23 @@ impl EditorState {
     #[must_use]
     pub const fn draft(&self) -> Option<&TextDraft> {
         self.draft.as_ref()
+    }
+
+    /// Starts again with another diagram, with nothing to undo.
+    pub fn replace(&mut self, diagram: Diagram) {
+        let camera = self.camera;
+        let clipboard = std::mem::take(&mut self.clipboard);
+        *self = Self { diagram, clipboard, camera, ..Self::default() };
+        self.fits_soon = true;
+    }
+
+    /// Tells where the canvas is. A new diagram is fitted here, because before
+    /// the first frame nobody knows how big the window is.
+    pub fn set_view(&mut self, view: Rect) {
+        self.camera.set_view(view);
+        if std::mem::take(&mut self.fits_soon) {
+            self.fit_all();
+        }
     }
 
     /// The selected shapes, in the order they were chosen.

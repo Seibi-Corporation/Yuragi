@@ -2,6 +2,7 @@
 
 mod brand;
 mod buttons;
+mod dialogs;
 mod feedback;
 mod fields;
 mod interaction;
@@ -9,11 +10,12 @@ mod layout;
 mod selection;
 mod text;
 
-pub use brand::{YuragiIconView, YuragiLogo};
+pub use brand::{YuragiIconView, YuragiLivingDrops, YuragiLogo};
 pub use buttons::{YuragiButton, YuragiButtonVariant, YuragiIconButton};
-pub use feedback::{YuragiNotice, YuragiTone};
+pub use dialogs::{YuragiDialog, YuragiDialogAnswer};
+pub use feedback::{YuragiNotice, YuragiToast, YuragiTone};
 pub use fields::YuragiNumberField;
 pub use interaction::YuragiFocusRing;
 pub use layout::{YuragiPage, YuragiSection};
-pub use selection::{YuragiChoice, YuragiChoiceGroup, YuragiSwatchPicker};
+pub use selection::{YuragiChoice, YuragiChoiceGroup, YuragiSwatchChoice, YuragiSwatchPicker};
 pub use text::YuragiText;

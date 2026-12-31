@@ -1,4 +1,4 @@
-use super::super::super::data::models::{AppSettings, Appearance};
+use super::super::super::data::models::{AppSettings, Appearance, Motion};
 use super::super::super::data::repositories::SettingsRepository;
 use crate::core::errors::Failure;
 use crate::core::l10n::AppLanguage;
@@ -26,6 +26,11 @@ impl SettingsState {
     }
 
     #[must_use]
+    pub const fn motion(&self) -> Motion {
+        self.settings.motion
+    }
+
+    #[must_use]
     pub fn language(&self) -> AppLanguage {
         self.settings.language.unwrap_or_else(system_language)
     }
@@ -38,6 +43,11 @@ impl SettingsState {
 
     pub fn set_appearance(&mut self, appearance: Appearance) {
         self.settings.appearance = appearance;
+        self.store();
+    }
+
+    pub fn set_motion(&mut self, motion: Motion) {
+        self.settings.motion = motion;
         self.store();
     }
 

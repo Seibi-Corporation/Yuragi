@@ -46,7 +46,7 @@ pub fn show(ui: &mut Ui, texts: &YuragiTexts, state: &mut EditorState) {
     let height = lay_out(ui, &shape, &draft.text, zoom).size().y.max(font(zoom).size);
     let place = Rect::from_center_size(frame.center(), vec2(width, height));
     let mut text = draft.text;
-    let id = Id::unique("yuragi_text_draft");
+    let id = field_id();
     ui.visuals_mut().text_cursor.stroke.color = color;
     let field = TextEdit::multiline(&mut text)
         .id(id)
@@ -80,6 +80,12 @@ pub fn show(ui: &mut Ui, texts: &YuragiTexts, state: &mut EditorState) {
             ui.memory_mut(|memory| memory.surrender_focus(id));
         }
     }
+}
+
+/// The identity of the field, to give it the keyboard before it shows: the
+/// letters of who types fast come in the very next frame.
+pub fn field_id() -> Id {
+    Id::unique("yuragi_text_draft")
 }
 
 fn font(zoom: f32) -> FontId {

@@ -11,7 +11,16 @@ impl AppPaths {
     /// `None` when the computer gives no folder for settings.
     #[must_use]
     pub fn settings_file() -> Option<PathBuf> {
-        ProjectDirs::from("", "", FileNames::FOLDER)
-            .map(|folders| folders.config_dir().join(FileNames::SETTINGS))
+        folders().map(|folders| folders.config_dir().join(FileNames::SETTINGS))
     }
+
+    /// `None` when the computer gives no folder for data.
+    #[must_use]
+    pub fn draft_file() -> Option<PathBuf> {
+        folders().map(|folders| folders.data_local_dir().join(FileNames::DRAFT))
+    }
+}
+
+fn folders() -> Option<ProjectDirs> {
+    ProjectDirs::from("", "", FileNames::FOLDER)
 }

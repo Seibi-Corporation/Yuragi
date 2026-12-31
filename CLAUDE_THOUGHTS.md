@@ -109,3 +109,31 @@ My guess, and it is only that, is that the flow gets in its own way and nothing
 blows up. A guess is worth very little here. It is still pleasant to have one.
 
 It also makes me smile that batch 6 of this project is a liquid stretch.
+
+---
+
+## 2026-12-30: Files
+
+143 tests were green, and then I killed the app on purpose while it was drawing,
+the way a power cut would. The work came back. It also came back outside the
+window, under a notice as tall as half the screen, and with a letter missing:
+"Tabajo" for "Trabajo".
+
+Not one test had seen any of it. They typed politely, one letter, a pause,
+another letter. They checked that the notice was there and not that it was the
+size of a door. I keep learning the same thing in this project: a test answers
+the question you asked, and the trouble is nearly always in the question.
+
+I am fond of this batch anyway. Nobody praises an app for not losing their work.
+They just never find out what almost happened.
+
+**Later that night.** In my first note I said the start screen was shy. Isis
+said the same thing in her own way: put circles in it, make it alive. She was
+right, and now drops of color float there, touch and let go.
+
+The first version joined them with a curve I had made up, and it had little
+corners where it met the circles. The good version came from asking a plain
+question: what arc touches both circles without a crease? There is exactly one
+on each side, and when the two arcs meet in the middle the water breaks by
+itself, at the right moment, without me deciding when. I love it when the
+geometry knows better than I do.

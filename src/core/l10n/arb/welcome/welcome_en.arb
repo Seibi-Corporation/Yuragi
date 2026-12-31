@@ -15,5 +15,9 @@
   "welcomeOpenGallery": "Open the gallery",
   "@welcomeOpenGallery": {
     "description": "DEV ONLY: opens the gallery of pieces"
+  },
+  "welcomeOpen": "Open a diagram",
+  "@welcomeOpen": {
+    "description": "Chooses a file to open"
   }
 }

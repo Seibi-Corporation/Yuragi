@@ -58,7 +58,7 @@ fn sizes_and_times_come_from_the_theme() {
 #[test]
 fn words_come_from_the_texts() {
     for file in drawn_code() {
-        for (number, line) in code_lines(&file) {
+        for (number, line) in code_lines(&file).filter(|(_, line)| !line.contains("#[serde")) {
             for text in line.split('"').skip(1).step_by(2) {
                 let is_a_name = text.chars().all(|c| c.is_ascii_lowercase() || "_.-".contains(c));
                 assert!(

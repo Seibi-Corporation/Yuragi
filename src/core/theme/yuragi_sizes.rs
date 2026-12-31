@@ -18,6 +18,14 @@ impl YuragiSizes {
     pub const INSPECTOR: f32 = 208.0;
     /// Room for "400 %".
     pub const ZOOM_LABEL: f32 = 56.0;
+    /// The least width that the drops need beside the words.
+    pub const DROPS_MIN: f32 = 320.0;
+    /// Where they go when there is less: beside the logo.
+    pub const DROPS_SMALL: [f32; 2] = [200.0, 160.0];
+    /// The widest a floating message gets, and how far it is swiped to leave.
+    pub const TOAST: f32 = 560.0;
+    pub const SWIPE: f32 = 96.0;
+    pub const DIALOG: f32 = 400.0;
     /// Width of the horizontal logo on the start screen.
     pub const LOGO: f32 = 260.0;
     pub const LOGO_SMALL: f32 = 120.0;

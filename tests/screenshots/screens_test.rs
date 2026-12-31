@@ -76,3 +76,18 @@ fn editor_sample() {
 fn editor_selected() {
     every_scene("editor_selected", Scene::open_selected);
 }
+
+#[test]
+fn editor_background() {
+    every_scene("editor_background", Scene::open_background);
+}
+
+#[test]
+fn editor_question() {
+    every_scene("editor_question", Scene::open_question);
+}
+
+#[test]
+fn editor_recovered() {
+    every_scene("editor_recovered", Scene::open_recovered);
+}

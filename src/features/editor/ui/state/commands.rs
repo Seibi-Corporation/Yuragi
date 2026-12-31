@@ -4,7 +4,7 @@ use std::collections::HashMap;
 
 use egui::{Pos2, Rect, Vec2};
 
-use super::super::super::data::models::{Diagram, ObjectId, ShapeKind, Side};
+use super::super::super::data::models::{Background, Diagram, ObjectId, ShapeKind, Side};
 use super::super::super::data::services::Snapping;
 use super::{Change, EditorState, TextDraft};
 use crate::core::theme::{YuragiCanvas, YuragiSwatch};
@@ -172,6 +172,10 @@ impl EditorState {
                 }
             }
         });
+    }
+
+    pub fn set_background(&mut self, background: Background) {
+        self.change(None, |diagram| diagram.background = background);
     }
 
     pub fn bring_to_front(&mut self) {

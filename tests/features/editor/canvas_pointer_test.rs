@@ -122,7 +122,7 @@ fn shift_adds_to_the_selection_and_the_empty_canvas_clears_it() {
     click(&mut harness, a, Modifiers::NONE);
     click(&mut harness, b, Modifiers::SHIFT);
     assert_eq!(editor(&harness).selection().ids(), [first, second]);
-    click(&mut harness, pos2(600.0, 600.0), Modifiers::NONE);
+    click(&mut harness, pos2(600.0, 500.0), Modifiers::NONE);
     assert!(editor(&harness).selection().is_empty());
 }
 
@@ -141,7 +141,7 @@ fn a_double_click_writes_and_a_click_outside_keeps_it() {
     assert!(editor(&harness).draft().is_some());
     harness.event(Event::Text("!".into()));
     harness.run();
-    click(&mut harness, pos2(600.0, 600.0), Modifiers::NONE);
+    click(&mut harness, pos2(600.0, 500.0), Modifiers::NONE);
     assert_eq!(editor(&harness).diagram().shape(id).unwrap().text, "Lamp!");
 }
 

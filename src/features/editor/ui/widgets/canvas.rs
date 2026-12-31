@@ -1,8 +1,10 @@
-use egui::{Align2, CursorIcon, Id, Key, PointerButton, Pos2, Rect, Sense, Ui, UiBuilder};
+use egui::{
+    Align2, CursorIcon, Id, Key, PointerButton, Pos2, Rect, Response, Sense, Ui, UiBuilder,
+};
 
 use super::super::super::data::models::ObjectId;
 use super::super::state::EditorState;
-use super::canvas_overlay::{gesture, grid, guides, new_shape};
+use super::canvas_overlay::{gesture, guides, new_shape, pattern};
 use super::{canvas_connectors, canvas_handles, canvas_shapes, canvas_text};
 use crate::core::l10n::YuragiTexts;
 use crate::core::theme::{
@@ -16,16 +18,24 @@ pub struct Canvas;
 impl Canvas {
     pub fn show(ui: &mut Ui, texts: &YuragiTexts, state: &mut EditorState) {
         let view = ui.available_rect_before_wrap();
-        state.camera.set_view(view);
+        state.set_view(view);
         // The keyboard goes from shape to shape, so the canvas itself is not a
         // stop for the Tab key.
         let sense = Sense::click_and_drag() - Sense::FOCUSABLE;
         let background = ui.allocate_rect(view, sense);
         let ui = &mut ui.new_child(UiBuilder::new().max_rect(view));
         ui.set_clip_rect(view);
+        let ctx = ui.ctx().clone();
+        let backdrop = state.diagram().background.color;
+        backdrop.scope(&ctx, || Self::draw(ui, texts, state, &background));
+    }
 
+    fn draw(ui: &mut Ui, texts: &YuragiTexts, state: &mut EditorState, background: &Response) {
+        let view = state.camera.view();
         let panning = navigate(ui, view, state);
-        grid(ui.painter(), &state.camera, YuragiColors::of(ui.ctx()).grid);
+        let colors = YuragiColors::of(ui.ctx());
+        ui.painter().rect_filled(view, 0.0, colors.background);
+        pattern(ui.painter(), &state.camera, state.diagram().background.pattern, colors.grid);
         let connector = canvas_connectors::show(ui, texts, state);
         let shape = canvas_shapes::show(ui, texts, state, panning);
         canvas_handles::show(ui, state, panning);
@@ -36,7 +46,7 @@ impl Canvas {
         canvas_text::show(ui, texts, state);
 
         if !panning {
-            select_box(ui, &background, state);
+            select_box(ui, background, state);
         }
         guides(ui, state);
         gesture(ui, state);
@@ -64,7 +74,7 @@ pub fn press(ui: &Ui, state: &EditorState) -> Option<Pos2> {
 }
 
 /// Carries on or ends a drag that began on `response`.
-pub fn follow(ui: &Ui, response: &egui::Response, state: &mut EditorState) {
+pub fn follow(ui: &Ui, response: &Response, state: &mut EditorState) {
     let Some(place) = pointer(ui, state) else { return };
     let (free, even) = ui.input(|input| (input.modifiers.alt, input.modifiers.shift));
     if response.dragged_by(PointerButton::Primary) {
@@ -117,7 +127,7 @@ fn navigate(ui: &Ui, view: Rect, state: &mut EditorState) -> bool {
     panning
 }
 
-fn select_box(ui: &Ui, background: &egui::Response, state: &mut EditorState) {
+fn select_box(ui: &Ui, background: &Response, state: &mut EditorState) {
     let keep = ui.input(|input| input.modifiers.shift);
     if background.clicked() && !keep {
         state.select([]);

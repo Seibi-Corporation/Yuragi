@@ -24,12 +24,14 @@ impl YuragiPalette {
     pub const VERMILION_300: Color32 = Color32::from_rgb(0xF7, 0xA3, 0x92);
     pub const VERMILION_400: Color32 = Color32::from_rgb(0xF4, 0x78, 0x60);
     pub const VERMILION_500: Color32 = Color32::from_rgb(0xF0, 0x4E, 0x2E);
+    pub const VERMILION_600: Color32 = Color32::from_rgb(0xCC, 0x43, 0x2B);
     pub const VERMILION_700: Color32 = Color32::from_rgb(0xA9, 0x39, 0x28);
     pub const VERMILION_800: Color32 = Color32::from_rgb(0x81, 0x2C, 0x24);
     pub const VERMILION_900: Color32 = Color32::from_rgb(0x55, 0x1F, 0x20);
 
     pub const GREEN_100: Color32 = Color32::from_rgb(0xDD, 0xF0, 0xE7);
     pub const GREEN_300: Color32 = Color32::from_rgb(0x8B, 0xCC, 0xAD);
+    pub const GREEN_500: Color32 = Color32::from_rgb(0x1F, 0x9D, 0x61);
     pub const GREEN_700: Color32 = Color32::from_rgb(0x1B, 0x6E, 0x4A);
     pub const GREEN_800: Color32 = Color32::from_rgb(0x18, 0x54, 0x3E);
     pub const GREEN_900: Color32 = Color32::from_rgb(0x16, 0x3A, 0x31);

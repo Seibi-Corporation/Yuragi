@@ -3,5 +3,13 @@
   "commonBack": "Back",
   "@commonBack": {
     "description": "Button that returns to the previous screen"
+  },
+  "commonCancel": "Cancel",
+  "@commonCancel": {
+    "description": "Leaves everything as it is"
+  },
+  "commonClose": "Close",
+  "@commonClose": {
+    "description": "Hides a message"
   }
 }

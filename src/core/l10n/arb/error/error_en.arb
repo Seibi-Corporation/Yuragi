@@ -3,5 +3,13 @@
   "errorStorage": "Your settings could not be saved. They work until you close Yuragi.",
   "@errorStorage": {
     "description": "A choice could not be written to disk"
+  },
+  "errorUnreadable": "This file is not a Yuragi diagram, or it is damaged.",
+  "@errorUnreadable": {
+    "description": "A file that cannot be understood"
+  },
+  "errorTooNew": "This diagram was made with a newer version of Yuragi. Update the app to open it.",
+  "@errorTooNew": {
+    "description": "A file from a later version"
   }
 }

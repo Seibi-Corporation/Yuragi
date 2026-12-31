@@ -12,12 +12,13 @@ pub struct YuragiIconButton<'a> {
     label: &'a str,
     tip: Option<&'a str>,
     enabled: bool,
+    selected: Option<bool>,
 }
 
 impl<'a> YuragiIconButton<'a> {
     /// `label` is what a screen reader says.
     pub const fn new(icon: YuragiIcon, label: &'a str) -> Self {
-        Self { icon, label, tip: None, enabled: true }
+        Self { icon, label, tip: None, enabled: true, selected: None }
     }
 
     /// The help when it says more than the label, as the keys.
@@ -31,14 +32,25 @@ impl<'a> YuragiIconButton<'a> {
         self
     }
 
+    /// For a button that turns something on and off.
+    pub const fn selected(mut self, selected: bool) -> Self {
+        self.selected = Some(selected);
+        self
+    }
+
     pub fn show(self, ui: &mut Ui) -> Response {
         let enabled = self.enabled && ui.is_enabled();
         let sense = if enabled { Sense::click() } else { Sense::hover() };
         let (rect, response) = ui.allocate_exact_size(Vec2::splat(YuragiSizes::CONTROL), sense);
-        response.widget_info(|| WidgetInfo::labeled(Role::Button, enabled, self.label));
+        response.widget_info(|| WidgetInfo {
+            selected: self.selected,
+            ..WidgetInfo::labeled(Role::Button, enabled, self.label)
+        });
 
         let colors = YuragiColors::of(ui.ctx());
-        let look = YuragiButtonLook::new(YuragiButtonVariant::Text, &colors, &response, enabled);
+        let is_on = self.selected == Some(true);
+        let variant = if is_on { YuragiButtonVariant::Primary } else { YuragiButtonVariant::Text };
+        let look = YuragiButtonLook::new(variant, &colors, &response, enabled);
         ui.painter().rect(rect, YuragiRadius::CONTROL, look.fill, look.border, StrokeKind::Inside);
         let place = Rect::from_center_size(rect.center(), Vec2::splat(YuragiSizes::ICON));
         YuragiIconView::paint(ui.painter(), self.icon, place, look.text);

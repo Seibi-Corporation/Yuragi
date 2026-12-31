@@ -1,3 +1,4 @@
 mod yuragi_button_test;
 mod yuragi_choice_group_test;
 mod yuragi_notice_test;
+mod yuragi_toast_test;

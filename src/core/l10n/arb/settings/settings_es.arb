@@ -8,5 +8,8 @@
   "settingsThemeHighContrast": "Alto contraste",
   "settingsLanguage": "Idioma",
   "settingsLanguageEnglish": "English",
-  "settingsLanguageSpanish": "Español"
+  "settingsLanguageSpanish": "Español",
+  "settingsMotion": "Movimiento",
+  "settingsMotionFull": "Completo",
+  "settingsMotionReduced": "Reducido"
 }

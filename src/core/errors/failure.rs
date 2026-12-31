@@ -6,6 +6,10 @@ use crate::core::l10n::YuragiTexts;
 pub enum Failure {
     /// The disk refused to read or write.
     Storage,
+    /// The file is damaged, or is something else.
+    Unreadable,
+    /// The file comes from a later version of the app.
+    TooNew,
 }
 
 impl Failure {
@@ -13,6 +17,8 @@ impl Failure {
     pub const fn message(self, texts: &YuragiTexts) -> &'static str {
         match self {
             Self::Storage => texts.error_storage,
+            Self::Unreadable => texts.error_unreadable,
+            Self::TooNew => texts.error_too_new,
         }
     }
 }

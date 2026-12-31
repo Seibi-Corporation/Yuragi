@@ -4,5 +4,6 @@
   "welcomeTitle": "Diagramas que se mueven y responden",
   "welcomeMessage": "Dibuja figuras, únelas y muévelas. Las animaciones vienen en camino.",
   "welcomeStart": "Empezar a dibujar",
-  "welcomeOpenGallery": "Abrir la galería"
+  "welcomeOpenGallery": "Abrir la galería",
+  "welcomeOpen": "Abrir un diagrama"
 }

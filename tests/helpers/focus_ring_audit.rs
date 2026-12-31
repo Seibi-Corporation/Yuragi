@@ -7,7 +7,7 @@ use egui::emath::GuiRounding as _;
 use egui::{Color32, Key, Pos2, Rect, pos2};
 use egui_kittest::kittest::{NodeT as _, Queryable as _};
 use image::RgbaImage;
-use yuragi::core::theme::{YuragiBorders, YuragiColors, YuragiRadius};
+use yuragi::core::theme::{YuragiBorders, YuragiColors, YuragiRadius, YuragiSizes};
 use yuragi::features::editor::ConnectorRoute;
 
 use super::AppHarness;
@@ -62,7 +62,9 @@ fn check(harness: &mut AppHarness, title: &str, rect: Rect) {
 
     for node in harness.query_all_by(|node| CONTROLS.contains(&node.role())) {
         let other = node.rect();
-        if is_under_a_panel(harness, other) {
+        // A dialog covers the rest on purpose.
+        let is_dialog = harness.state().document().question().is_some();
+        if is_dialog || is_under_a_panel(harness, other) {
             continue;
         }
         let is_itself = other.center().distance(rect.center()) < 1.0;
@@ -114,9 +116,15 @@ fn near(a: Color32, b: Color32) -> bool {
     a.to_array().iter().zip(b.to_array()).all(|(a, b)| a.abs_diff(b) <= 40)
 }
 
-/// Whether it is a part of the diagram that is out of view.
+/// Whether it is out of view: a part of the diagram, or of the panel.
 fn is_under_a_panel(harness: &AppHarness, rect: Rect) -> bool {
     let editor = harness.state().editor();
+    let view = editor.camera.view();
+    // A shape of the panel that the scroll hides in part.
+    let is_tile = rect.right() < view.left() && rect.height() > YuragiSizes::CONTROL + 1.0;
+    if is_tile && !(view.top() < rect.top() && rect.bottom() < view.bottom()) {
+        return true;
+    }
     let diagram = editor.diagram();
     let frame = |id| diagram.shape(id).map(|shape| shape.frame);
     let connectors = diagram.connectors().iter().filter_map(|one| {
@@ -124,5 +132,5 @@ fn is_under_a_panel(harness: &AppHarness, rect: Rect) -> bool {
     });
     let mut places = diagram.shapes().iter().map(|shape| shape.frame.center()).chain(connectors);
     let is_drawn = places.any(|place| editor.camera.to_screen(place).distance(rect.center()) < 1.0);
-    is_drawn && !editor.camera.view().contains(rect.center())
+    is_drawn && !view.contains(rect.center())
 }

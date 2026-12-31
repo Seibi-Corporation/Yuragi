@@ -5,6 +5,7 @@ use crate::core::theme::{
     YuragiTint,
 };
 use crate::core::widgets::brand::YuragiIconView;
+use crate::core::widgets::buttons::{YuragiButton, YuragiButtonVariant};
 use crate::core::widgets::text::YuragiText;
 
 /// What a message means. Each tone has its own icon, never only a color.
@@ -50,6 +51,15 @@ impl<'a> YuragiNotice<'a> {
     }
 
     pub fn show(self, ui: &mut Ui) {
+        self.paint(ui, None);
+    }
+
+    /// With a button to hide it, whose name is `close`. Says if it was pressed.
+    pub(super) fn show_closable(self, ui: &mut Ui, close: &str) -> bool {
+        self.paint(ui, Some(close))
+    }
+
+    fn paint(self, ui: &mut Ui, close: Option<&str>) -> bool {
         let tint = self.tone.tint(&YuragiColors::of(ui.ctx()));
         Frame::new()
             .fill(tint.fill)
@@ -57,12 +67,31 @@ impl<'a> YuragiNotice<'a> {
             .corner_radius(YuragiRadius::CONTROL)
             .inner_margin(YuragiSpacing::GAP_12)
             .show(ui, |ui| {
-                ui.horizontal_top(|ui| {
+                let row = |ui: &mut Ui| {
                     let square = vec2(YuragiSizes::ICON, YuragiSizes::ICON);
                     let (place, _) = ui.allocate_exact_size(square, Sense::hover());
                     YuragiIconView::paint(ui.painter(), self.tone.icon(), place, tint.text);
-                    YuragiText::body(self.message).color(tint.text).show(ui);
-                });
-            });
+                    // In a column, or the words would leave instead of wrapping.
+                    ui.vertical(|ui| YuragiText::body(self.message).color(tint.text).show(ui));
+                };
+                let Some(close) = close else {
+                    ui.horizontal_top(row);
+                    return false;
+                };
+                ui.horizontal_top(|ui| {
+                    // The message wraps in the room that the button leaves.
+                    let button = YuragiButton::new(close, YuragiButtonVariant::Secondary);
+                    let room = button.width(ui) + YuragiSpacing::GAP_16;
+                    ui.vertical(|ui| {
+                        // In line with the word of the button.
+                        ui.add_space(YuragiSpacing::GAP_8);
+                        ui.set_max_width(ui.available_width() - room);
+                        ui.horizontal_top(row);
+                    });
+                    button.show(ui).clicked()
+                })
+                .inner
+            })
+            .inner
     }
 }

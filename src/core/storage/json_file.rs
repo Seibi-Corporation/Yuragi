@@ -8,13 +8,13 @@ use serde::de::DeserializeOwned;
 use crate::core::errors::Failure;
 
 /// Reads and writes one JSON file.
-pub struct JsonFileService;
+pub struct JsonFile;
 
-impl JsonFileService {
+impl JsonFile {
     /// `None` when the file does not exist yet.
     pub fn read<T: DeserializeOwned>(path: &Path) -> Result<Option<T>, Failure> {
         match fs::read_to_string(path) {
-            Ok(text) => serde_json::from_str(&text).map(Some).map_err(|_| Failure::Storage),
+            Ok(text) => serde_json::from_str(&text).map(Some).map_err(|_| Failure::Unreadable),
             Err(error) if error.kind() == ErrorKind::NotFound => Ok(None),
             Err(_) => Err(Failure::Storage),
         }

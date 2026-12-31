@@ -217,5 +217,87 @@
   "editorConnectHint": "Drag a dot to join it with another. Click the dot to add one.",
   "@editorConnectHint": {
     "description": "How to connect shapes"
+  },
+  "editorNew": "New",
+  "@editorNew": {
+    "description": "Starts an empty diagram"
+  },
+  "editorOpen": "Open",
+  "@editorOpen": {
+    "description": "Chooses a diagram to open"
+  },
+  "editorSave": "Save",
+  "@editorSave": {
+    "description": "Saves the diagram"
+  },
+  "editorSaveAs": "Save as",
+  "@editorSaveAs": {
+    "description": "Saves the diagram in another file"
+  },
+  "editorBackground": "Background",
+  "@editorBackground": {
+    "description": "Shows how the background can be changed"
+  },
+  "editorFullScreen": "Full screen",
+  "@editorFullScreen": {
+    "description": "Uses the whole screen, or stops"
+  },
+  "editorPattern": "Pattern",
+  "@editorPattern": {
+    "description": "What the background has"
+  },
+  "editorDots": "Dots",
+  "@editorDots": {
+    "description": "A pattern"
+  },
+  "editorLines": "Lines",
+  "@editorLines": {
+    "description": "A pattern: squares"
+  },
+  "editorPlain": "Plain",
+  "@editorPlain": {
+    "description": "A pattern: nothing"
+  },
+  "editorAutomatic": "As the app",
+  "@editorAutomatic": {
+    "description": "A background: the one of the theme"
+  },
+  "editorWhite": "White",
+  "@editorWhite": {
+    "description": "A background"
+  },
+  "editorUntitled": "Untitled",
+  "@editorUntitled": {
+    "description": "Name of a diagram with no file"
+  },
+  "editorSaved": "Saved",
+  "@editorSaved": {
+    "description": "State of the diagram"
+  },
+  "editorUnsaved": "Not saved",
+  "@editorUnsaved": {
+    "description": "State of the diagram"
+  },
+  "editorRecovered": "Yuragi closed by surprise. Your work is back, but it is not saved yet.",
+  "@editorRecovered": {
+    "description": "Shown after a crash or a power cut"
+  },
+  "editorQuestionTitle": "Save the changes?",
+  "@editorQuestionTitle": {
+    "description": "Before losing changes"
+  },
+  "editorQuestionMessage": "If you go on without saving, the changes of \"{name}\" are lost.",
+  "@editorQuestionMessage": {
+    "description": "Before losing changes",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Lamp"
+      }
+    }
+  },
+  "editorDiscard": "Do not save",
+  "@editorDiscard": {
+    "description": "Goes on and loses the changes"
   }
 }

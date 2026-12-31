@@ -27,12 +27,22 @@ impl Appearance {
     }
 }
 
+/// How much the app moves by itself. Some people get dizzy.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum Motion {
+    #[default]
+    Full,
+    Reduced,
+}
+
 /// Everything a person has chosen. A missing field keeps its default, so an
 /// old file still opens.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default, Serialize, Deserialize)]
 #[serde(default)]
 pub struct AppSettings {
     pub appearance: Appearance,
+    pub motion: Motion,
     /// `None` until it is chosen: the language of the computer.
     pub language: Option<AppLanguage>,
 }

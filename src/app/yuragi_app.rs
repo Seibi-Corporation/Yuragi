@@ -1,11 +1,15 @@
-use egui::{Context, Theme, Ui};
+use std::path::PathBuf;
+
+use egui::{Context, Theme, Ui, ViewportCommand};
 
 use super::AppScreen;
 use crate::core::config::AppEnvironment;
-use crate::core::theme::YuragiTypography;
-use crate::features::editor::{EditorAction, EditorScreen, EditorState};
+use crate::core::theme::{YuragiBrand, YuragiMotion, YuragiTypography};
+use crate::features::editor::{
+    DocumentAction, DocumentState, EditorAction, EditorScreen, EditorState,
+};
 use crate::features::gallery::{GalleryAction, GalleryScreen};
-use crate::features::settings::{SettingsControls, SettingsState};
+use crate::features::settings::{Motion, SettingsControls, SettingsState};
 use crate::features::welcome::{WelcomeAction, WelcomeScreen};
 
 /// The whole app: which screen shows, with the theme and language chosen.
@@ -14,21 +18,32 @@ pub struct YuragiApp {
     screen: AppScreen,
     settings: SettingsState,
     gallery: GalleryScreen,
-    editor: EditorState,
+    editor: EditorScreen,
+    /// The one the window has now.
+    title: String,
 }
 
 impl YuragiApp {
     #[must_use]
-    pub fn new(ctx: &Context, settings: SettingsState, environment: AppEnvironment) -> Self {
+    pub fn new(
+        ctx: &Context,
+        settings: SettingsState,
+        document: DocumentState,
+        environment: AppEnvironment,
+    ) -> Self {
         YuragiTypography::install(ctx);
-        let app = Self {
+        let mut app = Self {
             environment,
             screen: AppScreen::default(),
             settings,
             gallery: GalleryScreen::default(),
-            editor: EditorState::default(),
+            editor: EditorScreen::new(document),
+            title: YuragiBrand::NAME.to_owned(),
         };
         app.apply_theme(ctx);
+        if app.editor.recover() {
+            app.screen = AppScreen::Editor;
+        }
         app
     }
 
@@ -44,27 +59,43 @@ impl YuragiApp {
 
     #[must_use]
     pub const fn editor(&self) -> &EditorState {
-        &self.editor
+        self.editor.state()
     }
 
     pub const fn editor_mut(&mut self) -> &mut EditorState {
-        &mut self.editor
+        self.editor.state_mut()
+    }
+
+    #[must_use]
+    pub const fn document(&self) -> &DocumentState {
+        self.editor.document()
+    }
+
+    /// Opens a file, as when it is double-clicked in a folder.
+    pub fn open_file(&mut self, ctx: &Context, path: PathBuf) {
+        self.screen = AppScreen::Editor;
+        self.editor.request(ctx, DocumentAction::OpenFile(path));
     }
 
     pub fn show(&mut self, ui: &mut Ui) {
         self.apply_theme(ui.ctx());
         let texts = self.settings.language().texts();
+        self.answer_window(ui.ctx());
         let settings = |ui: &mut Ui| SettingsControls::show(ui, &mut self.settings);
         match self.screen {
             AppScreen::Welcome => {
                 let has_gallery = self.environment.has_gallery();
                 match WelcomeScreen::show(ui, texts, has_gallery, settings) {
                     Some(WelcomeAction::Start) => self.screen = AppScreen::Editor,
+                    Some(WelcomeAction::Open) => {
+                        self.screen = AppScreen::Editor;
+                        self.editor.request(ui.ctx(), DocumentAction::Open);
+                    }
                     Some(WelcomeAction::OpenGallery) => self.screen = AppScreen::Gallery,
                     None => {}
                 }
             }
-            AppScreen::Editor => match EditorScreen::show(ui, texts, &mut self.editor) {
+            AppScreen::Editor => match self.editor.show(ui, texts) {
                 Some(EditorAction::Leave) => self.screen = AppScreen::Welcome,
                 None => {}
             },
@@ -73,11 +104,32 @@ impl YuragiApp {
                 None => {}
             },
         }
+        self.editor.update(ui.ctx(), self.settings.language().texts());
+    }
+
+    /// Files dropped on the window, and the person who closes it.
+    fn answer_window(&mut self, ctx: &Context) {
+        let dropped = ctx.input(|input| input.raw.dropped_files.first().cloned());
+        if let Some(file) = dropped {
+            self.open_file(ctx, file.path().to_owned());
+        }
+        let closes = ctx.input(|input| input.viewport().close_requested());
+        if closes && !self.editor.document().is_closing() {
+            ctx.send_viewport_cmd(ViewportCommand::CancelClose);
+            self.editor.request(ctx, DocumentAction::Close);
+        }
+        let name = self.editor.document().name();
+        let title = YuragiBrand::window_title(name.as_deref());
+        if title != self.title {
+            ctx.send_viewport_cmd(ViewportCommand::Title(title.clone()));
+            self.title = title;
+        }
     }
 
     fn apply_theme(&self, ctx: &Context) {
         let system_is_dark = ctx.system_theme() == Some(Theme::Dark);
         self.settings.appearance().theme(system_is_dark).apply(ctx);
+        YuragiMotion::set_reduced(ctx, self.settings.motion() == Motion::Reduced);
     }
 }
 

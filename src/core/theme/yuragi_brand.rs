@@ -13,6 +13,12 @@ pub struct YuragiLogoFile {
 pub struct YuragiBrand;
 
 impl YuragiBrand {
+    /// The title of the window: the open file first, as it is cut on the right.
+    #[must_use]
+    pub fn window_title(file: Option<&str>) -> String {
+        file.map_or_else(|| Self::NAME.to_owned(), |file| format!("{file} - {}", Self::NAME))
+    }
+
     pub const NAME: &'static str = "Yuragi";
     /// Identifies the app to the operating system.
     pub const APP_ID: &'static str = "yuragi";

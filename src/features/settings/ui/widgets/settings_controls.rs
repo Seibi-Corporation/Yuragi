@@ -1,6 +1,6 @@
 use egui::Ui;
 
-use super::super::super::data::models::Appearance;
+use super::super::super::data::models::{Appearance, Motion};
 use super::super::state::SettingsState;
 use crate::core::l10n::AppLanguage;
 use crate::core::theme::YuragiSpacing;
@@ -36,6 +36,15 @@ impl SettingsControls {
         let language = YuragiChoiceGroup::new(texts.settings_language, &languages);
         if let Some(chosen) = language.show(ui, state.language()) {
             state.set_language(chosen);
+        }
+        ui.add_space(YuragiSpacing::GAP_12);
+        let motions = [
+            YuragiChoice { value: Motion::Full, label: texts.settings_motion_full },
+            YuragiChoice { value: Motion::Reduced, label: texts.settings_motion_reduced },
+        ];
+        let motion = YuragiChoiceGroup::new(texts.settings_motion, &motions);
+        if let Some(chosen) = motion.show(ui, state.motion()) {
+            state.set_motion(chosen);
         }
         if let Some(failure) = state.failure() {
             ui.add_space(YuragiSpacing::GAP_12);

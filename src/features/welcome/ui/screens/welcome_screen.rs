@@ -1,13 +1,16 @@
-use egui::Ui;
+use egui::{Align2, Rect, Ui, pos2};
 
 use crate::core::l10n::YuragiTexts;
 use crate::core::theme::{YuragiColors, YuragiIcons, YuragiSizes, YuragiSpacing, YuragiTypography};
-use crate::core::widgets::{YuragiButton, YuragiButtonVariant, YuragiLogo, YuragiPage, YuragiText};
+use crate::core::widgets::{
+    YuragiButton, YuragiButtonVariant, YuragiLivingDrops, YuragiLogo, YuragiPage, YuragiText,
+};
 
 /// What the person asked for. The app decides where it leads.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum WelcomeAction {
     Start,
+    Open,
     OpenGallery,
 }
 
@@ -24,6 +27,7 @@ impl WelcomeScreen {
     ) -> Option<WelcomeAction> {
         YuragiPage::show(ui, "welcome", |ui| {
             let mut action = None;
+            YuragiLivingDrops::paint(ui, drops_area(ui));
             ui.add_space(YuragiSpacing::GAP_32);
             YuragiLogo::horizontal(YuragiSizes::LOGO).show(ui);
             ui.add_space(YuragiSpacing::GAP_48);
@@ -41,9 +45,13 @@ impl WelcomeScreen {
                 if start.icon(YuragiIcons::ARROW).show(ui).clicked() {
                     action = Some(WelcomeAction::Start);
                 }
+                let open = YuragiButton::new(texts.welcome_open, YuragiButtonVariant::Secondary);
+                if open.icon(YuragiIcons::OPEN).show(ui).clicked() {
+                    action = Some(WelcomeAction::Open);
+                }
                 if has_gallery {
                     let label = texts.welcome_open_gallery;
-                    let open = YuragiButton::new(label, YuragiButtonVariant::Secondary);
+                    let open = YuragiButton::new(label, YuragiButtonVariant::Text);
                     if open.icon(YuragiIcons::GALLERY).show(ui).clicked() {
                         action = Some(WelcomeAction::OpenGallery);
                     }
@@ -52,4 +60,17 @@ impl WelcomeScreen {
             action
         })
     }
+}
+
+/// Where the drops float: beside the words, or beside the logo when there is
+/// little room. They never go under a text.
+fn drops_area(ui: &Ui) -> Rect {
+    let content = ui.available_rect_before_wrap();
+    let view = ui.clip_rect();
+    let left = content.left() + YuragiSizes::TEXT_MAX + YuragiSpacing::GAP_24;
+    if view.right() - left >= YuragiSizes::DROPS_MIN {
+        let top = content.top() - YuragiSpacing::GAP_32;
+        return Rect::from_min_max(pos2(left, top), pos2(view.right(), top + view.height()));
+    }
+    Align2::RIGHT_TOP.anchor_size(content.right_top(), YuragiSizes::DROPS_SMALL.into())
 }

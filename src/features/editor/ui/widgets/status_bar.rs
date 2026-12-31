@@ -1,0 +1,54 @@
+use egui::{Align, Layout, Ui};
+
+use super::super::state::{DocumentState, EditorState};
+use super::EditorCommand;
+use super::editor_toolbar::{command_button, tip};
+use crate::core::constants::YuragiShortcuts;
+use crate::core::l10n::YuragiTexts;
+use crate::core::theme::{YuragiColors, YuragiSpacing, YuragiTypography};
+use crate::core::widgets::{YuragiButton, YuragiButtonVariant, YuragiText};
+
+/// The name of the diagram, whether it is saved, and the zoom.
+pub struct StatusBar;
+
+impl StatusBar {
+    pub fn show(
+        ui: &mut Ui,
+        texts: &YuragiTexts,
+        state: &mut EditorState,
+        document: &DocumentState,
+    ) {
+        ui.horizontal(|ui| {
+            ui.spacing_mut().item_spacing.x = YuragiSpacing::GAP_4;
+            ui.add_space(YuragiSpacing::GAP_8);
+            let muted = YuragiColors::of(ui.ctx()).muted;
+            let is_saved = document.is_saved(state);
+            let saved = if is_saved { texts.editor_saved } else { texts.editor_unsaved };
+            let name = document.name().unwrap_or_else(|| texts.editor_untitled.to_owned());
+            // From the right first, so a long name is cut before it pushes.
+            ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
+                command_button(ui, texts, state, EditorCommand::Fit);
+                command_button(ui, texts, state, EditorCommand::ZoomIn);
+                zoom(ui, texts, state);
+                command_button(ui, texts, state, EditorCommand::ZoomOut);
+                ui.with_layout(Layout::left_to_right(Align::Center), |ui| {
+                    ui.spacing_mut().item_spacing.x = YuragiSpacing::GAP_12;
+                    YuragiText::new(saved, YuragiTypography::CAPTION).color(muted).show(ui);
+                    YuragiText::new(&name, YuragiTypography::LABEL).truncated().show(ui);
+                });
+            });
+        });
+    }
+}
+
+fn zoom(ui: &mut Ui, texts: &YuragiTexts, state: &mut EditorState) {
+    let percent = (state.camera.zoom() * f32::from(PERCENT)).round().to_string();
+    let label = texts.editor_percent(&percent);
+    let button = YuragiButton::new(&label, YuragiButtonVariant::Text).compact();
+    let tip = tip(ui, texts, texts.editor_zoom_reset, YuragiShortcuts::ZOOM_RESET);
+    if button.show(ui).on_hover_text(tip).clicked() {
+        state.camera.reset_zoom();
+    }
+}
+
+const PERCENT: u8 = 100;

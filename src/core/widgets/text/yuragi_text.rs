@@ -8,11 +8,12 @@ pub struct YuragiText<'a> {
     text: &'a str,
     style: YuragiTextStyle,
     color: Option<Color32>,
+    truncated: bool,
 }
 
 impl<'a> YuragiText<'a> {
     pub const fn new(text: &'a str, style: YuragiTextStyle) -> Self {
-        Self { text, style, color: None }
+        Self { text, style, color: None, truncated: false }
     }
 
     pub const fn body(text: &'a str) -> Self {
@@ -25,12 +26,19 @@ impl<'a> YuragiText<'a> {
         self
     }
 
+    /// On one line, cut with dots when it does not fit.
+    pub const fn truncated(mut self) -> Self {
+        self.truncated = true;
+        self
+    }
+
     pub fn show(self, ui: &mut Ui) -> Response {
         let color = self.color.unwrap_or_else(|| YuragiColors::of(ui.ctx()).text);
         let text = RichText::new(self.text)
             .font(self.style.font())
             .line_height(Some(self.style.line))
             .color(color);
-        ui.add(Label::new(text).selectable(false))
+        let label = Label::new(text).selectable(false);
+        ui.add(if self.truncated { label.truncate() } else { label })
     }
 }

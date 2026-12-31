@@ -31,5 +31,17 @@
   "settingsLanguageSpanish": "Español",
   "@settingsLanguageSpanish": {
     "description": "The Spanish language, in Spanish"
+  },
+  "settingsMotion": "Motion",
+  "@settingsMotion": {
+    "description": "Title of the options of movement"
+  },
+  "settingsMotionFull": "Full",
+  "@settingsMotionFull": {
+    "description": "Everything moves"
+  },
+  "settingsMotionReduced": "Reduced",
+  "@settingsMotionReduced": {
+    "description": "Nothing moves by itself"
   }
 }

@@ -4,6 +4,7 @@ use super::super::super::data::models::Side;
 use super::super::state::EditorState;
 use super::EditorCommand;
 use super::canvas::object_id;
+use super::canvas_text::field_id;
 use crate::core::constants::YuragiShortcuts;
 use crate::core::theme::YuragiCanvas;
 
@@ -124,5 +125,6 @@ fn write(ui: &Ui, state: &mut EditorState) {
     });
     if !typed.trim().is_empty() {
         state.start_text(id, Some(typed));
+        ui.memory_mut(|memory| memory.request_focus(field_id()));
     }
 }

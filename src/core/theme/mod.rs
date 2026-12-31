@@ -1,8 +1,10 @@
 //! The design system: the only place with colors, sizes and times.
 
+mod yuragi_backdrop;
 mod yuragi_brand;
 mod yuragi_canvas;
 mod yuragi_colors;
+mod yuragi_drops;
 mod yuragi_icons;
 mod yuragi_motion;
 mod yuragi_palette;
@@ -13,9 +15,11 @@ mod yuragi_swatch;
 mod yuragi_theme;
 mod yuragi_typography;
 
+pub use yuragi_backdrop::YuragiBackdrop;
 pub use yuragi_brand::{YuragiBrand, YuragiLogoFile};
 pub use yuragi_canvas::YuragiCanvas;
 pub use yuragi_colors::{YuragiColors, YuragiFill, YuragiTint};
+pub use yuragi_drops::{YuragiDrop, YuragiDrops};
 pub use yuragi_icons::{YuragiIcon, YuragiIcons};
 pub use yuragi_motion::YuragiMotion;
 use yuragi_palette::YuragiPalette;

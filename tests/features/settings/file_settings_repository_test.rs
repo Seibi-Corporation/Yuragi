@@ -3,11 +3,14 @@ use std::fs;
 use yuragi::core::errors::Failure;
 use yuragi::core::l10n::AppLanguage;
 use yuragi::features::settings::{
-    AppSettings, Appearance, FileSettingsRepository, SettingsRepository,
+    AppSettings, Appearance, FileSettingsRepository, Motion, SettingsRepository,
 };
 
-const CHOSEN: AppSettings =
-    AppSettings { appearance: Appearance::HighContrast, language: Some(AppLanguage::Spanish) };
+const CHOSEN: AppSettings = AppSettings {
+    appearance: Appearance::HighContrast,
+    language: Some(AppLanguage::Spanish),
+    motion: Motion::Reduced,
+};
 
 #[test]
 fn what_is_saved_is_read_back() {
@@ -26,7 +29,7 @@ fn a_broken_file_or_no_folder_is_a_failure_not_a_crash() {
     let folder = tempfile::tempdir().unwrap();
     let path = folder.path().join("settings.json");
     fs::write(&path, "{ half").unwrap();
-    assert_eq!(FileSettingsRepository::new(Some(path)).load(), Err(Failure::Storage));
+    assert_eq!(FileSettingsRepository::new(Some(path)).load(), Err(Failure::Unreadable));
     let nowhere = FileSettingsRepository::new(None);
     assert_eq!(nowhere.load(), Err(Failure::Storage));
     assert_eq!(nowhere.save(&CHOSEN), Err(Failure::Storage));

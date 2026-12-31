@@ -1,3 +1,3 @@
 mod app_settings;
 
-pub use app_settings::{AppSettings, Appearance};
+pub use app_settings::{AppSettings, Appearance, Motion};

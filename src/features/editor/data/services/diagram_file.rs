@@ -1,0 +1,97 @@
+use std::path::PathBuf;
+
+use egui::{Rect, pos2, vec2};
+use serde::{Deserialize, Serialize};
+
+use super::super::models::{Background, Connector, Diagram, ObjectId, Shape, ShapeKind, WorkDraft};
+use crate::core::errors::Failure;
+use crate::core::theme::YuragiSwatch;
+
+/// Goes up when an older app could not understand the file.
+const VERSION: u32 = 1;
+
+/// A diagram as it is written in a file. It is apart from the models, so these
+/// can change and old files still open.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct DiagramFile {
+    version: u32,
+    /// Only in the draft of unsaved work: the file it comes from.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    path: Option<PathBuf>,
+    #[serde(default)]
+    background: Background,
+    #[serde(default)]
+    shapes: Vec<ShapeEntry>,
+    #[serde(default)]
+    connectors: Vec<Connector>,
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+struct ShapeEntry {
+    id: ObjectId,
+    kind: ShapeKind,
+    x: f32,
+    y: f32,
+    width: f32,
+    height: f32,
+    #[serde(default)]
+    text: String,
+    #[serde(default)]
+    color: YuragiSwatch,
+}
+
+impl DiagramFile {
+    #[must_use]
+    pub fn from_diagram(diagram: &Diagram) -> Self {
+        let shapes = diagram.shapes().iter().map(|shape| ShapeEntry {
+            id: shape.id,
+            kind: shape.kind,
+            x: shape.frame.min.x,
+            y: shape.frame.min.y,
+            width: shape.frame.width(),
+            height: shape.frame.height(),
+            text: shape.text.clone(),
+            color: shape.swatch,
+        });
+        Self {
+            version: VERSION,
+            path: None,
+            background: diagram.background,
+            shapes: shapes.collect(),
+            connectors: diagram.connectors().to_vec(),
+        }
+    }
+
+    #[must_use]
+    pub fn from_draft(draft: &WorkDraft) -> Self {
+        Self { path: draft.path.clone(), ..Self::from_diagram(&draft.diagram) }
+    }
+
+    /// Checks it all: a file can come from anywhere.
+    pub fn into_draft(self) -> Result<WorkDraft, Failure> {
+        if self.version > VERSION {
+            return Err(Failure::TooNew);
+        }
+        let shapes: Option<Vec<Shape>> = self.shapes.into_iter().map(ShapeEntry::check).collect();
+        let diagram = shapes
+            .and_then(|shapes| Diagram::from_parts(shapes, self.connectors, self.background))
+            .ok_or(Failure::Unreadable)?;
+        Ok(WorkDraft { diagram, path: self.path })
+    }
+}
+
+impl ShapeEntry {
+    fn check(self) -> Option<Shape> {
+        let numbers = [self.x, self.y, self.width, self.height];
+        let is_right = numbers.iter().all(|number| number.is_finite())
+            && self.width > 0.0
+            && self.height > 0.0;
+        is_right.then(|| Shape {
+            id: self.id,
+            kind: self.kind,
+            frame: Rect::from_min_size(pos2(self.x, self.y), vec2(self.width, self.height)),
+            text: self.text,
+            swatch: self.color,
+        })
+    }
+}

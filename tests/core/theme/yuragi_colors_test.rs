@@ -1,7 +1,7 @@
 //! WCAG 2.2 AA: 4.5:1 for text (1.4.3), 3:1 for outlines and icons (1.4.11).
 
 use egui::Color32;
-use yuragi::core::theme::{YuragiColors, YuragiSwatch, YuragiTheme};
+use yuragi::core::theme::{YuragiBackdrop, YuragiColors, YuragiSwatch, YuragiTheme};
 
 use crate::helpers::contrast::contrast;
 
@@ -73,6 +73,30 @@ fn every_color_of_a_shape_reads_in_every_theme() {
             let colors = swatch.colors(theme);
             check(theme, &name, colors.text, colors.fill, TEXT);
             check(theme, &name, colors.outline, canvas, GRAPHIC);
+        }
+    }
+}
+
+#[test]
+fn a_diagram_reads_on_every_background() {
+    for app in YuragiTheme::ALL {
+        for backdrop in YuragiBackdrop::ALL {
+            let (theme, back) = (backdrop.theme(app), backdrop.color(app));
+            let colors = YuragiColors::for_theme(theme);
+            let name = format!("{backdrop:?} in {app:?}");
+            check(theme, &name, colors.text, back, TEXT);
+            check(theme, &name, colors.muted, back, TEXT);
+            check(theme, &name, colors.selection, back, GRAPHIC);
+            check(theme, &name, colors.focus_ring, back, GRAPHIC);
+            for swatch in YuragiSwatch::ALL {
+                check(
+                    theme,
+                    &format!("{swatch:?} on {name}"),
+                    swatch.colors(theme).outline,
+                    back,
+                    GRAPHIC,
+                );
+            }
         }
     }
 }
