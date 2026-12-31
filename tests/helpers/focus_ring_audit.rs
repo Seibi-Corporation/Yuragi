@@ -62,8 +62,9 @@ fn check(harness: &mut AppHarness, title: &str, rect: Rect) {
 
     for node in harness.query_all_by(|node| CONTROLS.contains(&node.role())) {
         let other = node.rect();
-        // A dialog covers the rest on purpose.
-        let is_dialog = harness.state().document().question().is_some();
+        // A dialog or a menu covers the rest on purpose.
+        let is_dialog = harness.state().document().question().is_some()
+            || egui::Popup::is_any_open(&harness.ctx);
         if is_dialog || is_under_a_panel(harness, other) {
             continue;
         }

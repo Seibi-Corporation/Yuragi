@@ -96,3 +96,8 @@ fn editor_recovered() {
 fn editor_widgets() {
     every_scene("editor_widgets", Scene::open_widgets);
 }
+
+#[test]
+fn settings() {
+    every_scene("settings", Scene::open_settings);
+}

@@ -24,6 +24,7 @@
   in any diagram with a click. A removed one can come back.
 - Groups that move as one.
 - Eight backgrounds and three patterns for each diagram, and full screen.
+- A menu of settings in every screen.
 - Three themes: light, dark and high contrast, or the one of the computer.
 - English and Mexican Spanish.
 - The choices are kept for the next time.

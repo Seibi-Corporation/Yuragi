@@ -19,6 +19,7 @@ impl EditorToolbar {
         state: &mut EditorState,
         document: &mut DocumentState,
         shows_background: &mut bool,
+        settings: impl FnOnce(&mut Ui),
     ) -> bool {
         ui.horizontal(|ui| {
             ui.spacing_mut().item_spacing.x = YuragiSpacing::GAP_4;
@@ -30,6 +31,7 @@ impl EditorToolbar {
                 command_button(ui, texts, state, command);
             }
             ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
+                settings(ui);
                 let keys = YuragiShortcuts::FULL_SCREEN;
                 let label = texts.editor_full_screen;
                 if with_keys(ui, texts, YuragiIcons::FULL_SCREEN, label, keys).clicked() {

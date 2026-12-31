@@ -107,6 +107,7 @@
   "settingsMotion": "Motion",
   "settingsMotionFull": "Full",
   "settingsMotionReduced": "Reduced",
+  "settingsOpen": "Settings",
   "welcomeTitle": "Diagrams that move and answer",
   "welcomeMessage": "Draw shapes, join them and move them around. The animations are on their way.",
   "welcomeStart": "Start drawing",

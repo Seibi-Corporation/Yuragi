@@ -1,4 +1,4 @@
-use egui::{Align2, Rect, Ui, pos2};
+use egui::{Align2, Rect, Ui, UiBuilder, Vec2, pos2};
 
 use crate::core::l10n::YuragiTexts;
 use crate::core::theme::{YuragiColors, YuragiIcons, YuragiSizes, YuragiSpacing, YuragiTypography};
@@ -17,8 +17,7 @@ pub enum WelcomeAction {
 pub struct WelcomeScreen;
 
 impl WelcomeScreen {
-    /// `settings` draws the theme and language controls, which are another
-    /// feature.
+    /// `settings` draws the button of the settings, which are another feature.
     pub fn show(
         ui: &mut Ui,
         texts: &YuragiTexts,
@@ -28,6 +27,11 @@ impl WelcomeScreen {
         YuragiPage::show(ui, "welcome", |ui| {
             let mut action = None;
             YuragiLivingDrops::paint(ui, drops_area(ui));
+            let corner = Rect::from_min_size(
+                pos2(ui.max_rect().right() - YuragiSizes::CONTROL, ui.cursor().top()),
+                Vec2::splat(YuragiSizes::CONTROL),
+            );
+            settings(&mut ui.new_child(UiBuilder::new().max_rect(corner)));
             ui.add_space(YuragiSpacing::GAP_32);
             YuragiLogo::horizontal(YuragiSizes::LOGO).show(ui);
             ui.add_space(YuragiSpacing::GAP_48);
@@ -37,8 +41,6 @@ impl WelcomeScreen {
                 let muted = YuragiColors::of(ui.ctx()).muted;
                 YuragiText::body(texts.welcome_message).color(muted).show(ui);
             });
-            ui.add_space(YuragiSpacing::GAP_24);
-            settings(ui);
             ui.add_space(YuragiSpacing::GAP_32);
             ui.horizontal_wrapped(|ui| {
                 let start = YuragiButton::new(texts.welcome_start, YuragiButtonVariant::Primary);
@@ -69,8 +71,11 @@ fn drops_area(ui: &Ui) -> Rect {
     let view = ui.clip_rect();
     let left = content.left() + YuragiSizes::TEXT_MAX + YuragiSpacing::GAP_24;
     if view.right() - left >= YuragiSizes::DROPS_MIN {
-        let top = content.top() - YuragiSpacing::GAP_32;
-        return Rect::from_min_max(pos2(left, top), pos2(view.right(), top + view.height()));
+        // Under the button of the corner.
+        let top = content.top() + YuragiSizes::CONTROL;
+        let bottom = content.top() - YuragiSpacing::GAP_32 + view.height();
+        return Rect::from_min_max(pos2(left, top), pos2(view.right(), bottom));
     }
-    Align2::RIGHT_TOP.anchor_size(content.right_top(), YuragiSizes::DROPS_SMALL.into())
+    let corner = content.right_top() + Vec2::DOWN * YuragiSpacing::GAP_48;
+    Align2::RIGHT_TOP.anchor_size(corner, YuragiSizes::DROPS_SMALL.into())
 }

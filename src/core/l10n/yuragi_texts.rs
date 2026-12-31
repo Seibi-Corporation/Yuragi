@@ -217,6 +217,8 @@ pub struct YuragiTexts {
     pub settings_motion_full: &'static str,
     /// Nothing moves by itself
     pub settings_motion_reduced: &'static str,
+    /// Button that opens the menu of theme, language and motion
+    pub settings_open: &'static str,
     /// Main line of the start screen
     pub welcome_title: &'static str,
     /// Explains what can be done in this version
@@ -338,6 +340,7 @@ impl YuragiTexts {
         settings_motion: "Motion",
         settings_motion_full: "Full",
         settings_motion_reduced: "Reduced",
+        settings_open: "Settings",
         welcome_title: "Diagrams that move and answer",
         welcome_message: "Draw shapes, join them and move them around. The animations are on their way.",
         welcome_start: "Start drawing",
@@ -453,6 +456,7 @@ impl YuragiTexts {
         settings_motion: "Movimiento",
         settings_motion_full: "Completo",
         settings_motion_reduced: "Reducido",
+        settings_open: "Ajustes",
         welcome_title: "Diagramas que se mueven y responden",
         welcome_message: "Dibuja figuras, únelas y muévelas. Las animaciones vienen en camino.",
         welcome_start: "Empezar a dibujar",

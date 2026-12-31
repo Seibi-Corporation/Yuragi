@@ -69,7 +69,13 @@ impl EditorScreen {
         }
     }
 
-    pub fn show(&mut self, ui: &mut Ui, texts: &YuragiTexts) -> Option<EditorAction> {
+    /// `settings` draws the button of the settings, which are another feature.
+    pub fn show(
+        &mut self,
+        ui: &mut Ui,
+        texts: &YuragiTexts,
+        settings: impl FnOnce(&mut Ui),
+    ) -> Option<EditorAction> {
         let Self { state, document, library, shows_background } = self;
         let colors = YuragiColors::of(ui.ctx());
         let panel = Frame::new()
@@ -79,7 +85,9 @@ impl EditorScreen {
         let leaves = Panel::top("editor_toolbar")
             .show_separator_line(false)
             .frame(panel)
-            .show(ui, |ui| EditorToolbar::show(ui, texts, state, document, shows_background))
+            .show(ui, |ui| {
+                EditorToolbar::show(ui, texts, state, document, shows_background, settings)
+            })
             .inner;
         Panel::bottom("editor_status")
             .show_separator_line(false)

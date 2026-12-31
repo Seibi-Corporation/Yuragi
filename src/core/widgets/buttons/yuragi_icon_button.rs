@@ -14,12 +14,21 @@ pub struct YuragiIconButton<'a> {
     enabled: bool,
     selected: Option<bool>,
     size: f32,
+    outlined: bool,
 }
 
 impl<'a> YuragiIconButton<'a> {
     /// `label` is what a screen reader says.
     pub const fn new(icon: YuragiIcon, label: &'a str) -> Self {
-        Self { icon, label, tip: None, enabled: true, selected: None, size: YuragiSizes::CONTROL }
+        Self {
+            icon,
+            label,
+            tip: None,
+            enabled: true,
+            selected: None,
+            size: YuragiSizes::CONTROL,
+            outlined: false,
+        }
     }
 
     /// The help when it says more than the label, as the keys.
@@ -30,6 +39,12 @@ impl<'a> YuragiIconButton<'a> {
 
     pub const fn enabled(mut self, enabled: bool) -> Self {
         self.enabled = enabled;
+        self
+    }
+
+    /// With a fill and an outline, to go over a drawing.
+    pub const fn outlined(mut self) -> Self {
+        self.outlined = true;
         self
     }
 
@@ -56,7 +71,11 @@ impl<'a> YuragiIconButton<'a> {
 
         let colors = YuragiColors::of(ui.ctx());
         let is_on = self.selected == Some(true);
-        let variant = if is_on { YuragiButtonVariant::Primary } else { YuragiButtonVariant::Text };
+        let variant = match (is_on, self.outlined) {
+            (true, _) => YuragiButtonVariant::Primary,
+            (false, true) => YuragiButtonVariant::Secondary,
+            (false, false) => YuragiButtonVariant::Text,
+        };
         let look = YuragiButtonLook::new(variant, &colors, &response, enabled);
         ui.painter().rect(rect, YuragiRadius::CONTROL, look.fill, look.border, StrokeKind::Inside);
         let place = Rect::from_center_size(

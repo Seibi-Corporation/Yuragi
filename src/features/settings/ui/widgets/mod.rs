@@ -1,3 +1,5 @@
 mod settings_controls;
+mod settings_menu;
 
-pub use settings_controls::SettingsControls;
+use settings_controls::SettingsControls;
+pub use settings_menu::SettingsMenu;

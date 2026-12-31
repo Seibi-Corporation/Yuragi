@@ -9,7 +9,7 @@ use crate::features::editor::{
     DocumentAction, DocumentState, EditorAction, EditorScreen, EditorState, LibraryState,
 };
 use crate::features::gallery::{GalleryAction, GalleryScreen};
-use crate::features::settings::{Motion, SettingsControls, SettingsState};
+use crate::features::settings::{Motion, SettingsMenu, SettingsState};
 use crate::features::welcome::{WelcomeAction, WelcomeScreen};
 
 /// The whole app: which screen shows, with the theme and language chosen.
@@ -87,7 +87,8 @@ impl YuragiApp {
         self.apply_theme(ui.ctx());
         let texts = self.settings.language().texts();
         self.answer_window(ui.ctx());
-        let settings = |ui: &mut Ui| SettingsControls::show(ui, &mut self.settings);
+        let over_drawing = self.screen == AppScreen::Welcome;
+        let settings = |ui: &mut Ui| SettingsMenu::show(ui, &mut self.settings, over_drawing);
         match self.screen {
             AppScreen::Welcome => {
                 let has_gallery = self.environment.has_gallery();
@@ -101,7 +102,7 @@ impl YuragiApp {
                     None => {}
                 }
             }
-            AppScreen::Editor => match self.editor.show(ui, texts) {
+            AppScreen::Editor => match self.editor.show(ui, texts, settings) {
                 Some(EditorAction::Leave) => self.screen = AppScreen::Welcome,
                 None => {}
             },

@@ -142,6 +142,13 @@ impl Scene {
         harness
     }
 
+    /// The menu of theme, language and motion.
+    pub fn open_settings(self) -> AppHarness {
+        let mut harness = self.open();
+        open_menu(&mut harness, self.language.texts().settings_open);
+        harness
+    }
+
     /// The question before losing changes.
     pub fn open_question(self) -> AppHarness {
         let mut harness = self.open_sample();
@@ -162,4 +169,12 @@ impl Scene {
         harness.run();
         harness
     }
+}
+
+/// Opens a menu with the keyboard, which works in any window.
+pub fn open_menu(harness: &mut AppHarness, button: &str) {
+    harness.get_by_label(button).focus();
+    harness.run();
+    harness.key_press(Key::Enter);
+    harness.run();
 }

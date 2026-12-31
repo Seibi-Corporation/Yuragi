@@ -193,6 +193,17 @@ impl YuragiIcons {
         &[],
     );
 
+    pub const SETTINGS: YuragiIcon = icon(
+        "settings",
+        &[
+            &[(4.0, 8.0), (12.0, 8.0)],
+            &[(18.0, 8.0), (20.0, 8.0)],
+            &[(4.0, 16.0), (6.0, 16.0)],
+            &[(12.0, 16.0), (20.0, 16.0)],
+        ],
+        &[(15.0, 8.0, 3.0), (9.0, 16.0, 3.0)],
+    );
+
     pub const ALL: &'static [YuragiIcon] = &[
         Self::ARROW,
         Self::BACK,
@@ -219,6 +230,7 @@ impl YuragiIcons {
         Self::OPEN,
         Self::BACKGROUND,
         Self::FULL_SCREEN,
+        Self::SETTINGS,
     ];
 }
 

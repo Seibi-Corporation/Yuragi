@@ -7,6 +7,7 @@ mod feedback;
 mod fields;
 mod interaction;
 mod layout;
+mod menus;
 mod selection;
 mod text;
 
@@ -17,5 +18,6 @@ pub use feedback::{YuragiNotice, YuragiToast, YuragiToastEnd, YuragiTone};
 pub use fields::{YuragiNumberField, YuragiTextField};
 pub use interaction::YuragiFocusRing;
 pub use layout::{YuragiPage, YuragiSection};
+pub use menus::YuragiMenu;
 pub use selection::{YuragiChoice, YuragiChoiceGroup, YuragiSwatchChoice, YuragiSwatchPicker};
 pub use text::YuragiText;

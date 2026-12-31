@@ -43,5 +43,9 @@
   "settingsMotionReduced": "Reduced",
   "@settingsMotionReduced": {
     "description": "Nothing moves by itself"
+  },
+  "settingsOpen": "Settings",
+  "@settingsOpen": {
+    "description": "Button that opens the menu of theme, language and motion"
   }
 }

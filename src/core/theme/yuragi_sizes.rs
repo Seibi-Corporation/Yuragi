@@ -21,10 +21,13 @@ impl YuragiSizes {
     /// The least width that the drops need beside the words.
     pub const DROPS_MIN: f32 = 320.0;
     /// Where they go when there is less: beside the logo.
-    pub const DROPS_SMALL: [f32; 2] = [200.0, 160.0];
+    pub const DROPS_SMALL: [f32; 2] = [180.0, 104.0];
     /// The widest a floating message gets, and how far it is swiped to leave.
     pub const TOAST: f32 = 560.0;
     pub const SWIPE: f32 = 96.0;
+    /// A menu that opens from a button. A taller one scrolls.
+    pub const MENU: f32 = 280.0;
+    pub const MENU_TALL: f32 = 360.0;
     pub const DIALOG: f32 = 400.0;
     /// Width of the horizontal logo on the start screen.
     pub const LOGO: f32 = 260.0;

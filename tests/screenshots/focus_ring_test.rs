@@ -25,44 +25,50 @@ fn walk(open: fn(Scene) -> AppHarness, controls: usize) {
 
 #[test]
 fn every_control_of_the_welcome_screen_shows_its_ring() {
-    walk(Scene::open, 11);
+    walk(Scene::open, 4);
 }
 
 #[test]
 fn every_control_of_the_gallery_shows_its_ring() {
-    walk(Scene::open_gallery, 14);
+    walk(Scene::open_gallery, 7);
 }
 
 #[test]
 fn every_control_of_the_empty_editor_shows_its_ring() {
-    // Home, 3 of files, background, full screen, 3 of zoom and 8 shapes.
-    walk(Scene::open_editor, 17);
+    // Home, 3 of files, background, full screen, settings, 3 of zoom and 8 shapes.
+    walk(Scene::open_editor, 18);
 }
 
 #[test]
 fn every_shape_and_connector_shows_its_ring() {
     // The same, with undo, see everything, 4 shapes and 3 connectors.
-    walk(Scene::open_sample, 26);
+    walk(Scene::open_sample, 27);
 }
 
 #[test]
 fn every_control_of_the_inspector_shows_its_ring() {
     // The same, with 4 more commands, 4 fields, 7 colors, and the name and
     // button of a widget.
-    walk(Scene::open_selected, 43);
+    walk(Scene::open_selected, 44);
 }
 
 #[test]
 fn every_control_of_the_background_shows_its_ring() {
     // The ones of the drawn diagram, 8 colors and 3 patterns.
-    walk(Scene::open_background, 37);
+    walk(Scene::open_background, 38);
 }
 
 #[test]
 fn every_control_of_the_widgets_shows_its_ring() {
     // The ones of the drawn diagram, 5 more commands, 2 of the widget in the
     // panel, 7 colors, group, and the name and button of a widget.
-    walk(Scene::open_widgets, 43);
+    walk(Scene::open_widgets, 44);
+}
+
+#[test]
+fn every_option_of_the_settings_shows_its_ring() {
+    // 4 themes, 2 languages, 2 motions, and the 4 of the start screen.
+    walk(Scene::open_settings, 12);
 }
 
 #[test]
@@ -73,8 +79,8 @@ fn the_keyboard_does_not_leave_the_question() {
 #[test]
 fn a_click_shows_no_ring() {
     let mut harness = Scene::default().open();
-    let rect = harness.get_by_label("Dark").rect();
-    harness.get_by_label("Dark").click();
+    let rect = harness.get_by_label("Settings").rect();
+    harness.get_by_label("Settings").click();
     harness.run();
     assert_eq!(focused(&harness), None);
     assert_eq!(ring_pixels(&mut harness, rect), 0);
