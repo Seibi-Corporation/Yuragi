@@ -242,26 +242,26 @@ fn a_circuit_that_is_selected_shows_its_ring() {
 fn every_piece_of_the_timeline_shows_its_ring() {
     // The timeline has 10 of its own, 3 bars and 7 movements. The fields of the
     // one that is selected are 9, and the ones of this moment 6.
-    walk(Scene::open_film, 99);
+    walk(Scene::open_film, 100);
 }
 
 #[test]
 fn every_point_of_a_curve_shows_its_ring() {
     // The timeline has 10 of its own, a bar, what unfolds it and 15 points.
-    walk(Scene::open_film_curves, 97);
+    walk(Scene::open_film_curves, 98);
 }
 
 #[test]
 fn an_empty_timeline_shows_its_ring() {
     // The timeline has 7 of its own: 3 of the time, 2 of the sound and 2 to add.
-    walk(Scene::open_empty_film, 66);
+    walk(Scene::open_empty_film, 67);
 }
 
 #[test]
 fn every_sound_of_the_timeline_shows_its_ring() {
     // The timeline has 10 of its own, 3 bars, 7 movements and 3 sounds. The
     // fields of the one that is selected are 10.
-    walk(Scene::open_sounds, 69);
+    walk(Scene::open_sounds, 70);
 }
 
 #[test]
