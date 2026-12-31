@@ -11,21 +11,33 @@ pub fn show(ui: &Ui, state: &mut EditorState, panning: bool) {
     let color = YuragiColors::of(ui.ctx()).selection;
     let stroke = Stroke::new(YuragiBorders::THICK, color);
     // Not around what moves: the outline would stay behind.
-    let still = state.selected_shapes().filter(|shape| state.stage.moment(shape.id).is_none());
+    let is_playing = state.reel.is_playing;
+    let is_still = |shape: &Shape| {
+        // What the timeline only makes less visible rests in its place.
+        let is_faint = state.stage.presence(shape.id) < 1.0 && !state.stage.is_filmed(shape.id);
+        !is_playing && (is_faint || state.stage.moment(shape.id).is_none())
+    };
+    let still = state.selected_shapes().filter(|shape| is_still(shape));
     for shape in still {
         let frame =
             state.camera.rect_to_screen(state.stage.frame(shape)).expand(YuragiBorders::THICK);
         ui.painter().rect_stroke(frame, 0.0, stroke, StrokeKind::Middle);
     }
-    if panning || state.draft().is_some() || state.stage.is_acting() {
+    if is_playing || panning || state.draft().is_some() || state.stage.is_acting() {
         return;
     }
-    if let Some(shape) = state.single_shape().cloned() {
+    if let Some(shape) = state.single_shape().filter(|shape| is_in_place(state, shape)).cloned() {
         grips(ui, state, &shape);
     }
-    if let Some(shape) = with_dots(ui, state) {
+    let dotted = with_dots(ui, state);
+    if let Some(shape) = dotted.filter(|shape| is_in_place(state, shape)) {
         dots(ui, state, &shape);
     }
+}
+
+/// The timeline does not have it somewhere else now.
+fn is_in_place(state: &EditorState, shape: &Shape) -> bool {
+    !state.stage.is_filmed(shape.id)
 }
 
 fn grips(ui: &Ui, state: &mut EditorState, shape: &Shape) {

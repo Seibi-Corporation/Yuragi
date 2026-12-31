@@ -42,10 +42,18 @@ fn bar(ui: &mut Ui, texts: &YuragiTexts, state: &mut EditorState, note: Option<&
             zoom(ui, texts, state);
             command_button(ui, texts, state, EditorCommand::ZoomOut);
             let label = texts.motion_title;
-            let tip = tip(ui, texts, label, YuragiAction::Animations);
+            let keys = tip(ui, texts, label, YuragiAction::Animations);
             let button = YuragiIconButton::new(YuragiIcons::ANIMATION, label);
-            if button.tip(&tip).show(ui).clicked() {
+            if button.tip(&keys).show(ui).clicked() {
                 state.edit_animation(None, texts);
+            }
+            // Apart, or its fill would touch the ring of the one beside it.
+            ui.add_space(YuragiSpacing::GAP_4);
+            let label = texts.motion_film;
+            let keys = tip(ui, texts, label, YuragiAction::Film);
+            let film = YuragiIconButton::new(YuragiIcons::FILM, label).tip(&keys);
+            if film.selected(state.reel.is_open).show(ui).clicked() {
+                state.toggle_film();
             }
             ui.with_layout(Layout::left_to_right(Align::Center), |ui| {
                 ui.spacing_mut().item_spacing.x = YuragiSpacing::GAP_12;

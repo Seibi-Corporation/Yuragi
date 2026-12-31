@@ -17,7 +17,10 @@
 | 11c | Computing: a processor with its program, screens and keys | Done |
 | 11d | Computing: truth table, diagram of times, step by step | Done |
 | 11e | Computing: a circuit as a part, electric parts, lines that keep apart | Done |
-| 12 | Studio: a timeline with sound, live or as a video | Next |
+| 12a | Studio: a timeline with tracks and movements | Done |
+| 12b | Studio: curves for each property, and looking closer | Next |
+| 12c | Studio: sound and voice, with their wave | |
+| 12d | Studio: how it is arranged, live or as a video | |
 | 13 | UML, and diagrams from code | |
 | 14 | Pages, layers, exports and recording | |
 
@@ -34,6 +37,9 @@
   to do and what it has.
 - Screens of digits, lights and letters, a color, small switches, a keypad and a
   keyboard. They work with the pointer and with the keyboard.
+- A timeline: a bar says when each object is seen, and its movements go on it.
+  They are dragged, stretched, repeated and turned around to go out, with the
+  pointer, the keys or by their numbers. The lines follow what moves.
 - The time of a circuit can rest, go beat by beat, or go slower and faster. No
   beat is lost, also with a clock of a thousand times a second.
 - A diagram of times draws how each line went, and a truth table has everything
@@ -124,6 +130,7 @@ These are the first ones. F1 opens the list to change them.
 | Ctrl + Shift + L | The library |
 | F4 | The points of a figure, or the pen. On a point: arrows move it, Enter bends it, Insert adds one, Delete removes it |
 | Ctrl + M | Your animations |
+| Ctrl + T | The timeline. On a piece: arrows move it, with Alt its end, with Ctrl its start, Ctrl + D repeats it, Delete removes it |
 | F1 | The shortcuts |
 | F5 | Test the diagram, and stop |
 | F11 | Full screen |

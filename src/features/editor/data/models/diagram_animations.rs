@@ -1,13 +1,27 @@
 use std::collections::{BTreeMap, HashSet};
 use std::sync::Arc;
 
-use super::{Diagram, OwnAnimation, OwnId};
+use super::{Diagram, Film, OwnAnimation, OwnId};
 
 /// The animations of a person that a diagram carries with it.
 impl Diagram {
     #[must_use]
     pub fn animations(&self) -> &BTreeMap<OwnId, OwnAnimation> {
         &self.animations
+    }
+
+    #[must_use]
+    pub fn film(&self) -> &Film {
+        &self.film
+    }
+
+    /// Says if it is right for this diagram. If it is not, nothing changes.
+    pub fn set_film(&mut self, film: Film) -> bool {
+        let is_right = film.is_right(|id| self.shape(id).is_some(), &self.animations);
+        if is_right {
+            self.film = Arc::new(film);
+        }
+        is_right
     }
 
     /// Keeps an animation of a person. The one with its same name becomes it,
@@ -41,6 +55,7 @@ impl Diagram {
                 used.extend(block.kind.animation().and_then(|animation| animation.own()));
             });
         }
+        used.extend(self.film.own());
         if used.len() < self.animations.len() {
             Arc::make_mut(&mut self.animations).retain(|id, _| used.contains(id));
         }

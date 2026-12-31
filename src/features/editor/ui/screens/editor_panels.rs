@@ -2,8 +2,8 @@ use egui::{CentralPanel, Context, Frame, Panel, Stroke, Ui};
 
 use super::super::state::{EditorState, Habits, LibraryState};
 use super::super::widgets::{
-    AnimationEditor, BackgroundPanel, BlocksPanel, Canvas, CurveEditor, DropHint, Inspector,
-    PartsPanel, PlayBar, PlayCanvas, ShapesPanel, Shortcuts, TimesPanel, TruthWindow,
+    AnimationEditor, BackgroundPanel, BlocksPanel, Canvas, CurveEditor, DropHint, FilmPanel,
+    Inspector, PartsPanel, PlayBar, PlayCanvas, ShapesPanel, Shortcuts, TimesPanel, TruthWindow,
 };
 use crate::core::l10n::YuragiTexts;
 use crate::core::shortcuts::{YuragiAction, YuragiKeys};
@@ -74,6 +74,15 @@ impl EditorPanels {
         library: &mut LibraryState,
         side: Side,
     ) -> bool {
+        if state.reel.is_open {
+            let window = ui.ctx().content_rect().height();
+            Panel::bottom("editor_film")
+                .exact_size(FilmPanel::height(state, window))
+                .resizable(false)
+                .show_separator_line(false)
+                .frame(self.frame)
+                .show(ui, |ui| FilmPanel::show(ui, texts, state, library));
+        }
         let wants_library = Panel::left("editor_shapes")
             .exact_size(YuragiSizes::SHAPES_PANEL)
             .resizable(false)
@@ -134,6 +143,9 @@ impl EditorPanels {
     pub fn keys(ui: &Ui, texts: &YuragiTexts, state: &mut EditorState) {
         if YuragiKeys::pressed(ui, YuragiAction::Animations) {
             state.edit_animation(None, texts);
+        }
+        if YuragiKeys::pressed(ui, YuragiAction::Film) {
+            state.toggle_film();
         }
         if YuragiKeys::pressed(ui, YuragiAction::Blocks) {
             state.toggle_blocks();

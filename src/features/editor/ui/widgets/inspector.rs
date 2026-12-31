@@ -6,6 +6,7 @@ use super::animation_fields::AnimationFields;
 use super::chip_fields::ChipFields;
 use super::editor_names::{figure_name, kind_name, swatch_name};
 use super::figure_fields::FigureFields;
+use super::film_fields::FilmFields;
 use super::pin_fields::PinFields;
 use super::widget_fields::WidgetFields;
 use crate::core::l10n::YuragiTexts;
@@ -39,6 +40,7 @@ impl Inspector {
             };
             YuragiText::new(&title, YuragiTypography::TITLE_3).show(ui);
             ui.add_space(YuragiSpacing::GAP_8);
+            FilmFields::show(ui, texts, state, library);
             if let Some(shape) = &single {
                 frame(ui, texts, state, shape);
                 level(ui, texts, state, shape);

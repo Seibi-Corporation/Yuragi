@@ -65,6 +65,19 @@ impl YuragiSizes {
     pub const TABLE_CELL: f32 = 72.0;
     pub const TABLE_ROW: f32 = 32.0;
     pub const TABLE_MOST: f32 = 800.0;
+    /// The timeline: its rows, the names, the numbers above and how much of the
+    /// window it can take.
+    pub const FILM_ROW: f32 = 44.0;
+    pub const FILM_NAMES: f32 = 112.0;
+    pub const FILM_RULER: f32 = 24.0;
+    pub const FILM_MOST: f32 = 0.42;
+    /// A movement inside its bar, and the edge that is dragged.
+    pub const FILM_CLIP: f32 = 24.0;
+    pub const FILM_EDGE: f32 = 8.0;
+    /// How much of a small one its edge is.
+    pub const FILM_EDGE_MOST: f32 = 0.25;
+    /// The least room between two numbers.
+    pub const FILM_TICK: f32 = 56.0;
     /// The rows of a diagram of times, their names, and how much of the window
     /// they can take.
     pub const TIMES_ROW: f32 = 32.0;

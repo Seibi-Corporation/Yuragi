@@ -4,7 +4,7 @@ use super::super::super::data::models::{Diagram, ObjectId, Shape};
 use super::super::super::data::services::{Guide, Player, TruthTable};
 use super::{
     AnimationEditing, Arrivals, BlocksTable, Camera, Change, CurveEditing, Gesture, Held, History,
-    PanelGroup, Parade, Pen, PointsEditing, Selection, Stage, TextDraft,
+    PanelGroup, Parade, Pen, PointsEditing, Reel, Selection, Stage, TextDraft,
 };
 
 /// One diagram while a person works on it. `commands` has what they can do to
@@ -28,6 +28,8 @@ pub struct EditorState {
     pub shows_times: bool,
     /// The truth table that is open.
     pub table: Option<TruthTable>,
+    /// The timeline.
+    pub reel: Reel,
     /// What moves by itself now.
     pub stage: Stage,
     pub(super) held: Option<Held>,
@@ -101,6 +103,7 @@ impl EditorState {
     pub fn go_on(&mut self, ctx: &Context) {
         self.stage.go_on(ctx);
         self.camera.go_on(ctx);
+        self.go_on_film(ctx);
     }
 
     /// The selected shapes, in the order they were chosen.

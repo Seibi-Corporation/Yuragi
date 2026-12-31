@@ -1039,6 +1039,48 @@ pub struct YuragiTexts {
     pub motion_soft_body: &'static str,
     /// How a shape is carried
     pub motion_stiff: &'static str,
+    /// The panel where the time of the diagram is arranged
+    pub motion_film: &'static str,
+    /// Plays the timeline
+    pub motion_film_play: &'static str,
+    /// Stops the timeline
+    pub motion_film_pause: &'static str,
+    /// Takes the timeline to its first moment
+    pub motion_film_start: &'static str,
+    /// The timeline starts again when it ends
+    pub motion_film_repeat: &'static str,
+    /// How long the timeline is
+    pub motion_film_long: &'static str,
+    /// Gives a track to the selected objects
+    pub motion_film_add: &'static str,
+    /// List of the animations that can go in a track
+    pub motion_film_add_clip: &'static str,
+    /// The timeline has no tracks yet
+    pub motion_film_empty: &'static str,
+    /// The line that says what moment is seen
+    pub motion_film_moment: &'static str,
+    /// The bar of an object, for who hears the screen
+    motion_film_bar_template: &'static str,
+    /// A movement in a track, for who hears the screen
+    motion_film_clip_template: &'static str,
+    /// The moment and how long all is
+    motion_film_times_template: &'static str,
+    /// Title of the fields of a movement of the timeline
+    pub motion_film_piece: &'static str,
+    /// The second when something starts
+    pub motion_film_from: &'static str,
+    /// The second when something ends
+    pub motion_film_to: &'static str,
+    /// If a movement brings the object in or takes it out
+    pub motion_film_way: &'static str,
+    /// The movement goes forward
+    pub motion_film_in: &'static str,
+    /// The movement goes backwards
+    pub motion_film_out: &'static str,
+    /// Removes a bar or a movement
+    pub motion_film_remove: &'static str,
+    /// A movement that goes backwards, in its piece
+    motion_film_goes_out_template: &'static str,
     /// Name of the theme selector
     pub settings_theme: &'static str,
     /// Follows the light or dark mode of the computer
@@ -1625,6 +1667,27 @@ impl YuragiTexts {
         motion_carry_template: "When a shape is carried with {keys}",
         motion_soft_body: "it bends",
         motion_stiff: "it stays as it is",
+        motion_film: "Timeline",
+        motion_film_play: "Play",
+        motion_film_pause: "Pause",
+        motion_film_start: "To the start",
+        motion_film_repeat: "Repeat",
+        motion_film_long: "Seconds in all",
+        motion_film_add: "Add to the timeline",
+        motion_film_add_clip: "Add movement",
+        motion_film_empty: "Select something in the diagram and add it. Then give it a movement.",
+        motion_film_moment: "Moment of the timeline",
+        motion_film_bar_template: "{name}, seen from {from} to {to}",
+        motion_film_clip_template: "{movement} of {name}, from {from} to {to}",
+        motion_film_times_template: "{now} / {all}",
+        motion_film_piece: "In the timeline",
+        motion_film_from: "Starts at",
+        motion_film_to: "Ends at",
+        motion_film_way: "Direction",
+        motion_film_in: "comes in",
+        motion_film_out: "goes out",
+        motion_film_remove: "Take it out of the timeline",
+        motion_film_goes_out_template: "out: {movement}",
         settings_theme: "Theme",
         settings_theme_system: "System",
         settings_theme_light: "Light",
@@ -2178,6 +2241,27 @@ impl YuragiTexts {
         motion_carry_template: "Al llevar una figura con {keys}",
         motion_soft_body: "se deforma",
         motion_stiff: "se queda igual",
+        motion_film: "Línea de tiempo",
+        motion_film_play: "Reproducir",
+        motion_film_pause: "Pausar",
+        motion_film_start: "Al principio",
+        motion_film_repeat: "Repetir",
+        motion_film_long: "Segundos en total",
+        motion_film_add: "Agregar a la línea",
+        motion_film_add_clip: "Agregar movimiento",
+        motion_film_empty: "Selecciona algo del diagrama y agrégalo. Luego dale un movimiento.",
+        motion_film_moment: "Momento de la línea",
+        motion_film_bar_template: "{name}, se ve de {from} a {to}",
+        motion_film_clip_template: "{movement} de {name}, de {from} a {to}",
+        motion_film_times_template: "{now} / {all}",
+        motion_film_piece: "En la línea de tiempo",
+        motion_film_from: "Empieza en",
+        motion_film_to: "Termina en",
+        motion_film_way: "Sentido",
+        motion_film_in: "entra",
+        motion_film_out: "sale",
+        motion_film_remove: "Quitar de la línea",
+        motion_film_goes_out_template: "sale: {movement}",
         settings_theme: "Tema",
         settings_theme_system: "Sistema",
         settings_theme_light: "Claro",
@@ -2564,6 +2648,30 @@ impl YuragiTexts {
     #[must_use]
     pub fn motion_carry(&self, keys: &str) -> String {
         self.motion_carry_template.replace("{keys}", keys)
+    }
+
+    /// The bar of an object, for who hears the screen
+    #[must_use]
+    pub fn motion_film_bar(&self, name: &str, from: &str, to: &str) -> String {
+        self.motion_film_bar_template.replace("{name}", name).replace("{from}", from).replace("{to}", to)
+    }
+
+    /// A movement in a track, for who hears the screen
+    #[must_use]
+    pub fn motion_film_clip(&self, movement: &str, name: &str, from: &str, to: &str) -> String {
+        self.motion_film_clip_template.replace("{movement}", movement).replace("{name}", name).replace("{from}", from).replace("{to}", to)
+    }
+
+    /// The moment and how long all is
+    #[must_use]
+    pub fn motion_film_times(&self, now: &str, all: &str) -> String {
+        self.motion_film_times_template.replace("{now}", now).replace("{all}", all)
+    }
+
+    /// A movement that goes backwards, in its piece
+    #[must_use]
+    pub fn motion_film_goes_out(&self, movement: &str) -> String {
+        self.motion_film_goes_out_template.replace("{movement}", movement)
     }
 
     /// Name of the button of a shortcut

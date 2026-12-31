@@ -4,8 +4,8 @@ use std::sync::Arc;
 use egui::{Rect, Vec2};
 
 use super::{
-    Animation, Background, Chip, Connector, End, ObjectId, OwnAnimation, OwnId, Pin, Script, Shape,
-    ShapeKind, Shapes,
+    Animation, Background, Chip, Connector, End, Film, ObjectId, OwnAnimation, OwnId, Pin, Script,
+    Shape, ShapeKind, Shapes,
 };
 use crate::core::theme::YuragiSwatch;
 
@@ -17,6 +17,8 @@ pub struct Diagram {
     pub(super) scripts: Arc<Vec<Script>>,
     /// The animations of the person that something here uses.
     pub(super) animations: Arc<BTreeMap<OwnId, OwnAnimation>>,
+    /// How it goes along the time.
+    pub(super) film: Arc<Film>,
     last_id: u32,
     pub background: Background,
 }
@@ -97,6 +99,7 @@ impl Diagram {
             connectors: Arc::new(connectors),
             scripts: Arc::new(scripts),
             animations: Arc::new(animations),
+            film: Arc::default(),
             last_id,
             background,
         })?;
@@ -187,34 +190,8 @@ impl Diagram {
             .retain(|one| ![one.id, one.from, one.to].iter().any(|id| ids.contains(id)));
         Arc::make_mut(&mut self.scripts)
             .retain_mut(|script| script.without(|id| ids.contains(&id)));
-    }
-
-    /// The shapes that move with this one, and itself.
-    #[must_use]
-    pub fn group_of(&self, id: ObjectId) -> Vec<ObjectId> {
-        let group = self.shape(id).and_then(|shape| shape.group);
-        if group.is_none() {
-            return vec![id];
-        }
-        let same = self.shapes.iter().filter(|shape| shape.group == group);
-        same.map(|shape| shape.id).collect()
-    }
-
-    /// Makes them move as one, out of any group they were in.
-    pub fn group(&mut self, ids: &[ObjectId]) {
-        let last = self.shapes.iter().filter_map(|shape| shape.group).max();
-        self.set_group(ids, Some(last.unwrap_or_default() + 1));
-    }
-
-    pub fn ungroup(&mut self, ids: &[ObjectId]) {
-        self.set_group(ids, None);
-    }
-
-    fn set_group(&mut self, ids: &[ObjectId], group: Option<u32>) {
-        for id in ids {
-            if let Some(shape) = self.shapes.get_mut(*id) {
-                shape.group = group;
-            }
+        if !self.film.is_empty() {
+            Arc::make_mut(&mut self.film).forget(&ids);
         }
     }
 
@@ -259,6 +236,9 @@ impl Diagram {
             let find = |id| new_ids.get(&id).copied();
             let moved = script.moved(find, new_own, || self.next_id());
             Arc::make_mut(&mut self.scripts).extend(moved);
+        }
+        if !other.film.is_empty() {
+            Arc::make_mut(&mut self.film).insert(&other.film, &new_ids, new_own);
         }
         other.shapes.iter().filter_map(|shape| new_ids.get(&shape.id).copied()).collect()
     }

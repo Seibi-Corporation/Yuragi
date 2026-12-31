@@ -17,6 +17,7 @@ mod electric_test;
 mod file_diagram_repository_test;
 mod file_widget_repository_test;
 mod files_test;
+mod film_test;
 mod fluid_test;
 mod formula_test;
 mod gestures_test;

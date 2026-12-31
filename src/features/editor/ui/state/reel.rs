@@ -1,0 +1,212 @@
+//! The timeline while a person works on it: what moment is seen, and what is
+//! being taken from one place to another.
+
+use std::collections::BTreeMap;
+
+use egui::Context;
+
+use super::super::super::data::models::{
+    Animation, Clip, Film, FilmGrip, FilmPiece, ObjectId, OwnAnimation, OwnId, Pose, Recipe,
+};
+use super::{Change, EditorState};
+use crate::core::theme::YuragiMotion;
+
+/// The timeline of the diagram, open or not.
+#[derive(Debug, Default)]
+pub struct Reel {
+    pub is_open: bool,
+    /// The moment that is seen, in seconds.
+    pub time: f32,
+    pub is_playing: bool,
+    pub repeats: bool,
+    pub selected: Option<FilmPiece>,
+    /// The piece that is taken, by where, and how all was before.
+    carried: Option<(FilmPiece, FilmGrip, Film)>,
+}
+
+impl EditorState {
+    pub fn toggle_film(&mut self) {
+        self.reel.is_open = !self.reel.is_open;
+        self.reel.is_playing = false;
+        self.reel.selected = None;
+    }
+
+    /// Plays from here, or from the start when it was at the end.
+    pub fn play_film(&mut self, is_playing: bool) {
+        let is_at_end = self.reel.time >= self.diagram.film().seconds - Film::FRAME;
+        if is_playing && is_at_end {
+            self.reel.time = 0.0;
+        }
+        self.reel.is_playing = is_playing;
+    }
+
+    /// Goes to a moment, and stops there.
+    pub fn go_to(&mut self, time: f32) {
+        self.reel.is_playing = false;
+        self.reel.time = Film::on_frame(time).clamp(0.0, self.diagram.film().seconds);
+    }
+
+    /// Lets the time of the timeline go on, and puts each object as it is then.
+    pub(super) fn go_on_film(&mut self, ctx: &Context) {
+        if !self.reel.is_open || self.player.is_some() {
+            self.stage.film = None;
+            return;
+        }
+        let film = self.diagram.film();
+        if self.reel.is_playing {
+            // A long pause of the window is not a jump of the film.
+            let passed = ctx.input(|input| input.stable_dt).min(YuragiMotion::FILM_CLIP);
+            self.reel.time += passed;
+            if self.reel.time >= film.seconds {
+                self.reel.is_playing = self.reel.repeats;
+                let again = self.reel.time % film.seconds;
+                self.reel.time = if self.reel.repeats { again } else { film.seconds };
+            }
+            ctx.request_repaint();
+        }
+        self.reel.time = self.reel.time.min(film.seconds);
+        self.stage.film = Some(self.poses_at(self.reel.time, !self.reel.is_playing));
+    }
+
+    /// How each object of the timeline is at a moment. While a person works on
+    /// it, what is not there yet is seen a little, to be able to take it.
+    #[must_use]
+    pub fn poses_at(&self, time: f32, has_ghosts: bool) -> BTreeMap<ObjectId, Pose> {
+        let film = self.diagram.film();
+        let least = if has_ghosts { YuragiMotion::FILM_GHOST } else { 0.0 };
+        let objects = film.tracks.iter().map(|track| track.object);
+        let poses = objects.filter_map(|object| {
+            let pose = film.pose(object, time, self.diagram.animations())?;
+            Some((object, Pose { opacity: pose.opacity.max(least), ..pose }))
+        });
+        poses.collect()
+    }
+
+    fn edit_film<R>(&mut self, change: Option<Change>, edit: impl FnOnce(&mut Film) -> R) -> R {
+        self.change(change, |diagram| {
+            let mut film = diagram.film().clone();
+            let result = edit(&mut film);
+            diagram.set_film(film);
+            result
+        })
+    }
+
+    /// Gives a track to what is selected. It is seen from this moment on.
+    pub fn add_to_film(&mut self) {
+        let ids: Vec<_> = self.selected_shapes().map(|shape| shape.id).collect();
+        let time = self.reel.time;
+        self.edit_film(None, |film| {
+            for id in &ids {
+                film.add_track(*id, time);
+            }
+        });
+        self.reel.selected = ids.first().map(|id| FilmPiece::Bar(*id));
+    }
+
+    /// Adds a movement at this moment to what is selected.
+    pub fn add_clip(&mut self, recipe: Recipe) {
+        let ids: Vec<_> = self.selected_shapes().map(|shape| shape.id).collect();
+        let animation = Animation::new(recipe, YuragiMotion::FILM_CLIP);
+        let time = self.reel.time;
+        let new = self.edit_film(None, |film| {
+            let new = ids.iter().map(|id| Some((*id, film.add_clip(*id, animation, time)?)));
+            new.collect::<Vec<_>>()
+        });
+        let first = new.into_iter().flatten().next();
+        self.reel.selected = first.map(|(object, id)| FilmPiece::Clip(object, id));
+    }
+
+    /// The same with one that the person keeps, which goes to the diagram.
+    pub fn add_own_clip(&mut self, own: &OwnAnimation) {
+        let id = self.keep_own(own);
+        self.add_clip(Recipe::Own(id));
+    }
+
+    pub fn keep_own(&mut self, own: &OwnAnimation) -> OwnId {
+        self.change(None, |diagram| diagram.keep_animation(own))
+    }
+
+    pub fn select_piece(&mut self, piece: Option<FilmPiece>) {
+        if let Some(piece) = piece {
+            self.select([piece.object()]);
+        }
+        self.reel.selected = piece;
+    }
+
+    /// The selected movement.
+    #[must_use]
+    pub fn selected_clip(&self) -> Option<(ObjectId, &Clip)> {
+        let Some(FilmPiece::Clip(object, id)) = self.reel.selected else { return None };
+        Some((object, self.diagram.film().track(object)?.clip(id)?))
+    }
+
+    /// Changes the selected movement.
+    pub fn change_clip(&mut self, edit: impl FnOnce(&mut Clip)) {
+        let Some(FilmPiece::Clip(object, id)) = self.reel.selected else { return };
+        self.edit_film(Some(Change::Film), |film| {
+            let clip = film
+                .track_mut(object)
+                .and_then(|track| track.clips.iter_mut().find(|clip| clip.id == id));
+            if let Some(clip) = clip {
+                edit(clip);
+            }
+        });
+    }
+
+    pub fn set_film_seconds(&mut self, seconds: f32) {
+        self.edit_film(Some(Change::Film), |film| {
+            // What reached the end still does.
+            let was = film.seconds;
+            film.seconds = seconds.clamp(Film::FRAME, Film::LONGEST);
+            for track in &mut film.tracks {
+                if track.end >= was && track.start < film.seconds {
+                    track.end = film.seconds;
+                }
+            }
+        });
+    }
+
+    /// Starts taking a piece.
+    pub fn take_piece(&mut self, piece: FilmPiece, grip: FilmGrip) {
+        self.close_step();
+        self.reel.is_playing = false;
+        self.reel.carried = Some((piece, grip, self.diagram.film().clone()));
+    }
+
+    /// Takes it this many seconds away from where it was. `near` is how far it
+    /// can jump to be right beside something else.
+    pub fn carry_piece(&mut self, by: f32, near: f32) {
+        let Some((piece, grip, before)) = self.reel.carried.clone() else { return };
+        let by = before.beside(piece, grip, by, near, self.reel.time);
+        self.edit_film(Some(Change::Film), |film| {
+            *film = before;
+            film.carry(piece, grip, by);
+        });
+    }
+
+    pub fn leave_piece(&mut self) {
+        self.reel.carried = None;
+        self.close_step();
+    }
+
+    #[must_use]
+    pub fn carried_piece(&self) -> Option<(FilmPiece, FilmGrip)> {
+        self.reel.carried.as_ref().map(|(piece, grip, _)| (*piece, *grip))
+    }
+
+    /// Takes a piece some seconds away with the keys.
+    pub fn nudge_piece(&mut self, piece: FilmPiece, grip: FilmGrip, by: f32) {
+        self.edit_film(Some(Change::Film), |film| film.carry(piece, grip, by));
+    }
+
+    pub fn remove_piece(&mut self, piece: FilmPiece) {
+        self.edit_film(None, |film| film.remove(piece));
+        self.reel.selected = None;
+    }
+
+    /// The same movement again, right after.
+    pub fn repeat_piece(&mut self, piece: FilmPiece) {
+        let new = self.edit_film(None, |film| film.repeat(piece));
+        self.reel.selected = new.or(self.reel.selected);
+    }
+}

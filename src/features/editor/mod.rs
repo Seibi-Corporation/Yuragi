@@ -4,11 +4,12 @@ mod data;
 mod ui;
 
 pub use data::models::{
-    Animation, Background, Block, BlockKind, Check, Chip, ChipKind, Condition, Connector, Contour,
-    DevicePlaces, Diagram, Drawing, Effect, End, Event, Expression, Flow, Formula, FormulaTarget,
-    GestureKind, GestureMove, Gestures, Knot, Library, Looks, ObjectId, OwnAnimation, OwnId, Paint,
-    Pattern, Picture, Pin, PinId, Pose, Reading, Recipe, Rule, SavedCurve, Script, Shape,
-    ShapeKind, ShiftWay, Side, Signal, Slot, StateTag, Step, WaveForm, Widget, WorkDraft,
+    Animation, Background, Block, BlockKind, Check, Chip, ChipKind, Clip, Condition, Connector,
+    Contour, DevicePlaces, Diagram, Drawing, Effect, End, Event, Expression, Film, FilmGrip,
+    FilmPiece, Flow, Formula, FormulaTarget, GestureKind, GestureMove, Gestures, Knot, Library,
+    Looks, ObjectId, OwnAnimation, OwnId, Paint, Pattern, Picture, Pin, PinId, Pose, Reading,
+    Recipe, Rule, SavedCurve, Script, Shape, ShapeKind, ShiftWay, Side, Signal, Slot, StateTag,
+    Step, Track, WaveForm, Widget, WorkDraft,
 };
 pub use data::repositories::{
     DiagramRepository, FileDiagramRepository, FileWidgetRepository, WidgetRepository,
@@ -24,6 +25,6 @@ pub use ui::state::{
     AnimationEditing, BlocksTable, Camera, CurveEditing, CurveTarget, DocumentAction,
     DocumentState, EditorState, Gesture, Grip, Held, KnotId, KnotPart, LibraryAction,
     LibraryNotice, LibraryPage, LibraryState, Moment, NewObject, Notice, Order, PanelGroup, Parade,
-    Piece, Stage, Wanted, Workshop,
+    Piece, Reel, Stage, Wanted, Workshop,
 };
 pub use ui::widgets::{EditorCommand, PhotoCache};

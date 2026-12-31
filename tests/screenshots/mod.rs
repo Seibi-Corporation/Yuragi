@@ -5,5 +5,6 @@ mod focus_ring_test;
 mod library_film_test;
 mod logic_film_test;
 mod movement_film_test;
+mod reel_film_test;
 mod screens_test;
 mod workshop_film_test;

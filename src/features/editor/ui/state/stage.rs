@@ -45,6 +45,8 @@ pub struct Stage {
     is_still: bool,
     now: f64,
     pub(super) carried: Option<Carried>,
+    /// How the timeline says that each object is at the moment that is seen.
+    pub(super) film: Option<BTreeMap<ObjectId, Pose>>,
 }
 
 impl Stage {
@@ -246,8 +248,12 @@ impl Stage {
     #[must_use]
     pub fn moment(&self, id: ObjectId) -> Option<Moment<'_>> {
         let Some((act, started)) = self.acts.get(&id) else {
-            let carried = self.carried.as_ref()?;
-            return carried.ids.contains(&id).then_some(Moment::Soft(carried.body));
+            let carried = self.carried.as_ref().filter(|carried| carried.ids.contains(&id));
+            if let Some(carried) = carried {
+                return Some(Moment::Soft(carried.body));
+            }
+            let pose = self.film.as_ref()?.get(&id).copied()?;
+            return (pose != Pose::STILL).then_some(Moment::Pose(pose));
         };
         let time = self.now - started.unwrap_or(self.now) - f64::from(act.delay());
         if time < 0.0 {

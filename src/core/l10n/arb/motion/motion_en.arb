@@ -352,5 +352,127 @@
   "motionStiff": "it stays as it is",
   "@motionStiff": {
     "description": "How a shape is carried"
+  },
+  "motionFilm": "Timeline",
+  "@motionFilm": {
+    "description": "The panel where the time of the diagram is arranged"
+  },
+  "motionFilmPlay": "Play",
+  "@motionFilmPlay": {
+    "description": "Plays the timeline"
+  },
+  "motionFilmPause": "Pause",
+  "@motionFilmPause": {
+    "description": "Stops the timeline"
+  },
+  "motionFilmStart": "To the start",
+  "@motionFilmStart": {
+    "description": "Takes the timeline to its first moment"
+  },
+  "motionFilmRepeat": "Repeat",
+  "@motionFilmRepeat": {
+    "description": "The timeline starts again when it ends"
+  },
+  "motionFilmLong": "Seconds in all",
+  "@motionFilmLong": {
+    "description": "How long the timeline is"
+  },
+  "motionFilmAdd": "Add to the timeline",
+  "@motionFilmAdd": {
+    "description": "Gives a track to the selected objects"
+  },
+  "motionFilmAddClip": "Add movement",
+  "@motionFilmAddClip": {
+    "description": "List of the animations that can go in a track"
+  },
+  "motionFilmEmpty": "Select something in the diagram and add it. Then give it a movement.",
+  "@motionFilmEmpty": {
+    "description": "The timeline has no tracks yet"
+  },
+  "motionFilmMoment": "Moment of the timeline",
+  "@motionFilmMoment": {
+    "description": "The line that says what moment is seen"
+  },
+  "motionFilmBar": "{name}, seen from {from} to {to}",
+  "@motionFilmBar": {
+    "description": "The bar of an object, for who hears the screen",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "motionFilmClip": "{movement} of {name}, from {from} to {to}",
+  "@motionFilmClip": {
+    "description": "A movement in a track, for who hears the screen",
+    "placeholders": {
+      "movement": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      },
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "motionFilmTimes": "{now} / {all}",
+  "@motionFilmTimes": {
+    "description": "The moment and how long all is",
+    "placeholders": {
+      "now": {
+        "type": "String"
+      },
+      "all": {
+        "type": "String"
+      }
+    }
+  },
+  "motionFilmPiece": "In the timeline",
+  "@motionFilmPiece": {
+    "description": "Title of the fields of a movement of the timeline"
+  },
+  "motionFilmFrom": "Starts at",
+  "@motionFilmFrom": {
+    "description": "The second when something starts"
+  },
+  "motionFilmTo": "Ends at",
+  "@motionFilmTo": {
+    "description": "The second when something ends"
+  },
+  "motionFilmWay": "Direction",
+  "@motionFilmWay": {
+    "description": "If a movement brings the object in or takes it out"
+  },
+  "motionFilmIn": "comes in",
+  "@motionFilmIn": {
+    "description": "The movement goes forward"
+  },
+  "motionFilmOut": "goes out",
+  "@motionFilmOut": {
+    "description": "The movement goes backwards"
+  },
+  "motionFilmRemove": "Take it out of the timeline",
+  "@motionFilmRemove": {
+    "description": "Removes a bar or a movement"
+  },
+  "motionFilmGoesOut": "out: {movement}",
+  "@motionFilmGoesOut": {
+    "description": "A movement that goes backwards, in its piece",
+    "placeholders": {
+      "movement": {
+        "type": "String"
+      }
+    }
   }
 }

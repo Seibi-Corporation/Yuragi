@@ -265,3 +265,13 @@ fn editor_own_part() {
 fn editor_circuit_selected() {
     every_scene("editor_circuit_selected", Scene::open_circuit_selected);
 }
+
+#[test]
+fn editor_film() {
+    every_scene("editor_film", Scene::open_film);
+}
+
+#[test]
+fn editor_empty_film() {
+    every_scene("editor_empty_film", Scene::open_empty_film);
+}

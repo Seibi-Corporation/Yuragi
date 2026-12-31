@@ -18,6 +18,7 @@ pub enum Change {
     Pin(ObjectId, u32),
     StateName(u32),
     Words(ObjectId),
+    Film,
 }
 
 /// The diagrams before and after the current one.

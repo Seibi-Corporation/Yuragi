@@ -50,6 +50,17 @@ impl Pose {
         Self::from(std::array::from_fn(|index| own[index] + by[index])).seen()
     }
 
+    /// Two movements at once.
+    #[must_use]
+    pub fn with(self, other: Self) -> Self {
+        Self {
+            offset: self.offset + other.offset,
+            scale: self.scale * other.scale,
+            turn: self.turn + other.turn,
+            opacity: self.opacity * other.opacity,
+        }
+    }
+
     /// Between this one and another. A curve can go past both.
     #[must_use]
     pub fn toward(self, other: Self, done: f32) -> Self {

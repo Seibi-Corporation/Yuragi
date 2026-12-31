@@ -20,6 +20,17 @@ impl YuragiMotion {
     pub const LONGEST: f32 = 10.0;
     /// How much of its half a clock waits, so it has surely changed.
     pub const CLOCK_SURE: f64 = 1e-6;
+    /// How long a new timeline is, how long it can be, and its pictures in a
+    /// second.
+    pub const FILM_SECONDS: f32 = 5.0;
+    pub const FILM_LONGEST: f32 = 3600.0;
+    pub const FILM_FRAMES: f32 = 30.0;
+    /// How many pictures the arrows jump with Shift.
+    pub const FILM_STRIDE: f32 = 10.0;
+    /// How long a movement is when it is added.
+    pub const FILM_CLIP: f32 = 0.6;
+    /// How much is seen of what is not there at this moment.
+    pub const FILM_GHOST: f32 = 0.18;
     /// The speeds of a test.
     pub const PACES: [f32; 5] = [0.1, 0.25, 0.5, 1.0, 4.0];
     /// How many seconds a diagram of times shows.

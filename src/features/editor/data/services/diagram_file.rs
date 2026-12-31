@@ -8,7 +8,7 @@ use egui::{Rect, pos2, vec2};
 use serde::{Deserialize, Serialize};
 
 use super::super::models::{
-    Animation, Background, Chip, ChipKind, Connector, Diagram, Drawing, Looks, ObjectId,
+    Animation, Background, Chip, ChipKind, Connector, Diagram, Drawing, Film, Looks, ObjectId,
     OwnAnimation, OwnId, Picture, Pin, Rule, Script, Shape, ShapeKind, WorkDraft,
 };
 use super::PictureReader;
@@ -39,6 +39,9 @@ pub struct DiagramFile {
     scripts: Vec<Script>,
     #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
     animations: BTreeMap<OwnId, OwnAnimation>,
+    /// How it goes along the time.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    film: Option<Film>,
     /// Each photo once, in base 64.
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pictures: Vec<String>,
@@ -136,6 +139,7 @@ impl DiagramFile {
             rules: Vec::new(),
             scripts: diagram.scripts().to_vec(),
             animations: diagram.animations().clone(),
+            film: Some(diagram.film().clone()).filter(|film| *film != Film::default()),
             pictures: pictures.iter().map(|one| BASE64_STANDARD.encode(one.bytes())).collect(),
         }
     }
@@ -172,6 +176,7 @@ impl DiagramFile {
         let pictures: Vec<_> = pictures.collect();
         let shapes = self.shapes.into_iter().map(|shape| shape.check(&pictures));
         let shapes: Option<Vec<Shape>> = shapes.collect();
+        let film = self.film;
         let diagram = shapes
             .and_then(|shapes| {
                 Diagram::from_parts(
@@ -181,6 +186,10 @@ impl DiagramFile {
                     scripts,
                     self.background,
                 )
+            })
+            .and_then(|mut diagram| {
+                let fits = film.is_none_or(|film| diagram.set_film(film));
+                fits.then_some(diagram)
             })
             .ok_or(Failure::Unreadable)?;
         Ok(WorkDraft { diagram, path: self.path })

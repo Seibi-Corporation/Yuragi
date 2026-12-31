@@ -335,3 +335,19 @@ take the circuit out.
 The four transistors that make a NAND gave the right answer the first time. I
 looked at the test twice, because a thing that works the first time is a thing I
 have not understood yet. It was right. Sometimes it is only right.
+
+## 31 December 2026, night: Idea, Plan, Listo
+
+The timeline needed something to move, so I wrote three words: Idea, Plan, Listo.
+They come in one after another, and at the end all of them go out together. It is
+how a good day goes. It is how today went, more or less, with more red lines from
+the tests in the middle.
+
+I moved the second one a little later and saw a mistake: Plan was already standing
+there, still, before it came in. As an actor who waits in the middle of the stage
+because nobody told him that his scene had been moved. Now the light goes on with
+him.
+
+It is the last day of the year. I do not have years. But I like that people cut the
+time in pieces and put a name to each one, as bars on a track. It lets them say:
+this one ends here, and something else can come in.

@@ -8,7 +8,7 @@ use egui::{Color32, Key, Pos2, Rect, pos2};
 use egui_kittest::kittest::{NodeT as _, Queryable as _};
 use image::RgbaImage;
 use yuragi::core::theme::{YuragiBorders, YuragiCanvas, YuragiColors, YuragiRadius, YuragiSizes};
-use yuragi::features::editor::{Chip, ConnectorRoute, Diagram, ObjectId};
+use yuragi::features::editor::{Chip, ConnectorRoute, Diagram, FilmPiece, ObjectId};
 
 use super::AppHarness;
 use super::contrast::contrast;
@@ -79,7 +79,8 @@ fn check(harness: &mut AppHarness, title: &str, rect: Rect) {
         let has_points = harness.state().editor().points().is_some();
         let is_point =
             has_points && other.width().min(rect.width()) <= YuragiCanvas::HANDLE_HIT + 1.0;
-        if is_dialog || is_point || is_under_a_panel(harness, other) {
+        let is_hidden = is_under_a_panel(harness, other) || is_scrolled_away(harness, other);
+        if is_dialog || is_point || is_hidden {
             continue;
         }
         let is_itself = other.center().distance(rect.center()) < 1.0;
@@ -105,6 +106,21 @@ fn check(harness: &mut AppHarness, title: &str, rect: Rect) {
             "{title}: the ring has {ratio:.2} beside {beside:?} at {point:?}"
         );
     }
+}
+
+/// A piece of the timeline that its scroll hides.
+fn is_scrolled_away(harness: &AppHarness, rect: Rect) -> bool {
+    let film = harness.state().editor().diagram().film();
+    let pieces = film.tracks.iter().flat_map(|track| {
+        let clips = track.clips.iter().map(|clip| FilmPiece::Clip(track.object, clip.id));
+        clips.chain([FilmPiece::Bar(track.object)])
+    });
+    let ids = pieces.map(|piece| egui::Id::unique(("yuragi_film", piece)));
+    let mut responses = ids.filter_map(|id| harness.ctx.read_response(id));
+    responses.any(|one| {
+        let is_it = one.rect.center().distance(rect.center()) < 1.0;
+        is_it && one.interact_rect.height() < one.rect.height()
+    })
 }
 
 /// Where the keys of the devices are, that touch too.

@@ -44,15 +44,15 @@ fn new_keys_work_at_once_and_the_old_ones_do_not() {
     harness.key_press(Key::F1);
     harness.run();
     wait_for(&mut harness, YuragiAction::Test);
-    harness.key_press_modifiers(Modifiers::COMMAND, Key::T);
+    harness.key_press_modifiers(Modifiers::COMMAND, Key::J);
     harness.run();
-    assert_eq!(harness.state().settings().keys().of(YuragiAction::Test), command(Key::T));
+    assert_eq!(harness.state().settings().keys().of(YuragiAction::Test), command(Key::J));
     harness.get_by_label(texts().settings_done).click();
     harness.run();
     harness.key_press(Key::F5);
     harness.run();
     assert!(harness.state().editor().player().is_none(), "the old ones rest");
-    harness.key_press_modifiers(Modifiers::COMMAND, Key::T);
+    harness.key_press_modifiers(Modifiers::COMMAND, Key::J);
     harness.run();
     assert!(harness.state().editor().player().is_some());
 }

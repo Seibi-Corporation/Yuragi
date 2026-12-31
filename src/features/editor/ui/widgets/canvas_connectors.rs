@@ -26,11 +26,11 @@ pub fn show(ui: &Ui, texts: &YuragiTexts, state: &mut EditorState) -> Option<Res
     let in_view = InView::of(ui, &state.camera);
     let connectors = in_view.pick(diagram.connectors(), |one| one.id, place);
     let mut forks = ForkPainter::default();
-    let lanes = Lanes::of(state.diagram(), |shape| state.stage.frame(shape));
+    let lanes = Lanes::of(state.diagram(), |shape| state.stage.seen(shape));
     for one in connectors {
         let ends = (state.diagram().shape(one.from), state.diagram().shape(one.to));
         let (Some(from), Some(to)) = ends else { continue };
-        let route = lanes.route(&one, (from, state.stage.frame(from)), (to, state.stage.frame(to)));
+        let route = lanes.route(&one, (from, state.stage.seen(from)), (to, state.stage.seen(to)));
         let Some(middle) = ConnectorRoute::middle(&route) else { continue };
 
         // Each stretch answers to the pointer; the middle, also to the keyboard.
@@ -68,6 +68,9 @@ pub fn show(ui: &Ui, texts: &YuragiTexts, state: &mut EditorState) -> Option<Res
         let is_marked = hovered || response.hovered() || state.selection().contains(one.id);
         let color = if is_marked { colors.selection } else { colors.text };
         let has_arrow = one.to_pin.is_none();
+        // A line is seen as much as its two ends.
+        let presence = state.stage.presence(one.from).min(state.stage.presence(one.to));
+        let color = color.gamma_multiply(presence);
         paint_line(ui.painter(), &state.camera, &route, color, 1.0, has_arrow);
         forks.add(&one, &route, color);
         if response.has_focus() {
