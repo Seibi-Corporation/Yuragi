@@ -1,6 +1,6 @@
 use egui::vec2;
 
-use super::Pose;
+use super::super::super::models::Pose;
 
 /// From how high it falls, in its own heights.
 const HEIGHT: f32 = 1.5;

@@ -11,6 +11,8 @@ impl YuragiShortcuts {
     /// Starts and stops using the diagram.
     pub const TEST: KeyboardShortcut = plain(Key::F5);
     pub const FULL_SCREEN: KeyboardShortcut = plain(Key::F11);
+    /// The panel where a person makes animations.
+    pub const ANIMATIONS: KeyboardShortcut = command(Key::M);
     pub const UNDO: KeyboardShortcut = command(Key::Z);
     pub const REDO: KeyboardShortcut = command_shift(Key::Z);
     /// The other one that people try.

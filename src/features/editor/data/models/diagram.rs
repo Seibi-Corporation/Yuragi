@@ -1,17 +1,22 @@
-use std::collections::{HashMap, HashSet};
+use std::collections::{BTreeMap, HashMap, HashSet};
 use std::sync::Arc;
 
 use egui::{Rect, Vec2};
 
-use super::{Background, Connector, ObjectId, Rule, Shape, ShapeKind, Shapes};
+use super::{
+    Animation, Background, Connector, Effect, ObjectId, OwnAnimation, OwnId, Rule, Shape,
+    ShapeKind, Shapes,
+};
 use crate::core::theme::YuragiSwatch;
 
 /// Everything a person has drawn. The last shape is the one on top.
 #[derive(Debug, Clone, PartialEq, Default)]
 pub struct Diagram {
-    shapes: Shapes,
+    pub(super) shapes: Shapes,
     connectors: Arc<Vec<Connector>>,
-    rules: Arc<Vec<Rule>>,
+    pub(super) rules: Arc<Vec<Rule>>,
+    /// The animations of the person that something here uses.
+    pub(super) animations: Arc<BTreeMap<OwnId, OwnAnimation>>,
     last_id: u32,
     pub background: Background,
 }
@@ -50,6 +55,7 @@ impl Diagram {
     /// number, or a connector with a missing end.
     #[must_use]
     pub fn from_parts(
+        animations: BTreeMap<OwnId, OwnAnimation>,
         shapes: Vec<Shape>,
         connectors: Vec<Connector>,
         rules: Vec<Rule>,
@@ -68,11 +74,24 @@ impl Diagram {
         let have_objects = rules
             .iter()
             .all(|rule| rule.then.is_right() && rule.objects().into_iter().all(is_shape));
-        let fits = unique.len() == ids.len() && are_joined && have_objects && last_id < u32::MAX;
+        let is_known =
+            |animation: &Animation| animation.own().is_none_or(|own| animations.contains_key(&own));
+        let are_known = shapes.iter().filter_map(|shape| shape.entrance.as_ref()).all(is_known)
+            && rules.iter().all(|rule| match &rule.then {
+                Effect::Animate(animation) => is_known(animation),
+                _ => true,
+            })
+            && animations.values().all(OwnAnimation::is_right);
+        let fits = are_known
+            && unique.len() == ids.len()
+            && are_joined
+            && have_objects
+            && last_id < u32::MAX;
         fits.then(|| Self {
             shapes: shapes.into_iter().collect(),
             connectors: Arc::new(connectors),
             rules: Arc::new(rules),
+            animations: Arc::new(animations),
             last_id,
             background,
         })
@@ -192,6 +211,11 @@ impl Diagram {
     /// shapes; its groups are kept, apart from the ones that are here.
     pub fn insert(&mut self, other: &Self, by: Vec2) -> Vec<ObjectId> {
         let last = self.shapes.iter().filter_map(|shape| shape.group).max().unwrap_or_default();
+        let mut own = HashMap::new();
+        for (id, animation) in other.animations.iter() {
+            own.insert(*id, self.own_like(animation));
+        }
+        let new_own = |id: OwnId| own.get(&id).copied().unwrap_or(id);
         let mut new_ids = HashMap::new();
         for shape in other.shapes.iter() {
             let id = self.next_id();
@@ -200,6 +224,7 @@ impl Diagram {
                 id,
                 frame: shape.frame.translate(by),
                 group: shape.group.map(|group| group + last),
+                entrance: shape.entrance.map(|entrance| entrance.renumbered(new_own)),
                 ..shape.clone()
             });
         }
@@ -213,7 +238,8 @@ impl Diagram {
         }
         for rule in other.rules.iter() {
             let id = self.next_id();
-            Arc::make_mut(&mut self.rules).extend(rule.moved(id, |id| new_ids.get(&id).copied()));
+            let moved = rule.moved(id, |id| new_ids.get(&id).copied(), new_own);
+            Arc::make_mut(&mut self.rules).extend(moved);
         }
         other.shapes.iter().filter_map(|shape| new_ids.get(&shape.id).copied()).collect()
     }
@@ -226,6 +252,7 @@ impl Diagram {
         let all = self.shapes.iter().map(|shape| shape.id);
         let rest: Vec<_> = all.filter(|id| !ids.contains(id)).collect();
         part.remove(&rest);
+        part.forget_unused();
         part
     }
 

@@ -3,25 +3,13 @@ use std::sync::Arc;
 
 use egui::{Context, Rect, Vec2, vec2};
 
-use super::super::super::data::models::{Animation, Diagram, ObjectId, Recipe, Shape};
-use super::super::super::data::services::{Cue, Pose};
+use super::super::super::data::models::{
+    Animation, Diagram, ObjectId, OwnAnimation, Pose, Recipe, Shape,
+};
+use super::super::super::data::services::Cue;
+use super::act::Act;
 use crate::core::motion::{Glide, SoftBody, YuragiCurve};
 use crate::core::theme::YuragiMotion;
-
-/// A movement that goes on.
-#[derive(Debug, Clone, PartialEq)]
-enum Act {
-    Animate(Animation),
-    Morph {
-        was: Box<Shape>,
-        seconds: f32,
-        curve: YuragiCurve,
-    },
-    /// It comes out of the frame of another one, like a drop.
-    Split {
-        from: Rect,
-    },
-}
 
 /// How a shape is right now.
 #[derive(Debug, Clone, Copy, PartialEq)]
@@ -85,10 +73,10 @@ impl Stage {
         });
         self.bend(ctx);
         let now = self.now;
-        self.acts.retain(|_, (act, started)| {
-            let started = *started.get_or_insert(now);
-            now - started < f64::from(act.seconds())
-        });
+        for (_, started) in self.acts.values_mut() {
+            started.get_or_insert(now);
+        }
+        self.finish(now);
         self.leaving.retain_mut(|(_, started)| {
             now - *started.get_or_insert(now) < f64::from(YuragiMotion::SHORT)
         });
@@ -129,7 +117,10 @@ impl Stage {
         for shape in changed {
             match before.shape(shape.id) {
                 Some(was) => self.slide(shape.id, was.frame, shape.frame),
-                None => self.animate(shape.id, Animation::new(Recipe::Pop, YuragiMotion::MEDIUM)),
+                None => {
+                    let pop = Animation::new(Recipe::Pop, YuragiMotion::MEDIUM);
+                    self.animate(shape.id, pop, None);
+                }
             }
         }
         self.leaving.extend(gone.into_iter().map(|shape| (Arc::clone(shape), None)));
@@ -199,28 +190,55 @@ impl Stage {
         self.carried = None;
     }
 
-    pub fn animate(&mut self, id: ObjectId, animation: Animation) {
+    pub fn animate(&mut self, id: ObjectId, animation: Animation, own: Option<&OwnAnimation>) {
         if self.is_still {
             return;
         }
+        let act = Act::Animate(animation, own.cloned().map(Arc::new));
         // From how it is seen now, or it would jump.
         if let Some(Moment::Pose(pose)) = self.moment(id) {
-            let new = Pose::of(&animation, 0.0).numbers();
-            let old = pose.numbers();
-            let glide = self.left.entry(id).or_default();
-            *glide = Glide::default();
-            glide.push(std::array::from_fn(|index| old[index] - new[index]));
+            self.come_from(id, pose, act.pose(0.0));
         }
-        self.acts.insert(id, (Act::Animate(animation), None));
+        self.acts.insert(id, (act, None));
+    }
+
+    /// What is left between how it was seen and how it would be seen.
+    fn come_from(&mut self, id: ObjectId, was: Pose, now: Pose) {
+        let (was, now) = (was.numbers(), now.numbers());
+        let mut glide = Glide::default();
+        glide.push(std::array::from_fn(|index| was[index] - now[index]));
+        self.left.insert(id, glide);
+    }
+
+    /// An animation can end in another pose, and from there it comes back.
+    fn finish(&mut self, now: f64) {
+        let ended: Vec<_> = self
+            .acts
+            .iter()
+            .filter(|(_, (act, started))| {
+                started.is_some_and(|started| now - started >= f64::from(act.seconds()))
+            })
+            .map(|(id, (act, _))| (*id, act.pose(1.0)))
+            .collect();
+        for (id, pose) in ended {
+            self.acts.remove(&id);
+            if pose != Pose::STILL {
+                self.come_from(id, pose, Pose::STILL);
+                self.acts.insert(id, (Act::Back, Some(now)));
+            }
+        }
     }
 
     pub fn split(&mut self, id: ObjectId, from: Rect) {
         self.acts.insert(id, (Act::Split { from }, None));
     }
 
-    pub fn follow(&mut self, cue: Cue) {
+    pub fn follow(&mut self, cue: Cue, diagram: &Diagram) {
         match cue {
-            Cue::Animate(id, animation) => self.animate(id, animation),
+            Cue::Animate(id, animation) => {
+                let own = animation.own().and_then(|own| diagram.animations().get(&own));
+                self.animate(id, animation, own);
+            }
             Cue::Morph { was, seconds, curve } => {
                 let act = Act::Morph { was: Box::new(was.clone()), seconds, curve };
                 self.acts.insert(was.id, (act, None));
@@ -238,25 +256,15 @@ impl Stage {
         let time = (time / f64::from(act.seconds())).clamp(0.0, 1.0);
         let time = part(time);
         Some(match act {
-            Act::Animate(animation) => {
+            Act::Animate(..) | Act::Back => {
                 let away = self.left.get(&id).map(Glide::away).unwrap_or_default();
-                Moment::Pose(Pose::of(animation, time).away(away))
+                Moment::Pose(act.pose(time).away(away))
             }
             Act::Morph { was, curve, .. } => Moment::Morph { was, done: curve.at(time) },
             Act::Split { from } => {
                 Moment::Split { from: *from, done: YuragiCurve::OVERSHOOT.at(time) }
             }
         })
-    }
-}
-
-impl Act {
-    const fn seconds(&self) -> f32 {
-        match self {
-            Self::Animate(animation) => animation.seconds,
-            Self::Morph { seconds, .. } => *seconds,
-            Self::Split { .. } => YuragiMotion::SPLIT,
-        }
     }
 }
 

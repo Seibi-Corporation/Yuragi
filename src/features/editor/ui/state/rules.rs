@@ -34,13 +34,14 @@ impl EditorState {
     /// Shows the movements that the test asked for.
     pub fn follow_cues(&mut self) {
         for cue in self.player.iter_mut().flat_map(Player::take_cues) {
-            self.stage.follow(cue);
+            self.stage.follow(cue, &self.diagram);
         }
     }
 
     /// Shows an animation while drawing, and changes nothing.
     pub fn preview(&mut self, id: ObjectId, animation: Animation) {
-        self.stage.animate(id, animation);
+        let own = animation.own().and_then(|own| self.diagram.animations().get(&own));
+        self.stage.animate(id, animation, own);
     }
 
     pub fn set_entrance(&mut self, id: ObjectId, entrance: Option<Animation>) {

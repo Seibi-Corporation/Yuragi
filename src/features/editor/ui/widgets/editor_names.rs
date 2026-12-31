@@ -1,6 +1,7 @@
 //! How things are called, on the screen and by a screen reader.
 
 use super::super::super::data::models::{Connector, Diagram, Recipe, Shape, ShapeKind};
+use super::super::super::data::services::{MotionProblem, MotionProblemKind};
 use crate::core::l10n::YuragiTexts;
 use crate::core::motion::YuragiCurve;
 use crate::core::theme::{YuragiBackdrop, YuragiSwatch};
@@ -83,6 +84,8 @@ pub const fn recipe_name(recipe: Recipe, texts: &YuragiTexts) -> &'static str {
         Recipe::Spin => texts.editor_spin,
         Recipe::Flip => texts.editor_flip,
         Recipe::Blink => texts.editor_blink,
+        // Its name is the one that the person gave it.
+        Recipe::Own(_) => texts.editor_curve_own,
     }
 }
 
@@ -96,4 +99,19 @@ pub const fn preset_curves(texts: &YuragiTexts) -> [(YuragiCurve, &'static str);
         (YuragiCurve::OVERSHOOT, texts.editor_overshoot),
         (YuragiCurve::ANTICIPATE, texts.editor_anticipate),
     ]
+}
+
+/// What is wrong in the code of an animation, and how to fix it.
+pub fn problem_text(problem: &MotionProblem, texts: &YuragiTexts) -> String {
+    let line = &problem.line.to_string();
+    match &problem.kind {
+        MotionProblemKind::NoColon => texts.motion_no_colon(line),
+        MotionProblemKind::Unknown(word, Some(other)) => texts.motion_perhaps(line, word, other),
+        MotionProblemKind::Unknown(word, None) => texts.motion_unknown(line, word),
+        MotionProblemKind::NoNumber(word) => texts.motion_no_number(line, word),
+        MotionProblemKind::TooFar(word) => texts.motion_too_far(line, word),
+        MotionProblemKind::Order => texts.motion_order(line),
+        MotionProblemKind::TooMany => texts.motion_too_many(line),
+        MotionProblemKind::Empty => texts.motion_empty.to_owned(),
+    }
 }

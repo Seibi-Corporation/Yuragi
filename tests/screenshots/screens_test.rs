@@ -128,3 +128,8 @@ fn editor_test() {
 fn editor_curve() {
     every_scene("editor_curve", Scene::open_curve);
 }
+
+#[test]
+fn editor_animation() {
+    every_scene("editor_animation", Scene::open_animation);
+}

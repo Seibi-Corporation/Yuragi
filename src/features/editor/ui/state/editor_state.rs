@@ -2,7 +2,10 @@ use egui::{Context, Rect};
 
 use super::super::super::data::models::{Diagram, ObjectId, Shape};
 use super::super::super::data::services::{Guide, Player};
-use super::{Camera, Change, CurveEditing, Gesture, Held, History, Selection, Stage, TextDraft};
+use super::{
+    AnimationEditing, Camera, Change, CurveEditing, Gesture, Held, History, Selection, Stage,
+    TextDraft,
+};
 
 /// One diagram while a person works on it. `commands` has what they can do to
 /// it, and `gestures` what they do by dragging.
@@ -25,6 +28,7 @@ pub struct EditorState {
     pub stage: Stage,
     pub(super) held: Option<Held>,
     pub(super) curve_editing: Option<CurveEditing>,
+    pub(super) animation_editing: Option<AnimationEditing>,
     /// The shape that shows the dots that connect.
     pub dots: Option<ObjectId>,
 }

@@ -2,9 +2,10 @@ use egui::{CentralPanel, Context, Frame, Panel, Stroke, Ui, ViewportCommand};
 
 use super::super::state::{DocumentAction, DocumentState, EditorState, LibraryState};
 use super::super::widgets::{
-    BackgroundPanel, Canvas, CurveEditor, DocumentKeys, DocumentToast, EditorToolbar, Inspector,
-    PlayBar, PlayCanvas, SaveQuestion, ShapesPanel, Shortcuts, StatusBar,
+    AnimationEditor, BackgroundPanel, Canvas, CurveEditor, DocumentKeys, DocumentToast,
+    EditorToolbar, Inspector, PlayBar, PlayCanvas, SaveQuestion, ShapesPanel, Shortcuts, StatusBar,
 };
+use crate::core::constants::YuragiShortcuts;
 use crate::core::l10n::YuragiTexts;
 use crate::core::theme::{YuragiBorders, YuragiColors, YuragiSizes, YuragiSpacing};
 
@@ -129,7 +130,12 @@ impl EditorScreen {
             .show(ui, |ui| Canvas::show(ui, texts, state));
         DocumentToast::show(ui.ctx(), texts, document, library, state.camera.view());
         CurveEditor::show(ui.ctx(), texts, state, library);
-        if document.question().is_none() && state.curve_editing().is_none() {
+        AnimationEditor::show(ui.ctx(), texts, state, library);
+        let is_editing = state.curve_editing().is_some() || state.animation_editing().is_some();
+        if document.question().is_none() && !is_editing {
+            if ui.input_mut(|input| input.consume_shortcut(&YuragiShortcuts::ANIMATIONS)) {
+                state.edit_animation(None, texts);
+            }
             DocumentKeys::answer(ui, state, document);
             Shortcuts::answer(ui, state);
         }

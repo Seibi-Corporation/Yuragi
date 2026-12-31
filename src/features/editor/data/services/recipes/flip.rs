@@ -2,7 +2,7 @@ use std::f32::consts::TAU;
 
 use egui::vec2;
 
-use super::Pose;
+use super::super::super::models::Pose;
 
 /// A card seen from its edge still shows a line.
 const THIN: f32 = 0.02;

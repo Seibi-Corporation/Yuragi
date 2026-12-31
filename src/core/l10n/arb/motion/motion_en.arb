@@ -1,0 +1,234 @@
+{
+  "@@locale": "en",
+  "motionWidth": "width",
+  "@motionWidth": {
+    "description": "Word of the language of animations. One word, no spaces"
+  },
+  "motionHeight": "height",
+  "@motionHeight": {
+    "description": "Word of the language of animations. One word, no spaces"
+  },
+  "motionSize": "size",
+  "@motionSize": {
+    "description": "Word of the language of animations. One word, no spaces: width and height"
+  },
+  "motionTurn": "turn",
+  "@motionTurn": {
+    "description": "Word of the language of animations. One word, no spaces"
+  },
+  "motionOpacity": "opacity",
+  "@motionOpacity": {
+    "description": "Word of the language of animations. One word, no spaces"
+  },
+  "motionCurve": "curve",
+  "@motionCurve": {
+    "description": "Word of the language of animations. One word, no spaces"
+  },
+  "motionConstant": "constant",
+  "@motionConstant": {
+    "description": "Word of the language of animations. One word, no spaces: a curve"
+  },
+  "motionIn": "in",
+  "@motionIn": {
+    "description": "Word of the language of animations. One word, no spaces: a curve that starts slowly"
+  },
+  "motionOut": "out",
+  "@motionOut": {
+    "description": "Word of the language of animations. One word, no spaces: a curve that ends slowly"
+  },
+  "motionSoft": "soft",
+  "@motionSoft": {
+    "description": "Word of the language of animations. One word, no spaces: a curve that starts and ends slowly"
+  },
+  "motionPast": "past",
+  "@motionPast": {
+    "description": "Word of the language of animations. One word, no spaces: a curve that goes past and comes back"
+  },
+  "motionWindup": "windup",
+  "@motionWindup": {
+    "description": "Word of the language of animations. One word, no spaces: a curve that steps back first"
+  },
+  "motionNoColon": "Line {line}: write the moment first, as in 30%:",
+  "@motionNoColon": {
+    "description": "A mistake",
+    "placeholders": {
+      "line": {
+        "type": "String"
+      }
+    }
+  },
+  "motionUnknown": "Line {line}: “{word}” is not a word I know.",
+  "@motionUnknown": {
+    "description": "A mistake",
+    "placeholders": {
+      "line": {
+        "type": "String"
+      },
+      "word": {
+        "type": "String"
+      }
+    }
+  },
+  "motionPerhaps": "Line {line}: “{word}” is not a word I know. Is it “{other}”?",
+  "@motionPerhaps": {
+    "description": "A mistake, with the nearest word",
+    "placeholders": {
+      "line": {
+        "type": "String"
+      },
+      "word": {
+        "type": "String"
+      },
+      "other": {
+        "type": "String"
+      }
+    }
+  },
+  "motionNoNumber": "Line {line}: a number is missing after “{word}”.",
+  "@motionNoNumber": {
+    "description": "A mistake",
+    "placeholders": {
+      "line": {
+        "type": "String"
+      },
+      "word": {
+        "type": "String"
+      }
+    }
+  },
+  "motionTooFar": "Line {line}: “{word}” is out of its limits.",
+  "@motionTooFar": {
+    "description": "A mistake",
+    "placeholders": {
+      "line": {
+        "type": "String"
+      },
+      "word": {
+        "type": "String"
+      }
+    }
+  },
+  "motionOrder": "Line {line}: each moment goes after the one before.",
+  "@motionOrder": {
+    "description": "A mistake",
+    "placeholders": {
+      "line": {
+        "type": "String"
+      }
+    }
+  },
+  "motionTooMany": "Line {line}: there are too many moments.",
+  "@motionTooMany": {
+    "description": "A mistake",
+    "placeholders": {
+      "line": {
+        "type": "String"
+      }
+    }
+  },
+  "motionEmpty": "Write at least one moment, as in 0%: size 0%",
+  "@motionEmpty": {
+    "description": "A mistake"
+  },
+  "motionTitle": "Your animations",
+  "@motionTitle": {
+    "description": "Title of the panel"
+  },
+  "motionHint": "Drag the dots of the line, change the fields or write the code: the three always say the same.",
+  "@motionHint": {
+    "description": "How to use the panel"
+  },
+  "motionWhich": "Animation",
+  "@motionWhich": {
+    "description": "The list of the animations of the person"
+  },
+  "motionNew": "new",
+  "@motionNew": {
+    "description": "An animation that does not exist yet"
+  },
+  "motionStart": "Start from",
+  "@motionStart": {
+    "description": "The list of the animations of the app, to copy one"
+  },
+  "motionNothing": "choose one",
+  "@motionNothing": {
+    "description": "Nothing is chosen in the list"
+  },
+  "motionName": "Name of the animation",
+  "@motionName": {
+    "description": "Field"
+  },
+  "motionMoment": "Moment (%)",
+  "@motionMoment": {
+    "description": "When a step happens"
+  },
+  "motionX": "X (%)",
+  "@motionX": {
+    "description": "How far to the right, in parts of its width"
+  },
+  "motionY": "Y (%)",
+  "@motionY": {
+    "description": "How far down, in parts of its height"
+  },
+  "motionWide": "Width (%)",
+  "@motionWide": {
+    "description": "Field of a step"
+  },
+  "motionTall": "Height (%)",
+  "@motionTall": {
+    "description": "Field of a step"
+  },
+  "motionDegrees": "Turn (°)",
+  "@motionDegrees": {
+    "description": "Field of a step"
+  },
+  "motionSeen": "Opacity (%)",
+  "@motionSeen": {
+    "description": "Field of a step"
+  },
+  "motionAdd": "Add step",
+  "@motionAdd": {
+    "description": "Button"
+  },
+  "motionRemove": "Remove step",
+  "@motionRemove": {
+    "description": "Button"
+  },
+  "motionPoint": "Step at {moment} %",
+  "@motionPoint": {
+    "description": "A dot of the line of time",
+    "placeholders": {
+      "moment": {
+        "type": "String"
+      }
+    }
+  },
+  "motionCode": "Code",
+  "@motionCode": {
+    "description": "The field with the language of the animations"
+  },
+  "motionCodeHint": "Words: x, y, width, height, size, turn, opacity, curve. What a line does not say stays the same.",
+  "@motionCodeHint": {
+    "description": "Help of the language"
+  },
+  "motionFlashes": "It flashes more than 3 times in a second, and that can hurt some people. Give it more time.",
+  "@motionFlashes": {
+    "description": "A warning about safety"
+  },
+  "motionSave": "Save animation",
+  "@motionSave": {
+    "description": "Button"
+  },
+  "motionDelete": "Delete",
+  "@motionDelete": {
+    "description": "Button, deletes the animation of the library"
+  },
+  "motionEdit": "Edit steps",
+  "@motionEdit": {
+    "description": "Button, opens the panel"
+  },
+  "motionProposed": "My animation",
+  "@motionProposed": {
+    "description": "The first name of a new animation. The next ones have a number"
+  }
+}

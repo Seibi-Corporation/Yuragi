@@ -1,6 +1,6 @@
 use std::f32::consts::PI;
 
-use super::Pose;
+use super::super::super::models::Pose;
 
 const BLINKS: f32 = 2.0;
 const DIMS: f32 = 0.85;

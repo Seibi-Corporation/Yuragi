@@ -22,6 +22,17 @@ impl YuragiMotion {
     pub const NORMAL: f32 = 0.8;
     pub const REST: f32 = 0.5;
 
+    /// How many of its own sizes an animation can go, grow or turn.
+    pub const FARTHEST: f32 = 10.0;
+    /// More flashes than these in a second can hurt who looks at them.
+    pub const FLASHES: f32 = 3.0;
+    /// A change of opacity from here on is a flash.
+    pub const FLASH: f32 = 0.1;
+    /// Back to rest, when an animation ends in another pose.
+    pub const BACK: f32 = 0.4;
+    /// The smallest step of time in a line of points.
+    pub const POINT_STEP: f32 = 0.01;
+
     /// When more objects than these change at once, they do not move one by one.
     pub const CROWD: usize = 300;
 

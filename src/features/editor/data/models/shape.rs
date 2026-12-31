@@ -97,6 +97,21 @@ pub struct Shape {
 }
 
 impl Shape {
+    /// One that is only a picture, and is in no diagram.
+    #[must_use]
+    pub const fn sample(kind: ShapeKind, frame: Rect, swatch: YuragiSwatch) -> Self {
+        Self {
+            id: ObjectId(0),
+            kind,
+            frame,
+            text: String::new(),
+            swatch,
+            group: None,
+            level: 0.0,
+            entrance: None,
+        }
+    }
+
     /// The largest level.
     pub const FULL: f32 = YuragiCanvas::LEVEL_FULL;
 

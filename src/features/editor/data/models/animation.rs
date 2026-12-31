@@ -1,5 +1,6 @@
 use serde::{Deserialize, Serialize};
 
+use super::OwnId;
 use crate::core::motion::YuragiCurve;
 use crate::core::theme::YuragiMotion;
 
@@ -18,9 +19,12 @@ pub enum Recipe {
     Spin,
     Flip,
     Blink,
+    /// One that a person made. The diagram has its steps.
+    Own(OwnId),
 }
 
 impl Recipe {
+    /// The ones that come with the app.
     pub const ALL: [Self; 10] = [
         Self::Fade,
         Self::Pop,
@@ -51,6 +55,21 @@ impl Animation {
     #[must_use]
     pub const fn new(recipe: Recipe, seconds: f32) -> Self {
         Self { recipe, seconds, curve: YuragiCurve::EASE_IN_OUT }
+    }
+
+    /// The same, when the animations of a person have other numbers.
+    #[must_use]
+    pub fn renumbered(self, find: impl Fn(OwnId) -> OwnId) -> Self {
+        let recipe = match self.recipe {
+            Recipe::Own(id) => Recipe::Own(find(id)),
+            recipe => recipe,
+        };
+        Self { recipe, ..self }
+    }
+
+    #[must_use]
+    pub const fn own(&self) -> Option<OwnId> {
+        if let Recipe::Own(id) = self.recipe { Some(id) } else { None }
     }
 
     /// What a file says can be anything.

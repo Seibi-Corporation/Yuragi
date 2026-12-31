@@ -1,10 +1,12 @@
+use std::collections::BTreeMap;
 use std::path::PathBuf;
 
 use egui::{Rect, pos2, vec2};
 use serde::{Deserialize, Serialize};
 
 use super::super::models::{
-    Animation, Background, Connector, Diagram, ObjectId, Rule, Shape, ShapeKind, WorkDraft,
+    Animation, Background, Connector, Diagram, ObjectId, OwnAnimation, OwnId, Rule, Shape,
+    ShapeKind, WorkDraft,
 };
 use crate::core::errors::Failure;
 use crate::core::theme::YuragiSwatch;
@@ -28,6 +30,8 @@ pub struct DiagramFile {
     connectors: Vec<Connector>,
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     rules: Vec<Rule>,
+    #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
+    animations: BTreeMap<OwnId, OwnAnimation>,
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
@@ -79,6 +83,7 @@ impl DiagramFile {
             shapes: shapes.collect(),
             connectors: diagram.connectors().to_vec(),
             rules: diagram.rules().to_vec(),
+            animations: diagram.animations().clone(),
         }
     }
 
@@ -95,7 +100,13 @@ impl DiagramFile {
         let shapes: Option<Vec<Shape>> = self.shapes.into_iter().map(ShapeEntry::check).collect();
         let diagram = shapes
             .and_then(|shapes| {
-                Diagram::from_parts(shapes, self.connectors, self.rules, self.background)
+                Diagram::from_parts(
+                    self.animations,
+                    shapes,
+                    self.connectors,
+                    self.rules,
+                    self.background,
+                )
             })
             .ok_or(Failure::Unreadable)?;
         Ok(WorkDraft { diagram, path: self.path })

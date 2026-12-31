@@ -1,4 +1,4 @@
-use super::Widget;
+use super::{OwnAnimation, Widget};
 use crate::core::motion::YuragiCurve;
 
 /// What a person keeps to use in every diagram.
@@ -6,6 +6,7 @@ use crate::core::motion::YuragiCurve;
 pub struct Library {
     pub widgets: Vec<Widget>,
     pub curves: Vec<SavedCurve>,
+    pub animations: Vec<OwnAnimation>,
 }
 
 /// A curve with the name a person gave it.

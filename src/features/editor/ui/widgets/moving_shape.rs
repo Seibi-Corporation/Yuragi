@@ -3,8 +3,8 @@
 use egui::epaint::TextShape;
 use egui::{Align2, Color32, Mesh, Painter, Pos2, Rect, Shape as Drawing, Stroke, Vec2};
 
-use super::super::super::data::models::{Shape, ShapeKind};
-use super::super::super::data::services::{Outline, Pose};
+use super::super::super::data::models::{Pose, Shape, ShapeKind};
+use super::super::super::data::services::Outline;
 use super::super::state::{Camera, Moment, Stage};
 use super::canvas_text::{lay_out, paint_text};
 use super::liquid_shape::LiquidShape;
@@ -87,7 +87,8 @@ fn paint_soft(
     }
 }
 
-fn paint_pose(painter: &Painter, shape: &Shape, frame: Rect, zoom: f32, pose: Pose) {
+/// A shape in a pose. `frame` is where it rests, in the screen.
+pub fn paint_pose(painter: &Painter, shape: &Shape, frame: Rect, zoom: f32, pose: Pose) {
     let mut painter = painter.clone();
     painter.multiply_opacity(pose.opacity);
     let size = frame.size() * pose.scale;

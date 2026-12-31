@@ -10,11 +10,18 @@ use crate::core::widgets::text::YuragiText;
 #[must_use]
 pub struct YuragiTextField<'a> {
     label: &'a str,
+    rows: usize,
 }
 
 impl<'a> YuragiTextField<'a> {
     pub const fn new(label: &'a str) -> Self {
-        Self { label }
+        Self { label, rows: 1 }
+    }
+
+    /// Several lines, this many in view.
+    pub const fn rows(mut self, rows: usize) -> Self {
+        self.rows = rows;
+        self
     }
 
     pub fn show(self, ui: &mut Ui, text: &mut String) -> Response {
@@ -31,9 +38,16 @@ impl<'a> YuragiTextField<'a> {
                 state.corner_radius = YuragiRadius::CONTROL.into();
                 state.expansion = 0.0;
             }
-            let size = vec2(ui.available_width(), YuragiSizes::CONTROL);
+            let more = self.rows.saturating_sub(1);
+            let more: f32 = (0..more).map(|_| YuragiTypography::BODY.line).sum();
+            let size = vec2(ui.available_width(), YuragiSizes::CONTROL + more);
             let above = (YuragiSizes::CONTROL - YuragiTypography::BODY.line) / 2.0;
-            let field = TextEdit::singleline(text)
+            let field = if self.rows > 1 {
+                TextEdit::multiline(text).desired_rows(self.rows)
+            } else {
+                TextEdit::singleline(text)
+            };
+            let field = field
                 .margin(Margin::from(vec2(YuragiSpacing::GAP_12, above)))
                 .text_color(colors.text)
                 .desired_width(size.x);

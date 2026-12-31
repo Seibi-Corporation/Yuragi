@@ -341,6 +341,94 @@ pub struct YuragiTexts {
     pub gallery_notice_warning: &'static str,
     /// DEV ONLY: sample error notice
     pub gallery_notice_error: &'static str,
+    /// Word of the language of animations. One word, no spaces
+    pub motion_width: &'static str,
+    /// Word of the language of animations. One word, no spaces
+    pub motion_height: &'static str,
+    /// Word of the language of animations. One word, no spaces: width and height
+    pub motion_size: &'static str,
+    /// Word of the language of animations. One word, no spaces
+    pub motion_turn: &'static str,
+    /// Word of the language of animations. One word, no spaces
+    pub motion_opacity: &'static str,
+    /// Word of the language of animations. One word, no spaces
+    pub motion_curve: &'static str,
+    /// Word of the language of animations. One word, no spaces: a curve
+    pub motion_constant: &'static str,
+    /// Word of the language of animations. One word, no spaces: a curve that starts slowly
+    pub motion_in: &'static str,
+    /// Word of the language of animations. One word, no spaces: a curve that ends slowly
+    pub motion_out: &'static str,
+    /// Word of the language of animations. One word, no spaces: a curve that starts and ends slowly
+    pub motion_soft: &'static str,
+    /// Word of the language of animations. One word, no spaces: a curve that goes past and comes back
+    pub motion_past: &'static str,
+    /// Word of the language of animations. One word, no spaces: a curve that steps back first
+    pub motion_windup: &'static str,
+    /// A mistake
+    motion_no_colon_template: &'static str,
+    /// A mistake
+    motion_unknown_template: &'static str,
+    /// A mistake, with the nearest word
+    motion_perhaps_template: &'static str,
+    /// A mistake
+    motion_no_number_template: &'static str,
+    /// A mistake
+    motion_too_far_template: &'static str,
+    /// A mistake
+    motion_order_template: &'static str,
+    /// A mistake
+    motion_too_many_template: &'static str,
+    /// A mistake
+    pub motion_empty: &'static str,
+    /// Title of the panel
+    pub motion_title: &'static str,
+    /// How to use the panel
+    pub motion_hint: &'static str,
+    /// The list of the animations of the person
+    pub motion_which: &'static str,
+    /// An animation that does not exist yet
+    pub motion_new: &'static str,
+    /// The list of the animations of the app, to copy one
+    pub motion_start: &'static str,
+    /// Nothing is chosen in the list
+    pub motion_nothing: &'static str,
+    /// Field
+    pub motion_name: &'static str,
+    /// When a step happens
+    pub motion_moment: &'static str,
+    /// How far to the right, in parts of its width
+    pub motion_x: &'static str,
+    /// How far down, in parts of its height
+    pub motion_y: &'static str,
+    /// Field of a step
+    pub motion_wide: &'static str,
+    /// Field of a step
+    pub motion_tall: &'static str,
+    /// Field of a step
+    pub motion_degrees: &'static str,
+    /// Field of a step
+    pub motion_seen: &'static str,
+    /// Button
+    pub motion_add: &'static str,
+    /// Button
+    pub motion_remove: &'static str,
+    /// A dot of the line of time
+    motion_point_template: &'static str,
+    /// The field with the language of the animations
+    pub motion_code: &'static str,
+    /// Help of the language
+    pub motion_code_hint: &'static str,
+    /// A warning about safety
+    pub motion_flashes: &'static str,
+    /// Button
+    pub motion_save: &'static str,
+    /// Button, deletes the animation of the library
+    pub motion_delete: &'static str,
+    /// Button, opens the panel
+    pub motion_edit: &'static str,
+    /// The first name of a new animation. The next ones have a number
+    pub motion_proposed: &'static str,
     /// Name of the theme selector
     pub settings_theme: &'static str,
     /// Follows the light or dark mode of the computer
@@ -548,6 +636,50 @@ impl YuragiTexts {
         gallery_notice_success: "Your widget was saved.",
         gallery_notice_warning: "This text is hard to read. Use a darker color.",
         gallery_notice_error: "The file was not opened.",
+        motion_width: "width",
+        motion_height: "height",
+        motion_size: "size",
+        motion_turn: "turn",
+        motion_opacity: "opacity",
+        motion_curve: "curve",
+        motion_constant: "constant",
+        motion_in: "in",
+        motion_out: "out",
+        motion_soft: "soft",
+        motion_past: "past",
+        motion_windup: "windup",
+        motion_no_colon_template: "Line {line}: write the moment first, as in 30%:",
+        motion_unknown_template: "Line {line}: “{word}” is not a word I know.",
+        motion_perhaps_template: "Line {line}: “{word}” is not a word I know. Is it “{other}”?",
+        motion_no_number_template: "Line {line}: a number is missing after “{word}”.",
+        motion_too_far_template: "Line {line}: “{word}” is out of its limits.",
+        motion_order_template: "Line {line}: each moment goes after the one before.",
+        motion_too_many_template: "Line {line}: there are too many moments.",
+        motion_empty: "Write at least one moment, as in 0%: size 0%",
+        motion_title: "Your animations",
+        motion_hint: "Drag the dots of the line, change the fields or write the code: the three always say the same.",
+        motion_which: "Animation",
+        motion_new: "new",
+        motion_start: "Start from",
+        motion_nothing: "choose one",
+        motion_name: "Name of the animation",
+        motion_moment: "Moment (%)",
+        motion_x: "X (%)",
+        motion_y: "Y (%)",
+        motion_wide: "Width (%)",
+        motion_tall: "Height (%)",
+        motion_degrees: "Turn (°)",
+        motion_seen: "Opacity (%)",
+        motion_add: "Add step",
+        motion_remove: "Remove step",
+        motion_point_template: "Step at {moment} %",
+        motion_code: "Code",
+        motion_code_hint: "Words: x, y, width, height, size, turn, opacity, curve. What a line does not say stays the same.",
+        motion_flashes: "It flashes more than 3 times in a second, and that can hurt some people. Give it more time.",
+        motion_save: "Save animation",
+        motion_delete: "Delete",
+        motion_edit: "Edit steps",
+        motion_proposed: "My animation",
         settings_theme: "Theme",
         settings_theme_system: "System",
         settings_theme_light: "Light",
@@ -737,6 +869,50 @@ impl YuragiTexts {
         gallery_notice_success: "Tu widget se guardó.",
         gallery_notice_warning: "Este texto cuesta leerse. Usa un color más oscuro.",
         gallery_notice_error: "El archivo no se abrió.",
+        motion_width: "ancho",
+        motion_height: "alto",
+        motion_size: "tamaño",
+        motion_turn: "gira",
+        motion_opacity: "opacidad",
+        motion_curve: "curva",
+        motion_constant: "constante",
+        motion_in: "entrada",
+        motion_out: "salida",
+        motion_soft: "suave",
+        motion_past: "rebasa",
+        motion_windup: "impulso",
+        motion_no_colon_template: "Línea {line}: escribe primero el momento, como 30%:",
+        motion_unknown_template: "Línea {line}: no conozco la palabra «{word}».",
+        motion_perhaps_template: "Línea {line}: no conozco la palabra «{word}». ¿Será «{other}»?",
+        motion_no_number_template: "Línea {line}: falta un número después de «{word}».",
+        motion_too_far_template: "Línea {line}: «{word}» se sale de sus límites.",
+        motion_order_template: "Línea {line}: cada momento va después del anterior.",
+        motion_too_many_template: "Línea {line}: hay demasiados momentos.",
+        motion_empty: "Escribe al menos un momento, como 0%: tamaño 0%",
+        motion_title: "Tus animaciones",
+        motion_hint: "Mueve los puntos de la línea, cambia los campos o escribe el código: los tres siempre dicen lo mismo.",
+        motion_which: "Animación",
+        motion_new: "nueva",
+        motion_start: "Empezar con",
+        motion_nothing: "elige una",
+        motion_name: "Nombre de la animación",
+        motion_moment: "Momento (%)",
+        motion_x: "X (%)",
+        motion_y: "Y (%)",
+        motion_wide: "Ancho (%)",
+        motion_tall: "Alto (%)",
+        motion_degrees: "Giro (°)",
+        motion_seen: "Opacidad (%)",
+        motion_add: "Agregar momento",
+        motion_remove: "Quitar momento",
+        motion_point_template: "Momento al {moment} %",
+        motion_code: "Código",
+        motion_code_hint: "Palabras: x, y, ancho, alto, tamaño, gira, opacidad, curva. Lo que una línea no dice se queda igual.",
+        motion_flashes: "Parpadea más de 3 veces por segundo y puede hacerle daño a algunas personas. Dale más tiempo.",
+        motion_save: "Guardar animación",
+        motion_delete: "Eliminar",
+        motion_edit: "Editar momentos",
+        motion_proposed: "Mi animación",
         settings_theme: "Tema",
         settings_theme_system: "Sistema",
         settings_theme_light: "Claro",
@@ -820,5 +996,53 @@ impl YuragiTexts {
     #[must_use]
     pub fn gallery_last_pressed(&self, name: &str) -> String {
         self.gallery_last_pressed_template.replace("{name}", name)
+    }
+
+    /// A mistake
+    #[must_use]
+    pub fn motion_no_colon(&self, line: &str) -> String {
+        self.motion_no_colon_template.replace("{line}", line)
+    }
+
+    /// A mistake
+    #[must_use]
+    pub fn motion_unknown(&self, line: &str, word: &str) -> String {
+        self.motion_unknown_template.replace("{line}", line).replace("{word}", word)
+    }
+
+    /// A mistake, with the nearest word
+    #[must_use]
+    pub fn motion_perhaps(&self, line: &str, word: &str, other: &str) -> String {
+        self.motion_perhaps_template.replace("{line}", line).replace("{word}", word).replace("{other}", other)
+    }
+
+    /// A mistake
+    #[must_use]
+    pub fn motion_no_number(&self, line: &str, word: &str) -> String {
+        self.motion_no_number_template.replace("{line}", line).replace("{word}", word)
+    }
+
+    /// A mistake
+    #[must_use]
+    pub fn motion_too_far(&self, line: &str, word: &str) -> String {
+        self.motion_too_far_template.replace("{line}", line).replace("{word}", word)
+    }
+
+    /// A mistake
+    #[must_use]
+    pub fn motion_order(&self, line: &str) -> String {
+        self.motion_order_template.replace("{line}", line)
+    }
+
+    /// A mistake
+    #[must_use]
+    pub fn motion_too_many(&self, line: &str) -> String {
+        self.motion_too_many_template.replace("{line}", line)
+    }
+
+    /// A dot of the line of time
+    #[must_use]
+    pub fn motion_point(&self, moment: &str) -> String {
+        self.motion_point_template.replace("{moment}", moment)
     }
 }

@@ -21,6 +21,9 @@ impl YuragiModal {
             .stroke(Stroke::new(YuragiBorders::THIN, colors.border))
             .corner_radius(YuragiRadius::PANEL)
             .inner_margin(YuragiSpacing::GAP_16);
+        // A small window makes it narrower.
+        let widest = ctx.content_rect().width() - 2.0 * YuragiSpacing::GAP_32;
+        let width = width.min(widest);
         let room = ctx.content_rect().height() - 2.0 * YuragiSpacing::GAP_32;
         let id = Id::unique("yuragi_modal");
         // As tall as the window allows, or it would scroll before it has to.

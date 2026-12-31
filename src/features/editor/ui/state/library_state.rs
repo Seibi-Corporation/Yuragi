@@ -1,4 +1,6 @@
-use super::super::super::data::models::{Diagram, Library, ObjectId, SavedCurve, Widget};
+use super::super::super::data::models::{
+    Diagram, Library, ObjectId, OwnAnimation, SavedCurve, Widget,
+};
 use super::super::super::data::repositories::WidgetRepository;
 use crate::core::errors::Failure;
 use crate::core::motion::YuragiCurve;
@@ -101,6 +103,26 @@ impl LibraryState {
         }
         self.library.curves.retain(|saved| saved.name != name);
         self.library.curves.push(SavedCurve { name, curve });
+        self.store();
+    }
+
+    #[must_use]
+    pub fn animations(&self) -> &[OwnAnimation] {
+        &self.library.animations
+    }
+
+    /// Keeps an animation. One with the same name becomes this one.
+    pub fn add_animation(&mut self, animation: &OwnAnimation) {
+        let all = &mut self.library.animations;
+        match all.iter_mut().find(|kept| kept.name == animation.name) {
+            Some(kept) => kept.clone_from(animation),
+            None => all.push(animation.clone()),
+        }
+        self.store();
+    }
+
+    pub fn remove_animation(&mut self, name: &str) {
+        self.library.animations.retain(|kept| kept.name != name);
         self.store();
     }
 

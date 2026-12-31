@@ -1,3 +1,4 @@
+mod animation_editor_test;
 mod camera_test;
 mod canvas_keyboard_test;
 mod canvas_pointer_test;
@@ -16,6 +17,7 @@ mod gestures_test;
 mod groups_test;
 mod library_state_test;
 mod morph_test;
+mod motion_text_test;
 mod movement_test;
 mod outline_test;
 mod play_test;

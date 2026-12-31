@@ -2,7 +2,7 @@ use std::f32::consts::TAU;
 
 use egui::vec2;
 
-use super::Pose;
+use super::super::super::models::Pose;
 
 const SHAKES: f32 = 3.0;
 const REACH: f32 = 0.3;

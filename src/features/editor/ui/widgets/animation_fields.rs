@@ -1,6 +1,8 @@
 use egui::Ui;
 
-use super::super::super::data::models::{Animation, Recipe, SavedCurve, Shape};
+use super::super::super::data::models::{
+    Animation, Diagram, OwnAnimation, Recipe, SavedCurve, Shape,
+};
 use super::super::state::{CurveTarget, EditorState, LibraryState};
 use super::editor_names::{preset_curves, recipe_name};
 use crate::core::l10n::YuragiTexts;
@@ -24,26 +26,40 @@ impl AnimationFields {
     ) {
         YuragiText::new(texts.editor_movement, YuragiTypography::LABEL).show(ui);
         let mut choices = vec![YuragiChoice { value: None, label: texts.editor_no_movement }];
+        let all = move_choices(texts, state.diagram(), library.animations());
         choices.extend(
-            recipes(texts).map(|one| YuragiChoice { value: Some(one.value), label: one.label }),
+            all.iter().map(|one| YuragiChoice { value: Some(one.value), label: one.label }),
         );
         let mut entrance = shape.entrance;
-        let chosen = entrance.map(|entrance| entrance.recipe);
+        let chosen = entrance.map(|entrance| MoveChoice::Recipe(entrance.recipe));
         let select = YuragiSelect::new(texts.editor_entrance, &choices);
-        if let Some(recipe) = select.show(ui, chosen) {
-            entrance = recipe.map(|recipe| match entrance {
-                Some(entrance) => Animation { recipe, ..entrance },
-                None => Animation::new(recipe, YuragiMotion::NORMAL),
-            });
-            // Choosing one shows it.
-            if let Some(entrance) = entrance {
-                state.preview(shape.id, entrance);
+        let target = CurveTarget::Entrance(shape.id);
+        match select.show(ui, chosen) {
+            Some(Some(MoveChoice::Library(index))) => {
+                if let Some(own) = library.animations().get(index) {
+                    state.use_animation(target, own, None);
+                }
+                return;
             }
+            Some(Some(MoveChoice::Recipe(recipe))) => {
+                let chosen = entrance.map_or_else(
+                    || Animation::new(recipe, YuragiMotion::NORMAL),
+                    |entrance| Animation { recipe, ..entrance },
+                );
+                // Choosing one shows it.
+                state.preview(shape.id, chosen);
+                entrance = Some(chosen);
+            }
+            Some(None) => entrance = None,
+            None => {}
         }
         if let Some(animation) = &mut entrance {
             Self::seconds(ui, texts, &mut animation.seconds);
             if Self::curve(ui, texts, library.curves(), &mut animation.curve) {
-                state.edit_curve(CurveTarget::Entrance(shape.id), animation.curve);
+                state.edit_curve(target, animation.curve);
+            }
+            if Self::steps(ui, texts) {
+                state.edit_animation(Some(target), texts);
             }
             let play = YuragiButton::new(texts.editor_preview, YuragiButtonVariant::Accent);
             if play.icon(YuragiIcons::PLAY).show(ui).clicked() {
@@ -55,21 +71,34 @@ impl AnimationFields {
         }
     }
 
-    /// Which movement it is, how long and with what curve. Says if the person
-    /// wants to edit the curve.
+    /// Which movement it is, how long and with what curve. Says what the
+    /// person asks for besides that.
     pub fn animation(
         ui: &mut Ui,
         texts: &YuragiTexts,
+        choices: &[YuragiChoice<'_, MoveChoice>],
         curves: &[SavedCurve],
         animation: &mut Animation,
-    ) -> bool {
-        let choices: Vec<_> = recipes(texts).collect();
-        let select = YuragiSelect::new(texts.editor_movement, &choices);
-        if let Some(recipe) = select.show(ui, animation.recipe) {
-            animation.recipe = recipe;
+    ) -> Option<AnimationAsk> {
+        let select = YuragiSelect::new(texts.editor_movement, choices);
+        match select.show(ui, MoveChoice::Recipe(animation.recipe)) {
+            Some(MoveChoice::Library(index)) => return Some(AnimationAsk::Use(index)),
+            Some(MoveChoice::Recipe(recipe)) => animation.recipe = recipe,
+            None => {}
         }
         Self::seconds(ui, texts, &mut animation.seconds);
-        Self::curve(ui, texts, curves, &mut animation.curve)
+        let curve = Self::curve(ui, texts, curves, &mut animation.curve);
+        let steps = Self::steps(ui, texts);
+        if curve {
+            return Some(AnimationAsk::Curve(animation.curve));
+        }
+        steps.then_some(AnimationAsk::Steps)
+    }
+
+    /// Says if the person wants to edit its steps.
+    fn steps(ui: &mut Ui, texts: &YuragiTexts) -> bool {
+        let edit = YuragiButton::new(texts.motion_edit, YuragiButtonVariant::Secondary);
+        edit.show(ui).clicked()
     }
 
     pub fn seconds(ui: &mut Ui, texts: &YuragiTexts, seconds: &mut f32) {
@@ -100,9 +129,45 @@ impl AnimationFields {
     }
 }
 
-fn recipes(texts: &YuragiTexts) -> impl Iterator<Item = YuragiChoice<'static, Recipe>> {
-    let all = Recipe::ALL.map(|value| YuragiChoice { value, label: recipe_name(value, texts) });
-    all.into_iter()
+/// What a list of movements offers.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum MoveChoice {
+    /// One of the app, or one that the diagram already has.
+    Recipe(Recipe),
+    /// One that the person keeps, by its place.
+    Library(usize),
+}
+
+/// What a person asks for besides changing a field.
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub enum AnimationAsk {
+    Curve(YuragiCurve),
+    Steps,
+    Use(usize),
+}
+
+/// Every movement there is: the ones of the person first.
+pub fn move_choices<'a>(
+    texts: &YuragiTexts,
+    diagram: &'a Diagram,
+    kept: &'a [OwnAnimation],
+) -> Vec<YuragiChoice<'a, MoveChoice>> {
+    let here = diagram.animations();
+    let own = here.iter().map(|(id, own)| YuragiChoice {
+        value: MoveChoice::Recipe(Recipe::Own(*id)),
+        label: own.name.as_str(),
+    });
+    let rest = kept.iter().enumerate();
+    let rest = rest.filter(|(_, one)| !here.values().any(|own| own.name == one.name));
+    let rest = rest.map(|(index, one)| YuragiChoice {
+        value: MoveChoice::Library(index),
+        label: one.name.as_str(),
+    });
+    let recipes = Recipe::ALL.map(|recipe| YuragiChoice {
+        value: MoveChoice::Recipe(recipe),
+        label: recipe_name(recipe, texts),
+    });
+    own.chain(rest).chain(recipes).collect()
 }
 
 /// The curves of the app, and then the ones of the person.

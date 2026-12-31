@@ -1,4 +1,6 @@
+mod animation_editor;
 mod animation_fields;
+mod animation_preview;
 mod background_panel;
 mod canvas;
 mod canvas_connectors;
@@ -20,13 +22,16 @@ mod panel_tile;
 mod part_painter;
 mod play_bar;
 mod play_canvas;
+mod point_track;
 mod rules_panel;
 mod save_question;
 mod shape_painter;
 mod shapes_panel;
 mod shortcuts;
 mod status_bar;
+mod step_fields;
 
+pub use animation_editor::AnimationEditor;
 pub use background_panel::BackgroundPanel;
 pub use canvas::Canvas;
 pub use curve_editor::CurveEditor;

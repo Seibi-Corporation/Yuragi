@@ -182,6 +182,17 @@ impl Scene {
         harness
     }
 
+    /// The panel of animations, for the entrance of the first shape.
+    pub fn open_animation(self) -> AppHarness {
+        let mut harness = self.open_selected();
+        let editor = harness.state_mut().editor_mut();
+        let id = editor.selection().single().unwrap();
+        editor.set_entrance(id, Some(Animation::new(Recipe::Drop, 1.0)));
+        editor.edit_animation(Some(CurveTarget::Entrance(id)), self.language.texts());
+        harness.run_steps(3);
+        harness
+    }
+
     /// The question before losing changes.
     pub fn open_question(self) -> AppHarness {
         let mut harness = self.open_sample();

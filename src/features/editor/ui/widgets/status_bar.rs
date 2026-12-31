@@ -1,12 +1,12 @@
 use egui::{Align, Layout, Ui};
 
-use super::super::state::{DocumentState, EditorState};
+use super::super::state::{Camera, DocumentState, EditorState};
 use super::EditorCommand;
 use super::editor_toolbar::{command_button, tip};
 use crate::core::constants::YuragiShortcuts;
 use crate::core::l10n::YuragiTexts;
-use crate::core::theme::{YuragiColors, YuragiSpacing, YuragiTypography};
-use crate::core::widgets::{YuragiButton, YuragiButtonVariant, YuragiText};
+use crate::core::theme::{YuragiColors, YuragiIcons, YuragiSpacing, YuragiTypography};
+use crate::core::widgets::{YuragiButton, YuragiButtonVariant, YuragiIconButton, YuragiText};
 
 /// The name of the diagram, whether it is saved, and the zoom.
 pub struct StatusBar;
@@ -31,6 +31,12 @@ impl StatusBar {
                 command_button(ui, texts, state, EditorCommand::ZoomIn);
                 zoom(ui, texts, state);
                 command_button(ui, texts, state, EditorCommand::ZoomOut);
+                let label = texts.motion_title;
+                let tip = tip(ui, texts, label, YuragiShortcuts::ANIMATIONS);
+                let button = YuragiIconButton::new(YuragiIcons::ANIMATION, label);
+                if button.tip(&tip).show(ui).clicked() {
+                    state.edit_animation(None, texts);
+                }
                 ui.with_layout(Layout::left_to_right(Align::Center), |ui| {
                     ui.spacing_mut().item_spacing.x = YuragiSpacing::GAP_12;
                     YuragiText::new(saved, YuragiTypography::CAPTION).color(muted).show(ui);
@@ -47,7 +53,7 @@ fn zoom(ui: &mut Ui, texts: &YuragiTexts, state: &mut EditorState) {
     let button = YuragiButton::new(&label, YuragiButtonVariant::Text).compact();
     let tip = tip(ui, texts, texts.editor_zoom_reset, YuragiShortcuts::ZOOM_RESET);
     if button.show(ui).on_hover_text(tip).clicked() {
-        state.camera.reset_zoom();
+        state.camera.glide(Camera::reset_zoom);
     }
 }
 

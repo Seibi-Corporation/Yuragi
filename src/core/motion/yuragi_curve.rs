@@ -51,6 +51,9 @@ impl YuragiCurve {
     #[must_use]
     pub fn at(self, time: f32) -> f32 {
         let time = time.clamp(0.0, 1.0);
+        if time <= 0.0 || time >= 1.0 {
+            return time;
+        }
         // Across, the curve only goes forward, so halving always finds it.
         let (mut low, mut high) = (0.0, 1.0);
         for _ in 0..24 {

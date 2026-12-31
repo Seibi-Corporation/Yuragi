@@ -2,7 +2,7 @@ use std::f32::consts::PI;
 
 use egui::Vec2;
 
-use super::Pose;
+use super::super::super::models::Pose;
 
 const GROWS: f32 = 0.18;
 

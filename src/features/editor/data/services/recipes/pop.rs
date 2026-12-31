@@ -1,6 +1,6 @@
 use egui::Vec2;
 
-use super::Pose;
+use super::super::super::models::Pose;
 
 /// How small it starts.
 const FROM: f32 = 0.4;

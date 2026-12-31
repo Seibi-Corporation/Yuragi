@@ -32,6 +32,10 @@ impl YuragiSizes {
     /// The editor of curves, and the square where the curve is.
     pub const CURVE_EDITOR: f32 = 480.0;
     pub const CURVE_PLOT: f32 = 200.0;
+    pub const ANIMATION_EDITOR: f32 = 800.0;
+    /// From here on, its code goes at the side of its fields.
+    pub const ANIMATION_COLUMNS: f32 = 640.0;
+    pub const ANIMATION_PREVIEW: f32 = 132.0;
     pub const DIALOG: f32 = 400.0;
     /// Width of the horizontal logo on the start screen.
     pub const LOGO: f32 = 260.0;

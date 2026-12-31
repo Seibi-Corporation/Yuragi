@@ -1,6 +1,6 @@
 use egui::vec2;
 
-use super::Pose;
+use super::super::super::models::Pose;
 
 /// Comes from the left, as wide as itself.
 pub fn pose(done: f32) -> Pose {

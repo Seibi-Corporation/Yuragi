@@ -1,6 +1,6 @@
 use std::f32::consts::TAU;
 
-use super::Pose;
+use super::super::super::models::Pose;
 
 /// One whole turn.
 pub fn pose(done: f32) -> Pose {

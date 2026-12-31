@@ -231,31 +231,6 @@ impl YuragiIcons {
         ],
         &[(12.0, 12.0, 9.0)],
     );
-    pub const MOTION: YuragiIcon = icon(
-        "motion",
-        &[
-            &[
-                (3.0, 9.0),
-                (6.0, 7.0),
-                (9.0, 9.0),
-                (12.0, 11.0),
-                (15.0, 9.0),
-                (18.0, 7.0),
-                (21.0, 9.0),
-            ],
-            &[
-                (3.0, 16.0),
-                (6.0, 14.0),
-                (9.0, 16.0),
-                (12.0, 18.0),
-                (15.0, 16.0),
-                (18.0, 14.0),
-                (21.0, 16.0),
-            ],
-        ],
-        &[],
-    );
-
     pub const ALL: &'static [YuragiIcon] = &[
         Self::ARROW,
         Self::BACK,
@@ -288,10 +263,11 @@ impl YuragiIcons {
         Self::THEME,
         Self::LANGUAGE,
         Self::MOTION,
+        Self::ANIMATION,
     ];
 }
 
-const fn icon(
+pub(super) const fn icon(
     name: &'static str,
     lines: &'static [&'static [(f32, f32)]],
     circles: &'static [(f32, f32, f32)],

@@ -1,6 +1,6 @@
 use serde::{Deserialize, Serialize};
 
-use super::{Animation, ObjectId};
+use super::{Animation, ObjectId, OwnId};
 use crate::core::motion::YuragiCurve;
 use crate::core::theme::YuragiSwatch;
 
@@ -97,7 +97,12 @@ impl Rule {
 
     /// The same rule about other objects, or `None` when one is missing.
     #[must_use]
-    pub fn moved(&self, id: ObjectId, find: impl Fn(ObjectId) -> Option<ObjectId>) -> Option<Self> {
+    pub fn moved(
+        &self,
+        id: ObjectId,
+        find: impl Fn(ObjectId) -> Option<ObjectId>,
+        own: impl Fn(OwnId) -> OwnId,
+    ) -> Option<Self> {
         let only_if = match self.only_if {
             Some(condition) => Some(Condition { object: find(condition.object)?, ..condition }),
             None => None,
@@ -107,6 +112,7 @@ impl Rule {
             Effect::Morph { into, seconds, curve } => {
                 Effect::Morph { into: find(into)?, seconds, curve }
             }
+            Effect::Animate(animation) => Effect::Animate(animation.renumbered(own)),
             then => then,
         };
         Some(Self { id, source, target, only_if, then, ..self.clone() })

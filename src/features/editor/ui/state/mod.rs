@@ -1,3 +1,5 @@
+mod act;
+mod animation_editing;
 mod camera;
 mod commands;
 mod copies;
@@ -13,6 +15,7 @@ mod selection;
 mod stage;
 mod text_draft;
 
+pub use animation_editing::AnimationEditing;
 pub use camera::Camera;
 pub use curve_editing::{CurveEditing, CurveTarget};
 pub use document_state::{DocumentAction, DocumentState, Notice};
