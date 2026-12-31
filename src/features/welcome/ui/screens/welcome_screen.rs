@@ -43,6 +43,9 @@ impl WelcomeScreen {
                 YuragiText::body(texts.welcome_message).color(muted).show(ui);
             });
             ui.add_space(YuragiSpacing::GAP_32);
+            // Never as far as the drops.
+            let width = ui.available_width().min(YuragiSizes::TEXT_MAX);
+            ui.set_max_width(width);
             ui.horizontal_wrapped(|ui| {
                 let start = YuragiButton::new(texts.welcome_start, YuragiButtonVariant::Primary);
                 if start.icon(YuragiIcons::ARROW).show(ui).clicked() {
