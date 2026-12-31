@@ -1,6 +1,6 @@
 use egui::{CursorIcon, PointerButton, Pos2, Rect, Sense, Stroke, StrokeKind, Ui, Vec2, vec2};
 
-use super::super::super::data::models::{Shape, Side};
+use super::super::super::data::models::{End, Shape, Side};
 use super::super::state::{EditorState, Gesture, Grip};
 use super::canvas::{follow, object_id, press};
 use crate::core::theme::{YuragiBorders, YuragiCanvas, YuragiColors};
@@ -91,6 +91,10 @@ fn under_pointer<'a>(ui: &Ui, state: &'a EditorState) -> Option<&'a Shape> {
 fn dots(ui: &Ui, state: &mut EditorState, shape: &Shape) {
     let colors = YuragiColors::of(ui.ctx());
     let frame = state.camera.rect_to_screen(state.stage.frame(shape));
+    if !shape.pins.is_empty() {
+        pins(ui, state, shape, frame);
+        return;
+    }
     for side in Side::ALL {
         let place: Pos2 = side.middle(frame) + side.direction() * YuragiCanvas::DOT_DISTANCE;
         let area = Rect::from_center_size(place, Vec2::splat(YuragiCanvas::HANDLE_HIT));
@@ -114,6 +118,29 @@ fn dots(ui: &Ui, state: &mut EditorState, shape: &Shape) {
             ui.set_cursor_icon(CursorIcon::Crosshair);
         }
         let stroke = Stroke::new(YuragiBorders::THICK, colors.selection);
+        ui.painter().circle(place, YuragiCanvas::DOT, fill, stroke);
+    }
+}
+
+/// The pins take the place of the dots: a drag from one joins it to another.
+fn pins(ui: &Ui, state: &mut EditorState, shape: &Shape, frame: Rect) {
+    let colors = YuragiColors::of(ui.ctx());
+    for pin in &shape.pins {
+        let place = pin.place(frame);
+        let area = Rect::from_center_size(place, Vec2::splat(YuragiCanvas::HANDLE_HIT));
+        let id = object_id(shape.id).with(("pin", pin.id));
+        let response = ui.interact(area, id, Sense::drag() - Sense::FOCUSABLE);
+        if response.drag_started_by(PointerButton::Primary)
+            && let Some(start) = press(ui, state)
+        {
+            state.start_connector(End { shape: shape.id, pin: Some(pin.id) }, start);
+        }
+        follow(ui, &response, state);
+        if response.hovered() || response.dragged() {
+            ui.set_cursor_icon(CursorIcon::Crosshair);
+        }
+        let stroke = Stroke::new(YuragiBorders::THICK, colors.selection);
+        let fill = if response.hovered() { colors.selection } else { colors.surface };
         ui.painter().circle(place, YuragiCanvas::DOT, fill, stroke);
     }
 }

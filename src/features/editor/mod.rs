@@ -5,9 +5,10 @@ mod ui;
 
 pub use data::models::{
     Animation, Background, Block, BlockKind, Check, Condition, Connector, Contour, Diagram,
-    Drawing, Effect, Event, Expression, Formula, FormulaTarget, GestureKind, GestureMove, Gestures,
-    Knot, Library, Looks, ObjectId, OwnAnimation, OwnId, Paint, Pattern, Picture, Pose, Recipe,
-    Rule, SavedCurve, Script, Shape, ShapeKind, Side, Slot, StateTag, Step, Widget, WorkDraft,
+    Drawing, Effect, End, Event, Expression, Flow, Formula, FormulaTarget, GestureKind,
+    GestureMove, Gestures, Knot, Library, Looks, ObjectId, OwnAnimation, OwnId, Paint, Pattern,
+    Picture, Pin, Pose, Recipe, Rule, SavedCurve, Script, Shape, ShapeKind, Side, Slot, StateTag,
+    Step, Widget, WorkDraft,
 };
 pub use data::repositories::{
     DiagramRepository, FileDiagramRepository, FileWidgetRepository, WidgetRepository,

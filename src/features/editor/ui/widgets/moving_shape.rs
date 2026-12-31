@@ -10,6 +10,7 @@ use super::canvas_text::{lay_out, paint_text};
 use super::drawing_painter::{DrawingPainter, Look};
 use super::liquid_shape::LiquidShape;
 use super::photo_painter::{PhotoPainter, fan};
+use super::pin_painter::PinPainter;
 use super::shape_painter::ShapePainter;
 use crate::core::motion::SoftBody;
 use crate::core::theme::{YuragiCanvas, YuragiSwatchColors, YuragiTheme};
@@ -59,6 +60,7 @@ fn paint_in(painter: &Painter, shape: &Shape, frame: Rect, zoom: f32, has_words:
     DrawingPainter::paint(painter, shape, frame, zoom);
     let colors = look(shape, colors);
     ShapePainter::paint(painter, shape.kind, frame, colors, outline, zoom, shape.level);
+    PinPainter::paint(painter, shape, frame, zoom);
     if has_words {
         paint_text(painter, shape, frame, zoom);
     }

@@ -122,7 +122,7 @@ fn connectors(
         paint_route(
             ui.painter(),
             camera,
-            &ConnectorRoute::between(stage.frame(from), stage.frame(to)),
+            &ConnectorRoute::of(one, (from, stage.frame(from)), (to, stage.frame(to))),
             color,
         );
     }

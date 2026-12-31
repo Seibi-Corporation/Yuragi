@@ -741,9 +741,9 @@
   "@editorAsksNo": {
     "description": "The widget does not ask for this part"
   },
-  "editorAsksYes": "ask words and color",
+  "editorAsksYes": "ask for it",
   "@editorAsksYes": {
-    "description": "The widget asks for this part"
+    "description": "The widget asks for the words and the color of this part"
   },
   "editorAsked": "This widget asks for",
   "@editorAsked": {
@@ -847,5 +847,67 @@
   "editorPartsEmpty": "Draw something, or drop an SVG here.",
   "@editorPartsEmpty": {
     "description": "The widget has no parts yet"
+  },
+  "editorPins": "Connection points",
+  "@editorPins": {
+    "description": "Title: the pins of a shape"
+  },
+  "editorPinsHint": "Say exactly where the connectors arrive and leave.",
+  "@editorPinsHint": {
+    "description": "What the pins are for"
+  },
+  "editorPinIn": "Input point",
+  "@editorPinIn": {
+    "description": "Adds a pin where connectors arrive, and its kind"
+  },
+  "editorPinOut": "Output point",
+  "@editorPinOut": {
+    "description": "Adds a pin where connectors leave, and its kind"
+  },
+  "editorPinName": "Name of point {number}",
+  "@editorPinName": {
+    "description": "Field of a pin",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "editorPinFlow": "Kind",
+  "@editorPinFlow": {
+    "description": "Whether a pin is an input or an output"
+  },
+  "editorPinSide": "Side",
+  "@editorPinSide": {
+    "description": "The side of the shape where a pin is"
+  },
+  "editorPinAlong": "Place on the side (%)",
+  "@editorPinAlong": {
+    "description": "How far along the side a pin is"
+  },
+  "editorPinRemove": "Remove point {name}",
+  "@editorPinRemove": {
+    "description": "Button that takes a pin out",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "editorSideTop": "top",
+  "@editorSideTop": {
+    "description": "A side"
+  },
+  "editorSideRight": "right",
+  "@editorSideRight": {
+    "description": "A side"
+  },
+  "editorSideBottom": "bottom",
+  "@editorSideBottom": {
+    "description": "A side"
+  },
+  "editorSideLeft": "left",
+  "@editorSideLeft": {
+    "description": "A side"
   }
 }

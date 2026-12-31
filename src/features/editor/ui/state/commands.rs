@@ -2,7 +2,7 @@
 
 use egui::{Pos2, Rect, Vec2};
 
-use super::super::super::data::models::{Background, ObjectId, ShapeKind, Side};
+use super::super::super::data::models::{Background, End, ObjectId, ShapeKind, Side};
 use super::super::super::data::services::Snapping;
 use super::{Camera, Change, EditorState, TextDraft};
 use crate::core::theme::{YuragiCanvas, YuragiSwatch};
@@ -27,8 +27,9 @@ impl EditorState {
         Some(self.add_connected(from, frame))
     }
 
-    pub(super) fn add_connected(&mut self, from: ObjectId, frame: Rect) -> ObjectId {
-        let like = self.diagram.shape(from).map(|shape| (shape.kind, shape.swatch));
+    pub(super) fn add_connected(&mut self, from: impl Into<End>, frame: Rect) -> ObjectId {
+        let from = from.into();
+        let like = self.diagram.shape(from.shape).map(|shape| (shape.kind, shape.swatch));
         let (kind, swatch) = like
             .filter(|(kind, _)| !matches!(kind, ShapeKind::Picture | ShapeKind::Drawing))
             .unwrap_or((ShapeKind::Rounded, YuragiSwatch::default()));

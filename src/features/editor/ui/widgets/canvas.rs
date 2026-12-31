@@ -97,7 +97,7 @@ pub fn follow(ui: &Ui, response: &Response, state: &mut EditorState) {
     }
     if response.drag_stopped_by(PointerButton::Primary) {
         let from = match state.gesture() {
-            Some(super::super::state::Gesture::Connect { from, .. }) => Some(*from),
+            Some(super::super::state::Gesture::Connect { from, .. }) => Some(from.shape),
             _ => None,
         };
         let target = shape_at(state, place).filter(|target| Some(*target) != from);

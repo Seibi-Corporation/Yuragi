@@ -56,6 +56,9 @@ impl YuragiCanvas {
     /// How many parts an SVG can have, and how much a small one grows.
     pub const SVG_PARTS: usize = 3000;
     pub const SVG_GROWS: f32 = 4.0;
+    /// The dot of a pin, and how far inside its name is.
+    pub const PIN: f32 = 4.0;
+    pub const PIN_WORDS: f32 = 8.0;
     /// The dot of a point, the one of its handle, and the one that adds a point.
     pub const KNOT: f32 = 5.0;
     pub const KNOT_HANDLE: f32 = 4.0;

@@ -166,7 +166,7 @@
   "editorPartName": "Nombre de esta parte",
   "editorAsks": "Al usar el widget",
   "editorAsksNo": "se queda igual",
-  "editorAsksYes": "preguntar palabras y color",
+  "editorAsksYes": "preguntar",
   "editorAsked": "Este widget te pregunta",
   "editorAskedWords": "Palabras de {name}",
   "editorAskedColor": "Color de {name}",
@@ -188,5 +188,18 @@
   "editorOrderDown": "de arriba abajo",
   "editorDelay": "Espera antes (s)",
   "editorPartsHint": "De la de arriba a la de abajo. Elige una para cambiarla.",
-  "editorPartsEmpty": "Dibuja algo o suelta aquí un SVG."
+  "editorPartsEmpty": "Dibuja algo o suelta aquí un SVG.",
+  "editorPins": "Puntos de conexión",
+  "editorPinsHint": "Di exactamente por dónde entran y salen los conectores.",
+  "editorPinIn": "Punto de entrada",
+  "editorPinOut": "Punto de salida",
+  "editorPinName": "Nombre del punto {number}",
+  "editorPinFlow": "Tipo",
+  "editorPinSide": "Lado",
+  "editorPinAlong": "Lugar en el lado (%)",
+  "editorPinRemove": "Quitar punto {name}",
+  "editorSideTop": "arriba",
+  "editorSideRight": "derecha",
+  "editorSideBottom": "abajo",
+  "editorSideLeft": "izquierda"
 }

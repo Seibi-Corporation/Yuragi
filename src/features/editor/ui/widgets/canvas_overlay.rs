@@ -1,8 +1,8 @@
 //! What is drawn around the diagram and is not part of it.
 
-use egui::{Context, LayerId, Order, Painter, Rect, Stroke, StrokeKind, Ui};
+use egui::{Context, LayerId, Order, Painter, Pos2, Rect, Stroke, StrokeKind, Ui};
 
-use super::super::super::data::models::{Diagram, Pattern};
+use super::super::super::data::models::{Diagram, Pattern, Side};
 use super::super::super::data::services::ConnectorRoute;
 use super::super::state::{Camera, EditorState, Gesture, NewObject};
 use super::canvas_connectors::paint_route;
@@ -10,6 +10,7 @@ use super::canvas_text::paint_text;
 use super::drawing_painter::DrawingPainter;
 use super::moving_shape::look;
 use super::photo_painter::PhotoPainter;
+use super::pin_painter::PinPainter;
 use super::shape_painter::ShapePainter;
 use crate::core::theme::{
     YuragiBorders, YuragiCanvas, YuragiColors, YuragiRadius, YuragiSwatch, YuragiTheme,
@@ -72,9 +73,19 @@ pub fn gesture(ui: &Ui, state: &EditorState) {
             ui.painter().rect_stroke(area, 0.0, stroke, StrokeKind::Middle);
         }
         Some(Gesture::Connect { from, pointer }) => {
-            let Some(shape) = state.diagram().shape(*from) else { return };
+            let Some(shape) = state.diagram().shape(from.shape) else { return };
+            let start = shape.pin(from.pin).map(|pin| (pin.place(shape.frame), pin.side));
+            let goal = state.pin_at(*pointer).filter(|end| end.shape != from.shape);
+            let goal = goal.and_then(|end| {
+                let shape = state.diagram().shape(end.shape)?;
+                shape.pin(end.pin).map(|pin| (pin.place(shape.frame), pin.side))
+            });
+            if start.is_some() || goal.is_some() {
+                pin_gesture(ui, camera, shape.frame, start, goal, *pointer);
+                return;
+            }
             let target = super::canvas::shape_at(state, *pointer)
-                .filter(|target| target != from)
+                .filter(|target| *target != from.shape)
                 .and_then(|target| state.diagram().shape(target));
             let end = target.map_or_else(|| Rect::from_pos(*pointer), |target| target.frame);
             paint_route(ui.painter(), camera, &ConnectorRoute::between(shape.frame, end), color);
@@ -85,6 +96,36 @@ pub fn gesture(ui: &Ui, state: &EditorState) {
             }
         }
         _ => {}
+    }
+}
+
+type Place = (Pos2, Side);
+
+/// The connector that comes from a pin, or arrives at one.
+fn pin_gesture(
+    ui: &Ui,
+    camera: &Camera,
+    frame: Rect,
+    start: Option<Place>,
+    goal: Option<Place>,
+    pointer: Pos2,
+) {
+    let color = YuragiColors::of(ui.ctx()).selection;
+    let route = if let Some(end) = goal {
+        let nearest = Side::ALL.map(|side| (side.middle(frame), side)).into_iter();
+        let nearest =
+            nearest.min_by(|one, two| one.0.distance(end.0).total_cmp(&two.0.distance(end.0)));
+        let Some(start) = start.or(nearest) else { return };
+        ConnectorRoute::joined(start, end)
+    } else {
+        let Some((start, _)) = start else { return };
+        vec![start, pointer]
+    };
+    paint_route(ui.painter(), camera, &route, color);
+    if let Some((place, _)) = goal {
+        let stroke = Stroke::new(YuragiBorders::THICK, color);
+        let radius = YuragiCanvas::DOT + YuragiBorders::THICK;
+        ui.painter().circle_stroke(camera.to_screen(place), radius, stroke);
     }
 }
 
@@ -126,7 +167,7 @@ pub fn picture(painter: &Painter, content: &Diagram, place: Rect, theme: YuragiT
     let camera = Camera::picture(place, bounds);
     for one in content.connectors() {
         if let (Some(from), Some(to)) = (content.shape(one.from), content.shape(one.to)) {
-            let route = ConnectorRoute::between(from.frame, to.frame);
+            let route = ConnectorRoute::of(one, (from, from.frame), (to, to.frame));
             paint_route(painter, &camera, &route, YuragiColors::for_theme(theme).text);
         }
     }
@@ -138,5 +179,6 @@ pub fn picture(painter: &Painter, content: &Diagram, place: Rect, theme: YuragiT
         DrawingPainter::paint(painter, shape, frame, zoom);
         let colors = look(shape, shape.swatch.colors(theme));
         ShapePainter::paint(painter, shape.kind, frame, colors, outline, zoom, shape.level);
+        PinPainter::paint(painter, shape, frame, zoom);
     }
 }

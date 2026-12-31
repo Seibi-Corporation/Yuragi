@@ -4,8 +4,8 @@ use std::sync::Arc;
 use egui::{Rect, Vec2};
 
 use super::{
-    Animation, Background, Connector, ObjectId, OwnAnimation, OwnId, Script, Shape, ShapeKind,
-    Shapes,
+    Animation, Background, Connector, End, ObjectId, OwnAnimation, OwnId, Pin, Script, Shape,
+    ShapeKind, Shapes,
 };
 use crate::core::theme::YuragiSwatch;
 
@@ -92,14 +92,16 @@ impl Diagram {
             && are_joined
             && have_objects
             && last_id < u32::MAX;
-        fits.then(|| Self {
+        let diagram = fits.then(|| Self {
             shapes: shapes.into_iter().collect(),
             connectors: Arc::new(connectors),
             scripts: Arc::new(scripts),
             animations: Arc::new(animations),
             last_id,
             background,
-        })
+        })?;
+        let are_joined = diagram.connectors.iter().all(|one| diagram.can_join(one));
+        are_joined.then_some(diagram)
     }
 
     /// The box around every shape, or `None` when there are none.
@@ -116,15 +118,48 @@ impl Diagram {
 
     /// `None` when it would join a shape with itself, repeat a connector or
     /// touch a shape that is not here.
-    pub fn connect(&mut self, from: ObjectId, to: ObjectId) -> Option<ObjectId> {
-        let repeated = self.connectors.iter().any(|one| one.from == from && one.to == to);
-        let both_exist = self.shape(from).is_some() && self.shape(to).is_some();
-        if from == to || repeated || !both_exist {
+    pub fn connect(&mut self, from: impl Into<End>, to: impl Into<End>) -> Option<ObjectId> {
+        let (from, to) = (from.into(), to.into());
+        let one = Connector {
+            id: ObjectId::default(),
+            from: from.shape,
+            to: to.shape,
+            from_pin: from.pin,
+            to_pin: to.pin,
+        };
+        let is_new = |other: &Connector| Connector { id: one.id, ..other.clone() } != one;
+        if from.shape == to.shape || !self.can_join(&one) || !self.connectors.iter().all(is_new) {
             return None;
         }
         let id = self.next_id();
-        Arc::make_mut(&mut self.connectors).push(Connector { id, from, to });
+        Arc::make_mut(&mut self.connectors).push(Connector { id, ..one });
         Some(id)
+    }
+
+    /// Its shapes are here, with the pins it says.
+    fn can_join(&self, one: &Connector) -> bool {
+        [(one.from, one.from_pin), (one.to, one.to_pin)].into_iter().all(|(id, pin)| {
+            self.shape(id).is_some_and(|shape| pin.is_none() || shape.pin(pin).is_some())
+        })
+    }
+
+    /// Changes the pins of a shape. The connectors of the ones that go away
+    /// stay, and go to the nearest side.
+    pub fn set_pins(&mut self, id: ObjectId, pins: Vec<Pin>) {
+        let is_there = |pin: Option<u32>| pins.iter().any(|one| Some(one.id) == pin);
+        if self.connectors.iter().any(|one| one.from == id || one.to == id) {
+            for one in Arc::make_mut(&mut self.connectors) {
+                if one.from == id {
+                    one.from_pin = one.from_pin.filter(|pin| is_there(Some(*pin)));
+                }
+                if one.to == id {
+                    one.to_pin = one.to_pin.filter(|pin| is_there(Some(*pin)));
+                }
+            }
+        }
+        if let Some(shape) = self.shapes.get_mut(id) {
+            shape.pins = pins;
+        }
     }
 
     /// Takes objects out, and the connectors and rules that would be left
@@ -200,7 +235,7 @@ impl Diagram {
             if let (Some(from), Some(to)) = (new_ids.get(&one.from), new_ids.get(&one.to)) {
                 // They were right there, so they are right here.
                 let id = self.next_id();
-                let connector = Connector { id, from: *from, to: *to };
+                let connector = Connector { id, from: *from, to: *to, ..one.clone() };
                 Arc::make_mut(&mut self.connectors).push(connector);
             }
         }

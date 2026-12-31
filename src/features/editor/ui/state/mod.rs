@@ -17,6 +17,7 @@ mod library_state;
 mod on_demand;
 mod pen;
 mod pictures;
+mod pins;
 mod points;
 mod scripts;
 mod selection;

@@ -3,7 +3,7 @@
 
 use egui::{Pos2, Rect, Vec2, vec2};
 
-use super::super::super::data::models::{Contour, Diagram, ObjectId, ShapeKind};
+use super::super::super::data::models::{Contour, Diagram, End, ObjectId, ShapeKind};
 use super::super::super::data::services::Snapping;
 use super::{EditorState, KnotId, KnotPart};
 use crate::core::theme::YuragiCanvas;
@@ -56,7 +56,7 @@ pub enum Gesture {
     },
     /// A connector that still looks for its end.
     Connect {
-        from: ObjectId,
+        from: End,
         pointer: Pos2,
     },
     /// A box that selects what it touches, besides what was selected.
@@ -90,8 +90,8 @@ impl EditorState {
         }
     }
 
-    pub fn start_connector(&mut self, from: ObjectId, pointer: Pos2) {
-        self.start(Gesture::Connect { from, pointer });
+    pub fn start_connector(&mut self, from: impl Into<End>, pointer: Pos2) {
+        self.start(Gesture::Connect { from: from.into(), pointer });
     }
 
     pub fn start_marquee(&mut self, start: Pos2, keep: bool) {
@@ -198,18 +198,6 @@ impl EditorState {
             }
             NewObject::Widget(content) => self.add_widget(content, center),
         }
-    }
-
-    /// On a shape it joins both; on nothing, it adds the shape that is missing.
-    fn finish_connector(&mut self, from: ObjectId, pointer: Pos2, target: Option<ObjectId>) {
-        if let Some(target) = target {
-            self.change(None, |diagram| diagram.connect(from, target));
-            return;
-        }
-        let Some(size) = self.diagram.shape(from).map(|shape| shape.frame.size()) else { return };
-        let corner = pointer - size / 2.0;
-        let corner = Pos2::new(Snapping::on_grid(corner.x), Snapping::on_grid(corner.y));
-        self.add_connected(from, Rect::from_min_size(corner, size));
     }
 
     /// Leaves everything as it was before the drag.

@@ -8,7 +8,7 @@ use serde::{Deserialize, Serialize};
 
 use super::super::models::{
     Animation, Background, Connector, Diagram, Drawing, Looks, ObjectId, OwnAnimation, OwnId,
-    Picture, Rule, Script, Shape, ShapeKind, WorkDraft,
+    Picture, Pin, Rule, Script, Shape, ShapeKind, WorkDraft,
 };
 use super::PictureReader;
 use crate::core::errors::Failure;
@@ -72,6 +72,8 @@ struct ShapeEntry {
     states: Looks,
     #[serde(default, skip_serializing_if = "std::ops::Not::not")]
     asks: bool,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pins: Vec<Pin>,
 }
 
 /// Most shapes have no level, and their files need not say so.
@@ -107,6 +109,7 @@ impl DiagramFile {
             name: shape.name.clone(),
             states: shape.looks.clone(),
             asks: shape.is_asked,
+            pins: shape.pins.clone(),
         });
         let shapes = shapes.collect();
         Self {
@@ -188,6 +191,7 @@ impl ShapeEntry {
             && (0.0..=Shape::FULL).contains(&self.level)
             && self.entrance.is_none_or(|entrance| entrance.is_right())
             && self.states.is_right(has_picture)
+            && self.pins.iter().all(Pin::is_right)
             && self.group.is_none_or(|group| group < u32::MAX / 2);
         is_right.then(|| Shape {
             id: self.id,
@@ -203,6 +207,7 @@ impl ShapeEntry {
             name: self.name,
             looks: self.states,
             is_asked: self.asks,
+            pins: self.pins,
         })
     }
 }

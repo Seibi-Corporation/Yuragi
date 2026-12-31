@@ -421,7 +421,7 @@ pub struct YuragiTexts {
     pub editor_asks: &'static str,
     /// The widget does not ask for this part
     pub editor_asks_no: &'static str,
-    /// The widget asks for this part
+    /// The widget asks for the words and the color of this part
     pub editor_asks_yes: &'static str,
     /// Fields that a widget asks for
     pub editor_asked: &'static str,
@@ -467,6 +467,32 @@ pub struct YuragiTexts {
     pub editor_parts_hint: &'static str,
     /// The widget has no parts yet
     pub editor_parts_empty: &'static str,
+    /// Title: the pins of a shape
+    pub editor_pins: &'static str,
+    /// What the pins are for
+    pub editor_pins_hint: &'static str,
+    /// Adds a pin where connectors arrive, and its kind
+    pub editor_pin_in: &'static str,
+    /// Adds a pin where connectors leave, and its kind
+    pub editor_pin_out: &'static str,
+    /// Field of a pin
+    editor_pin_name_template: &'static str,
+    /// Whether a pin is an input or an output
+    pub editor_pin_flow: &'static str,
+    /// The side of the shape where a pin is
+    pub editor_pin_side: &'static str,
+    /// How far along the side a pin is
+    pub editor_pin_along: &'static str,
+    /// Button that takes a pin out
+    editor_pin_remove_template: &'static str,
+    /// A side
+    pub editor_side_top: &'static str,
+    /// A side
+    pub editor_side_right: &'static str,
+    /// A side
+    pub editor_side_bottom: &'static str,
+    /// A side
+    pub editor_side_left: &'static str,
     /// The disk refused to write
     pub error_storage: &'static str,
     /// The file cannot be understood
@@ -982,7 +1008,7 @@ impl YuragiTexts {
         editor_part_name: "Name of this part",
         editor_asks: "When the widget is used",
         editor_asks_no: "stays the same",
-        editor_asks_yes: "ask words and color",
+        editor_asks_yes: "ask for it",
         editor_asked: "This widget asks for",
         editor_asked_words_template: "Words of {name}",
         editor_asked_color_template: "Color of {name}",
@@ -1005,6 +1031,19 @@ impl YuragiTexts {
         editor_delay: "Wait before (s)",
         editor_parts_hint: "From the top to the bottom. Choose one to change it.",
         editor_parts_empty: "Draw something, or drop an SVG here.",
+        editor_pins: "Connection points",
+        editor_pins_hint: "Say exactly where the connectors arrive and leave.",
+        editor_pin_in: "Input point",
+        editor_pin_out: "Output point",
+        editor_pin_name_template: "Name of point {number}",
+        editor_pin_flow: "Kind",
+        editor_pin_side: "Side",
+        editor_pin_along: "Place on the side (%)",
+        editor_pin_remove_template: "Remove point {name}",
+        editor_side_top: "top",
+        editor_side_right: "right",
+        editor_side_bottom: "bottom",
+        editor_side_left: "left",
         error_storage: "It could not be saved on this computer. What you see stays here until you close Yuragi.",
         error_unreadable: "This file is not from Yuragi, or it is damaged.",
         error_too_new: "This file was made with a newer Yuragi. Update the app to open it.",
@@ -1368,7 +1407,7 @@ impl YuragiTexts {
         editor_part_name: "Nombre de esta parte",
         editor_asks: "Al usar el widget",
         editor_asks_no: "se queda igual",
-        editor_asks_yes: "preguntar palabras y color",
+        editor_asks_yes: "preguntar",
         editor_asked: "Este widget te pregunta",
         editor_asked_words_template: "Palabras de {name}",
         editor_asked_color_template: "Color de {name}",
@@ -1391,6 +1430,19 @@ impl YuragiTexts {
         editor_delay: "Espera antes (s)",
         editor_parts_hint: "De la de arriba a la de abajo. Elige una para cambiarla.",
         editor_parts_empty: "Dibuja algo o suelta aquí un SVG.",
+        editor_pins: "Puntos de conexión",
+        editor_pins_hint: "Di exactamente por dónde entran y salen los conectores.",
+        editor_pin_in: "Punto de entrada",
+        editor_pin_out: "Punto de salida",
+        editor_pin_name_template: "Nombre del punto {number}",
+        editor_pin_flow: "Tipo",
+        editor_pin_side: "Lado",
+        editor_pin_along: "Lugar en el lado (%)",
+        editor_pin_remove_template: "Quitar punto {name}",
+        editor_side_top: "arriba",
+        editor_side_right: "derecha",
+        editor_side_bottom: "abajo",
+        editor_side_left: "izquierda",
         error_storage: "No se pudo guardar en esta computadora. Lo que ves sigue aquí hasta que cierres Yuragi.",
         error_unreadable: "Este archivo no es de Yuragi o está dañado.",
         error_too_new: "Este archivo se hizo con una versión más nueva de Yuragi. Actualiza la app para abrirlo.",
@@ -1650,6 +1702,18 @@ impl YuragiTexts {
     #[must_use]
     pub fn editor_state_new(&self, number: &str) -> String {
         self.editor_state_new_template.replace("{number}", number)
+    }
+
+    /// Field of a pin
+    #[must_use]
+    pub fn editor_pin_name(&self, number: &str) -> String {
+        self.editor_pin_name_template.replace("{number}", number)
+    }
+
+    /// Button that takes a pin out
+    #[must_use]
+    pub fn editor_pin_remove(&self, name: &str) -> String {
+        self.editor_pin_remove_template.replace("{name}", name)
     }
 
     /// DEV ONLY: names the button that was pressed

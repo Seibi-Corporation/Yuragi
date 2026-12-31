@@ -14,6 +14,7 @@ pub enum Change {
     Block(ObjectId),
     Knot(ObjectId, KnotId),
     Name(ObjectId),
+    Pin(ObjectId, u32),
     StateName(u32),
     Words(ObjectId),
 }

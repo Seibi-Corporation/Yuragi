@@ -1,12 +1,101 @@
 use egui::{Pos2, Rect, pos2};
 
-use super::super::models::Side;
+use super::super::models::{Connector, Shape, Side};
 use crate::core::theme::YuragiCanvas;
 
 /// Finds the way of a connector: straight lines with square turns.
 pub struct ConnectorRoute;
 
 impl ConnectorRoute {
+    /// The way of a connector between two shapes that are seen in these frames.
+    #[must_use]
+    pub fn of(one: &Connector, from: (&Shape, Rect), to: (&Shape, Rect)) -> Vec<Pos2> {
+        let place = |(shape, frame): (&Shape, Rect), pin: Option<u32>| {
+            shape.pin(pin).map(|pin| (pin.place(frame), pin.side))
+        };
+        let (start, end) = (place(from, one.from_pin), place(to, one.to_pin));
+        if start.is_none() && end.is_none() {
+            return Self::between(from.1, to.1);
+        }
+        let (start_side, end_side) = Self::sides(from.1, to.1);
+        let start = start.unwrap_or((start_side.middle(from.1), start_side));
+        let end = end.unwrap_or((end_side.middle(to.1), end_side));
+        Self::joined(start, end)
+    }
+
+    /// From a point that looks to one side, to another one. It leaves and
+    /// arrives straight.
+    #[must_use]
+    pub fn joined((start, out): (Pos2, Side), (end, into): (Pos2, Side)) -> Vec<Pos2> {
+        let leave = start + out.direction() * YuragiCanvas::STUB;
+        let arrive = end + into.direction() * YuragiCanvas::STUB;
+        let middle = leave + (arrive - leave) / 2.0;
+        // How much is ahead of a point that looks to a side.
+        let ahead = |side: Side, from: Pos2, to: Pos2| side.direction().dot(to - from) >= 0.0;
+        let turns = match (out.is_horizontal(), into.is_horizontal()) {
+            (true, true) if ahead(out, leave, arrive) && ahead(into, arrive, leave) => {
+                vec![pos2(middle.x, start.y), pos2(middle.x, end.y)]
+            }
+            // Side by side and looking to the same way: around the second one.
+            (true, true) if out == into && is_near(start.y, end.y) => {
+                let around = start.y + YuragiCanvas::STUB * 2.0;
+                vec![leave, pos2(leave.x, around), pos2(arrive.x, around), arrive]
+            }
+            (false, false) if out == into && is_near(start.x, end.x) => {
+                let around = start.x + YuragiCanvas::STUB * 2.0;
+                vec![leave, pos2(around, leave.y), pos2(around, arrive.y), arrive]
+            }
+            (true, true) if out == into => {
+                let far =
+                    if out == Side::Right { leave.x.max(arrive.x) } else { leave.x.min(arrive.x) };
+                vec![pos2(far, start.y), pos2(far, end.y)]
+            }
+            (true, true) => {
+                vec![leave, pos2(leave.x, middle.y), pos2(arrive.x, middle.y), arrive]
+            }
+            (false, false) if ahead(out, leave, arrive) && ahead(into, arrive, leave) => {
+                vec![pos2(start.x, middle.y), pos2(end.x, middle.y)]
+            }
+            (false, false) if out == into => {
+                let far =
+                    if out == Side::Bottom { leave.y.max(arrive.y) } else { leave.y.min(arrive.y) };
+                vec![pos2(start.x, far), pos2(end.x, far)]
+            }
+            (false, false) => {
+                vec![leave, pos2(middle.x, leave.y), pos2(middle.x, arrive.y), arrive]
+            }
+            (true, false) => {
+                let corner = pos2(arrive.x, leave.y);
+                if ahead(out, leave, corner) && ahead(into, arrive, corner) {
+                    vec![corner]
+                } else {
+                    vec![leave, pos2(leave.x, arrive.y), arrive]
+                }
+            }
+            (false, true) => {
+                let corner = pos2(leave.x, arrive.y);
+                if ahead(out, leave, corner) && ahead(into, arrive, corner) {
+                    vec![corner]
+                } else {
+                    vec![leave, pos2(arrive.x, leave.y), arrive]
+                }
+            }
+        };
+        let mut route = vec![start];
+        for point in turns.into_iter().chain([end]) {
+            // The points along the same line are not turns.
+            if let [.., before, last] = route.as_slice()
+                && (*last - *before).normalized().dot((point - *last).normalized()) > 0.5
+            {
+                route.pop();
+            }
+            if route.last().is_none_or(|last| last.distance(point) >= 1.0) {
+                route.push(point);
+            }
+        }
+        route
+    }
+
     /// The points from the edge of one shape to the edge of the other.
     #[must_use]
     pub fn between(from: Rect, to: Rect) -> Vec<Pos2> {

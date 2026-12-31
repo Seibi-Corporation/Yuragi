@@ -5,6 +5,7 @@ use super::super::state::{EditorState, LibraryState};
 use super::animation_fields::AnimationFields;
 use super::editor_names::{figure_name, kind_name, swatch_name};
 use super::figure_fields::FigureFields;
+use super::pin_fields::PinFields;
 use super::widget_fields::WidgetFields;
 use crate::core::l10n::YuragiTexts;
 use crate::core::theme::{
@@ -62,6 +63,8 @@ impl Inspector {
             if let Some(shape) = &single {
                 ui.add_space(YuragiSpacing::GAP_16);
                 WidgetFields::part(ui, texts, state, shape);
+                ui.add_space(YuragiSpacing::GAP_16);
+                PinFields::show(ui, texts, state, shape);
                 ui.add_space(YuragiSpacing::GAP_16);
                 AnimationFields::entrance(ui, texts, state, library, shape);
                 ui.add_space(YuragiSpacing::GAP_16);

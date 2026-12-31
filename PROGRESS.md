@@ -133,7 +133,9 @@ shows in words too, and not only in color.
 - Electric: transistor, transmission gate, relay, resistor, capacitor, diode.
 - Tools: truth table, diagram of times, one step at a time, speed of the clock,
   and a circuit of a person used as a part in another.
-- The usual shapes of the gates and the rectangular ones, to choose.
+- The gates have their own shapes, as in any book: the D of AND, the curve with a
+  tip of OR, the double curve of XOR, the triangle of the buffer, and the bubble
+  of the ones that negate. The rectangular ones can be chosen, never by default.
 
 **Batch 12, studio**
 

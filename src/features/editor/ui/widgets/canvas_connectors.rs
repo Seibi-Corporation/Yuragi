@@ -27,7 +27,8 @@ pub fn show(ui: &Ui, texts: &YuragiTexts, state: &mut EditorState) -> Option<Res
     for one in connectors {
         let ends = (state.diagram().shape(one.from), state.diagram().shape(one.to));
         let (Some(from), Some(to)) = ends else { continue };
-        let route = ConnectorRoute::between(state.stage.frame(from), state.stage.frame(to));
+        let route =
+            ConnectorRoute::of(&one, (from, state.stage.frame(from)), (to, state.stage.frame(to)));
         let Some(middle) = ConnectorRoute::middle(&route) else { continue };
 
         // Each stretch answers to the pointer; the middle, also to the keyboard.

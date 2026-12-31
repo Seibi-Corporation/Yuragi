@@ -36,6 +36,8 @@ mod parts_panel;
 mod pen_canvas;
 mod photo_cache;
 mod photo_painter;
+mod pin_fields;
+mod pin_painter;
 mod play_bar;
 mod play_canvas;
 mod point_track;

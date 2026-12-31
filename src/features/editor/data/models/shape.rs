@@ -1,11 +1,13 @@
 use egui::{Rect, Vec2};
 use serde::{Deserialize, Serialize};
 
-use super::{Animation, Drawing, Looks, Picture};
+use super::{Animation, Drawing, Looks, Picture, Pin};
 use crate::core::theme::{YuragiCanvas, YuragiSwatch};
 
 /// The number of an object, which never changes nor repeats in its diagram.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize)]
+#[derive(
+    Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Default, Serialize, Deserialize,
+)]
 pub struct ObjectId(pub u32);
 
 /// The figure of a shape.
@@ -128,6 +130,8 @@ pub struct Shape {
     pub looks: Looks,
     /// Who uses the widget is asked for its words and its color.
     pub is_asked: bool,
+    /// Where the connectors arrive, besides the middle of its sides.
+    pub pins: Vec<Pin>,
 }
 
 impl Shape {
@@ -148,6 +152,7 @@ impl Shape {
             name: String::new(),
             looks: Looks::NONE,
             is_asked: false,
+            pins: Vec::new(),
         }
     }
 
@@ -170,6 +175,11 @@ impl Shape {
         self.swatch = other.swatch;
         self.picture.clone_from(&other.picture);
         self.drawing.clone_from(&other.drawing);
+    }
+
+    #[must_use]
+    pub fn pin(&self, id: Option<u32>) -> Option<&Pin> {
+        self.pins.iter().find(|pin| Some(pin.id) == id)
     }
 
     #[must_use]

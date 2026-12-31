@@ -1,6 +1,8 @@
 use egui::pos2;
 use yuragi::core::theme::YuragiSwatch;
-use yuragi::features::editor::{Combining, EditorState, KnotId, ObjectId, ShapeKind};
+use yuragi::features::editor::{
+    Combining, EditorState, End, Flow, KnotId, ObjectId, Pin, ShapeKind,
+};
 
 use super::{AppHarness, Scene};
 
@@ -35,6 +37,34 @@ pub fn draw_bitten(state: &mut EditorState) -> ObjectId {
 }
 
 impl Scene {
+    /// Two chips joined by their pins, one of them selected.
+    pub fn open_pins(self) -> AppHarness {
+        let mut harness = self.open_editor();
+        let editor = harness.state_mut().editor_mut();
+        let ids = [90.0, 330.0].map(|x| {
+            let id = editor.add_shape(ShapeKind::Rounded, pos2(x, 120.0));
+            editor.set_frame(
+                id,
+                egui::Rect::from_center_size(pos2(x, 120.0), egui::vec2(120.0, 120.0)),
+            );
+            for (flow, name) in [(Flow::In, "A"), (Flow::In, "B"), (Flow::Out, "Q")] {
+                editor.add_pin(id, flow);
+                let pin = editor.diagram().shape(id).unwrap().pins.last().unwrap().clone();
+                editor.set_pin(id, &Pin { name: name.to_owned(), ..pin });
+            }
+            id
+        });
+        for to in [1, 2] {
+            let shape = editor.diagram().shape(ids[1]).unwrap();
+            let goal = shape.pin(Some(to)).unwrap().place(shape.frame);
+            editor.start_connector(End { shape: ids[0], pin: Some(3) }, goal);
+            editor.finish_gesture(goal, None);
+        }
+        editor.select([ids[0]]);
+        harness.run();
+        harness
+    }
+
     /// The points of a figure, with the handles of one of them.
     pub fn open_points(self) -> AppHarness {
         let mut harness = self.open_editor();
@@ -45,9 +75,12 @@ impl Scene {
             egui::Rect::from_center_size(pos2(150.0, 150.0), egui::vec2(200.0, 200.0)),
         );
         editor.set_swatch(YuragiSwatch::Blue);
+        editor.set_name(id, "Moon");
         editor.edit_points(id);
         editor.choose_knot(Some(KnotId { contour: 0, knot: 1 }));
-        editor.fit_all();
+        // Once the panel took its place.
+        harness.run();
+        harness.state_mut().editor_mut().fit_all();
         harness.run();
         harness
     }
@@ -62,7 +95,9 @@ impl Scene {
         editor.ungroup_selection();
         let more = editor.selection().ids()[2];
         editor.select([bitten, more]);
-        editor.fit_all();
+        // Once the panel took its place.
+        harness.run();
+        harness.state_mut().editor_mut().fit_all();
         harness.run();
         harness
     }

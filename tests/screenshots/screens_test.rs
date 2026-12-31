@@ -195,3 +195,8 @@ fn editor_drawings() {
 fn workshop() {
     every_scene("workshop", Scene::open_workshop);
 }
+
+#[test]
+fn editor_pins() {
+    every_scene("editor_pins", Scene::open_pins);
+}
