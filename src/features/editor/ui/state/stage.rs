@@ -250,6 +250,10 @@ impl Stage {
             return carried.ids.contains(&id).then_some(Moment::Soft(carried.body));
         };
         let time = self.now - started.unwrap_or(self.now) - f64::from(act.delay());
+        if time < 0.0 {
+            // It has not come in yet.
+            return Some(Moment::Pose(Pose { opacity: 0.0, ..act.pose(0.0) }));
+        }
         let time = (time / f64::from(act.seconds())).clamp(0.0, 1.0);
         let time = part(time);
         Some(match act {

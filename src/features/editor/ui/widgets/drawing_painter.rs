@@ -70,16 +70,51 @@ impl DrawingPainter {
         for (line, is_closed) in &flat.lines {
             let points: Vec<_> = line.iter().map(place).collect();
             if has_line {
-                let is_closed = *is_closed;
-                painter.add(if is_closed {
-                    Drawn::closed_line(points, look.line)
-                } else {
-                    Drawn::line(points, look.line)
-                });
+                paint_line(painter, &points, *is_closed, look.line);
             } else if *is_closed && look.fill != Color32::TRANSPARENT {
                 // Triangles have hard edges: a thin line makes them soft.
                 painter.add(Drawn::closed_line(points, Stroke::new(1.0, look.fill)));
             }
         }
+    }
+}
+
+/// A line whose sharp corners are round. Joined as the others, their points
+/// would go far out.
+fn paint_line(painter: &Painter, points: &[Pos2], is_closed: bool, stroke: Stroke) {
+    let count = points.len();
+    let is_sharp = |index: usize| {
+        let (before, here) = (points[(index + count - 1) % count], points[index]);
+        let after = points[(index + 1) % count];
+        (here - before).normalized().dot((after - here).normalized()) < 0.0
+    };
+    let sharp: Vec<_> = (0..count)
+        .filter(|index| (is_closed || (*index > 0 && *index + 1 < count)) && is_sharp(*index))
+        .collect();
+    let Some(first) = sharp.first().copied() else {
+        let line = points.to_vec();
+        painter.add(if is_closed {
+            Drawn::closed_line(line, stroke)
+        } else {
+            Drawn::line(line, stroke)
+        });
+        return;
+    };
+    // From one sharp corner to the next, and around when it closes.
+    let mut piece = Vec::new();
+    let (start, steps) = if is_closed { (first, count + 1) } else { (0, count) };
+    for step in 0..steps {
+        let index = (start + step) % count;
+        piece.push(points[index]);
+        if sharp.contains(&index) {
+            painter.circle_filled(points[index], stroke.width / 2.0, stroke.color);
+            if piece.len() > 1 {
+                painter.add(Drawn::line(std::mem::take(&mut piece), stroke));
+                piece.push(points[index]);
+            }
+        }
+    }
+    if piece.len() > 1 {
+        painter.add(Drawn::line(piece, stroke));
     }
 }

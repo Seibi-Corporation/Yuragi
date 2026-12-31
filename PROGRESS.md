@@ -11,8 +11,8 @@
 | 7 | Your own animations, and shortcuts that can be changed | Done |
 | 8 | Blocks: the actions as pieces that snap together | Done |
 | 9 | Library page, pictures, and files that carry everything | Done |
-| 10 | Editor of widgets: part by part, from an SVG, with movement | Next |
-| 11 | Computing: gates, buses, memory and signals that light the lines | |
+| 10 | Editor of widgets: part by part, from an SVG, with movement | Done |
+| 11 | Computing: gates, buses, memory and signals that light the lines | Next |
 | 12 | Studio: a timeline with sound, live or as a video | |
 | 13 | UML, and diagrams from code | |
 | 14 | Pages, layers, exports and recording | |
@@ -38,6 +38,13 @@
 - Photos: chosen, pasted or dropped. They are read away from the thread that
   draws, a huge one is made smaller, and a figure can cut them. They are never
   stretched. The `.yuragi` file carries each photo once.
+- Editor of widgets: a widget of the library on its own table, with the list of
+  its parts. A pen, points and curves that are pulled, and figures that join,
+  cut, share or except. An SVG comes in parts with their names and colors.
+- Parts come in one after another, with an order and a wait. States as off and
+  on, drawn by the person: a block goes from one to another.
+- Pins, in or out, where the connectors arrive. A part can be asked for its
+  words and its color when the widget is used.
 - Movement: ten ways to come in, with their seconds and their curve. An editor
   bends the curve with two handles, and keeps it with a name.
 - Actions that animate an object, or turn it into another one.
@@ -86,6 +93,7 @@ These are the first ones. F1 opens the list to change them.
 | Ctrl + N, O, S | New, open, save. Ctrl + Shift + S saves in another file |
 | Ctrl + B | The blocks. On a piece: arrows move it, Ctrl + D copies it, Delete removes it |
 | Ctrl + Shift + L | The library |
+| F4 | The points of a figure, or the pen. On a point: arrows move it, Enter bends it, Insert adds one, Delete removes it |
 | Ctrl + M | Your animations |
 | F1 | The shortcuts |
 | F5 | Test the diagram, and stop |
@@ -96,17 +104,6 @@ These are the first ones. F1 opens the list to change them.
 | Space and drag, or the wheel | Move around |
 
 ## Plan of the next batches
-
-**Batch 10, editor of widgets**
-
-- A table of its own to draw a widget part by part: shapes that are joined, cut
-  and grouped, and points and curves that are pulled.
-- An SVG comes in as parts, each one with its name.
-- Each part has its own movement, or all move together, with an order and a
-  small delay between them.
-- Pins on the edges, in or out, where the connectors arrive.
-- States, as off and on: a person draws each one, and Yuragi moves between them.
-- What a widget asks for when it is used, as its color, its words or its speed.
 
 **Batch 11, computing**
 

@@ -48,6 +48,7 @@ impl YuragiCanvas {
     /// larger than the last one is a corner.
     pub const COMBINE_FLAT: f64 = 0.02;
     pub const COMBINE_MISS: f64 = 0.15;
+    pub const COMBINE_NEAR: f32 = 1.5;
     pub const COMBINE_TURN: f64 = 0.24;
     /// How much two handles can turn and still make one line.
     pub const HANDLES_LINE: f32 = 0.01;

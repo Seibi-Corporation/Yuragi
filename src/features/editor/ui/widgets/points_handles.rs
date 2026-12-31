@@ -21,6 +21,7 @@ pub fn show(ui: &Ui, texts: &YuragiTexts, state: &mut EditorState, id: ObjectId)
             new_point(ui, texts, state, id, KnotId { contour, knot }, middle(from, to));
         }
     }
+    let mut all = Vec::new();
     let mut number = 0;
     for (contour, line) in contours.iter().enumerate() {
         for (index, knot) in line.knots.iter().enumerate() {
@@ -28,22 +29,28 @@ pub fn show(ui: &Ui, texts: &YuragiTexts, state: &mut EditorState, id: ObjectId)
             let which = KnotId { contour, knot: index };
             let is_chosen = state.points().and_then(|points| points.chosen) == Some(which);
             let name = texts.editor_point(&number.to_string());
-            point(ui, state, id, which, KnotPart::At, knot.place(), &name);
+            let part = KnotPart::At;
+            all.push(point(ui, state, id, which, part, knot.place(), &name));
             if is_chosen {
                 for (part, by, name) in [
-                    (KnotPart::Before, knot.before, texts.editor_point_before),
-                    (KnotPart::After, knot.after, texts.editor_point_after),
+                    (KnotPart::Before, knot.before, texts.editor_point_before(&number.to_string())),
+                    (KnotPart::After, knot.after, texts.editor_point_after(&number.to_string())),
                 ] {
                     if by != [0.0, 0.0] {
                         let place = knot.place() + Vec2::from(by);
                         let line = [knot.place(), place].map(|place| state.camera.to_screen(place));
                         let color = YuragiColors::of(ui.ctx()).selection;
                         ui.painter().line_segment(line, Stroke::new(YuragiBorders::THIN, color));
-                        point(ui, state, id, which, part, place, name);
+                        all.push(point(ui, state, id, which, part, place, &name));
                     }
                 }
             }
         }
+    }
+    // After every point, or the next ones would cover it.
+    let background = YuragiColors::of(ui.ctx()).background;
+    for one in all.iter().filter(|one| one.has_focus()) {
+        YuragiFocusRing::show_over_drawing(ui, one, YuragiRadius::CONTROL, background);
     }
 }
 
@@ -106,7 +113,7 @@ fn point(
     part: KnotPart,
     place: Pos2,
     name: &str,
-) {
+) -> Response {
     let colors = YuragiColors::of(ui.ctx());
     let at = state.camera.to_screen(place);
     let area = Rect::from_center_size(at, Vec2::splat(YuragiCanvas::HANDLE_HIT));
@@ -140,7 +147,7 @@ fn point(
     let fill = if is_full { colors.selection } else { colors.surface };
     let radius = if part == KnotPart::At { YuragiCanvas::KNOT } else { YuragiCanvas::KNOT_HANDLE };
     ui.painter().circle(at, radius, fill, stroke);
-    YuragiFocusRing::show_over_drawing(ui, &response, YuragiRadius::CONTROL, colors.background);
+    response
 }
 
 /// The arrows move it, Enter bends it, and there is a key to add and another to

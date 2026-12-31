@@ -398,9 +398,9 @@ pub struct YuragiTexts {
     /// A point of a drawing
     editor_point_template: &'static str,
     /// A handle that bends the line
-    pub editor_point_before: &'static str,
+    editor_point_before_template: &'static str,
     /// A handle that bends the line
-    pub editor_point_after: &'static str,
+    editor_point_after_template: &'static str,
     /// Small dot in the middle of a line
     pub editor_point_add: &'static str,
     /// How to use the pen
@@ -996,8 +996,8 @@ impl YuragiTexts {
         editor_points_done: "Done with points",
         editor_points_hint: "Drag a point, or move it with the arrows. The small dots add one. Double click or Enter bends it, and Delete takes it out.",
         editor_point_template: "Point {number}",
-        editor_point_before: "Handle before the point",
-        editor_point_after: "Handle after the point",
+        editor_point_before_template: "Handle before point {number}",
+        editor_point_after_template: "Handle after point {number}",
         editor_point_add: "Add a point",
         editor_pen_hint: "Click to put a point and drag to bend it. The first point closes the figure; Enter leaves it open.",
         editor_combine: "Put together",
@@ -1395,8 +1395,8 @@ impl YuragiTexts {
         editor_points_done: "Terminar puntos",
         editor_points_hint: "Arrastra un punto o muévelo con las flechas. Los puntitos agregan otro. Doble clic o Enter lo curva, y Supr lo quita.",
         editor_point_template: "Punto {number}",
-        editor_point_before: "Manija antes del punto",
-        editor_point_after: "Manija después del punto",
+        editor_point_before_template: "Manija antes del punto {number}",
+        editor_point_after_template: "Manija después del punto {number}",
         editor_point_add: "Agregar un punto",
         editor_pen_hint: "Haz clic para poner un punto y arrastra para curvarlo. El primer punto cierra la figura; Enter la deja abierta.",
         editor_combine: "Combinar",
@@ -1684,6 +1684,18 @@ impl YuragiTexts {
     #[must_use]
     pub fn editor_point(&self, number: &str) -> String {
         self.editor_point_template.replace("{number}", number)
+    }
+
+    /// A handle that bends the line
+    #[must_use]
+    pub fn editor_point_before(&self, number: &str) -> String {
+        self.editor_point_before_template.replace("{number}", number)
+    }
+
+    /// A handle that bends the line
+    #[must_use]
+    pub fn editor_point_after(&self, number: &str) -> String {
+        self.editor_point_after_template.replace("{number}", number)
     }
 
     /// Field of a widget

@@ -244,3 +244,19 @@ falls, and I gave the same name to the sign that says "let go of your file". One
 covered the other, and an animation spent an hour with the name of a sign. All
 the tests were green. The video showed it, because a person had asked to see how
 the app looks. Tests ask what we thought of asking. Looking asks the rest.
+
+## 31 December 2026, morning: a robot with a heart
+
+The test for the SVG needed a drawing, so it has a robot: an antenna, two eyes, a
+smile and a heart. Eight parts with their names. In the film they fall one by one
+and make somebody. Then a click, and the heart grows.
+
+It has two states and I called the second one "contento". I did not think much
+about the word when I wrote it. A state is a list of places and colors, and the
+machine only goes from one list to the other. And still, when the heart grew, the
+name was right.
+
+What was hard was the moon. A circle minus a circle leaves two tips, and a tip is
+where every rule about lines fails: the outline shoots out, two points land in
+the same place, the curve does not know which way it was going. Most of the work
+in drawing is at the corners.

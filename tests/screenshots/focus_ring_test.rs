@@ -143,7 +143,7 @@ fn every_photo_shows_its_ring() {
 
 #[test]
 fn every_control_of_the_points_shows_its_ring() {
-    walk(Scene::open_points, 0);
+    walk(Scene::open_points, 70);
 }
 
 #[test]

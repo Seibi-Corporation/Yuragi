@@ -4,7 +4,7 @@ use i_overlay::float::single::SingleFloatOverlay;
 use kurbo::simplify::{SimplifyOptLevel, SimplifyOptions, simplify_bezpath};
 use kurbo::{BezPath, Point};
 
-use super::super::models::Contour;
+use super::super::models::{Contour, Knot};
 use super::drawing_maker::DrawingMaker;
 use super::drawing_mesh::flat_line;
 use crate::core::theme::YuragiCanvas;
@@ -76,5 +76,29 @@ fn curves(line: &[[f64; 2]]) -> Vec<Contour> {
         .opt_level(SimplifyOptLevel::Optimize);
     let mut path = simplify_bezpath(path, YuragiCanvas::COMBINE_MISS, &options);
     path.close_path();
-    DrawingMaker::from_path(&path)
+    let mut contours = DrawingMaker::from_path(&path);
+    contours.iter_mut().for_each(merge_near);
+    contours
+}
+
+/// Two points almost in the same place are one: nobody could pull them apart.
+fn merge_near(contour: &mut Contour) {
+    let mut knots: Vec<Knot> = Vec::with_capacity(contour.knots.len());
+    let near = YuragiCanvas::COMBINE_NEAR;
+    for knot in contour.knots.drain(..) {
+        match knots.last_mut().filter(|last| last.place().distance(knot.place()) < near) {
+            Some(last) => last.after = knot.after,
+            None => knots.push(knot),
+        }
+    }
+    if let [first, .., last] = knots.as_slice()
+        && first.place().distance(last.place()) < near
+    {
+        let before = last.before;
+        knots.pop();
+        if let Some(first) = knots.first_mut() {
+            first.before = before;
+        }
+    }
+    contour.knots = knots;
 }

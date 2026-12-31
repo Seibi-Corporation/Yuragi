@@ -7,7 +7,7 @@ use egui::emath::GuiRounding as _;
 use egui::{Color32, Key, Pos2, Rect, pos2};
 use egui_kittest::kittest::{NodeT as _, Queryable as _};
 use image::RgbaImage;
-use yuragi::core::theme::{YuragiBorders, YuragiColors, YuragiRadius, YuragiSizes};
+use yuragi::core::theme::{YuragiBorders, YuragiCanvas, YuragiColors, YuragiRadius, YuragiSizes};
 use yuragi::features::editor::{ConnectorRoute, ObjectId};
 
 use super::AppHarness;
@@ -75,7 +75,11 @@ fn check(harness: &mut AppHarness, title: &str, rect: Rect) {
             || harness.state().editor().animation_editing().is_some()
             || harness.state().settings().shortcuts().is_some()
             || egui::Popup::is_any_open(&harness.ctx);
-        if is_dialog || is_under_a_panel(harness, other) {
+        // The points of a figure go over its edge.
+        let has_points = harness.state().editor().points().is_some();
+        let is_point =
+            has_points && other.width().min(rect.width()) <= YuragiCanvas::HANDLE_HIT + 1.0;
+        if is_dialog || is_point || is_under_a_panel(harness, other) {
             continue;
         }
         let is_itself = other.center().distance(rect.center()) < 1.0;

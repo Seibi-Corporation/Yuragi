@@ -88,6 +88,17 @@ fn circles_that_join_stay_round_with_few_points() {
 }
 
 #[test]
+fn no_two_points_are_in_the_same_place() {
+    let mut state = EditorState::default();
+    let id = draw_bitten(&mut state);
+    let knots = &state.contours(id).unwrap()[0].knots;
+    for (index, knot) in knots.iter().enumerate() {
+        let next = knots[(index + 1) % knots.len()];
+        assert!(knot.place().distance(next.place()) > 1.0, "{knots:?}");
+    }
+}
+
+#[test]
 fn what_shares_nothing_leaves_everything_as_it_was() {
     let mut state = EditorState::default();
     let ids = two(&mut state, ShapeKind::Ellipse);

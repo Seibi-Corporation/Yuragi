@@ -693,13 +693,23 @@
       }
     }
   },
-  "editorPointBefore": "Handle before the point",
+  "editorPointBefore": "Handle before point {number}",
   "@editorPointBefore": {
-    "description": "A handle that bends the line"
+    "description": "A handle that bends the line",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
   },
-  "editorPointAfter": "Handle after the point",
+  "editorPointAfter": "Handle after point {number}",
   "@editorPointAfter": {
-    "description": "A handle that bends the line"
+    "description": "A handle that bends the line",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
   },
   "editorPointAdd": "Add a point",
   "@editorPointAdd": {
