@@ -1,6 +1,7 @@
 use egui::{Event, Key, Modifiers, Ui, Vec2};
 
 use super::super::super::data::models::Side;
+use super::super::super::data::services::PictureSource;
 use super::super::state::{Camera, EditorState, Held};
 use super::EditorCommand;
 use super::canvas::object_id;
@@ -90,6 +91,9 @@ fn clipboard(ui: &Ui, state: &mut EditorState) {
                 if event == Event::Cut { state.cut_selection() } else { state.copy_selection() }
             }
             Event::Paste(_) => state.paste(),
+            Event::PasteImage(pixels) => {
+                state.arrivals.bring(ui.ctx(), PictureSource::Pixels(pixels), None);
+            }
             _ => {}
         }
     }

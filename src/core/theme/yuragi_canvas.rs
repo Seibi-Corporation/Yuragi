@@ -22,6 +22,18 @@ impl YuragiCanvas {
     pub const LAMP: [f32; 2] = [80.0, 80.0];
     pub const BUTTON: [f32; 2] = [120.0, 48.0];
     pub const BAR: [f32; 2] = [160.0, 32.0];
+    /// The longest side of a new photo, and the round of its corners.
+    pub const PICTURE: f32 = 320.0;
+    pub const PICTURE_ROUND: f32 = 8.0;
+    /// The longest side that is kept, in its own pixels.
+    pub const PICTURE_PIXELS: u32 = 2048;
+    /// A photo keeps its own colors.
+    pub const PICTURE_TINT: egui::Color32 = egui::Color32::WHITE;
+    /// From 1 to 100.
+    pub const PICTURE_QUALITY: u8 = 88;
+    /// How many are read at once, and the seconds one is kept out of view.
+    pub const PICTURES_AT_ONCE: usize = 4;
+    pub const PICTURE_REST: f64 = 60.0;
     pub const LEVEL_FULL: f32 = 100.0;
     /// Between a knob or a bulb and what is around, in outlines.
     pub const KNOB_GAP: f32 = 3.0;

@@ -23,6 +23,7 @@ mod morph_test;
 mod motion_text_test;
 mod movement_test;
 mod outline_test;
+mod pictures_test;
 mod play_test;
 mod player_test;
 mod recipes_test;

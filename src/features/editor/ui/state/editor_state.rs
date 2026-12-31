@@ -3,8 +3,8 @@ use egui::{Context, Rect};
 use super::super::super::data::models::{Diagram, ObjectId, Shape};
 use super::super::super::data::services::{Guide, Player};
 use super::{
-    AnimationEditing, BlocksTable, Camera, Change, CurveEditing, Gesture, Held, History, Selection,
-    Stage, TextDraft,
+    AnimationEditing, Arrivals, BlocksTable, Camera, Change, CurveEditing, Gesture, Held, History,
+    Selection, Stage, TextDraft,
 };
 
 /// One diagram while a person works on it. `commands` has what they can do to
@@ -30,6 +30,7 @@ pub struct EditorState {
     pub(super) blocks: BlocksTable,
     pub(super) curve_editing: Option<CurveEditing>,
     pub(super) animation_editing: Option<AnimationEditing>,
+    pub arrivals: Arrivals,
     /// The shape that shows the dots that connect.
     pub dots: Option<ObjectId>,
 }

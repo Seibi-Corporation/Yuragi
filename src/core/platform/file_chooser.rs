@@ -1,4 +1,4 @@
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 use std::sync::mpsc::{Receiver, TryRecvError, channel};
 
 use egui::Context;
@@ -15,12 +15,45 @@ pub enum Chosen {
     Nothing,
 }
 
+/// What kind of file the person looks for.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum FileKind {
+    Diagram,
+    /// Widgets to share.
+    Library,
+    Picture,
+}
+
+impl FileKind {
+    /// Their endings, without the dot. A new file gets the first one.
+    #[must_use]
+    pub const fn endings(self) -> &'static [&'static str] {
+        match self {
+            Self::Diagram => &[FileNames::DIAGRAM],
+            Self::Library => &[FileNames::LIBRARY],
+            Self::Picture => &FileNames::PICTURES,
+        }
+    }
+
+    /// The one of a file, by its ending.
+    #[must_use]
+    pub fn of(path: &Path) -> Option<Self> {
+        let ending = path.extension()?.to_str()?.to_lowercase();
+        let kinds = [Self::Diagram, Self::Library, Self::Picture];
+        kinds.into_iter().find(|kind| kind.endings().contains(&ending.as_str()))
+    }
+
+    fn dialog(self) -> FileDialog {
+        FileDialog::new().add_filter(YuragiBrand::NAME, self.endings())
+    }
+}
+
 /// The window of the computer to choose a file. It stays open while the app
 /// goes on, so the answer comes later, from `answer`.
 pub trait FileChooser {
-    fn choose_to_open(&mut self, ctx: &Context);
+    fn choose_to_open(&mut self, ctx: &Context, kind: FileKind);
     /// `name` is the one it proposes, without the ending.
-    fn choose_to_save(&mut self, ctx: &Context, name: &str);
+    fn choose_to_save(&mut self, ctx: &Context, kind: FileKind, name: &str);
     /// The answer, once.
     fn answer(&mut self) -> Option<Chosen>;
 }
@@ -54,16 +87,17 @@ impl NativeFileChooser {
 }
 
 impl FileChooser for NativeFileChooser {
-    fn choose_to_open(&mut self, ctx: &Context) {
-        self.ask(ctx, || dialog().pick_file());
+    fn choose_to_open(&mut self, ctx: &Context, kind: FileKind) {
+        self.ask(ctx, move || kind.dialog().pick_file());
     }
 
-    fn choose_to_save(&mut self, ctx: &Context, name: &str) {
-        let name = PathBuf::from(name).with_extension(FileNames::DIAGRAM);
+    fn choose_to_save(&mut self, ctx: &Context, kind: FileKind, name: &str) {
+        let ending = kind.endings().first().copied().unwrap_or_default();
+        let name = PathBuf::from(name).with_extension(ending);
         let name = name.to_string_lossy().into_owned();
-        self.ask(ctx, || {
-            let chosen = dialog().set_file_name(name).save_file();
-            chosen.map(|path| path.with_extension(FileNames::DIAGRAM))
+        self.ask(ctx, move || {
+            let chosen = kind.dialog().set_file_name(name).save_file();
+            chosen.map(|path| path.with_extension(ending))
         });
     }
 
@@ -76,8 +110,4 @@ impl FileChooser for NativeFileChooser {
         self.waiting = None;
         Some(answer)
     }
-}
-
-fn dialog() -> FileDialog {
-    FileDialog::new().add_filter(YuragiBrand::NAME, &[FileNames::DIAGRAM])
 }

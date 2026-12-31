@@ -1,6 +1,6 @@
 //! A shape at any moment: at rest, in an animation, or turning into another.
 
-use egui::epaint::TextShape;
+use egui::epaint::{TextShape, WHITE_UV};
 use egui::{Align2, Color32, Mesh, Painter, Pos2, Rect, Shape as Drawing, Stroke, Vec2};
 
 use super::super::super::data::models::{Pose, Shape, ShapeKind};
@@ -8,6 +8,7 @@ use super::super::super::data::services::Outline;
 use super::super::state::{Camera, Moment, Stage};
 use super::canvas_text::{lay_out, paint_text};
 use super::liquid_shape::LiquidShape;
+use super::photo_painter::{PhotoPainter, fan};
 use super::shape_painter::ShapePainter;
 use crate::core::motion::SoftBody;
 use crate::core::theme::{YuragiCanvas, YuragiSwatchColors, YuragiTheme};
@@ -53,6 +54,8 @@ pub fn paint_leaving(painter: &Painter, shape: &Shape, camera: &Camera, pose: Po
 fn paint_in(painter: &Painter, shape: &Shape, frame: Rect, zoom: f32, has_words: bool) {
     let colors = shape.swatch.colors(YuragiTheme::current(painter.ctx()));
     let outline = YuragiCanvas::OUTLINE * zoom.max(0.5);
+    PhotoPainter::paint(painter, shape, frame, zoom);
+    let colors = look(shape, colors);
     ShapePainter::paint(painter, shape.kind, frame, colors, outline, zoom, shape.level);
     if has_words {
         paint_text(painter, shape, frame, zoom);
@@ -75,10 +78,11 @@ fn paint_soft(
         paint_in(painter, shape, here, zoom, has_words);
         return;
     }
-    let colors = shape.swatch.colors(YuragiTheme::current(painter.ctx()));
+    let colors = look(shape, shape.swatch.colors(YuragiTheme::current(painter.ctx())));
     let stroke = Stroke::new(YuragiCanvas::OUTLINE * zoom.max(0.5), colors.outline);
-    let outline = Outline::of(shape.kind, frame, zoom);
-    let outline = outline.each(|point| center + body.moved(point - center));
+    let rest = Outline::of(shape.kind, frame, zoom);
+    let outline = rest.each(|point| center + body.moved(point - center));
+    PhotoPainter::paint_in(painter, shape, frame, &rest, &outline, 1.0);
     paint_outline(painter, &outline, colors.fill, stroke);
     if has_words {
         paint_text(painter, shape, frame, zoom);
@@ -96,10 +100,12 @@ pub fn paint_pose(painter: &Painter, shape: &Shape, frame: Rect, zoom: f32, pose
         paint_in(&painter, shape, moved, zoom * pose.scale.min_elem(), true);
         return;
     }
-    let colors = shape.swatch.colors(YuragiTheme::current(painter.ctx()));
+    let colors = look(shape, shape.swatch.colors(YuragiTheme::current(painter.ctx())));
     let stroke = Stroke::new(YuragiCanvas::OUTLINE * zoom.max(0.5), colors.outline);
     if shape.kind != ShapeKind::Text {
-        let outline = Outline::of(shape.kind, moved, zoom).turned(center, pose.turn);
+        let rest = Outline::of(shape.kind, moved, zoom);
+        let outline = rest.turned(center, pose.turn);
+        PhotoPainter::paint_in(&painter, shape, moved, &rest, &outline, 1.0);
         paint_outline(&painter, &outline, colors.fill, stroke);
     }
     if !shape.text.is_empty() {
@@ -112,9 +118,19 @@ pub fn paint_pose(painter: &Painter, shape: &Shape, frame: Rect, zoom: f32, pose
     }
 }
 
+/// The colors under a photo: nothing fills it, and only a figure has a line.
+pub fn look(shape: &Shape, colors: YuragiSwatchColors) -> YuragiSwatchColors {
+    if shape.picture.is_none() {
+        return colors;
+    }
+    let has_line = shape.kind != ShapeKind::Picture;
+    let outline = if has_line { colors.outline } else { Color32::TRANSPARENT };
+    YuragiSwatchColors { fill: Color32::TRANSPARENT, outline, ..colors }
+}
+
 fn paint_morph(painter: &Painter, was: &Shape, now: &Shape, camera: &Camera, done: f32) {
     let theme = YuragiTheme::current(painter.ctx());
-    let (old, new) = (was.swatch.colors(theme), now.swatch.colors(theme));
+    let [old, new] = [was, now].map(|shape| look(shape, shape.swatch.colors(theme)));
     // A curve can go past the end; the colors cannot.
     let part = done.clamp(0.0, 1.0);
     let mix = |from: Color32, to: Color32| from.lerp_to_gamma(to, part);
@@ -125,10 +141,16 @@ fn paint_morph(painter: &Painter, was: &Shape, now: &Shape, camera: &Camera, don
     };
     let zoom = camera.zoom();
     let frames = [was.frame, now.frame].map(|frame| camera.rect_to_screen(frame));
-    let outline = Outline::of(was.kind, frames[0], zoom)
-        .toward(&Outline::of(now.kind, frames[1], zoom), done);
+    let ends = [Outline::of(was.kind, frames[0], zoom), Outline::of(now.kind, frames[1], zoom)];
+    let outline = ends[0].toward(&ends[1], done);
     let stroke = Stroke::new(YuragiCanvas::OUTLINE * zoom.max(0.5), colors.outline);
     paint_outline(painter, &outline, colors.fill, stroke);
+    for (index, shape, opacity) in [(0, was, 1.0 - part), (1, now, part)] {
+        // The same photo in another figure does not fade.
+        let is_same = was.picture == now.picture;
+        let opacity = if is_same { f32::from(index == 1) } else { opacity };
+        PhotoPainter::paint_in(painter, shape, frames[index], &ends[index], &outline, opacity);
+    }
     // The old words leave before the new ones come.
     let here =
         Rect::from_center_size(frames[0].center().lerp(frames[1].center(), done), frames[1].size());
@@ -139,26 +161,7 @@ fn paint_morph(painter: &Painter, was: &Shape, now: &Shape, camera: &Camera, don
     paint_text(&painter, shape, here, zoom);
 }
 
-/// Fills from the middle, because half way between two figures it can have
-/// corners that go in.
 fn paint_outline(painter: &Painter, outline: &Outline, fill: Color32, stroke: Stroke) {
-    let points = outline.points();
-    let Some(first) = points.first() else { return };
-    let bounds = points.iter().fold(Rect::from_pos(*first), |mut bounds, point| {
-        bounds.extend_with(*point);
-        bounds
-    });
-    let mut mesh = Mesh::default();
-    mesh.colored_vertex(bounds.center(), fill);
-    let mut last = 0;
-    for point in points {
-        mesh.colored_vertex(*point, fill);
-        if last > 0 {
-            mesh.add_triangle(0, last, last + 1);
-        }
-        last += 1;
-    }
-    mesh.add_triangle(0, last, 1);
-    painter.add(mesh);
-    painter.add(Drawing::closed_line(points.to_vec(), stroke));
+    painter.add(fan(outline.points(), Mesh::default(), |_| (WHITE_UV, fill)));
+    painter.add(Drawing::closed_line(outline.points().to_vec(), stroke));
 }

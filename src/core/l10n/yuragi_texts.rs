@@ -323,7 +323,7 @@ pub struct YuragiTexts {
     pub editor_pop: &'static str,
     /// An animation: comes from the left
     pub editor_slide: &'static str,
-    /// An animation: falls and bounces
+    /// Shown while a file is dragged over the canvas
     pub editor_drop: &'static str,
     /// An animation: trembles
     pub editor_jelly: &'static str,
@@ -379,12 +379,18 @@ pub struct YuragiTexts {
     pub editor_curve_save: &'static str,
     /// Puts the curve in the animation
     pub editor_curve_use: &'static str,
-    /// A choice could not be written to disk
+    /// A photo on the canvas, and the tile that adds one
+    pub editor_picture: &'static str,
+    /// The figure that cuts a photo
+    pub editor_cut: &'static str,
+    /// The disk refused to write
     pub error_storage: &'static str,
     /// A file that cannot be understood
     pub error_unreadable: &'static str,
     /// A file from a later version
     pub error_too_new: &'static str,
+    /// A photo could not be read
+    pub error_not_picture: &'static str,
     /// DEV ONLY: title of the gallery
     pub gallery_title: &'static str,
     /// DEV ONLY: line under the title
@@ -781,7 +787,7 @@ impl YuragiTexts {
         editor_fade: "fade",
         editor_pop: "pop",
         editor_slide: "slide",
-        editor_drop: "drop",
+        editor_drop: "Let go to add it",
         editor_jelly: "jelly",
         editor_pulse: "pulse",
         editor_shake: "shake",
@@ -809,9 +815,12 @@ impl YuragiTexts {
         editor_curve_name: "Name to save it",
         editor_curve_save: "Save curve",
         editor_curve_use: "Use",
-        error_storage: "Your settings could not be saved. They work until you close Yuragi.",
+        editor_picture: "Picture",
+        editor_cut: "Cut as",
+        error_storage: "It could not be saved on this computer. What you see stays here until you close Yuragi.",
         error_unreadable: "This file is not a Yuragi diagram, or it is damaged.",
         error_too_new: "This diagram was made with a newer version of Yuragi. Update the app to open it.",
+        error_not_picture: "This picture could not be read. Yuragi understands PNG, JPG, WebP, GIF and BMP.",
         gallery_title: "Gallery",
         gallery_intro: "Every piece of the interface, to try it by hand.",
         gallery_brand: "Logo",
@@ -1091,7 +1100,7 @@ impl YuragiTexts {
         editor_fade: "aparecer",
         editor_pop: "brotar",
         editor_slide: "deslizar",
-        editor_drop: "caer",
+        editor_drop: "Suelta para agregar",
         editor_jelly: "gelatina",
         editor_pulse: "latir",
         editor_shake: "sacudir",
@@ -1119,9 +1128,12 @@ impl YuragiTexts {
         editor_curve_name: "Nombre para guardarla",
         editor_curve_save: "Guardar curva",
         editor_curve_use: "Usar",
-        error_storage: "No se pudieron guardar tus ajustes. Funcionan hasta que cierres Yuragi.",
+        editor_picture: "Foto",
+        editor_cut: "Recorte",
+        error_storage: "No se pudo guardar en esta computadora. Lo que ves sigue aquí hasta que cierres Yuragi.",
         error_unreadable: "Este archivo no es un diagrama de Yuragi o está dañado.",
         error_too_new: "Este diagrama se hizo con una versión más nueva de Yuragi. Actualiza la app para abrirlo.",
+        error_not_picture: "No se pudo leer esta foto. Yuragi entiende PNG, JPG, WebP, GIF y BMP.",
         gallery_title: "Galería",
         gallery_intro: "Todas las piezas de la interfaz, para probarlas a mano.",
         gallery_brand: "Logo",

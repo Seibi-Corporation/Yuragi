@@ -62,7 +62,8 @@ impl ShapePainter {
                 polygon(vec![frame.center_top(), frame.right_bottom(), frame.left_bottom()]);
             }
             ShapeKind::Cylinder => cylinder(painter, frame, colors.fill, stroke),
-            ShapeKind::Text => {}
+            // A photo is painted over what is here, and it has no line.
+            ShapeKind::Text | ShapeKind::Picture => {}
             ShapeKind::Switch => part_painter::switch(painter, frame, colors, stroke, level),
             ShapeKind::Button => part_painter::button(painter, frame, colors, stroke, zoom),
             ShapeKind::Slider => part_painter::slider(painter, frame, colors, stroke, level),

@@ -6,6 +6,8 @@ use super::super::super::data::models::{Diagram, Pattern};
 use super::super::super::data::services::ConnectorRoute;
 use super::super::state::{Camera, EditorState, Gesture, NewObject};
 use super::canvas_connectors::paint_route;
+use super::moving_shape::look;
+use super::photo_painter::PhotoPainter;
 use super::shape_painter::ShapePainter;
 use crate::core::theme::{
     YuragiBorders, YuragiCanvas, YuragiColors, YuragiRadius, YuragiSwatch, YuragiTheme,
@@ -120,14 +122,8 @@ pub fn picture(painter: &Painter, content: &Diagram, place: Rect, theme: YuragiT
     let outline = YuragiCanvas::OUTLINE * zoom.max(0.5);
     for shape in content.shapes() {
         let frame = camera.rect_to_screen(shape.frame);
-        ShapePainter::paint(
-            painter,
-            shape.kind,
-            frame,
-            shape.swatch.colors(theme),
-            outline,
-            zoom,
-            shape.level,
-        );
+        PhotoPainter::paint(painter, shape, frame, zoom);
+        let colors = look(shape, shape.swatch.colors(theme));
+        ShapePainter::paint(painter, shape.kind, frame, colors, outline, zoom, shape.level);
     }
 }

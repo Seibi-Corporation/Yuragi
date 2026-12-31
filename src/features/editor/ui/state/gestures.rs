@@ -108,6 +108,9 @@ impl EditorState {
                 self.move_frames(pointer - start, &frames, free)
             }
             Some(Gesture::Resize { id, grip, start, frame }) => {
+                // A photo keeps its proportion unless it is asked not to.
+                let is_photo = self.diagram.shape(id).is_some_and(|shape| shape.picture.is_some());
+                let even = even != is_photo;
                 let resized = resize(frame, grip, pointer - start, free, even);
                 if let Some(shape) = self.diagram.shape_mut(id) {
                     shape.frame = resized;

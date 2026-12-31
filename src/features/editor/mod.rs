@@ -6,20 +6,20 @@ mod ui;
 pub use data::models::{
     Animation, Background, Block, BlockKind, Check, Condition, Connector, Diagram, Effect, Event,
     Expression, Formula, FormulaTarget, GestureKind, GestureMove, Gestures, Library, ObjectId,
-    OwnAnimation, OwnId, Pattern, Pose, Recipe, Rule, SavedCurve, Script, Shape, ShapeKind, Side,
-    Slot, Step, Widget, WorkDraft,
+    OwnAnimation, OwnId, Pattern, Picture, Pose, Recipe, Rule, SavedCurve, Script, Shape,
+    ShapeKind, Side, Slot, Step, Widget, WorkDraft,
 };
 pub use data::repositories::{
     DiagramRepository, FileDiagramRepository, FileWidgetRepository, WidgetRepository,
 };
 pub use data::services::{
     ConnectorRoute, Cue, DiagramFile, Guide, MotionProblem, MotionProblemKind, MotionText, Outline,
-    Player, Snapping, copy_of,
+    PictureReader, PictureSource, Player, Snapping, copy_of,
 };
 pub use ui::screens::{EditorAction, EditorScreen};
 pub use ui::state::{
     AnimationEditing, BlocksTable, Camera, CurveEditing, CurveTarget, DocumentAction,
     DocumentState, EditorState, Gesture, Grip, Held, LibraryNotice, LibraryState, Moment,
-    NewObject, Notice, Piece, Stage,
+    NewObject, Notice, Piece, Stage, Wanted,
 };
-pub use ui::widgets::EditorCommand;
+pub use ui::widgets::{EditorCommand, PhotoCache};

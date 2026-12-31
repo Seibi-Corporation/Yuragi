@@ -21,7 +21,7 @@ pub fn paint_text(painter: &Painter, shape: &Shape, frame: Rect, zoom: f32) {
     let galley = lay_out(painter, shape, &shape.text, zoom);
     let place = place(shape, frame, galley.size().y, zoom);
     let corner = pos2(place.center().x, place.top());
-    if shape.kind.has_words_below() {
+    if shape.has_words_below() {
         // A connector can pass under the words.
         let band = Align2::CENTER_TOP.anchor_size(corner, galley.size());
         let background = YuragiColors::of(painter.ctx()).background;
@@ -83,7 +83,7 @@ pub fn show(ui: &mut Ui, texts: &YuragiTexts, state: &mut EditorState) {
         let margin = 2.0 * YuragiCanvas::TEXT_MARGIN;
         let height = lay_out(ui.painter(), &shape, &text, 1.0).size().y + margin;
         // Words that go below do not need a larger shape.
-        let height = if shape.kind.has_words_below() { 0.0 } else { height };
+        let height = if shape.has_words_below() { 0.0 } else { height };
         state.finish_text(height);
         // The keyboard stays with the shape.
         if done {
@@ -107,7 +107,7 @@ fn font(zoom: f32) -> FontId {
 /// Where words this tall go: in the middle of the shape, or under it.
 fn place(shape: &Shape, frame: Rect, height: f32, zoom: f32) -> Rect {
     let size = vec2(text_width(shape) * zoom, height);
-    if shape.kind.has_words_below() {
+    if shape.has_words_below() {
         let top = frame.center_bottom() + vec2(0.0, YuragiCanvas::TEXT_BELOW * zoom);
         return Align2::CENTER_TOP.anchor_size(top, size);
     }
@@ -116,7 +116,7 @@ fn place(shape: &Shape, frame: Rect, height: f32, zoom: f32) -> Rect {
 
 /// The color of the words: the one of the shape, or of the canvas under it.
 fn color(ctx: &Context, shape: &Shape) -> Color32 {
-    if shape.kind.has_words_below() {
+    if shape.has_words_below() {
         return YuragiColors::of(ctx).text;
     }
     shape.swatch.colors(YuragiTheme::current(ctx)).text
@@ -124,7 +124,7 @@ fn color(ctx: &Context, shape: &Shape) -> Color32 {
 
 /// How wide a text can be, at 100 %.
 fn text_width(shape: &Shape) -> f32 {
-    if shape.kind.has_words_below() {
+    if shape.has_words_below() {
         return shape.frame.width().max(YuragiCanvas::SHAPE[0]);
     }
     let room = shape.frame.width() * shape.kind.text_width() - 2.0 * YuragiCanvas::TEXT_MARGIN;

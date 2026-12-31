@@ -7,7 +7,7 @@ use super::super::super::data::models::{Diagram, WorkDraft};
 use super::super::super::data::repositories::DiagramRepository;
 use super::EditorState;
 use crate::core::errors::Failure;
-use crate::core::platform::{Chosen, FileChooser};
+use crate::core::platform::{Chosen, FileChooser, FileKind};
 use crate::core::widgets::YuragiDialogAnswer;
 
 /// How often unsaved work goes to the draft.
@@ -30,12 +30,22 @@ pub enum Notice {
     Recovered,
 }
 
+/// A file that is for another part of the editor.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Wanted {
+    Picture,
+    /// Widgets that somebody shared, and the ones to share.
+    BringWidgets,
+    ShareWidgets,
+}
+
 /// Why the window of files is open.
 #[derive(Debug, Clone, PartialEq, Eq)]
 enum Waiting {
     Open,
     /// Once saved, it goes on with the action.
     Save(Option<DocumentAction>),
+    Other(Wanted),
 }
 
 /// The file of the diagram: where it is, and whether it has the last changes.
@@ -147,7 +157,7 @@ impl DocumentState {
     pub fn save_as(&mut self, ctx: &Context) {
         let name = self.name().unwrap_or_else(|| self.untitled.clone());
         self.waiting = Some(Waiting::Save(None));
-        self.chooser.choose_to_save(ctx, &name);
+        self.chooser.choose_to_save(ctx, FileKind::Diagram, &name);
     }
 
     fn save_and(&mut self, ctx: &Context, state: &mut EditorState, next: Option<DocumentAction>) {
@@ -155,7 +165,7 @@ impl DocumentState {
             self.write(ctx, state, path, next);
         } else {
             self.waiting = Some(Waiting::Save(next));
-            self.chooser.choose_to_save(ctx, &self.untitled);
+            self.chooser.choose_to_save(ctx, FileKind::Diagram, &self.untitled);
         }
     }
 
@@ -185,7 +195,7 @@ impl DocumentState {
             }
             DocumentAction::Open => {
                 self.waiting = Some(Waiting::Open);
-                self.chooser.choose_to_open(ctx);
+                self.chooser.choose_to_open(ctx, FileKind::Diagram);
             }
             DocumentAction::OpenFile(path) => match self.repository.open(&path) {
                 Ok(diagram) => {
@@ -210,8 +220,30 @@ impl DocumentState {
         self.repository.forget_draft();
     }
 
-    /// Goes on with what does not end at once. Called on every frame.
-    pub fn update(&mut self, ctx: &Context, state: &mut EditorState, untitled: &str) {
+    /// Asks for a file that is not the diagram. `update` gives it back.
+    pub fn ask(&mut self, ctx: &Context, wanted: Wanted, name: &str) {
+        self.waiting = Some(Waiting::Other(wanted));
+        match wanted {
+            Wanted::Picture => self.chooser.choose_to_open(ctx, FileKind::Picture),
+            Wanted::BringWidgets => self.chooser.choose_to_open(ctx, FileKind::Library),
+            Wanted::ShareWidgets => self.chooser.choose_to_save(ctx, FileKind::Library, name),
+        }
+    }
+
+    /// Tells the person that something went wrong.
+    pub const fn fail(&mut self, failure: Failure) {
+        self.notice = Some(Notice::Failed(failure));
+    }
+
+    /// Goes on with what does not end at once. Called on every frame. Gives
+    /// the file that somebody else asked for.
+    pub fn update(
+        &mut self,
+        ctx: &Context,
+        state: &mut EditorState,
+        untitled: &str,
+    ) -> Option<(Wanted, PathBuf)> {
+        let mut found = None;
         untitled.clone_into(&mut self.untitled);
         if let Some(chosen) = self.chooser.answer() {
             match (self.waiting.take(), chosen) {
@@ -221,10 +253,14 @@ impl DocumentState {
                 (Some(Waiting::Save(next)), Chosen::File(path)) => {
                     self.write(ctx, state, path, next);
                 }
+                (Some(Waiting::Other(wanted)), Chosen::File(path)) => {
+                    found = Some((wanted, path));
+                }
                 (_, Chosen::Nothing) | (None, _) => {}
             }
         }
         self.keep_draft(ctx, state);
+        found
     }
 
     fn keep_draft(&mut self, ctx: &Context, state: &EditorState) {

@@ -544,9 +544,9 @@
   "@editorSlide": {
     "description": "An animation: comes from the left"
   },
-  "editorDrop": "drop",
+  "editorDrop": "Let go to add it",
   "@editorDrop": {
-    "description": "An animation: falls and bounces"
+    "description": "Shown while a file is dragged over the canvas"
   },
   "editorJelly": "jelly",
   "@editorJelly": {
@@ -655,5 +655,13 @@
   "editorCurveUse": "Use",
   "@editorCurveUse": {
     "description": "Puts the curve in the animation"
+  },
+  "editorPicture": "Picture",
+  "@editorPicture": {
+    "description": "A photo on the canvas, and the tile that adds one"
+  },
+  "editorCut": "Cut as",
+  "@editorCut": {
+    "description": "The figure that cuts a photo"
   }
 }

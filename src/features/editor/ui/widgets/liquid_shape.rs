@@ -1,6 +1,7 @@
 use egui::{Painter, Pos2, Rect, Vec2};
 
 use super::super::super::data::models::Shape;
+use super::photo_painter::PhotoPainter;
 use super::shape_painter::ShapePainter;
 use crate::core::motion::LiquidNeck;
 use crate::core::theme::{YuragiCanvas, YuragiSwatchColors, YuragiTheme};
@@ -35,6 +36,9 @@ impl LiquidShape<'_> {
             if let Some((neck, thick)) = neck(thick) {
                 neck.paint(painter, color, thick.max(1.0));
             }
+        }
+        for frame in [one, other].into_iter().filter(|frame| frame.is_positive()) {
+            PhotoPainter::paint(painter, self.shape, frame, self.zoom);
         }
     }
 }

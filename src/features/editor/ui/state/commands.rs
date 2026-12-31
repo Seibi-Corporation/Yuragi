@@ -29,7 +29,9 @@ impl EditorState {
 
     pub(super) fn add_connected(&mut self, from: ObjectId, frame: Rect) -> ObjectId {
         let like = self.diagram.shape(from).map(|shape| (shape.kind, shape.swatch));
-        let (kind, swatch) = like.unwrap_or((ShapeKind::Rectangle, YuragiSwatch::default()));
+        let (kind, swatch) = like
+            .filter(|(kind, _)| *kind != ShapeKind::Picture)
+            .unwrap_or((ShapeKind::Rounded, YuragiSwatch::default()));
         let id = self.change(None, |diagram| {
             let id = diagram.add(kind, frame, swatch);
             diagram.connect(from, id);

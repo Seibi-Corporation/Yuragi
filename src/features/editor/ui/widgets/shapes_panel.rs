@@ -25,6 +25,9 @@ impl ShapesPanel {
                 ui.add_space(YuragiSpacing::GAP_12);
             }
             shapes(ui, texts, state, texts.editor_shapes, &ShapeKind::FIGURES);
+            if PanelTile::shape(ui, ShapeKind::Picture, texts.editor_picture).clicked() {
+                state.arrivals.want();
+            }
             ui.add_space(YuragiSpacing::GAP_12);
             shapes(ui, texts, state, texts.editor_parts, &ShapeKind::PARTS);
             ui.add_space(YuragiSpacing::GAP_4);

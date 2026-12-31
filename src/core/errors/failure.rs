@@ -10,6 +10,8 @@ pub enum Failure {
     Unreadable,
     /// The file comes from a later version of the app.
     TooNew,
+    /// It is not a photo, or it is damaged.
+    NotPicture,
 }
 
 impl Failure {
@@ -19,6 +21,7 @@ impl Failure {
             Self::Storage => texts.error_storage,
             Self::Unreadable => texts.error_unreadable,
             Self::TooNew => texts.error_too_new,
+            Self::NotPicture => texts.error_not_picture,
         }
     }
 }

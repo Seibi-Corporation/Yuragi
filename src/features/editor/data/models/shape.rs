@@ -1,7 +1,7 @@
 use egui::{Rect, Vec2};
 use serde::{Deserialize, Serialize};
 
-use super::Animation;
+use super::{Animation, Picture};
 use crate::core::theme::{YuragiCanvas, YuragiSwatch};
 
 /// The number of an object, which never changes nor repeats in its diagram.
@@ -20,6 +20,8 @@ pub enum ShapeKind {
     Triangle,
     Cylinder,
     Text,
+    /// A photo with its own proportions.
+    Picture,
     /// These answer when the diagram is tested.
     Switch,
     Button,
@@ -32,6 +34,16 @@ impl ShapeKind {
     /// The ones with a level, which can be used and joined.
     pub const PARTS: [Self; 5] =
         [Self::Switch, Self::Button, Self::Slider, Self::Lamp, Self::Meter];
+
+    /// The ones that can cut a photo.
+    pub const CUTS: [Self; 6] = [
+        Self::Picture,
+        Self::Rectangle,
+        Self::Ellipse,
+        Self::Diamond,
+        Self::Parallelogram,
+        Self::Triangle,
+    ];
 
     pub const FIGURES: [Self; 8] = [
         Self::Rectangle,
@@ -72,12 +84,6 @@ impl ShapeKind {
     pub fn is_part(self) -> bool {
         Self::PARTS.contains(&self)
     }
-
-    /// The words go under it, because its drawing says something by itself.
-    #[must_use]
-    pub const fn has_words_below(self) -> bool {
-        matches!(self, Self::Switch | Self::Slider | Self::Lamp | Self::Meter)
-    }
 }
 
 /// Something drawn on the canvas.
@@ -94,6 +100,8 @@ pub struct Shape {
     pub level: f32,
     /// How it comes in when the diagram is used.
     pub entrance: Option<Animation>,
+    /// The photo that fills it.
+    pub picture: Option<Picture>,
 }
 
 impl Shape {
@@ -109,11 +117,22 @@ impl Shape {
             group: None,
             level: 0.0,
             entrance: None,
+            picture: None,
         }
     }
 
     /// The largest level.
     pub const FULL: f32 = YuragiCanvas::LEVEL_FULL;
+
+    /// The words go under it, because its drawing says something by itself.
+    #[must_use]
+    pub const fn has_words_below(&self) -> bool {
+        let speaks = matches!(
+            self.kind,
+            ShapeKind::Switch | ShapeKind::Slider | ShapeKind::Lamp | ShapeKind::Meter
+        );
+        speaks || self.picture.is_some()
+    }
 
     #[must_use]
     pub fn is_on(&self) -> bool {

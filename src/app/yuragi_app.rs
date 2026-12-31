@@ -4,6 +4,7 @@ use egui::{Context, Theme, Ui, ViewportCommand};
 
 use super::AppScreen;
 use crate::core::config::AppEnvironment;
+use crate::core::platform::FileKind;
 use crate::core::shortcuts::{YuragiAction, YuragiKeys};
 use crate::core::theme::{YuragiBrand, YuragiMotion, YuragiTypography};
 use crate::features::editor::{
@@ -82,10 +83,15 @@ impl YuragiApp {
         self.editor.library_mut()
     }
 
-    /// Opens a file, as when it is double-clicked in a folder.
+    /// Opens a file, as when it is double-clicked in a folder. A photo goes to
+    /// the diagram that is open.
     pub fn open_file(&mut self, ctx: &Context, path: PathBuf) {
         self.screen = AppScreen::Editor;
-        self.editor.request(ctx, DocumentAction::OpenFile(path));
+        if FileKind::of(&path) == Some(FileKind::Picture) {
+            self.editor.drop_picture(ctx, path);
+        } else {
+            self.editor.request(ctx, DocumentAction::OpenFile(path));
+        }
     }
 
     pub fn show(&mut self, ui: &mut Ui) {
@@ -131,9 +137,9 @@ impl YuragiApp {
 
     /// Files dropped on the window, and the person who closes it.
     fn answer_window(&mut self, ctx: &Context) {
-        let dropped = ctx.input(|input| input.raw.dropped_files.first().cloned());
-        if let Some(file) = dropped {
-            self.open_file(ctx, file.path().to_owned());
+        let dropped = ctx.input(|input| input.raw.dropped_files.clone());
+        for path in dropped.iter().map(|file| file.path().to_owned()) {
+            self.open_file(ctx, path);
         }
         let closes = ctx.input(|input| input.viewport().close_requested());
         if closes && !self.editor.document().is_closing() {

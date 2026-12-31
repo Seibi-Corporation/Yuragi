@@ -160,3 +160,8 @@ fn editor_blocks() {
         harness
     });
 }
+
+#[test]
+fn editor_pictures() {
+    every_scene("editor_pictures", Scene::open_pictures);
+}

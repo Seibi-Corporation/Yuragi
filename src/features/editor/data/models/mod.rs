@@ -9,6 +9,7 @@ mod formula;
 mod gestures;
 mod library;
 mod own_animation;
+mod picture;
 mod pose;
 mod rule;
 mod script;
@@ -27,6 +28,7 @@ pub use formula::{Expression, Formula, FormulaTarget, Joint, MotionFunction, Mot
 pub use gestures::{GestureKind, GestureMove, Gestures};
 pub use library::{Library, SavedCurve};
 pub use own_animation::{OwnAnimation, OwnId, Step};
+pub use picture::Picture;
 pub use pose::Pose;
 pub use rule::{Check, Condition, Effect, Event, Rule};
 pub use script::{Script, Slot};

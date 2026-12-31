@@ -16,6 +16,7 @@ pub const fn kind_name(kind: ShapeKind, texts: &YuragiTexts) -> &'static str {
         ShapeKind::Triangle => texts.editor_triangle,
         ShapeKind::Cylinder => texts.editor_cylinder,
         ShapeKind::Text => texts.editor_text,
+        ShapeKind::Picture => texts.editor_picture,
         ShapeKind::Switch => texts.editor_switch,
         ShapeKind::Button => texts.editor_button,
         ShapeKind::Slider => texts.editor_slider,

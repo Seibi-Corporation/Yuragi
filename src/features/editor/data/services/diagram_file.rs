@@ -1,18 +1,21 @@
 use std::collections::BTreeMap;
 use std::path::PathBuf;
 
+use base64::Engine as _;
+use base64::prelude::BASE64_STANDARD;
 use egui::{Rect, pos2, vec2};
 use serde::{Deserialize, Serialize};
 
 use super::super::models::{
-    Animation, Background, Connector, Diagram, ObjectId, OwnAnimation, OwnId, Rule, Script, Shape,
-    ShapeKind, WorkDraft,
+    Animation, Background, Connector, Diagram, ObjectId, OwnAnimation, OwnId, Picture, Rule,
+    Script, Shape, ShapeKind, WorkDraft,
 };
+use super::PictureReader;
 use crate::core::errors::Failure;
 use crate::core::theme::YuragiSwatch;
 
 /// Goes up when an older app could not understand the file.
-const VERSION: u32 = 2;
+const VERSION: u32 = 3;
 
 /// A diagram as it is written in a file. It is apart from the models, so these
 /// can change and old files still open.
@@ -35,6 +38,9 @@ pub struct DiagramFile {
     scripts: Vec<Script>,
     #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
     animations: BTreeMap<OwnId, OwnAnimation>,
+    /// Each photo once, in base 64.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pictures: Vec<String>,
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
@@ -55,6 +61,9 @@ struct ShapeEntry {
     level: f32,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     entrance: Option<Animation>,
+    /// Its place in the list of photos.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    picture: Option<usize>,
 }
 
 /// Most shapes have no level, and their files need not say so.
@@ -66,6 +75,13 @@ fn is_zero(level: &f32) -> bool {
 impl DiagramFile {
     #[must_use]
     pub fn from_diagram(diagram: &Diagram) -> Self {
+        let mut pictures: Vec<&Picture> = Vec::new();
+        let mut place = |picture| {
+            pictures.iter().position(|one| *one == picture).unwrap_or_else(|| {
+                pictures.push(picture);
+                pictures.len() - 1
+            })
+        };
         let shapes = diagram.shapes().iter().map(|shape| ShapeEntry {
             id: shape.id,
             kind: shape.kind,
@@ -78,16 +94,19 @@ impl DiagramFile {
             group: shape.group,
             level: shape.level,
             entrance: shape.entrance,
+            picture: shape.picture.as_ref().map(&mut place),
         });
+        let shapes = shapes.collect();
         Self {
             version: VERSION,
             path: None,
             background: diagram.background,
-            shapes: shapes.collect(),
+            shapes,
             connectors: diagram.connectors().to_vec(),
             rules: Vec::new(),
             scripts: diagram.scripts().to_vec(),
             animations: diagram.animations().clone(),
+            pictures: pictures.iter().map(|one| BASE64_STANDARD.encode(one.bytes())).collect(),
         }
     }
 
@@ -116,7 +135,13 @@ impl DiagramFile {
                 ObjectId(last)
             })
         }));
-        let shapes: Option<Vec<Shape>> = self.shapes.into_iter().map(ShapeEntry::check).collect();
+        let pictures = self
+            .pictures
+            .iter()
+            .map(|text| BASE64_STANDARD.decode(text).ok().and_then(PictureReader::stored));
+        let pictures: Vec<_> = pictures.collect();
+        let shapes = self.shapes.into_iter().map(|shape| shape.check(&pictures));
+        let shapes: Option<Vec<Shape>> = shapes.collect();
         let diagram = shapes
             .and_then(|shapes| {
                 Diagram::from_parts(
@@ -133,7 +158,12 @@ impl DiagramFile {
 }
 
 impl ShapeEntry {
-    fn check(self) -> Option<Shape> {
+    fn check(self, pictures: &[Option<Picture>]) -> Option<Shape> {
+        let picture = self.picture.map(|place| pictures.get(place)?.clone());
+        // It says it has one, and it is not there.
+        if picture == Some(None) || (self.kind == ShapeKind::Picture && picture.is_none()) {
+            return None;
+        }
         let numbers = [self.x, self.y, self.width, self.height, self.level];
         let is_right = numbers.iter().all(|number| number.is_finite())
             && self.width > 0.0
@@ -150,6 +180,7 @@ impl ShapeEntry {
             group: self.group,
             level: self.level,
             entrance: self.entrance,
+            picture: picture.flatten(),
         })
     }
 }

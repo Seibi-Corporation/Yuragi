@@ -5,7 +5,7 @@ use std::rc::Rc;
 
 use egui::Context;
 use yuragi::core::errors::Failure;
-use yuragi::core::platform::{Chosen, FileChooser};
+use yuragi::core::platform::{Chosen, FileChooser, FileKind};
 use yuragi::features::editor::{Diagram, DiagramRepository, WorkDraft};
 
 /// A disk that lives in the test, and the window that chooses its files.
@@ -60,11 +60,11 @@ impl DiagramRepository for FakeFiles {
 }
 
 impl FileChooser for FakeFiles {
-    fn choose_to_open(&mut self, _ctx: &Context) {
+    fn choose_to_open(&mut self, _ctx: &Context, _kind: FileKind) {
         *self.asked.borrow_mut() = true;
     }
 
-    fn choose_to_save(&mut self, _ctx: &Context, name: &str) {
+    fn choose_to_save(&mut self, _ctx: &Context, _kind: FileKind, name: &str) {
         self.proposed.borrow_mut().push(name.to_owned());
         *self.asked.borrow_mut() = true;
     }

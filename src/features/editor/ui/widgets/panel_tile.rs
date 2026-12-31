@@ -8,7 +8,7 @@ use crate::core::theme::{
     YuragiCanvas, YuragiColors, YuragiIcons, YuragiRadius, YuragiSizes, YuragiSpacing,
     YuragiSwatch, YuragiTheme, YuragiTypography,
 };
-use crate::core::widgets::{YuragiFade, YuragiFocusRing, YuragiIconButton};
+use crate::core::widgets::{YuragiFade, YuragiFocusRing, YuragiIconButton, YuragiIconView};
 
 /// Something of the panel: a small drawing over its name.
 pub struct PanelTile;
@@ -22,6 +22,11 @@ impl PanelTile {
             let letter = name.chars().next().unwrap_or_default();
             let color = YuragiColors::of(ui.ctx()).text;
             ui.painter().text(sample.center(), Align2::CENTER_CENTER, letter, font, color);
+        } else if kind == ShapeKind::Picture {
+            let color = YuragiColors::of(ui.ctx()).text;
+            let icon = Align2::CENTER_CENTER
+                .anchor_size(sample.center(), Vec2::splat(YuragiSizes::ICON_LARGE));
+            YuragiIconView::paint(ui.painter(), YuragiIcons::PICTURE, icon, color);
         } else {
             let paper = YuragiSwatch::Paper.colors(YuragiTheme::current(ui.ctx()));
             let zoom = sample.width() / YuragiCanvas::SHAPE[0];

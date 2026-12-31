@@ -1,7 +1,7 @@
 use egui::{Pos2, Rect, Vec2, pos2, vec2};
 
 use super::super::models::ShapeKind;
-use crate::core::theme::YuragiRadius;
+use crate::core::theme::{YuragiCanvas, YuragiRadius};
 
 /// How many points make an outline. A multiple of 4 has the middle of every
 /// side, and of 8 also the corners of a square.
@@ -21,8 +21,11 @@ impl Outline {
             // Around the corners of the frame, so long sides get their points.
             let way = around_square(along);
             let place = reach(kind, way) * half;
-            let has_round = matches!(kind, ShapeKind::Rounded | ShapeKind::Button);
-            let radius = if has_round { YuragiRadius::PANEL * zoom } else { 0.0 };
+            let radius = match kind {
+                ShapeKind::Rounded | ShapeKind::Button => YuragiRadius::PANEL * zoom,
+                ShapeKind::Picture => YuragiCanvas::PICTURE_ROUND * zoom,
+                _ => 0.0,
+            };
             frame.center() + round_corner(place, half, radius)
         });
         Self(points.collect())
@@ -44,6 +47,7 @@ impl Outline {
                 | ShapeKind::Diamond
                 | ShapeKind::Parallelogram
                 | ShapeKind::Triangle
+                | ShapeKind::Picture
         )
     }
 

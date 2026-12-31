@@ -119,6 +119,7 @@ impl Diagram {
             group: None,
             level: 0.0,
             entrance: None,
+            picture: None,
         });
         id
     }

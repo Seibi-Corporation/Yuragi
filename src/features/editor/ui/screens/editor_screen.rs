@@ -1,10 +1,15 @@
+use std::path::PathBuf;
+
 use egui::{CentralPanel, Context, Frame, Panel, Stroke, Ui, ViewportCommand};
 
-use super::super::state::{DocumentAction, DocumentState, EditorState, Habits, LibraryState};
+use super::super::super::data::services::PictureSource;
+use super::super::state::{
+    DocumentAction, DocumentState, EditorState, Habits, LibraryState, Wanted,
+};
 use super::super::widgets::{
     AnimationEditor, BackgroundPanel, BlocksPanel, Canvas, CurveEditor, DocumentKeys,
-    DocumentToast, EditorToolbar, Inspector, PlayBar, PlayCanvas, SaveQuestion, ShapesPanel,
-    Shortcuts, StatusBar,
+    DocumentToast, DropHint, EditorToolbar, Inspector, PlayBar, PlayCanvas, SaveQuestion,
+    ShapesPanel, Shortcuts, StatusBar,
 };
 use crate::core::l10n::YuragiTexts;
 use crate::core::shortcuts::{YuragiAction, YuragiKeys};
@@ -62,9 +67,26 @@ impl EditorScreen {
         self.document.request(ctx, &mut self.state, action);
     }
 
+    /// Photos dropped on the window. They land under the pointer.
+    pub fn drop_picture(&mut self, ctx: &Context, path: PathBuf) {
+        let camera = &self.state.camera;
+        let place = ctx.pointer_latest_pos().filter(|place| camera.view().contains(*place));
+        let place = place.map(|place| camera.to_diagram(place));
+        self.state.arrivals.bring(ctx, PictureSource::File(path), place);
+    }
+
     /// Goes on with files and questions, also while another screen shows.
     pub fn update(&mut self, ctx: &Context, texts: &YuragiTexts) {
-        self.document.update(ctx, &mut self.state, texts.editor_untitled);
+        let found = self.document.update(ctx, &mut self.state, texts.editor_untitled);
+        if let Some((Wanted::Picture, path)) = found {
+            self.state.arrivals.bring(ctx, PictureSource::File(path), None);
+        }
+        if let Some(failure) = self.state.receive_pictures() {
+            self.document.fail(failure);
+        }
+        if self.state.arrivals.take_wish() {
+            self.document.ask(ctx, Wanted::Picture, "");
+        }
         if self.document.question().is_some()
             && let Some(answer) = SaveQuestion::show(ctx, texts, &self.document)
         {
@@ -144,6 +166,9 @@ impl EditorScreen {
         CentralPanel::default()
             .frame(Frame::new().fill(colors.background))
             .show(ui, |ui| Canvas::show(ui, texts, state));
+        if ui.input(|input| !input.raw.hovered_files.is_empty()) {
+            DropHint::show(ui, texts, state.camera.view());
+        }
         DocumentToast::show(ui.ctx(), texts, document, library, state.camera.view());
         CurveEditor::show(ui.ctx(), texts, state, library);
         AnimationEditor::show(ui.ctx(), texts, state, library);

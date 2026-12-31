@@ -9,8 +9,8 @@ use crate::core::theme::{
     YuragiCanvas, YuragiColors, YuragiSpacing, YuragiSwatch, YuragiTheme, YuragiTypography,
 };
 use crate::core::widgets::{
-    YuragiButton, YuragiButtonVariant, YuragiNumberField, YuragiSwatchChoice, YuragiSwatchPicker,
-    YuragiText, YuragiTextField,
+    YuragiButton, YuragiButtonVariant, YuragiChoice, YuragiNumberField, YuragiSelect,
+    YuragiSwatchChoice, YuragiSwatchPicker, YuragiText, YuragiTextField,
 };
 
 /// What can be changed in the selection.
@@ -38,10 +38,14 @@ impl Inspector {
             if let Some(shape) = &single {
                 frame(ui, texts, state, shape);
                 level(ui, texts, state, shape);
+                cut(ui, texts, state, shape);
                 ui.add_space(YuragiSpacing::GAP_12);
             }
             if state.selected_shapes().next().is_some() {
-                swatches(ui, texts, state);
+                // A photo alone has nothing to paint.
+                if state.selected_shapes().any(|shape| shape.kind != ShapeKind::Picture) {
+                    swatches(ui, texts, state);
+                }
                 groups(ui, texts, state);
                 ui.add_space(YuragiSpacing::GAP_12);
                 widget(ui, texts, state, library);
@@ -129,6 +133,20 @@ fn level(ui: &mut Ui, texts: &YuragiTexts, state: &mut EditorState, shape: &Shap
     }
     if field.drag_stopped() || field.lost_focus() {
         state.close_step();
+    }
+}
+
+/// The figure that cuts a photo.
+fn cut(ui: &mut Ui, texts: &YuragiTexts, state: &mut EditorState, shape: &Shape) {
+    if shape.picture.is_none() {
+        return;
+    }
+    let name = |kind| {
+        if kind == ShapeKind::Picture { texts.editor_rounded } else { kind_name(kind, texts) }
+    };
+    let choices = ShapeKind::CUTS.map(|kind| YuragiChoice { value: kind, label: name(kind) });
+    if let Some(kind) = YuragiSelect::new(texts.editor_cut, &choices).show(ui, shape.kind) {
+        state.set_cut(shape.id, kind);
     }
 }
 
