@@ -1,0 +1,8 @@
+/target
+/build
+*.log
+.idea/
+.vscode/*.local.json
+# The brand book is private and never leaves the owner's chat.
+*Brand_Guidelines*
+Yuragi_Brand*.zip
