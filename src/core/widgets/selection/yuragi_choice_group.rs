@@ -21,18 +21,27 @@ pub struct YuragiChoice<'a, T> {
 pub struct YuragiChoiceGroup<'a, T> {
     label: &'a str,
     choices: &'a [YuragiChoice<'a, T>],
+    shows_title: bool,
 }
 
 impl<'a, T: Copy + PartialEq> YuragiChoiceGroup<'a, T> {
     pub const fn new(label: &'a str, choices: &'a [YuragiChoice<'a, T>]) -> Self {
-        Self { label, choices }
+        Self { label, choices, shows_title: true }
+    }
+
+    /// When what is around already says it.
+    pub const fn without_title(mut self) -> Self {
+        self.shows_title = false;
+        self
     }
 
     /// The new value when the person chooses another one.
     pub fn show(self, ui: &mut Ui, chosen: T) -> Option<T> {
         let mut picked = None;
         ui.vertical(|ui| {
-            YuragiText::new(self.label, YuragiTypography::LABEL).show(ui);
+            if self.shows_title {
+                YuragiText::new(self.label, YuragiTypography::LABEL).show(ui);
+            }
             ui.horizontal_wrapped(|ui| {
                 for choice in self.choices {
                     let is_chosen = choice.value == chosen;

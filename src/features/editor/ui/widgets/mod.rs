@@ -14,6 +14,7 @@ mod document_toast;
 mod editor_command;
 mod editor_names;
 mod editor_toolbar;
+mod gesture_fields;
 mod in_view;
 mod inspector;
 mod liquid_shape;

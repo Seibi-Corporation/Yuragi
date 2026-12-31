@@ -1,6 +1,6 @@
 use serde::{Deserialize, Serialize};
 
-use super::super::models::{Library, OwnAnimation, SavedCurve, Widget};
+use super::super::models::{Gestures, Library, OwnAnimation, SavedCurve, Widget};
 use super::DiagramFile;
 use crate::core::errors::Failure;
 use crate::core::motion::YuragiCurve;
@@ -14,6 +14,8 @@ pub struct LibraryFile {
     curves: Vec<CurveEntry>,
     #[serde(default)]
     animations: Vec<OwnAnimation>,
+    #[serde(default)]
+    gestures: Gestures,
 }
 
 #[derive(Debug, Serialize, Deserialize)]
@@ -40,7 +42,12 @@ impl LibraryFile {
             .iter()
             .map(|saved| CurveEntry { name: saved.name.clone(), curve: saved.curve });
         let animations = library.animations.clone();
-        Self { widgets: widgets.collect(), curves: curves.collect(), animations }
+        Self {
+            widgets: widgets.collect(),
+            curves: curves.collect(),
+            animations,
+            gestures: library.gestures.clone(),
+        }
     }
 
     pub fn into_library(self) -> Result<Library, Failure> {
@@ -55,9 +62,15 @@ impl LibraryFile {
         });
         let widgets: Result<_, _> = widgets.collect();
         let curves: Result<_, _> = curves.collect();
-        if !self.animations.iter().all(OwnAnimation::is_right) {
+        let are_right = self.gestures.appear.is_right() && self.gestures.leave.is_right();
+        if !are_right || !self.animations.iter().all(OwnAnimation::is_right) {
             return Err(Failure::Unreadable);
         }
-        Ok(Library { widgets: widgets?, curves: curves?, animations: self.animations })
+        Ok(Library {
+            widgets: widgets?,
+            curves: curves?,
+            animations: self.animations,
+            gestures: self.gestures,
+        })
     }
 }

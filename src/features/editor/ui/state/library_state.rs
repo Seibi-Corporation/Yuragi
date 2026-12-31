@@ -1,5 +1,5 @@
 use super::super::super::data::models::{
-    Diagram, Library, ObjectId, OwnAnimation, SavedCurve, Widget,
+    Diagram, Gestures, Library, ObjectId, OwnAnimation, SavedCurve, Widget,
 };
 use super::super::super::data::repositories::WidgetRepository;
 use crate::core::errors::Failure;
@@ -118,6 +118,16 @@ impl LibraryState {
             Some(kept) => kept.clone_from(animation),
             None => all.push(animation.clone()),
         }
+        self.store();
+    }
+
+    #[must_use]
+    pub const fn gestures(&self) -> &Gestures {
+        &self.library.gestures
+    }
+
+    pub fn set_gestures(&mut self, gestures: Gestures) {
+        self.library.gestures = gestures;
         self.store();
     }
 

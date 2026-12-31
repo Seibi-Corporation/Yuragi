@@ -1,6 +1,6 @@
 use egui::{CentralPanel, Context, Frame, Panel, Stroke, Ui, ViewportCommand};
 
-use super::super::state::{DocumentAction, DocumentState, EditorState, LibraryState};
+use super::super::state::{DocumentAction, DocumentState, EditorState, Habits, LibraryState};
 use super::super::widgets::{
     AnimationEditor, BackgroundPanel, Canvas, CurveEditor, DocumentKeys, DocumentToast,
     EditorToolbar, Inspector, PlayBar, PlayCanvas, SaveQuestion, ShapesPanel, Shortcuts, StatusBar,
@@ -48,6 +48,10 @@ impl EditorScreen {
         &self.library
     }
 
+    pub const fn library_mut(&mut self) -> &mut LibraryState {
+        &mut self.library
+    }
+
     /// Brings back the work of a surprise close. Says if there was some.
     pub fn recover(&mut self) -> bool {
         self.document.recover(&mut self.state)
@@ -78,6 +82,9 @@ impl EditorScreen {
         settings: impl FnOnce(&mut Ui),
     ) -> Option<EditorAction> {
         let Self { state, document, library, shows_background } = self;
+        if !state.stage.habits.is_of(library.gestures(), library.animations()) {
+            state.stage.habits = Habits::of(library.gestures(), library.animations());
+        }
         let colors = YuragiColors::of(ui.ctx());
         let panel = Frame::new()
             .fill(colors.surface)

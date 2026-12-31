@@ -78,6 +78,10 @@ impl YuragiApp {
         self.editor.library()
     }
 
+    pub const fn library_mut(&mut self) -> &mut LibraryState {
+        self.editor.library_mut()
+    }
+
     /// Opens a file, as when it is double-clicked in a folder.
     pub fn open_file(&mut self, ctx: &Context, path: PathBuf) {
         self.screen = AppScreen::Editor;

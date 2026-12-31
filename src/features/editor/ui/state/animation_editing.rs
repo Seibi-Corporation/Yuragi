@@ -20,6 +20,8 @@ pub struct AnimationEditing {
     target: Option<CurveTarget>,
     /// It has had a name, so an empty one is what the person wants.
     is_named: bool,
+    /// The other page of the panel.
+    pub shows_gestures: bool,
 }
 
 impl AnimationEditing {
@@ -35,6 +37,7 @@ impl AnimationEditing {
             problems: Vec::new(),
             target: None,
             is_named: false,
+            shows_gestures: false,
         }
     }
 

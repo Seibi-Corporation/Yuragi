@@ -17,8 +17,8 @@ pub fn show(
     panning: bool,
 ) -> Option<Response> {
     let mut focused = None;
-    for (shape, done) in state.stage.leaving() {
-        paint_leaving(ui.painter(), shape, &state.camera, done);
+    for (shape, pose) in state.stage.leaving() {
+        paint_leaving(ui.painter(), shape, &state.camera, pose);
     }
     let in_view = InView::of(ui, &state.camera);
     let shapes = in_view.pick(state.diagram().shapes(), |shape| shape.id, |one| Some(one.frame));

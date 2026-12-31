@@ -455,6 +455,24 @@ pub struct YuragiTexts {
     motion_unfinished_template: &'static str,
     /// A mistake in a formula
     motion_takes_template: &'static str,
+    /// The two pages of the panel
+    pub motion_pages: &'static str,
+    /// Page of the panel: make an animation
+    pub motion_create: &'static str,
+    /// Page of the panel: what answers to each gesture
+    pub motion_gestures: &'static str,
+    /// Help of the page of gestures
+    pub motion_gestures_hint: &'static str,
+    /// A gesture
+    pub motion_appear: &'static str,
+    /// A gesture
+    pub motion_leave: &'static str,
+    /// A gesture
+    motion_carry_template: &'static str,
+    /// How a shape is carried
+    pub motion_soft_body: &'static str,
+    /// How a shape is carried
+    pub motion_stiff: &'static str,
     /// Name of the theme selector
     pub settings_theme: &'static str,
     /// Follows the light or dark mode of the computer
@@ -749,6 +767,15 @@ impl YuragiTexts {
         motion_not_closed_template: "Line {line}: a parenthesis is missing.",
         motion_unfinished_template: "Line {line}: the formula is not finished.",
         motion_takes_template: "Line {line}: “{word}” takes {count} numbers.",
+        motion_pages: "What to do",
+        motion_create: "Create",
+        motion_gestures: "Gestures",
+        motion_gestures_hint: "Choose what plays while you draw.",
+        motion_appear: "When a shape appears",
+        motion_leave: "When a shape is deleted (it plays backwards)",
+        motion_carry_template: "When a shape is carried with {keys}",
+        motion_soft_body: "it bends",
+        motion_stiff: "it stays as it is",
         settings_theme: "Theme",
         settings_theme_system: "System",
         settings_theme_light: "Light",
@@ -1010,6 +1037,15 @@ impl YuragiTexts {
         motion_not_closed_template: "Línea {line}: falta un paréntesis.",
         motion_unfinished_template: "Línea {line}: la fórmula no está terminada.",
         motion_takes_template: "Línea {line}: «{word}» lleva {count} números.",
+        motion_pages: "Qué hacer",
+        motion_create: "Crear",
+        motion_gestures: "Gestos",
+        motion_gestures_hint: "Elige qué se mueve mientras dibujas.",
+        motion_appear: "Al aparecer una figura",
+        motion_leave: "Al borrar una figura (va al revés)",
+        motion_carry_template: "Al llevar una figura con {keys}",
+        motion_soft_body: "se deforma",
+        motion_stiff: "se queda igual",
         settings_theme: "Tema",
         settings_theme_system: "Sistema",
         settings_theme_light: "Claro",
@@ -1180,6 +1216,12 @@ impl YuragiTexts {
     #[must_use]
     pub fn motion_takes(&self, line: &str, word: &str, count: &str) -> String {
         self.motion_takes_template.replace("{line}", line).replace("{word}", word).replace("{count}", count)
+    }
+
+    /// A gesture
+    #[must_use]
+    pub fn motion_carry(&self, keys: &str) -> String {
+        self.motion_carry_template.replace("{keys}", keys)
     }
 
     /// Name of the button of a shortcut

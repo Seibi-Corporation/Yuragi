@@ -8,8 +8,8 @@
 | 4 | Reusable widgets | Done |
 | 5 | Actions: when, if, then | Done |
 | 6 | Movement: animations, curves and morph. Large diagrams | Done |
-| 7 | Your own animations, and shortcuts that can be changed | Next |
-| 8 | Blocks: the actions as pieces that snap together | |
+| 7 | Your own animations, and shortcuts that can be changed | Done |
+| 8 | Blocks: the actions as pieces that snap together | Next |
 | 9 | Library page, pictures, and files that carry everything | |
 | 10 | Editor of widgets: part by part, from an SVG, with movement | |
 | 11 | Computing: gates, buses, memory and signals that light the lines | |
@@ -37,6 +37,12 @@
 - Everything goes to its place little by little: what moves, what comes in, what
   goes out, undo, zoom, and the colors of the buttons. An interrupted movement
   goes on from where it was.
+- Animations of your own, with points, with fields or with a short language. The
+  three always say the same. They travel inside the file. See `LANGUAGE.md`.
+- You choose what plays when a shape appears, when it is deleted, and whether it
+  bends while it is carried.
+- Every shortcut can be changed: press the new keys, and Yuragi says if they are
+  taken and offers to exchange them.
 - Large diagrams: only what is in view is drawn. With 10,000 shapes and 10,000
   connectors, a frame went from 328 to 1.3 ms, and a file opens in 5 ms.
 - Your own widgets: select what you drew, save it with a name, and use it again
@@ -54,6 +60,8 @@
 
 ## Keys of the canvas
 
+These are the first ones. F1 opens the list to change them.
+
 | Keys | What they do |
 |---|---|
 | Tab, Enter | Go to a shape, select it. Enter again writes in it |
@@ -67,6 +75,8 @@
 | Ctrl + D, C, X, V | Duplicate, copy, cut, paste |
 | Ctrl + ] and Ctrl + [ | Bring to front, send to back |
 | Ctrl + N, O, S | New, open, save. Ctrl + Shift + S saves in another file |
+| Ctrl + M | Your animations |
+| F1 | The shortcuts |
 | F5 | Test the diagram, and stop |
 | F11 | Full screen |
 | Ctrl + Z, Ctrl + Shift + Z | Undo, redo |
@@ -75,21 +85,6 @@
 | Space and drag, or the wheel | Move around |
 
 ## Plan of the next batches
-
-**Batch 7, your own animations and shortcuts**
-
-- Done: fluid everywhere. A movement that is interrupted goes on from where it was and
-  with its speed, nothing jumps, and it looks the same at 60, 120 or 144 Hz.
-- A short language that reads as what happens: `at 30%: width 130%, height 80%,
-  turn 5, curve soft`. It can also be made with fields and points, and both ways
-  always say the same.
-- A panel with the animations: a preview that plays while they are edited, the
-  ones of Yuragi to copy and change, and the ones of the person, with a name.
-- Errors say the line and how to fix it, and the last good one keeps playing.
-- Which animation answers to each gesture: carry, copy, appear, delete, land.
-- Every shortcut in a list with search. A person presses the new keys, and
-  Yuragi says if they are taken. Back to the first ones at any time.
-- The choices of a list do not change place when another one is picked.
 
 **Batch 8, blocks**
 

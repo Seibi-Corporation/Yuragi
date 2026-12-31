@@ -311,5 +311,46 @@
         "type": "String"
       }
     }
+  },
+  "motionPages": "What to do",
+  "@motionPages": {
+    "description": "The two pages of the panel"
+  },
+  "motionCreate": "Create",
+  "@motionCreate": {
+    "description": "Page of the panel: make an animation"
+  },
+  "motionGestures": "Gestures",
+  "@motionGestures": {
+    "description": "Page of the panel: what answers to each gesture"
+  },
+  "motionGesturesHint": "Choose what plays while you draw.",
+  "@motionGesturesHint": {
+    "description": "Help of the page of gestures"
+  },
+  "motionAppear": "When a shape appears",
+  "@motionAppear": {
+    "description": "A gesture"
+  },
+  "motionLeave": "When a shape is deleted (it plays backwards)",
+  "@motionLeave": {
+    "description": "A gesture"
+  },
+  "motionCarry": "When a shape is carried with {keys}",
+  "@motionCarry": {
+    "description": "A gesture",
+    "placeholders": {
+      "keys": {
+        "type": "String"
+      }
+    }
+  },
+  "motionSoftBody": "it bends",
+  "@motionSoftBody": {
+    "description": "How a shape is carried"
+  },
+  "motionStiff": "it stays as it is",
+  "@motionStiff": {
+    "description": "How a shape is carried"
   }
 }

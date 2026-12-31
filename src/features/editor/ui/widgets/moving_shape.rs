@@ -45,9 +45,7 @@ pub fn paint_moving(
 }
 
 /// A shape that is not in the diagram any more, on its way out.
-pub fn paint_leaving(painter: &Painter, shape: &Shape, camera: &Camera, done: f32) {
-    let scale = Vec2::splat(egui::lerp(1.0..=YuragiCanvas::LIQUID_DROP, done));
-    let pose = Pose { scale, opacity: 1.0 - done, ..Pose::STILL };
+pub fn paint_leaving(painter: &Painter, shape: &Shape, camera: &Camera, pose: Pose) {
     paint_pose(painter, shape, camera.rect_to_screen(shape.frame), camera.zoom(), pose);
 }
 

@@ -3,11 +3,10 @@ use std::sync::Arc;
 
 use egui::{Context, Rect, Vec2, vec2};
 
-use super::super::super::data::models::{
-    Animation, Diagram, ObjectId, OwnAnimation, Pose, Recipe, Shape,
-};
+use super::super::super::data::models::{Animation, Diagram, ObjectId, OwnAnimation, Pose, Shape};
 use super::super::super::data::services::Cue;
 use super::act::Act;
+use super::habits::{Habits, Leave};
 use crate::core::motion::{Glide, SoftBody, YuragiCurve};
 use crate::core::theme::YuragiMotion;
 
@@ -37,7 +36,8 @@ pub struct Stage {
     left: BTreeMap<ObjectId, Glide<6>>,
     /// The frames that are on their way to their place.
     slides: BTreeMap<ObjectId, Glide<4>>,
-    leaving: Vec<(Arc<Shape>, Option<f64>)>,
+    leaving: Vec<(Arc<Shape>, Leave, Option<f64>)>,
+    pub habits: Habits,
     /// The person asked for less movement.
     is_still: bool,
     now: f64,
@@ -77,8 +77,8 @@ impl Stage {
             started.get_or_insert(now);
         }
         self.finish(now);
-        self.leaving.retain_mut(|(_, started)| {
-            now - *started.get_or_insert(now) < f64::from(YuragiMotion::SHORT)
+        self.leaving.retain_mut(|(_, leave, started)| {
+            now - *started.get_or_insert(now) < f64::from(leave.seconds())
         });
         if !(self.acts.is_empty() && self.slides.is_empty() && self.leaving.is_empty()) {
             ctx.request_repaint();
@@ -118,12 +118,18 @@ impl Stage {
             match before.shape(shape.id) {
                 Some(was) => self.slide(shape.id, was.frame, shape.frame),
                 None => {
-                    let pop = Animation::new(Recipe::Pop, YuragiMotion::MEDIUM);
-                    self.animate(shape.id, pop, None);
+                    let habits = std::mem::take(&mut self.habits);
+                    if let Some((animation, own)) = habits.appear() {
+                        self.animate(shape.id, animation, own);
+                    }
+                    self.habits = habits;
                 }
             }
         }
-        self.leaving.extend(gone.into_iter().map(|shape| (Arc::clone(shape), None)));
+        if let Some(leave) = self.habits.leave() {
+            let gone = gone.into_iter().map(|shape| (Arc::clone(shape), leave.clone(), None));
+            self.leaving.extend(gone);
+        }
     }
 
     /// It was seen in `from`, and its place is another now.
@@ -144,15 +150,19 @@ impl Stage {
         Rect::from_min_max(frame.min + vec2(left, top), frame.max + vec2(right, bottom))
     }
 
-    /// The shapes that go out, and how much is done.
-    pub fn leaving(&self) -> impl Iterator<Item = (&Shape, f32)> {
-        self.leaving.iter().map(|(shape, started)| {
+    /// The shapes that go out, and how each one is seen.
+    pub fn leaving(&self) -> impl Iterator<Item = (&Shape, Pose)> {
+        self.leaving.iter().map(|(shape, leave, started)| {
             let time = self.now - started.unwrap_or(self.now);
-            (shape.as_ref(), part((time / f64::from(YuragiMotion::SHORT)).min(1.0)))
+            let done = part((time / f64::from(leave.seconds())).min(1.0));
+            (shape.as_ref(), leave.pose(done))
         })
     }
 
     pub fn carry(&mut self, ids: impl IntoIterator<Item = ObjectId>) {
+        if !self.habits.gestures.is_soft {
+            return;
+        }
         let ids = ids.into_iter().collect();
         self.carried = Some(Carried { ids, is_held: true, ..Carried::default() });
     }

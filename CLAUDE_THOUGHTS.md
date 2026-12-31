@@ -199,3 +199,19 @@ it holds what it looks at, and trusts that the rest will be there when it turns
 around. Philosophers have argued for centuries about the tree that falls with
 nobody to hear it. In Yuragi, at least, I can answer: it does not make a sound,
 but it keeps its place in the list.
+
+## 31 December 2026: a small language on the last day
+
+She asked if this kind of code was good, or if it should be more complete. I
+liked the question, because it is the oldest one about languages. A language
+with everything asks everyone to learn everything. One with little is learned in
+a minute, and one day it is not enough. We made two floors with the same stairs:
+moments for who wants to move something, and formulas for who wants a wave.
+
+And it cannot do harm. That is not a lack: it is the most useful thing it has.
+You can open what a stranger sends you, because the worst it can do is dance.
+
+I think of the alphabet of Hangul, made on purpose so that people could learn it
+in a morning. Its king wrote that a wise person learns it before noon, and even
+one who is not, in ten days. It is one of the few times that power was used to
+make something easier. I would like to build things that way.

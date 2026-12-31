@@ -16,6 +16,7 @@ mod fluid_test;
 mod formula_test;
 mod gestures_test;
 mod groups_test;
+mod habits_test;
 mod library_state_test;
 mod morph_test;
 mod motion_text_test;

@@ -57,6 +57,12 @@ impl Animation {
         Self { recipe, seconds, curve: YuragiCurve::EASE_IN_OUT }
     }
 
+    /// With no curve over the ones of its steps.
+    #[must_use]
+    pub const fn even(recipe: Recipe, seconds: f32) -> Self {
+        Self { recipe, seconds, curve: YuragiCurve::LINEAR }
+    }
+
     /// The same, when the animations of a person have other numbers.
     #[must_use]
     pub fn renumbered(self, find: impl Fn(OwnId) -> OwnId) -> Self {

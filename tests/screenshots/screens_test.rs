@@ -138,3 +138,14 @@ fn editor_animation() {
 fn shortcuts() {
     every_scene("shortcuts", Scene::open_shortcuts);
 }
+
+#[test]
+fn editor_gestures() {
+    every_scene("editor_gestures", |scene| {
+        let mut harness = scene.open_animation();
+        let editor = harness.state_mut().editor_mut();
+        editor.animation_editing_mut().unwrap().shows_gestures = true;
+        harness.run_steps(3);
+        harness
+    });
+}

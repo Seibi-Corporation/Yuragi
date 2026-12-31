@@ -5,6 +5,7 @@ use super::super::super::data::services::copy_of;
 use super::super::state::{AnimationEditing, EditorState, LibraryState};
 use super::animation_preview::AnimationPreview;
 use super::editor_names::{problem_text, recipe_name};
+use super::gesture_fields::GestureFields;
 use super::point_track::PointTrack;
 use super::step_fields::StepFields;
 use crate::core::l10n::YuragiTexts;
@@ -12,8 +13,8 @@ use crate::core::theme::{
     YuragiColors, YuragiMotion, YuragiSizes, YuragiSpacing, YuragiTypography,
 };
 use crate::core::widgets::{
-    YuragiButton, YuragiButtonVariant, YuragiChoice, YuragiModal, YuragiNotice, YuragiNumberField,
-    YuragiSelect, YuragiText, YuragiTextField, YuragiTone,
+    YuragiButton, YuragiButtonVariant, YuragiChoice, YuragiChoiceGroup, YuragiModal, YuragiNotice,
+    YuragiNumberField, YuragiSelect, YuragiText, YuragiTextField, YuragiTone,
 };
 
 /// How many lines of code are in view, at the side of the fields and below.
@@ -43,8 +44,23 @@ impl AnimationEditor {
         let can_save = editing.can_save();
         let name = editing.animation.name.trim().to_owned();
         let is_kept = library.animations().iter().any(|kept| kept.name == name);
-        let table = |ui: &mut Ui| content(ui, texts, editing, library.animations());
+        let mut gestures = None;
+        let shows_gestures = editing.shows_gestures;
+        let table = |ui: &mut Ui| {
+            pages(ui, texts, &mut editing.shows_gestures);
+            if editing.shows_gestures {
+                let (now, kept) = (library.gestures(), library.animations());
+                gestures = GestureFields::show(ui, texts, now, kept);
+            } else {
+                content(ui, texts, editing, library.animations());
+            }
+        };
         let (answer, left) = YuragiModal::show(ctx, width, table, |ui| {
+            if shows_gestures {
+                // They count at once: there is nothing to save.
+                let done = YuragiButton::new(texts.settings_done, YuragiButtonVariant::Primary);
+                return done.show(ui).clicked().then_some(Answer::Cancel);
+            }
             let button = YuragiButton::new;
             let save = button(texts.motion_save, YuragiButtonVariant::Primary);
             let cancel = button(texts.common_cancel, YuragiButtonVariant::Text);
@@ -54,6 +70,9 @@ impl AnimationEditor {
             let deleted = is_kept && delete.show(ui).clicked();
             saved.or(cancelled).or(deleted.then_some(Answer::Delete(name)))
         });
+        if let Some(gestures) = gestures {
+            library.set_gestures(gestures);
+        }
         match answer {
             Some(Answer::Save) => {
                 if let Some(animation) = state.save_animation() {
@@ -71,6 +90,22 @@ impl AnimationEditor {
     }
 }
 
+/// The title, and the two pages of the panel.
+fn pages(ui: &mut Ui, texts: &YuragiTexts, shows_gestures: &mut bool) {
+    YuragiText::new(texts.motion_title, YuragiTypography::TITLE_2).show(ui);
+    let choices = [
+        YuragiChoice { value: false, label: texts.motion_create },
+        YuragiChoice { value: true, label: texts.motion_gestures },
+    ];
+    if let Some(page) = YuragiChoiceGroup::new(texts.motion_pages, &choices)
+        .without_title()
+        .show(ui, *shows_gestures)
+    {
+        *shows_gestures = page;
+    }
+    ui.add_space(YuragiSpacing::GAP_4);
+}
+
 fn content(
     ui: &mut Ui,
     texts: &YuragiTexts,
@@ -78,7 +113,6 @@ fn content(
     kept: &[OwnAnimation],
 ) {
     let muted = YuragiColors::of(ui.ctx()).muted;
-    YuragiText::new(texts.motion_title, YuragiTypography::TITLE_2).show(ui);
     YuragiText::body(texts.motion_hint).color(muted).show(ui);
     ui.add_space(YuragiSpacing::GAP_8);
     if ui.available_width() < YuragiSizes::ANIMATION_COLUMNS {

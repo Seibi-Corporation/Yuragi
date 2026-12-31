@@ -57,5 +57,14 @@
   "motionUnexpected": "Línea {line}: «{word}» no va ahí.",
   "motionNotClosed": "Línea {line}: falta un paréntesis.",
   "motionUnfinished": "Línea {line}: la fórmula no está terminada.",
-  "motionTakes": "Línea {line}: «{word}» lleva {count} números."
+  "motionTakes": "Línea {line}: «{word}» lleva {count} números.",
+  "motionPages": "Qué hacer",
+  "motionCreate": "Crear",
+  "motionGestures": "Gestos",
+  "motionGesturesHint": "Elige qué se mueve mientras dibujas.",
+  "motionAppear": "Al aparecer una figura",
+  "motionLeave": "Al borrar una figura (va al revés)",
+  "motionCarry": "Al llevar una figura con {keys}",
+  "motionSoftBody": "se deforma",
+  "motionStiff": "se queda igual"
 }

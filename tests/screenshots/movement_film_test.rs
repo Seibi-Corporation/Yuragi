@@ -202,3 +202,56 @@ fn film_of_curve() {
     film.click();
     film.wait(50);
 }
+
+#[test]
+#[ignore = "it only makes the pictures of a video"]
+fn film_of_code() {
+    let texts = AppLanguage::Spanish.texts();
+    let mut film = Film::new("code", Appearance::Dark);
+    let editor = film.harness.state_mut().editor_mut();
+    let id = editor.add_shape(ShapeKind::Rounded, pos2(160.0, 160.0));
+    editor.set_swatch(YuragiSwatch::Vermilion);
+    editor.set_entrance(id, Some(Animation::new(Recipe::Pop, 1.6)));
+    editor.edit_animation(Some(CurveTarget::Entrance(id)), texts);
+    film.wait(30);
+    let mut code = String::new();
+    let lines = "0%: tamaño 60%\n50%: ancho 130%, alto 80%, gira 8\n100%: tamaño 100%, gira 0\n\
+                 fuerza = 40 * (1 - t)\ny = fuerza * sin(t * 720)\n";
+    for letters in lines.chars().collect::<Vec<_>>().chunks(2) {
+        code.extend(letters);
+        let editor = film.harness.state_mut().editor_mut();
+        editor.animation_editing_mut().unwrap().set_code(code.clone());
+        film.step();
+    }
+    film.wait(75);
+    let point = film.harness.get_by_label(&texts.motion_point("50")).rect().center();
+    film.go(point, 16);
+    film.button(true);
+    film.go(point - vec2(90.0, 0.0), 24);
+    film.button(false);
+    film.wait(60);
+    let save = film.harness.get_by_label(texts.motion_save).rect().center();
+    film.go(save, 16);
+    film.click();
+    film.wait(55);
+}
+
+#[test]
+#[ignore = "it only makes the pictures of a video"]
+fn film_of_shortcuts() {
+    let texts = AppLanguage::Spanish.texts();
+    let mut film = Film::new("shortcuts", Appearance::Light);
+    film.harness.key_press(Key::F1);
+    film.wait(30);
+    let name = texts.settings_keys_of(texts.editor_test, "F5");
+    let test = film.harness.get_by_label(&name).rect().center();
+    film.go(test, 20);
+    film.click();
+    film.wait(24);
+    film.harness.key_press_modifiers(Modifiers::COMMAND, Key::S);
+    film.wait(50);
+    film.click();
+    film.wait(20);
+    film.harness.key_press_modifiers(Modifiers::COMMAND, Key::T);
+    film.wait(40);
+}

@@ -5,8 +5,9 @@ mod ui;
 
 pub use data::models::{
     Animation, Background, Check, Condition, Connector, Diagram, Effect, Event, Expression,
-    Formula, FormulaTarget, Library, ObjectId, OwnAnimation, OwnId, Pattern, Pose, Recipe, Rule,
-    SavedCurve, Shape, ShapeKind, Side, Step, Widget, WorkDraft,
+    Formula, FormulaTarget, GestureKind, GestureMove, Gestures, Library, ObjectId, OwnAnimation,
+    OwnId, Pattern, Pose, Recipe, Rule, SavedCurve, Shape, ShapeKind, Side, Step, Widget,
+    WorkDraft,
 };
 pub use data::repositories::{
     DiagramRepository, FileDiagramRepository, FileWidgetRepository, WidgetRepository,
