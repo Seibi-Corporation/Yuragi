@@ -217,3 +217,23 @@ fn every_row_of_a_truth_table_shows_its_ring() {
     // The 4 rows and close.
     walk(Scene::open_table, 5);
 }
+
+#[test]
+fn every_electric_part_shows_its_ring() {
+    // 20 of the bars and the panel, 20 to add, 20 of the transistor and the 10
+    // parts.
+    walk(Scene::open_electric, 70);
+}
+
+#[test]
+fn a_part_of_mine_shows_its_ring() {
+    // 20 of the bars and the panel, 15 to add, 21 of the part, 4 shapes and 2
+    // connectors.
+    walk(Scene::open_own_part, 62);
+}
+
+#[test]
+fn a_circuit_that_is_selected_shows_its_ring() {
+    // The same without the part, connect, and the 19 of several at once.
+    walk(Scene::open_circuit_selected, 60);
+}

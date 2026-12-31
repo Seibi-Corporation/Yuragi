@@ -365,6 +365,40 @@ pub struct YuragiTexts {
     chips_table_row_template: &'static str,
     /// A name and its value in a row
     chips_table_cell_template: &'static str,
+    /// Name of a part that works with signals
+    pub chips_nmos: &'static str,
+    /// Name of a part that works with signals
+    pub chips_pmos: &'static str,
+    /// Name of a part that works with signals
+    pub chips_transmission: &'static str,
+    /// Name of a part that works with signals
+    pub chips_relay: &'static str,
+    /// Name of a part that works with signals
+    pub chips_diode: &'static str,
+    /// Name of a part that works with signals
+    pub chips_resistor: &'static str,
+    /// Name of a part that works with signals
+    pub chips_capacitor: &'static str,
+    /// Name of a part that works with signals
+    pub chips_inductor: &'static str,
+    /// Name of a part that works with signals
+    pub chips_battery: &'static str,
+    /// Name of a part that works with signals
+    pub chips_block: &'static str,
+    /// Name of a part that works with signals
+    pub chips_own: &'static str,
+    /// Title of a group of parts
+    pub chips_electric: &'static str,
+    /// How many lines leave a block
+    pub chips_outputs: &'static str,
+    /// A part that does not work with signals
+    pub chips_drawn_hint: &'static str,
+    /// Turns the selected circuit into one part
+    pub chips_make_part: &'static str,
+    /// What a circuit turns into when it is one part
+    pub chips_make_part_hint: &'static str,
+    /// Puts the circuit of a part back in the diagram
+    pub chips_take_out: &'static str,
     /// Goes back to the start screen
     pub editor_home: &'static str,
     /// Takes back the last change
@@ -1254,6 +1288,23 @@ impl YuragiTexts {
         chips_table_too_large_template: "There are {count} inputs, and a table fits up to {most}.",
         chips_table_row_template: "{inputs}, gives {outputs}",
         chips_table_cell_template: "{name} {value}",
+        chips_nmos: "N transistor",
+        chips_pmos: "P transistor",
+        chips_transmission: "Transmission gate",
+        chips_relay: "Relay",
+        chips_diode: "Diode",
+        chips_resistor: "Resistor",
+        chips_capacitor: "Capacitor",
+        chips_inductor: "Coil",
+        chips_battery: "Battery",
+        chips_block: "Block",
+        chips_own: "Part of yours",
+        chips_electric: "Electric",
+        chips_outputs: "Outputs",
+        chips_drawn_hint: "It is only drawn: it does nothing with the signals.",
+        chips_make_part: "Make a part of it",
+        chips_make_part_hint: "Its switches and tunnels become its inputs, and its lamps and probes its outputs.",
+        chips_take_out: "Take the circuit out",
         editor_home: "Home",
         editor_undo: "Undo",
         editor_redo: "Redo",
@@ -1790,6 +1841,23 @@ impl YuragiTexts {
         chips_table_too_large_template: "Hay {count} entradas, y en una tabla caben hasta {most}.",
         chips_table_row_template: "{inputs}, da {outputs}",
         chips_table_cell_template: "{name} {value}",
+        chips_nmos: "Transistor N",
+        chips_pmos: "Transistor P",
+        chips_transmission: "Compuerta de transmisión",
+        chips_relay: "Relevador",
+        chips_diode: "Diodo",
+        chips_resistor: "Resistencia",
+        chips_capacitor: "Capacitor",
+        chips_inductor: "Bobina",
+        chips_battery: "Pila",
+        chips_block: "Bloque",
+        chips_own: "Pieza tuya",
+        chips_electric: "Eléctricas",
+        chips_outputs: "Salidas",
+        chips_drawn_hint: "Solo se dibuja: no hace nada con las señales.",
+        chips_make_part: "Hacer una pieza",
+        chips_make_part_hint: "Sus interruptores y túneles serán sus entradas, y sus lámparas y sondas sus salidas.",
+        chips_take_out: "Sacar el circuito",
         editor_home: "Inicio",
         editor_undo: "Deshacer",
         editor_redo: "Rehacer",

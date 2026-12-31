@@ -11,7 +11,7 @@ use yuragi::features::settings::Appearance;
 
 use super::movement_film_test::Film;
 use crate::helpers::sample_logic::{
-    draw_adder, draw_computer, draw_gates, draw_lights, draw_parts, gate, wire,
+    draw_adder, draw_computer, draw_gates, draw_lights, draw_parts, gate, wire, wire_from,
 };
 
 fn place(film: &Film, id: ObjectId) -> Pos2 {
@@ -45,6 +45,63 @@ fn fresh(film: &mut Film) -> &mut EditorState {
     editor.replace(Diagram::default());
     editor.panel = PanelGroup::Logic;
     editor
+}
+
+#[test]
+#[ignore = "it only makes the pictures of a video"]
+fn film_of_parts() {
+    let mut film = Film::new("parts", Appearance::Light);
+    let editor = fresh(&mut film);
+    draw_adder(editor);
+    editor.fit_all();
+    film.wait(24);
+    let editor = film.harness.state_mut().editor_mut();
+    editor.select_all();
+    film.wait(20);
+    press_named(&mut film, "Hacer una pieza");
+    film.wait(30);
+
+    // Two of them and an OR add three numbers.
+    let editor = film.harness.state_mut().editor_mut();
+    let part = editor.single_shape().unwrap().clone();
+    let inner = part.inner.as_deref().unwrap().clone();
+    let editor = fresh(&mut film);
+    let mut diagram = Diagram::default();
+    let [first, second] =
+        [pos2(200.0, 0.0), pos2(480.0, 72.0)].map(|corner| diagram.add_part(inner.clone(), corner));
+    editor.replace(diagram);
+    let pin = |name: &str| part.pins.iter().find(|pin| pin.name == name).unwrap().id;
+    let [a, b, sum, carry] = ["A", "B", "Suma", "Acarreo"].map(pin);
+    let inputs = [8.0, 76.0, 152.0].map(|y| editor.add_shape(ShapeKind::Switch, pos2(60.0, y)));
+    let or = gate(editor, ChipKind::Or, 760.0, 200.0);
+    let lamps = [90.0, 200.0].map(|y| editor.add_shape(ShapeKind::Lamp, pos2(940.0, y)));
+    for (from, to, input) in [(inputs[0], first, a), (inputs[1], first, b), (inputs[2], second, b)]
+    {
+        wire(editor, from, to, input);
+    }
+    wire_from(editor, first, sum, second, a);
+    wire_from(editor, first, carry, or, 2);
+    wire_from(editor, second, carry, or, 1);
+    editor.start_connector(End { shape: second, pin: Some(sum) }, pos2(0.0, 0.0));
+    editor.finish_gesture(pos2(940.0, 90.0), Some(lamps[0]));
+    wire(editor, or, lamps[1], 0);
+    editor.select([]);
+    editor.fit_all();
+    film.wait(40);
+    film.harness.key_press(egui::Key::F5);
+    film.wait(16);
+    for id in inputs {
+        let place = place(&film, id);
+        film.go(place, 14);
+        film.click();
+        film.wait(24);
+    }
+
+    let editor = fresh(&mut film);
+    editor.panel = PanelGroup::Devices;
+    draw_parts(editor, ChipKind::ELECTRIC.into_iter().chain([ChipKind::Block]));
+    editor.fit_all();
+    film.wait(60);
 }
 
 /// Goes to a control by its name and presses it.

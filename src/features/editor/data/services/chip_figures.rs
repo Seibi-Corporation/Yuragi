@@ -229,6 +229,7 @@ pub(super) const fn sign(kind: ChipKind) -> &'static str {
         ChipKind::Fifo => "fifo",
         ChipKind::Stack => "stack",
         ChipKind::Cpu => "cpu",
+        ChipKind::Relay => "relay",
         _ => "1",
     }
 }

@@ -116,7 +116,7 @@ impl Chip {
         };
         let choice = match kind {
             ChipKind::Ram | ChipKind::Rom | ChipKind::Fifo | ChipKind::Stack => 4,
-            ChipKind::Decoder | ChipKind::Encoder | ChipKind::Bank => 2,
+            ChipKind::Decoder | ChipKind::Encoder | ChipKind::Bank | ChipKind::Block => 2,
             ChipKind::Matrix => 3,
             _ => 1,
         };

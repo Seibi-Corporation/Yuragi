@@ -7,6 +7,8 @@ pub struct Reads<'a> {
     pub chip: &'a Chip,
     pub(super) pins: &'a [PartPin],
     pub(super) lines: &'a [Signal],
+    /// The same without what the resistors say.
+    pub(super) strong: &'a [Signal],
 }
 
 impl Reads<'_> {
@@ -15,6 +17,14 @@ impl Reads<'_> {
     pub fn signal(&self, id: u32) -> Option<Signal> {
         let line: Line = self.pins.iter().find(|pin| pin.id == id)?.line?;
         Some(self.lines[line])
+    }
+
+    /// The same without what the resistors say, or two of them would keep each
+    /// other talking.
+    #[must_use]
+    pub fn strong(&self, id: u32) -> Option<Signal> {
+        let line: Line = self.pins.iter().find(|pin| pin.id == id)?.line?;
+        Some(self.strong[line])
     }
 
     /// The number of a pin, or this one when nothing is joined to it. `None`

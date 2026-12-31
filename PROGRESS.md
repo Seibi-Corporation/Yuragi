@@ -16,8 +16,8 @@
 | 11b | Computing: buses, choosers, arithmetic and memory | Done |
 | 11c | Computing: a processor with its program, screens and keys | Done |
 | 11d | Computing: truth table, diagram of times, step by step | Done |
-| 11e | Computing: a circuit as a part, electric parts, parts of a computer | Next |
-| 12 | Studio: a timeline with sound, live or as a video | |
+| 11e | Computing: a circuit as a part, electric parts, lines that keep apart | Done |
+| 12 | Studio: a timeline with sound, live or as a video | Next |
 | 13 | UML, and diagrams from code | |
 | 14 | Pages, layers, exports and recording | |
 
@@ -38,6 +38,11 @@
   beat is lost, also with a clock of a thousand times a second.
 - A diagram of times draws how each line went, and a truth table has everything
   that can come in. A row that is pressed goes to the diagram.
+- A circuit of a person is one part of another, and that one of another. Its
+  switches are its inputs and its lamps its outputs, with their names.
+- Transistors, relay, diode, resistor, coil and battery work with the signals. A
+  capacitor and a block are only drawn, and they say so.
+- Two lines that say different things never go one over the other.
 - A dot says where a line goes to two places, and lines that leave together do
   not cross.
 - They work with the rest: a switch, a slider, a lamp or a meter joined to a gate

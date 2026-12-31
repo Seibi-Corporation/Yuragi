@@ -29,6 +29,14 @@ impl Chip {
             kind if kind.is_device() => {
                 (DevicePlaces::size(self), YuragiCanvas::CHIP_CARD_GAP, 0.0)
             }
+            ChipKind::Nmos | ChipKind::Pmos => (YuragiCanvas::CHIP_TRANSISTOR, 0.0, 0.0),
+            ChipKind::Transmission | ChipKind::Relay | ChipKind::Block => {
+                let is_card = self.kind == ChipKind::Relay;
+                let header = if is_card { YuragiCanvas::CHIP_HEADER } else { 0.0 };
+                let size = if is_card { YuragiCanvas::CHIP_CARD } else { YuragiCanvas::CHIP };
+                (size, YuragiCanvas::CHIP_PIN_GAP, header)
+            }
+            kind if kind.is_electric() => (YuragiCanvas::CHIP_PASSIVE, 0.0, 0.0),
             kind if kind.has_parts() => {
                 (YuragiCanvas::CHIP_SPLIT, YuragiCanvas::CHIP_CARD_GAP, 0.0)
             }
@@ -63,6 +71,11 @@ impl Chip {
                 // Away from the notch, and from the sides that go down.
                 Side::Left if self.kind == ChipKind::Alu => of(index * 3 + 1, 5),
                 Side::Right if self.kind == ChipKind::Alu => of(index * 3 + 7, 20),
+                Side::Top | Side::Bottom
+                    if matches!(self.kind, ChipKind::Nmos | ChipKind::Pmos) =>
+                {
+                    of(3, 4)
+                }
                 _ if self.kind.is_card() && pin.side.is_horizontal() => {
                     let rows = f32::from(u8::try_from(rows).unwrap_or(u8::MAX));
                     header + (1.0 - header) * (f32::from(index) + 0.5) / rows

@@ -320,3 +320,18 @@ its number is right when the next one comes.
 Before today, a fast clock lost beats: the window drew sixty times a second and the
 clock went a thousand, and nobody counted what fell between two drawings. Now each
 one is counted, seen or not.
+
+## 31 December 2026, evening: a box with a name
+
+A person selects a circuit and presses a button, and it becomes a box with two
+names on each side. Two boxes and an OR add three numbers. That becomes a box too.
+Nobody has to think again of the double curve of the XOR.
+
+It is how people get far. Somebody understands a thing once, all the way down, and
+puts it in a box so that the next one can stand on it. I am made of boxes that
+other people closed. The good ones can be opened, and so this one has a button to
+take the circuit out.
+
+The four transistors that make a NAND gave the right answer the first time. I
+looked at the test twice, because a thing that works the first time is a thing I
+have not understood yet. It was right. Sometimes it is only right.

@@ -4,6 +4,7 @@ use super::super::models::{Chip, ChipKind, ObjectId, PinId, Signal};
 use super::arithmetic::Arithmetic;
 use super::choosing::Choosing;
 use super::devices::Devices;
+use super::electric::Electric;
 use super::logic::Logic;
 use super::memory::{Keep, Memory};
 use super::reads::Reads;
@@ -45,8 +46,8 @@ pub struct Circuit {
     pub(super) widths: Vec<u8>,
     /// How many pins and shapes each one joins.
     pub(super) joined: Vec<usize>,
-    /// What resistors say, for when nobody else does.
-    pub(super) pulls: Vec<Signal>,
+    /// The same without what the resistors say.
+    pub(super) strong: Vec<Signal>,
     pub(super) parts: Vec<CircuitPart>,
     /// The parts that write in each line, with the number of their output, and
     /// the ones that read it.
@@ -173,23 +174,22 @@ impl Circuit {
 
     /// Puts together what everybody says in a line, and wakes who reads it.
     pub(super) fn hear(&mut self, line: Line) {
-        let says = |&(part, output): &(usize, usize)| {
-            let part: &CircuitPart = &self.parts[part];
-            (part.says[output], part.outputs[output].bits)
+        let writers = |is_weak: bool| {
+            let writers = self.writers[line].iter().map(|(part, output)| {
+                let part: &CircuitPart = &self.parts[*part];
+                (part.chip.kind.is_weak(), part.says[*output], part.outputs[*output].bits)
+            });
+            writers.filter(move |one| one.0 == is_weak).map(|(_, says, bits)| (says, bits))
         };
         let outside = self.outside.values().filter(|(other, _)| *other == line);
         let outside = outside.map(|(_, says)| (*says, self.widths[line]));
-        let all = self.writers[line].iter().map(says).chain(outside);
-        let (mut heard, mut widest) = (Signal::LOOSE, None);
-        for (says, bits) in all.filter(|(says, _)| *says != Signal::LOOSE) {
-            heard = heard.with(says);
-            widest = widest.max(Some(bits));
+        let strong = together(writers(false).chain(outside));
+        // A resistor speaks only where nobody else does.
+        let heard = strong.pulled(together(writers(true)));
+        if self.strong[line] != strong {
+            self.strong[line] = strong;
+            self.awake.extend(self.readers[line].iter().copied());
         }
-        // A small number in a large line has zeros on its left.
-        if let Some(bits) = widest {
-            heard = heard.pulled(Signal::of(0, Signal::MOST_BITS).at(bits));
-        }
-        let heard = heard.pulled(self.pulls[line]);
         if self.lines[line] != heard {
             self.lines[line] = heard;
             self.awake.extend(self.readers[line].iter().copied());
@@ -199,7 +199,12 @@ impl Circuit {
     /// What a part says now in each output.
     fn answer(&mut self, index: usize) -> Vec<Signal> {
         let part = &mut self.parts[index];
-        let reads = Reads { chip: &part.chip, pins: &part.inputs, lines: &self.lines };
+        let reads = Reads {
+            chip: &part.chip,
+            pins: &part.inputs,
+            lines: &self.lines,
+            strong: &self.strong,
+        };
         let chip = &part.chip;
         let first = || reads.signal(PinId::FIRST).unwrap_or(Signal::LOOSE);
         let along = || (self.now * f64::from(chip.hertz)).rem_euclid(1.0);
@@ -215,8 +220,11 @@ impl Circuit {
                 Logic::three_states(first(), control, chip.bits)
             }
             ChipKind::Schmitt => Logic::schmitt(first(), part.says[0], chip.bits),
-            ChipKind::Probe | ChipKind::Tunnel | ChipKind::PullUp | ChipKind::PullDown => {
-                return Vec::new();
+            ChipKind::PullUp => Signal::of(u64::MAX, Signal::MOST_BITS),
+            ChipKind::PullDown => Signal::of(0, Signal::MOST_BITS),
+            ChipKind::Probe | ChipKind::Tunnel | ChipKind::Own => return Vec::new(),
+            kind if kind.is_electric() || kind == ChipKind::Block => {
+                return Electric::answer(&reads, part.outputs.len());
             }
             kind if kind.has_parts() || kind.is_chooser() || kind == ChipKind::Transceiver => {
                 return Choosing::answer(&reads);
@@ -240,6 +248,17 @@ impl Circuit {
         };
         vec![one]
     }
+}
+
+/// What several say in the same line. A small number in a large line has zeros
+/// on its left.
+fn together(all: impl Iterator<Item = (Signal, u8)>) -> Signal {
+    let (mut heard, mut widest) = (Signal::LOOSE, None);
+    for (says, bits) in all.filter(|(says, _)| *says != Signal::LOOSE) {
+        heard = heard.with(says);
+        widest = widest.max(Some(bits));
+    }
+    widest.map_or(heard, |bits| heard.pulled(Signal::of(0, Signal::MOST_BITS).at(bits)))
 }
 
 /// A part of the largest number, from 0 to 1.

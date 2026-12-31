@@ -4,7 +4,7 @@ use egui::{
 use egui::{WidgetInfo, epaint::QuadraticBezierShape};
 
 use super::super::super::data::models::Connector;
-use super::super::super::data::services::ConnectorRoute;
+use super::super::super::data::services::{ConnectorRoute, Lanes};
 use super::super::state::{Camera, EditorState};
 use super::canvas::object_id;
 use super::editor_names::connector_name;
@@ -26,11 +26,11 @@ pub fn show(ui: &Ui, texts: &YuragiTexts, state: &mut EditorState) -> Option<Res
     let in_view = InView::of(ui, &state.camera);
     let connectors = in_view.pick(diagram.connectors(), |one| one.id, place);
     let mut forks = ForkPainter::default();
+    let lanes = Lanes::of(state.diagram(), |shape| state.stage.frame(shape));
     for one in connectors {
         let ends = (state.diagram().shape(one.from), state.diagram().shape(one.to));
         let (Some(from), Some(to)) = ends else { continue };
-        let route =
-            ConnectorRoute::of(&one, (from, state.stage.frame(from)), (to, state.stage.frame(to)));
+        let route = lanes.route(&one, (from, state.stage.frame(from)), (to, state.stage.frame(to)));
         let Some(middle) = ConnectorRoute::middle(&route) else { continue };
 
         // Each stretch answers to the pointer; the middle, also to the keyboard.

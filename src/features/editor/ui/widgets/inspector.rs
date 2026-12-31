@@ -55,6 +55,7 @@ impl Inspector {
                 }
                 FigureFields::combine(ui, texts, state);
                 groups(ui, texts, state);
+                ChipFields::part(ui, texts, state);
                 ui.add_space(YuragiSpacing::GAP_12);
                 WidgetFields::states(ui, texts, state);
                 ui.add_space(YuragiSpacing::GAP_16);

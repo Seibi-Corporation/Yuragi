@@ -94,6 +94,7 @@ fn chips(ui: &mut Ui, texts: &YuragiTexts, state: &mut EditorState) {
         PanelGroup::Devices => &[
             (texts.chips_screens, &ChipKind::DEVICES),
             (texts.chips_computer, &ChipKind::COMPUTER),
+            (texts.chips_electric, &ChipKind::ELECTRIC),
         ],
     };
     for (title, kinds) in groups {

@@ -66,6 +66,17 @@ pub const fn chip_name(kind: ChipKind, texts: &YuragiTexts) -> &'static str {
         ChipKind::Keypad => texts.chips_keypad,
         ChipKind::Keyboard => texts.chips_keyboard,
         ChipKind::Cpu => texts.chips_cpu,
+        ChipKind::Nmos => texts.chips_nmos,
+        ChipKind::Pmos => texts.chips_pmos,
+        ChipKind::Transmission => texts.chips_transmission,
+        ChipKind::Relay => texts.chips_relay,
+        ChipKind::Diode => texts.chips_diode,
+        ChipKind::Resistor => texts.chips_resistor,
+        ChipKind::Capacitor => texts.chips_capacitor,
+        ChipKind::Inductor => texts.chips_inductor,
+        ChipKind::Battery => texts.chips_battery,
+        ChipKind::Block => texts.chips_block,
+        ChipKind::Own => texts.chips_own,
     }
 }
 

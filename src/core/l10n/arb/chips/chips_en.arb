@@ -644,5 +644,73 @@
         "type": "String"
       }
     }
+  },
+  "chipsNmos": "N transistor",
+  "@chipsNmos": {
+    "description": "Name of a part that works with signals"
+  },
+  "chipsPmos": "P transistor",
+  "@chipsPmos": {
+    "description": "Name of a part that works with signals"
+  },
+  "chipsTransmission": "Transmission gate",
+  "@chipsTransmission": {
+    "description": "Name of a part that works with signals"
+  },
+  "chipsRelay": "Relay",
+  "@chipsRelay": {
+    "description": "Name of a part that works with signals"
+  },
+  "chipsDiode": "Diode",
+  "@chipsDiode": {
+    "description": "Name of a part that works with signals"
+  },
+  "chipsResistor": "Resistor",
+  "@chipsResistor": {
+    "description": "Name of a part that works with signals"
+  },
+  "chipsCapacitor": "Capacitor",
+  "@chipsCapacitor": {
+    "description": "Name of a part that works with signals"
+  },
+  "chipsInductor": "Coil",
+  "@chipsInductor": {
+    "description": "Name of a part that works with signals"
+  },
+  "chipsBattery": "Battery",
+  "@chipsBattery": {
+    "description": "Name of a part that works with signals"
+  },
+  "chipsBlock": "Block",
+  "@chipsBlock": {
+    "description": "Name of a part that works with signals"
+  },
+  "chipsOwn": "Part of yours",
+  "@chipsOwn": {
+    "description": "Name of a part that works with signals"
+  },
+  "chipsElectric": "Electric",
+  "@chipsElectric": {
+    "description": "Title of a group of parts"
+  },
+  "chipsOutputs": "Outputs",
+  "@chipsOutputs": {
+    "description": "How many lines leave a block"
+  },
+  "chipsDrawnHint": "It is only drawn: it does nothing with the signals.",
+  "@chipsDrawnHint": {
+    "description": "A part that does not work with signals"
+  },
+  "chipsMakePart": "Make a part of it",
+  "@chipsMakePart": {
+    "description": "Turns the selected circuit into one part"
+  },
+  "chipsMakePartHint": "Its switches and tunnels become its inputs, and its lamps and probes its outputs.",
+  "@chipsMakePartHint": {
+    "description": "What a circuit turns into when it is one part"
+  },
+  "chipsTakeOut": "Take the circuit out",
+  "@chipsTakeOut": {
+    "description": "Puts the circuit of a part back in the diagram"
   }
 }

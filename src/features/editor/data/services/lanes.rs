@@ -1,0 +1,83 @@
+use std::collections::HashMap;
+
+use egui::{Pos2, Rect};
+
+use super::super::models::{Connector, Diagram, ObjectId, Shape};
+use super::ConnectorRoute;
+use crate::core::theme::YuragiCanvas;
+
+/// The ways of the lines of a circuit. Two that say different things never go
+/// one over the other.
+#[derive(Debug, Clone, Default)]
+pub struct Lanes {
+    routes: HashMap<ObjectId, Vec<Pos2>>,
+}
+
+/// A line that goes up or down: whose it is, where, and from where to where.
+struct Taken {
+    from: (ObjectId, Option<u32>),
+    x: f32,
+    top: f32,
+    bottom: f32,
+}
+
+/// With more lines than these nobody follows one, and it would take long.
+const MOST_LINES: usize = 2000;
+/// How many places are tried at each side.
+const MOST_TRIES: u8 = 12;
+
+impl Lanes {
+    /// `frame` says where each shape is seen now.
+    #[must_use]
+    pub fn of(diagram: &Diagram, frame: impl Fn(&Shape) -> Rect) -> Self {
+        let is_line = |one: &&Connector| one.from_pin.is_some() || one.to_pin.is_some();
+        let lines: Vec<_> = diagram.connectors().iter().filter(is_line).collect();
+        let mut lanes = Self::default();
+        if lines.len() > MOST_LINES {
+            return lanes;
+        }
+        let mut taken: Vec<Taken> = Vec::new();
+        for one in lines {
+            let (Some(from), Some(to)) = (diagram.shape(one.from), diagram.shape(one.to)) else {
+                continue;
+            };
+            let mut route = ConnectorRoute::of(one, (from, frame(from)), (to, frame(to)));
+            // The ones with a stretch up or down between two to the sides.
+            if let [start, first, second, end] = &mut route[..]
+                && (first.x - second.x).abs() < 1.0
+                && (start.y - first.y).abs() < 1.0
+                && (second.y - end.y).abs() < 1.0
+            {
+                let from = (one.from, one.from_pin);
+                let (top, bottom) = (first.y.min(second.y), first.y.max(second.y));
+                let edge = YuragiCanvas::LANE;
+                let (left, right) = (start.x.min(end.x) + edge, start.x.max(end.x) - edge);
+                let is_free = |x: f32| {
+                    taken.iter().all(|other| {
+                        other.from == from
+                            || (other.x - x).abs() >= YuragiCanvas::LANE
+                            || other.top >= bottom
+                            || other.bottom <= top
+                    })
+                };
+                let tries = (0..=MOST_TRIES).flat_map(|step| {
+                    let away = f32::from(step) * YuragiCanvas::LANE;
+                    [first.x + away, first.x - away]
+                });
+                let x = tries.filter(|x| (left..=right).contains(x)).find(|x| is_free(*x));
+                let x = x.unwrap_or(first.x);
+                (first.x, second.x) = (x, x);
+                taken.push(Taken { from, x, top, bottom });
+            }
+            lanes.routes.insert(one.id, route);
+        }
+        lanes
+    }
+
+    /// The way of a connector between two shapes seen in these frames.
+    #[must_use]
+    pub fn route(&self, one: &Connector, from: (&Shape, Rect), to: (&Shape, Rect)) -> Vec<Pos2> {
+        let own = self.routes.get(&one.id).cloned();
+        own.unwrap_or_else(|| ConnectorRoute::of(one, from, to))
+    }
+}

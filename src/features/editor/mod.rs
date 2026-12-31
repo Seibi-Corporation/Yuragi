@@ -16,8 +16,8 @@ pub use data::repositories::{
 pub use data::services::{
     Assembler, Brought, CellsText, ChipSymbol, Circuit, CodeProblem, CodeProblemKind, Combining,
     ConnectorRoute, Cue, Devices, DiagramFile, DigitShape, DrawingMaker, DrawingMesh, Fork, Guide,
-    Logic, MotionProblem, MotionProblemKind, MotionText, Outline, PictureReader, PictureSource,
-    Player, Snapping, SvgReader, Trace, Traces, TruthTable, copy_of,
+    Lanes, Logic, MotionProblem, MotionProblemKind, MotionText, Outline, PictureReader,
+    PictureSource, Player, Snapping, SvgReader, Trace, Traces, TruthTable, copy_of,
 };
 pub use ui::screens::{EditorAction, EditorScreen};
 pub use ui::state::{

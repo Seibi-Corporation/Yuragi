@@ -5,7 +5,7 @@ use egui::{
 };
 
 use super::super::super::data::models::{ChipKind, Diagram, ObjectId, Shape, ShapeKind};
-use super::super::super::data::services::{ConnectorRoute, Devices, Player};
+use super::super::super::data::services::{Devices, Lanes, Player};
 use super::super::state::{Camera, EditorState, Stage};
 use super::canvas::{navigate, object_id};
 use super::canvas_connectors::paint_route;
@@ -135,6 +135,7 @@ fn connectors(
 ) {
     let colors = YuragiColors::of(ui.ctx());
     let mut forks = ForkPainter::default();
+    let lanes = Lanes::of(diagram, |shape| stage.frame(shape));
     for one in diagram.connectors() {
         let ends = (diagram.shape(one.from), diagram.shape(one.to));
         let (Some(from), Some(to)) = ends else { continue };
@@ -142,7 +143,7 @@ fn connectors(
         if is_hidden || !area.intersects(from.frame.union(to.frame)) {
             continue;
         }
-        let route = ConnectorRoute::of(one, (from, stage.frame(from)), (to, stage.frame(to)));
+        let route = lanes.route(one, (from, stage.frame(from)), (to, stage.frame(to)));
         if let Some((color, words)) =
             signal_painter::line(ui.painter(), camera, player, one, &route)
         {

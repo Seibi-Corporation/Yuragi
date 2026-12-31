@@ -8,7 +8,8 @@ use super::code_field::CodeField;
 use crate::core::l10n::YuragiTexts;
 use crate::core::theme::{YuragiColors, YuragiSpacing, YuragiTypography};
 use crate::core::widgets::{
-    YuragiChoice, YuragiChoiceGroup, YuragiNumberField, YuragiSelect, YuragiText,
+    YuragiButton, YuragiButtonVariant, YuragiChoice, YuragiChoiceGroup, YuragiNumberField,
+    YuragiSelect, YuragiText,
 };
 
 /// What can be set in a part that works with signals.
@@ -76,6 +77,14 @@ impl ChipFields {
                 hint(ui, texts.chips_tunnel_hint);
             }
             ChipKind::Alu => hint(ui, texts.chips_alu_hint),
+            kind if kind.is_drawn_only() => hint(ui, texts.chips_drawn_hint),
+            ChipKind::Own => {
+                ui.add_space(YuragiSpacing::GAP_8);
+                let out = YuragiButton::new(texts.chips_take_out, YuragiButtonVariant::Secondary);
+                if out.show(ui).clicked() {
+                    state.take_out(shape.id);
+                }
+            }
             _ => {}
         }
         if chip != was {
@@ -87,6 +96,21 @@ impl ChipFields {
         if chip.kind == ChipKind::Cpu {
             CodeField::show(ui, texts, state, shape);
         }
+    }
+}
+
+impl ChipFields {
+    /// Turns the selected circuit into one part.
+    pub fn part(ui: &mut Ui, texts: &YuragiTexts, state: &mut EditorState) {
+        if !state.can_make_part() {
+            return;
+        }
+        ui.add_space(YuragiSpacing::GAP_12);
+        let make = YuragiButton::new(texts.chips_make_part, YuragiButtonVariant::Secondary);
+        if make.show(ui).clicked() {
+            state.make_part();
+        }
+        hint(ui, texts.chips_make_part_hint);
     }
 }
 
@@ -102,10 +126,14 @@ fn numbers(ui: &mut Ui, texts: &YuragiTexts, chip: &mut Chip) {
         let ways = |chip: &Chip| chip.ways().to_string();
         let label = match chip.kind {
             ChipKind::Matrix => texts.chips_row_bits,
+            ChipKind::Block => texts.chips_outputs,
             kind if kind.is_chooser() => texts.chips_choice_bits,
             _ => texts.chips_address_bits,
         };
         whole(ui, label, &mut chip.choice, [1.0, f32::from(most)]);
+        if chip.kind == ChipKind::Block {
+            return;
+        }
         let ways = match chip.kind {
             ChipKind::Matrix => texts.chips_ways_rows(&ways(chip)),
             kind if kind.is_chooser() => texts.chips_ways_lines(&ways(chip)),

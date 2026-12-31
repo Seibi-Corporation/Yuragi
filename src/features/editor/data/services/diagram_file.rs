@@ -1,5 +1,6 @@
 use std::collections::BTreeMap;
 use std::path::PathBuf;
+use std::sync::Arc;
 
 use base64::Engine as _;
 use base64::prelude::BASE64_STANDARD;
@@ -7,8 +8,8 @@ use egui::{Rect, pos2, vec2};
 use serde::{Deserialize, Serialize};
 
 use super::super::models::{
-    Animation, Background, Chip, Connector, Diagram, Drawing, Looks, ObjectId, OwnAnimation, OwnId,
-    Picture, Pin, Rule, Script, Shape, ShapeKind, WorkDraft,
+    Animation, Background, Chip, ChipKind, Connector, Diagram, Drawing, Looks, ObjectId,
+    OwnAnimation, OwnId, Picture, Pin, Rule, Script, Shape, ShapeKind, WorkDraft,
 };
 use super::PictureReader;
 use crate::core::errors::Failure;
@@ -78,6 +79,9 @@ struct ShapeEntry {
     cells: Vec<u64>,
     #[serde(default, skip_serializing_if = "String::is_empty")]
     code: String,
+    /// The circuit that a part has inside.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    inner: Option<Box<DiagramFile>>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     chip: Option<Chip>,
 }
@@ -118,6 +122,7 @@ impl DiagramFile {
             // The ones of a chip come from what it is.
             cells: shape.cells.clone(),
             code: shape.code.clone(),
+            inner: shape.inner.as_ref().map(|inner| Box::new(Self::from_diagram(inner))),
             pins: if shape.chip.is_some() { Vec::new() } else { shape.pins.clone() },
             chip: shape.chip,
         });
@@ -194,6 +199,15 @@ impl ShapeEntry {
         if is_drawing != self.drawing.as_ref().is_some_and(Drawing::is_right) {
             return None;
         }
+        let inner = match self.inner {
+            Some(inner) => Some(Arc::new(inner.into_draft().ok()?.diagram)),
+            None => None,
+        };
+        let is_own = self.chip.is_some_and(|chip| chip.kind == ChipKind::Own);
+        if is_own != inner.is_some() {
+            return None;
+        }
+        let own_pins = inner.as_ref().map(|inner| inner.as_part().1);
         let numbers = [self.x, self.y, self.width, self.height, self.level];
         let is_right = numbers.iter().all(|number| number.is_finite())
             && self.width > 0.0
@@ -221,7 +235,8 @@ impl ShapeEntry {
             name: self.name,
             looks: self.states,
             is_asked: self.asks,
-            pins: self.chip.map_or(self.pins, |chip| chip.pins()),
+            pins: own_pins.unwrap_or_else(|| self.chip.map_or(self.pins, |chip| chip.pins())),
+            inner,
             chip: self.chip,
             cells: self.cells,
             code: self.code,

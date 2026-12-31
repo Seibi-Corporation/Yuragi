@@ -74,6 +74,15 @@ impl YuragiCanvas {
     pub const CHIP_CARD_GAP: f32 = 24.0;
     pub const CHIP_TUNNEL: [f32; 2] = [88.0, 32.0];
     pub const CHIP_TRANSCEIVER: [f32; 2] = [128.0, 96.0];
+    pub const CHIP_TRANSISTOR: [f32; 2] = [64.0, 64.0];
+    pub const CHIP_PASSIVE: [f32; 2] = [96.0, 32.0];
+    /// Between a circuit and the part that is made of it.
+    pub const BESIDE: f32 = 64.0;
+    /// A part made of a circuit, and how many letters of a name fit in it.
+    pub const CHIP_OWN: f32 = 144.0;
+    pub const CHIP_OWN_NAME: usize = 7;
+    /// Between two lines that go side by side.
+    pub const LANE: f32 = 8.0;
     pub const CHIP_CPU: [f32; 2] = [216.0, 136.0];
     /// The lights, the letters and the keys of the devices.
     pub const DIGIT: [f32; 2] = [32.0, 56.0];

@@ -1,7 +1,9 @@
+use std::sync::Arc;
+
 use egui::{Rect, Vec2};
 use serde::{Deserialize, Serialize};
 
-use super::{Animation, Chip, Drawing, Looks, Picture, Pin};
+use super::{Animation, Chip, Diagram, Drawing, Looks, Picture, Pin};
 use crate::core::theme::{YuragiCanvas, YuragiSwatch};
 
 /// The number of an object, which never changes nor repeats in its diagram.
@@ -138,6 +140,8 @@ pub struct Shape {
     pub cells: Vec<u64>,
     /// The program of a processor.
     pub code: String,
+    /// The circuit that a part of the person has inside.
+    pub inner: Option<Arc<Diagram>>,
     /// What it is when it works with signals.
     pub chip: Option<Chip>,
 }
@@ -163,6 +167,7 @@ impl Shape {
             pins: Vec::new(),
             cells: Vec::new(),
             code: String::new(),
+            inner: None,
             chip: None,
         }
     }
@@ -195,6 +200,7 @@ impl Shape {
         self.pins.clone_from(&other.pins);
         self.cells.clone_from(&other.cells);
         self.code.clone_from(&other.code);
+        self.inner.clone_from(&other.inner);
     }
 
     #[must_use]

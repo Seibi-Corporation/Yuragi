@@ -40,6 +40,17 @@ fn named(state: &mut EditorState, id: ObjectId, name: &str) -> ObjectId {
     id
 }
 
+/// A switch that turns a lamp off.
+pub fn draw_inverter(state: &mut EditorState) {
+    let switch = state.add_shape(ShapeKind::Switch, pos2(0.0, 0.0));
+    let switch = named(state, switch, "A");
+    let not = gate(state, ChipKind::Not, 200.0, 0.0);
+    let lamp = state.add_shape(ShapeKind::Lamp, pos2(400.0, 0.0));
+    let lamp = named(state, lamp, "Luz");
+    wire(state, switch, not, 0);
+    wire(state, not, lamp, 0);
+}
+
 /// Two switches that add: the sum with a XOR and what is carried with an AND.
 pub fn draw_adder(state: &mut EditorState) -> [ObjectId; 4] {
     let switch = |state: &mut EditorState, y, name| {

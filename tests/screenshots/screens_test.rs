@@ -250,3 +250,18 @@ fn editor_times() {
 fn editor_table() {
     every_scene("editor_table", Scene::open_table);
 }
+
+#[test]
+fn editor_electric() {
+    every_scene("editor_electric", Scene::open_electric);
+}
+
+#[test]
+fn editor_own_part() {
+    every_scene("editor_own_part", Scene::open_own_part);
+}
+
+#[test]
+fn editor_circuit_selected() {
+    every_scene("editor_circuit_selected", Scene::open_circuit_selected);
+}

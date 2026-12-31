@@ -1,70 +1,34 @@
 use std::collections::{BTreeSet, HashMap};
 
 use super::super::models::{
-    Chip, ChipKind, Connector, Diagram, Flow, ObjectId, PinPlan, Shape, ShapeKind, Signal,
+    Chip, ChipKind, Diagram, Flow, PinId, PinPlan, Shape, ShapeKind, Signal,
 };
 use super::circuit::{Circuit, CircuitPart, Line, PartPin};
+use super::flat_circuit::FlatCircuit;
+use super::joints::Joints;
 use super::memory::Keep;
-
-/// One end of a connector. A shape without pins is a point by itself.
-type Place = (ObjectId, Option<u32>);
-
-/// Puts together the places that are the same line.
-#[derive(Default)]
-struct Joints {
-    parents: Vec<usize>,
-    places: HashMap<Place, usize>,
-}
-
-impl Joints {
-    fn number(&mut self, place: Place) -> usize {
-        let new = self.parents.len();
-        let number = *self.places.entry(place).or_insert(new);
-        if number == new {
-            self.parents.push(new);
-        }
-        number
-    }
-
-    fn root(&self, mut number: usize) -> usize {
-        while self.parents[number] != number {
-            number = self.parents[number];
-        }
-        number
-    }
-
-    fn join(&mut self, one: Place, two: Place) {
-        let (one, two) = (self.number(one), self.number(two));
-        let (one, two) = (self.root(one), self.root(two));
-        self.parents[one] = two;
-    }
-}
 
 impl Circuit {
     /// The circuit of a diagram, or `None` when nothing in it works with
     /// signals.
     #[must_use]
     pub fn of(diagram: &Diagram) -> Option<Self> {
-        let chips = || diagram.shapes().iter().filter_map(|shape| Some((shape, shape.chip?)));
-        chips().next()?;
-        let mut joints = Joints::default();
-        for (shape, chip) in chips() {
-            for pin in &shape.pins {
-                joints.number((shape.id, Some(pin.id)));
-            }
-            // The tunnels with the same name are one line.
-            if chip.kind == ChipKind::Tunnel && !shape.text.is_empty() {
-                let same = chips().find(|(other, chip)| {
-                    chip.kind == ChipKind::Tunnel && other.text == shape.text
-                });
-                if let Some((other, _)) = same {
-                    joints.join((other.id, Some(1)), (shape.id, Some(1)));
-                }
-            }
+        if !diagram.shapes().iter().any(|shape| shape.chip.is_some()) {
+            return None;
         }
-        for one in diagram.connectors() {
-            let Connector { from, to, from_pin, to_pin, .. } = one;
-            joints.join((*from, *from_pin), (*to, *to_pin));
+        let flat = FlatCircuit::of(diagram);
+        let mut joints = Joints::default();
+        for (shape, pin) in
+            flat.parts.iter().flat_map(|shape| shape.pins.iter().map(move |pin| (shape, pin)))
+        {
+            joints.number((shape.id, Some(pin.id)));
+        }
+        for (one, two) in &flat.joined {
+            joints.join(*one, *two);
+        }
+        // The two ends of a coil are the same line, for signals.
+        for coil in flat.parts.iter().filter(|shape| is(shape, ChipKind::Inductor)) {
+            joints.join((coil.id, Some(PinId::FIRST)), (coil.id, Some(PinId::OUT)));
         }
         let mut circuit = Self::default();
         let mut numbers: HashMap<usize, Line> = HashMap::new();
@@ -73,10 +37,13 @@ impl Circuit {
             let root = joints.root(joints.places[&place]);
             let line = *numbers.entry(root).or_insert_with(|| circuit.add_line());
             circuit.pins.insert(place, line);
-            circuit.joined[line] += 1;
+            // What only passes it along is nobody at the other end.
+            circuit.joined[line] += usize::from(!flat.passes.contains(&place.0));
         }
-        for (shape, chip) in chips() {
-            circuit.add_chip(shape, chip);
+        for shape in &flat.parts {
+            if let Some(chip) = shape.chip {
+                circuit.add_chip(shape, chip);
+            }
         }
         circuit.forget_other_lines(diagram);
         circuit.awake = (0..circuit.parts.len()).collect();
@@ -90,7 +57,7 @@ impl Circuit {
         self.lines.push(Signal::LOOSE);
         self.widths.push(1);
         self.joined.push(0);
-        self.pulls.push(Signal::LOOSE);
+        self.strong.push(Signal::LOOSE);
         self.writers.push(Vec::new());
         self.readers.push(Vec::new());
         self.lines.len() - 1
@@ -105,9 +72,9 @@ impl Circuit {
             let line = self.pins.get(&(shape.id, Some(plan.id))).copied();
             PartPin { id: plan.id, line: line.filter(is_joined), bits: plan.bits }
         };
-        // The two ends of a transceiver do both things.
-        let is_both =
-            |plan: &PinPlan| chip.kind == ChipKind::Transceiver && plan.side.is_horizontal();
+        // The two ends of these do both things.
+        let is_two_way = matches!(chip.kind, ChipKind::Transceiver | ChipKind::Resistor);
+        let is_both = |plan: &PinPlan| is_two_way && plan.side.is_horizontal();
         let inputs = plan.iter().filter(|plan| plan.flow == Flow::In || is_both(plan));
         let inputs: Vec<_> = inputs.map(pin).collect();
         let outputs = plan.iter().filter(|plan| plan.flow == Flow::Out || is_both(plan));
@@ -123,18 +90,10 @@ impl Circuit {
         for line in inputs.iter().filter_map(|pin| pin.line) {
             self.readers[line].push(index);
         }
-        let resistor = match chip.kind {
-            ChipKind::PullUp => Some(Signal::of(u64::MAX, Signal::MOST_BITS)),
-            ChipKind::PullDown => Some(Signal::of(0, Signal::MOST_BITS)),
-            _ => None,
-        };
         for (output, line) in
             outputs.iter().enumerate().filter_map(|(index, pin)| Some((index, pin.line?)))
         {
-            match resistor {
-                Some(resistor) => self.pulls[line] = self.pulls[line].with(resistor),
-                None => self.writers[line].push((index, output)),
-            }
+            self.writers[line].push((index, output));
         }
         let says = vec![Signal::LOOSE; outputs.len()];
         let keep = Keep::new(&chip, shape);
@@ -161,4 +120,8 @@ impl Circuit {
             }
         }
     }
+}
+
+fn is(shape: &Shape, kind: ChipKind) -> bool {
+    shape.chip.is_some_and(|chip| chip.kind == kind)
 }

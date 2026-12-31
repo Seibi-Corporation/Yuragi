@@ -114,6 +114,14 @@ impl Chip {
             ChipKind::TriState => {
                 vec![into(Id::FIRST, "", bits), out(Id::OUT, "", bits), control(Id::CONTROL, "", 1)]
             }
+            ChipKind::Block => {
+                let mut pins = row(self.inputs.into(), |id, _| into(id + Id::FIRST, "", 1));
+                pins.extend(row(choice.into(), |id, _| out(id + Id::OUT, "", 1)));
+                pins
+            }
+            // Its lines are the ones of its circuit.
+            ChipKind::Own => Vec::new(),
+            kind if kind.is_electric() => self.electric_plan(),
             kind if kind.has_inputs() => {
                 let mut pins = row(self.inputs.into(), |id, _| into(id + Id::FIRST, "", bits));
                 pins.push(out(Id::OUT, "", bits));

@@ -2,7 +2,7 @@ use egui::pos2;
 use yuragi::features::editor::{Chip, ChipKind, EditorState, PanelGroup, PinId, Shape, TruthTable};
 
 use super::sample_logic::{
-    draw_adder, draw_computer, draw_gates, draw_lights, draw_parts, wire_from,
+    draw_adder, draw_computer, draw_gates, draw_inverter, draw_lights, draw_parts, wire_from,
 };
 use super::{AppHarness, Scene};
 
@@ -44,6 +44,36 @@ impl Scene {
         self.open_parts(PanelGroup::Devices, ChipKind::Cpu, |state| {
             draw_parts(state, ChipKind::DEVICES.into_iter().chain(ChipKind::COMPUTER));
         })
+    }
+
+    pub fn open_electric(self) -> AppHarness {
+        self.open_parts(PanelGroup::Devices, ChipKind::Pmos, |state| {
+            draw_parts(state, ChipKind::ELECTRIC.into_iter().chain([ChipKind::Block]));
+        })
+    }
+
+    /// A circuit, and the part that was made of it.
+    pub fn open_own_part(self) -> AppHarness {
+        let mut harness = self.open_editor();
+        let editor = harness.state_mut().editor_mut();
+        draw_inverter(editor);
+        editor.select_all();
+        editor.make_part();
+        harness.run();
+        harness.state_mut().editor_mut().fit_all();
+        harness.run();
+        harness
+    }
+
+    /// The same before: the circuit is selected.
+    pub fn open_circuit_selected(self) -> AppHarness {
+        let mut harness = self.open_editor();
+        let editor = harness.state_mut().editor_mut();
+        draw_inverter(editor);
+        editor.select_all();
+        editor.fit_all();
+        harness.run();
+        harness
     }
 
     /// All the devices in use: some keys down and some letters written.

@@ -73,6 +73,38 @@ impl EditorState {
         });
     }
 
+    /// The selection is a circuit where something comes in or out.
+    #[must_use]
+    pub fn can_make_part(&self) -> bool {
+        self.selected_shapes().any(|shape| {
+            shape.chip.is_some_and(|chip| chip.kind != ChipKind::Tunnel) && shape.end().is_none()
+        }) && self.selected_shapes().any(|shape| shape.end().is_some())
+    }
+
+    /// Adds the selected circuit as one part, beside it. The circuit stays.
+    pub fn make_part(&mut self) {
+        let inner = self.selection_content();
+        let Some(bounds) = inner.bounds() else { return };
+        let corner = bounds.right_top() + vec2(YuragiCanvas::BESIDE, 0.0);
+        let corner = Pos2::new(Snapping::on_grid(corner.x), Snapping::on_grid(corner.y));
+        let place = self.free_place(Rect::from_min_size(corner, inner.as_part().0), None);
+        let id = self.change(None, |diagram| diagram.add_part(inner, place.min));
+        self.select([id]);
+        self.camera.glide(|camera| camera.reveal(place));
+    }
+
+    /// Puts what a part has inside in the diagram, under it.
+    pub fn take_out(&mut self, id: ObjectId) {
+        let Some(shape) = self.diagram.shape(id) else { return };
+        let Some(inner) = shape.inner.clone() else { return };
+        let Some(bounds) = inner.bounds() else { return };
+        let corner = shape.frame.left_bottom() + vec2(0.0, YuragiCanvas::BESIDE);
+        let by = Pos2::new(Snapping::on_grid(corner.x), Snapping::on_grid(corner.y)) - bounds.min;
+        let ids = self.change(None, |diagram| diagram.insert(&inner, by));
+        self.select(ids);
+        self.camera.glide(|camera| camera.reveal(bounds.translate(by)));
+    }
+
     /// The end of a connector on a shape. A chip gives the first pin that has
     /// nothing yet, or one more line from its output.
     #[must_use]

@@ -7,6 +7,7 @@ use super::chip_figures::{
     circle, flag, ground, hollow, hysteresis, or, power, rectangle, resistor, sign, square_wave,
     triangle, wave,
 };
+use super::electric_figures::electric;
 
 /// How a part is drawn. Everything goes from 0 to 1 in its body, which is what
 /// is left of its frame without the legs and the bubble.
@@ -24,7 +25,7 @@ type Key = (ChipKind, bool, u8);
 
 static SYMBOLS: LazyLock<BTreeMap<Key, ChipSymbol>> = LazyLock::new(|| {
     let mut all = BTreeMap::new();
-    for kind in ChipKind::all() {
+    for kind in ChipKind::all().chain([ChipKind::Own]) {
         for is_box in [false, true] {
             for wave in WaveForm::ALL {
                 let is_reversed = is_box;
@@ -66,7 +67,7 @@ impl ChipSymbol {
     #[must_use]
     pub fn slope(kind: ChipKind, along: f32) -> f32 {
         match kind {
-            ChipKind::TriState => TRIANGLE_SLOPE * along,
+            ChipKind::TriState | ChipKind::Transmission => TRIANGLE_SLOPE * along,
             ChipKind::Mux | ChipKind::Encoder => CHOOSER_SLOPE * along,
             ChipKind::Demux | ChipKind::Decoder => CHOOSER_SLOPE * (1.0 - along),
             ChipKind::Alu => ALU_SLOPE * along,
@@ -101,6 +102,11 @@ fn make(chip: &Chip) -> ChipSymbol {
         ChipKind::PullUp => symbol(vec![], resistor(true), ""),
         ChipKind::PullDown => symbol(vec![], resistor(false), ""),
         ChipKind::Tunnel => symbol(vec![flag(chip.is_reversed)], vec![], ""),
+        ChipKind::Relay => symbol(vec![rectangle()], vec![], sign(chip.kind)),
+        kind if kind.is_electric() => {
+            let (body, lines) = electric(kind);
+            symbol(body, lines, "")
+        }
         kind if kind.is_device() => symbol(vec![rectangle()], vec![], ""),
         ChipKind::Splitter => symbol(vec![bar(true)], vec![], ""),
         ChipKind::Joiner => symbol(vec![bar(false)], vec![], ""),

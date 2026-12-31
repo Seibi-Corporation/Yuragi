@@ -66,8 +66,20 @@ impl ChipKind {
         Self::Keypad,
         Self::Keyboard,
     ];
-    pub const COMPUTER: [Self; 1] = [Self::Cpu];
+    pub const COMPUTER: [Self; 2] = [Self::Cpu, Self::Block];
+    pub const ELECTRIC: [Self; 9] = [
+        Self::Nmos,
+        Self::Pmos,
+        Self::Transmission,
+        Self::Relay,
+        Self::Diode,
+        Self::Resistor,
+        Self::Capacitor,
+        Self::Inductor,
+        Self::Battery,
+    ];
 
+    /// The ones that anybody can add. The ones of a person are apart.
     pub fn all() -> impl Iterator<Item = Self> {
         let first = Self::GATES.into_iter().chain(Self::SOURCES).chain(Self::LINES);
         first
@@ -77,5 +89,6 @@ impl ChipKind {
             .chain(Self::MEMORY)
             .chain(Self::DEVICES)
             .chain(Self::COMPUTER)
+            .chain(Self::ELECTRIC)
     }
 }
