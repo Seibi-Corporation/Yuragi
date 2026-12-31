@@ -189,9 +189,9 @@ fn a_circuit_with_a_memory_shows_its_ring() {
 
 #[test]
 fn every_device_shows_its_ring() {
-    // 20 of the bars and the panel, 10 to add, 22 of the processor and the 10
-    // devices.
-    walk(Scene::open_devices, 62);
+    // 20 of the bars and the panel, 20 to add, 22 of the processor and the 11
+    // parts.
+    walk(Scene::open_devices, 73);
 }
 
 #[test]
