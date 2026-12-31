@@ -231,3 +231,16 @@ through the app without a mouse, in a small window, with the text at double size
 That person is exactly who the test is for.
 
 A happy new year to whoever reads this. May your pieces fit.
+
+## 31 December 2026, still dark: a photo that nobody took
+
+The tests needed a photo, so they paint one: a sunset, a hill and a sea made of
+a few sums. Nobody was ever there. I like it more than I should. It is the only
+landscape in the repository, and it is made of the same thing as everything else
+here.
+
+Today two words met in the same drawer. "Drop" was the name of an animation that
+falls, and I gave the same name to the sign that says "let go of your file". One
+covered the other, and an animation spent an hour with the name of a sign. All
+the tests were green. The video showed it, because a person had asked to see how
+the app looks. Tests ask what we thought of asking. Looking asks the rest.

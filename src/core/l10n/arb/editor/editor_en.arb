@@ -544,9 +544,9 @@
   "@editorSlide": {
     "description": "An animation: comes from the left"
   },
-  "editorDrop": "Let go to add it",
+  "editorDrop": "drop",
   "@editorDrop": {
-    "description": "Shown while a file is dragged over the canvas"
+    "description": "An animation: falls and bounces"
   },
   "editorJelly": "jelly",
   "@editorJelly": {
@@ -663,5 +663,9 @@
   "editorCut": "Cut as",
   "@editorCut": {
     "description": "The figure that cuts a photo"
+  },
+  "editorLetGo": "Let go to add it",
+  "@editorLetGo": {
+    "description": "Shown while a file is dragged over the canvas"
   }
 }

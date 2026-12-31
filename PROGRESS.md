@@ -10,8 +10,8 @@
 | 6 | Movement: animations, curves and morph. Large diagrams | Done |
 | 7 | Your own animations, and shortcuts that can be changed | Done |
 | 8 | Blocks: the actions as pieces that snap together | Done |
-| 9 | Library page, pictures, and files that carry everything | Next |
-| 10 | Editor of widgets: part by part, from an SVG, with movement | |
+| 9 | Library page, pictures, and files that carry everything | Done |
+| 10 | Editor of widgets: part by part, from an SVG, with movement | Next |
 | 11 | Computing: gates, buses, memory and signals that light the lines | |
 | 12 | Studio: a timeline with sound, live or as a video | |
 | 13 | UML, and diagrams from code | |
@@ -31,6 +31,13 @@
   repeats, conditions, and what changes: move, animate, turn into, paint, show,
   hide and switch. Each piece waits for the one before. They are dragged, or
   moved with the arrows. Files with the old lists open as pieces.
+- Library: a page with every widget as a large card. Search without minding
+  accents, groups, and a table where the widget works before it is used. What is
+  in view goes to a `.yuragilib` file to share, and files from others come in
+  without repeating what is here.
+- Photos: chosen, pasted or dropped. They are read away from the thread that
+  draws, a huge one is made smaller, and a figure can cut them. They are never
+  stretched. The `.yuragi` file carries each photo once.
 - Movement: ten ways to come in, with their seconds and their curve. An editor
   bends the curve with two handles, and keeps it with a name.
 - Actions that animate an object, or turn it into another one.
@@ -78,6 +85,7 @@ These are the first ones. F1 opens the list to change them.
 | Ctrl + ] and Ctrl + [ | Bring to front, send to back |
 | Ctrl + N, O, S | New, open, save. Ctrl + Shift + S saves in another file |
 | Ctrl + B | The blocks. On a piece: arrows move it, Ctrl + D copies it, Delete removes it |
+| Ctrl + Shift + L | The library |
 | Ctrl + M | Your animations |
 | F1 | The shortcuts |
 | F5 | Test the diagram, and stop |
@@ -88,14 +96,6 @@ These are the first ones. F1 opens the list to change them.
 | Space and drag, or the wheel | Move around |
 
 ## Plan of the next batches
-
-**Batch 9, library and files**
-
-- A page for the widgets: large pictures, search, groups, rename, and a preview
-  that moves.
-- Pictures: paste, drop or choose them, and copy them between diagrams.
-- `.yuragi` carries the drawing with its pictures, animations, curves and
-  blocks. `.yuragilib` carries widgets, to share them.
 
 **Batch 10, editor of widgets**
 

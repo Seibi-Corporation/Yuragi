@@ -323,7 +323,7 @@ pub struct YuragiTexts {
     pub editor_pop: &'static str,
     /// An animation: comes from the left
     pub editor_slide: &'static str,
-    /// Shown while a file is dragged over the canvas
+    /// An animation: falls and bounces
     pub editor_drop: &'static str,
     /// An animation: trembles
     pub editor_jelly: &'static str,
@@ -383,6 +383,8 @@ pub struct YuragiTexts {
     pub editor_picture: &'static str,
     /// The figure that cuts a photo
     pub editor_cut: &'static str,
+    /// Shown while a file is dragged over the canvas
+    pub editor_let_go: &'static str,
     /// The disk refused to write
     pub error_storage: &'static str,
     /// The file cannot be understood
@@ -837,7 +839,7 @@ impl YuragiTexts {
         editor_fade: "fade",
         editor_pop: "pop",
         editor_slide: "slide",
-        editor_drop: "Let go to add it",
+        editor_drop: "drop",
         editor_jelly: "jelly",
         editor_pulse: "pulse",
         editor_shake: "shake",
@@ -867,6 +869,7 @@ impl YuragiTexts {
         editor_curve_use: "Use",
         editor_picture: "Picture",
         editor_cut: "Cut as",
+        editor_let_go: "Let go to add it",
         error_storage: "It could not be saved on this computer. What you see stays here until you close Yuragi.",
         error_unreadable: "This file is not from Yuragi, or it is damaged.",
         error_too_new: "This file was made with a newer Yuragi. Update the app to open it.",
@@ -1175,7 +1178,7 @@ impl YuragiTexts {
         editor_fade: "aparecer",
         editor_pop: "brotar",
         editor_slide: "deslizar",
-        editor_drop: "Suelta para agregar",
+        editor_drop: "caer",
         editor_jelly: "gelatina",
         editor_pulse: "latir",
         editor_shake: "sacudir",
@@ -1205,6 +1208,7 @@ impl YuragiTexts {
         editor_curve_use: "Usar",
         editor_picture: "Foto",
         editor_cut: "Recorte",
+        editor_let_go: "Suelta para agregar",
         error_storage: "No se pudo guardar en esta computadora. Lo que ves sigue aquí hasta que cierres Yuragi.",
         error_unreadable: "Este archivo no es de Yuragi o está dañado.",
         error_too_new: "Este archivo se hizo con una versión más nueva de Yuragi. Actualiza la app para abrirlo.",

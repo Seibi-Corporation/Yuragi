@@ -18,7 +18,7 @@ impl DropHint {
         let veil = colors.selection.gamma_multiply(YuragiMotion::FLASH / 2.0);
         painter.rect(area, YuragiRadius::PANEL, veil, line, StrokeKind::Inside);
         let font = YuragiTypography::TITLE_3.font();
-        let words = painter.layout_no_wrap(texts.editor_drop.to_owned(), font, colors.text);
+        let words = painter.layout_no_wrap(texts.editor_let_go.to_owned(), font, colors.text);
         let place = Align2::CENTER_CENTER.anchor_size(area.center(), words.size());
         let card = place.expand(YuragiSpacing::GAP_12);
         let border = Stroke::new(YuragiBorders::THIN, colors.border);

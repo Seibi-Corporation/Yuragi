@@ -118,7 +118,7 @@
   "editorFade": "aparecer",
   "editorPop": "brotar",
   "editorSlide": "deslizar",
-  "editorDrop": "Suelta para agregar",
+  "editorDrop": "caer",
   "editorJelly": "gelatina",
   "editorPulse": "latir",
   "editorShake": "sacudir",
@@ -147,5 +147,6 @@
   "editorCurveSave": "Guardar curva",
   "editorCurveUse": "Usar",
   "editorPicture": "Foto",
-  "editorCut": "Recorte"
+  "editorCut": "Recorte",
+  "editorLetGo": "Suelta para agregar"
 }
