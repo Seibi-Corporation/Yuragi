@@ -23,11 +23,11 @@ jobs:
         # Together they are every test, each one once.
         part:
           - name: Format, rules and tests
-            tests: --skip screenshots::
+            tests: "--skip screenshots::"
           - name: Screenshots
-            tests: screenshots:: --skip focus_ring_test
+            tests: "screenshots:: --skip focus_ring_test"
           - name: Focus ring
-            tests: focus_ring_test
+            tests: "focus_ring_test"
     steps:
       - uses: actions/checkout@v7
       - name: Install the software graphics card and the window libraries
