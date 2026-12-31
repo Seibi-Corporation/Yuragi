@@ -129,12 +129,15 @@ fn line(rect: Rect, scale: f32) -> impl Iterator<Item = (Pos2, egui::Vec2)> {
     let rect = rect.round_to_pixels(scale);
     let ring = rect.expand(YuragiBorders::FOCUS_OFFSET + YuragiBorders::FOCUS_RING / 2.0);
     let corner = YuragiRadius::CONTROL + YuragiBorders::FOCUS_OUTSET;
-    let steps =
-        |from: f32, to: f32| (0..=8).map(move |step| egui::lerp(from..=to, step as f32 / 8.0));
-    let across = steps(ring.left() + corner, ring.right() - corner).flat_map(move |x| {
+    // A side shorter than its two corners is straight only in the middle.
+    let steps = |from: f32, to: f32| {
+        let corner = corner.min((to - from) / 2.0);
+        (0..=8).map(move |step| egui::lerp(from + corner..=to - corner, step as f32 / 8.0))
+    };
+    let across = steps(ring.left(), ring.right()).flat_map(move |x| {
         [(pos2(x, ring.top()), -egui::Vec2::Y), (pos2(x, ring.bottom()), egui::Vec2::Y)]
     });
-    let down = steps(ring.top() + corner, ring.bottom() - corner).flat_map(move |y| {
+    let down = steps(ring.top(), ring.bottom()).flat_map(move |y| {
         [(pos2(ring.left(), y), -egui::Vec2::X), (pos2(ring.right(), y), egui::Vec2::X)]
     });
     across.chain(down)

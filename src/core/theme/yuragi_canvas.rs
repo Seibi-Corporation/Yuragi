@@ -70,11 +70,14 @@ impl YuragiCanvas {
     pub const CHIP_SMALL: [f32; 2] = [32.0, 40.0];
     /// Between two inputs.
     pub const CHIP_PIN_GAP: f32 = 16.0;
-    /// The leg between a pin and its part, and the bubble that negates.
+    /// The leg between a pin and its part.
     pub const CHIP_LEG: f32 = 16.0;
     pub const CHIP_LEG_MOST: f32 = 0.25;
     /// Where the side of a triangle is under its middle, from its height.
     pub const CHIP_SLOPE: f32 = 0.25;
+    /// How big the button of a push is while it is down, from its height.
+    pub const PUSH_DOWN: f32 = 0.33;
+    /// The bubble that negates.
     pub const CHIP_BUBBLE: f32 = 5.0;
     /// How far the turns of the first and the last line of a part are.
     pub const LINES_APART: f32 = 48.0;

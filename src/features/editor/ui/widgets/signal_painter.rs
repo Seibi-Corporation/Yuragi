@@ -96,7 +96,7 @@ pub fn chip(painter: &Painter, player: &Player, shape: &Shape, frame: Rect, zoom
     }
     let is_down = player.circuit().is_some_and(|circuit| circuit.is_pressed(shape.id));
     if chip.kind == ChipKind::Push && is_down {
-        let radius = body.height() / 3.0;
+        let radius = body.height() * YuragiCanvas::PUSH_DOWN;
         painter.circle_filled(body.center(), radius, colors.selection);
     }
 }

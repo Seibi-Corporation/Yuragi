@@ -12,12 +12,20 @@
 | 8 | Blocks: the actions as pieces that snap together | Done |
 | 9 | Library page, pictures, and files that carry everything | Done |
 | 10 | Editor of widgets: part by part, from an SVG, with movement | Done |
-| 11 | Computing: gates, buses, memory and signals that light the lines | Next |
+| 11a | Computing: gates with their own shapes, clocks, waves, and lines that light up | Done |
+| 11b | Computing: buses, choosers, arithmetic and memory | Next |
+| 11c | Computing: a CPU, the parts of a computer, input and output, truth table | |
 | 12 | Studio: a timeline with sound, live or as a video | |
 | 13 | UML, and diagrams from code | |
 | 14 | Pages, layers, exports and recording | |
 
 ## Works today
+- Circuits that work: gates as the books draw them, with up to 32 inputs and 64
+  bits, buttons, clocks, waves, tunnels and resistors. In a test, a line that
+  carries something is thicker and has color, a loose one is dashed, and a bus
+  says its number.
+- They work with the rest: a switch, a slider, a lamp or a meter joined to a gate
+  takes part, and its actions too.
 
 - A canvas with eight shapes: add, move, resize, color, write, copy, order.
 - Connectors that find their own way. Drag a dot to join two shapes, or click it

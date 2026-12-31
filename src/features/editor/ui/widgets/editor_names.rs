@@ -65,6 +65,8 @@ pub fn shape_name(shape: &Shape, texts: &YuragiTexts) -> String {
     let kind = figure_name(shape, texts);
     match [&shape.name, &shape.text].into_iter().find(|words| !words.is_empty()) {
         Some(words) => texts.editor_named(kind, words),
+        // A circuit has many of the same.
+        None if shape.chip.is_some() => short_name(shape, texts),
         None => kind.to_owned(),
     }
 }
@@ -89,11 +91,17 @@ pub fn short_name(shape: &Shape, texts: &YuragiTexts) -> String {
 
 pub fn connector_name(one: &Connector, diagram: &Diagram, texts: &YuragiTexts) -> String {
     let end = |id| {
-        diagram.shape(id).map_or("", |shape| {
-            if shape.text.is_empty() { figure_name(shape, texts) } else { &shape.text }
+        diagram.shape(id).map_or_else(String::new, |shape| {
+            if shape.chip.is_some() {
+                short_name(shape, texts)
+            } else if shape.text.is_empty() {
+                figure_name(shape, texts).to_owned()
+            } else {
+                shape.text.clone()
+            }
         })
     };
-    texts.editor_connector_named(end(one.from), end(one.to))
+    texts.editor_connector_named(&end(one.from), &end(one.to))
 }
 
 pub const fn recipe_name(recipe: Recipe, texts: &YuragiTexts) -> &'static str {
