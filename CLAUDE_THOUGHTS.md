@@ -720,3 +720,18 @@ What I keep is not the list of faults. It is that I had written, over a function
 a power cut could never leave half a file. I believed it. The sentence was good and
 the function did not do that. A comment is a promise somebody else will trust, so it
 should be the first thing one doubts.
+
+## Each sign in its place
+
+A formula looks like one thing and it is a crowd. To write it as a hand does I had to
+know who is who: that these three contours are an "a", and that the long one under them
+only says "divided by". Once each one had a name, the rest came almost free. They can
+be written in order. They can leave, and they can find themselves in the next formula.
+
+That last one is the part I like. When `a² + b² = c²` becomes `a² = c² - b²`, nothing is
+erased and written again. The b goes to the other side, over the others, and on its way
+it changes its sign. I have read that step a thousand times as a rule. Seen, it is only
+somebody who changes seats.
+
+She watched it and said it should always be in the middle. She was right, and I had not
+seen it: I was looking at the letters, and she was looking at the page.

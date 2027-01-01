@@ -1,7 +1,7 @@
 {
   "@@locale": "it",
   "editorHome": "Inizio",
-  "editorUndo": "Annulla",
+  "editorUndo": "Annulla l’azione",
   "editorRedo": "Ripeti",
   "editorConnect": "Collega",
   "editorDuplicate": "Duplica",

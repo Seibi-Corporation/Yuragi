@@ -43,4 +43,5 @@ apps in Rust.
 ## License
 
 Apache 2.0, see [LICENSE](LICENSE). The Outfit typeface has its own license, in
-`assets/fonts/outfit/OFL.txt`.
+`assets/fonts/outfit/OFL.txt`. The letters of the formulas are the ones of KaTeX,
+also with the SIL Open Font License, and come with the `ratex-katex-fonts` crate.

@@ -16,7 +16,7 @@ fn the_window_of_a_text_shows_its_ring() {
 
 #[test]
 fn what_goes_in_order_shows_its_ring() {
-    walk(Scene::open_arranged, 97);
+    walk(Scene::open_arranged, 98);
 }
 
 #[test]

@@ -342,7 +342,7 @@
   "deskPartLife": "Donnez-lui vie",
   "deskPartReuse": "L’utiliser encore",
   "editorHome": "Accueil",
-  "editorUndo": "Annuler",
+  "editorUndo": "Annuler l’action",
   "editorRedo": "Rétablir",
   "editorConnect": "Relier",
   "editorDuplicate": "Dupliquer",

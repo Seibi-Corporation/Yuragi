@@ -528,6 +528,27 @@ A system apart, in its own group of the library, in blocks and pixels.
   Dutch, Polish, Russian, Turkish, Indonesian, Japanese, Chinese and Korean.
 - A language is only offered when its last text is translated, and a test looks at it.
 
+**Batch 17a, formulas**
+
+- LaTeX as KaTeX understands it, with `Ctrl+Shift+M`, a button or a paste of `$$...$$`.
+  Fourteen buttons write the usual parts where the cursor is, for who does not know it.
+  A mistake is said in words: which command does not exist, or that a brace is missing.
+- A formula is drawn with curves, so it is exported, painted and covered with a texture
+  as any other drawing. Inside it says which contours are of each sign.
+- It is written sign by sign: first its line, and then its color. Changed for another
+  one, the signs that both have go to their new place. It stays in the middle of what
+  is seen.
+- The names of the buttons are cut when a language makes them wider than their panel:
+  in French they pushed the panel out of the window.
+
+**Batch 17b, files of other tools**
+
+- Opens `.drawio`, `.dio` and `.xml`, also packed, and the PNG and SVG that draw.io
+  exports with the diagram inside. What is copied there can be pasted here.
+- Pages, groups, classes, tables, lines with their tips and words. Each color goes to
+  the nearest one of ours, which can be read in every theme.
+- The file of the other tool is never written: a new one is saved.
+
 ## Not in the first version
 
-Working together online, a mobile app, and opening `.drawio` files.
+Working together online, and a mobile app.
