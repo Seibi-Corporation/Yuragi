@@ -113,6 +113,23 @@ pub(super) fn demo(action: YuragiAction, time: f32) -> Option<Vec<Prop>> {
                 amber(two).seen(during(0.7, 0.85)),
             ]
         }
+        YuragiAction::Formula => {
+            // A root, and a cross under it, one stroke after another.
+            let strokes = [
+                [pos2(52.0, 56.0), pos2(62.0, 52.0)],
+                [pos2(62.0, 52.0), pos2(74.0, 78.0)],
+                [pos2(74.0, 78.0), pos2(90.0, 24.0)],
+                [pos2(90.0, 24.0), pos2(142.0, 24.0)],
+                [pos2(104.0, 42.0), pos2(128.0, 74.0)],
+                [pos2(128.0, 42.0), pos2(104.0, 74.0)],
+            ];
+            let each = (0_u8..).zip(strokes).filter_map(|(index, [from, to])| {
+                let start = 0.1 + 0.11 * f32::from(index);
+                let seen = during(start, start + 0.11);
+                (seen > 0.0).then(|| Prop::line(PropKind::Line, from, from.lerp(to, seen)))
+            });
+            each.collect()
+        }
         YuragiAction::ZoomIn | YuragiAction::ZoomOut | YuragiAction::Fit => {
             let [from, to] = match action {
                 YuragiAction::ZoomIn => [0.6, 1.4],
