@@ -5,6 +5,7 @@ use super::EditorCommand;
 use super::desk_menu::DeskMenu;
 use super::editor_toolbar::command_button;
 use super::help::{ToolButton, tip};
+use super::pages_menu::PagesMenu;
 use super::video_strip::VideoStrip;
 use crate::core::l10n::YuragiTexts;
 use crate::core::shortcuts::YuragiAction;
@@ -72,6 +73,10 @@ fn bar(
             }
             ui.add_space(YuragiSpacing::GAP_4);
             DeskMenu::show(ui, texts, state, desk);
+            // A widget has only one.
+            if note.is_some() {
+                PagesMenu::show(ui, texts, state);
+            }
             ui.with_layout(Layout::left_to_right(Align::Center), |ui| {
                 ui.spacing_mut().item_spacing.x = YuragiSpacing::GAP_12;
                 if state.video.work.is_some() {

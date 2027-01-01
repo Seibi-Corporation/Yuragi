@@ -85,7 +85,7 @@ impl DocumentState {
 
     #[must_use]
     pub fn is_saved(&self, state: &EditorState) -> bool {
-        *state.diagram() == self.saved
+        state.diagram().is_same_document(&self.saved)
     }
 
     #[must_use]
@@ -264,7 +264,8 @@ impl DocumentState {
             // Undone back to what the file has: the draft would bring old work.
             self.repository.forget_draft();
         }
-        let is_drafted = self.drafted.as_ref().unwrap_or(&self.saved) == state.diagram();
+        let is_drafted =
+            self.drafted.as_ref().unwrap_or(&self.saved).is_same_document(state.diagram());
         if is_drafted || state.gesture().is_some() || self.is_closing {
             return;
         }

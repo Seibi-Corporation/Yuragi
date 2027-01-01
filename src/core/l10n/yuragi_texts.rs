@@ -1831,6 +1831,32 @@ pub struct YuragiTexts {
     pub motion_noise_list: &'static str,
     /// A piece of the timeline: at that moment the object does what it does when it is pressed. In the code of the timeline it is written the same.
     pub motion_use_move: &'static str,
+    /// Menu of the pages of a document.
+    pub pages_title: &'static str,
+    /// The button of the pages, with the one that is seen.
+    pages_title_now_template: &'static str,
+    /// The name of a page that has none.
+    pages_number_template: &'static str,
+    /// Button: one more page.
+    pub pages_new: &'static str,
+    /// Field.
+    pub pages_name: &'static str,
+    /// Button of a page.
+    pub pages_rename: &'static str,
+    /// Button: copies a page.
+    pub pages_copy: &'static str,
+    /// The name of the copy of a page.
+    pages_copy_of_template: &'static str,
+    /// Button: moves a page one place to the left.
+    pub pages_earlier: &'static str,
+    /// Button: moves a page one place to the right.
+    pub pages_later: &'static str,
+    /// Button: removes a page. It can be undone.
+    pub pages_remove: &'static str,
+    /// An action with keys.
+    pub pages_next: &'static str,
+    /// An action with keys.
+    pub pages_before: &'static str,
     /// Title of the window that draws what a text says, and its button.
     pub reading_title: &'static str,
     /// Under the title of the window.
@@ -4023,6 +4049,19 @@ impl YuragiTexts {
         motion_noise_hear: "Hear it",
         motion_noise_list: "Sound",
         motion_use_move: "use",
+        pages_title: "Pages",
+        pages_title_now_template: "Pages: {name}, {count} in all",
+        pages_number_template: "Page {number}",
+        pages_new: "New page",
+        pages_name: "Name of the page",
+        pages_rename: "Change its name",
+        pages_copy: "Another one like it",
+        pages_copy_of_template: "{name}, copy",
+        pages_earlier: "Before",
+        pages_later: "After",
+        pages_remove: "Take the page out",
+        pages_next: "Next page",
+        pages_before: "Page before",
         reading_title: "Diagram from text",
         reading_hint: "Write or paste Mermaid, PlantUML, SQL, a table or a list. It is drawn as you write.",
         reading_text: "Text",
@@ -5577,6 +5616,19 @@ impl YuragiTexts {
         motion_noise_hear: "Escucharlo",
         motion_noise_list: "Sonido",
         motion_use_move: "usar",
+        pages_title: "Páginas",
+        pages_title_now_template: "Páginas: {name}, {count} en total",
+        pages_number_template: "Página {number}",
+        pages_new: "Página nueva",
+        pages_name: "Nombre de la página",
+        pages_rename: "Cambiar su nombre",
+        pages_copy: "Otra igual",
+        pages_copy_of_template: "{name}, copia",
+        pages_earlier: "Antes",
+        pages_later: "Después",
+        pages_remove: "Quitar la página",
+        pages_next: "Página siguiente",
+        pages_before: "Página anterior",
         reading_title: "Diagrama desde texto",
         reading_hint: "Escribe o pega Mermaid, PlantUML, SQL, una tabla o una lista. Se dibuja mientras escribes.",
         reading_text: "Texto",
@@ -6754,6 +6806,24 @@ impl YuragiTexts {
     #[must_use]
     pub fn motion_loose(&self, line: &str) -> String {
         self.motion_loose_template.replace("{line}", line)
+    }
+
+    /// The button of the pages, with the one that is seen.
+    #[must_use]
+    pub fn pages_title_now(&self, name: &str, count: &str) -> String {
+        self.pages_title_now_template.replace("{name}", name).replace("{count}", count)
+    }
+
+    /// The name of a page that has none.
+    #[must_use]
+    pub fn pages_number(&self, number: &str) -> String {
+        self.pages_number_template.replace("{number}", number)
+    }
+
+    /// The name of the copy of a page.
+    #[must_use]
+    pub fn pages_copy_of(&self, name: &str) -> String {
+        self.pages_copy_of_template.replace("{name}", name)
     }
 
     /// The kind that the app found.

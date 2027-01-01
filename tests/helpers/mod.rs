@@ -14,6 +14,7 @@ pub mod fake_widgets;
 pub mod film;
 pub mod focus_ring_audit;
 pub mod logic_scenes;
+mod page_scenes;
 pub mod sample_circuit;
 pub mod sample_cubes;
 pub mod sample_diagram;

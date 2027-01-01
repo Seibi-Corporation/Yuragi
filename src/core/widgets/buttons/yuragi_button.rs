@@ -17,11 +17,19 @@ pub struct YuragiButton<'a> {
     icon: Option<YuragiIcon>,
     enabled: bool,
     margin: f32,
+    selected: Option<bool>,
 }
 
 impl<'a> YuragiButton<'a> {
     pub const fn new(label: &'a str, variant: YuragiButtonVariant) -> Self {
-        Self { label, variant, icon: None, enabled: true, margin: YuragiSpacing::GAP_16 }
+        Self {
+            label,
+            variant,
+            icon: None,
+            enabled: true,
+            margin: YuragiSpacing::GAP_16,
+            selected: None,
+        }
     }
 
     pub const fn icon(mut self, icon: YuragiIcon) -> Self {
@@ -37,6 +45,12 @@ impl<'a> YuragiButton<'a> {
     /// Less room on the sides, for a toolbar.
     pub const fn compact(mut self) -> Self {
         self.margin = YuragiSpacing::GAP_8;
+        self
+    }
+
+    /// For one of several, as a tab.
+    pub const fn selected(mut self, selected: bool) -> Self {
+        self.selected = Some(selected);
         self
     }
 
@@ -63,7 +77,10 @@ impl<'a> YuragiButton<'a> {
         let size = vec2(self.width(ui), YuragiSizes::CONTROL);
         let (rect, response) =
             ui.allocate_exact_size(size, if enabled { Sense::click() } else { Sense::hover() });
-        response.widget_info(|| WidgetInfo::labeled(Role::Button, enabled, self.label));
+        response.widget_info(|| WidgetInfo {
+            selected: self.selected,
+            ..WidgetInfo::labeled(Role::Button, enabled, self.label)
+        });
 
         let look = YuragiButtonLook::new(self.variant, &colors, &response, enabled);
         ui.painter().rect(rect, YuragiRadius::CONTROL, look.fill, look.border, StrokeKind::Inside);

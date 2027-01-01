@@ -7,6 +7,7 @@ mod yuragi_color_code;
 mod yuragi_colors;
 mod yuragi_drawing_icons;
 mod yuragi_drops;
+mod yuragi_icon_list;
 mod yuragi_icons;
 mod yuragi_motion;
 mod yuragi_motion_icons;

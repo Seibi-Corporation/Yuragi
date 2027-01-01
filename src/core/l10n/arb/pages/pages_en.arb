@@ -1,0 +1,73 @@
+{
+  "@@locale": "en",
+  "pagesTitle": "Pages",
+  "@pagesTitle": {
+    "description": "Menu of the pages of a document."
+  },
+  "pagesTitleNow": "Pages: {name}, {count} in all",
+  "@pagesTitleNow": {
+    "description": "The button of the pages, with the one that is seen.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "pagesNumber": "Page {number}",
+  "@pagesNumber": {
+    "description": "The name of a page that has none.",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "pagesNew": "New page",
+  "@pagesNew": {
+    "description": "Button: one more page."
+  },
+  "pagesName": "Name of the page",
+  "@pagesName": {
+    "description": "Field."
+  },
+  "pagesRename": "Change its name",
+  "@pagesRename": {
+    "description": "Button of a page."
+  },
+  "pagesCopy": "Another one like it",
+  "@pagesCopy": {
+    "description": "Button: copies a page."
+  },
+  "pagesCopyOf": "{name}, copy",
+  "@pagesCopyOf": {
+    "description": "The name of the copy of a page.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "pagesEarlier": "Before",
+  "@pagesEarlier": {
+    "description": "Button: moves a page one place to the left."
+  },
+  "pagesLater": "After",
+  "@pagesLater": {
+    "description": "Button: moves a page one place to the right."
+  },
+  "pagesRemove": "Take the page out",
+  "@pagesRemove": {
+    "description": "Button: removes a page. It can be undone."
+  },
+  "pagesNext": "Next page",
+  "@pagesNext": {
+    "description": "An action with keys."
+  },
+  "pagesBefore": "Page before",
+  "@pagesBefore": {
+    "description": "An action with keys."
+  }
+}

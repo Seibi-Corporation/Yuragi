@@ -67,6 +67,12 @@ impl EditorPanels {
         bar.show(ui, content).inner
     }
 
+    /// The tabs of the pages, over the bar.
+    pub fn pages(&self, ui: &mut Ui, content: impl FnOnce(&mut Ui)) {
+        let bar = Panel::bottom("editor_pages").show_separator_line(false).frame(self.frame);
+        bar.show(ui, content);
+    }
+
     /// Everything between the bars. Says if the person wants the library.
     pub fn show(
         &self,

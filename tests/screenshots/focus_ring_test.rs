@@ -41,33 +41,33 @@ fn every_control_of_the_gallery_shows_its_ring() {
 fn every_control_of_the_empty_editor_shows_its_ring() {
     // Home, 3 of files, background, full screen, settings, 3 of zoom, the
     // test, the library, what to show, 8 shapes, the pen, the photo and 5 parts.
-    walk(Scene::open_editor, 34);
+    walk(Scene::open_editor, 35);
 }
 
 #[test]
 fn every_shape_and_connector_shows_its_ring() {
     // The same, with undo, see everything, 4 shapes and 3 connectors.
-    walk(Scene::open_sample, 43);
+    walk(Scene::open_sample, 44);
 }
 
 #[test]
 fn every_control_of_the_inspector_shows_its_ring() {
     // The same, with 4 more commands, 4 fields, 7 colors, and the name and
     // button of a widget.
-    walk(Scene::open_selected, 73);
+    walk(Scene::open_selected, 74);
 }
 
 #[test]
 fn every_control_of_the_background_shows_its_ring() {
     // The ones of the drawn diagram, 8 colors and 3 patterns.
-    walk(Scene::open_background, 57);
+    walk(Scene::open_background, 58);
 }
 
 #[test]
 fn every_control_of_the_widgets_shows_its_ring() {
     // The ones of the drawn diagram, 5 more commands, 2 of the widget in the
     // panel, 7 colors, group, and the name and button of a widget.
-    walk(Scene::open_widgets, 77);
+    walk(Scene::open_widgets, 78);
 }
 
 #[test]
@@ -80,7 +80,7 @@ fn every_option_of_the_settings_shows_its_ring() {
 fn every_field_of_an_action_shows_its_ring() {
     // The bars, the panel and the drawing, with the 4 lists and 2 buttons of
     // an action.
-    walk(Scene::open_circuit, 70);
+    walk(Scene::open_circuit, 71);
 }
 
 #[test]
@@ -105,12 +105,12 @@ fn every_control_of_the_animations_shows_its_ring() {
 #[test]
 fn every_shortcut_shows_its_ring() {
     // The search, 29 actions and done.
-    walk(Scene::open_shortcuts, 35);
+    walk(Scene::open_shortcuts, 37);
 }
 
 #[test]
 fn every_piece_shows_its_ring() {
-    walk(Scene::open_blocks, 81);
+    walk(Scene::open_blocks, 82);
 }
 
 #[test]
@@ -142,15 +142,15 @@ fn every_control_of_a_widget_on_the_table_shows_its_ring() {
 
 #[test]
 fn every_photo_shows_its_ring() {
-    walk(Scene::open_pictures, 68);
+    walk(Scene::open_pictures, 69);
 }
 
 #[test]
 fn every_control_of_the_points_shows_its_ring() {
-    walk(Scene::open_points, 79);
+    walk(Scene::open_points, 80);
 }
 
 #[test]
 fn every_control_of_the_pins_shows_its_ring() {
-    walk(Scene::open_pins, 68);
+    walk(Scene::open_pins, 69);
 }

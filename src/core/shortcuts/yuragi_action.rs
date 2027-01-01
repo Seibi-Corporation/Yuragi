@@ -40,10 +40,12 @@ pub enum YuragiAction {
     ZoomOut,
     ZoomReset,
     Fit,
+    NextPage,
+    PageBefore,
 }
 
 impl YuragiAction {
-    pub const ALL: [Self; 33] = [
+    pub const ALL: [Self; 35] = [
         Self::New,
         Self::Open,
         Self::Save,
@@ -77,6 +79,8 @@ impl YuragiAction {
         Self::ZoomOut,
         Self::ZoomReset,
         Self::Fit,
+        Self::NextPage,
+        Self::PageBefore,
     ];
 
     /// The keys it has until the person chooses others. `COMMAND` is Ctrl, or
@@ -117,6 +121,8 @@ impl YuragiAction {
             Self::ZoomOut => command(Key::Minus),
             Self::ZoomReset => command(Key::Num0),
             Self::Fit => command(Key::Num1),
+            Self::NextPage => command(Key::PageDown),
+            Self::PageBefore => command(Key::PageUp),
         }
     }
 
@@ -168,6 +174,8 @@ impl YuragiAction {
             Self::ZoomOut => texts.editor_zoom_out,
             Self::ZoomReset => texts.editor_zoom_reset,
             Self::Fit => texts.editor_fit,
+            Self::NextPage => texts.pages_next,
+            Self::PageBefore => texts.pages_before,
         }
     }
 }

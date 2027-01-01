@@ -59,6 +59,7 @@ mod reads;
 mod recipes;
 mod script_run;
 mod sections;
+mod shape_entry;
 mod skin_maker;
 mod snapping;
 mod sound_file;

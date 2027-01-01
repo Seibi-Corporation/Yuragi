@@ -69,6 +69,7 @@ mod liquid_shape;
 mod mark_painter;
 mod move_picture;
 mod moving_shape;
+mod pages_menu;
 mod paint_fields;
 mod panel_grip;
 mod panel_tile;
@@ -169,5 +170,6 @@ pub use video_window::VideoWindow;
 pub use workshop_bar::{WorkshopAnswer, WorkshopBar};
 
 pub use desk_menu::DeskMenu;
+pub use pages_menu::page_tabs;
 pub use panel_grip::{PanelGrip, edge, panel_name};
 pub use svg_window::SvgWindow;

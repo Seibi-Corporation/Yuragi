@@ -5,7 +5,7 @@ use crate::helpers::Scene;
 
 #[test]
 fn every_figure_of_uml_shows_its_ring() {
-    walk(Scene::open_uml, 65);
+    walk(Scene::open_uml, 66);
 }
 
 #[test]
@@ -16,14 +16,14 @@ fn the_window_of_a_text_shows_its_ring() {
 
 #[test]
 fn what_goes_in_order_shows_its_ring() {
-    walk(Scene::open_arranged, 78);
+    walk(Scene::open_arranged, 79);
 }
 
 #[test]
 fn every_gate_shows_its_ring() {
     // 21 of the bars and the panel, 24 to add, 24 of the selection and the 24
     // gates of the diagram, that are told apart by their numbers.
-    walk(Scene::open_gates, 97);
+    walk(Scene::open_gates, 98);
 }
 
 #[test]
@@ -35,13 +35,13 @@ fn every_part_of_a_circuit_shows_its_ring() {
 #[test]
 fn every_sum_shows_its_ring() {
     // 21 of the bars and the panel, 15 to add, 21 of the ALU and the 15 parts.
-    walk(Scene::open_sums, 76);
+    walk(Scene::open_sums, 77);
 }
 
 #[test]
 fn every_memory_shows_its_ring() {
     // 21 of the bars and the panel, 14 to add, 23 of the RAM and the 14 parts.
-    walk(Scene::open_memory, 76);
+    walk(Scene::open_memory, 77);
 }
 
 #[test]
@@ -54,12 +54,12 @@ fn a_circuit_with_a_memory_shows_its_ring() {
 fn every_device_shows_its_ring() {
     // 21 of the bars and the panel, 21 to add, 22 of the processor and the 12
     // parts.
-    walk(Scene::open_devices, 82);
+    walk(Scene::open_devices, 83);
 }
 
 #[test]
 fn every_block_with_energy_shows_its_ring() {
-    walk(Scene::open_cube_panel, 57);
+    walk(Scene::open_cube_panel, 58);
 }
 
 #[test]
@@ -70,7 +70,7 @@ fn the_blocks_that_a_person_uses_show_their_ring() {
 
 #[test]
 fn every_story_shows_its_ring() {
-    walk(Scene::open_stories, 108);
+    walk(Scene::open_stories, 109);
 }
 
 #[test]
@@ -81,7 +81,7 @@ fn the_buttons_of_a_story_show_their_ring() {
 
 #[test]
 fn every_card_of_a_technology_shows_its_ring() {
-    walk(Scene::open_techs, 53);
+    walk(Scene::open_techs, 54);
 }
 
 #[test]
@@ -112,19 +112,19 @@ fn every_row_of_a_truth_table_shows_its_ring() {
 fn every_electric_part_shows_its_ring() {
     // 21 of the bars and the panel, 21 to add, 20 of the transistor and the 10
     // parts.
-    walk(Scene::open_electric, 76);
+    walk(Scene::open_electric, 77);
 }
 
 #[test]
 fn a_circuit_that_is_selected_shows_its_ring() {
     // The same without the part, connect, and the 19 of several at once.
-    walk(Scene::open_circuit_selected, 68);
+    walk(Scene::open_circuit_selected, 69);
 }
 
 #[test]
 fn every_branch_of_the_circuits_shows_its_ring() {
     // The bars and the panel, the search, the six branches and what is open.
-    walk(Scene::open_circuits, 47);
+    walk(Scene::open_circuits, 48);
 }
 
 #[test]
@@ -138,7 +138,7 @@ fn the_compiler_shows_its_ring() {
 
 #[test]
 fn a_processor_in_the_easy_language_shows_its_ring() {
-    walk(Scene::open_easy_processor, 67);
+    walk(Scene::open_easy_processor, 68);
 }
 
 #[test]
@@ -150,20 +150,26 @@ fn the_code_of_a_drawing_shows_its_ring() {
 
 #[test]
 fn the_own_colors_show_their_ring() {
-    walk(Scene::open_paints, 77);
+    walk(Scene::open_paints, 78);
 }
 
 #[test]
 fn panels_in_other_places_show_their_ring() {
-    walk(Scene::open_desk, 73);
+    walk(Scene::open_desk, 74);
 }
 
 #[test]
 fn panels_in_tabs_show_their_ring() {
-    walk(Scene::open_tabs, 65);
+    walk(Scene::open_tabs, 66);
 }
 
 #[test]
 fn a_panel_under_the_canvas_shows_its_ring() {
-    walk(Scene::open_low, 43);
+    walk(Scene::open_low, 44);
+}
+
+#[test]
+fn the_pages_show_their_ring() {
+    walk(Scene::open_pages, 47);
+    walk(Scene::open_pages_menu, 60);
 }

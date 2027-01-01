@@ -135,3 +135,9 @@ fn editor_desk() {
     every_scene("editor_tabs", Scene::open_tabs);
     every_scene("editor_low", Scene::open_low);
 }
+
+#[test]
+fn editor_pages() {
+    every_scene("editor_pages", Scene::open_pages);
+    every_scene("editor_pages_menu", Scene::open_pages_menu);
+}

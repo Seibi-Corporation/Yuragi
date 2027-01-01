@@ -52,6 +52,7 @@ mod movement_test;
 mod opening_test;
 mod outline_test;
 mod own_part_test;
+mod pages_test;
 mod pasting_into_test;
 mod pictures_test;
 mod pins_test;

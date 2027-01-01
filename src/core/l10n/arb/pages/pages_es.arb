@@ -1,0 +1,16 @@
+{
+  "@@locale": "es",
+  "pagesTitle": "Páginas",
+  "pagesTitleNow": "Páginas: {name}, {count} en total",
+  "pagesNumber": "Página {number}",
+  "pagesNew": "Página nueva",
+  "pagesName": "Nombre de la página",
+  "pagesRename": "Cambiar su nombre",
+  "pagesCopy": "Otra igual",
+  "pagesCopyOf": "{name}, copia",
+  "pagesEarlier": "Antes",
+  "pagesLater": "Después",
+  "pagesRemove": "Quitar la página",
+  "pagesNext": "Página siguiente",
+  "pagesBefore": "Página anterior"
+}

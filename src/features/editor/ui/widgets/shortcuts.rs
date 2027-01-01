@@ -31,6 +31,11 @@ impl Shortcuts {
                 command.run(state);
             }
         }
+        for (action, by) in [(YuragiAction::NextPage, 1), (YuragiAction::PageBefore, -1)] {
+            if YuragiKeys::pressed(ui, action) {
+                state.turn_page(by);
+            }
+        }
         if YuragiKeys::pressed(ui, YuragiAction::ZoomReset) {
             state.camera.glide(Camera::reset_zoom);
         }

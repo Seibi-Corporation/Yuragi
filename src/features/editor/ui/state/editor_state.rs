@@ -72,6 +72,11 @@ pub struct EditorState {
     pub circuit_tree: CircuitTree,
     pub(super) compiling: Option<Compiling>,
     pub(super) svg: Option<super::SvgEditing>,
+    /// What was seen of each page.
+    pub(super) page_views: std::collections::HashMap<u32, Camera>,
+    pub page_draft: Option<super::PageDraft>,
+    /// The tab of the page has to come into view.
+    pub sees_page: bool,
     /// The own colors of the figures are in view.
     pub shows_paints: bool,
     pub(super) programs: super::compiling::Programs,

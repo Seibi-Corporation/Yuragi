@@ -3,7 +3,7 @@
 use egui::{Pos2, Rect, Vec2};
 
 use super::super::super::data::models::{
-    Background, End, Flow, ObjectId, Paint, ShapeKind, Side, Texture,
+    Background, Diagram, End, Flow, ObjectId, Paint, ShapeKind, Side, Texture,
 };
 use super::super::super::data::services::Snapping;
 use super::{Camera, Change, EditorState, TextDraft};
@@ -168,15 +168,24 @@ impl EditorState {
     pub fn undo(&mut self) {
         let before = self.diagram.clone();
         self.history.undo(&mut self.diagram);
-        self.stage.follow_change(&before, &self.diagram);
-        self.forget_missing();
+        self.follow_step(&before);
     }
 
     pub fn redo(&mut self) {
         let before = self.diagram.clone();
         self.history.redo(&mut self.diagram);
-        self.stage.follow_change(&before, &self.diagram);
-        self.forget_missing();
+        self.follow_step(&before);
+    }
+
+    /// A step can be of another page, and then it is the one that is seen.
+    fn follow_step(&mut self, before: &Diagram) {
+        if before.page_id() == self.diagram.page_id() {
+            self.stage.follow_change(before, &self.diagram);
+            self.forget_missing();
+        } else {
+            self.page_views.insert(before.page_id(), self.camera);
+            self.arrive_at_page();
+        }
     }
 
     fn forget_missing(&mut self) {

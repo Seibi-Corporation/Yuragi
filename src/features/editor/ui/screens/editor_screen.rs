@@ -10,7 +10,7 @@ use super::super::state::{
 };
 use super::super::widgets::{
     CubePainter, DocumentKeys, DocumentToast, EditorToolbar, FilmCamera, FilmOrder, LessonGuide,
-    SaveQuestion, ShowCanvas, StatusBar, TechPainter,
+    SaveQuestion, ShowCanvas, StatusBar, TechPainter, page_tabs,
 };
 use super::editor_panels::{EditorPanels, Side};
 use crate::core::l10n::YuragiTexts;
@@ -208,6 +208,9 @@ impl EditorScreen {
             EditorToolbar::show(ui, texts, state, document, shows_background, settings)
         });
         panels.bottom(ui, |ui| StatusBar::show(ui, texts, state, desk, document));
+        if state.diagram().pages().len() > 1 {
+            panels.pages(ui, |ui| page_tabs(ui, texts, state));
+        }
         let side = if *shows_background { Side::Background } else { Side::Nothing };
         let wants_library = panels.show(ui, texts, state, library, desk, side);
         DocumentToast::show(ui.ctx(), texts, document, library, state.camera.view());
