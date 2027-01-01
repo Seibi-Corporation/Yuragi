@@ -145,9 +145,23 @@ impl EditorState {
             shape.drawing = Some(if paint.is_some() { new.painted(paint) } else { new });
         });
         self.select([id]);
+        self.centered = Some((id, None));
         if let Some(was) = was {
             let (seconds, curve) = (YuragiMotion::FORMULA_TURNS, YuragiCurve::EASE_IN_OUT);
             self.stage.follow(Cue::Morph { was: Box::new(was), seconds, curve }, &self.diagram);
+        }
+    }
+
+    /// A panel that opens, or a longer formula, would take it to a side.
+    pub(super) fn keep_centered(&mut self, view: Rect) {
+        let Some((id, seen)) = self.centered else { return };
+        if seen != Some(view)
+            && let Some(frame) = self.diagram.shape(id).map(|shape| shape.frame)
+        {
+            self.camera.glide(|camera| camera.center_on(frame));
+            self.centered = Some((id, Some(view)));
+        } else if !self.stage.is_acting() {
+            self.centered = None;
         }
     }
 
@@ -156,6 +170,7 @@ impl EditorState {
         let shape = self.single_shape();
         if let Some((id, writing)) = shape.and_then(|shape| Some((shape.id, shape.entrance?))) {
             self.preview(id, writing);
+            self.centered = Some((id, None));
         }
     }
 }

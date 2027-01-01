@@ -130,3 +130,6 @@ pub const ALL: [(TextKind, &str); 9] = [
     (TextKind::List, LIST),
     (TextKind::Sheet, SHEET),
 ];
+
+/// A file of draw.io with two pages, one of them packed.
+pub const DRAWIO: &str = include_str!("../samples/process.drawio");

@@ -1,19 +1,15 @@
 use std::path::PathBuf;
 use std::sync::Arc;
-use std::time::Duration;
 
 use egui::Context;
 
-use super::super::super::data::models::{Diagram, Lesson, WorkDraft};
-use super::super::super::data::repositories::DiagramRepository;
+use super::super::super::data::models::{Diagram, Lesson};
+use super::super::super::data::repositories::{DiagramRepository, FileDiagramRepository};
 use super::recents::Recent;
 use super::{EditorState, Wanted};
 use crate::core::errors::Failure;
 use crate::core::platform::{Chosen, FileChooser, FileKind};
 use crate::core::widgets::YuragiDialogAnswer;
-
-/// How often unsaved work goes to the draft.
-const DRAFT_EVERY: Duration = Duration::from_secs(2);
 
 /// Something that would lose the changes that are not saved.
 #[derive(Debug, Clone, PartialEq)]
@@ -51,18 +47,20 @@ pub struct DocumentState {
     /// The last one first.
     pub(super) recents: Vec<Recent>,
     chooser: Box<dyn FileChooser>,
-    path: Option<PathBuf>,
+    pub(super) path: Option<PathBuf>,
     /// The diagram as it is in the file.
-    saved: Diagram,
+    pub(super) saved: Diagram,
     /// The one in the draft, and when it was written.
-    drafted: Option<Diagram>,
-    drafted_at: f64,
+    pub(super) drafted: Option<Diagram>,
+    pub(super) drafted_at: f64,
     waiting: Option<Waiting>,
     question: Option<DocumentAction>,
+    /// The name of the file of another tool that it comes from.
+    pub(super) born: Option<String>,
     /// The name that is proposed for a new file, in the language of the app.
-    untitled: String,
-    notice: Option<Notice>,
-    is_closing: bool,
+    pub(super) untitled: String,
+    pub(super) notice: Option<Notice>,
+    pub(super) is_closing: bool,
 }
 
 impl DocumentState {
@@ -79,6 +77,7 @@ impl DocumentState {
             drafted_at: 0.0,
             waiting: None,
             question: None,
+            born: None,
             untitled: String::new(),
             notice: None,
             is_closing: false,
@@ -117,20 +116,6 @@ impl DocumentState {
         self.is_closing
     }
 
-    /// Brings back the work that was not saved. Says if there was some.
-    pub fn recover(&mut self, state: &mut EditorState) -> bool {
-        let Some(draft) = self.repository.draft() else { return false };
-        self.saved = draft
-            .path
-            .as_deref()
-            .and_then(|path| self.repository.open(path).ok())
-            .unwrap_or_default();
-        self.path = draft.path;
-        state.replace(draft.diagram);
-        self.notice = Some(Notice::Recovered);
-        true
-    }
-
     /// Does the action, after asking when it would lose changes.
     pub fn request(&mut self, ctx: &Context, state: &mut EditorState, action: DocumentAction) {
         if self.is_saved(state) {
@@ -155,7 +140,7 @@ impl DocumentState {
     }
 
     pub fn save_as(&mut self, ctx: &Context) {
-        let name = self.name().unwrap_or_else(|| self.untitled.clone());
+        let name = self.proposed();
         self.waiting = Some(Waiting::Save(None));
         self.chooser.choose_to_save(ctx, FileKind::Diagram, &name);
     }
@@ -165,7 +150,7 @@ impl DocumentState {
             self.write(ctx, state, path, next);
         } else {
             self.waiting = Some(Waiting::Save(next));
-            self.chooser.choose_to_save(ctx, FileKind::Diagram, &self.untitled);
+            self.chooser.choose_to_save(ctx, FileKind::Diagram, &self.proposed());
         }
     }
 
@@ -205,7 +190,14 @@ impl DocumentState {
             DocumentAction::OpenFile(path) => match self.repository.open(&path) {
                 Ok(diagram) => {
                     state.replace(diagram.clone());
-                    self.settle(diagram, Some(path));
+                    if FileDiagramRepository::is_own(&path) {
+                        self.settle(diagram, Some(path));
+                    } else {
+                        // The file of the other tool stays as it is.
+                        self.settle(diagram, None);
+                        state.fit_all();
+                        self.born = path.file_stem().map(|name| name.to_string_lossy().into());
+                    }
                 }
                 Err(failure) => self.notice = Some(Notice::Failed(failure)),
             },
@@ -227,7 +219,7 @@ impl DocumentState {
             self.remember(path, &diagram);
         }
         (self.saved, self.path) = (diagram, path);
-        (self.notice, self.drafted) = (None, None);
+        (self.notice, self.drafted, self.born) = (None, None, None);
         self.repository.forget_draft();
     }
 
@@ -273,28 +265,5 @@ impl DocumentState {
         }
         self.keep_draft(ctx, state);
         found
-    }
-
-    fn keep_draft(&mut self, ctx: &Context, state: &EditorState) {
-        if self.is_saved(state) && self.drafted.take().is_some() {
-            // Undone back to what the file has: the draft would bring old work.
-            self.repository.forget_draft();
-        }
-        let is_drafted =
-            self.drafted.as_ref().unwrap_or(&self.saved).is_same_document(state.diagram());
-        if is_drafted || state.gesture().is_some() || self.is_closing {
-            return;
-        }
-        let now = ctx.input(|input| input.time);
-        let left = DRAFT_EVERY.as_secs_f64() - (now - self.drafted_at);
-        if left > 0.0 {
-            ctx.request_repaint_after(Duration::from_secs_f64(left));
-            return;
-        }
-        let draft = WorkDraft { diagram: state.diagram().clone(), path: self.path.clone() };
-        // A draft that fails is not worth a message: the work is still here.
-        let _ = self.repository.keep_draft(&draft);
-        self.drafted = Some(draft.diagram);
-        self.drafted_at = now;
     }
 }

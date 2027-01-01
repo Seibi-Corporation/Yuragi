@@ -16,7 +16,8 @@ const WINDOWS: [(Vec2, f32); 3] =
 fn languages(appearance: Appearance) -> Vec<AppLanguage> {
     use AppLanguage::{English, French, German, Spanish};
     if let Ok(code) = std::env::var("YURAGI_LANGUAGE") {
-        return AppLanguage::ALL.into_iter().filter(|one| one.code() == code).collect();
+        let is_it = |one: &AppLanguage| one.code() == code && appearance == Appearance::Light;
+        return AppLanguage::ALL.into_iter().filter(is_it).collect();
     }
     let long = if appearance == Appearance::Light { vec![French, German] } else { Vec::new() };
     [vec![Spanish, English], long].concat()

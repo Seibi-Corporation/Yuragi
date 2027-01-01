@@ -1,10 +1,10 @@
 use egui::{Context, Event, Key, Modifiers, Ui, Vec2};
 
-use super::super::super::super::data::models::Side;
+use super::super::super::super::data::models::{Diagram, Side};
 use super::super::super::super::data::services::{
-    FilmText, MotionText, PictureSource, SvgReader, TextKind,
+    Drawio, FilmText, MotionText, PictureSource, SvgReader, TextKind,
 };
-use super::super::super::state::{Camera, EditorState, Held, StudioTab};
+use super::super::super::state::{Camera, EditorState, Held, NewObject, StudioTab};
 use super::super::names::editor_names::short_name;
 use super::super::panels::editor_command::EditorCommand;
 use super::canvas::object_id;
@@ -153,12 +153,21 @@ fn clipboard(ui: &Ui, texts: &YuragiTexts, state: &mut EditorState) {
     }
 }
 
+/// What was copied in draw.io.
+fn drawio(text: &str) -> Option<Diagram> {
+    Drawio::read(text.as_bytes()).ok()
+}
+
 /// What comes can be what was copied here, code, or only words.
 fn paste(texts: &YuragiTexts, state: &mut EditorState, text: &str) {
     // Some systems change how the lines end.
     let same = |one: &str| one.lines().map(str::trim_end).collect::<Vec<_>>().join("\n");
     if text.trim().is_empty() || same(text) == same(&state.copied_text) {
         state.paste();
+        return;
+    }
+    if let Some(copied) = drawio(text) {
+        state.add_in_view(&NewObject::Pieces(copied));
         return;
     }
     if state.bring_math(text) {

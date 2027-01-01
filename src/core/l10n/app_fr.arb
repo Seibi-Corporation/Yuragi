@@ -425,7 +425,7 @@
   "editorActions": "Actions",
   "editorActionsHint": "Reliez-le avec un connecteur et le signal passe tout seul. Ajoutez une action pour tout le reste.",
   "editorWhen": "Quand",
-  "editorPressed": "on appuie dessus",
+  "editorPressed": "on le touche",
   "editorTurnedOn": "il s’allume",
   "editorTurnedOff": "il s’éteint",
   "editorChanged": "son niveau change",

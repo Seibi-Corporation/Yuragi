@@ -79,6 +79,9 @@ pub struct EditorState {
     pub(super) compiling: Option<Compiling>,
     pub(super) svg: Option<super::SvgEditing>,
     pub(super) math: Option<super::MathEditing>,
+    /// The formula that stays in the middle while it is written, and the view
+    /// where it already is there.
+    pub(super) centered: Option<(ObjectId, Option<Rect>)>,
     pub(super) copied_look: Option<super::CopiedLook>,
     pub(super) seeker: Option<super::Seeker>,
     /// The layer that takes what is new.
@@ -184,6 +187,7 @@ impl EditorState {
             self.fit_all();
             self.camera.arrive();
         }
+        self.keep_centered(view);
     }
 
     /// Lets the time go on for everything that moves.

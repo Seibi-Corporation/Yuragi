@@ -21,6 +21,7 @@ serde_json.workspace = true
 kurbo.workspace = true
 usvg.workspace = true
 lyon_tessellation.workspace = true
+miniz_oxide.workspace = true
 ratex-font.workspace = true
 ratex-katex-fonts.workspace = true
 ratex-layout.workspace = true

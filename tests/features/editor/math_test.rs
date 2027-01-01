@@ -197,3 +197,22 @@ fn every_button_writes_something_that_is_right() {
         assert!(Typesetter::set(&after).is_ok(), "{after}");
     }
 }
+
+#[test]
+fn it_stays_in_the_middle_of_what_is_seen() {
+    let mut harness = Scene { size: egui::vec2(1440.0, 900.0), ..Scene::default() }.open_editor();
+    for text in ["a", SQUARES, MATH_EXAMPLES[5]] {
+        let editor = harness.state_mut().editor_mut();
+        editor.open_math();
+        text.clone_into(&mut editor.math_mut().unwrap().text);
+        editor.math_mut().unwrap().go_on();
+        editor.use_math();
+        // The panel of what is selected opens, and takes a part of the view.
+        harness.run();
+        let editor = harness.state().editor();
+        let frame = editor.camera.rect_to_screen(editor.single_shape().unwrap().frame);
+        let view = editor.camera.view();
+        assert!(frame.center().distance(view.center()) < 1.0, "{frame} in {view}");
+        assert!(view.contains_rect(frame), "{text}");
+    }
+}

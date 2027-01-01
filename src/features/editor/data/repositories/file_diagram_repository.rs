@@ -2,8 +2,9 @@ use std::fs;
 use std::path::{Path, PathBuf};
 
 use super::super::models::{Diagram, WorkDraft};
-use super::super::services::DiagramFile;
+use super::super::services::{DiagramFile, Drawio};
 use super::DiagramRepository;
+use crate::core::constants::FileNames;
 use crate::core::errors::Failure;
 use crate::core::storage::JsonFile;
 
@@ -20,6 +21,17 @@ impl FileDiagramRepository {
         Self { draft, recents: None }
     }
 
+    /// It is a file of the app, and not the one of another tool.
+    #[must_use]
+    pub fn is_own(path: &Path) -> bool {
+        let others = &FileNames::OTHERS[1..];
+        let ending = path.extension().and_then(|ending| ending.to_str()).map(str::to_lowercase);
+        let stem = path.file_stem().and_then(|stem| Path::new(stem).extension());
+        let is_other = |one: &str| others.contains(&one);
+        !ending.as_deref().is_some_and(is_other)
+            && !stem.and_then(|stem| stem.to_str()).is_some_and(is_other)
+    }
+
     /// The file with the list of the last ones.
     #[must_use]
     pub fn with_recents(mut self, recents: Option<PathBuf>) -> Self {
@@ -30,6 +42,9 @@ impl FileDiagramRepository {
 
 impl DiagramRepository for FileDiagramRepository {
     fn open(&self, path: &Path) -> Result<Diagram, Failure> {
+        if !Self::is_own(path) {
+            return Drawio::read(&fs::read(path).map_err(|_| Failure::Storage)?);
+        }
         let file: DiagramFile = JsonFile::read(path)?.ok_or(Failure::Storage)?;
         file.into_draft().map(|draft| draft.diagram)
     }

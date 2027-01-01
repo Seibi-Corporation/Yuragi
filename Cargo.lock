@@ -5481,6 +5481,7 @@ dependencies = [
  "image",
  "kurbo",
  "lyon_tessellation",
+ "miniz_oxide 0.9.1",
  "ratex-font",
  "ratex-katex-fonts",
  "ratex-layout",

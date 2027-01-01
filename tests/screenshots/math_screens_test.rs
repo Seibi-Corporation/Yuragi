@@ -2,11 +2,11 @@
 
 use egui::vec2;
 use yuragi::core::theme::YuragiTheme;
-use yuragi::features::editor::{MathProblem, Typesetter};
+use yuragi::features::editor::{Drawio, MathProblem, Typesetter};
 
 use super::screens_test::every_scene;
 use crate::helpers::math_scenes::add_formula;
-use crate::helpers::{AppHarness, Scene};
+use crate::helpers::{AppHarness, Scene, sample_texts};
 
 const SHEET: [&str; 7] = [
     r"\int_{-\infty}^{\infty} e^{-x^2} \, dx = \sqrt{\pi}",
@@ -50,4 +50,19 @@ fn every_formula_of_the_sheet_is_right() {
     }
     assert_eq!(Typesetter::set(" "), Err(MathProblem::Empty));
     _ = YuragiTheme::Light;
+}
+
+fn open_drawio(scene: Scene) -> AppHarness {
+    let mut harness = scene.open_editor();
+    let diagram = Drawio::read(sample_texts::DRAWIO.as_bytes()).unwrap();
+    let editor = harness.state_mut().editor_mut();
+    editor.replace(diagram);
+    editor.fit_all();
+    harness.run();
+    harness
+}
+
+#[test]
+fn editor_drawio() {
+    every_scene("editor_drawio", open_drawio);
 }

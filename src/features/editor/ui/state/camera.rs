@@ -144,6 +144,12 @@ impl Camera {
         self.fit_up_to(bounds, 1.0);
     }
 
+    /// Puts `bounds` in the middle as large as they are, or smaller when they
+    /// do not fit.
+    pub fn center_on(&mut self, bounds: Rect) {
+        self.fit_up_to(bounds, self.zoom);
+    }
+
     /// The same, with the largest that it can be.
     pub fn fit_up_to(&mut self, bounds: Rect, most: f32) {
         // In a very small view the margin does not take all the room.

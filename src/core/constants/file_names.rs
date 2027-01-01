@@ -7,6 +7,8 @@ impl FileNames {
     pub const DESK: &'static str = "desk.json";
     /// The ending of a diagram, without the dot.
     pub const DIAGRAM: &'static str = "yuragi";
+    /// The ones of draw.io, which can also be opened.
+    pub const OTHERS: [&'static str; 4] = [Self::DIAGRAM, "drawio", "dio", "xml"];
     /// The one of widgets to share.
     pub const LIBRARY: &'static str = "yuragilib";
     pub const PICTURES: [&'static str; 7] = ["png", "jpg", "jpeg", "webp", "gif", "bmp", "svg"];

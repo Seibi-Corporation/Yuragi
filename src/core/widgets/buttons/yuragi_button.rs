@@ -1,5 +1,6 @@
 use std::sync::Arc;
 
+use egui::text::{LayoutJob, TextWrapping};
 use egui::{Galley, Response, Role, Sense, StrokeKind, Ui, WidgetInfo, vec2};
 
 use super::yuragi_button_look::{YuragiButtonLook, YuragiButtonVariant};
@@ -7,7 +8,7 @@ use crate::core::theme::{
     YuragiColors, YuragiIcon, YuragiRadius, YuragiSizes, YuragiSpacing, YuragiTypography,
 };
 use crate::core::widgets::brand::YuragiIconView;
-use crate::core::widgets::interaction::{YuragiFocusRing, YuragiSpot};
+use crate::core::widgets::interaction::{YuragiFocusRing, YuragiSpot, YuragiTooltip};
 
 /// A button with a word and, if it helps, an icon.
 #[must_use]
@@ -66,7 +67,13 @@ impl<'a> YuragiButton<'a> {
 
     fn lay_out(&self, ui: &Ui) -> Arc<Galley> {
         let color = YuragiColors::of(ui.ctx()).text;
-        ui.painter().layout_no_wrap(self.label.to_owned(), YuragiTypography::LABEL.font(), color)
+        let font = YuragiTypography::LABEL.font();
+        let mut words = LayoutJob::simple_singleline(self.label.to_owned(), font, color);
+        // In some languages a name is longer than its panel, and it would push
+        // everything out.
+        let room = ui.available_width() - self.icon_width() - 2.0 * self.margin;
+        words.wrap = TextWrapping::truncate_at_width(room.max(YuragiSizes::CONTROL));
+        ui.painter().layout_job(words)
     }
 
     pub fn show(self, ui: &mut Ui) -> Response {
@@ -91,9 +98,10 @@ impl<'a> YuragiButton<'a> {
             YuragiIconView::paint(ui.painter(), icon, place, look.text);
         }
         let text = start + vec2(icon_width, -galley.size().y / 2.0);
+        let is_cut = galley.elided;
         ui.painter().galley_with_override_text_color(text, galley, look.text);
         YuragiFocusRing::show(ui, &response, YuragiRadius::CONTROL);
         YuragiSpot::tell(ui, self.label, rect);
-        response
+        if is_cut { YuragiTooltip::show(response, self.label) } else { response }
     }
 }

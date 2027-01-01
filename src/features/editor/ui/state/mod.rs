@@ -12,6 +12,7 @@ mod copies;
 mod cubes;
 mod curve_editing;
 mod desk_state;
+mod document_draft;
 mod document_state;
 mod editor_state;
 mod export_desk;

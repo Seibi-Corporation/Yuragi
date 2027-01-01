@@ -9111,7 +9111,7 @@ impl YuragiTexts {
         editor_actions: "Actions",
         editor_actions_hint: "Reliez-le avec un connecteur et le signal passe tout seul. Ajoutez une action pour tout le reste.",
         editor_when: "Quand",
-        editor_pressed: "on appuie dessus",
+        editor_pressed: "on le touche",
         editor_turned_on: "il s’allume",
         editor_turned_off: "il s’éteint",
         editor_changed: "son niveau change",

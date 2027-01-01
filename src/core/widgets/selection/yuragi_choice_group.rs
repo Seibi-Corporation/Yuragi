@@ -1,3 +1,4 @@
+use egui::text::{LayoutJob, TextWrapping};
 use egui::{Response, Role, Sense, Stroke, StrokeKind, Ui, WidgetInfo, vec2};
 
 use crate::core::theme::{
@@ -59,9 +60,12 @@ fn option(ui: &mut Ui, label: &str, chosen: bool) -> Response {
     let colors = YuragiColors::of(ui.ctx());
     let text_color = if chosen { colors.primary.text } else { colors.text };
     let font = YuragiTypography::LABEL.font();
-    let galley = ui.painter().layout_no_wrap(label.to_owned(), font, text_color);
     // The room of the mark is always there, so choosing moves nothing.
     let mark = YuragiSizes::ICON + YuragiSpacing::GAP_4;
+    let mut words = LayoutJob::simple_singleline(label.to_owned(), font, text_color);
+    let room = ui.available_width() - mark - 2.0 * YuragiSpacing::GAP_12;
+    words.wrap = TextWrapping::truncate_at_width(room.max(YuragiSizes::CONTROL));
+    let galley = ui.painter().layout_job(words);
     let width = mark + galley.size().x + 2.0 * YuragiSpacing::GAP_12;
     let (rect, response) =
         ui.allocate_exact_size(vec2(width, YuragiSizes::CONTROL), Sense::click());

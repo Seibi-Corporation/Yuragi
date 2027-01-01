@@ -41,7 +41,7 @@ impl FileKind {
     #[must_use]
     pub const fn endings(self) -> &'static [&'static str] {
         match self {
-            Self::Diagram => &[FileNames::DIAGRAM],
+            Self::Diagram => &FileNames::OTHERS,
             Self::Library => &[FileNames::LIBRARY],
             Self::Picture => &FileNames::PICTURES,
             Self::Sound => &FileNames::SOUNDS,
@@ -59,6 +59,11 @@ impl FileKind {
     #[must_use]
     pub fn of(path: &Path) -> Option<Self> {
         let ending = path.extension()?.to_str()?.to_lowercase();
+        // A picture with its diagram inside, as "plan.drawio.png".
+        let inside = path.file_stem().and_then(|stem| Path::new(stem).extension());
+        if inside.is_some_and(|one| FileNames::OTHERS.iter().any(|other| one == *other)) {
+            return Some(Self::Diagram);
+        }
         let kinds = [Self::Diagram, Self::Library, Self::Picture, Self::Sound, Self::Textures];
         kinds.into_iter().find(|kind| kind.endings().contains(&ending.as_str()))
     }
@@ -129,7 +134,8 @@ impl FileChooser for NativeFileChooser {
         let ending = kind.endings().first().copied().unwrap_or_default();
         let name = with_ending(name.into(), ending).to_string_lossy().into_owned();
         self.ask(ctx, move || {
-            let chosen = kind.dialog().set_file_name(name).save_file();
+            let dialog = FileDialog::new().add_filter(YuragiBrand::NAME, &[ending]);
+            let chosen = dialog.set_file_name(name).save_file();
             chosen.map(|path| with_ending(path, ending))
         });
     }

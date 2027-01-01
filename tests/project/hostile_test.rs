@@ -3,8 +3,8 @@
 
 use serde_json::{Value, to_string, to_value};
 use yuragi::features::editor::{
-    Assembler, Compiled, Diagram, DiagramFile, EditorState, LibraryFile, MotionText, Player,
-    SoundReader, SvgReader, TruthTable, Typesetter,
+    Assembler, Compiled, Diagram, DiagramFile, Drawio, EditorState, LibraryFile, MotionText,
+    Player, SoundReader, SvgReader, TruthTable, Typesetter,
 };
 
 use crate::helpers::hostile::{Chance, spoil, spoil_bytes, spoil_values, survive, tries};
@@ -78,6 +78,15 @@ fn the_code_that_a_person_writes() {
         survive("some assembly", seed, &|| text.clone(), || _ = Assembler::read(&text));
         let text = spoil(MOTION, &mut chance);
         survive("an animation", seed, &|| text.clone(), || _ = MotionText::read(&text));
+    }
+}
+
+#[test]
+fn the_files_of_draw_io() {
+    for seed in tries(1500) {
+        let mut chance = Chance::new(seed);
+        let text = spoil(sample_texts::DRAWIO, &mut chance);
+        survive("a file of draw.io", seed, &|| text.clone(), || _ = Drawio::read(text.as_bytes()));
     }
 }
 
