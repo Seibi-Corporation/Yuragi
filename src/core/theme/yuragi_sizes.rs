@@ -226,5 +226,5 @@ impl YuragiSizes {
     /// The menu of the right button.
     pub const CONTEXT_MENU: f32 = 288.0;
     /// The words of the first screen, before what there is to open.
-    pub const HERO: f32 = 400.0;
+    pub const HERO: f32 = 372.0;
 }

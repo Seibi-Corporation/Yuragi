@@ -5,6 +5,7 @@ use std::fs;
 use std::path::PathBuf;
 
 use egui::{Pos2, pos2, vec2};
+use egui_kittest::kittest::Queryable as _;
 use image::RgbaImage;
 use yuragi::core::l10n::AppLanguage;
 use yuragi::features::settings::{Appearance, Motion};
@@ -38,13 +39,19 @@ fn the_start_screen_moves_and_stays_still_when_asked() {
 fn the_drops_never_go_under_the_words() {
     let mut harness = moving(Appearance::Light);
     let background = *picture(&mut harness).get_pixel(5, 5);
+    let title = harness.get_by_label(AppLanguage::Spanish.texts().welcome_starts);
+    let below = title.rect().top() as u32 - 8;
     // The column between the words and the drops stays clean all the time.
     for _ in 0..60 {
         harness.run_steps(10);
         let picture = picture(&mut harness);
         let column = 160 + 560 + 4;
-        for y in 0..picture.height() {
+        for y in 0..below {
             assert_eq!(*picture.get_pixel(column, y), background, "at {y}");
+        }
+        // Nor do they reach what there is to open, as far as the scroll bar.
+        for x in 0..picture.width() - 16 {
+            assert_eq!(*picture.get_pixel(x, below), background, "over the cards, at {x}");
         }
     }
 }
