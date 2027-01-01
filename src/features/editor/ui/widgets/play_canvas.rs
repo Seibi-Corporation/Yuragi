@@ -21,6 +21,7 @@ use super::moving_shape::{paint_leaving, paint_moving};
 use super::part_painter::knob_radius;
 use super::signal_painter;
 use super::story_keys;
+use super::tech_painter::TechPainter;
 use super::used::Used;
 use crate::core::l10n::YuragiTexts;
 use crate::core::theme::{YuragiCanvas, YuragiColors, YuragiRadius};
@@ -72,6 +73,7 @@ fn draw(
     pattern(ui.painter(), camera, diagram.background.pattern, colors.grid);
     let area = InView::area(camera);
     CubePainter::look(ui.ctx(), diagram);
+    TechPainter::set_alive(ui.ctx(), true);
     connectors(ui, player, diagram, camera, stage, area);
     let mut used = None;
     let mut focused = None;

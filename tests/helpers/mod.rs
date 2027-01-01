@@ -20,6 +20,7 @@ pub mod sample_lesson;
 pub mod sample_lever;
 pub mod sample_library;
 pub mod sample_logic;
+pub mod sample_logos;
 pub mod sample_picture;
 pub mod sample_sound;
 pub mod sample_texts;
@@ -27,5 +28,6 @@ pub mod sample_uml;
 pub mod sample_video;
 pub mod source_files;
 pub mod story_scenes;
+pub mod tech_scenes;
 
 pub use app_harness::{AppHarness, Scene, open_menu};

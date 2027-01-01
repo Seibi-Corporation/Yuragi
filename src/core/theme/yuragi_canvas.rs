@@ -140,6 +140,14 @@ impl YuragiCanvas {
     pub const PLACE_RINGS: u8 = 6;
     /// The side of a block with energy.
     pub const CUBE: f32 = 48.0;
+    /// Two points of a line that are seen as one, in the screen.
+    pub const SAME_PLACE: f32 = 0.05;
+    /// The card of a technology, and the part of it for its logo.
+    pub const TECH: [f32; 2] = [136.0, 136.0];
+    pub const TECH_LOGO: f32 = 0.46;
+    /// How far what goes around a logo is, in parts of it.
+    pub const TECH_ORBIT: f32 = 0.64;
+    pub const TECH_LINE: f32 = 0.04;
     /// A story of computing, and its parts: the room above for its name, the
     /// one below for what happens, and the buttons.
     pub const STORY: [f32; 2] = [400.0, 324.0];

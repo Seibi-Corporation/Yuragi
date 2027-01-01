@@ -22,6 +22,10 @@ pub enum Failure {
     VideoFailed,
     /// The file has no texture of the ones that the blocks use.
     NoTextures,
+    /// The file has no drawing that can be a logo.
+    NoLogos,
+    /// Nothing came from the internet.
+    NoInternet,
 }
 
 impl Failure {
@@ -38,6 +42,8 @@ impl Failure {
             Self::NoMicrophone => texts.error_no_microphone,
             Self::VideoFailed => texts.error_video_failed,
             Self::NoTextures => texts.cubes_no_textures,
+            Self::NoLogos => texts.techs_no_logos,
+            Self::NoInternet => texts.techs_no_internet,
         }
     }
 }

@@ -4,7 +4,9 @@ use egui::{
     vec2,
 };
 
-use super::super::super::data::models::{Chip, Cube, Shape, ShapeKind, Story, StoryKind, Widget};
+use super::super::super::data::models::{
+    Chip, Cube, Shape, ShapeKind, Story, StoryKind, Tech, Widget,
+};
 use super::super::super::data::services::STORY_SIZE;
 use super::canvas_overlay::picture;
 use super::chip_painter::ChipPainter;
@@ -12,6 +14,7 @@ use super::cube_canvas::sample;
 use super::moving_shape::paint_in;
 use super::shape_painter::ShapePainter;
 use super::story_painter::StoryPainter;
+use super::tech_painter::TechPainter;
 use crate::core::theme::{
     YuragiBorders, YuragiCanvas, YuragiColors, YuragiIcon, YuragiIcons, YuragiRadius, YuragiSizes,
     YuragiSpacing, YuragiSwatch, YuragiTheme, YuragiTypography,
@@ -110,6 +113,16 @@ impl PanelTile {
         let mut shape = Shape::sample(ShapeKind::Story, place, YuragiSwatch::Paper);
         shape.story = Some(Story::new(kind));
         StoryPainter::sample(ui.painter(), &shape, place);
+        response
+    }
+
+    /// A technology, with its logo or the sign of its kind.
+    pub fn tech(ui: &mut Ui, tech: &Tech) -> Response {
+        let (response, room) = frame(ui, &tech.name);
+        let side = room.height().min(room.width()) - 2.0 * YuragiSpacing::GAP_12;
+        let place = Rect::from_center_size(room.center(), Vec2::splat(side));
+        let colors = YuragiSwatch::Paper.colors(YuragiTheme::current(ui.ctx()));
+        TechPainter::logo(ui.painter(), tech, place, colors);
         response
     }
 

@@ -27,8 +27,8 @@
 | 13g | To learn the app: tooltips that move, lessons and videos with a voice | Done |
 | 13f | Blocks with energy: a system apart, with its own textures, or the ones of a person | Done |
 | 13c | Movements that explain computing, and examples ready to use | Done |
-| 13h | More algorithms, servers, APIs, databases and frameworks, and cards of technologies | Next |
-| 13d | A computer from scratch: many more parts, in a tree of the library | |
+| 13h | More algorithms, servers, APIs, databases and frameworks, and cards of technologies | Done |
+| 13d | A computer from scratch: many more parts, in a tree of the library | Next |
 | 14 | Pages, layers, exports and recording | |
 
 ## Works today
@@ -308,9 +308,11 @@ A system apart, in its own group of the library, in blocks and pixels.
 - Databases: looking with and without an index, joining tables, transactions,
   copies, parts in several servers.
 - Frameworks: MVC, components that are drawn again, the event loop, publishing.
-- Cards of technologies, with their name, a sign of the app and a movement. A
-  person can load their own pack of logos (`.zip` of SVG): it stays in their
-  computer, because the logos belong to their companies.
+- Cards of 149 technologies, found by their name, each one with a movement.
+- Their real logos never are in the repository, because they belong to their
+  companies. A button brings them from Simple Icons, an open library, only when it
+  is pressed. They also come from a `.zip`, or one by one from any picture, which
+  becomes an SVG by itself. All of them stay in the computer of the person.
 
 **Batch 13d, a computer from scratch**
 

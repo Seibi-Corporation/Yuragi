@@ -35,6 +35,10 @@ impl YuragiMotion {
     /// how long the softest edge of a cut is.
     pub const SOUND_PEAKS: f32 = 200.0;
     pub const SOUND_EDGE: f32 = 0.004;
+    /// How long the movement of a card of a technology takes to come back, and
+    /// how far it goes, in parts of its logo.
+    pub const TECH_TURN: f64 = 2.4;
+    pub const TECH_REACH: f32 = 0.09;
     /// The part of a step of a story that moves. The rest is to look at it.
     pub const STORY_MOVES: f32 = 0.7;
     /// The slowest and the fastest story, in steps in each second.

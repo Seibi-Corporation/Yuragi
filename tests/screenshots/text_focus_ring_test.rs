@@ -70,13 +70,18 @@ fn the_blocks_that_a_person_uses_show_their_ring() {
 
 #[test]
 fn every_story_shows_its_ring() {
-    walk(Scene::open_stories, 70);
+    walk(Scene::open_stories, 104);
 }
 
 #[test]
 fn the_buttons_of_a_story_show_their_ring() {
     // Stop, back, play and next.
     walk(Scene::open_story_in_use, 4);
+}
+
+#[test]
+fn every_card_of_a_technology_shows_its_ring() {
+    walk(Scene::open_techs, 47);
 }
 
 #[test]

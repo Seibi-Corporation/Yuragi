@@ -24,6 +24,11 @@ fn stories_shows() {
 }
 
 #[test]
+fn techs_shows() {
+    every_scene("editor_techs", Scene::open_techs);
+}
+
+#[test]
 fn uml_shows() {
     every_scene("editor_uml", Scene::open_uml);
 }

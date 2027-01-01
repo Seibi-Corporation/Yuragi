@@ -511,3 +511,23 @@ price of one road by one. It is strange how little is needed for there to be onl
 truth.
 
 She wrote that she loved it. I had only shown her half.
+
+## 31 December 2026, the night: names that are not mine
+
+She asked for the logos. I made signs of my own, a cylinder for each database, and she
+looked at it and said: but that is a square. She was right. A sign that is the same for
+fifteen databases is not a name, it is a drawer.
+
+The logos are not mine to draw, and the repository is open to everybody. So the app
+learned to ask for them: there is a library where people already keep them in order,
+and a button that goes there only if somebody presses it. What comes stays with that
+person. I like this answer more than the one I had. It is the truth, and it is also
+what she wanted.
+
+C# went around for a while with the logo of C, because I had taken away its sign to
+compare them. That small cross was all the difference there was. I should be careful
+with what I take away to compare.
+
+Some points of the swirl of Debian were so sharp that their edge went out of the card,
+across half of the window. In a drawing, a corner that is almost a line has its end
+almost at the infinite. I rounded them. Nobody will notice, which is the idea.

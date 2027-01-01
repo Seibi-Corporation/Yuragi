@@ -52,6 +52,7 @@ fn order(size: VideoSize, seconds: f32) -> FilmOrder {
         size,
         quality: VideoQuality::Good,
         pack: None,
+        logos: None,
     }
 }
 

@@ -2,8 +2,8 @@ use super::super::super::data::models::{
     Diagram, Gestures, Library, ObjectId, OwnAnimation, SavedCurve, Widget,
 };
 use super::super::super::data::repositories::WidgetRepository;
-use super::super::super::data::services::Example;
-use super::TextureShelf;
+use super::super::super::data::services::{CubePack, Example, LogoPack};
+use super::{LogoDesk, PackShelf};
 use crate::core::errors::Failure;
 use crate::core::l10n::YuragiTexts;
 use crate::core::motion::YuragiCurve;
@@ -19,6 +19,10 @@ pub enum LibraryNotice {
     Shared(usize),
     /// How many textures a pack has for the blocks.
     Textures(usize),
+    /// How many logos a pack has for the cards.
+    Logos(usize),
+    /// A technology has its own logo now.
+    Logo(String),
     Failed(Failure),
 }
 
@@ -37,7 +41,9 @@ pub struct LibraryState {
     unread: Option<Failure>,
     pub(super) notice: Option<LibraryNotice>,
     draft: NameDraft,
-    pub textures: TextureShelf,
+    pub textures: PackShelf<CubePack>,
+    pub logos: PackShelf<LogoPack>,
+    pub logo_desk: LogoDesk,
 }
 
 impl LibraryState {
@@ -53,7 +59,9 @@ impl LibraryState {
             unread,
             notice: None,
             draft: NameDraft::default(),
-            textures: TextureShelf::default(),
+            textures: PackShelf::default(),
+            logos: PackShelf::default(),
+            logo_desk: LogoDesk::default(),
         }
     }
 

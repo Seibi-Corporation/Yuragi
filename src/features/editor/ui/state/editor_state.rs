@@ -63,6 +63,8 @@ pub struct EditorState {
     /// How the parts come in, while it is chosen.
     pub parade: Parade,
     pub panel: PanelGroup,
+    /// What is looked for between the technologies.
+    pub tech_search: String,
     /// The shape that shows the dots that connect.
     pub dots: Option<ObjectId>,
 }

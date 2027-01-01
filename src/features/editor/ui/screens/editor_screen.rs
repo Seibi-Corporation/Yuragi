@@ -10,15 +10,13 @@ use super::super::state::{
 };
 use super::super::widgets::{
     CubePainter, DocumentKeys, DocumentToast, EditorToolbar, FilmCamera, FilmOrder, LessonGuide,
-    SaveQuestion, ShowCanvas, StatusBar,
+    SaveQuestion, ShowCanvas, StatusBar, TechPainter,
 };
 use super::editor_panels::{EditorPanels, Side};
 use super::library_screen::LibraryScreen;
 use super::workshop_screen::WorkshopScreen;
 use crate::core::l10n::YuragiTexts;
 use crate::core::shortcuts::{YuragiAction, YuragiKeys};
-use crate::core::theme::YuragiTheme;
-use crate::core::video::VideoSize;
 
 /// What the person asked for. The app decides where it leads.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -161,17 +159,12 @@ impl EditorScreen {
             }
             Some((Wanted::Video, path)) => {
                 let state = self.canvas();
-                let order = FilmOrder {
-                    diagram: state.diagram().clone(),
-                    theme: YuragiTheme::current(ctx),
-                    texts,
-                    size: VideoSize::FULL,
-                    quality: state.video.quality,
-                    pack: CubePainter::pack(ctx),
-                };
+                let order = FilmOrder::of(ctx, state, texts);
                 state.video.start(FilmCamera::start(ctx, order, path));
             }
             Some((Wanted::BringWidgets, path)) => self.library.bring(&path),
+            Some((Wanted::Logos, path)) => self.library.bring_logos(&path),
+            Some((Wanted::Logo, path)) => self.library.bring_logo(&path),
             Some((Wanted::Textures, path)) => self.library.bring_textures(&path),
             Some((Wanted::ShareWidgets, path)) => {
                 let shown = self.library.found(&self.page.search, self.page.group.as_deref());
@@ -193,9 +186,10 @@ impl EditorScreen {
             let name = name.as_deref().unwrap_or(texts.video_save_name);
             self.document.ask(ctx, Wanted::Video, name);
         }
-        if self.library.textures.take_wish() {
-            self.document.ask(ctx, Wanted::Textures, "");
+        if let Some(wanted) = self.library.go_on() {
+            self.document.ask(ctx, wanted, "");
         }
+        TechPainter::use_pack(ctx, self.library.logos.pack());
         CubePainter::use_pack(ctx, self.library.textures.pack());
         if self.canvas().arrivals.take_wish() {
             self.document.ask(ctx, Wanted::Picture, "");

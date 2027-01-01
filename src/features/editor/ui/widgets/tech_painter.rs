@@ -1,0 +1,137 @@
+use std::f32::consts::TAU;
+use std::sync::Arc;
+
+use egui::{Context, FontId, Id, Painter, Rect, Stroke, Vec2, pos2};
+
+use super::super::super::data::models::{Diagram, Shape, Tech, TechMove};
+use super::super::super::data::services::LogoPack;
+use super::canvas_overlay::picture;
+use super::tech_names::tech_sign;
+use crate::core::theme::{
+    YuragiCanvas, YuragiMotion, YuragiSpacing, YuragiSwatchColors, YuragiTheme, YuragiTypography,
+};
+use crate::core::widgets::YuragiIconView;
+
+/// The logos of the person.
+#[derive(Clone, Default)]
+struct Pack(Option<Arc<LogoPack>>);
+
+/// A logo that was drawn already, or that the pack does not have.
+type Kept = Option<Arc<Diagram>>;
+
+/// Paints the card of a technology: its logo, or the sign of its kind.
+pub struct TechPainter;
+
+impl TechPainter {
+    pub fn use_pack(ctx: &Context, pack: Option<Arc<LogoPack>>) {
+        ctx.data_mut(|data| data.insert_temp(Id::unique("yuragi_logo_pack"), Pack(pack)));
+    }
+
+    pub fn pack(ctx: &Context) -> Option<Arc<LogoPack>> {
+        ctx.data(|data| data.get_temp::<Pack>(Id::unique("yuragi_logo_pack")))?.0
+    }
+
+    /// From now on the cards move, or rest.
+    pub fn set_alive(ctx: &Context, is_alive: bool) {
+        ctx.data_mut(|data| data.insert_temp(Id::unique("yuragi_tech_alive"), is_alive));
+    }
+
+    pub fn paint(painter: &Painter, shape: &Shape, frame: Rect) {
+        let Some(tech) = &shape.tech else { return };
+        let colors = shape.swatch.colors(YuragiTheme::current(painter.ctx()));
+        let size = YuragiCanvas::TECH[0];
+        let zoom = frame.size().min_elem() / size;
+        let side = frame.size().min_elem() * YuragiCanvas::TECH_LOGO;
+        let gap = YuragiSpacing::GAP_16 * zoom;
+        let font = YuragiTypography::LABEL.font();
+        let font = FontId { size: font.size * zoom, ..font };
+        let words = painter.layout(tech.name.clone(), font, colors.text, frame.width() - 2.0 * gap);
+        let tall = side + gap + words.size().y;
+        let top = frame.center().y - tall / 2.0;
+        let middle = pos2(frame.center().x, top + side / 2.0);
+        let place = Rect::from_center_size(middle, Vec2::splat(side));
+        Self::logo(painter, tech, place, colors);
+        if words.size().y > 0.0
+            && YuragiTypography::LABEL.font().size * zoom >= YuragiCanvas::TEXT_VISIBLE
+        {
+            let corner = pos2(frame.center().x - words.size().x / 2.0, top + side + gap);
+            painter.galley(corner, words, colors.text);
+        }
+    }
+
+    /// Only its logo, as it is now.
+    pub fn logo(painter: &Painter, tech: &Tech, place: Rect, colors: YuragiSwatchColors) {
+        let ctx = painter.ctx();
+        let theme = YuragiTheme::current(ctx);
+        let (sign, swatch) = tech_sign(tech.kind);
+        let ink = swatch.colors(theme).outline;
+        let is_alive = ctx.data(|data| {
+            data.get_temp::<bool>(Id::unique("yuragi_tech_alive")).unwrap_or_default()
+        });
+        let mut now = place;
+        if is_alive && tech.movement != TechMove::Still && !YuragiMotion::is_reduced(ctx) {
+            let time = ctx.input(|input| input.time) / YuragiMotion::TECH_TURN;
+            // Each one in its own moment, as leaves.
+            let apart =
+                f64::from(place.center().x + place.center().y) / f64::from(place.width() * 8.0);
+            let part = (time + apart).rem_euclid(1.0) as f32;
+            now = moved(
+                painter,
+                tech.movement,
+                place,
+                part,
+                Stroke::new(place.width() * YuragiCanvas::TECH_LINE, ink),
+            );
+            ctx.request_repaint();
+        }
+        match Self::drawn(ctx, tech, colors) {
+            Some(logo) => picture(painter, &logo, now, theme),
+            None => YuragiIconView::paint(painter, sign, now, ink),
+        }
+    }
+
+    fn drawn(ctx: &Context, tech: &Tech, colors: YuragiSwatchColors) -> Kept {
+        let pack = Self::pack(ctx)?;
+        let ink = colors.text.to_array();
+        let id = Id::unique(("yuragi_logo", &tech.name, ink, Arc::as_ptr(&pack) as usize));
+        if let Some(kept) = ctx.data(|data| data.get_temp::<Kept>(id)) {
+            return kept;
+        }
+        let logo = pack.find(&tech.name).and_then(|logo| logo.draw(colors.text, colors.fill));
+        let logo = logo.map(Arc::new);
+        ctx.data_mut(|data| data.insert_temp(id, logo.clone()));
+        logo
+    }
+}
+
+/// Where the logo is at a part of its turn, with what goes around it.
+fn moved(painter: &Painter, movement: TechMove, place: Rect, part: f32, line: Stroke) -> Rect {
+    let reach = YuragiMotion::TECH_REACH;
+    let wave = (part * TAU).sin();
+    let up = |by: f32| place.translate(Vec2::new(0.0, -by * place.height()));
+    match movement {
+        TechMove::Float => up(wave * reach),
+        TechMove::Bounce => up(wave.abs() * 2.0 * reach),
+        TechMove::Beat => place.scale_from_center(1.0 + wave.max(0.0).powi(2) * 2.0 * reach),
+        TechMove::Orbit => {
+            const DOTS: [f32; 3] = [0.0, 1.0, 2.0];
+            for dot in DOTS {
+                let angle = (part + dot / DOTS.len() as f32) * TAU;
+                let center =
+                    place.center() + Vec2::angled(angle) * place.width() * YuragiCanvas::TECH_ORBIT;
+                painter.circle_filled(center, line.width * 2.0, line.color);
+            }
+            place
+        }
+        TechMove::Waves => {
+            for late in [0.0, 0.5] {
+                let part = (part + late).rem_euclid(1.0);
+                let radius = place.width() * egui::lerp(0.5..=YuragiCanvas::TECH_ORBIT, part);
+                let color = line.color.gamma_multiply(1.0 - part);
+                painter.circle_stroke(place.center(), radius, Stroke::new(line.width, color));
+            }
+            place
+        }
+        TechMove::Still => place,
+    }
+}

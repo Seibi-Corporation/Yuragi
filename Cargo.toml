@@ -48,6 +48,8 @@ openh264 = "0.9.11"
 rusty_aac = { version = "2.3.1", default-features = false }
 symphonia = { version = "0.6", default-features = false, features = ["aac", "adpcm", "flac", "isomp4", "mp3", "ogg", "pcm", "vorbis", "wav"] }
 zip = { version = "9.10.1", default-features = false, features = ["deflate"] }
+vtracer = "1.1.0"
+ureq = { version = "3.6.1", features = ["platform-verifier"] }
 
 [dev-dependencies]
 egui_kittest = { version = "0.38", features = ["eframe", "wgpu"] }

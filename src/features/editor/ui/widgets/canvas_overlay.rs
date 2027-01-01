@@ -16,6 +16,7 @@ use super::photo_painter::PhotoPainter;
 use super::pin_painter::PinPainter;
 use super::shape_painter::ShapePainter;
 use super::story_painter::StoryPainter;
+use super::tech_painter::TechPainter;
 use super::texture_painter::TexturePainter;
 use crate::core::theme::{
     YuragiBorders, YuragiCanvas, YuragiColors, YuragiRadius, YuragiSwatch, YuragiTheme,
@@ -165,6 +166,15 @@ pub fn new_object(ctx: &Context, state: &EditorState) {
             }
             content
         }
+        NewObject::Tech(tech) => {
+            let mut content = Diagram::default();
+            let frame = Rect::from_min_size(egui::Pos2::ZERO, ShapeKind::Tech.size());
+            let id = content.add(ShapeKind::Tech, frame, YuragiSwatch::default());
+            if let Some(shape) = content.shape_mut(id) {
+                shape.tech = Some(tech.clone());
+            }
+            content
+        }
         NewObject::Shape(kind) | NewObject::Filled(kind, _) => {
             let mut content = Diagram::default();
             let frame = Rect::from_min_size(egui::Pos2::ZERO, kind.size());
@@ -216,5 +226,6 @@ pub fn picture(painter: &Painter, content: &Diagram, place: Rect, theme: YuragiT
         ChipPainter::paint(painter, shape, frame, zoom);
         PinPainter::paint(painter, shape, frame, zoom);
         StoryPainter::paint(painter, shape, frame);
+        TechPainter::paint(painter, shape, frame);
     }
 }

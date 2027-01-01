@@ -12,6 +12,7 @@ use super::figure_fields::FigureFields;
 use super::film_fields::FilmFields;
 use super::pin_fields::PinFields;
 use super::story_fields::StoryFields;
+use super::tech_fields::TechFields;
 use super::texture_fields::TextureFields;
 use super::widget_fields::WidgetFields;
 use crate::core::l10n::YuragiTexts;
@@ -60,6 +61,7 @@ impl Inspector {
                 ChipFields::show(ui, texts, state, shape);
                 CubeFields::show(ui, texts, state, shape);
                 StoryFields::show(ui, texts, state, shape);
+                TechFields::show(ui, texts, state, library, shape);
                 ui.add_space(YuragiSpacing::GAP_12);
             }
             if state.selected_shapes().next().is_some() {

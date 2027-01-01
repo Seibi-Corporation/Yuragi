@@ -2589,6 +2589,72 @@ pub struct YuragiTexts {
     pub tales_group_data: &'static str,
     /// A group of animations
     pub tales_group_frameworks: &'static str,
+    /// A group of the panel
+    pub techs_panel: &'static str,
+    /// What the card is
+    pub techs_one: &'static str,
+    /// A field that finds technologies
+    pub techs_search: &'static str,
+    /// A button that chooses a pack of logos
+    pub techs_logos: &'static str,
+    /// Where the logos come from
+    pub techs_logos_hint: &'static str,
+    /// After a pack of logos was read
+    techs_logos_ready_template: &'static str,
+    /// The file that was chosen has no logos
+    pub techs_no_logos: &'static str,
+    /// A field of a card
+    pub techs_name: &'static str,
+    /// A field of a card
+    pub techs_kind: &'static str,
+    /// A field of a card: how it moves
+    pub techs_move: &'static str,
+    /// A kind of technology
+    pub techs_kind_language: &'static str,
+    /// A kind of technology
+    pub techs_kind_framework: &'static str,
+    /// A kind of technology
+    pub techs_kind_database: &'static str,
+    /// A kind of technology
+    pub techs_kind_server: &'static str,
+    /// A kind of technology
+    pub techs_kind_cloud: &'static str,
+    /// A kind of technology
+    pub techs_kind_container: &'static str,
+    /// A kind of technology
+    pub techs_kind_message: &'static str,
+    /// A kind of technology
+    pub techs_kind_mobile: &'static str,
+    /// A kind of technology
+    pub techs_kind_ai: &'static str,
+    /// A kind of technology
+    pub techs_kind_tool: &'static str,
+    /// A kind of technology
+    pub techs_kind_system: &'static str,
+    /// How a card moves
+    pub techs_move_float: &'static str,
+    /// How a card moves
+    pub techs_move_beat: &'static str,
+    /// How a card moves
+    pub techs_move_orbit: &'static str,
+    /// How a card moves
+    pub techs_move_waves: &'static str,
+    /// How a card moves
+    pub techs_move_bounce: &'static str,
+    /// How a card moves
+    pub techs_move_still: &'static str,
+    /// A button that brings an open library of logos from the internet
+    pub techs_bring: &'static str,
+    /// While the logos come
+    pub techs_bringing: &'static str,
+    /// The logos could not be brought
+    pub techs_no_internet: &'static str,
+    /// A button of a card
+    pub techs_logo: &'static str,
+    /// What the button of the logo accepts
+    pub techs_logo_hint: &'static str,
+    /// After a logo was chosen
+    techs_logo_ready_template: &'static str,
     /// The group of figures of UML
     pub uml_panel: &'static str,
     /// A figure of UML
@@ -4024,6 +4090,39 @@ impl YuragiTexts {
         tales_group_servers: "Servers",
         tales_group_data: "Databases",
         tales_group_frameworks: "Frameworks",
+        techs_panel: "Technologies",
+        techs_one: "Technology",
+        techs_search: "Search",
+        techs_logos: "Use my logos",
+        techs_logos_hint: "From Simple Icons, an open library, or a .zip of yours. They stay on your computer.",
+        techs_logos_ready_template: "{count} logos ready for the cards.",
+        techs_no_logos: "That file has no SVG logos.",
+        techs_name: "Name",
+        techs_kind: "Kind",
+        techs_move: "Movement",
+        techs_kind_language: "Languages",
+        techs_kind_framework: "Frameworks",
+        techs_kind_database: "Databases",
+        techs_kind_server: "Servers",
+        techs_kind_cloud: "Cloud",
+        techs_kind_container: "Containers and releases",
+        techs_kind_message: "APIs and messages",
+        techs_kind_mobile: "Apps and games",
+        techs_kind_ai: "Data and AI",
+        techs_kind_tool: "Tools",
+        techs_kind_system: "Systems",
+        techs_move_float: "Float",
+        techs_move_beat: "Beat",
+        techs_move_orbit: "Dots around",
+        techs_move_waves: "Waves",
+        techs_move_bounce: "Bounce",
+        techs_move_still: "Still",
+        techs_bring: "Get real logos",
+        techs_bringing: "Coming...",
+        techs_no_internet: "Nothing came from the internet. Check your connection and try again.",
+        techs_logo: "Choose its logo",
+        techs_logo_hint: "A picture or an SVG. A picture becomes an SVG by itself.",
+        techs_logo_ready_template: "{name} has its logo.",
         uml_panel: "UML and data",
         uml_class: "Class",
         uml_interface: "Interface",
@@ -5389,6 +5488,39 @@ impl YuragiTexts {
         tales_group_servers: "Servidores",
         tales_group_data: "Bases de datos",
         tales_group_frameworks: "Frameworks",
+        techs_panel: "Tecnologías",
+        techs_one: "Tecnología",
+        techs_search: "Buscar",
+        techs_logos: "Usar mis logos",
+        techs_logos_hint: "De Simple Icons, una biblioteca abierta, o un .zip tuyo. Se quedan en tu computadora.",
+        techs_logos_ready_template: "{count} logos listos para las tarjetas.",
+        techs_no_logos: "Ese archivo no tiene logos en SVG.",
+        techs_name: "Nombre",
+        techs_kind: "Tipo",
+        techs_move: "Movimiento",
+        techs_kind_language: "Lenguajes",
+        techs_kind_framework: "Frameworks",
+        techs_kind_database: "Bases de datos",
+        techs_kind_server: "Servidores",
+        techs_kind_cloud: "Nube",
+        techs_kind_container: "Contenedores y versiones",
+        techs_kind_message: "APIs y mensajes",
+        techs_kind_mobile: "Apps y juegos",
+        techs_kind_ai: "Datos e IA",
+        techs_kind_tool: "Herramientas",
+        techs_kind_system: "Sistemas",
+        techs_move_float: "Flotar",
+        techs_move_beat: "Latir",
+        techs_move_orbit: "Puntos alrededor",
+        techs_move_waves: "Ondas",
+        techs_move_bounce: "Rebotar",
+        techs_move_still: "Quieto",
+        techs_bring: "Bajar logos reales",
+        techs_bringing: "Bajando...",
+        techs_no_internet: "No llegó nada de internet. Revisa tu conexión e inténtalo de nuevo.",
+        techs_logo: "Elegir su logo",
+        techs_logo_hint: "Una imagen o un SVG. La imagen se vuelve SVG sola.",
+        techs_logo_ready_template: "{name} ya tiene su logo.",
         uml_panel: "UML y datos",
         uml_class: "Clase",
         uml_interface: "Interfaz",
@@ -6352,6 +6484,18 @@ impl YuragiTexts {
     #[must_use]
     pub fn stories_line_no_pair(&self, a: &str) -> String {
         self.stories_line_no_pair_template.replace("{a}", a)
+    }
+
+    /// After a pack of logos was read
+    #[must_use]
+    pub fn techs_logos_ready(&self, count: &str) -> String {
+        self.techs_logos_ready_template.replace("{count}", count)
+    }
+
+    /// After a logo was chosen
+    #[must_use]
+    pub fn techs_logo_ready(&self, name: &str) -> String {
+        self.techs_logo_ready_template.replace("{name}", name)
     }
 
     /// How long the video is

@@ -4,7 +4,7 @@
 use egui::{Pos2, Rect, Vec2, vec2};
 
 use super::super::super::data::models::{
-    Chip, Contour, Cube, Diagram, End, ObjectId, ShapeKind, StoryKind,
+    Chip, Contour, Cube, Diagram, End, ObjectId, ShapeKind, StoryKind, Tech,
 };
 use super::super::super::data::services::{Snapping, to_cells};
 use super::{EditorState, KnotId, KnotPart};
@@ -40,6 +40,7 @@ pub enum NewObject {
     Chip(Chip),
     Cube(Cube),
     Story(StoryKind),
+    Tech(Tech),
 }
 
 /// A drag that has not ended.
@@ -230,6 +231,9 @@ impl EditorState {
             }
             NewObject::Cube(cube) => {
                 self.add_cube(*cube, center);
+            }
+            NewObject::Tech(tech) => {
+                self.add_tech(tech.clone(), center);
             }
             NewObject::Story(kind) => {
                 self.add_story(*kind, center);

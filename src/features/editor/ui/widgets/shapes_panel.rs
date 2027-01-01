@@ -9,6 +9,7 @@ use super::cube_names::cube_name;
 use super::editor_names::kind_name;
 use super::panel_tile::PanelTile;
 use super::story_names::story_name;
+use super::techs_panel;
 use crate::core::l10n::YuragiTexts;
 use crate::core::theme::{YuragiColors, YuragiIcons, YuragiSpacing, YuragiTypography};
 use crate::core::widgets::{YuragiChoice, YuragiSelect, YuragiText};
@@ -45,6 +46,7 @@ impl ShapesPanel {
                 YuragiChoice { value: PanelGroup::Memory, label: texts.chips_panel_memory },
                 YuragiChoice { value: PanelGroup::Devices, label: texts.chips_panel_devices },
                 YuragiChoice { value: PanelGroup::Stories, label: texts.stories_panel },
+                YuragiChoice { value: PanelGroup::Techs, label: texts.techs_panel },
                 YuragiChoice { value: PanelGroup::Cubes, label: texts.cubes_panel },
             ];
             let select = YuragiSelect::new(texts.chips_panel, &groups);
@@ -58,6 +60,10 @@ impl ShapesPanel {
             }
             if state.panel == PanelGroup::Cubes {
                 cubes(ui, texts, state, library);
+                return opens;
+            }
+            if state.panel == PanelGroup::Techs {
+                techs_panel::show(ui, texts, state, library);
                 return opens;
             }
             if state.panel == PanelGroup::Stories {
@@ -195,7 +201,11 @@ fn stories(ui: &mut Ui, texts: &YuragiTexts, state: &mut EditorState) {
 
 fn chips(ui: &mut Ui, texts: &YuragiTexts, state: &mut EditorState) {
     let groups: &[(&str, &[ChipKind])] = match state.panel {
-        PanelGroup::Shapes | PanelGroup::Uml | PanelGroup::Cubes | PanelGroup::Stories => &[],
+        PanelGroup::Shapes
+        | PanelGroup::Uml
+        | PanelGroup::Cubes
+        | PanelGroup::Stories
+        | PanelGroup::Techs => &[],
         PanelGroup::Logic => &[
             (texts.chips_gates, &ChipKind::GATES),
             (texts.chips_sources, &ChipKind::SOURCES),
@@ -244,7 +254,12 @@ fn widgets(ui: &mut Ui, texts: &YuragiTexts, state: &mut EditorState, library: &
 }
 
 /// A click adds it in the middle of the view, and a drag where it falls.
-fn answer(ui: &Ui, response: &Response, state: &mut EditorState, object: impl Fn() -> NewObject) {
+pub fn answer(
+    ui: &Ui,
+    response: &Response,
+    state: &mut EditorState,
+    object: impl Fn() -> NewObject,
+) {
     if response.clicked() {
         state.add_in_view(&object());
     }

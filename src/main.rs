@@ -5,10 +5,12 @@ use std::path::PathBuf;
 
 use yuragi::app::{self, YuragiApp};
 use yuragi::core::config::AppEnvironment;
-use yuragi::core::platform::{AppPaths, NativeFileChooser, NativeMicrophone, NativeSpeaker};
+use yuragi::core::platform::{
+    AppPaths, NativeFileChooser, NativeMicrophone, NativeSpeaker, NetDownloader,
+};
 use yuragi::features::editor::{
-    DocumentState, FileDiagramRepository, FileTextureRepository, FileWidgetRepository,
-    LibraryState, SoundRoom, TextureShelf,
+    DocumentState, FileDiagramRepository, FileLogoRepository, FileTextureRepository,
+    FileWidgetRepository, LibraryState, LogoDesk, PackShelf, SoundRoom,
 };
 use yuragi::features::settings::{FileSettingsRepository, SettingsState};
 
@@ -20,7 +22,10 @@ fn main() -> eframe::Result {
     let widgets = FileWidgetRepository::new(AppPaths::widgets_file());
     let mut library = LibraryState::load(Box::new(widgets));
     let textures = FileTextureRepository::new(AppPaths::textures_folder());
-    library.textures = TextureShelf::load(Box::new(textures));
+    library.textures = PackShelf::load(Box::new(textures));
+    let logos = FileLogoRepository::new(AppPaths::logos_file());
+    library.logos = PackShelf::load(Box::new(logos));
+    library.logo_desk = LogoDesk::new(Box::new(NetDownloader::default()));
     // The file that was double-clicked in a folder.
     let file = std::env::args_os().nth(1).map(PathBuf::from);
     app::run(|ctx| {

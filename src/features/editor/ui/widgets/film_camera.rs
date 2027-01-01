@@ -6,11 +6,12 @@ use std::time::Duration;
 use egui::{Color32, Context, Pos2, RawInput, Rect, Vec2, ViewportId};
 
 use super::super::super::data::models::{Diagram, Picture, Skin};
-use super::super::super::data::services::CubePack;
+use super::super::super::data::services::{CubePack, LogoPack};
 use super::super::state::{EditorState, SoundRoom, VideoProgress, VideoWork};
 use super::cube_painter::CubePainter;
 use super::photo_cache::PhotoCache;
 use super::play_canvas::PlayCanvas;
+use super::tech_painter::TechPainter;
 use crate::core::constants::FileNames;
 use crate::core::errors::Failure;
 use crate::core::l10n::YuragiTexts;
@@ -28,6 +29,24 @@ pub struct FilmOrder {
     pub quality: VideoQuality,
     /// The textures of the blocks, when they are not the ones of the app.
     pub pack: Option<Arc<CubePack>>,
+    /// The logos of the cards, of who makes the video.
+    pub logos: Option<Arc<LogoPack>>,
+}
+
+impl FilmOrder {
+    /// What is open now, as it is seen in the window.
+    #[must_use]
+    pub fn of(ctx: &Context, state: &EditorState, texts: &'static YuragiTexts) -> Self {
+        Self {
+            diagram: state.diagram().clone(),
+            theme: YuragiTheme::current(ctx),
+            texts,
+            size: VideoSize::FULL,
+            quality: state.video.quality,
+            pack: CubePainter::pack(ctx),
+            logos: TechPainter::pack(ctx),
+        }
+    }
 }
 
 /// Plays the timeline apart, as when it is presented, and looks at it picture
@@ -68,6 +87,7 @@ impl FilmCamera {
         order.theme.apply(&ctx);
         order.texts.use_in(&ctx);
         CubePainter::use_pack(&ctx, order.pack.clone());
+        TechPainter::use_pack(&ctx, order.logos.clone());
         let photos = order.diagram.shapes().iter().filter_map(|shape| {
             let repeats = shape.texture.is_some_and(|texture| texture.skin == Skin::Photo);
             Some((shape.picture.clone()?, repeats))

@@ -26,6 +26,7 @@ impl NewObject {
             Self::Chip(chip) => chip.size(),
             Self::Cube(_) => Cube::size(),
             Self::Story(_) => ShapeKind::Story.size(),
+            Self::Tech(_) => ShapeKind::Tech.size(),
         }
     }
 }

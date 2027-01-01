@@ -61,6 +61,7 @@ mod sound_reader;
 mod stories;
 mod svg_reader;
 mod tales;
+mod techs;
 mod tone_mixer;
 mod traces;
 mod tricks;
@@ -109,6 +110,7 @@ pub use stories::{
 };
 pub use svg_reader::SvgReader;
 pub use tales::Label;
+pub use techs::{ImageTracer, Logo, LogoPack, TECHS, techs};
 pub use tone_mixer::{Tone, ToneMixer};
 pub use traces::{Trace, Traces};
 pub use tricks::{Cells, Particle, ParticleShape, cut, particles, piece};

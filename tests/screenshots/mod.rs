@@ -14,6 +14,7 @@ mod song_film_test;
 mod stories_film_test;
 mod studio_film_test;
 mod studio_screens_test;
+mod techs_film_test;
 mod text_film_test;
 mod text_focus_ring_test;
 mod tricks_film_test;

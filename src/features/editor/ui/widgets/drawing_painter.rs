@@ -92,7 +92,7 @@ impl DrawingPainter {
                 paint_line(painter, &points, *is_closed, look.line);
             } else if *is_closed && look.fill != Color32::TRANSPARENT {
                 // Triangles have hard edges: a thin line makes them soft.
-                painter.add(Drawn::closed_line(points, Stroke::new(1.0, look.fill)));
+                paint_line(painter, &points, true, Stroke::new(1.0, look.fill));
             }
         }
     }
@@ -101,6 +101,13 @@ impl DrawingPainter {
 /// A line whose sharp corners are round. Joined as the others, their points
 /// would go far out.
 fn paint_line(painter: &Painter, points: &[Pos2], is_closed: bool, stroke: Stroke) {
+    // Two points on the same place say nothing of where the line goes.
+    let mut points = points.to_vec();
+    points.dedup_by(|one, before| one.distance(*before) < YuragiCanvas::SAME_PLACE);
+    if points.len() < 2 {
+        return;
+    }
+    let points = points.as_slice();
     let count = points.len();
     let is_sharp = |index: usize| {
         let (before, here) = (points[(index + count - 1) % count], points[index]);

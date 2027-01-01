@@ -20,6 +20,7 @@ pub enum PanelGroup {
     Devices,
     Cubes,
     Stories,
+    Techs,
 }
 
 /// It counts, so something is seen from the start.

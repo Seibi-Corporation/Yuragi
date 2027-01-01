@@ -27,6 +27,8 @@ pub enum FileKind {
     Video,
     /// A pack of textures for the blocks.
     Textures,
+    /// A pack of logos, in SVG.
+    Logos,
 }
 
 impl FileKind {
@@ -40,6 +42,7 @@ impl FileKind {
             Self::Sound => &FileNames::SOUNDS,
             Self::Video => &[FileNames::VIDEO],
             Self::Textures => &FileNames::TEXTURES,
+            Self::Logos => &[FileNames::LOGOS],
         }
     }
 

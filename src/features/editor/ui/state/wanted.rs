@@ -12,15 +12,20 @@ pub enum Wanted {
     Video,
     /// For the blocks.
     Textures,
+    /// For the cards of technologies.
+    Logos,
+    /// Only one, from any picture.
+    Logo,
 }
 
 impl Wanted {
     /// What the window of files shows, and if it is to write a new one.
     pub(super) const fn kind(self) -> (FileKind, bool) {
         match self {
-            Self::Picture => (FileKind::Picture, false),
+            Self::Picture | Self::Logo => (FileKind::Picture, false),
             Self::Sound => (FileKind::Sound, false),
             Self::Textures => (FileKind::Textures, false),
+            Self::Logos => (FileKind::Logos, false),
             Self::BringWidgets => (FileKind::Library, false),
             Self::ShareWidgets => (FileKind::Library, true),
             Self::Video => (FileKind::Video, true),

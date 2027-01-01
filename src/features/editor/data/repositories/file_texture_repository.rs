@@ -2,7 +2,7 @@ use std::fs;
 use std::path::{Path, PathBuf};
 
 use super::super::services::{CubePack, PackFile, PackReader};
-use super::TextureRepository;
+use super::PackRepository;
 use crate::core::errors::Failure;
 
 /// Textures in a folder of the computer, that is only for them.
@@ -24,7 +24,7 @@ impl FileTextureRepository {
     }
 }
 
-impl TextureRepository for FileTextureRepository {
+impl PackRepository<CubePack> for FileTextureRepository {
     fn load(&self) -> Option<CubePack> {
         let entries = fs::read_dir(self.folder.as_deref()?).ok()?;
         let files = entries.flatten().filter_map(|entry| {

@@ -10,8 +10,8 @@ use image::{ImageFormat, Rgba, RgbaImage};
 use yuragi::core::errors::Failure;
 use yuragi::core::platform::{Chosen, FileKind};
 use yuragi::features::editor::{
-    Cube, CubeKind, CubeLook, FileTextureRepository, LibraryNotice, PanelGroup, TextureRepository,
-    TextureShelf, Way,
+    Cube, CubeKind, CubeLook, FileTextureRepository, LibraryNotice, PackRepository, PackShelf,
+    PanelGroup, Way,
 };
 use zip::ZipWriter;
 use zip::write::SimpleFileOptions;
@@ -112,7 +112,7 @@ fn the_person_chooses_a_pack_and_goes_back() {
     harness.run();
     harness.state_mut().editor_mut().panel = PanelGroup::Cubes;
     let repository = FileTextureRepository::new(None);
-    harness.state_mut().library_mut().textures = TextureShelf::load(Box::new(repository));
+    harness.state_mut().library_mut().textures = PackShelf::load(Box::new(repository));
     harness.run();
     assert!(harness.query_by_label("Back to Yuragi").is_none());
     harness.get_by_label("Use a pack").click();

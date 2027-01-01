@@ -28,6 +28,12 @@ impl AppPaths {
 
     /// `None` when the computer gives no folder for data.
     #[must_use]
+    pub fn logos_file() -> Option<PathBuf> {
+        folders().map(|folders| folders.data_local_dir().join(FileNames::LOGOS_KEPT))
+    }
+
+    /// `None` when the computer gives no folder for data.
+    #[must_use]
     pub fn draft_file() -> Option<PathBuf> {
         folders().map(|folders| folders.data_local_dir().join(FileNames::DRAFT))
     }

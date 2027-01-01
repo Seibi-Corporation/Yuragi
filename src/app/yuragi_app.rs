@@ -120,7 +120,7 @@ impl YuragiApp {
                 return;
             }
             Some(FileKind::Textures) => {
-                self.editor.library_mut().bring_textures(&path);
+                self.editor.library_mut().bring_pack(&path);
                 return;
             }
             Some(FileKind::Picture) => {

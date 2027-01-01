@@ -11,30 +11,30 @@ pub use data::models::{
     LineStyle, LineWay, Looks, Noise, NoiseId, ObjectId, OwnAnimation, OwnId, Paint, Pattern,
     Picture, Pin, PinId, Pose, Reading, ReadyNoise, Recipe, Rule, SavedCurve, Script, Shape,
     ShapeKind, ShiftWay, Side, Signal, Skin, Slot, Sound, SoundClip, StateTag, Step, Story,
-    StoryKind, TaleKind, Texture, Tip, Track, Trick, TrickKind, TrickWay, Wave, WaveForm, Way,
-    Widget, WorkDraft,
+    StoryKind, TaleKind, Tech, TechKind, TechMove, Texture, Tip, Track, Trick, TrickKind, TrickWay,
+    Wave, WaveForm, Way, Widget, WorkDraft,
 };
 pub use data::repositories::{
-    DiagramRepository, FileDiagramRepository, FileTextureRepository, FileWidgetRepository,
-    TextureRepository, WidgetRepository,
+    DiagramRepository, FileDiagramRepository, FileLogoRepository, FileTextureRepository,
+    FileWidgetRepository, PackRepository, WidgetRepository,
 };
 pub use data::services::{
     Arrange, Assembler, Brought, Cells, CellsText, ChipSymbol, Circuit, CodeProblem,
     CodeProblemKind, Combining, ConnectorRoute, CubeLook, CubeNews, CubePack, Cue, DEMO_SIZE,
     Devices, DiagramFile, DigitShape, DrawingMaker, DrawingMesh, Example, Figure, FilmText, Fork,
-    Graph, Guide, Lanes, Line, LinePath, Logic, Mood, MotionProblem, MotionProblemKind, MotionText,
-    NoiseMaker, Outline, PackFile, PackReader, PictureReader, PictureSource, Player, Prop,
-    PropKind, STORY_SIZE, Scene, Sections, Shot, SkinMaker, Snapping, SoundMixer, SoundReader,
-    SvgReader, Telling, TextKind, TextProblem, TextProblemKind, Token, Tone, ToneMixer, Toward,
-    Trace, Traces, TruthTable, World, cell_at, copy_of, corner_of, cut, demo, particles, piece,
-    scenes, story_place, story_steps,
+    Graph, Guide, ImageTracer, Lanes, Line, LinePath, Logic, Logo, LogoPack, Mood, MotionProblem,
+    MotionProblemKind, MotionText, NoiseMaker, Outline, PackFile, PackReader, PictureReader,
+    PictureSource, Player, Prop, PropKind, STORY_SIZE, Scene, Sections, Shot, SkinMaker, Snapping,
+    SoundMixer, SoundReader, SvgReader, TECHS, Telling, TextKind, TextProblem, TextProblemKind,
+    Token, Tone, ToneMixer, Toward, Trace, Traces, TruthTable, World, cell_at, copy_of, corner_of,
+    cut, demo, particles, piece, scenes, story_place, story_steps, techs,
 };
 pub use ui::screens::{EditorAction, EditorScreen, LearnAction, LearnScreen};
 pub use ui::state::{
     AnimationEditing, BlocksTable, Camera, CubeBrush, CurveEditing, CurveTarget, DocumentAction,
     DocumentState, EditorState, FromText, Gesture, Grip, Held, KnotId, KnotPart, Learning,
-    LibraryAction, LibraryNotice, LibraryPage, LibraryState, Moment, NewObject, Notice, Order,
-    PanelGroup, Parade, Piece, Reel, Show, SoundRoom, Stage, Studio, StudioTab, TextureShelf,
+    LibraryAction, LibraryNotice, LibraryPage, LibraryState, LogoDesk, Moment, NewObject, Notice,
+    Order, PackShelf, PanelGroup, Parade, Piece, Reel, Show, SoundRoom, Stage, Studio, StudioTab,
     VideoDesk, VideoProgress, VideoWork, Voice, Wanted, Workshop,
 };
 pub use ui::widgets::{DemoPainter, EditorCommand, FilmCamera, FilmOrder, PhotoCache, about};

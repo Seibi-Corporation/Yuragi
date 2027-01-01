@@ -14,6 +14,9 @@ impl FileNames {
     pub const TEXTURES: [&'static str; 3] = ["zip", "mcpack", "jar"];
     /// The folder of the ones that a person uses.
     pub const TEXTURES_FOLDER: &'static str = "textures";
+    /// A pack of logos, and the file where the app keeps them.
+    pub const LOGOS: &'static str = "zip";
+    pub const LOGOS_KEPT: &'static str = "logos.json";
     pub const VIDEO: &'static str = "mp4";
     /// The one of a file that is not complete yet.
     pub const UNDONE: &'static str = "part";

@@ -19,7 +19,7 @@ const FORBIDDEN: [&str; 10] = [
 
 /// Where the numbers live: the theme, and the shape of each movement or figure, which is
 /// made of nothing else. The standards of a video are numbers too.
-const HAS_NUMBERS: [&str; 16] = [
+const HAS_NUMBERS: [&str; 17] = [
     "src/core/theme/",
     "src/core/motion/",
     "src/core/video/",
@@ -30,6 +30,7 @@ const HAS_NUMBERS: [&str; 16] = [
     "src/features/editor/data/services/cube_pack/",
     "src/features/editor/data/services/stories/",
     "src/features/editor/data/services/tales/",
+    "src/features/editor/data/services/techs/",
     "src/features/editor/data/services/cube_skins/",
     "src/features/editor/data/services/chip_figures.rs",
     "src/features/editor/data/services/electric_figures.rs",
@@ -97,7 +98,9 @@ fn words_come_from_the_texts() {
                 let is_of_others = file.path.starts_with(OTHER_TOOLS)
                     && !text.contains(|c: char| c.is_uppercase());
                 assert!(
-                    is_a_name || is_a_sign || is_of_others || text == "\\n",
+                    is_a_name || is_a_sign || is_of_others || text == "\\n"
+                        // An address, cut where a comment would begin.
+                        || text == "https:",
                     "{}:{number} has the text \"{text}\"",
                     file.path
                 );

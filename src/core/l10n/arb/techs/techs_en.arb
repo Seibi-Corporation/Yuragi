@@ -1,0 +1,145 @@
+{
+  "@@locale": "en",
+  "techsPanel": "Technologies",
+  "@techsPanel": {
+    "description": "A group of the panel"
+  },
+  "techsOne": "Technology",
+  "@techsOne": {
+    "description": "What the card is"
+  },
+  "techsSearch": "Search",
+  "@techsSearch": {
+    "description": "A field that finds technologies"
+  },
+  "techsLogos": "Use my logos",
+  "@techsLogos": {
+    "description": "A button that chooses a pack of logos"
+  },
+  "techsLogosHint": "From Simple Icons, an open library, or a .zip of yours. They stay on your computer.",
+  "@techsLogosHint": {
+    "description": "Where the logos come from"
+  },
+  "techsLogosReady": "{count} logos ready for the cards.",
+  "@techsLogosReady": {
+    "description": "After a pack of logos was read",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "techsNoLogos": "That file has no SVG logos.",
+  "@techsNoLogos": {
+    "description": "The file that was chosen has no logos"
+  },
+  "techsName": "Name",
+  "@techsName": {
+    "description": "A field of a card"
+  },
+  "techsKind": "Kind",
+  "@techsKind": {
+    "description": "A field of a card"
+  },
+  "techsMove": "Movement",
+  "@techsMove": {
+    "description": "A field of a card: how it moves"
+  },
+  "techsKindLanguage": "Languages",
+  "@techsKindLanguage": {
+    "description": "A kind of technology"
+  },
+  "techsKindFramework": "Frameworks",
+  "@techsKindFramework": {
+    "description": "A kind of technology"
+  },
+  "techsKindDatabase": "Databases",
+  "@techsKindDatabase": {
+    "description": "A kind of technology"
+  },
+  "techsKindServer": "Servers",
+  "@techsKindServer": {
+    "description": "A kind of technology"
+  },
+  "techsKindCloud": "Cloud",
+  "@techsKindCloud": {
+    "description": "A kind of technology"
+  },
+  "techsKindContainer": "Containers and releases",
+  "@techsKindContainer": {
+    "description": "A kind of technology"
+  },
+  "techsKindMessage": "APIs and messages",
+  "@techsKindMessage": {
+    "description": "A kind of technology"
+  },
+  "techsKindMobile": "Apps and games",
+  "@techsKindMobile": {
+    "description": "A kind of technology"
+  },
+  "techsKindAi": "Data and AI",
+  "@techsKindAi": {
+    "description": "A kind of technology"
+  },
+  "techsKindTool": "Tools",
+  "@techsKindTool": {
+    "description": "A kind of technology"
+  },
+  "techsKindSystem": "Systems",
+  "@techsKindSystem": {
+    "description": "A kind of technology"
+  },
+  "techsMoveFloat": "Float",
+  "@techsMoveFloat": {
+    "description": "How a card moves"
+  },
+  "techsMoveBeat": "Beat",
+  "@techsMoveBeat": {
+    "description": "How a card moves"
+  },
+  "techsMoveOrbit": "Dots around",
+  "@techsMoveOrbit": {
+    "description": "How a card moves"
+  },
+  "techsMoveWaves": "Waves",
+  "@techsMoveWaves": {
+    "description": "How a card moves"
+  },
+  "techsMoveBounce": "Bounce",
+  "@techsMoveBounce": {
+    "description": "How a card moves"
+  },
+  "techsMoveStill": "Still",
+  "@techsMoveStill": {
+    "description": "How a card moves"
+  },
+  "techsBring": "Get real logos",
+  "@techsBring": {
+    "description": "A button that brings an open library of logos from the internet"
+  },
+  "techsBringing": "Coming...",
+  "@techsBringing": {
+    "description": "While the logos come"
+  },
+  "techsNoInternet": "Nothing came from the internet. Check your connection and try again.",
+  "@techsNoInternet": {
+    "description": "The logos could not be brought"
+  },
+  "techsLogo": "Choose its logo",
+  "@techsLogo": {
+    "description": "A button of a card"
+  },
+  "techsLogoHint": "A picture or an SVG. A picture becomes an SVG by itself.",
+  "@techsLogoHint": {
+    "description": "What the button of the logo accepts"
+  },
+  "techsLogoReady": "{name} has its logo.",
+  "@techsLogoReady": {
+    "description": "After a logo was chosen",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  }
+}

@@ -26,6 +26,7 @@ pub const fn kind_name(kind: ShapeKind, texts: &YuragiTexts) -> &'static str {
         ShapeKind::Chip => texts.chips_panel_logic,
         ShapeKind::Cube => texts.cubes_panel,
         ShapeKind::Story => texts.stories_panel,
+        ShapeKind::Tech => texts.techs_one,
         ShapeKind::Switch => texts.editor_switch,
         ShapeKind::Button => texts.editor_button,
         ShapeKind::Slider => texts.editor_slider,
