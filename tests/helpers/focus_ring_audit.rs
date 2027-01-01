@@ -8,7 +8,7 @@ use egui::{Color32, Key, Pos2, Rect, pos2};
 use egui_kittest::kittest::{NodeT as _, Queryable as _};
 use image::RgbaImage;
 use yuragi::core::theme::{YuragiBorders, YuragiCanvas, YuragiColors, YuragiRadius, YuragiSizes};
-use yuragi::features::editor::{Chip, ConnectorRoute, Diagram, Lanes, ObjectId};
+use yuragi::features::editor::{Chip, ConnectorRoute, DeskPlace, Diagram, Lanes, ObjectId};
 
 use super::AppHarness;
 use super::contrast::contrast;
@@ -69,6 +69,14 @@ fn check(harness: &mut AppHarness, title: &str, rect: Rect) {
     let outside = rect.expand(YuragiBorders::FOCUS_OUTSET);
     assert!(window.contains_rect(outside), "{title}: the ring is cut at {outside:?}");
 
+    // A loose panel can cover something that is drawn: the person moves it.
+    let loose = loose(harness);
+    let is_covered = |harness: &AppHarness, one: Rect| {
+        is_drawn(harness, one) && loose.iter().any(|panel| panel.intersects(one.expand(8.0)))
+    };
+    if is_covered(harness, rect) {
+        return;
+    }
     let pieces = pieces(harness);
     let is_piece =
         |rect: Rect| pieces.iter().any(|piece| piece.center().distance(rect.center()) < 1.0);
@@ -99,7 +107,7 @@ fn check(harness: &mut AppHarness, title: &str, rect: Rect) {
         // them, and the pixels below say if it is seen.
         let is_pair = (is_route(harness, rect) && is_drawn(harness, other))
             || (is_route(harness, other) && is_drawn(harness, rect));
-        if is_dialog || is_point || is_hidden || is_far || is_pair {
+        if is_dialog || is_point || is_hidden || is_far || is_pair || is_covered(harness, other) {
             continue;
         }
         let is_itself = other.center().distance(rect.center()) < 1.0;
@@ -125,6 +133,12 @@ fn check(harness: &mut AppHarness, title: &str, rect: Rect) {
             "{title}: the ring has {ratio:.2} beside {beside:?} at {point:?}"
         );
     }
+}
+
+/// Where the panels over the canvas are.
+fn loose(harness: &AppHarness) -> Vec<Rect> {
+    let desk = harness.state().desk();
+    desk.at(DeskPlace::Loose).into_iter().map(|kind| desk.loose_frame(kind)).collect()
 }
 
 /// A scroll or a panel hides all of it or a part.

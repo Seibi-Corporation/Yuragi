@@ -1,18 +1,16 @@
 use egui::{PointerButton, Response, ScrollArea, Ui};
 
-use super::super::super::data::models::{
-    Chip, ChipKind, Cube, CubeKind, ShapeKind, StoryKind, TaleKind,
-};
+use super::super::super::data::models::{Chip, ChipKind, Cube, CubeKind, ShapeKind};
 use super::super::state::{CubeBrush, EditorState, LibraryState, NewObject, PanelGroup};
 use super::chip_names::chip_name;
 use super::cube_names::cube_name;
 use super::editor_names::kind_name;
 use super::panel_tile::PanelTile;
-use super::state_fields::template;
-use super::story_names::story_name;
-use super::{circuits_panel, techs_panel};
+use super::{circuits_panel, stories_panel, techs_panel};
 use crate::core::l10n::YuragiTexts;
-use crate::core::theme::{YuragiColors, YuragiIcons, YuragiSpacing, YuragiTheme, YuragiTypography};
+use crate::core::theme::{
+    YuragiColors, YuragiIcons, YuragiSizes, YuragiSpacing, YuragiTheme, YuragiTypography,
+};
 use crate::core::widgets::{YuragiChoice, YuragiSelect, YuragiText};
 
 /// What can be added, with a click or dragged to a place: the widgets of the
@@ -30,10 +28,13 @@ impl ShapesPanel {
         let content = |ui: &mut Ui| {
             // Room for the focus ring, which the edge would cut.
             ui.add_space(YuragiSpacing::GAP_4);
-            let opens = PanelTile::icon(ui, YuragiIcons::LIBRARY, texts.library_title).clicked();
-            if PanelTile::icon(ui, YuragiIcons::FROM_TEXT, texts.reading_title).clicked() {
-                state.open_text(None);
-            }
+            let opens = PanelTile::grid(ui, |ui| {
+                let library = PanelTile::icon(ui, YuragiIcons::LIBRARY, texts.library_title);
+                if PanelTile::icon(ui, YuragiIcons::FROM_TEXT, texts.reading_title).clicked() {
+                    state.open_text(None);
+                }
+                library.clicked()
+            });
             ui.add_space(YuragiSpacing::GAP_12);
             if !library.widgets().is_empty() {
                 widgets(ui, texts, state, library);
@@ -52,9 +53,12 @@ impl ShapesPanel {
                 YuragiChoice { value: PanelGroup::Cubes, label: texts.cubes_panel },
             ];
             let select = YuragiSelect::new(texts.chips_panel, &groups);
-            if let Some(group) = select.show(ui, state.panel) {
-                state.panel = group;
-            }
+            ui.scope(|ui| {
+                ui.set_max_width(YuragiSizes::MENU.min(ui.available_width()));
+                if let Some(group) = select.show(ui, state.panel) {
+                    state.panel = group;
+                }
+            });
             ui.add_space(YuragiSpacing::GAP_8);
             if state.panel == PanelGroup::Uml {
                 uml(ui, texts, state);
@@ -73,7 +77,7 @@ impl ShapesPanel {
                 return opens;
             }
             if state.panel == PanelGroup::Stories {
-                stories(ui, texts, state);
+                stories_panel::show(ui, texts, state);
                 return opens;
             }
             if state.panel != PanelGroup::Shapes {
@@ -81,16 +85,18 @@ impl ShapesPanel {
                 return opens;
             }
             shapes(ui, texts, state, texts.editor_shapes, &ShapeKind::FIGURES);
-            if PanelTile::icon(ui, YuragiIcons::PEN, texts.editor_drawing).clicked() {
-                state.start_pen();
-            }
-            if PanelTile::icon(ui, YuragiIcons::SVG, texts.svg_new).clicked() {
-                state.select([]);
-                state.open_svg(YuragiTheme::current(ui.ctx()), texts.svg_example);
-            }
-            if PanelTile::icon(ui, YuragiIcons::PICTURE, texts.editor_picture).clicked() {
-                state.arrivals.want();
-            }
+            PanelTile::grid(ui, |ui| {
+                if PanelTile::icon(ui, YuragiIcons::PEN, texts.editor_drawing).clicked() {
+                    state.start_pen();
+                }
+                if PanelTile::icon(ui, YuragiIcons::SVG, texts.svg_new).clicked() {
+                    state.select([]);
+                    state.open_svg(YuragiTheme::current(ui.ctx()), texts.svg_example);
+                }
+                if PanelTile::icon(ui, YuragiIcons::PICTURE, texts.editor_picture).clicked() {
+                    state.arrivals.want();
+                }
+            });
             ui.add_space(YuragiSpacing::GAP_12);
             shapes(ui, texts, state, texts.editor_parts, &ShapeKind::PARTS);
             ui.add_space(YuragiSpacing::GAP_4);
@@ -108,10 +114,12 @@ fn shapes(
     kinds: &[ShapeKind],
 ) {
     YuragiText::new(title, YuragiTypography::LABEL).show(ui);
-    for kind in kinds.iter().copied() {
-        let response = PanelTile::shape(ui, kind, kind_name(kind, texts));
-        answer(ui, &response, state, || NewObject::Shape(kind));
-    }
+    PanelTile::grid(ui, |ui| {
+        for kind in kinds.iter().copied() {
+            let response = PanelTile::shape(ui, kind, kind_name(kind, texts));
+            answer(ui, &response, state, || NewObject::Shape(kind));
+        }
+    });
 }
 
 /// The figures of UML, with words to start from.
@@ -131,10 +139,12 @@ fn uml(ui: &mut Ui, texts: &YuragiTexts, state: &mut EditorState) {
         (ShapeKind::Finish, texts.uml_finish, ""),
         (ShapeKind::Hexagon, texts.uml_hexagon, ""),
     ];
-    for (kind, name, words) in figures {
-        let response = PanelTile::shape(ui, kind, name);
-        answer(ui, &response, state, || NewObject::Filled(kind, words));
-    }
+    PanelTile::grid(ui, |ui| {
+        for (kind, name, words) in figures {
+            let response = PanelTile::shape(ui, kind, name);
+            answer(ui, &response, state, || NewObject::Filled(kind, words));
+        }
+    });
     ui.add_space(YuragiSpacing::GAP_4);
 }
 
@@ -155,19 +165,21 @@ fn cubes(ui: &mut Ui, texts: &YuragiTexts, state: &mut EditorState, library: &mu
     ];
     for (title, kinds) in groups {
         YuragiText::new(title, YuragiTypography::LABEL).show(ui);
-        for kind in kinds {
-            let taken = match state.cube_brush() {
-                Some(CubeBrush::Put(cube)) if cube.kind == *kind => Some(cube),
-                _ => None,
-            };
-            let cube = taken.unwrap_or_else(|| Cube::new(*kind));
-            let response = PanelTile::cube(ui, cube, cube_name(*kind, texts), taken.is_some());
-            if response.clicked_by(PointerButton::Primary) {
-                state.take_brush(CubeBrush::Put(cube));
-            } else {
-                answer(ui, &response, state, || NewObject::Cube(cube));
+        PanelTile::grid(ui, |ui| {
+            for kind in kinds {
+                let taken = match state.cube_brush() {
+                    Some(CubeBrush::Put(cube)) if cube.kind == *kind => Some(cube),
+                    _ => None,
+                };
+                let cube = taken.unwrap_or_else(|| Cube::new(*kind));
+                let response = PanelTile::cube(ui, cube, cube_name(*kind, texts), taken.is_some());
+                if response.clicked_by(PointerButton::Primary) {
+                    state.take_brush(CubeBrush::Put(cube));
+                } else {
+                    answer(ui, &response, state, || NewObject::Cube(cube));
+                }
             }
-        }
+        });
         ui.add_space(YuragiSpacing::GAP_12);
     }
     YuragiText::new(texts.cubes_textures, YuragiTypography::LABEL).show(ui);
@@ -181,37 +193,6 @@ fn cubes(ui: &mut Ui, texts: &YuragiTexts, state: &mut EditorState, library: &mu
     }
     YuragiText::new(texts.cubes_textures_hint, YuragiTypography::CAPTION).color(muted).show(ui);
     ui.add_space(YuragiSpacing::GAP_4);
-}
-
-/// Computing, told with movement.
-fn stories(ui: &mut Ui, texts: &YuragiTexts, state: &mut EditorState) {
-    let tales = |kinds: &[TaleKind]| kinds.iter().copied().map(StoryKind::Tale).collect();
-    let data: Vec<StoryKind> = tales(&TaleKind::DATA);
-    let groups: [(&str, Vec<StoryKind>); 10] = [
-        (texts.stories_sorting, StoryKind::SORTING.to_vec()),
-        (texts.stories_finding, StoryKind::FINDING.to_vec()),
-        (texts.stories_keeping, StoryKind::KEEPING.to_vec()),
-        (texts.stories_walking, StoryKind::WALKING.to_vec()),
-        (texts.stories_solving, StoryKind::SOLVING.to_vec()),
-        (texts.tales_group_web, tales(&TaleKind::WEB)),
-        (texts.tales_group_servers, tales(&TaleKind::SERVERS)),
-        (texts.tales_group_data, StoryKind::ROWS.into_iter().chain(data).collect()),
-        (texts.tales_group_frameworks, tales(&TaleKind::FRAMEWORKS)),
-        (texts.stories_working, StoryKind::WORKING.to_vec()),
-    ];
-    for (title, kinds) in groups {
-        YuragiText::new(title, YuragiTypography::LABEL).show(ui);
-        for kind in kinds {
-            let response = PanelTile::story(ui, kind, story_name(kind, texts));
-            // A system opens in its pieces. The ones that count with numbers keep
-            // their card, where the person writes them.
-            answer(ui, &response, state, || match kind {
-                StoryKind::Tale(_) => NewObject::Widget(template(kind, texts)),
-                _ => NewObject::Story(kind),
-            });
-        }
-        ui.add_space(YuragiSpacing::GAP_12);
-    }
 }
 
 fn chips(ui: &mut Ui, texts: &YuragiTexts, state: &mut EditorState) {
@@ -242,11 +223,13 @@ fn chips(ui: &mut Ui, texts: &YuragiTexts, state: &mut EditorState) {
     };
     for (title, kinds) in groups {
         YuragiText::new(title, YuragiTypography::LABEL).show(ui);
-        for kind in *kinds {
-            let chip = Chip::new(*kind);
-            let response = PanelTile::chip(ui, chip, chip_name(*kind, texts));
-            answer(ui, &response, state, || NewObject::Chip(chip));
-        }
+        PanelTile::grid(ui, |ui| {
+            for kind in *kinds {
+                let chip = Chip::new(*kind);
+                let response = PanelTile::chip(ui, chip, chip_name(*kind, texts));
+                answer(ui, &response, state, || NewObject::Chip(chip));
+            }
+        });
         ui.add_space(YuragiSpacing::GAP_12);
     }
 }
@@ -254,16 +237,18 @@ fn chips(ui: &mut Ui, texts: &YuragiTexts, state: &mut EditorState) {
 fn widgets(ui: &mut Ui, texts: &YuragiTexts, state: &mut EditorState, library: &mut LibraryState) {
     YuragiText::new(texts.editor_my_widgets, YuragiTypography::LABEL).show(ui);
     let mut removed = None;
-    for (index, widget) in library.widgets().iter().enumerate() {
-        let remove = texts.editor_widget_remove(&widget.name);
-        // The number, because two widgets can have the same name.
-        let tile = |ui: &mut Ui| PanelTile::widget(ui, widget, &remove);
-        let (response, is_removed) = ui.push_id(index, tile).inner;
-        answer(ui, &response, state, || NewObject::Widget(widget.content.clone()));
-        if is_removed {
-            removed = Some(index);
+    PanelTile::grid(ui, |ui| {
+        for (index, widget) in library.widgets().iter().enumerate() {
+            let remove = texts.editor_widget_remove(&widget.name);
+            // The number, because two widgets can have the same name.
+            let tile = |ui: &mut Ui| PanelTile::widget(ui, widget, &remove);
+            let (response, is_removed) = ui.push_id(index, tile).inner;
+            answer(ui, &response, state, || NewObject::Widget(widget.content.clone()));
+            if is_removed {
+                removed = Some(index);
+            }
         }
-    }
+    });
     if let Some(index) = removed {
         library.remove(index);
     }

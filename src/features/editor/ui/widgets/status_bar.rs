@@ -1,7 +1,8 @@
 use egui::{Align, Layout, Ui};
 
-use super::super::state::{Camera, DocumentState, EditorState};
+use super::super::state::{Camera, DeskState, DocumentState, EditorState};
 use super::EditorCommand;
+use super::desk_menu::DeskMenu;
 use super::editor_toolbar::command_button;
 use super::help::{ToolButton, tip};
 use super::video_strip::VideoStrip;
@@ -18,21 +19,35 @@ impl StatusBar {
         ui: &mut Ui,
         texts: &YuragiTexts,
         state: &mut EditorState,
+        desk: &mut DeskState,
         document: &DocumentState,
     ) {
         let is_saved = document.is_saved(state);
         let saved = if is_saved { texts.editor_saved } else { texts.editor_unsaved };
         let name = document.name().unwrap_or_else(|| texts.editor_untitled.to_owned());
-        bar(ui, texts, state, Some(saved), &name);
+        bar(ui, texts, state, desk, Some(saved), &name);
     }
 
     /// The same for something that is not a file.
-    pub fn show_title(ui: &mut Ui, texts: &YuragiTexts, state: &mut EditorState, title: &str) {
-        bar(ui, texts, state, None, title);
+    pub fn show_title(
+        ui: &mut Ui,
+        texts: &YuragiTexts,
+        state: &mut EditorState,
+        desk: &mut DeskState,
+        title: &str,
+    ) {
+        bar(ui, texts, state, desk, None, title);
     }
 }
 
-fn bar(ui: &mut Ui, texts: &YuragiTexts, state: &mut EditorState, note: Option<&str>, name: &str) {
+fn bar(
+    ui: &mut Ui,
+    texts: &YuragiTexts,
+    state: &mut EditorState,
+    desk: &mut DeskState,
+    note: Option<&str>,
+    name: &str,
+) {
     ui.horizontal(|ui| {
         ui.spacing_mut().item_spacing.x = YuragiSpacing::GAP_4;
         ui.add_space(YuragiSpacing::GAP_8);
@@ -55,6 +70,8 @@ fn bar(ui: &mut Ui, texts: &YuragiTexts, state: &mut EditorState, note: Option<&
             if film.selected(state.reel.is_open).show(ui, texts).clicked() {
                 state.toggle_film();
             }
+            ui.add_space(YuragiSpacing::GAP_4);
+            DeskMenu::show(ui, texts, state, desk);
             ui.with_layout(Layout::left_to_right(Align::Center), |ui| {
                 ui.spacing_mut().item_spacing.x = YuragiSpacing::GAP_12;
                 if state.video.work.is_some() {

@@ -4,6 +4,7 @@ pub struct FileNames;
 impl FileNames {
     pub const FOLDER: &'static str = "yuragi";
     pub const SETTINGS: &'static str = "settings.json";
+    pub const DESK: &'static str = "desk.json";
     /// The ending of a diagram, without the dot.
     pub const DIAGRAM: &'static str = "yuragi";
     /// The one of widgets to share.

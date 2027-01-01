@@ -212,7 +212,10 @@ fn a_color_changes_with_the_arrows_and_by_its_code() {
         paint_of(harness.state().editor().selected_shapes().next().unwrap()).unwrap()
     };
     let was = color(&harness);
-    harness.get_by_label(&[texts.svg_from, ": #f4a259"].concat()).click();
+    let button = [texts.svg_from, ": #f4a259"].concat();
+    harness.get_by_label(&button).scroll_to_me();
+    harness.run();
+    harness.get_by_label(&button).click();
     harness.run();
     harness.get_by_role_and_label(Role::Slider, texts.svg_light).focus();
     harness.run();

@@ -1,3 +1,5 @@
+mod desk_panels;
+mod editor_pages;
 mod editor_panels;
 mod editor_screen;
 mod learn_screen;

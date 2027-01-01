@@ -1,15 +1,15 @@
 use egui::{CentralPanel, Context, Frame, Panel, Stroke, Ui};
 
-use super::super::state::{EditorState, Habits, LibraryState};
+use super::super::state::{DeskState, EditorState, Habits, LibraryState};
 use super::super::widgets::{
-    AnimationEditor, BackgroundPanel, BlocksPanel, Canvas, CompilerWindow, CurveEditor, DropHint,
-    FilmPanel, FromTextWindow, Inspector, PartsPanel, PlayBar, PlayCanvas, ShapesPanel, Shortcuts,
-    SoundFields, SvgWindow, TimesPanel, TruthWindow, VideoWindow,
+    AnimationEditor, Canvas, CompilerWindow, CurveEditor, DropHint, FromTextWindow, PlayBar,
+    PlayCanvas, Shortcuts, SvgWindow, TimesPanel, TruthWindow, VideoWindow,
 };
+use super::desk_panels::DeskPanels;
 use super::studio_panels::StudioPanels;
 use crate::core::l10n::YuragiTexts;
 use crate::core::shortcuts::{YuragiAction, YuragiKeys};
-use crate::core::theme::{YuragiBorders, YuragiColors, YuragiSizes, YuragiSpacing};
+use crate::core::theme::{YuragiBorders, YuragiColors, YuragiSpacing};
 
 /// What shows on the right while nothing is selected.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -74,32 +74,21 @@ impl EditorPanels {
         texts: &YuragiTexts,
         state: &mut EditorState,
         library: &mut LibraryState,
+        desk: &mut DeskState,
         side: Side,
     ) -> bool {
         if state.studio().is_some() {
             return StudioPanels::show(self, ui, texts, state, library);
         }
-        if state.reel.is_open {
-            let window = ui.ctx().content_rect().height();
-            Panel::bottom("editor_film")
-                .exact_size(FilmPanel::height(state, window))
-                .resizable(false)
-                .show_separator_line(false)
-                .frame(self.frame)
-                .show(ui, |ui| FilmPanel::show(ui, texts, state, library));
-        }
-        let wants_library = Panel::left("editor_shapes")
-            .exact_size(YuragiSizes::SHAPES_PANEL)
-            .resizable(false)
-            .show_separator_line(false)
-            .frame(self.frame)
-            .show(ui, |ui| ShapesPanel::show(ui, texts, state, library))
-            .inner;
-        self.side(ui, texts, state, library, side);
+        let (panels, mut wants_library) = (self, false);
+        let mut all = DeskPanels { panels, texts, state, library, desk, side, wants_library };
+        all.docks(ui);
         let background = YuragiColors::of(ui.ctx()).background;
         CentralPanel::default()
             .frame(Frame::new().fill(background))
-            .show(ui, |ui| Canvas::show(ui, texts, state));
+            .show(ui, |ui| Canvas::show(ui, texts, all.state));
+        all.loose(ui.ctx());
+        wants_library |= all.wants_library;
         self.floating(ui, texts, state, library);
         wants_library
     }
@@ -128,44 +117,6 @@ impl EditorPanels {
 
     pub const fn frame(&self) -> Frame {
         self.frame
-    }
-
-    /// Only when it has something to say: the canvas keeps its corner, so
-    /// nothing on it moves when the panel comes and goes.
-    fn side(
-        &self,
-        ui: &mut Ui,
-        texts: &YuragiTexts,
-        state: &mut EditorState,
-        library: &mut LibraryState,
-        side: Side,
-    ) {
-        if state.blocks().is_open {
-            let most = ui.ctx().content_rect().width() * YuragiSizes::BLOCKS_MOST;
-            Panel::right("editor_blocks")
-                .exact_size(YuragiSizes::BLOCKS.min(most))
-                .resizable(false)
-                .show_separator_line(false)
-                .frame(self.frame)
-                .show(ui, |ui| BlocksPanel::show(ui, texts, state, library));
-            return;
-        }
-        let shows_selection = !state.selection().is_empty();
-        let shows_sound = state.shows_sound();
-        if !shows_selection && !shows_sound && side == Side::Nothing {
-            return;
-        }
-        Panel::right("editor_inspector")
-            .exact_size(YuragiSizes::INSPECTOR)
-            .resizable(false)
-            .show_separator_line(false)
-            .frame(self.frame.inner_margin(YuragiSpacing::GAP_12))
-            .show(ui, |ui| match side {
-                _ if shows_selection => Inspector::show(ui, texts, state, library),
-                _ if shows_sound => SoundFields::show(ui, texts, state),
-                Side::Parts => PartsPanel::show(ui, texts, state),
-                Side::Background | Side::Nothing => BackgroundPanel::show(ui, texts, state),
-            });
     }
 
     /// The keys of the canvas and of its panels.

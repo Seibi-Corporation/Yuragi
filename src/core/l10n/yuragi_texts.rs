@@ -647,6 +647,32 @@ pub struct YuragiTexts {
     pub cubes_machine_blast: &'static str,
     /// The name of the block that plays a note
     pub cubes_note_block: &'static str,
+    /// Menu of the panels around the canvas.
+    pub desk_title: &'static str,
+    /// Name of the panel with what can be added.
+    pub desk_shapes: &'static str,
+    /// Name of the panel of what is selected.
+    pub desk_selection: &'static str,
+    /// Name of the panel of the blocks.
+    pub desk_blocks: &'static str,
+    /// Name of the panel of the timeline.
+    pub desk_film: &'static str,
+    /// What takes a panel to another place.
+    desk_move_template: &'static str,
+    /// Choice: where a panel is.
+    pub desk_place: &'static str,
+    /// Choice: at the left of the canvas.
+    pub desk_left: &'static str,
+    /// Choice: at the right of the canvas.
+    pub desk_right: &'static str,
+    /// Choice: under the canvas.
+    pub desk_bottom: &'static str,
+    /// Choice: over the canvas, anywhere.
+    pub desk_loose: &'static str,
+    /// Button: the panel is not seen any more. The menu of the panels brings it back.
+    pub desk_hide: &'static str,
+    /// Button: every panel goes back to its usual place.
+    pub desk_reset: &'static str,
     /// Goes back to the start screen
     pub editor_home: &'static str,
     /// Takes back the last change
@@ -3405,6 +3431,19 @@ impl YuragiTexts {
         cubes_machine_music: "Music box",
         cubes_machine_blast: "Chain of dynamite",
         cubes_note_block: "Note block",
+        desk_title: "Panels",
+        desk_shapes: "Figures",
+        desk_selection: "Selection",
+        desk_blocks: "Blocks",
+        desk_film: "Timeline",
+        desk_move_template: "Move “{panel}”",
+        desk_place: "Where",
+        desk_left: "Left",
+        desk_right: "Right",
+        desk_bottom: "Below",
+        desk_loose: "Loose",
+        desk_hide: "Hide it",
+        desk_reset: "As they came",
         editor_home: "Home",
         editor_undo: "Undo",
         editor_redo: "Redo",
@@ -4946,6 +4985,19 @@ impl YuragiTexts {
         cubes_machine_music: "Caja de música",
         cubes_machine_blast: "Dinamita en cadena",
         cubes_note_block: "Bloque de nota",
+        desk_title: "Paneles",
+        desk_shapes: "Figuras",
+        desk_selection: "Selección",
+        desk_blocks: "Bloques",
+        desk_film: "Línea de tiempo",
+        desk_move_template: "Mover «{panel}»",
+        desk_place: "Dónde",
+        desk_left: "Izquierda",
+        desk_right: "Derecha",
+        desk_bottom: "Abajo",
+        desk_loose: "Suelto",
+        desk_hide: "Ocultarlo",
+        desk_reset: "Como al principio",
         editor_home: "Inicio",
         editor_undo: "Deshacer",
         editor_redo: "Rehacer",
@@ -6336,6 +6388,12 @@ impl YuragiTexts {
     #[must_use]
     pub fn cubes_textures_ready(&self, count: &str) -> String {
         self.cubes_textures_ready_template.replace("{count}", count)
+    }
+
+    /// What takes a panel to another place.
+    #[must_use]
+    pub fn desk_move(&self, panel: &str) -> String {
+        self.desk_move_template.replace("{panel}", panel)
     }
 
     /// The current zoom

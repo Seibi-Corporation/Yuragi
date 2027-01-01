@@ -16,6 +16,7 @@ mod cube_pack_test;
 mod cubes_test;
 mod curve_editor_test;
 mod demos_test;
+mod desk_test;
 mod detour_test;
 mod devices_test;
 mod diagram_file_test;

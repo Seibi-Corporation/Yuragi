@@ -80,7 +80,15 @@ impl Camera {
         self.view
     }
 
-    pub const fn set_view(&mut self, view: Rect) {
+    /// What is drawn stays still on the screen when a panel comes or goes.
+    pub fn set_view(&mut self, view: Rect) {
+        if self.view.is_positive() && view.min != self.view.min {
+            let by = view.min - self.view.min;
+            self.corner += by / self.zoom;
+            if let Some((corner, zoom)) = &mut self.goal {
+                *corner += by / *zoom;
+            }
+        }
         self.view = view;
     }
 

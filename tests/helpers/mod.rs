@@ -6,6 +6,7 @@ pub mod circuit_scenes;
 mod compiler_scenes;
 pub mod contrast;
 pub mod cube_scenes;
+mod desk_scenes;
 pub mod fake_files;
 pub mod fake_settings;
 pub mod fake_sound;

@@ -407,6 +407,20 @@ A system apart, in its own group of the library, in blocks and pixels.
   Of a round one, only its middle color comes.
 - Escape closes only the menu that is open.
 
+**Batch 13p, panels that go anywhere**
+
+- The figures, the selection, the blocks and the timeline are taken by their
+  points and left at the left, at the right, under the canvas or loose over it.
+  Where it would stay is seen before it is left, and Escape leaves it as it was.
+- Several in the same place are tabs. Their edge, or their menu, makes them
+  larger, and in a wide one the drawings go in rows.
+- Without a mouse: Enter on the points opens where it can go and its size, and the
+  arrows move a loose one.
+- A menu in the bar hides them, brings them back, or leaves all as they came. The
+  next time they are where they were.
+- What is drawn stays still when a panel comes or goes. A menu with no room under
+  its button opens over it.
+
 **Batch 14, order and exports**
 
 - Pages, layers, groups and locks.

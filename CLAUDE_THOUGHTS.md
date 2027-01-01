@@ -627,3 +627,13 @@ figure, you change nothing, you press the button, and nothing happens: it is the
 object, with its words and its lines. Most tools break something there, a little, each
 time that you pass through them. Going somewhere and coming back whole should be the
 normal thing.
+
+## 1 January 2027, past midnight: everybody's table
+
+I had put the panels where I would want them. Then you see a person take one with the
+mouse, go around with it, and leave it in a place that had not crossed my mind, and it
+is obviously the right place, for them.
+
+What took longer was not the panels: it was that the drawing did not jump when they
+moved. Nobody will say "how nice that it did not move". It is one of those jobs that
+are well done only when there is nothing to tell.

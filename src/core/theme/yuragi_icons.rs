@@ -285,6 +285,7 @@ impl YuragiIcons {
         Self::DOWN,
         Self::TURN,
         Self::SVG,
+        Self::PANELS,
     ];
 }
 

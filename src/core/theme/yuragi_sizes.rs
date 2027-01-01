@@ -149,6 +149,28 @@ impl YuragiSizes {
     /// The band of a slider, and how wide what is pulled is.
     pub const SLIDER: f32 = 12.0;
     pub const SLIDER_KNOB: f32 = 12.0;
+    /// The least that a drawing of the panel takes of a row.
+    pub const TILE: f32 = 92.0;
+    /// What takes a panel, and how far apart its points are.
+    pub const GRIP: f32 = 16.0;
+    pub const GRIP_DOTS: f32 = 5.0;
+    /// The edge of a panel that makes it larger.
+    pub const GRIP_EDGE: f32 = 4.0;
+    /// How near a side a panel has to be to stay there.
+    pub const DESK_NEAR: f32 = 72.0;
+    /// The least that a panel is under the canvas, and that the wide ones are at
+    /// a side.
+    pub const DESK_LOW: f32 = 128.0;
+    pub const DESK_WIDE: f32 = 320.0;
+    /// A loose panel that was never one: how tall, and how far from the corner.
+    pub const DESK_TALL: f32 = 420.0;
+    pub const DESK_ASIDE: f32 = 32.0;
+    /// What a panel takes of the window under the canvas, until it is pulled.
+    pub const DESK_USUAL: f32 = 0.34;
+    /// The most of the room that a side takes.
+    pub const DESK_MOST: f32 = 0.6;
+    /// How solid the place is where a panel would be left.
+    pub const GHOST: f32 = 0.75;
     /// What an arrow moves something that is larger than its place.
     pub const VIEW_STEP: f32 = 48.0;
     /// The program of a processor, beside the diagram.

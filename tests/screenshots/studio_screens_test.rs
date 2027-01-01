@@ -128,3 +128,10 @@ fn editor_svg() {
     every_scene("editor_svg_wrong", Scene::open_wrong_svg);
     every_scene("editor_paints", Scene::open_paints);
 }
+
+#[test]
+fn editor_desk() {
+    every_scene("editor_desk", Scene::open_desk);
+    every_scene("editor_tabs", Scene::open_tabs);
+    every_scene("editor_low", Scene::open_low);
+}

@@ -42,11 +42,13 @@ pub fn show(ui: &mut Ui, texts: &YuragiTexts, state: &mut EditorState) {
         if !is_open {
             continue;
         }
-        for kind in found {
-            let Some(pieces) = drawn(ui.ctx(), *kind) else { continue };
-            let response = PanelTile::circuit(ui, &pieces, circuit_name(*kind, texts));
-            answer(ui, &response, state, || NewObject::Pieces(Diagram::clone(&pieces)));
-        }
+        PanelTile::grid(ui, |ui| {
+            for kind in found {
+                let Some(pieces) = drawn(ui.ctx(), *kind) else { continue };
+                let response = PanelTile::circuit(ui, &pieces, circuit_name(*kind, texts));
+                answer(ui, &response, state, || NewObject::Pieces(Diagram::clone(&pieces)));
+            }
+        });
         ui.add_space(YuragiSpacing::GAP_12);
     }
     if !has_some {

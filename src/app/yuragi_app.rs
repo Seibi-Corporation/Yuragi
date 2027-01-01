@@ -8,7 +8,7 @@ use crate::core::platform::FileKind;
 use crate::core::shortcuts::{YuragiAction, YuragiKeys};
 use crate::core::theme::{YuragiBrand, YuragiMotion, YuragiTypography};
 use crate::features::editor::{
-    DocumentAction, DocumentState, EditorAction, EditorScreen, EditorState, LearnAction,
+    DeskState, DocumentAction, DocumentState, EditorAction, EditorScreen, EditorState, LearnAction,
     LearnScreen, LibraryAction, LibraryPage, LibraryState, SoundRoom, Workshop,
 };
 use crate::features::gallery::{GalleryAction, GalleryScreen};
@@ -54,6 +54,22 @@ impl YuragiApp {
             app.screen = AppScreen::Editor;
         }
         app
+    }
+
+    /// With the panels where they were the last time.
+    #[must_use]
+    pub fn with_desk(mut self, desk: DeskState) -> Self {
+        *self.editor.desk_mut() = desk;
+        self
+    }
+
+    #[must_use]
+    pub const fn desk(&self) -> &DeskState {
+        self.editor.desk()
+    }
+
+    pub const fn desk_mut(&mut self) -> &mut DeskState {
+        self.editor.desk_mut()
     }
 
     /// Gives it the speakers and the microphone. Without them it is silent.

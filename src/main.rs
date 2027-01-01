@@ -9,8 +9,8 @@ use yuragi::core::platform::{
     AppPaths, NativeFileChooser, NativeMicrophone, NativeSpeaker, NetDownloader,
 };
 use yuragi::features::editor::{
-    DocumentState, FileDiagramRepository, FileLogoRepository, FileTextureRepository,
-    FileWidgetRepository, LibraryState, LogoDesk, PackShelf, SoundRoom,
+    DeskState, DocumentState, FileDeskRepository, FileDiagramRepository, FileLogoRepository,
+    FileTextureRepository, FileWidgetRepository, LibraryState, LogoDesk, PackShelf, SoundRoom,
 };
 use yuragi::features::settings::{FileSettingsRepository, SettingsState};
 
@@ -31,6 +31,8 @@ fn main() -> eframe::Result {
     app::run(|ctx| {
         let mut app = YuragiApp::new(ctx, settings, document, library, AppEnvironment::current());
         let microphone = Box::new(NativeMicrophone::default());
+        let desk = FileDeskRepository::new(AppPaths::desk_file());
+        app = app.with_desk(DeskState::load(Box::new(desk)));
         app = app.with_sound(SoundRoom::new(Box::new(NativeSpeaker::default()), microphone));
         if let Some(file) = file {
             app.open_file(ctx, file);

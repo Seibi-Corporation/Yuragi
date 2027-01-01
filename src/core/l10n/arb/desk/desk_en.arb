@@ -1,0 +1,60 @@
+{
+  "@@locale": "en",
+  "deskTitle": "Panels",
+  "@deskTitle": {
+    "description": "Menu of the panels around the canvas."
+  },
+  "deskShapes": "Figures",
+  "@deskShapes": {
+    "description": "Name of the panel with what can be added."
+  },
+  "deskSelection": "Selection",
+  "@deskSelection": {
+    "description": "Name of the panel of what is selected."
+  },
+  "deskBlocks": "Blocks",
+  "@deskBlocks": {
+    "description": "Name of the panel of the blocks."
+  },
+  "deskFilm": "Timeline",
+  "@deskFilm": {
+    "description": "Name of the panel of the timeline."
+  },
+  "deskMove": "Move “{panel}”",
+  "@deskMove": {
+    "description": "What takes a panel to another place.",
+    "placeholders": {
+      "panel": {
+        "type": "String"
+      }
+    }
+  },
+  "deskPlace": "Where",
+  "@deskPlace": {
+    "description": "Choice: where a panel is."
+  },
+  "deskLeft": "Left",
+  "@deskLeft": {
+    "description": "Choice: at the left of the canvas."
+  },
+  "deskRight": "Right",
+  "@deskRight": {
+    "description": "Choice: at the right of the canvas."
+  },
+  "deskBottom": "Below",
+  "@deskBottom": {
+    "description": "Choice: under the canvas."
+  },
+  "deskLoose": "Loose",
+  "@deskLoose": {
+    "description": "Choice: over the canvas, anywhere."
+  },
+  "deskHide": "Hide it",
+  "@deskHide": {
+    "description": "Button: the panel is not seen any more. The menu of the panels brings it back."
+  },
+  "deskReset": "As they came",
+  "@deskReset": {
+    "description": "Button: every panel goes back to its usual place."
+  }
+}

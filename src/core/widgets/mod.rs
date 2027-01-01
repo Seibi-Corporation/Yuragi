@@ -23,7 +23,7 @@ pub use interaction::{YuragiAbout, YuragiFade, YuragiFocusRing, YuragiSpot, Yura
 pub use layout::{YuragiFold, YuragiPage, YuragiSection, YuragiView};
 pub use menus::YuragiMenu;
 pub use selection::{
-    YuragiChoice, YuragiChoiceGroup, YuragiIconSelect, YuragiSelect, YuragiSwatchChoice,
-    YuragiSwatchPicker,
+    YuragiCheck, YuragiChoice, YuragiChoiceGroup, YuragiIconSelect, YuragiSelect,
+    YuragiSwatchChoice, YuragiSwatchPicker,
 };
 pub use text::YuragiText;

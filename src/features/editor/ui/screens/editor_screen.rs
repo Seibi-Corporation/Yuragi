@@ -5,7 +5,7 @@ use egui::{CentralPanel, Context, Ui, ViewportCommand};
 use super::super::super::data::models::Lesson;
 use super::super::super::data::services::PictureSource;
 use super::super::state::{
-    DocumentAction, DocumentState, EditorState, LibraryAction, LibraryPage, LibraryState, Wanted,
+    DeskState, DocumentAction, DocumentState, EditorState, LibraryPage, LibraryState, Wanted,
     Workshop,
 };
 use super::super::widgets::{
@@ -13,8 +13,6 @@ use super::super::widgets::{
     SaveQuestion, ShowCanvas, StatusBar, TechPainter,
 };
 use super::editor_panels::{EditorPanels, Side};
-use super::library_screen::LibraryScreen;
-use super::workshop_screen::WorkshopScreen;
 use crate::core::l10n::YuragiTexts;
 use crate::core::shortcuts::{YuragiAction, YuragiKeys};
 
@@ -28,13 +26,15 @@ pub enum EditorAction {
 
 /// The canvas with its panels, and the file it comes from.
 pub struct EditorScreen {
-    state: EditorState,
-    document: DocumentState,
-    library: LibraryState,
+    pub(super) state: EditorState,
+    pub(super) document: DocumentState,
+    pub(super) library: LibraryState,
+    /// Where the panels are.
+    pub(super) desk: DeskState,
     shows_background: bool,
-    page: LibraryPage,
+    pub(super) page: LibraryPage,
     /// The widget that is being drawn.
-    workshop: Option<Workshop>,
+    pub(super) workshop: Option<Workshop>,
 }
 
 impl EditorScreen {
@@ -44,10 +44,20 @@ impl EditorScreen {
             state: EditorState::default(),
             document,
             library,
+            desk: DeskState::default(),
             shows_background: false,
             page: LibraryPage::default(),
             workshop: None,
         }
+    }
+
+    #[must_use]
+    pub const fn desk(&self) -> &DeskState {
+        &self.desk
+    }
+
+    pub const fn desk_mut(&mut self) -> &mut DeskState {
+        &mut self.desk
     }
 
     #[must_use]
@@ -119,33 +129,6 @@ impl EditorScreen {
         LessonGuide::show(ctx, texts, &mut self.state, &self.library)
     }
 
-    /// The page of the widgets, in the place of the canvas. A widget that is
-    /// used goes to the diagram.
-    pub fn show_library(
-        &mut self,
-        ui: &mut Ui,
-        texts: &YuragiTexts,
-        settings: impl FnOnce(&mut Ui),
-    ) -> Option<LibraryAction> {
-        let Self { state, document, library, page, .. } = self;
-        let action = LibraryScreen::show(ui, texts, page, library, document, settings);
-        if let Some(LibraryAction::Use(index)) = action
-            && let Some(widget) = library.widgets().get(index)
-        {
-            state.use_widget(&widget.content);
-        }
-        match action {
-            Some(LibraryAction::Edit(index)) => {
-                if let Some(workshop) = Workshop::open(library, index) {
-                    self.enter(workshop);
-                }
-            }
-            Some(LibraryAction::New) => self.enter(Workshop::new(texts.library_new)),
-            _ => {}
-        }
-        action
-    }
-
     /// Goes on with files and questions, also while another screen shows.
     pub fn update(&mut self, ctx: &Context, texts: &'static YuragiTexts) {
         let found = self.document.update(ctx, &mut self.state, texts.editor_untitled);
@@ -211,7 +194,7 @@ impl EditorScreen {
         texts: &YuragiTexts,
         settings: impl FnOnce(&mut Ui),
     ) -> Option<EditorAction> {
-        let Self { state, document, library, shows_background, .. } = self;
+        let Self { state, document, library, desk, shows_background, .. } = self;
         if state.show().is_some() {
             CentralPanel::no_frame().show(ui, |ui| ShowCanvas::show(ui, texts, state));
             return None;
@@ -224,9 +207,9 @@ impl EditorScreen {
         let leaves = panels.top(ui, |ui| {
             EditorToolbar::show(ui, texts, state, document, shows_background, settings)
         });
-        panels.bottom(ui, |ui| StatusBar::show(ui, texts, state, document));
+        panels.bottom(ui, |ui| StatusBar::show(ui, texts, state, desk, document));
         let side = if *shows_background { Side::Background } else { Side::Nothing };
-        let wants_library = panels.show(ui, texts, state, library, side);
+        let wants_library = panels.show(ui, texts, state, library, desk, side);
         DocumentToast::show(ui.ctx(), texts, document, library, state.camera.view());
         // A window over everything keeps the keys for itself.
         if ui.memory(egui::Memory::top_modal_layer).is_none() {
@@ -241,37 +224,6 @@ impl EditorScreen {
         }
         let opens = wants_library.then_some(EditorAction::OpenLibrary);
         leaves.then_some(EditorAction::Leave).or(opens)
-    }
-
-    /// The table of a widget. Says when the person is done with it.
-    /// The speakers go with who is drawing.
-    fn enter(&mut self, mut workshop: Workshop) {
-        self.state.quiet();
-        workshop.state.room = std::mem::take(&mut self.state.room);
-        self.workshop = Some(workshop);
-    }
-
-    fn leave_workshop(&mut self) {
-        if let Some(workshop) = self.workshop.take() {
-            self.state.room = workshop.state.room;
-        }
-    }
-
-    pub fn show_workshop(&mut self, ui: &mut Ui, texts: &YuragiTexts) -> bool {
-        let Self { state, workshop, document, library, page, .. } = self;
-        let Some(open) = workshop else { return true };
-        let is_done = WorkshopScreen::show(ui, texts, open, library, document);
-        if is_done.is_some() {
-            state.room = std::mem::take(&mut open.state.room);
-            *workshop = None;
-        }
-        // A new one opens its card, to give it a name and a group.
-        if let Some(Some(index)) = is_done
-            && let Some(widget) = library.widgets().get(index)
-        {
-            page.open(index, widget);
-        }
-        is_done.is_some()
     }
 
     #[must_use]

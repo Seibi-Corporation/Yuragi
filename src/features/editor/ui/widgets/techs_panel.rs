@@ -38,10 +38,12 @@ pub fn show(ui: &mut Ui, texts: &YuragiTexts, state: &mut EditorState, library: 
         things.into_iter().filter(|one| YuragiSearch::finds(&one.name, &search)).collect();
     if !things.is_empty() {
         YuragiText::new(texts.techs_things, YuragiTypography::LABEL).show(ui);
-        for tech in &things {
-            let response = PanelTile::tech(ui, tech);
-            answer(ui, &response, state, || NewObject::Tech(tech.clone()));
-        }
+        PanelTile::grid(ui, |ui| {
+            for tech in &things {
+                let response = PanelTile::tech(ui, tech);
+                answer(ui, &response, state, || NewObject::Tech(tech.clone()));
+            }
+        });
         ui.add_space(YuragiSpacing::GAP_12);
     }
     for kind in TechKind::ALL {
@@ -50,11 +52,13 @@ pub fn show(ui: &mut Ui, texts: &YuragiTexts, state: &mut EditorState, library: 
             continue;
         }
         YuragiText::new(tech_kind_name(kind, texts), YuragiTypography::LABEL).show(ui);
-        for (name, ..) in cards {
-            let tech = Tech::new(name, kind);
-            let response = PanelTile::tech(ui, &tech);
-            answer(ui, &response, state, || NewObject::Tech(tech.clone()));
-        }
+        PanelTile::grid(ui, |ui| {
+            for (name, ..) in cards {
+                let tech = Tech::new(name, kind);
+                let response = PanelTile::tech(ui, &tech);
+                answer(ui, &response, state, || NewObject::Tech(tech.clone()));
+            }
+        });
         ui.add_space(YuragiSpacing::GAP_12);
     }
     // One that is not in the list can be added too, with its name.

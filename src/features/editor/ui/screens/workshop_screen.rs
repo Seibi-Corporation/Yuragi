@@ -1,6 +1,6 @@
 use egui::Ui;
 
-use super::super::state::{DocumentState, LibraryState, Workshop};
+use super::super::state::{DeskState, DocumentState, LibraryState, Workshop};
 use super::super::widgets::{DocumentToast, StatusBar, WorkshopAnswer, WorkshopBar};
 use super::editor_panels::{EditorPanels, Side};
 use crate::core::l10n::YuragiTexts;
@@ -16,6 +16,7 @@ impl WorkshopScreen {
         texts: &YuragiTexts,
         workshop: &mut Workshop,
         library: &mut LibraryState,
+        desk: &mut DeskState,
         document: &mut DocumentState,
     ) -> Option<Option<usize>> {
         let state = &mut workshop.state;
@@ -26,8 +27,8 @@ impl WorkshopScreen {
         }
         let answer = panels.top(ui, |ui| WorkshopBar::show(ui, texts, state));
         let title = texts.library_editing(&workshop.name);
-        panels.bottom(ui, |ui| StatusBar::show_title(ui, texts, state, &title));
-        let wants_library = panels.show(ui, texts, state, library, Side::Parts);
+        panels.bottom(ui, |ui| StatusBar::show_title(ui, texts, state, desk, &title));
+        let wants_library = panels.show(ui, texts, state, library, desk, Side::Parts);
         DocumentToast::show(ui.ctx(), texts, document, library, state.camera.view());
         if ui.memory(egui::Memory::top_modal_layer).is_none() {
             WorkshopBar::keys(ui, state);

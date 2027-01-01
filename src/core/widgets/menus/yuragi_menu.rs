@@ -24,11 +24,17 @@ impl YuragiMenu {
             .inner_margin(YuragiSpacing::GAP_12);
         // The room under the button, so a small window never cuts the menu.
         let below = button.ctx.content_rect().bottom() - button.rect.bottom();
-        let room = below - 2.0 * YuragiSpacing::GAP_12 - YuragiSpacing::GAP_16;
+        let above = button.rect.top() - button.ctx.content_rect().top();
+        // Where there is more room, when under the button there is little.
+        let goes_up = below < YuragiSizes::MENU_TALL && above > below;
+        let (room, align) =
+            if goes_up { (above, RectAlign::TOP_END) } else { (below, RectAlign::BOTTOM_END) };
+        let room = room - 2.0 * YuragiSpacing::GAP_12 - YuragiSpacing::GAP_16;
         let id = Popup::default_response_id(button);
         let was_open = Popup::is_id_open(&button.ctx, id);
         let menu = Popup::from_toggle_button_response(button)
-            .align(RectAlign::BOTTOM_END)
+            .align(align)
+            .align_alternatives(&[])
             .gap(YuragiSpacing::GAP_4)
             .close_behavior(PopupCloseBehavior::CloseOnClickOutside)
             .width(width)

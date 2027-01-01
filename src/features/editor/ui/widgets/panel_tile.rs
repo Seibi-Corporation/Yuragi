@@ -28,6 +28,18 @@ use crate::core::widgets::{
 pub struct PanelTile;
 
 impl PanelTile {
+    /// Several of them: one under the other, or in rows when there is room.
+    pub fn grid<R>(ui: &mut Ui, content: impl FnOnce(&mut Ui) -> R) -> R {
+        if columns(ui.available_width()) < 2.0 {
+            return content(ui);
+        }
+        let rows = |ui: &mut Ui| {
+            ui.spacing_mut().item_spacing = Vec2::splat(YuragiSpacing::GAP_4);
+            content(ui)
+        };
+        ui.horizontal_wrapped(rows).inner
+    }
+
     /// Something that opens a window.
     pub fn icon(ui: &mut Ui, icon: YuragiIcon, name: &str) -> Response {
         let (response, room) = frame(ui, name);
@@ -154,18 +166,30 @@ impl PanelTile {
 /// Where the lines of a class go in its small drawing.
 const SECTIONS: [f32; 2] = YuragiSizes::SAMPLE_SECTIONS;
 
+fn columns(width: f32) -> f32 {
+    ((width + YuragiSpacing::GAP_4) / (YuragiSizes::TILE + YuragiSpacing::GAP_4)).floor()
+}
+
 /// The tile with its name, and the room that is left for the drawing.
 fn frame(ui: &mut Ui, name: &str) -> (Response, Rect) {
     let colors = YuragiColors::of(ui.ctx());
     // Room for the focus ring, which the edge of the scroll would cut.
     let inset = YuragiSpacing::GAP_4;
-    let size = vec2(ui.available_width() - 2.0 * inset, YuragiSizes::SHAPE_TILE);
-    let place = ui.horizontal(|ui| {
-        ui.spacing_mut().item_spacing.x = 0.0;
-        ui.add_space(inset);
-        ui.allocate_exact_size(size, Sense::click_and_drag())
-    });
-    let (rect, response) = place.inner;
+    let is_row = ui.layout().is_horizontal();
+    let wide = if is_row {
+        // As many as fit, and all of them fill the row.
+        let all = ui.max_rect().width();
+        let count = columns(all);
+        ((all - YuragiSpacing::GAP_4 * (count - 1.0)) / count).floor() - 0.5
+    } else {
+        ui.available_width()
+    };
+    let size = vec2(wide, YuragiSizes::SHAPE_TILE);
+    let (_, room) = ui.allocate_space(size);
+    let rect = room.shrink2(vec2(inset, 0.0));
+    let id = ui.next_auto_id();
+    ui.skip_ahead_auto_ids(1);
+    let response = ui.interact(rect, id, Sense::click_and_drag());
     response.widget_info(|| WidgetInfo::labeled(Role::Button, ui.is_enabled(), name));
 
     let fill = YuragiFade::color(&response, colors.surface, colors.hover, colors.pressed);

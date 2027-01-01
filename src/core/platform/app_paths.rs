@@ -14,6 +14,12 @@ impl AppPaths {
         folders().map(|folders| folders.config_dir().join(FileNames::SETTINGS))
     }
 
+    /// Where the panels are. `None` when the computer gives no folder.
+    #[must_use]
+    pub fn desk_file() -> Option<PathBuf> {
+        folders().map(|folders| folders.config_dir().join(FileNames::DESK))
+    }
+
     /// `None` when the computer gives no folder for data.
     #[must_use]
     pub fn widgets_file() -> Option<PathBuf> {
