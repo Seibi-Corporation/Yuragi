@@ -138,7 +138,11 @@ fn check(harness: &mut AppHarness, title: &str, rect: Rect) {
 /// Where the panels over the canvas are.
 fn loose(harness: &AppHarness) -> Vec<Rect> {
     let desk = harness.state().desk();
-    desk.at(DeskPlace::Loose).into_iter().map(|kind| desk.loose_frame(kind)).collect()
+    let mut loose: Vec<_> =
+        desk.at(DeskPlace::Loose).into_iter().map(|kind| desk.loose_frame(kind)).collect();
+    let bar = egui::Id::unique("yuragi_seek");
+    loose.extend(harness.ctx.memory(|memory| memory.area_rect(bar)));
+    loose
 }
 
 /// A scroll or a panel hides all of it or a part.

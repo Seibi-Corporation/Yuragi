@@ -44,10 +44,13 @@ pub enum YuragiAction {
     PageBefore,
     Layers,
     Lock,
+    Seek,
+    CopyLook,
+    PasteLook,
 }
 
 impl YuragiAction {
-    pub const ALL: [Self; 37] = [
+    pub const ALL: [Self; 40] = [
         Self::New,
         Self::Open,
         Self::Save,
@@ -85,6 +88,9 @@ impl YuragiAction {
         Self::PageBefore,
         Self::Layers,
         Self::Lock,
+        Self::Seek,
+        Self::CopyLook,
+        Self::PasteLook,
     ];
 
     /// The keys it has until the person chooses others. `COMMAND` is Ctrl, or
@@ -129,6 +135,9 @@ impl YuragiAction {
             Self::PageBefore => command(Key::PageUp),
             Self::Layers => command(Key::K),
             Self::Lock => command_shift(Key::K),
+            Self::Seek => command(Key::F),
+            Self::CopyLook => alt(Key::C),
+            Self::PasteLook => alt(Key::V),
         }
     }
 
@@ -184,6 +193,9 @@ impl YuragiAction {
             Self::PageBefore => texts.pages_before,
             Self::Layers => texts.layers_title,
             Self::Lock => texts.layers_turn_lock,
+            Self::Seek => texts.seek_title,
+            Self::CopyLook => texts.order_look_copy,
+            Self::PasteLook => texts.order_look_paste,
         }
     }
 }
@@ -198,4 +210,8 @@ const fn command(key: Key) -> KeyboardShortcut {
 
 const fn command_shift(key: Key) -> KeyboardShortcut {
     KeyboardShortcut::new(Modifiers::COMMAND.plus(Modifiers::SHIFT), key)
+}
+
+const fn alt(key: Key) -> KeyboardShortcut {
+    KeyboardShortcut::new(Modifiers::ALT, key)
 }

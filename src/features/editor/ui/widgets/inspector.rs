@@ -2,6 +2,7 @@ use egui::{Frame, Key, Rect, ScrollArea, Ui, vec2};
 
 use super::super::super::data::models::{Shape, ShapeKind};
 use super::super::state::{EditorState, LibraryState};
+use super::align_fields::AlignFields;
 use super::animation_fields::AnimationFields;
 use super::arrange_fields::ArrangeFields;
 use super::chip_fields::ChipFields;
@@ -61,6 +62,7 @@ impl Inspector {
             FilmFields::show(ui, texts, state, library);
             if let Some(one) = state.single_connector().cloned() {
                 ConnectorFields::show(ui, texts, state, &one);
+                AlignFields::look(ui, texts, state);
             }
             if let Some(shape) = &single {
                 // The blocks are in their cell, always with the same size.
@@ -90,10 +92,12 @@ impl Inspector {
                 if is_plain && single.as_ref().is_none_or(|shape| shape.story.is_none()) {
                     TextureFields::show(ui, texts, state);
                 }
+                AlignFields::look(ui, texts, state);
                 FigureFields::combine(ui, texts, state);
                 groups(ui, texts, state);
                 if is_plain && state.selected_shapes().nth(1).is_some() {
                     ui.add_space(YuragiSpacing::GAP_16);
+                    AlignFields::show(ui, texts, state);
                     ArrangeFields::show(ui, texts, state);
                 }
                 ChipFields::part(ui, texts, state);

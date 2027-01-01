@@ -72,6 +72,8 @@ pub struct EditorState {
     pub circuit_tree: CircuitTree,
     pub(super) compiling: Option<Compiling>,
     pub(super) svg: Option<super::SvgEditing>,
+    pub(super) copied_look: Option<super::CopiedLook>,
+    pub(super) seeker: Option<super::Seeker>,
     /// The layer that takes what is new.
     pub(super) layer: u32,
     pub layer_draft: Option<super::LayerDraft>,
@@ -135,6 +137,7 @@ impl EditorState {
         let room = std::mem::take(&mut self.room);
         let video = std::mem::take(&mut self.video);
         let copied_text = std::mem::take(&mut self.copied_text);
+        let copied_look = self.copied_look.take();
         let studio = self.studio.is_some().then(Studio::default);
         *self = Self {
             diagram,
@@ -143,6 +146,7 @@ impl EditorState {
             room,
             video,
             copied_text,
+            copied_look,
             studio,
             ..Self::default()
         };

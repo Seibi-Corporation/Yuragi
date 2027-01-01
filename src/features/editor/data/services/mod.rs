@@ -1,3 +1,4 @@
+mod aligning;
 mod arithmetic;
 mod arrange;
 mod assembler;
@@ -59,6 +60,7 @@ mod reads;
 mod recipes;
 mod script_run;
 mod sections;
+mod seeking;
 mod shape_entry;
 mod skin_maker;
 mod snapping;
@@ -76,6 +78,7 @@ mod tricks;
 mod truth_table;
 mod unfolding;
 
+pub use aligning::Aligning;
 pub use arrange::{Arrange, Graph, Toward};
 pub use assembler::{Assembler, CodeProblem, CodeProblemKind};
 pub use baked_film::BakedFilm;
@@ -115,6 +118,7 @@ pub use processor::Processor;
 pub use reading::{TextKind, TextProblem, TextProblemKind};
 pub use recipes::copy_of;
 pub use sections::Sections;
+pub use seeking::{Found, Seeking};
 pub use skin_maker::SkinMaker;
 pub use snapping::{Guide, Snapping};
 use sound_file::SoundsFile;

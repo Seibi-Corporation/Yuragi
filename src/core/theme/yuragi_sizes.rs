@@ -151,6 +151,8 @@ impl YuragiSizes {
     pub const SLIDER_KNOB: f32 = 12.0;
     /// The most that the list of the pages takes of its menu.
     pub const PAGES_TALL: f32 = 180.0;
+    /// The bar that looks for words.
+    pub const SEEK: f32 = 300.0;
     /// The least that a drawing of the panel takes of a row.
     pub const TILE: f32 = 92.0;
     /// What takes a panel, and how far apart its points are.

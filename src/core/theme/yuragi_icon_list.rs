@@ -72,5 +72,13 @@ impl YuragiIcons {
         Self::EYE_CLOSED,
         Self::LOCK,
         Self::LOCK_OPEN,
+        Self::ALIGN_LEFT,
+        Self::ALIGN_CENTER,
+        Self::ALIGN_RIGHT,
+        Self::ALIGN_TOP,
+        Self::ALIGN_MIDDLE,
+        Self::ALIGN_BOTTOM,
+        Self::GAPS_ACROSS,
+        Self::GAPS_DOWN,
     ];
 }

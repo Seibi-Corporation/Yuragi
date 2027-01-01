@@ -1,0 +1,59 @@
+{
+  "@@locale": "en",
+  "orderAlign": "In line",
+  "@orderAlign": {
+    "description": "Over the buttons that put several things in line."
+  },
+  "orderGaps": "With the same gap",
+  "@orderGaps": {
+    "description": "Over the buttons that leave the same gap between several things."
+  },
+  "orderLeft": "By their left side",
+  "@orderLeft": {
+    "description": "Button: aligns."
+  },
+  "orderCenter": "By their middle, one under the other",
+  "@orderCenter": {
+    "description": "Button: aligns."
+  },
+  "orderRight": "By their right side",
+  "@orderRight": {
+    "description": "Button: aligns."
+  },
+  "orderTop": "By their top",
+  "@orderTop": {
+    "description": "Button: aligns."
+  },
+  "orderMiddle": "By their middle, one beside the other",
+  "@orderMiddle": {
+    "description": "Button: aligns."
+  },
+  "orderBottom": "By their bottom",
+  "@orderBottom": {
+    "description": "Button: aligns."
+  },
+  "orderAcross": "The same gap from side to side",
+  "@orderAcross": {
+    "description": "Button: the same gap between each one and the next."
+  },
+  "orderDown": "The same gap from top to bottom",
+  "@orderDown": {
+    "description": "Button: the same gap between each one and the next."
+  },
+  "orderSameSize": "The size of the first",
+  "@orderSameSize": {
+    "description": "Button: all of them get the size of the first one that was selected."
+  },
+  "orderLook": "Style",
+  "@orderLook": {
+    "description": "Over the buttons that copy a style."
+  },
+  "orderLookCopy": "Copy the style",
+  "@orderLookCopy": {
+    "description": "Button: keeps the colors of what is selected."
+  },
+  "orderLookPaste": "Paste the style",
+  "@orderLookPaste": {
+    "description": "Button: gives those colors to what is selected."
+  }
+}

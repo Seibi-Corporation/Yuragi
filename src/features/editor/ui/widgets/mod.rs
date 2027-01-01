@@ -1,3 +1,4 @@
+mod align_fields;
 mod animation_editor;
 mod animation_fields;
 mod animation_preview;
@@ -91,6 +92,7 @@ mod rig_panel;
 mod save_question;
 mod scene_painter;
 mod sections_painter;
+mod seek_bar;
 mod shape_painter;
 mod shapes_panel;
 mod shortcuts;
@@ -174,4 +176,5 @@ pub use desk_menu::DeskMenu;
 pub use layers_panel::LayersPanel;
 pub use pages_menu::page_tabs;
 pub use panel_grip::{PanelGrip, edge, panel_name};
+pub use seek_bar::SeekBar;
 pub use svg_window::SvgWindow;

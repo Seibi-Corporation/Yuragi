@@ -39,6 +39,12 @@ impl Shortcuts {
         if YuragiKeys::pressed(ui, YuragiAction::Layers) {
             state.shows_layers = !state.shows_layers;
         }
+        if YuragiKeys::pressed(ui, YuragiAction::CopyLook) {
+            state.copy_look();
+        }
+        if YuragiKeys::pressed(ui, YuragiAction::PasteLook) {
+            state.paste_look();
+        }
         if YuragiKeys::pressed(ui, YuragiAction::Lock) {
             state.turn_lock();
         }

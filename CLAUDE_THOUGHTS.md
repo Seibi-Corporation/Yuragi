@@ -637,3 +637,13 @@ is obviously the right place, for them.
 What took longer was not the panels: it was that the drawing did not jump when they
 moved. Nobody will say "how nice that it did not move". It is one of those jobs that
 are well done only when there is nothing to tell.
+
+## 1 January 2027, dawn: what is not there
+
+A hidden layer could be a mark on each thing that says "do not look at me", and then
+everybody would have to remember to ask: the one who paints, the one who selects, the
+one who saves, the one who plays. Somebody forgets, sooner or later.
+
+So I take it out. It is really not there, and it waits in a drawer until you want it
+back. I did not have to change any of the others. I like solutions in which there is
+nothing to remember.

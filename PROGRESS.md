@@ -421,10 +421,22 @@ A system apart, in its own group of the library, in blocks and pixels.
 - What is drawn stays still when a panel comes or goes. A menu with no room under
   its button opens over it.
 
-**Batch 14, order and exports**
+**Batch 14, order**
 
-- Pages, layers, groups and locks.
-- Align, distribute, find and replace, copy a style.
+- Documents with several pages: tabs under the canvas, and a menu to name, copy,
+  move and take them out. Each one remembers where it was seen, and undoing goes
+  to the page where the step was. A file with one page still opens in an older app.
+- Layers: a panel where each one is seen or not, and locked or not. What is new
+  goes to the one in use. A hidden layer is out of the diagram until it is back.
+- Anything can be locked: it does not move, change or go away until it is let go.
+- Several things in line by any side, with the same gap, or with the size of the
+  first. A group goes as one.
+- The style of one for the others, also between connectors.
+- Find and replace in all the pages, without minding capitals or accents.
+- Not done: a block that goes to another page while the diagram is used.
+
+**Batch 14d, exports**
+
 - Export to PNG, SVG, PDF, an animated GIF, and a video of the timeline.
 - Record Yuragi in a video while it is used, with sound: which microphone, or
   none, what part of the window, and the quality. A mark shows while it records.

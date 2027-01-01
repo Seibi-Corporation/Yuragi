@@ -53,3 +53,25 @@ impl Scene {
         harness
     }
 }
+
+impl Scene {
+    /// Everything selected, to put it in line.
+    pub fn open_order(self) -> AppHarness {
+        let mut harness = self.open_sample();
+        harness.state_mut().editor_mut().select_all();
+        harness.run();
+        harness
+    }
+
+    /// The bar that looks for words, with something found.
+    pub fn open_seeking(self) -> AppHarness {
+        let mut harness = self.open_sample();
+        let editor = harness.state_mut().editor_mut();
+        editor.start_seeking();
+        let seeker = editor.seeker_mut().unwrap();
+        (seeker.words, seeker.with) = ("lamp".to_owned(), "Light".to_owned());
+        editor.seek_next(false);
+        harness.run();
+        harness
+    }
+}

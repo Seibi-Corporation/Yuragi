@@ -1869,6 +1869,34 @@ pub struct YuragiTexts {
     pub motion_noise_list: &'static str,
     /// A piece of the timeline: at that moment the object does what it does when it is pressed. In the code of the timeline it is written the same.
     pub motion_use_move: &'static str,
+    /// Over the buttons that put several things in line.
+    pub order_align: &'static str,
+    /// Over the buttons that leave the same gap between several things.
+    pub order_gaps: &'static str,
+    /// Button: aligns.
+    pub order_left: &'static str,
+    /// Button: aligns.
+    pub order_center: &'static str,
+    /// Button: aligns.
+    pub order_right: &'static str,
+    /// Button: aligns.
+    pub order_top: &'static str,
+    /// Button: aligns.
+    pub order_middle: &'static str,
+    /// Button: aligns.
+    pub order_bottom: &'static str,
+    /// Button: the same gap between each one and the next.
+    pub order_across: &'static str,
+    /// Button: the same gap between each one and the next.
+    pub order_down: &'static str,
+    /// Button: all of them get the size of the first one that was selected.
+    pub order_same_size: &'static str,
+    /// Over the buttons that copy a style.
+    pub order_look: &'static str,
+    /// Button: keeps the colors of what is selected.
+    pub order_look_copy: &'static str,
+    /// Button: gives those colors to what is selected.
+    pub order_look_paste: &'static str,
     /// Menu of the pages of a document.
     pub pages_title: &'static str,
     /// The button of the pages, with the one that is seen.
@@ -1991,6 +2019,26 @@ pub struct YuragiTexts {
     pub reading_circle: &'static str,
     /// A way to put in order.
     pub reading_grid: &'static str,
+    /// An action with keys.
+    pub seek_title: &'static str,
+    /// Field.
+    pub seek_words: &'static str,
+    /// Field.
+    pub seek_with: &'static str,
+    /// Nothing was found.
+    pub seek_none: &'static str,
+    /// How many things have the words.
+    seek_count_template: &'static str,
+    /// The one that is seen.
+    seek_place_template: &'static str,
+    /// Button.
+    pub seek_before: &'static str,
+    /// Button.
+    pub seek_next: &'static str,
+    /// Button: changes the one that is seen.
+    pub seek_replace: &'static str,
+    /// Button: changes all of them, in every page.
+    pub seek_replace_all: &'static str,
     /// Name of the theme selector
     pub settings_theme: &'static str,
     /// Follows the light or dark mode of the computer
@@ -4106,6 +4154,20 @@ impl YuragiTexts {
         motion_noise_hear: "Hear it",
         motion_noise_list: "Sound",
         motion_use_move: "use",
+        order_align: "In line",
+        order_gaps: "With the same gap",
+        order_left: "By their left side",
+        order_center: "By their middle, one under the other",
+        order_right: "By their right side",
+        order_top: "By their top",
+        order_middle: "By their middle, one beside the other",
+        order_bottom: "By their bottom",
+        order_across: "The same gap from side to side",
+        order_down: "The same gap from top to bottom",
+        order_same_size: "The size of the first",
+        order_look: "Style",
+        order_look_copy: "Copy the style",
+        order_look_paste: "Paste the style",
         pages_title: "Pages",
         pages_title_now_template: "Pages: {name}, {count} in all",
         pages_number_template: "Page {number}",
@@ -4167,6 +4229,16 @@ impl YuragiTexts {
         reading_organic: "Loose, near who it is joined to",
         reading_circle: "In a circle",
         reading_grid: "In rows",
+        seek_title: "Find and replace",
+        seek_words: "Find",
+        seek_with: "Replace with",
+        seek_none: "It is nowhere",
+        seek_count_template: "Places: {count}",
+        seek_place_template: "{number} of {count}",
+        seek_before: "The one before",
+        seek_next: "The next one",
+        seek_replace: "Replace",
+        seek_replace_all: "Replace all",
         settings_theme: "Theme",
         settings_theme_system: "System",
         settings_theme_light: "Light",
@@ -5692,6 +5764,20 @@ impl YuragiTexts {
         motion_noise_hear: "Escucharlo",
         motion_noise_list: "Sonido",
         motion_use_move: "usar",
+        order_align: "Alinear",
+        order_gaps: "Con el mismo espacio",
+        order_left: "Por la izquierda",
+        order_center: "Por el centro, uno bajo otro",
+        order_right: "Por la derecha",
+        order_top: "Por arriba",
+        order_middle: "Por el centro, uno junto a otro",
+        order_bottom: "Por abajo",
+        order_across: "El mismo espacio a lo ancho",
+        order_down: "El mismo espacio a lo alto",
+        order_same_size: "El tamaño del primero",
+        order_look: "Estilo",
+        order_look_copy: "Copiar el estilo",
+        order_look_paste: "Pegar el estilo",
         pages_title: "Páginas",
         pages_title_now_template: "Páginas: {name}, {count} en total",
         pages_number_template: "Página {number}",
@@ -5753,6 +5839,16 @@ impl YuragiTexts {
         reading_organic: "Libre, cerca de lo que se une",
         reading_circle: "En círculo",
         reading_grid: "En filas",
+        seek_title: "Buscar y cambiar",
+        seek_words: "Buscar",
+        seek_with: "Cambiar por",
+        seek_none: "No está en ninguna parte",
+        seek_count_template: "Lugares: {count}",
+        seek_place_template: "{number} de {count}",
+        seek_before: "El anterior",
+        seek_next: "El siguiente",
+        seek_replace: "Cambiar",
+        seek_replace_all: "Cambiar todos",
         settings_theme: "Tema",
         settings_theme_system: "Sistema",
         settings_theme_light: "Claro",
@@ -6966,6 +7062,18 @@ impl YuragiTexts {
     #[must_use]
     pub fn reading_not_closed(&self, line: &str) -> String {
         self.reading_not_closed_template.replace("{line}", line)
+    }
+
+    /// How many things have the words.
+    #[must_use]
+    pub fn seek_count(&self, count: &str) -> String {
+        self.seek_count_template.replace("{count}", count)
+    }
+
+    /// The one that is seen.
+    #[must_use]
+    pub fn seek_place(&self, number: &str, count: &str) -> String {
+        self.seek_place_template.replace("{number}", number).replace("{count}", count)
     }
 
     /// Name of the button of a shortcut

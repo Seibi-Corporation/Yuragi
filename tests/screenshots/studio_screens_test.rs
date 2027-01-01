@@ -142,3 +142,9 @@ fn editor_pages() {
     every_scene("editor_pages_menu", Scene::open_pages_menu);
     every_scene("editor_layers", Scene::open_layers);
 }
+
+#[test]
+fn editor_order() {
+    every_scene("editor_order", Scene::open_order);
+    every_scene("editor_seeking", Scene::open_seeking);
+}

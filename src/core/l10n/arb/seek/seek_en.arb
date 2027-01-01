@@ -1,0 +1,56 @@
+{
+  "@@locale": "en",
+  "seekTitle": "Find and replace",
+  "@seekTitle": {
+    "description": "An action with keys."
+  },
+  "seekWords": "Find",
+  "@seekWords": {
+    "description": "Field."
+  },
+  "seekWith": "Replace with",
+  "@seekWith": {
+    "description": "Field."
+  },
+  "seekNone": "It is nowhere",
+  "@seekNone": {
+    "description": "Nothing was found."
+  },
+  "seekCount": "Places: {count}",
+  "@seekCount": {
+    "description": "How many things have the words.",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "seekPlace": "{number} of {count}",
+  "@seekPlace": {
+    "description": "The one that is seen.",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "seekBefore": "The one before",
+  "@seekBefore": {
+    "description": "Button."
+  },
+  "seekNext": "The next one",
+  "@seekNext": {
+    "description": "Button."
+  },
+  "seekReplace": "Replace",
+  "@seekReplace": {
+    "description": "Button: changes the one that is seen."
+  },
+  "seekReplaceAll": "Replace all",
+  "@seekReplaceAll": {
+    "description": "Button: changes all of them, in every page."
+  }
+}
