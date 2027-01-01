@@ -3,6 +3,7 @@
 pub mod app_harness;
 pub mod bench;
 pub mod circuit_scenes;
+mod compiler_scenes;
 pub mod contrast;
 pub mod cube_scenes;
 pub mod fake_files;

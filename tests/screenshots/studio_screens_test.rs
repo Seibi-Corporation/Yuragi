@@ -112,3 +112,12 @@ fn learn() {
 fn editor_guide() {
     every_scene("editor_guide", Scene::open_guide);
 }
+
+#[test]
+fn editor_compiler() {
+    every_scene("editor_compiler", Scene::open_compiler);
+    every_scene("editor_compiler_words", Scene::open_compiler_words);
+    every_scene("editor_compiler_orders", Scene::open_compiler_orders);
+    every_scene("editor_compiler_wrong", Scene::open_wrong_compiler);
+    every_scene("editor_easy_processor", Scene::open_easy_processor);
+}

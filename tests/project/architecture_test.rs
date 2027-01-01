@@ -47,7 +47,7 @@ fn features_keep_their_shape() {
                 "services",
                 "recipes" | "reading" | "arrange" | "tricks" | "examples" | "demos" | "cubes"
                 | "stories" | "tales" | "techs" | "pictures" | "cube_pack" | "cube_skins"
-                | "circuits",
+                | "circuits" | "compiling",
                 _,
             ] => true,
             ["ui", folder, _] => ["screens", "state", "widgets"].contains(folder),

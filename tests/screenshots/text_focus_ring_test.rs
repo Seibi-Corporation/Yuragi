@@ -54,7 +54,7 @@ fn a_circuit_with_a_memory_shows_its_ring() {
 fn every_device_shows_its_ring() {
     // 21 of the bars and the panel, 21 to add, 22 of the processor and the 12
     // parts.
-    walk(Scene::open_devices, 77);
+    walk(Scene::open_devices, 79);
 }
 
 #[test]
@@ -124,5 +124,19 @@ fn a_circuit_that_is_selected_shows_its_ring() {
 #[test]
 fn every_branch_of_the_circuits_shows_its_ring() {
     // The bars and the panel, the search, the six branches and what is open.
-    walk(Scene::open_circuits, 44);
+    walk(Scene::open_circuits, 45);
+}
+
+#[test]
+fn the_compiler_shows_its_ring() {
+    // The program, the three steps, what is seen, and the three buttons.
+    walk(Scene::open_compiler, 8);
+    walk(Scene::open_compiler_orders, 8);
+    // Without the two that use it.
+    walk(Scene::open_wrong_compiler, 6);
+}
+
+#[test]
+fn a_processor_in_the_easy_language_shows_its_ring() {
+    walk(Scene::open_easy_processor, 63);
 }

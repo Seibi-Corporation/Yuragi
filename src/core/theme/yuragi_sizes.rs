@@ -139,6 +139,16 @@ impl YuragiSizes {
     pub const FROM_TEXT_FIELD: [f32; 2] = [120.0, 440.0];
     pub const FROM_TEXT_AROUND: f32 = 376.0;
     pub const FROM_TEXT_KIND: f32 = 80.0;
+    /// The least that a tree of a program gets small while it is looked at.
+    pub const TREE_LEAST: f32 = 0.8;
+    /// How wide a letter of a program is in its tree, more or less.
+    pub const CODE_LETTER: f32 = 9.0;
+    /// What an arrow moves something that is larger than its place.
+    pub const VIEW_STEP: f32 = 48.0;
+    /// The program of a processor, beside the diagram.
+    pub const CODE_FIELD: f32 = 176.0;
+    /// Where what an order is about begins.
+    pub const COMPILER_ABOUT: f32 = 232.0;
     /// The most letters of a line that a problem repeats.
     pub const SAID: usize = 40;
     /// Width of the horizontal logo on the start screen.

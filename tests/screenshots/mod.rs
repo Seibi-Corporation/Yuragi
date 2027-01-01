@@ -1,5 +1,6 @@
 mod blocks_film_test;
 mod circuits_film_test;
+mod compiler_film_test;
 mod cubes_film_test;
 mod draw_film_test;
 mod film_focus_ring_test;

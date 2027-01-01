@@ -1,0 +1,165 @@
+{
+  "@@locale": "en",
+  "compilerTitle": "Compiler",
+  "@compilerTitle": {
+    "description": "Title of the window that turns a program into orders for the processor."
+  },
+  "compilerHint": "Write in an easy language, in English or in Spanish. At the side, you see what the compiler does with it.",
+  "@compilerHint": {
+    "description": "Under the title of the compiler."
+  },
+  "compilerProgram": "Your program",
+  "@compilerProgram": {
+    "description": "The field where a program is written."
+  },
+  "compilerSee": "What to see",
+  "@compilerSee": {
+    "description": "Choice: the words, the tree or the orders of a program."
+  },
+  "compilerWords": "1. Words",
+  "@compilerWords": {
+    "description": "First step of a compiler: the words of the program."
+  },
+  "compilerTree": "2. Tree",
+  "@compilerTree": {
+    "description": "Second step of a compiler: the tree of the program."
+  },
+  "compilerOrders": "3. Orders",
+  "@compilerOrders": {
+    "description": "Third step of a compiler: the orders for the processor."
+  },
+  "compilerWordsCount": "{count} words",
+  "@compilerWordsCount": {
+    "description": "How many words a program has.",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "compilerTreeCount": "A tree of {count} parts",
+  "@compilerTreeCount": {
+    "description": "How many parts the tree of a program has.",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "compilerOrdersCount": "{count} orders. The number is the line of your program.",
+  "@compilerOrdersCount": {
+    "description": "How many orders a program has.",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "compilerUse": "Use it in the processor",
+  "@compilerUse": {
+    "description": "Button: the processor gets this program."
+  },
+  "compilerTreeUse": "Put the tree on the canvas",
+  "@compilerTreeUse": {
+    "description": "Button: the tree of the program goes to the diagram."
+  },
+  "compilerOpen": "Open the compiler",
+  "@compilerOpen": {
+    "description": "Button of a processor."
+  },
+  "compilerLanguage": "Language",
+  "@compilerLanguage": {
+    "description": "Choice: how the program of a processor is written."
+  },
+  "compilerEasy": "Easy",
+  "@compilerEasy": {
+    "description": "Choice: the easy language."
+  },
+  "compilerHard": "Orders",
+  "@compilerHard": {
+    "description": "Choice: the orders of the processor, one by one."
+  },
+  "compilerLanguageHint": "x = 1, if, else, while, repeat, show, print \"text\", function, return, v = [1, 2]. Also in Spanish.",
+  "@compilerLanguageHint": {
+    "description": "The words of the easy language."
+  },
+  "compilerExample": "// Puts a list in order and shows it\nv = [7, 3, 9, 1, 6]\nn = 5\ni = 0\nwhile i < n {\n    j = 0\n    while j < n - 1 {\n        if v[j] > v[j + 1] {\n            t = v[j]\n            v[j] = v[j + 1]\n            v[j + 1] = t\n        }\n        j = j + 1\n    }\n    i = i + 1\n}\ni = 0\nrepeat n {\n    show v[i]\n    i = i + 1\n}",
+  "@compilerExample": {
+    "description": "A program to begin with. Its words are of the easy language."
+  },
+  "compilerProblemMissing": "Line {line}: something is missing at the end.",
+  "@compilerProblemMissing": {
+    "description": "A problem of a program.",
+    "placeholders": {
+      "line": {
+        "type": "String"
+      }
+    }
+  },
+  "compilerProblemUnexpected": "Line {line}: “{word}” does not go there.",
+  "@compilerProblemUnexpected": {
+    "description": "A problem of a program.",
+    "placeholders": {
+      "line": {
+        "type": "String"
+      },
+      "word": {
+        "type": "String"
+      }
+    }
+  },
+  "compilerProblemNotClosed": "Line {line}: a brace or a quote is not closed.",
+  "@compilerProblemNotClosed": {
+    "description": "A problem of a program.",
+    "placeholders": {
+      "line": {
+        "type": "String"
+      }
+    }
+  },
+  "compilerProblemName": "Line {line}: nobody said what “{word}” is.",
+  "@compilerProblemName": {
+    "description": "A problem of a program.",
+    "placeholders": {
+      "line": {
+        "type": "String"
+      },
+      "word": {
+        "type": "String"
+      }
+    }
+  },
+  "compilerProblemCount": "Line {line}: “{word}” needs another number of values.",
+  "@compilerProblemCount": {
+    "description": "A problem of a program.",
+    "placeholders": {
+      "line": {
+        "type": "String"
+      },
+      "word": {
+        "type": "String"
+      }
+    }
+  },
+  "compilerProblemList": "Line {line}: the list “{word}” does not have that place.",
+  "@compilerProblemList": {
+    "description": "A problem of a program.",
+    "placeholders": {
+      "line": {
+        "type": "String"
+      },
+      "word": {
+        "type": "String"
+      }
+    }
+  },
+  "compilerProblemLong": "Line {line}: the program does not fit in the processor.",
+  "@compilerProblemLong": {
+    "description": "A problem of a program.",
+    "placeholders": {
+      "line": {
+        "type": "String"
+      }
+    }
+  }
+}

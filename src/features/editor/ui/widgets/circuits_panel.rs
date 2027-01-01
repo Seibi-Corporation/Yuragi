@@ -9,7 +9,7 @@ use super::circuit_names::{circuit_group_name, circuit_name};
 use super::panel_tile::PanelTile;
 use super::shapes_panel::answer;
 use crate::core::l10n::{YuragiSearch, YuragiTexts};
-use crate::core::theme::{YuragiColors, YuragiSpacing, YuragiTypography};
+use crate::core::theme::{YuragiColors, YuragiIcons, YuragiSpacing, YuragiTypography};
 use crate::core::widgets::{YuragiFold, YuragiText, YuragiTextField};
 
 /// The circuits that are ready, as a tree: from a gate to a computer.
@@ -18,6 +18,10 @@ pub fn show(ui: &mut Ui, texts: &YuragiTexts, state: &mut EditorState) {
     let muted = YuragiColors::of(ui.ctx()).muted;
     YuragiText::new(texts.circuits_hint, YuragiTypography::CAPTION).color(muted).show(ui);
     ui.add_space(YuragiSpacing::GAP_12);
+    if PanelTile::icon(ui, YuragiIcons::FROM_TEXT, texts.compiler_title).clicked() {
+        state.open_compiler(None, texts.compiler_example);
+    }
+    ui.add_space(YuragiSpacing::GAP_8);
     let search = state.circuit_tree.search.trim().to_owned();
     let is_found = |kind: &&CircuitKind| YuragiSearch::finds(circuit_name(**kind, texts), &search);
     let mut has_some = false;

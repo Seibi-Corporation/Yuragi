@@ -2,8 +2,8 @@ use egui::{CentralPanel, Context, Frame, Panel, Stroke, Ui};
 
 use super::super::state::{EditorState, Habits, LibraryState};
 use super::super::widgets::{
-    AnimationEditor, BackgroundPanel, BlocksPanel, Canvas, CurveEditor, DropHint, FilmPanel,
-    FromTextWindow, Inspector, PartsPanel, PlayBar, PlayCanvas, ShapesPanel, Shortcuts,
+    AnimationEditor, BackgroundPanel, BlocksPanel, Canvas, CompilerWindow, CurveEditor, DropHint,
+    FilmPanel, FromTextWindow, Inspector, PartsPanel, PlayBar, PlayCanvas, ShapesPanel, Shortcuts,
     SoundFields, TimesPanel, TruthWindow, VideoWindow,
 };
 use super::studio_panels::StudioPanels;
@@ -116,6 +116,7 @@ impl EditorPanels {
             DropHint::show(ui, texts, state.camera.view());
         }
         FromTextWindow::show(ui.ctx(), texts, state);
+        CompilerWindow::show(ui.ctx(), texts, state);
         let place = state.camera.view();
         let seconds =
             (!state.diagram().shapes().is_empty()).then(|| state.diagram().film().seconds);

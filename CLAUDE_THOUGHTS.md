@@ -605,3 +605,14 @@ movement is smooth I am almost never wrong, and there is almost nothing to write
 
 It works with minus zero too, and with the numbers that are not numbers. Lossless means
 that you do not get to decide which bits were important.
+
+## 31 December 2026, later: two words for the same thing
+
+Somebody who writes `mientras` should not find `while` in their tree. I had made the
+compiler understand Spanish and answer in English, and I did not see it until I looked
+at the picture. Understanding somebody is half of it. The other half is to answer in
+the words that they used.
+
+I like that the three steps are in sight. A compiler is a place where people usually
+meet only the error messages, and there is so much going on behind them: a line of
+letters becomes words, the words become a tree, and the tree lies down again as orders.

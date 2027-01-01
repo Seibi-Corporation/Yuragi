@@ -80,6 +80,9 @@ pub struct Chip {
     /// Drawn as a rectangle with its sign, and not with its own shape.
     #[serde(default, skip_serializing_if = "std::ops::Not::not")]
     pub is_box: bool,
+    /// The program of a processor is in the easy language, and not in orders.
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub is_easy: bool,
 }
 
 const fn two() -> u8 {
@@ -140,6 +143,7 @@ impl Chip {
             is_signed: false,
             is_reversed: false,
             is_box: false,
+            is_easy: false,
         }
     }
 

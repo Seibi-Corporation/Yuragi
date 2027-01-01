@@ -3,6 +3,7 @@ use std::sync::Arc;
 use super::super::models::{Chip, ShiftWay, Signal};
 use super::arithmetic::Arithmetic;
 use super::assembler::{Assembler, Instruction, Operand, Operation, Sum, When};
+use super::compiling::Compiled;
 
 /// A processor that does one line of its program each time its clock goes up.
 #[derive(Debug, Clone, PartialEq)]
@@ -29,7 +30,13 @@ impl Processor {
 
     #[must_use]
     pub fn new(chip: &Chip, code: &str) -> Self {
-        Self::with(Assembler::read(code).ok().map(Arc::new), chip.bits)
+        let orders = if chip.is_easy {
+            Compiled::of(code, chip.bits).ok().map(|done| done.assembly())
+        } else {
+            Some(code.to_owned())
+        };
+        let program = orders.and_then(|orders| Assembler::read(&orders).ok());
+        Self::with(program.map(Arc::new), chip.bits)
     }
 
     fn with(program: Option<Arc<Vec<Instruction>>>, bits: u8) -> Self {

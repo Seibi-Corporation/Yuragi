@@ -381,6 +381,18 @@ A system apart, in its own group of the library, in blocks and pixels.
 - `BakedFilm` bakes the tracks of the timeline, picture by picture, and gives back
   the poses of any of them. Nothing of the app shows it yet.
 
+**Batch 13n, a compiler**
+
+- An easy language for the processor, in English or in Spanish: numbers, lists,
+  `if`, `while`, `repeat`, functions that call themselves, and texts.
+- A window shows what the compiler does while it is written: the words, the tree
+  and the orders, each one with the line that it comes from. What is wrong says
+  its line and why.
+- The program goes to the processor, and the tree goes to the diagram in loose
+  pieces. A processor is written in the easy language or order by order, and
+  nothing is lost between them.
+- It works without a mouse: the arrows move what is larger than its place.
+
 **Batch 14, order and exports**
 
 - Pages, layers, groups and locks.

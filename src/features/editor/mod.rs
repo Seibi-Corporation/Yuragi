@@ -20,22 +20,23 @@ pub use data::repositories::{
 };
 pub use data::services::{
     Arrange, Assembler, BakedFilm, Brought, Cells, CellsText, ChipSymbol, Circuit, CodeProblem,
-    CodeProblemKind, Combining, ConnectorRoute, CubeLook, CubeNews, CubePack, Cue, DEMO_SIZE,
-    Devices, DiagramFile, DigitShape, DrawingMaker, DrawingMesh, DrawnPicture, Example, Figure,
-    FilmText, Fork, Graph, Guide, ImageTracer, Lanes, Line, LinePath, Logic, Logo, LogoPack, Mood,
-    MotionProblem, MotionProblemKind, MotionText, NoiseMaker, Outline, PackFile, PackReader,
-    PictureReader, PictureSource, Player, Prop, PropKind, STORY_SIZE, Scene, Sections, Shot,
-    SkinMaker, Snapping, SoundMixer, SoundReader, SvgReader, TECHS, TechPlaces, Telling, TextKind,
-    TextProblem, TextProblemKind, Token, Tone, ToneMixer, Toward, Trace, Traces, TruthTable,
-    UnfoldWords, World, cell_at, circuit, copy_of, corner_of, cut, demo, particles, picture_of,
-    piece, scenes, story_place, story_steps, techs, unfold,
+    CodeProblemKind, Combining, CompileProblem, CompileProblemKind, Compiled, ConnectorRoute,
+    CubeLook, CubeNews, CubePack, Cue, DEMO_SIZE, Devices, DiagramFile, DigitShape, DrawingMaker,
+    DrawingMesh, DrawnPicture, Example, Figure, FilmText, Fork, Graph, Guide, ImageTracer, Lanes,
+    Line, LinePath, Logic, Logo, LogoPack, Mood, MotionProblem, MotionProblemKind, MotionText,
+    NoiseMaker, Outline, PackFile, PackReader, PictureReader, PictureSource, Player, Processor,
+    Prop, PropKind, STORY_SIZE, Scene, Sections, Shot, SkinMaker, Snapping, SoundMixer,
+    SoundReader, SvgReader, TECHS, TechPlaces, Telling, TextKind, TextProblem, TextProblemKind,
+    Token, Tone, ToneMixer, Toward, Trace, Traces, TruthTable, UnfoldWords, World, cell_at,
+    circuit, copy_of, corner_of, cut, demo, particles, picture_of, piece, scenes, story_place,
+    story_steps, techs, unfold,
 };
 pub use ui::screens::{EditorAction, EditorScreen, LearnAction, LearnScreen};
 pub use ui::state::{
-    AnimationEditing, BlocksTable, Camera, CubeBrush, CurveEditing, CurveTarget, DocumentAction,
-    DocumentState, EditorState, FromText, Gesture, Grip, Held, KnotId, KnotPart, Learning,
-    LibraryAction, LibraryNotice, LibraryPage, LibraryState, LogoDesk, Moment, NewObject, Notice,
-    Order, PackShelf, PanelGroup, Parade, Piece, Reel, Show, SoundRoom, Stage, Studio, StudioTab,
-    VideoDesk, VideoProgress, VideoWork, Voice, Wanted, Workshop,
+    AnimationEditing, BlocksTable, Camera, CompileStep, Compiling, CubeBrush, CurveEditing,
+    CurveTarget, DocumentAction, DocumentState, EditorState, FromText, Gesture, Grip, Held, KnotId,
+    KnotPart, Learning, LibraryAction, LibraryNotice, LibraryPage, LibraryState, LogoDesk, Moment,
+    NewObject, Notice, Order, PackShelf, PanelGroup, Parade, Piece, Reel, Show, SoundRoom, Stage,
+    Studio, StudioTab, VideoDesk, VideoProgress, VideoWork, Voice, Wanted, Workshop,
 };
 pub use ui::widgets::{DemoPainter, EditorCommand, FilmCamera, FilmOrder, PhotoCache, about};

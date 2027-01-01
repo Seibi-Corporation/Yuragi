@@ -511,6 +511,56 @@ pub struct YuragiTexts {
     pub circuits_kind_cache: &'static str,
     /// Name of a circuit that is ready to open.
     pub circuits_kind_computer: &'static str,
+    /// Title of the window that turns a program into orders for the processor.
+    pub compiler_title: &'static str,
+    /// Under the title of the compiler.
+    pub compiler_hint: &'static str,
+    /// The field where a program is written.
+    pub compiler_program: &'static str,
+    /// Choice: the words, the tree or the orders of a program.
+    pub compiler_see: &'static str,
+    /// First step of a compiler: the words of the program.
+    pub compiler_words: &'static str,
+    /// Second step of a compiler: the tree of the program.
+    pub compiler_tree: &'static str,
+    /// Third step of a compiler: the orders for the processor.
+    pub compiler_orders: &'static str,
+    /// How many words a program has.
+    compiler_words_count_template: &'static str,
+    /// How many parts the tree of a program has.
+    compiler_tree_count_template: &'static str,
+    /// How many orders a program has.
+    compiler_orders_count_template: &'static str,
+    /// Button: the processor gets this program.
+    pub compiler_use: &'static str,
+    /// Button: the tree of the program goes to the diagram.
+    pub compiler_tree_use: &'static str,
+    /// Button of a processor.
+    pub compiler_open: &'static str,
+    /// Choice: how the program of a processor is written.
+    pub compiler_language: &'static str,
+    /// Choice: the easy language.
+    pub compiler_easy: &'static str,
+    /// Choice: the orders of the processor, one by one.
+    pub compiler_hard: &'static str,
+    /// The words of the easy language.
+    pub compiler_language_hint: &'static str,
+    /// A program to begin with. Its words are of the easy language.
+    pub compiler_example: &'static str,
+    /// A problem of a program.
+    compiler_problem_missing_template: &'static str,
+    /// A problem of a program.
+    compiler_problem_unexpected_template: &'static str,
+    /// A problem of a program.
+    compiler_problem_not_closed_template: &'static str,
+    /// A problem of a program.
+    compiler_problem_name_template: &'static str,
+    /// A problem of a program.
+    compiler_problem_count_template: &'static str,
+    /// A problem of a program.
+    compiler_problem_list_template: &'static str,
+    /// A problem of a program.
+    compiler_problem_long_template: &'static str,
     /// Name of a block with energy
     pub cubes_stone: &'static str,
     /// Name of a block with energy
@@ -3215,6 +3265,31 @@ impl YuragiTexts {
         circuits_kind_dma: "Direct copy (DMA)",
         circuits_kind_cache: "Cache",
         circuits_kind_computer: "8-bit computer",
+        compiler_title: "Compiler",
+        compiler_hint: "Write in an easy language, in English or in Spanish. At the side, you see what the compiler does with it.",
+        compiler_program: "Your program",
+        compiler_see: "What to see",
+        compiler_words: "1. Words",
+        compiler_tree: "2. Tree",
+        compiler_orders: "3. Orders",
+        compiler_words_count_template: "{count} words",
+        compiler_tree_count_template: "A tree of {count} parts",
+        compiler_orders_count_template: "{count} orders. The number is the line of your program.",
+        compiler_use: "Use it in the processor",
+        compiler_tree_use: "Put the tree on the canvas",
+        compiler_open: "Open the compiler",
+        compiler_language: "Language",
+        compiler_easy: "Easy",
+        compiler_hard: "Orders",
+        compiler_language_hint: "x = 1, if, else, while, repeat, show, print \"text\", function, return, v = [1, 2]. Also in Spanish.",
+        compiler_example: "// Puts a list in order and shows it\nv = [7, 3, 9, 1, 6]\nn = 5\ni = 0\nwhile i < n {\n    j = 0\n    while j < n - 1 {\n        if v[j] > v[j + 1] {\n            t = v[j]\n            v[j] = v[j + 1]\n            v[j + 1] = t\n        }\n        j = j + 1\n    }\n    i = i + 1\n}\ni = 0\nrepeat n {\n    show v[i]\n    i = i + 1\n}",
+        compiler_problem_missing_template: "Line {line}: something is missing at the end.",
+        compiler_problem_unexpected_template: "Line {line}: “{word}” does not go there.",
+        compiler_problem_not_closed_template: "Line {line}: a brace or a quote is not closed.",
+        compiler_problem_name_template: "Line {line}: nobody said what “{word}” is.",
+        compiler_problem_count_template: "Line {line}: “{word}” needs another number of values.",
+        compiler_problem_list_template: "Line {line}: the list “{word}” does not have that place.",
+        compiler_problem_long_template: "Line {line}: the program does not fit in the processor.",
         cubes_stone: "Stone",
         cubes_planks: "Planks",
         cubes_glass: "Glass",
@@ -4695,6 +4770,31 @@ impl YuragiTexts {
         circuits_kind_dma: "Copia directa (DMA)",
         circuits_kind_cache: "Memoria caché",
         circuits_kind_computer: "Computadora de 8 bits",
+        compiler_title: "Compilador",
+        compiler_hint: "Escribe en un lenguaje fácil, en español o en inglés. Al lado ves lo que hace el compilador con tu programa.",
+        compiler_program: "Tu programa",
+        compiler_see: "Qué ver",
+        compiler_words: "1. Palabras",
+        compiler_tree: "2. Árbol",
+        compiler_orders: "3. Órdenes",
+        compiler_words_count_template: "{count} palabras",
+        compiler_tree_count_template: "Un árbol de {count} partes",
+        compiler_orders_count_template: "{count} órdenes. El número es la línea de tu programa.",
+        compiler_use: "Usarlo en el procesador",
+        compiler_tree_use: "Poner el árbol en el lienzo",
+        compiler_open: "Abrir el compilador",
+        compiler_language: "Lenguaje",
+        compiler_easy: "Fácil",
+        compiler_hard: "Órdenes",
+        compiler_language_hint: "x = 1, si, sino, mientras, repite, muestra, escribe \"texto\", funcion, regresa, v = [1, 2]. También en inglés.",
+        compiler_example: "// Ordena una lista y la muestra\nv = [7, 3, 9, 1, 6]\nn = 5\ni = 0\nmientras i < n {\n    j = 0\n    mientras j < n - 1 {\n        si v[j] > v[j + 1] {\n            t = v[j]\n            v[j] = v[j + 1]\n            v[j + 1] = t\n        }\n        j = j + 1\n    }\n    i = i + 1\n}\ni = 0\nrepite n {\n    muestra v[i]\n    i = i + 1\n}",
+        compiler_problem_missing_template: "Línea {line}: falta algo al final.",
+        compiler_problem_unexpected_template: "Línea {line}: «{word}» no va ahí.",
+        compiler_problem_not_closed_template: "Línea {line}: falta cerrar una llave o unas comillas.",
+        compiler_problem_name_template: "Línea {line}: nadie ha dicho qué es «{word}».",
+        compiler_problem_count_template: "Línea {line}: «{word}» necesita otra cantidad de valores.",
+        compiler_problem_list_template: "Línea {line}: la lista «{word}» no tiene ese lugar.",
+        compiler_problem_long_template: "Línea {line}: el programa no cabe en el procesador.",
         cubes_stone: "Piedra",
         cubes_planks: "Tablas",
         cubes_glass: "Vidrio",
@@ -6026,6 +6126,66 @@ impl YuragiTexts {
     #[must_use]
     pub fn chips_table_cell(&self, name: &str, value: &str) -> String {
         self.chips_table_cell_template.replace("{name}", name).replace("{value}", value)
+    }
+
+    /// How many words a program has.
+    #[must_use]
+    pub fn compiler_words_count(&self, count: &str) -> String {
+        self.compiler_words_count_template.replace("{count}", count)
+    }
+
+    /// How many parts the tree of a program has.
+    #[must_use]
+    pub fn compiler_tree_count(&self, count: &str) -> String {
+        self.compiler_tree_count_template.replace("{count}", count)
+    }
+
+    /// How many orders a program has.
+    #[must_use]
+    pub fn compiler_orders_count(&self, count: &str) -> String {
+        self.compiler_orders_count_template.replace("{count}", count)
+    }
+
+    /// A problem of a program.
+    #[must_use]
+    pub fn compiler_problem_missing(&self, line: &str) -> String {
+        self.compiler_problem_missing_template.replace("{line}", line)
+    }
+
+    /// A problem of a program.
+    #[must_use]
+    pub fn compiler_problem_unexpected(&self, line: &str, word: &str) -> String {
+        self.compiler_problem_unexpected_template.replace("{line}", line).replace("{word}", word)
+    }
+
+    /// A problem of a program.
+    #[must_use]
+    pub fn compiler_problem_not_closed(&self, line: &str) -> String {
+        self.compiler_problem_not_closed_template.replace("{line}", line)
+    }
+
+    /// A problem of a program.
+    #[must_use]
+    pub fn compiler_problem_name(&self, line: &str, word: &str) -> String {
+        self.compiler_problem_name_template.replace("{line}", line).replace("{word}", word)
+    }
+
+    /// A problem of a program.
+    #[must_use]
+    pub fn compiler_problem_count(&self, line: &str, word: &str) -> String {
+        self.compiler_problem_count_template.replace("{line}", line).replace("{word}", word)
+    }
+
+    /// A problem of a program.
+    #[must_use]
+    pub fn compiler_problem_list(&self, line: &str, word: &str) -> String {
+        self.compiler_problem_list_template.replace("{line}", line).replace("{word}", word)
+    }
+
+    /// A problem of a program.
+    #[must_use]
+    pub fn compiler_problem_long(&self, line: &str) -> String {
+        self.compiler_problem_long_template.replace("{line}", line)
     }
 
     /// After a pack of textures was read
