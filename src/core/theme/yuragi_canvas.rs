@@ -149,9 +149,11 @@ impl YuragiCanvas {
     /// A technology, and the room around it when it has a box.
     pub const TECH: [f32; 2] = [136.0, 136.0];
     pub const TECH_MARGIN: f32 = 0.14;
+    /// Around a logo, in parts of the height of its place.
+    pub const LOGO_ROOM: f32 = 0.12;
     /// How far what goes around a logo is, in parts of it.
     pub const TECH_ORBIT: f32 = 0.64;
-    pub const TECH_LINE: f32 = 0.04;
+    pub const TECH_LINE: f32 = 0.03;
     /// A story of computing, and its parts: the room above for its name, the
     /// one below for what happens, and the buttons.
     pub const STORY: [f32; 2] = [400.0, 324.0];

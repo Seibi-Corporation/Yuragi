@@ -344,6 +344,8 @@ A system apart, in its own group of the library, in blocks and pixels.
 - A color paints the drawing itself.
 - "Change its drawing" opens it: each part is a figure with its own points and
   color, in every state, and it keeps its lines and its blocks.
+- A part that is copied goes to another animation: choose one of its parts and
+  paste. It takes the steps of its new place.
 
 **Batch 13d, a computer from scratch**
 

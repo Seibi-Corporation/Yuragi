@@ -104,9 +104,8 @@ fn an_open_drawing_keeps_its_lines_its_blocks_and_its_states() {
 fn a_logo_is_as_wide_as_it_is_tall() {
     let tech = Tech::new("Rust", TechKind::Language);
     let frame = Rect::from_min_size(pos2(0.0, 0.0), Vec2::splat(136.0));
-    let body = TechPlaces::joined(&tech, frame, false);
+    let body = TechPlaces::joined(&tech, frame);
     assert!((body.width() - body.height()).abs() < 0.1);
-    assert_eq!(TechPlaces::joined(&tech, frame, true).bottom(), frame.bottom());
 }
 
 #[test]
@@ -123,4 +122,32 @@ fn a_painted_part_keeps_its_thick_line() {
     let now = paint(&state);
     assert!(now.follows_palette && !was.follows_palette);
     assert_eq!(now.width, was.width);
+}
+
+#[test]
+fn no_line_goes_over_a_name() {
+    let mut state = EditorState::default();
+    let [one, other] = [200.0, 600.0].map(|x| worker(&mut state, x));
+    for by in [Vec2::new(0.0, 400.0), Vec2::new(-400.0, 400.0), Vec2::new(-200.0, 300.0)] {
+        state.select([other]);
+        state.nudge(by);
+        let ends = [one, other].map(|id| state.diagram().shape(id).unwrap());
+        for way in LineWay::ALL {
+            let look = ConnectorLook { way, ..ConnectorLook::default() };
+            let id = ObjectId::default();
+            let line = Connector { id, from: one, to: other, from_pin: None, to_pin: None, look };
+            let way = [(ends[0], ends[0].frame), (ends[1], ends[1].frame)];
+            let route = ConnectorRoute::of(&line, way[0], way[1]);
+            for shape in ends {
+                let name = TechPlaces::of(shape.tech.as_ref().unwrap(), shape.frame).name;
+                let name = name.shrink(name.height() / 4.0).shrink2(egui::vec2(20.0, 0.0));
+                let points = route.windows(2).flat_map(|pair| {
+                    (0..=100).map(|step| pair[0].lerp(pair[1], step as f32 / 100.0))
+                });
+                assert!(points.into_iter().all(|point| !name.contains(point)), "{by:?} {route:?}");
+            }
+        }
+        state.select([other]);
+        state.nudge(-by);
+    }
 }

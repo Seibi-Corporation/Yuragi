@@ -91,7 +91,7 @@ impl TechPainter {
                 tech.movement,
                 place,
                 part,
-                Stroke::new(place.width() * YuragiCanvas::TECH_LINE, ink),
+                Stroke::new(place.size().min_elem() * YuragiCanvas::TECH_LINE, ink),
             );
             ctx.request_repaint();
         }
@@ -131,6 +131,7 @@ impl TechPainter {
 /// Where the logo is at a part of its turn, with what goes around it.
 fn moved(painter: &Painter, movement: TechMove, place: Rect, part: f32, line: Stroke) -> Rect {
     let reach = YuragiMotion::TECH_REACH;
+    let side = place.size().min_elem();
     let wave = (part * TAU).sin();
     let up = |by: f32| place.translate(Vec2::new(0.0, -by * place.height()));
     match movement {
@@ -141,8 +142,7 @@ fn moved(painter: &Painter, movement: TechMove, place: Rect, part: f32, line: St
             const DOTS: [f32; 3] = [0.0, 1.0, 2.0];
             for dot in DOTS {
                 let angle = (part + dot / DOTS.len() as f32) * TAU;
-                let center =
-                    place.center() + Vec2::angled(angle) * place.width() * YuragiCanvas::TECH_ORBIT;
+                let center = place.center() + Vec2::angled(angle) * side * YuragiCanvas::TECH_ORBIT;
                 painter.circle_filled(center, line.width * 2.0, line.color);
             }
             place
@@ -150,7 +150,7 @@ fn moved(painter: &Painter, movement: TechMove, place: Rect, part: f32, line: St
         TechMove::Waves => {
             for late in [0.0, 0.5] {
                 let part = (part + late).rem_euclid(1.0);
-                let radius = place.width() * egui::lerp(0.5..=YuragiCanvas::TECH_ORBIT, part);
+                let radius = side * egui::lerp(0.5..=YuragiCanvas::TECH_ORBIT, part);
                 let color = line.color.gamma_multiply(1.0 - part);
                 painter.circle_stroke(place.center(), radius, Stroke::new(line.width, color));
             }

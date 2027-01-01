@@ -113,11 +113,8 @@ impl EditorState {
         });
     }
 
-    /// Adds one more like the selected parts, under them, with the same lines
-    /// and in every state.
-    pub fn add_like(&mut self) {
-        let frames = self.selected_shapes().map(|shape| shape.frame);
-        let Some(from) = frames.reduce(Rect::union) else { return };
+    /// How far down something like this is free, in every state.
+    pub(super) fn room_below(&self, from: Rect) -> Vec2 {
         // What goes by there in another state needs its place too.
         let others: Vec<_> =
             self.diagram.shapes().iter().flat_map(|shape| shape.places()).collect();
@@ -125,6 +122,15 @@ impl EditorState {
         while others.iter().any(|other| other.intersects(from.translate(by))) {
             by += Vec2::DOWN * YuragiCanvas::SNAP;
         }
+        by
+    }
+
+    /// Adds one more like the selected parts, under them, with the same lines
+    /// and in every state.
+    pub fn add_like(&mut self) {
+        let frames = self.selected_shapes().map(|shape| shape.frame);
+        let Some(from) = frames.reduce(Rect::union) else { return };
+        let by = self.room_below(from);
         let copied = self.diagram.only(self.selection.ids());
         let ids = self.change(None, |diagram| {
             let new = diagram.insert(&copied, by);

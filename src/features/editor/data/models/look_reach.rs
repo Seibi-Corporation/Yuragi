@@ -85,6 +85,32 @@ impl Diagram {
         }
     }
 
+    /// Some shapes come to be parts of another widget. They bring how they were
+    /// in the states that it has too, and the others are left out.
+    pub fn adopt(&mut self, new: &[ObjectId], widget: &[ObjectId]) {
+        let (tags, now) = (self.states(widget), self.state_now(widget).id);
+        let known = |id: u32| tags.iter().find(|tag| tag.id == id);
+        if new.iter().any(|id| self.shape(*id).is_some_and(|one| known(one.looks.now.id).is_none()))
+        {
+            self.show_state(new, 0);
+        }
+        for id in new {
+            let Some(shape) = self.shapes.get_mut(*id) else { continue };
+            shape.looks.kept.retain(|look| known(look.tag.id).is_some());
+            let kept = shape.looks.kept.iter_mut().map(|look| &mut look.tag);
+            for tag in kept.chain([&mut shape.looks.now]) {
+                if let Some(known) = known(tag.id) {
+                    tag.clone_from(known);
+                }
+            }
+        }
+        if let Some(part) = widget.first() {
+            self.group_with(*part, new);
+        }
+        let all: Vec<_> = widget.iter().chain(new).copied().collect();
+        self.show_state(&all, now);
+    }
+
     /// Gives other numbers to the states of a widget, also in the pieces that
     /// go to one of them.
     pub(super) fn number_states(&mut self, ids: &[ObjectId], new: impl Fn(u32) -> u32) {

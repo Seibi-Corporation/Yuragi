@@ -66,6 +66,8 @@ pub struct EditorState {
     pub reach: Reach,
     /// What was copied is of this diagram.
     pub(super) copied_here: bool,
+    /// It was a widget with states, and not some of its parts.
+    pub(super) copied_whole: bool,
     pub panel: PanelGroup,
     /// What is looked for between the technologies.
     pub tech_search: String,

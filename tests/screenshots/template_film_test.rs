@@ -63,6 +63,39 @@ fn find_worker(shapes: &[std::sync::Arc<Shape>], other: ObjectId) -> ObjectId {
     shapes.iter().find(|shape| shape.id != other && name(shape) == wanted).unwrap().id
 }
 
+/// A part of this one is copied, and it goes to another animation.
+fn paste_into_another(film: &mut Film) {
+    let texts = AppLanguage::Spanish.texts();
+    let editor = film.harness.state_mut().editor_mut();
+    let before = editor.diagram().shapes().len();
+    let side = editor.diagram().bounds().unwrap().right();
+    editor.add_story(StoryKind::Tale(TaleKind::Topics), pos2(side + 480.0, 300.0));
+    film.wait(10);
+    press(film, texts.editor_take_apart);
+    let editor = film.harness.state_mut().editor_mut();
+    let second = editor.selection().ids().to_vec();
+    editor.select([]);
+    editor.fit_all();
+    film.wait(40);
+    let queue = find(film, |shape| {
+        shape.tech.as_ref().is_some_and(|tech| tech.name == texts.tales_label_queue)
+    });
+    click_on(film, queue, 2);
+    film.harness.state_mut().editor_mut().copy_selection();
+    film.wait(16);
+    let shapes = film.harness.state().editor().diagram().shapes();
+    let wanted = |shape: &Shape| {
+        second.contains(&shape.id)
+            && shape.tech.as_ref().is_some_and(|tech| tech.name == texts.tales_label_publisher)
+    };
+    let place = shapes.iter().find(|shape| wanted(shape)).unwrap().id;
+    click_on(film, place, 2);
+    let editor = film.harness.state_mut().editor_mut();
+    editor.paste();
+    assert!(editor.diagram().shapes().len() > before + second.len());
+    film.wait(60);
+}
+
 #[test]
 #[ignore = "it only makes the pictures of a video"]
 fn film_of_template() {
@@ -117,5 +150,6 @@ fn film_of_template() {
     film.wait(10);
     press(&mut film, texts.editor_widget_save);
     film.wait(50);
+    paste_into_another(&mut film);
     film.save_sound();
 }

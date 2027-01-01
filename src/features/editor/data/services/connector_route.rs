@@ -23,13 +23,29 @@ impl ConnectorRoute {
         to: (&Shape, Rect),
         shift: f32,
     ) -> Vec<Pos2> {
-        let way = to.1.center() - from.1.center();
-        let is_steep = way.y.abs() > way.x.abs();
         let joined = |(shape, frame): (&Shape, Rect)| {
-            let bare = shape.tech.as_ref().map(|tech| TechPlaces::joined(tech, frame, is_steep));
+            let bare = shape.tech.as_ref().map(|tech| TechPlaces::joined(tech, frame));
             bare.unwrap_or_else(|| joined_at(shape, frame))
         };
-        let [from, to] = [from, to].map(|(shape, frame)| (shape, joined((shape, frame))));
+        let (start, end) = (joined(from), joined(to));
+        let mut route = Self::between_sides(one, (from.0, start), (to.0, end), shift);
+        if from.0.tech.is_some() {
+            leave_name(&mut route, start.bottom(), from.1);
+        }
+        if to.0.tech.is_some() {
+            route.reverse();
+            leave_name(&mut route, end.bottom(), to.1);
+            route.reverse();
+        }
+        route
+    }
+
+    fn between_sides(
+        one: &Connector,
+        from: (&Shape, Rect),
+        to: (&Shape, Rect),
+        shift: f32,
+    ) -> Vec<Pos2> {
         if one.from == one.to && one.from_pin.is_none() {
             return LinePath::around(from.1, shift);
         }
@@ -240,6 +256,24 @@ impl ConnectorRoute {
                 point.distance(pair[0] + line * along.clamp(0.0, 1.0))
             })
             .fold(f32::INFINITY, f32::min)
+    }
+}
+
+/// A line that goes down from a drawing starts under its name, and not over it.
+/// One that leaves by a corner goes beside the name.
+fn leave_name(route: &mut Vec<Pos2>, top: f32, frame: Rect) {
+    let bottom = frame.bottom();
+    let [start, next, ..] = route[..] else { return };
+    let is_over = (start.x - frame.center().x).abs() < frame.width() * 0.5 / 2.0;
+    if !(is_near(start.y, top) && next.y > start.y && is_over) {
+        return;
+    }
+    while route.len() > 2 && route[1].y > route[0].y && route[1].y < bottom {
+        route.remove(0);
+    }
+    let (at, then) = (route[0], route[1]);
+    if at.y < bottom && then.y > bottom {
+        route[0] = at.lerp(then, (bottom - at.y) / (then.y - at.y));
     }
 }
 

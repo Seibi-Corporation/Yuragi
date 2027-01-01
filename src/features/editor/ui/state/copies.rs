@@ -2,7 +2,7 @@
 
 use egui::{Pos2, Rect, Vec2};
 
-use super::super::super::data::models::{Background, Diagram};
+use super::super::super::data::models::{Background, Diagram, ObjectId};
 use super::super::super::data::services::{Snapping, cell_at, corner_of};
 use super::EditorState;
 use crate::core::theme::YuragiCanvas;
@@ -13,6 +13,8 @@ impl EditorState {
         if !copied.shapes().is_empty() {
             self.clipboard = copied;
             self.copied_here = true;
+            self.copied_whole = self.selected_shapes().any(|shape| !shape.looks.is_empty())
+                && self.selected_widget().iter().all(|id| self.selection.contains(*id));
         }
     }
 
@@ -23,6 +25,10 @@ impl EditorState {
 
     /// Pastes a step away. Pasting again goes one step further.
     pub fn paste(&mut self) {
+        if let Some(widget) = self.pasted_into() {
+            self.paste_into(&widget);
+            return;
+        }
         let has_cubes = self.clipboard.shapes().iter().any(|shape| shape.cube.is_some());
         let step = if has_cubes { YuragiCanvas::CUBE } else { YuragiCanvas::COPY_STEP };
         let step = Vec2::splat(step);
@@ -44,6 +50,35 @@ impl EditorState {
         if !ids.is_empty() {
             self.select(ids);
         }
+    }
+
+    /// The other widget with states where a part was chosen. What is pasted
+    /// goes to it, unless it is a whole widget.
+    fn pasted_into(&self) -> Option<Vec<ObjectId>> {
+        let first = self.selected_shapes().next()?;
+        let widget = self.diagram.group_of(first.id);
+        let is_in_one = self.selected_shapes().all(|shape| widget.contains(&shape.id));
+        let is_from_it = self.copied_here
+            && self.clipboard.shapes().iter().any(|shape| widget.contains(&shape.id));
+        let has_states = widget.len() > 1 && self.diagram.states(&widget).len() > 1;
+        (is_in_one && has_states && !is_from_it && !self.copied_whole).then_some(widget)
+    }
+
+    fn paste_into(&mut self, widget: &[ObjectId]) {
+        let frames = self.selected_shapes().map(|shape| shape.frame);
+        let (Some(at), Some(bounds)) = (frames.reduce(Rect::union), self.clipboard.bounds()) else {
+            return;
+        };
+        let under = Rect::from_min_size(at.min, bounds.size());
+        let by = at.min - bounds.min + self.room_below(under);
+        let copied = self.clipboard.clone();
+        let ids = self.change(None, |diagram| {
+            let new = diagram.insert(&copied, by);
+            diagram.adopt(&new, widget);
+            new
+        });
+        self.select(ids);
+        self.camera.glide(|camera| camera.reveal(bounds.translate(by)));
     }
 
     pub fn duplicate_selection(&mut self) {
