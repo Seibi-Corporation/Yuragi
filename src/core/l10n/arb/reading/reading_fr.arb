@@ -1,6 +1,6 @@
 {
   "@@locale": "fr",
-  "readingTitle": "Diagramme depuis un texte",
+  "readingTitle": "Depuis un texte",
   "readingHint": "Écrivez ou collez du Mermaid, PlantUML, SQL, un tableau ou une liste. Cela se dessine pendant que vous écrivez.",
   "readingText": "Texte",
   "readingKind": "Ce que c’est",

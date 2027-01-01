@@ -520,6 +520,14 @@ A system apart, in its own group of the library, in blocks and pixels.
 - Letters that our font does not have come from the fonts of the computer.
 - Texts and functions that nobody used are gone. 10,000 figures in view: 23 ms.
 
+**Batch 16b, more languages (going on)**
+
+- A list with the flag of each language, its own name and its name in the one in use,
+  and a field that finds them by any of them. The button shows the flag in use.
+- Whole: Spanish, English, Portuguese, French, Italian and German. Next: Catalan,
+  Dutch, Polish, Russian, Turkish, Indonesian, Japanese, Chinese and Korean.
+- A language is only offered when its last text is translated, and a test looks at it.
+
 ## Not in the first version
 
 Working together online, a mobile app, and opening `.drawio` files.

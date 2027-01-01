@@ -9499,7 +9499,7 @@ impl YuragiTexts {
         pages_link: "Quand on appuie, aller à",
         pages_no_link: "Nulle part",
         pages_lost: "Une page qui n’existe plus",
-        reading_title: "Diagramme depuis un texte",
+        reading_title: "Depuis un texte",
         reading_hint: "Écrivez ou collez du Mermaid, PlantUML, SQL, un tableau ou une liste. Cela se dessine pendant que vous écrivez.",
         reading_text: "Texte",
         reading_kind: "Ce que c’est",
