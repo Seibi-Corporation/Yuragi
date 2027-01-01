@@ -120,3 +120,9 @@ fn a_circuit_that_is_selected_shows_its_ring() {
     // The same without the part, connect, and the 19 of several at once.
     walk(Scene::open_circuit_selected, 64);
 }
+
+#[test]
+fn every_branch_of_the_circuits_shows_its_ring() {
+    // The bars and the panel, the search, the six branches and what is open.
+    walk(Scene::open_circuits, 44);
+}

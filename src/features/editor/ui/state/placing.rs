@@ -22,7 +22,9 @@ impl NewObject {
     fn size(&self) -> Vec2 {
         match self {
             Self::Shape(kind) | Self::Filled(kind, _) => kind.size(),
-            Self::Widget(content) => content.bounds().map_or(Vec2::ZERO, |bounds| bounds.size()),
+            Self::Widget(content) | Self::Pieces(content) => {
+                content.bounds().map_or(Vec2::ZERO, |bounds| bounds.size())
+            }
             Self::Chip(chip) => chip.size(),
             Self::Cube(_) => Cube::size(),
             Self::Story(_) => ShapeKind::Story.size(),

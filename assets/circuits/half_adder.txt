@@ -1,0 +1,10 @@
+A: switch @0
+B: switch @0
+x: xor @1
+a: and @1
+S: lamp @2
+C: lamp @2
+A > x.1, a.1
+B > x.2, a.2
+x > S
+a > C

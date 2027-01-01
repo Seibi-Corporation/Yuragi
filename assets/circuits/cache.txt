@@ -1,0 +1,31 @@
+ADDR: dip bits=4 @0
+clk: clock hertz=1 @0
+s: splitter bits=4 inputs=2 @1
+t: splitter bits=2 inputs=2 @2
+one: constant value=1 @2
+big: rom choice=4 bits=8 cells=17,34,51,68,85,102,119,136,153,170,187,204,221,238,255,1 @2
+j: joiner bits=3 inputs=3 @3
+tags: ram choice=2 bits=3 @4
+data: ram choice=2 bits=8 @4
+e: comparator bits=3 @5
+no: not @6
+Q: digits bits=8 @6
+HIT: lamp @6
+ADDR > s, #addr
+#addr > big.addr
+s.o0 > #row
+#row > tags.addr, data.addr
+s.o1 > t
+t.o0 > j.1
+t.o1 > j.2
+one > j.3
+j > tags.d, #tag
+#tag > e.b
+tags > e.a
+e.eq > HIT, no
+no > #miss
+#miss > tags.we, data.we
+big > data.d
+data > Q
+clk > #clk
+#clk > tags.clk, data.clk

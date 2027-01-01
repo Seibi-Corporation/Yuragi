@@ -1,0 +1,17 @@
+one: constant value=1 bits=4 @0
+J: dip bits=4 @0
+JMP: switch @0
+CLK: push @0
+CLR: push @0
+ad: adder bits=4 @1
+m: mux bits=4 @2
+r: register bits=4 @3
+PC: digits bits=4 @4
+r > ad.a, PC
+one > ad.b
+ad > m.1
+J > m.2
+JMP > m.sel
+m > r.d
+CLK > r.clk
+CLR > r.clr

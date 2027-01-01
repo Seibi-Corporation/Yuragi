@@ -419,6 +419,98 @@ pub struct YuragiTexts {
     pub chips_tone: &'static str,
     /// How a buzzer works
     pub chips_buzzer_hint: &'static str,
+    /// Name of the group of circuits that go from a gate to a computer.
+    pub circuits_panel: &'static str,
+    /// Field that looks for a circuit by its name.
+    pub circuits_search: &'static str,
+    /// Under the search of the circuits.
+    pub circuits_hint: &'static str,
+    /// When no circuit has the name that was looked for.
+    pub circuits_none: &'static str,
+    /// Branch of the tree: gates made with NAND.
+    pub circuits_group_gates: &'static str,
+    /// Branch of the tree: circuits that add and compare.
+    pub circuits_group_sums: &'static str,
+    /// Branch of the tree: circuits that remember.
+    pub circuits_group_memory: &'static str,
+    /// Branch of the tree: circuits that give orders.
+    pub circuits_group_control: &'static str,
+    /// Branch of the tree: circuits that talk with the outside.
+    pub circuits_group_devices: &'static str,
+    /// Branch of the tree: whole computers.
+    pub circuits_group_machines: &'static str,
+    /// Name of a circuit that is ready to open.
+    pub circuits_kind_not: &'static str,
+    /// Name of a circuit that is ready to open.
+    pub circuits_kind_and: &'static str,
+    /// Name of a circuit that is ready to open.
+    pub circuits_kind_or: &'static str,
+    /// Name of a circuit that is ready to open.
+    pub circuits_kind_xor: &'static str,
+    /// Name of a circuit that is ready to open.
+    pub circuits_kind_mux: &'static str,
+    /// Name of a circuit that is ready to open.
+    pub circuits_kind_decoder: &'static str,
+    /// Name of a circuit that is ready to open.
+    pub circuits_kind_half_adder: &'static str,
+    /// Name of a circuit that is ready to open.
+    pub circuits_kind_full_adder: &'static str,
+    /// Name of a circuit that is ready to open.
+    pub circuits_kind_adder: &'static str,
+    /// Name of a circuit that is ready to open.
+    pub circuits_kind_subtractor: &'static str,
+    /// Name of a circuit that is ready to open.
+    pub circuits_kind_equal: &'static str,
+    /// Name of a circuit that is ready to open.
+    pub circuits_kind_alu: &'static str,
+    /// Name of a circuit that is ready to open.
+    pub circuits_kind_latch_sr: &'static str,
+    /// Name of a circuit that is ready to open.
+    pub circuits_kind_latch_d: &'static str,
+    /// Name of a circuit that is ready to open.
+    pub circuits_kind_flip_d: &'static str,
+    /// Name of a circuit that is ready to open.
+    pub circuits_kind_cell: &'static str,
+    /// Name of a circuit that is ready to open.
+    pub circuits_kind_register: &'static str,
+    /// Name of a circuit that is ready to open.
+    pub circuits_kind_registers: &'static str,
+    /// Name of a circuit that is ready to open.
+    pub circuits_kind_words: &'static str,
+    /// Name of a circuit that is ready to open.
+    pub circuits_kind_counter: &'static str,
+    /// Name of a circuit that is ready to open.
+    pub circuits_kind_program_counter: &'static str,
+    /// Name of a circuit that is ready to open.
+    pub circuits_kind_control: &'static str,
+    /// Name of a circuit that is ready to open.
+    pub circuits_kind_flags: &'static str,
+    /// Name of a circuit that is ready to open.
+    pub circuits_kind_sequencer: &'static str,
+    /// Name of a circuit that is ready to open.
+    pub circuits_kind_addresses: &'static str,
+    /// Name of a circuit that is ready to open.
+    pub circuits_kind_bus: &'static str,
+    /// Name of a circuit that is ready to open.
+    pub circuits_kind_timer: &'static str,
+    /// Name of a circuit that is ready to open.
+    pub circuits_kind_interrupt: &'static str,
+    /// Name of a circuit that is ready to open.
+    pub circuits_kind_spi: &'static str,
+    /// Name of a circuit that is ready to open.
+    pub circuits_kind_uart: &'static str,
+    /// Name of a circuit that is ready to open.
+    pub circuits_kind_open_line: &'static str,
+    /// Name of a circuit that is ready to open.
+    pub circuits_kind_console: &'static str,
+    /// Name of a circuit that is ready to open.
+    pub circuits_kind_video: &'static str,
+    /// Name of a circuit that is ready to open.
+    pub circuits_kind_dma: &'static str,
+    /// Name of a circuit that is ready to open.
+    pub circuits_kind_cache: &'static str,
+    /// Name of a circuit that is ready to open.
+    pub circuits_kind_computer: &'static str,
     /// Name of a block with energy
     pub cubes_stone: &'static str,
     /// Name of a block with energy
@@ -3077,6 +3169,52 @@ impl YuragiTexts {
         chips_buzzer: "Buzzer",
         chips_tone: "Tone (Hz)",
         chips_buzzer_hint: "It sounds while its line is on. The one called note takes a number: 69 is an A, and each one more is half a tone higher.",
+        circuits_panel: "Computer from scratch",
+        circuits_search: "Search circuits",
+        circuits_hint: "Each one opens in its loose pieces, made only with the simpler ones.",
+        circuits_none: "Nothing with that name.",
+        circuits_group_gates: "Gates",
+        circuits_group_sums: "Sums",
+        circuits_group_memory: "Memory",
+        circuits_group_control: "Control",
+        circuits_group_devices: "Devices",
+        circuits_group_machines: "Machine",
+        circuits_kind_not: "NOT from NAND",
+        circuits_kind_and: "AND from NAND",
+        circuits_kind_or: "OR from NAND",
+        circuits_kind_xor: "XOR from NAND",
+        circuits_kind_mux: "Selector",
+        circuits_kind_decoder: "Decoder",
+        circuits_kind_half_adder: "Half adder",
+        circuits_kind_full_adder: "Full adder",
+        circuits_kind_adder: "4-bit adder",
+        circuits_kind_subtractor: "Adds and subtracts",
+        circuits_kind_equal: "Are they equal?",
+        circuits_kind_alu: "4-bit ALU",
+        circuits_kind_latch_sr: "SR latch",
+        circuits_kind_latch_d: "D latch",
+        circuits_kind_flip_d: "D flip-flop",
+        circuits_kind_cell: "1-bit cell",
+        circuits_kind_register: "4-bit register",
+        circuits_kind_registers: "Register file",
+        circuits_kind_words: "4-word RAM",
+        circuits_kind_counter: "Counter",
+        circuits_kind_program_counter: "Program counter",
+        circuits_kind_control: "Control unit",
+        circuits_kind_flags: "Flags",
+        circuits_kind_sequencer: "Steps of an instruction",
+        circuits_kind_addresses: "Address decoder",
+        circuits_kind_bus: "Bus with turns",
+        circuits_kind_timer: "Timer",
+        circuits_kind_interrupt: "Interrupt",
+        circuits_kind_spi: "SPI line",
+        circuits_kind_uart: "Serial port (UART)",
+        circuits_kind_open_line: "Shared line (I²C)",
+        circuits_kind_console: "Console",
+        circuits_kind_video: "Video memory",
+        circuits_kind_dma: "Direct copy (DMA)",
+        circuits_kind_cache: "Cache",
+        circuits_kind_computer: "8-bit computer",
         cubes_stone: "Stone",
         cubes_planks: "Planks",
         cubes_glass: "Glass",
@@ -4511,6 +4649,52 @@ impl YuragiTexts {
         chips_buzzer: "Zumbador",
         chips_tone: "Tono (Hz)",
         chips_buzzer_hint: "Suena mientras su línea está encendida. La que se llama note recibe un número: 69 es un la, y cada uno más es medio tono más agudo.",
+        circuits_panel: "Computadora desde cero",
+        circuits_search: "Buscar circuitos",
+        circuits_hint: "Cada uno se abre en sus piezas sueltas, hecho solo con los más simples.",
+        circuits_none: "Nada con ese nombre.",
+        circuits_group_gates: "Compuertas",
+        circuits_group_sums: "Sumas",
+        circuits_group_memory: "Memoria",
+        circuits_group_control: "Control",
+        circuits_group_devices: "Periféricos",
+        circuits_group_machines: "Máquina",
+        circuits_kind_not: "NOT con NAND",
+        circuits_kind_and: "AND con NAND",
+        circuits_kind_or: "OR con NAND",
+        circuits_kind_xor: "XOR con NAND",
+        circuits_kind_mux: "Selector",
+        circuits_kind_decoder: "Decodificador",
+        circuits_kind_half_adder: "Medio sumador",
+        circuits_kind_full_adder: "Sumador completo",
+        circuits_kind_adder: "Sumador de 4 bits",
+        circuits_kind_subtractor: "Suma y resta",
+        circuits_kind_equal: "¿Son iguales?",
+        circuits_kind_alu: "ALU de 4 bits",
+        circuits_kind_latch_sr: "Latch SR",
+        circuits_kind_latch_d: "Latch D",
+        circuits_kind_flip_d: "Flip-flop D",
+        circuits_kind_cell: "Celda de 1 bit",
+        circuits_kind_register: "Registro de 4 bits",
+        circuits_kind_registers: "Banco de registros",
+        circuits_kind_words: "RAM de 4 palabras",
+        circuits_kind_counter: "Contador",
+        circuits_kind_program_counter: "Contador de programa",
+        circuits_kind_control: "Unidad de control",
+        circuits_kind_flags: "Banderas",
+        circuits_kind_sequencer: "Pasos de una instrucción",
+        circuits_kind_addresses: "Decodificador de direcciones",
+        circuits_kind_bus: "Bus con turnos",
+        circuits_kind_timer: "Temporizador",
+        circuits_kind_interrupt: "Interrupción",
+        circuits_kind_spi: "Línea SPI",
+        circuits_kind_uart: "Puerto serie (UART)",
+        circuits_kind_open_line: "Línea compartida (I²C)",
+        circuits_kind_console: "Consola",
+        circuits_kind_video: "Memoria de video",
+        circuits_kind_dma: "Copia directa (DMA)",
+        circuits_kind_cache: "Memoria caché",
+        circuits_kind_computer: "Computadora de 8 bits",
         cubes_stone: "Piedra",
         cubes_planks: "Tablas",
         cubes_glass: "Vidrio",

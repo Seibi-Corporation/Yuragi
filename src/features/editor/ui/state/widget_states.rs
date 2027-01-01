@@ -119,7 +119,9 @@ impl EditorState {
         let others: Vec<_> =
             self.diagram.shapes().iter().flat_map(|shape| shape.places()).collect();
         let mut by = Vec2::DOWN * (from.height() + YuragiCanvas::ARRANGE_BESIDE);
-        while others.iter().any(|other| other.intersects(from.translate(by))) {
+        // With air around it, or they would look joined.
+        let room = from.expand(YuragiCanvas::ARRANGE_BESIDE / 2.0);
+        while others.iter().any(|other| other.intersects(room.translate(by))) {
             by += Vec2::DOWN * YuragiCanvas::SNAP;
         }
         by

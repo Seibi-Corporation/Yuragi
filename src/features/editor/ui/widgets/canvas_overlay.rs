@@ -140,7 +140,7 @@ pub fn new_object(ctx: &Context, state: &EditorState) {
     let Some(Gesture::New(object)) = state.gesture() else { return };
     let Some(place) = ctx.pointer_latest_pos() else { return };
     let content = match object {
-        NewObject::Widget(content) => content.clone(),
+        NewObject::Widget(content) | NewObject::Pieces(content) => content.clone(),
         NewObject::Chip(chip) => {
             let mut content = Diagram::default();
             let frame = Rect::from_min_size(egui::Pos2::ZERO, chip.size());

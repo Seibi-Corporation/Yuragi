@@ -1,0 +1,43 @@
+WE: switch @0
+WA: dip bits=2 @0
+D: dip bits=4 @0
+CLK: push @0
+RA: dip bits=2 @0
+RB: dip bits=2 @0
+d: decoder choice=2 @1
+a0: and @2
+a1: and @2
+a2: and @2
+a3: and @2
+r0: register bits=4 @3
+r1: register bits=4 @3
+r2: register bits=4 @3
+r3: register bits=4 @3
+ma: mux choice=2 bits=4 @4
+mb: mux choice=2 bits=4 @4
+A: digits bits=4 @5
+B: digits bits=4 @5
+WA > d
+WE > a0.1, a1.1, a2.1, a3.1
+d.o0 > a0.2
+d.o1 > a1.2
+d.o2 > a2.2
+d.o3 > a3.2
+a0 > r0.en
+a1 > r1.en
+a2 > r2.en
+a3 > r3.en
+D > #d
+#d > r0.d, r1.d, r2.d, r3.d
+CLK > #clk
+#clk > r0.clk, r1.clk, r2.clk, r3.clk
+r0 > ma.1, mb.1
+r1 > ma.2, mb.2
+r2 > ma.3, mb.3
+r3 > ma.4, mb.4
+RA > #ra
+#ra > ma.sel
+RB > #rb
+#rb > mb.sel
+ma > A
+mb > B

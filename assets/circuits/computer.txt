@@ -1,0 +1,71 @@
+clk: clock hertz=6 @0
+CLR: push @0
+pc: counter bits=4 @1
+rom: rom choice=4 bits=8 cells=16,126,17,127,142,64,159,125,143,126,141,127,84,0,0,0 @2
+s: splitter bits=8 inputs=2 @3
+ctl: rom choice=4 bits=11 cells=0,33,1,5,64,128,256,512,35,3,7,0,0,0,0,1024 @4
+x: extender bits=4 wide=8 @4
+ram: ram choice=4 bits=8 @4
+c: splitter bits=11 inputs=11 @5
+op: joiner bits=3 inputs=3 @6
+---
+mb: mux bits=8 @0
+al: alu bits=8 @1
+ma: mux bits=8 @2
+a: register bits=8 @3
+z: constant value=0 bits=8 @3
+e: comparator bits=8 @4
+o: register bits=8 @4
+jz: and @5
+OUT: digits bits=8 @5
+or: or @6
+no: not @6
+clk > #clk
+#clk > pc.clk, ram.clk, a.clk, o.clk
+CLR > #clr
+#clr > pc.clr, a.clr, o.clr
+pc > rom.addr
+rom > s
+s.o0 > x, #to
+#to > pc.d, ram.addr
+s.o1 > ctl.addr
+ctl > c
+c.o0 > #keep
+#keep > a.en
+c.o1 > #mem
+#mem > mb.sel
+c.o2 > op.1
+c.o3 > op.2
+c.o4 > op.3
+c.o5 > #load
+#load > ma.sel
+c.o6 > #show
+#show > o.en
+c.o7 > #jmp
+#jmp > or.1
+c.o8 > #jz
+#jz > jz.1
+c.o9 > #we
+#we > ram.we
+c.o10 > #hlt
+#hlt > no
+x > #num
+#num > mb.1
+ram > #data
+#data > mb.2
+op > #op
+#op > al.op
+a > e.a, o.d, #a
+#a > al.a, ram.d
+mb > al.b, #b
+#b > ma.2
+al > ma.1
+ma > a.d
+z > e.b
+e.eq > jz.2
+jz > or.2
+or > #jump
+#jump > pc.ld
+no > #run
+#run > pc.en
+o > OUT

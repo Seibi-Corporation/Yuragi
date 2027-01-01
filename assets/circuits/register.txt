@@ -1,0 +1,22 @@
+D: dip bits=4 @0
+EN: switch @0
+CLK: push @0
+s: splitter bits=4 inputs=4 @1
+c0: +cell @2
+c1: +cell @2
+c2: +cell @2
+c3: +cell @2
+j: joiner bits=4 inputs=4 @3
+Q: digits bits=4 @4
+D > s
+s.o0 > c0.D
+s.o1 > c1.D
+s.o2 > c2.D
+s.o3 > c3.D
+EN > c0.EN, c1.EN, c2.EN, c3.EN
+CLK > c0.CLK, c1.CLK, c2.CLK, c3.CLK
+c0.Q > j.1
+c1.Q > j.2
+c2.Q > j.3
+c3.Q > j.4
+j > Q

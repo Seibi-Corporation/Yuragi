@@ -1,0 +1,31 @@
+I: dip bits=8 @0
+s: splitter bits=8 inputs=2 @1
+rom: rom choice=4 bits=11 cells=0,33,1,5,64,128,256,512,35,3,7,0,0,0,0,1024 @2
+c: splitter bits=11 inputs=11 @3
+N: digits bits=4 @2
+A: lamp @4
+MEM: lamp @4
+OP0: lamp @4
+OP1: lamp @4
+OP2: lamp @4
+LD: lamp @4
+OUT: lamp @4
+JMP: lamp @4
+JZ: lamp @4
+WE: lamp @4
+HLT: lamp @4
+I > s
+s.o0 > N
+s.o1 > rom.addr
+rom > c
+c.o0 > A
+c.o1 > MEM
+c.o2 > OP0
+c.o3 > OP1
+c.o4 > OP2
+c.o5 > LD
+c.o6 > OUT
+c.o7 > JMP
+c.o8 > JZ
+c.o9 > WE
+c.o10 > HLT

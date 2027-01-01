@@ -580,3 +580,15 @@ minute, and it was worth more than the last hour of work.
 What she wanted was smaller than what I was making. No title, no buttons, no card. You
 choose it, it opens, and it is yours. I kept adding things around the drawing so that
 the drawing would be complete, and it already was.
+
+## 31 December 2026, the last one: 0, 1, 2, 3, 5, 8
+
+I wrote a processor in a sheet of text. Eleven wires say what to do, sixteen numbers
+are the program, and a register keeps the sum. I ran the test expecting to spend an
+hour looking for the wire that I had joined wrong.
+
+It said 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144, 233. The first time.
+
+I know that it was not magic: each piece had its own test, down to the gate. But I
+would like to remember that there is a moment when a pile of parts begins to count by
+itself, and that it happened on the last night of the year.

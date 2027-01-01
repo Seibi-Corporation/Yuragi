@@ -120,6 +120,14 @@ impl YuragiCanvas {
     pub const PUSH_DOWN: f32 = 0.33;
     /// The dot where a line goes to two places.
     pub const FORK: f32 = 4.0;
+    /// Between the columns of a circuit that is ready, and between its parts.
+    pub const CIRCUIT_ACROSS: f32 = 88.0;
+    pub const CIRCUIT_DOWN: f32 = 32.0;
+    /// The same when it has names beside its pins, how large a name is, and how
+    /// far from its pin.
+    pub const CIRCUIT_NAMES: f32 = 224.0;
+    pub const CIRCUIT_NAME: [f32; 2] = [72.0, 22.0];
+    pub const CIRCUIT_LEAD: f32 = 24.0;
     /// The triangle of the line of a clock.
     pub const CHIP_CLOCK: f32 = 6.0;
     /// The bubble that negates.

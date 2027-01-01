@@ -1,0 +1,11 @@
+A: switch @0
+B: switch @0
+n1: nand @1
+n2: nand @1
+n3: nand @2
+Q: lamp @3
+A > n1.1, n1.2
+B > n2.1, n2.2
+n1 > n3.1
+n2 > n3.2
+n3 > Q

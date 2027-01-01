@@ -19,6 +19,8 @@ mod cells_field;
 mod chip_fields;
 mod chip_names;
 mod chip_painter;
+mod circuit_names;
+mod circuits_panel;
 mod code_field;
 mod connector_fields;
 mod connector_painter;

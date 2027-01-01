@@ -37,6 +37,8 @@ pub enum NewObject {
     /// With words from the start, and as large as they need.
     Filled(ShapeKind, &'static str),
     Widget(Diagram),
+    /// The same, but loose: each one goes where the person takes it.
+    Pieces(Diagram),
     Chip(Chip),
     Cube(Cube),
     Story(StoryKind),
@@ -226,6 +228,7 @@ impl EditorState {
                 self.add_filled(*kind, words, center);
             }
             NewObject::Widget(content) => self.add_widget(content, center),
+            NewObject::Pieces(content) => self.add_pieces(content, center),
             NewObject::Chip(chip) => {
                 self.add_chip(*chip, center);
             }

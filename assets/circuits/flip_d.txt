@@ -1,0 +1,13 @@
+D: switch @0
+CLK: push @0
+no: not @1
+l1: +latch_d @2
+l2: +latch_d @3
+Q: lamp @4
+NQ: lamp @4
+D > l1.D
+CLK > no, l2.EN
+no > l1.EN
+l1.Q > l2.D
+l2.Q > Q
+l2.NQ > NQ

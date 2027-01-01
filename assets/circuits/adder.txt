@@ -1,0 +1,32 @@
+A: dip bits=4 @0
+B: dip bits=4 @0
+Cin: switch @0
+sa: splitter bits=4 inputs=4 @1
+sb: splitter bits=4 inputs=4 @1
+f0: +full_adder @2
+f1: +full_adder @3
+f2: +full_adder @4
+f3: +full_adder @5
+j: joiner bits=4 inputs=4 @6
+S: digits bits=4 @7
+Cout: lamp @7
+A > sa
+B > sb
+sa.o0 > f0.A
+sa.o1 > f1.A
+sa.o2 > f2.A
+sa.o3 > f3.A
+sb.o0 > f0.B
+sb.o1 > f1.B
+sb.o2 > f2.B
+sb.o3 > f3.B
+Cin > f0.Cin
+f0.Cout > f1.Cin
+f1.Cout > f2.Cin
+f2.Cout > f3.Cin
+f3.Cout > Cout
+f0.S > j.1
+f1.S > j.2
+f2.S > j.3
+f3.S > j.4
+j > S

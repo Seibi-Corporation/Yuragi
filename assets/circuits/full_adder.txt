@@ -1,0 +1,16 @@
+A: switch @0
+B: switch @0
+Cin: switch @0
+h1: +half_adder @1
+h2: +half_adder @2
+or: or @3
+S: lamp @4
+Cout: lamp @4
+A > h1.A
+B > h1.B
+h1.S > h2.A
+Cin > h2.B
+h2.S > S
+h2.C > or.1
+h1.C > or.2
+or > Cout

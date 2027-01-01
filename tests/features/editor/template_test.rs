@@ -81,3 +81,18 @@ fn a_copied_piece_does_not_move_it_twice() {
     state.add_like();
     assert_eq!(state.diagram().scripts().len(), 1);
 }
+
+#[test]
+fn another_worker_touches_nothing_in_any_state() {
+    let mut state = jobs();
+    let worker = find(state.diagram(), "worker");
+    let others = all(state.diagram());
+    state.select([worker]);
+    state.add_like();
+    let new = state.selection().single().unwrap();
+    let place = state.diagram().shape(new).unwrap().frame.expand(16.0);
+    for id in others {
+        let shape = state.diagram().shape(id).unwrap();
+        assert!(shape.places().all(|other| !other.intersects(place)), "{}", shape.text);
+    }
+}

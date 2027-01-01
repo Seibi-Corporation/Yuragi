@@ -1,0 +1,22 @@
+A: dip bits=4 @0
+B: dip bits=4 @0
+OP: dip bits=3 @0
+CLK: push @0
+al: alu bits=4 @1
+j: joiner bits=2 inputs=2 @2
+r: register bits=2 @3
+s: splitter bits=2 inputs=2 @4
+S: digits bits=4 @5
+Z: lamp @5
+C: lamp @5
+A > al.a
+B > al.b
+OP > al.op
+al > S
+al.z > j.1
+al.c > j.2
+j > r.d
+CLK > r.clk
+r > s
+s.o0 > Z
+s.o1 > C

@@ -1,0 +1,15 @@
+D: switch @0
+EN: switch @0
+no: not @1
+a1: and @2
+a2: and @2
+sr: +latch_sr @3
+Q: lamp @4
+NQ: lamp @4
+D > no, a2.1
+EN > a1.2, a2.2
+no > a1.1
+a1 > sr.R
+a2 > sr.S
+sr.Q > Q
+sr.NQ > NQ

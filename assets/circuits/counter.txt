@@ -1,0 +1,23 @@
+one: constant value=1 @0
+CLK: clock hertz=2 @0
+a2: and @1
+a3: and @2
+f0: flip_t @3
+f1: flip_t @3
+f2: flip_t @3
+f3: flip_t @3
+j: joiner bits=4 inputs=4 @4
+Q: digits bits=4 @5
+one > f0.t
+CLK > #clk
+#clk > f0.clk, f1.clk, f2.clk, f3.clk
+f0 > j.1, #q0
+#q0 > f1.t, a2.1
+f1 > j.2, #q1
+#q1 > a2.2
+f2 > j.3, #q2
+#q2 > a3.2
+a2 > f2.t, a3.1
+a3 > f3.t
+f3 > j.4
+j > Q

@@ -1,0 +1,187 @@
+{
+  "@@locale": "en",
+  "circuitsPanel": "Computer from scratch",
+  "@circuitsPanel": {
+    "description": "Name of the group of circuits that go from a gate to a computer."
+  },
+  "circuitsSearch": "Search circuits",
+  "@circuitsSearch": {
+    "description": "Field that looks for a circuit by its name."
+  },
+  "circuitsHint": "Each one opens in its loose pieces, made only with the simpler ones.",
+  "@circuitsHint": {
+    "description": "Under the search of the circuits."
+  },
+  "circuitsNone": "Nothing with that name.",
+  "@circuitsNone": {
+    "description": "When no circuit has the name that was looked for."
+  },
+  "circuitsGroupGates": "Gates",
+  "@circuitsGroupGates": {
+    "description": "Branch of the tree: gates made with NAND."
+  },
+  "circuitsGroupSums": "Sums",
+  "@circuitsGroupSums": {
+    "description": "Branch of the tree: circuits that add and compare."
+  },
+  "circuitsGroupMemory": "Memory",
+  "@circuitsGroupMemory": {
+    "description": "Branch of the tree: circuits that remember."
+  },
+  "circuitsGroupControl": "Control",
+  "@circuitsGroupControl": {
+    "description": "Branch of the tree: circuits that give orders."
+  },
+  "circuitsGroupDevices": "Devices",
+  "@circuitsGroupDevices": {
+    "description": "Branch of the tree: circuits that talk with the outside."
+  },
+  "circuitsGroupMachines": "Machine",
+  "@circuitsGroupMachines": {
+    "description": "Branch of the tree: whole computers."
+  },
+  "circuitsKindNot": "NOT from NAND",
+  "@circuitsKindNot": {
+    "description": "Name of a circuit that is ready to open."
+  },
+  "circuitsKindAnd": "AND from NAND",
+  "@circuitsKindAnd": {
+    "description": "Name of a circuit that is ready to open."
+  },
+  "circuitsKindOr": "OR from NAND",
+  "@circuitsKindOr": {
+    "description": "Name of a circuit that is ready to open."
+  },
+  "circuitsKindXor": "XOR from NAND",
+  "@circuitsKindXor": {
+    "description": "Name of a circuit that is ready to open."
+  },
+  "circuitsKindMux": "Selector",
+  "@circuitsKindMux": {
+    "description": "Name of a circuit that is ready to open."
+  },
+  "circuitsKindDecoder": "Decoder",
+  "@circuitsKindDecoder": {
+    "description": "Name of a circuit that is ready to open."
+  },
+  "circuitsKindHalfAdder": "Half adder",
+  "@circuitsKindHalfAdder": {
+    "description": "Name of a circuit that is ready to open."
+  },
+  "circuitsKindFullAdder": "Full adder",
+  "@circuitsKindFullAdder": {
+    "description": "Name of a circuit that is ready to open."
+  },
+  "circuitsKindAdder": "4-bit adder",
+  "@circuitsKindAdder": {
+    "description": "Name of a circuit that is ready to open."
+  },
+  "circuitsKindSubtractor": "Adds and subtracts",
+  "@circuitsKindSubtractor": {
+    "description": "Name of a circuit that is ready to open."
+  },
+  "circuitsKindEqual": "Are they equal?",
+  "@circuitsKindEqual": {
+    "description": "Name of a circuit that is ready to open."
+  },
+  "circuitsKindAlu": "4-bit ALU",
+  "@circuitsKindAlu": {
+    "description": "Name of a circuit that is ready to open."
+  },
+  "circuitsKindLatchSr": "SR latch",
+  "@circuitsKindLatchSr": {
+    "description": "Name of a circuit that is ready to open."
+  },
+  "circuitsKindLatchD": "D latch",
+  "@circuitsKindLatchD": {
+    "description": "Name of a circuit that is ready to open."
+  },
+  "circuitsKindFlipD": "D flip-flop",
+  "@circuitsKindFlipD": {
+    "description": "Name of a circuit that is ready to open."
+  },
+  "circuitsKindCell": "1-bit cell",
+  "@circuitsKindCell": {
+    "description": "Name of a circuit that is ready to open."
+  },
+  "circuitsKindRegister": "4-bit register",
+  "@circuitsKindRegister": {
+    "description": "Name of a circuit that is ready to open."
+  },
+  "circuitsKindRegisters": "Register file",
+  "@circuitsKindRegisters": {
+    "description": "Name of a circuit that is ready to open."
+  },
+  "circuitsKindWords": "4-word RAM",
+  "@circuitsKindWords": {
+    "description": "Name of a circuit that is ready to open."
+  },
+  "circuitsKindCounter": "Counter",
+  "@circuitsKindCounter": {
+    "description": "Name of a circuit that is ready to open."
+  },
+  "circuitsKindProgramCounter": "Program counter",
+  "@circuitsKindProgramCounter": {
+    "description": "Name of a circuit that is ready to open."
+  },
+  "circuitsKindControl": "Control unit",
+  "@circuitsKindControl": {
+    "description": "Name of a circuit that is ready to open."
+  },
+  "circuitsKindFlags": "Flags",
+  "@circuitsKindFlags": {
+    "description": "Name of a circuit that is ready to open."
+  },
+  "circuitsKindSequencer": "Steps of an instruction",
+  "@circuitsKindSequencer": {
+    "description": "Name of a circuit that is ready to open."
+  },
+  "circuitsKindAddresses": "Address decoder",
+  "@circuitsKindAddresses": {
+    "description": "Name of a circuit that is ready to open."
+  },
+  "circuitsKindBus": "Bus with turns",
+  "@circuitsKindBus": {
+    "description": "Name of a circuit that is ready to open."
+  },
+  "circuitsKindTimer": "Timer",
+  "@circuitsKindTimer": {
+    "description": "Name of a circuit that is ready to open."
+  },
+  "circuitsKindInterrupt": "Interrupt",
+  "@circuitsKindInterrupt": {
+    "description": "Name of a circuit that is ready to open."
+  },
+  "circuitsKindSpi": "SPI line",
+  "@circuitsKindSpi": {
+    "description": "Name of a circuit that is ready to open."
+  },
+  "circuitsKindUart": "Serial port (UART)",
+  "@circuitsKindUart": {
+    "description": "Name of a circuit that is ready to open."
+  },
+  "circuitsKindOpenLine": "Shared line (I²C)",
+  "@circuitsKindOpenLine": {
+    "description": "Name of a circuit that is ready to open."
+  },
+  "circuitsKindConsole": "Console",
+  "@circuitsKindConsole": {
+    "description": "Name of a circuit that is ready to open."
+  },
+  "circuitsKindVideo": "Video memory",
+  "@circuitsKindVideo": {
+    "description": "Name of a circuit that is ready to open."
+  },
+  "circuitsKindDma": "Direct copy (DMA)",
+  "@circuitsKindDma": {
+    "description": "Name of a circuit that is ready to open."
+  },
+  "circuitsKindCache": "Cache",
+  "@circuitsKindCache": {
+    "description": "Name of a circuit that is ready to open."
+  },
+  "circuitsKindComputer": "8-bit computer",
+  "@circuitsKindComputer": {
+    "description": "Name of a circuit that is ready to open."
+  }
+}

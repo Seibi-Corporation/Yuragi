@@ -1,0 +1,10 @@
+R: switch @0
+S: switch @0
+n1: nor @1
+n2: nor @1
+Q: lamp @2
+NQ: lamp @2
+R > n1.1
+S > n2.2
+n1 > n2.1, Q
+n2 > n1.2, NQ

@@ -1,0 +1,25 @@
+A: dip bits=4 @0
+B: dip bits=4 @0
+OP: dip bits=2 @0
+so: splitter bits=2 inputs=2 @1
+ad: +subtractor @2
+an: and bits=4 @2
+or: or bits=4 @2
+m: mux choice=2 bits=4 @3
+s: splitter bits=4 inputs=4 @4
+no: nor inputs=4 @5
+S: digits bits=4 @6
+Z: lamp @6
+A > ad.A, an.1, or.1
+B > ad.B, an.2, or.2
+OP > so, m.sel
+so.o0 > ad.SUB
+ad.S > m.1, m.2
+an > m.3
+or > m.4
+m > s, S
+s.o0 > no.1
+s.o1 > no.2
+s.o2 > no.3
+s.o3 > no.4
+no > Z

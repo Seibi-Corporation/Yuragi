@@ -5,6 +5,8 @@ mod camera_test;
 mod canvas_keyboard_test;
 mod canvas_pointer_test;
 mod chips_test;
+mod circuit_tree_test;
+mod circuits_test;
 mod connector_route_test;
 mod cube_brush_test;
 mod cube_pack_test;

@@ -4,15 +4,15 @@ mod data;
 mod ui;
 
 pub use data::models::{
-    Animation, Background, Block, BlockKind, Check, Chip, ChipKind, Clip, Condition, Connector,
-    ConnectorLook, Contour, Cube, CubeKind, DevicePlaces, Diagram, Drawing, Effect, End, Event,
-    Expression, Film, FilmGrip, FilmLine, FilmPiece, FilmPoint, FilmProperty, Flow, Formula,
-    FormulaTarget, GestureKind, GestureMove, Gestures, Knot, Label, Lesson, LessonStep, Library,
-    LineStyle, LineWay, Looks, Noise, NoiseId, ObjectId, OwnAnimation, OwnId, Paint, Pattern,
-    Picture, Pin, PinId, Pose, Reach, Reading, ReadyNoise, Recipe, Rule, SavedCurve, Script, Shape,
-    ShapeKind, ShiftWay, Side, Signal, Skin, Slot, Sound, SoundClip, StateTag, Step, Story,
-    StoryKind, TaleKind, Tech, TechKind, TechMove, Texture, Tip, Track, Trick, TrickKind, TrickWay,
-    Wave, WaveForm, Way, Widget, WorkDraft,
+    Animation, Background, Block, BlockKind, Check, Chip, ChipKind, CircuitGroup, CircuitKind,
+    Clip, Condition, Connector, ConnectorLook, Contour, Cube, CubeKind, DevicePlaces, Diagram,
+    Drawing, Effect, End, Event, Expression, Film, FilmGrip, FilmLine, FilmPiece, FilmPoint,
+    FilmProperty, Flow, Formula, FormulaTarget, GestureKind, GestureMove, Gestures, Knot, Label,
+    Lesson, LessonStep, Library, LineStyle, LineWay, Looks, Noise, NoiseId, ObjectId, OwnAnimation,
+    OwnId, Paint, Pattern, Picture, Pin, PinId, Pose, Reach, Reading, ReadyNoise, Recipe, Rule,
+    SavedCurve, Script, Shape, ShapeKind, ShiftWay, Side, Signal, Skin, Slot, Sound, SoundClip,
+    StateTag, Step, Story, StoryKind, TaleKind, Tech, TechKind, TechMove, Texture, Tip, Track,
+    Trick, TrickKind, TrickWay, Wave, WaveForm, Way, Widget, WorkDraft,
 };
 pub use data::repositories::{
     DiagramRepository, FileDiagramRepository, FileLogoRepository, FileTextureRepository,
@@ -27,8 +27,8 @@ pub use data::services::{
     PictureReader, PictureSource, Player, Prop, PropKind, STORY_SIZE, Scene, Sections, Shot,
     SkinMaker, Snapping, SoundMixer, SoundReader, SvgReader, TECHS, TechPlaces, Telling, TextKind,
     TextProblem, TextProblemKind, Token, Tone, ToneMixer, Toward, Trace, Traces, TruthTable,
-    UnfoldWords, World, cell_at, copy_of, corner_of, cut, demo, particles, picture_of, piece,
-    scenes, story_place, story_steps, techs, unfold,
+    UnfoldWords, World, cell_at, circuit, copy_of, corner_of, cut, demo, particles, picture_of,
+    piece, scenes, story_place, story_steps, techs, unfold,
 };
 pub use ui::screens::{EditorAction, EditorScreen, LearnAction, LearnScreen};
 pub use ui::state::{

@@ -1,0 +1,17 @@
+CLK: clock hertz=4 @0
+k: constant value=9 bits=4 @1
+z: constant value=0 bits=4 @1
+c: counter bits=4 @2
+e: comparator bits=4 @3
+t: flip_t @4
+N: digits bits=4 @3
+END: lamp @5
+OUT: lamp @5
+CLK > #clk
+#clk > c.clk, t.clk
+z > c.d
+c > e.a, N
+k > e.b
+e.eq > t.t, #end
+#end > c.ld, END
+t > OUT

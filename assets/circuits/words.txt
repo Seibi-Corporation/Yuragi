@@ -1,0 +1,40 @@
+WE: switch @0
+ADDR: dip bits=2 @0
+D: dip bits=4 @0
+CLK: push @0
+d: decoder choice=2 @1
+a0: and @2
+a1: and @2
+a2: and @2
+a3: and @2
+r0: register bits=4 @3
+r1: register bits=4 @3
+r2: register bits=4 @3
+r3: register bits=4 @3
+t0: tri_state bits=4 @4
+t1: tri_state bits=4 @4
+t2: tri_state bits=4 @4
+t3: tri_state bits=4 @4
+Q: digits bits=4 @5
+ADDR > d
+WE > a0.1, a1.1, a2.1, a3.1
+d.o0 > a0.2, t0.sel
+d.o1 > a1.2, t1.sel
+d.o2 > a2.2, t2.sel
+d.o3 > a3.2, t3.sel
+a0 > r0.en
+a1 > r1.en
+a2 > r2.en
+a3 > r3.en
+D > #d
+#d > r0.d, r1.d, r2.d, r3.d
+CLK > #clk
+#clk > r0.clk, r1.clk, r2.clk, r3.clk
+r0 > t0
+r1 > t1
+r2 > t2
+r3 > t3
+t0 > Q
+t1 > Q
+t2 > Q
+t3 > Q

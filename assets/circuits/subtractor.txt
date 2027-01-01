@@ -1,0 +1,15 @@
+A: dip bits=4 @0
+B: dip bits=4 @0
+SUB: switch @0
+j: joiner bits=4 inputs=4 @1
+x: xor bits=4 @2
+ad: +adder @3
+S: digits bits=4 @4
+Cout: lamp @4
+A > ad.A
+B > x.1
+SUB > j.1, j.2, j.3, j.4, ad.Cin
+j > x.2
+x > ad.B
+ad.S > S
+ad.Cout > Cout

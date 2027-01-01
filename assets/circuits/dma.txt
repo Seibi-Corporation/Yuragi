@@ -1,0 +1,21 @@
+clk: clock hertz=3 @0
+c: counter bits=4 @1
+no: not @1
+rom: rom choice=4 bits=8 cells=72,111,108,97,32,73,115,105,115,33,1,2,3,5,8,13 @2
+ram: ram choice=4 bits=8 @3
+FROM: digits bits=8 @4
+TO: digits bits=8 @4
+DONE: lamp @4
+clk > #clk
+#clk > c.clk, ram.clk
+c > rom.addr, #n
+#n > ram.addr
+c.end > no, #end
+#end > DONE
+no > #go
+#go > c.en
+one > #we
+#we > ram.we
+rom > ram.d, FROM
+ram > TO
+one: constant value=1 @1

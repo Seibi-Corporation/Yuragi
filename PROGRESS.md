@@ -32,7 +32,8 @@
 | 13j | The ready-made animations become pieces that a person changes and keeps | Done |
 | 13k | Things without a box, and their drawing opens in parts | Done |
 | 13l | A template opens in its loose pieces, with nothing over them | Done |
-| 13d | A computer from scratch: many more parts, in a tree of the library | Next |
+| 13d | A computer from scratch: 36 circuits that open, in a tree | Done |
+| 13m | A lossless codec in chunks for the tracks of animation, over a flat array of numbers | Next |
 | 14 | Pages, layers, exports and recording | |
 
 ## Works today
@@ -359,17 +360,22 @@ A system apart, in its own group of the library, in blocks and pixels.
 
 **Batch 13d, a computer from scratch**
 
-Yuragi is still for any diagram. This is one more use of it.
+- A tree in the panel, with a search: gates, sums, memory, control, devices and a
+  machine. Its branches open and close, and say so to who hears the app.
+- 36 circuits, each one written in a sheet of text in `assets/circuits`, and each
+  one tested by using it: XOR from four NAND, adders, an ALU, latches, registers,
+  a register file, RAM, program counter, control unit, flags, buses with turns,
+  timer, interrupt, SPI, UART, shared line, console, video, DMA and cache.
+- The last one is an 8-bit computer with its program in a ROM: it counts the
+  numbers of Fibonacci.
+- They open in loose pieces, and the small ones are parts of the large ones.
+- Names beside the pins take the lines that would cross everything.
+- Not done: disk, and a stack for calls.
 
-- The library as a tree that opens and closes, with a search and the ones that
-  are used most: gates, sums, memory, processor, buses, input and output, disks,
-  network, electric, clocks and tests.
-- What is missing to build one from its gates: register file, program counter,
-  decoder of instructions, control unit, flags, address decoder, bus with
-  turns, interruptions, timer, DMA, cache, video memory with its screen, UART,
-  SPI, I2C, disk, and a console.
-- Examples in order, from a NAND to a machine that runs a program, each one made
-  with the parts of the one before.
+**Batch 13m, a codec for the tracks**
+
+- Lossless, in chunks that are read one by one, from and to a flat array of
+  numbers. For the tracks of animation.
 
 **Batch 14, order and exports**
 

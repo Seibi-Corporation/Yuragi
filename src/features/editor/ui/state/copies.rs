@@ -92,6 +92,15 @@ impl EditorState {
 
     /// Adds a widget around a point, as one group when it has several shapes.
     pub fn add_widget(&mut self, content: &Diagram, center: Pos2) {
+        self.add_around(content, center, content.shapes().len() > 1);
+    }
+
+    /// Adds a circuit in its loose pieces.
+    pub fn add_pieces(&mut self, content: &Diagram, center: Pos2) {
+        self.add_around(content, center, false);
+    }
+
+    fn add_around(&mut self, content: &Diagram, center: Pos2, is_one: bool) {
         let Some(bounds) = content.bounds() else { return };
         let corner = center - bounds.size() / 2.0;
         let corner = Pos2::new(Snapping::on_grid(corner.x), Snapping::on_grid(corner.y));
@@ -102,7 +111,7 @@ impl EditorState {
         }
         let ids = self.change(None, |diagram| {
             let ids = diagram.insert(content, by);
-            if ids.len() > 1 {
+            if is_one {
                 diagram.group(&ids);
             }
             ids

@@ -1,0 +1,12 @@
+ASK: push @0
+ACK: push @0
+ON: switch @0
+l: latch_sr @1
+a: and @2
+WAIT: lamp @3
+IRQ: lamp @3
+ASK > l.s
+ACK > l.r
+l > a.1, WAIT
+ON > a.2
+a > IRQ

@@ -1,0 +1,20 @@
+A: switch @0
+B: switch @0
+na: not @1
+nb: not @1
+a0: and @2
+a1: and @2
+a2: and @2
+a3: and @2
+Q0: lamp @3
+Q1: lamp @3
+Q2: lamp @3
+Q3: lamp @3
+A > na, a1.1, a3.1
+B > nb, a2.2, a3.2
+na > a0.1, a2.1
+nb > a0.2, a1.2
+a0 > Q0
+a1 > Q1
+a2 > Q2
+a3 > Q3

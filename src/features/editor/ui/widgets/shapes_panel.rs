@@ -10,7 +10,7 @@ use super::editor_names::kind_name;
 use super::panel_tile::PanelTile;
 use super::state_fields::template;
 use super::story_names::story_name;
-use super::techs_panel;
+use super::{circuits_panel, techs_panel};
 use crate::core::l10n::YuragiTexts;
 use crate::core::theme::{YuragiColors, YuragiIcons, YuragiSpacing, YuragiTypography};
 use crate::core::widgets::{YuragiChoice, YuragiSelect, YuragiText};
@@ -46,6 +46,7 @@ impl ShapesPanel {
                 YuragiChoice { value: PanelGroup::Sums, label: texts.chips_panel_sums },
                 YuragiChoice { value: PanelGroup::Memory, label: texts.chips_panel_memory },
                 YuragiChoice { value: PanelGroup::Devices, label: texts.chips_panel_devices },
+                YuragiChoice { value: PanelGroup::Computer, label: texts.circuits_panel },
                 YuragiChoice { value: PanelGroup::Stories, label: texts.stories_panel },
                 YuragiChoice { value: PanelGroup::Techs, label: texts.techs_panel },
                 YuragiChoice { value: PanelGroup::Cubes, label: texts.cubes_panel },
@@ -65,6 +66,10 @@ impl ShapesPanel {
             }
             if state.panel == PanelGroup::Techs {
                 techs_panel::show(ui, texts, state, library);
+                return opens;
+            }
+            if state.panel == PanelGroup::Computer {
+                circuits_panel::show(ui, texts, state);
                 return opens;
             }
             if state.panel == PanelGroup::Stories {
@@ -210,6 +215,7 @@ fn chips(ui: &mut Ui, texts: &YuragiTexts, state: &mut EditorState) {
         PanelGroup::Shapes
         | PanelGroup::Uml
         | PanelGroup::Cubes
+        | PanelGroup::Computer
         | PanelGroup::Stories
         | PanelGroup::Techs => &[],
         PanelGroup::Logic => &[

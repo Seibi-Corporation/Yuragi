@@ -206,9 +206,8 @@ impl ConnectorRoute {
         if is_aligned { vec![start, end] } else { vec![start, turns[0], turns[1], end] }
     }
 
-    /// The sides that face each other across the widest gap. With room both
-    /// ways, across the shortest one: so what is in rows is joined from row to
-    /// row. The lines of a circuit do not do that.
+    /// The sides across the widest gap. With room both ways, across the shortest
+    /// one, from row to row. The lines of a circuit go aside while they can.
     fn sides(from: Rect, to: Rect, is_free: bool, way: LineWay) -> (Side, Side) {
         let gaps = [
             (to.left() - from.right(), Side::Right, Side::Left),
@@ -218,6 +217,10 @@ impl ConnectorRoute {
         ];
         let room = YuragiCanvas::STUB * 2.0;
         let is_wide = is_free && gaps.iter().filter(|(gap, ..)| *gap >= room).count() > 1;
+        let aside = gaps.iter().take(2).find(|(gap, ..)| !is_free && *gap >= room);
+        if let Some((_, start, end)) = aside {
+            return (*start, *end);
+        }
         let gaps = gaps.into_iter().filter(|(gap, ..)| *gap > 0.0);
         let best = if is_wide && way == LineWay::Curved {
             // Like the branches of a tree of ideas.

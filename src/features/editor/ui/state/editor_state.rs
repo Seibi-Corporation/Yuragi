@@ -3,9 +3,9 @@ use egui::{Context, Rect};
 use super::super::super::data::models::{Diagram, Noise, ObjectId, Reach, Shape};
 use super::super::super::data::services::{Arrange, Guide, Player, TruthTable, to_cells};
 use super::{
-    AnimationEditing, Arrivals, BlocksTable, Camera, Change, CubeBrush, CurveEditing, FromText,
-    Gesture, Held, History, Learning, PanelGroup, Parade, Pen, PointsEditing, Reel, Selection,
-    Show, SoundRoom, Stage, Studio, TextDraft, VideoDesk,
+    AnimationEditing, Arrivals, BlocksTable, Camera, Change, CircuitTree, CubeBrush, CurveEditing,
+    FromText, Gesture, Held, History, Learning, PanelGroup, Parade, Pen, PointsEditing, Reel,
+    Selection, Show, SoundRoom, Stage, Studio, TextDraft, VideoDesk,
 };
 
 use super::from_text::LastText;
@@ -69,6 +69,7 @@ pub struct EditorState {
     /// It was a widget with states, and not some of its parts.
     pub(super) copied_whole: bool,
     pub panel: PanelGroup,
+    pub circuit_tree: CircuitTree,
     /// What is looked for between the technologies.
     pub tech_search: String,
     /// The shape that shows the dots that connect.

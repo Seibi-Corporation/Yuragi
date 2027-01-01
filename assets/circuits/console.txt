@@ -1,0 +1,6 @@
+clk: clock hertz=30 @0
+k: keyboard @1
+s: text_screen @2
+clk > k.clk, s.clk
+k > s.d
+k.any > k.pop, s.we

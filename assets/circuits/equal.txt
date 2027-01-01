@@ -1,0 +1,14 @@
+A: dip bits=4 @0
+B: dip bits=4 @0
+x: xnor bits=4 @1
+s: splitter bits=4 inputs=4 @2
+a: and inputs=4 @3
+EQ: lamp @4
+A > x.1
+B > x.2
+x > s
+s.o0 > a.1
+s.o1 > a.2
+s.o2 > a.3
+s.o3 > a.4
+a > EQ

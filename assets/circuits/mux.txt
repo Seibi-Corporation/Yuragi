@@ -1,0 +1,15 @@
+A: switch @0
+B: switch @0
+S: switch @0
+no: not @1
+a1: and @2
+a2: and @2
+or: or @3
+Q: lamp @4
+A > a1.1
+S > no, a2.2
+no > a1.2
+B > a2.1
+a1 > or.1
+a2 > or.2
+or > Q

@@ -5,7 +5,7 @@ use egui::{
 };
 
 use super::super::super::data::models::{
-    Chip, Cube, Shape, ShapeKind, Story, StoryKind, Tech, Widget,
+    Chip, Cube, Diagram, Shape, ShapeKind, Story, StoryKind, Tech, Widget,
 };
 use super::super::super::data::services::STORY_SIZE;
 use super::canvas_overlay::picture;
@@ -87,6 +87,14 @@ impl PanelTile {
         shape.chip = Some(chip);
         shape.pins = chip.pins();
         ChipPainter::paint(ui.painter(), &shape, place, zoom);
+        response
+    }
+
+    /// A circuit in its pieces.
+    pub fn circuit(ui: &mut Ui, pieces: &Diagram, name: &str) -> Response {
+        let (response, room) = frame(ui, name);
+        let place = room.shrink(YuragiSpacing::GAP_4);
+        picture(ui.painter(), pieces, place, YuragiTheme::current(ui.ctx()));
         response
     }
 

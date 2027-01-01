@@ -18,6 +18,8 @@ pub enum PanelGroup {
     Sums,
     Memory,
     Devices,
+    /// From a gate to a computer.
+    Computer,
     Cubes,
     Stories,
     Techs,

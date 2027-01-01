@@ -1,0 +1,13 @@
+ADDR: dip bits=8 @0
+s: splitter bits=8 inputs=4 @1
+d: decoder choice=2 @2
+ROM: lamp @3
+RAM: lamp @3
+VIDEO: lamp @3
+IO: lamp @3
+ADDR > s
+s.o3 > d
+d.o0 > ROM
+d.o1 > RAM
+d.o2 > VIDEO
+d.o3 > IO

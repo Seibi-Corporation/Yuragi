@@ -1,0 +1,13 @@
+A: switch @0
+B: switch @0
+low: constant value=0 @1
+up: pull_up @2
+t1: tri_state @2
+t2: tri_state @2
+LINE: lamp @3
+low > t1, t2
+A > t1.sel
+B > t2.sel
+up > LINE
+t1 > LINE
+t2 > LINE

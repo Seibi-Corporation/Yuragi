@@ -1,0 +1,30 @@
+D: dip bits=8 @0
+CLK: clock hertz=8 @0
+s: splitter bits=8 inputs=8 @1
+c: counter bits=3 @1
+m: mux choice=3 @2
+z: constant value=0 bits=3 @2
+e: comparator bits=3 @3
+LINE: lamp @3
+r: shift_register bits=8 @4
+q: register bits=8 @5
+Q: digits bits=8 @6
+D > s
+CLK > #clk
+#clk > c.clk, r.clk, q.clk
+s.o7 > m.1
+s.o6 > m.2
+s.o5 > m.3
+s.o4 > m.4
+s.o3 > m.5
+s.o2 > m.6
+s.o1 > m.7
+s.o0 > m.8
+c > #n
+#n > m.sel, e.a
+z > e.b
+m > r.d, LINE
+e.eq > #take
+#take > q.en
+r > q.d
+q > Q

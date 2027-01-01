@@ -1,0 +1,13 @@
+CLK: clock hertz=2 @0
+c: counter bits=2 @1
+d: decoder choice=2 @2
+T0: lamp @3
+T1: lamp @3
+T2: lamp @3
+T3: lamp @3
+CLK > c.clk
+c > d
+d.o0 > T0
+d.o1 > T1
+d.o2 > T2
+d.o3 > T3

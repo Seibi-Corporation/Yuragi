@@ -1,0 +1,24 @@
+SEL: dip bits=2 @0
+d: decoder choice=2 @1
+A: dip bits=4 @2
+B: dip bits=4 @2
+C: dip bits=4 @2
+D: dip bits=4 @2
+t0: tri_state bits=4 @3
+t1: tri_state bits=4 @3
+t2: tri_state bits=4 @3
+t3: tri_state bits=4 @3
+BUS: digits bits=4 @4
+SEL > d
+d.o0 > t0.sel
+d.o1 > t1.sel
+d.o2 > t2.sel
+d.o3 > t3.sel
+A > t0
+B > t1
+C > t2
+D > t3
+t0 > BUS
+t1 > BUS
+t2 > BUS
+t3 > BUS

@@ -1,0 +1,11 @@
+D: switch @0
+EN: switch @0
+CLK: push @0
+m: +mux @1
+f: +flip_d @2
+Q: lamp @3
+f.Q > m.A, Q
+D > m.B
+EN > m.S
+m.Q > f.D
+CLK > f.CLK
