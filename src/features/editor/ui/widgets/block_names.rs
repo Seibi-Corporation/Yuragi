@@ -1,5 +1,5 @@
 use super::super::super::data::models::{
-    BlockKind, Check, Effect, Event, Noise, ObjectId, SavedCurve,
+    BlockKind, Check, Effect, Event, Noise, ObjectId, PageWay, SavedCurve,
 };
 use super::animation_fields::MoveChoice;
 use crate::core::l10n::YuragiTexts;
@@ -14,6 +14,8 @@ pub struct BlockLists<'a> {
     pub moves: &'a [YuragiChoice<'a, MoveChoice>],
     /// The sounds of the app, and the ones of the diagram.
     pub noises: &'a [YuragiChoice<'a, Noise>],
+    /// Where a piece can go: the one after, the one before, and each one.
+    pub pages: &'a [YuragiChoice<'a, PageWay>],
 }
 
 /// An object of the lists.
@@ -55,6 +57,10 @@ impl BlockLists<'_> {
             let name = self.noises.iter().find(|one| one.value == *noise);
             return self.texts.blocks_piece(action, name.map(|one| one.label).unwrap_or_default());
         }
+        if let BlockKind::Turn { to } = kind {
+            let page = self.pages.iter().find(|one| one.value == *to);
+            return self.texts.blocks_piece(action, page.map(|one| one.label).unwrap_or_default());
+        }
         let object = kind.objects().first().map(|id| self.name(*id));
         object.map_or_else(|| action.to_owned(), |object| self.texts.blocks_piece(action, object))
     }
@@ -67,6 +73,7 @@ pub const fn block_name(kind: &BlockKind, texts: &YuragiTexts) -> &'static str {
         BlockKind::Wait { .. } => texts.blocks_wait,
         BlockKind::Repeat { .. } => texts.blocks_repeat,
         BlockKind::Forever { .. } => texts.blocks_forever,
+        BlockKind::Turn { .. } => texts.pages_go,
         BlockKind::If { otherwise: None, .. } => texts.blocks_if,
         BlockKind::If { otherwise: Some(_), .. } => texts.blocks_if_else,
     }

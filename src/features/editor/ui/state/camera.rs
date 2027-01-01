@@ -32,6 +32,12 @@ impl Camera {
         Self { corner, zoom, view, ..Self::default() }
     }
 
+    /// The same, with its view in another place of the window.
+    #[must_use]
+    pub fn moved(&self, by: Vec2) -> Self {
+        Self { view: self.view.translate(by), ..*self }
+    }
+
     /// Changes what is in view little by little. Asked again before it ends, it
     /// counts from where it was going.
     pub fn glide(&mut self, change: impl FnOnce(&mut Self)) {

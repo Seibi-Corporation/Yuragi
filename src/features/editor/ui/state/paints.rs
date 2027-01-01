@@ -111,6 +111,10 @@ impl EditorState {
             let fade = paint.fade.map(|mut fade| {
                 fade.degrees =
                     turning.way(Vec2::angled(fade.degrees.to_radians())).angle().to_degrees();
+                fade.round = fade.round.map(|middle| {
+                    let half = Vec2::splat(0.5);
+                    (half + turning.way(Vec2::from(middle) - half)).into()
+                });
                 fade
             });
             Paint { fade, ..paint }

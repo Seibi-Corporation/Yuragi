@@ -370,7 +370,6 @@ A system apart, in its own group of the library, in blocks and pixels.
   numbers of Fibonacci.
 - They open in loose pieces, and the small ones are parts of the large ones.
 - Names beside the pins take the lines that would cross everything.
-- Not done: disk, and a stack for calls.
 
 **Batch 13m, a codec for the tracks**
 
@@ -433,7 +432,6 @@ A system apart, in its own group of the library, in blocks and pixels.
   first. A group goes as one.
 - The style of one for the others, also between connectors.
 - Find and replace in all the pages, without minding capitals or accents.
-- Not done: a block that goes to another page while the diagram is used.
 
 **Batch 14d, exports**
 
@@ -460,15 +458,20 @@ A system apart, in its own group of the library, in blocks and pixels.
 
 **Batch 14f, pages that answer**
 
-- A block that goes to another page, and figures that are links.
+- Any figure is a link to the next page, to the one before, or to a page, from its
+  panel. There is a block that does the same, and it keeps its page when it is moved.
+- While the diagram is used, one page goes out as the other comes in, and what was
+  drawn is there again at the end. What is presented goes on page after page.
+- Only a document with links asks for this version of the app.
 
 **Batch 14g, colors of an SVG**
 
-- Round gradients, and the lid of a cylinder with its own colors.
+- Round gradients: from an SVG, in the panel of colors, and in what is exported.
+- A cylinder with its own colors keeps the line of its lid.
 
 **Batch 14h, a whole computer**
 
-- A stack for the calls, and a disk.
+- A stack for the calls, and a disk that turns until its sector comes: 38 circuits.
 
 ## Not in the first version
 

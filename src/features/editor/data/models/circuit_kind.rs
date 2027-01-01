@@ -23,6 +23,7 @@ pub enum CircuitKind {
     Words,
     Counter,
     ProgramCounter,
+    Calls,
     Control,
     Flags,
     Sequencer,
@@ -36,6 +37,7 @@ pub enum CircuitKind {
     Console,
     Video,
     Dma,
+    Disk,
     Cache,
     Computer,
 }
@@ -80,6 +82,7 @@ impl CircuitGroup {
             Self::Control => &[
                 Kind::Counter,
                 Kind::ProgramCounter,
+                Kind::Calls,
                 Kind::Control,
                 Kind::Flags,
                 Kind::Sequencer,
@@ -95,6 +98,7 @@ impl CircuitGroup {
                 Kind::Console,
                 Kind::Video,
                 Kind::Dma,
+                Kind::Disk,
                 Kind::Cache,
             ],
             Self::Machines => &[Kind::Computer],

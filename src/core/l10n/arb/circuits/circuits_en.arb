@@ -183,5 +183,13 @@
   "circuitsKindComputer": "8-bit computer",
   "@circuitsKindComputer": {
     "description": "Name of a circuit that is ready to open."
+  },
+  "circuitsKindCalls": "Stack for the calls",
+  "@circuitsKindCalls": {
+    "description": "A circuit that keeps where to come back to"
+  },
+  "circuitsKindDisk": "Disk that turns",
+  "@circuitsKindDisk": {
+    "description": "A circuit that waits for its sector to come under the head"
   }
 }

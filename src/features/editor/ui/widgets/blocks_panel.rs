@@ -8,6 +8,7 @@ use super::block_palette::{BlockPalette, Taken};
 use super::block_pieces::{BlockAsk, BlockPieces};
 use super::block_shape::BlockShape;
 use super::editor_names::{short_name, state_names};
+use super::link_fields::page_ways;
 use crate::core::l10n::YuragiTexts;
 use crate::core::theme::{YuragiColors, YuragiIcons, YuragiSizes, YuragiSpacing, YuragiTypography};
 use crate::core::widgets::{YuragiChoice, YuragiIconButton, YuragiText};
@@ -47,8 +48,12 @@ impl BlocksPanel {
         let own =
             own.map(|(id, one)| YuragiChoice { value: Noise::Own(*id), label: one.name.as_str() });
         let noises: Vec<_> = own.chain(ready).collect();
-        let lists = BlockLists { texts, objects: &objects, curves, moves: &moves, noises: &noises };
         let scripts: Vec<_> = diagram.scripts_of(source).collect();
+        let ways = page_ways(&diagram, texts, state.link_of(source));
+        let pages: Vec<_> =
+            ways.iter().map(|(value, label)| YuragiChoice { value: *value, label }).collect();
+        let (objects, moves, noises, pages) = (&objects, &moves, &noises, &pages);
+        let lists = BlockLists { texts, objects, curves, moves, noises, pages };
 
         ui.horizontal_top(|ui| {
             ui.spacing_mut().item_spacing.x = YuragiSpacing::GAP_8;

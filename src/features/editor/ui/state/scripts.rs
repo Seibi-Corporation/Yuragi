@@ -34,6 +34,7 @@ impl EditorState {
         self.player = None;
         self.table = None;
         self.stage.clear();
+        self.go_back_to_drawing();
     }
 
     /// Shows the diagram of times or not. The circuit stays all in view.
@@ -49,14 +50,21 @@ impl EditorState {
     }
 
     pub(super) fn show_cues(&mut self, cues: Vec<Cue>) {
+        let mut turn = None;
         for cue in cues {
-            if let Cue::Sound { noise, volume } = cue {
+            if let Cue::Turn(way) = cue {
+                turn = turn.or(Some(way));
+            } else if let Cue::Sound { noise, volume } = cue {
                 self.hear(noise, volume);
             } else if let Cue::Note(step) = cue {
                 self.room.play_note(step, Noise::VOLUME);
             } else {
                 self.stage.follow(cue, &self.diagram);
             }
+        }
+        // The last thing: what was asked of this page goes with it.
+        if let Some(way) = turn {
+            self.turn_in_use(way);
         }
     }
 

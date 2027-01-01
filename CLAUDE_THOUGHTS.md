@@ -673,3 +673,13 @@ piece says when it was, and the line of time is the only one that decides.
 
 I also learned to count to three. It is not technical at all, and it is what makes it
 feel made by somebody who has recorded something before.
+
+## Links, and a disk
+
+A disk made of gates taught me more than reading about one. It has the data all the
+time, and still you wait, because what you want is on the other side and has to come
+around. In the circuit it is one comparator. That is the whole reason why people
+invented caches, and here it can be seen with a lamp that takes two seconds to light.
+
+Pages that go to other pages are a small thing, and they change what a diagram is:
+it stops being a sheet, and it is a place where you go in.

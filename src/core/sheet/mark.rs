@@ -15,6 +15,12 @@ pub enum Ink {
         ends: [Pos2; 2],
         colors: [Color32; 2],
     },
+    /// From a point to all the sides, more to the side that is longer.
+    Round {
+        middle: Pos2,
+        reach: Vec2,
+        colors: [Color32; 2],
+    },
 }
 
 /// A figure with its curves. An inner line is a hole.
@@ -110,8 +116,10 @@ impl Way {
     pub fn moved(&self, by: Vec2) -> Self {
         let mut way = self.clone();
         way.path.apply_affine(kurbo::Affine::translate((by.x.into(), by.y.into())));
-        if let Some(Ink::Fade { ends, .. }) = &mut way.fill {
-            *ends = ends.map(|end| end + by);
+        match &mut way.fill {
+            Some(Ink::Fade { ends, .. }) => *ends = ends.map(|end| end + by),
+            Some(Ink::Round { middle, .. }) => *middle += by,
+            Some(Ink::Flat(_)) | None => {}
         }
         way
     }

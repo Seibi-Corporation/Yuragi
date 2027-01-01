@@ -6,7 +6,7 @@ use image::{AnimationDecoder as _, GenericImageView as _};
 use yuragi::core::l10n::AppLanguage;
 use yuragi::core::theme::YuragiTheme;
 use yuragi::features::editor::{
-    Cube, CubeKind, Diagram, EditorState, Example, ExportKind, ExportLooks, ExportOrder,
+    Cube, CubeKind, Diagram, EditorState, Example, ExportKind, ExportLooks, ExportOrder, Fade,
     FilmCamera, FilmOrder, Recipe, ShapeKind, StillCamera, StoryKind, Tech, TechKind, TrickKind,
     VideoProgress,
 };
@@ -39,6 +39,42 @@ fn mixed() -> Diagram {
     state.diagram().clone()
 }
 
+/// Figures with round colors, and a cylinder with its own.
+fn colored() -> Diagram {
+    let mut state = EditorState::default();
+    let kinds = [ShapeKind::Ellipse, ShapeKind::Rounded, ShapeKind::Cylinder, ShapeKind::Diamond];
+    for (index, kind) in (0..4_u8).zip(kinds) {
+        let id = state.add_shape(kind, pos2(f32::from(index) * 200.0, 0.0));
+        state.select([id]);
+        let middle = if index % 2 == 0 { [0.35, 0.3] } else { [0.5, 0.5] };
+        state.repaint(YuragiTheme::Light, |paint| {
+            paint.fill = Some([255, 236, 200, 255]);
+            let to = [217, 74, 43, if index == 3 { 90 } else { 255 }];
+            paint.fade = Some(Fade { to, degrees: 0.0, round: Some(middle) });
+        });
+    }
+    state.diagram().clone()
+}
+
+#[test]
+fn a_round_fade_is_the_same_in_every_file() {
+    let picture = written(&order(ExportKind::Png, vec![colored()]), "png");
+    let picture = image::load_from_memory(&picture).unwrap().to_rgba8();
+    let code = String::from_utf8(written(&order(ExportKind::Svg, vec![colored()]), "svg")).unwrap();
+    assert_eq!(code.matches("<radialGradient").count(), 4);
+    assert!(written(&order(ExportKind::Pdf, vec![colored()]), "pdf").len() > 1000);
+    // The second one: light in its middle, and darker toward its corner.
+    let page = colored();
+    let (bounds, frame) = (page.bounds().unwrap(), page.shapes()[1].frame);
+    let red = |place: egui::Pos2| {
+        let at = (place - bounds.min) * 2.0 + egui::Vec2::splat(50.0);
+        i32::from(picture.get_pixel(at.x as u32, at.y as u32)[1])
+    };
+    let (middle, near) = (red(frame.center()), red(frame.center().lerp(frame.min, 0.45)));
+    let far = red(frame.center().lerp(frame.min, 0.85));
+    assert!(middle > near + 30 && near > far + 30, "{middle} {near} {far}");
+}
+
 #[test]
 #[ignore = "it writes files, to look at them"]
 fn files_to_look_at() {
@@ -50,6 +86,7 @@ fn files_to_look_at() {
     draw_uml(&mut state);
     pages.push(state.diagram().clone());
     pages.push(mixed());
+    pages.push(colored());
     for (index, page) in pages.into_iter().enumerate() {
         for (kind, ending) in
             [(ExportKind::Png, "png"), (ExportKind::Svg, "svg"), (ExportKind::Pdf, "pdf")]

@@ -2,7 +2,7 @@ use egui::text::{LayoutJob, TextWrapping};
 use egui::{PointerButton, Ui, vec2};
 
 use super::super::super::data::models::{
-    Animation, BlockKind, Check, Condition, Effect, Noise, ObjectId, ReadyNoise, Recipe,
+    Animation, BlockKind, Check, Condition, Effect, Noise, ObjectId, PageWay, ReadyNoise, Recipe,
 };
 use super::super::state::Piece;
 use super::block_names::{
@@ -132,6 +132,7 @@ fn groups<'a>(lists: &BlockLists<'a>, source: ObjectId) -> [(&'a str, Vec<BlockK
             otherwise,
         })
     });
+    let turns = lists.pages.first().map(|_| BlockKind::Turn { to: PageWay::Next });
     let control = [
         BlockKind::Wait { seconds: 1.0 },
         BlockKind::Repeat { times: 3, blocks: Vec::new() },
@@ -142,6 +143,6 @@ fn groups<'a>(lists: &BlockLists<'a>, source: ObjectId) -> [(&'a str, Vec<BlockK
         (texts.blocks_sounds, vec![BlockKind::Do { target: source, effect: sound }]),
         (texts.blocks_look, look.map(|effect| BlockKind::Do { target: source, effect }).to_vec()),
         (texts.blocks_parts, part.map(on_part).unwrap_or_default()),
-        (texts.blocks_control, control.into_iter().chain(choices).collect()),
+        (texts.blocks_control, control.into_iter().chain(choices).chain(turns).collect()),
     ]
 }

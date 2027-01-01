@@ -19,6 +19,7 @@ enum Inside {
     Nothing,
     Color,
     Fade,
+    Round,
 }
 
 impl PaintFields {
@@ -90,12 +91,14 @@ fn inside(ui: &mut Ui, texts: &YuragiTexts, paint: &mut Paint) -> bool {
     let now = match (paint.fill, paint.fade) {
         (None, _) => Inside::Nothing,
         (Some(_), None) => Inside::Color,
+        (Some(_), Some(fade)) if fade.round.is_some() => Inside::Round,
         (Some(_), Some(_)) => Inside::Fade,
     };
     let choices = [
         YuragiChoice { value: Inside::Nothing, label: texts.svg_nothing },
         YuragiChoice { value: Inside::Color, label: texts.svg_one_color },
         YuragiChoice { value: Inside::Fade, label: texts.svg_fade },
+        YuragiChoice { value: Inside::Round, label: texts.svg_fade_round },
     ];
     let mut is_done = false;
     if let Some(chosen) = YuragiSelect::new(texts.svg_inside, &choices).show(ui, now) {
@@ -105,8 +108,12 @@ fn inside(ui: &mut Ui, texts: &YuragiTexts, paint: &mut Paint) -> bool {
         (paint.fill, paint.fade) = match chosen {
             Inside::Nothing => (None, None),
             Inside::Color => (Some(color), None),
-            Inside::Fade => {
-                (Some(color), Some(Fade { to: other, degrees: YuragiSizes::FADE_DOWN }))
+            Inside::Fade | Inside::Round => {
+                let old = paint.fade;
+                let to = old.map_or(other, |fade| fade.to);
+                let degrees = old.map_or(YuragiSizes::FADE_DOWN, |fade| fade.degrees);
+                let round = (chosen == Inside::Round).then_some([0.5; 2]);
+                (Some(color), Some(Fade { to, degrees, round }))
             }
         };
         is_done = true;
@@ -117,11 +124,14 @@ fn inside(ui: &mut Ui, texts: &YuragiTexts, paint: &mut Paint) -> bool {
     }
     if let Some(fade) = &mut paint.fade {
         YuragiColorField::new(texts.svg_to, words(texts)).show(ui, &mut fade.to);
-        let width = ui.available_width();
-        let way = YuragiNumberField::new(texts.svg_way, width).least(-YuragiSizes::FADE_TURN);
-        let way = way.most(YuragiSizes::FADE_TURN);
-        let way = way.show(ui, &mut fade.degrees);
-        is_done |= way.drag_stopped() || way.lost_focus();
+        // A round one goes to all the sides.
+        if fade.round.is_none() {
+            let width = ui.available_width();
+            let way = YuragiNumberField::new(texts.svg_way, width).least(-YuragiSizes::FADE_TURN);
+            let way = way.most(YuragiSizes::FADE_TURN);
+            let way = way.show(ui, &mut fade.degrees);
+            is_done |= way.drag_stopped() || way.lost_focus();
+        }
     }
     is_done
 }

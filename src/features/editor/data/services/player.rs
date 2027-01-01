@@ -2,7 +2,7 @@ use std::collections::{BTreeMap, BTreeSet, VecDeque};
 
 use egui::Rect;
 
-use super::super::models::{Animation, Diagram, Event, Noise, ObjectId, Shape, ShapeKind};
+use super::super::models::{Animation, Diagram, Event, Noise, ObjectId, PageWay, Shape, ShapeKind};
 use super::circuit::Circuit;
 use super::cubes::World;
 use super::player_stories::Telling;
@@ -57,6 +57,8 @@ pub enum Cue {
         was: Box<Shape>,
         animation: Animation,
     },
+    /// Another page comes in the place of this one.
+    Turn(PageWay),
     /// A block plays it, so many half tones over the first one.
     Note(u8),
     /// It was seen here, and it already is in its new place.

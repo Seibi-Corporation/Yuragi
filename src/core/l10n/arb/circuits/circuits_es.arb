@@ -45,5 +45,7 @@
   "circuitsKindVideo": "Memoria de video",
   "circuitsKindDma": "Copia directa (DMA)",
   "circuitsKindCache": "Memoria caché",
-  "circuitsKindComputer": "Computadora de 8 bits"
+  "circuitsKindComputer": "Computadora de 8 bits",
+  "circuitsKindCalls": "Pila de llamadas",
+  "circuitsKindDisk": "Disco que gira"
 }

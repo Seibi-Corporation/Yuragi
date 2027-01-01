@@ -213,7 +213,7 @@ impl Stage {
                 self.animate(id, animation, own);
             }
             // It is heard, and not seen.
-            Cue::Sound { .. } | Cue::Note(_) => {}
+            Cue::Sound { .. } | Cue::Note(_) | Cue::Turn(_) => {}
             Cue::Leave { was, animation } => {
                 if !self.is_still {
                     self.leaving.push((Arc::new(*was), Leave::of(animation), None));

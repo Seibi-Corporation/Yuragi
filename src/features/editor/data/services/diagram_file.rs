@@ -6,15 +6,17 @@ use base64::prelude::BASE64_STANDARD;
 use serde::{Deserialize, Serialize};
 
 use super::super::models::{
-    Background, Connector, Diagram, Film, Layer, ObjectId, OwnAnimation, OwnId, Picture, Rule,
-    Script, Shape, WorkDraft,
+    Background, BlockKind, Connector, Diagram, Film, Layer, ObjectId, OwnAnimation, OwnId, Picture,
+    Rule, Script, Shape, WorkDraft,
 };
 use super::shape_entry::ShapeEntry;
 use super::{PictureReader, SoundsFile};
 use crate::core::errors::Failure;
 
 /// Goes up when an older app could not understand the file.
-const VERSION: u32 = 7;
+const VERSION: u32 = 8;
+/// What one with several pages needs, when nothing goes from one to another.
+const BOOK: u32 = 7;
 /// What a file with only one page needs, so that an older app can open it.
 const ALONE: u32 = 6;
 
@@ -60,9 +62,28 @@ pub struct DiagramFile {
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 struct PageEntry {
+    /// The one that the pieces that go to it know.
+    #[serde(default, skip_serializing_if = "is_zero")]
+    id: u32,
     #[serde(default, skip_serializing_if = "String::is_empty")]
     name: String,
     content: DiagramFile,
+}
+
+/// Some piece goes to another page.
+fn has_turns(diagram: &Diagram) -> bool {
+    let mut has_turns = false;
+    for (_, page) in diagram.contents() {
+        for script in page.scripts() {
+            script.visit(&mut |block| has_turns |= matches!(block.kind, BlockKind::Turn { .. }));
+        }
+    }
+    has_turns
+}
+
+#[expect(clippy::trivially_copy_pass_by_ref, reason = "serde")]
+fn is_zero(id: &u32) -> bool {
+    *id == 0
 }
 
 #[expect(clippy::trivially_copy_pass_by_ref, reason = "serde")]
@@ -77,10 +98,11 @@ impl DiagramFile {
         if matches!(contents.as_slice(), [(name, _)] if name.is_empty()) {
             return Self::from_page(diagram);
         }
-        let pages = contents
-            .into_iter()
-            .map(|(name, content)| PageEntry { name, content: Self::from_page(&content) });
-        let (version, pages, page) = (VERSION, pages.collect(), diagram.page());
+        let pages = contents.into_iter().zip(diagram.pages()).map(|((name, content), page)| {
+            PageEntry { id: page.id, name, content: Self::from_page(&content) }
+        });
+        let version = if has_turns(diagram) { VERSION } else { BOOK };
+        let (pages, page) = (pages.collect(), diagram.page());
         Self { version, pages, page, ..Self::from_page(&Diagram::default()) }
     }
 
@@ -139,7 +161,7 @@ impl DiagramFile {
                 // A book in a page of a book is a mistake.
                 let is_page = page.content.pages.is_empty();
                 let content = is_page.then_some(page.content).ok_or(Failure::Unreadable)?;
-                Ok((page.name, content.into_draft()?.diagram))
+                Ok((page.id, page.name, content.into_draft()?.diagram))
             });
             let pages: Vec<_> = pages.collect::<Result<_, Failure>>()?;
             let diagram = Diagram::from_contents(pages, self.page).ok_or(Failure::Unreadable)?;

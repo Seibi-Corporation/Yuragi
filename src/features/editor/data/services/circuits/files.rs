@@ -42,6 +42,8 @@ pub const fn of(kind: CircuitKind) -> (&'static str, &'static str) {
         CircuitKind::OpenLine => sheet!("open_line"),
         CircuitKind::Console => sheet!("console"),
         CircuitKind::Video => sheet!("video"),
+        CircuitKind::Calls => sheet!("calls"),
+        CircuitKind::Disk => sheet!("disk"),
         CircuitKind::Dma => sheet!("dma"),
         CircuitKind::Cache => sheet!("cache"),
         CircuitKind::Computer => sheet!("computer"),

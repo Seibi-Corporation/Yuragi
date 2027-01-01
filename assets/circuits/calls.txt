@@ -1,0 +1,47 @@
+D: dip bits=4 @0
+CALL: switch @0
+RET: switch @0
+CLK: push @0
+CLR: push @0
+one: constant value=1 bits=4 @1
+back: adder bits=4 @2
+go: or @2
+step: constant value=1 bits=3 @3
+last: constant value=7 bits=3 @3
+up: adder bits=3 @4
+down: adder bits=3 @4
+next: mux bits=3 @5
+where: mux bits=3 @5
+sp: register bits=3 @6
+ram: ram choice=3 bits=4 @7
+none: constant value=0 bits=3 @7
+e: comparator bits=3 @8
+SP: digits bits=3 @8
+TOP: digits bits=4 @8
+EMPTY: lamp @9
+D > back.a
+one > back.b
+CALL > #call
+#call > go.1, where.sel, ram.we
+RET > #ret
+#ret > go.2, next.sel
+step > up.b
+last > down.b
+up > next.1
+down > next.2, #below
+#below > where.1
+next > sp.d
+go > #go
+#go > sp.en
+sp > #sp
+#sp > up.a, down.a, where.2, e.a, SP
+where > ram.addr
+back > #back
+#back > ram.d
+CLK > #clk
+#clk > sp.clk, ram.clk
+CLR > #clr
+#clr > sp.clr
+none > e.b
+e.eq > EMPTY
+ram > TOP

@@ -47,6 +47,8 @@ pub const fn circuit_name(kind: CircuitKind, texts: &YuragiTexts) -> &'static st
         CircuitKind::OpenLine => texts.circuits_kind_open_line,
         CircuitKind::Console => texts.circuits_kind_console,
         CircuitKind::Video => texts.circuits_kind_video,
+        CircuitKind::Calls => texts.circuits_kind_calls,
+        CircuitKind::Disk => texts.circuits_kind_disk,
         CircuitKind::Dma => texts.circuits_kind_dma,
         CircuitKind::Cache => texts.circuits_kind_cache,
         CircuitKind::Computer => texts.circuits_kind_computer,

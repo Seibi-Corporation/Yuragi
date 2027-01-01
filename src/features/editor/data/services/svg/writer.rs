@@ -84,10 +84,18 @@ fn figure(code: &mut String, index: usize, shape: &Shape, way: &str, paint: &Pai
 }
 
 fn gradient(code: &mut String, index: usize, from: [u8; 4], fade: Fade) {
-    let _ = write!(code, r#"  <linearGradient id="fade{index}""#);
-    let [start, end] = fade.ends();
-    for (name, value) in [("x1", start.x), ("y1", start.y), ("x2", end.x), ("y2", end.y)] {
-        attribute(code, name, &number(value));
+    let kind = if fade.round.is_some() { "radialGradient" } else { "linearGradient" };
+    let _ = write!(code, r#"  <{kind} id="fade{index}""#);
+    if let Some(middle) = fade.round {
+        let reach = Fade::reach(middle);
+        for (name, value) in [("cx", middle[0]), ("cy", middle[1]), ("r", reach)] {
+            attribute(code, name, &number(value));
+        }
+    } else {
+        let [start, end] = fade.ends();
+        for (name, value) in [("x1", start.x), ("y1", start.y), ("x2", end.x), ("y2", end.y)] {
+            attribute(code, name, &number(value));
+        }
     }
     code.push_str(">\n");
     for (place, stop) in [("0", from), ("1", fade.to)] {
@@ -96,7 +104,7 @@ fn gradient(code: &mut String, index: usize, from: [u8; 4], fade: Fade) {
         color(code, "stop-color", "stop-opacity", stop);
         code.push_str("/>\n");
     }
-    code.push_str("  </linearGradient>\n");
+    let _ = writeln!(code, "  </{kind}>");
 }
 
 /// The line of a figure, from one point to the next.

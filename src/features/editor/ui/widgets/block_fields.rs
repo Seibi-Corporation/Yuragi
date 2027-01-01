@@ -46,6 +46,13 @@ impl BlockFields {
                 }
                 word(ui, texts.blocks_times);
             }
+            BlockKind::Turn { to } => {
+                word(ui, texts.pages_go);
+                let select = YuragiSelect::new(texts.pages_go, lists.pages).inline();
+                if let Some(page) = select.show(ui, *to) {
+                    *to = page;
+                }
+            }
             BlockKind::Forever { .. } => word(ui, texts.blocks_forever),
             BlockKind::If { condition, .. } => condition_fields(ui, lists, condition),
         }

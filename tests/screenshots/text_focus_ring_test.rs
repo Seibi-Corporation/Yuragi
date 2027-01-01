@@ -201,3 +201,8 @@ fn what_records_shows_its_ring() {
     walk(Scene::open_record_strip, 39);
     walk(Scene::open_record_float, 10);
 }
+
+#[test]
+fn a_link_shows_its_ring() {
+    walk(Scene::open_link, 82);
+}

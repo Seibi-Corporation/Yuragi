@@ -32,7 +32,7 @@ impl Scene {
         editor.select([id]);
         editor.repaint(YuragiTheme::Light, |paint| {
             paint.fill = Some([244, 162, 89, 255]);
-            paint.fade = Some(Fade { to: [28, 47, 107, 255], degrees: 90.0 });
+            paint.fade = Some(Fade { to: [28, 47, 107, 255], degrees: 90.0, round: None });
         });
         editor.fit_all();
         harness.run();

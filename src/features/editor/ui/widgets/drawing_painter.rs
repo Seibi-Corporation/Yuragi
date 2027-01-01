@@ -1,9 +1,10 @@
 use egui::epaint::{Vertex, WHITE_UV};
-use egui::{Color32, Mesh, Painter, Pos2, Rect, Shape as Drawn, Stroke};
+use egui::{Color32, Mesh, Painter, Pos2, Rect, Shape as Drawn, Stroke, Vec2};
 use kurbo::BezPath;
 
 use super::super::super::data::models::{Fade, Paint, Shape};
 use super::super::super::data::services::{DrawingMesh, seen_paint, to_path};
+use super::round_fade::RoundFade;
 use super::texture_painter::Cover;
 use crate::core::sheet::{Ink, Way};
 use crate::core::theme::{YuragiCanvas, YuragiTheme};
@@ -50,7 +51,7 @@ pub fn mixed_fade(was: Look, now: Look, part: f32) -> Option<([u8; 4], Fade)> {
     let (was, now) = (of(was), of(now));
     let mix = |from, to| solid(from).lerp_to_gamma(solid(to), part).to_srgba_unmultiplied();
     let degrees = egui::lerp(was.1.degrees..=now.1.degrees, part);
-    Some((mix(was.0, now.0), Fade { to: mix(was.1.to, now.1.to), degrees }))
+    Some((mix(was.0, now.0), Fade { to: mix(was.1.to, now.1.to), degrees, round: now.1.round }))
 }
 
 /// A color of a file, as it is painted.
@@ -90,12 +91,16 @@ impl DrawingPainter {
         let has_fill = look.fill != Color32::TRANSPARENT || look.fade.is_some();
         if has_fill && !flat.triangles.is_empty() {
             let corners = flat.corners.iter();
-            let vertices =
-                corners.map(|at| Vertex { pos: place(at), uv: WHITE_UV, color: color(at) });
+            // Inside of a round one there are no corners to take the colors from.
+            let round = look.fade.and_then(|(from, fade)| RoundFade::of(painter.ctx(), from, fade));
+            let vertices = corners.map(|at| match &round {
+                Some(round) => Vertex { pos: place(at), uv: round.at(*at), color: round.color() },
+                None => Vertex { pos: place(at), uv: WHITE_UV, color: color(at) },
+            });
             painter.add(Mesh {
                 vertices: vertices.collect(),
                 indices: flat.triangles.clone(),
-                ..Mesh::default()
+                texture_id: round.as_ref().map_or_else(Default::default, RoundFade::id),
             });
         }
         cover_mesh(painter, shape, frame, &change);
@@ -129,6 +134,11 @@ fn paint_way(painter: &Painter, shape: &Shape, frame: Rect, look: Look) {
         to.extend(to_path(&contour));
     }
     let fill = match look.fade {
+        Some((from, Fade { to, round: Some(middle), .. })) => Some(Ink::Round {
+            middle: frame.min + Vec2::from(middle) * frame.size(),
+            reach: frame.size() * Fade::reach(middle),
+            colors: [solid(from), solid(to)],
+        }),
         Some((from, fade)) => Some(Ink::Fade {
             ends: fade.ends().map(|end| frame.min + end * frame.size()),
             colors: [solid(from), solid(fade.to)],

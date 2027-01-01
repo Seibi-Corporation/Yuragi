@@ -1,5 +1,4 @@
 //! The circuits that are ready to open: each one does what it says.
-
 use std::collections::BTreeSet;
 
 use yuragi::features::editor::{
@@ -266,4 +265,35 @@ fn a_part_has_only_its_ends() {
     let names: BTreeSet<_> = cell.pins.iter().map(|pin| pin.name.as_str()).collect();
     assert_eq!(names, BTreeSet::from(["CLK", "D", "EN", "Q"]));
     let _: &Diagram = cell.inner.as_deref().unwrap();
+}
+
+#[test]
+fn each_call_comes_back_to_where_it_was() {
+    let mut calls = Bench::new(CircuitKind::Calls);
+    calls.push("CLR");
+    assert_eq!((calls.read("EMPTY"), calls.read("SP")), (Some(1), Some(0)));
+    calls.set("CALL", 1);
+    for place in [3, 7, 11] {
+        calls.set("D", place).push("CLK");
+    }
+    calls.set("CALL", 0);
+    assert_eq!((calls.read("EMPTY"), calls.read("SP")), (Some(0), Some(3)));
+    calls.set("RET", 1); // It goes on after the line that called.
+    for back in [12, 8, 4] {
+        assert_eq!(calls.read("TOP"), Some(back));
+        calls.push("CLK");
+    }
+    assert_eq!(calls.read("EMPTY"), Some(1));
+}
+
+#[test]
+fn a_disk_waits_for_its_sector_and_keeps_what_is_written() {
+    let mut disk = Bench::new(CircuitKind::Disk);
+    disk.set("ADDR", 5);
+    assert_eq!(disk.wait(0.05).read("READY"), Some(0), "the sector is not here yet");
+    assert_eq!(disk.wait(2.2).read("READY"), Some(1));
+    assert_eq!(disk.read("Q"), Some(32));
+    disk.set("D", 77).set("WE", 1).wait(2.2).set("WE", 0).wait(2.2);
+    assert_eq!(disk.read("Q"), Some(77));
+    assert_eq!(disk.set("ADDR", 0).wait(2.2).read("Q"), Some(68), "the others stay");
 }

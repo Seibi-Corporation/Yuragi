@@ -11,6 +11,16 @@ pub struct Block {
     pub kind: BlockKind,
 }
 
+/// Another page, from the one that is seen.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum PageWay {
+    Next,
+    Before,
+    /// Always the same one, wherever it is moved.
+    To(u32),
+}
+
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
 pub enum BlockKind {
@@ -27,6 +37,10 @@ pub enum BlockKind {
     },
     Wait {
         seconds: f32,
+    },
+    /// Another page is seen, and used.
+    Turn {
+        to: PageWay,
     },
     Repeat {
         times: u16,
@@ -117,7 +131,7 @@ impl BlockKind {
             }
             Self::Wait { seconds } => is_time(*seconds),
             Self::Repeat { times, .. } => (1..=Self::MOST_TIMES).contains(times),
-            Self::Forever { .. } => true,
+            Self::Forever { .. } | Self::Turn { .. } => true,
             Self::If { condition, .. } => match condition.check {
                 Check::Above(limit) | Check::Below(limit) => limit.is_finite(),
                 Check::IsOn | Check::IsOff => true,

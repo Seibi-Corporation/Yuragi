@@ -511,6 +511,10 @@ pub struct YuragiTexts {
     pub circuits_kind_cache: &'static str,
     /// Name of a circuit that is ready to open.
     pub circuits_kind_computer: &'static str,
+    /// A circuit that keeps where to come back to
+    pub circuits_kind_calls: &'static str,
+    /// A circuit that waits for its sector to come under the head
+    pub circuits_kind_disk: &'static str,
     /// Title of the window that turns a program into orders for the processor.
     pub compiler_title: &'static str,
     /// Under the title of the compiler.
@@ -1975,10 +1979,18 @@ pub struct YuragiTexts {
     pub pages_later: &'static str,
     /// Button: removes a page. It can be undone.
     pub pages_remove: &'static str,
-    /// An action with keys.
+    /// Where a piece goes: the page after this one
     pub pages_next: &'static str,
-    /// An action with keys.
+    /// Where a piece goes: the page before this one
     pub pages_before: &'static str,
+    /// A piece of a script: another page is seen
+    pub pages_go: &'static str,
+    /// Choice that makes a link of a figure
+    pub pages_link: &'static str,
+    /// The figure is not a link
+    pub pages_no_link: &'static str,
+    /// The page of a link was taken out
+    pub pages_lost: &'static str,
     /// Title of the window that draws what a text says, and its button.
     pub reading_title: &'static str,
     /// Under the title of the window.
@@ -2613,6 +2625,8 @@ pub struct YuragiTexts {
     pub svg_down: &'static str,
     /// Button: turns a figure as the clock goes.
     pub svg_right: &'static str,
+    /// The inside of a figure goes from one color in the middle to another at its corners
+    pub svg_fade_round: &'static str,
     /// The name of an animation about how a system works
     pub tales_kind_http: &'static str,
     /// A line of the animation "Web request"
@@ -3571,6 +3585,8 @@ impl YuragiTexts {
         circuits_kind_dma: "Direct copy (DMA)",
         circuits_kind_cache: "Cache",
         circuits_kind_computer: "8-bit computer",
+        circuits_kind_calls: "Stack for the calls",
+        circuits_kind_disk: "Disk that turns",
         compiler_title: "Compiler",
         compiler_hint: "Write in an easy language, in English or in Spanish. At the side, you see what the compiler does with it.",
         compiler_program: "Your program",
@@ -4303,8 +4319,12 @@ impl YuragiTexts {
         pages_earlier: "Before",
         pages_later: "After",
         pages_remove: "Take the page out",
-        pages_next: "Next page",
-        pages_before: "Page before",
+        pages_next: "the next one",
+        pages_before: "the one before",
+        pages_go: "go to page",
+        pages_link: "When it is pressed, go to",
+        pages_no_link: "Nowhere",
+        pages_lost: "A page that is gone",
         reading_title: "Diagram from text",
         reading_hint: "Write or paste Mermaid, PlantUML, SQL, a table or a list. It is drawn as you write.",
         reading_text: "Text",
@@ -4622,6 +4642,7 @@ impl YuragiTexts {
         svg_across: "Mirror at its side",
         svg_down: "Mirror under it",
         svg_right: "A quarter to the right",
+        svg_fade_round: "From the middle out",
         tales_kind_http: "Web request",
         tales_http_step0: "A browser and a server, each in its own computer.",
         tales_http_step1: "The browser prepares a request: it wants a page.",
@@ -5229,6 +5250,8 @@ impl YuragiTexts {
         circuits_kind_dma: "Copia directa (DMA)",
         circuits_kind_cache: "Memoria caché",
         circuits_kind_computer: "Computadora de 8 bits",
+        circuits_kind_calls: "Pila de llamadas",
+        circuits_kind_disk: "Disco que gira",
         compiler_title: "Compilador",
         compiler_hint: "Escribe en un lenguaje fácil, en español o en inglés. Al lado ves lo que hace el compilador con tu programa.",
         compiler_program: "Tu programa",
@@ -5961,8 +5984,12 @@ impl YuragiTexts {
         pages_earlier: "Antes",
         pages_later: "Después",
         pages_remove: "Quitar la página",
-        pages_next: "Página siguiente",
-        pages_before: "Página anterior",
+        pages_next: "la siguiente",
+        pages_before: "la anterior",
+        pages_go: "ir a la página",
+        pages_link: "Al presionarla, ir a",
+        pages_no_link: "Ningún lado",
+        pages_lost: "Una página que ya no está",
         reading_title: "Diagrama desde texto",
         reading_hint: "Escribe o pega Mermaid, PlantUML, SQL, una tabla o una lista. Se dibuja mientras escribes.",
         reading_text: "Texto",
@@ -6280,6 +6307,7 @@ impl YuragiTexts {
         svg_across: "Espejo de lado",
         svg_down: "Espejo hacia abajo",
         svg_right: "Un cuarto a la derecha",
+        svg_fade_round: "Del centro hacia afuera",
         tales_kind_http: "Petición web",
         tales_http_step0: "Un navegador y un servidor, cada uno en su computadora.",
         tales_http_step1: "El navegador prepara una petición: quiere una página.",

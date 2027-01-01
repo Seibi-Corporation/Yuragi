@@ -3,7 +3,7 @@
 use egui::Key;
 use egui_kittest::kittest::Queryable as _;
 
-use yuragi::features::editor::{ExportKind, ExportPart};
+use yuragi::features::editor::{ExportKind, ExportPart, PageWay};
 
 use super::{AppHarness, Scene};
 
@@ -98,6 +98,19 @@ impl Scene {
         let editor = harness.state_mut().editor_mut();
         editor.open_export();
         editor.exporting.is_clear = true;
+        harness.run();
+        harness
+    }
+}
+
+impl Scene {
+    /// A figure that takes to another page.
+    pub fn open_link(self) -> AppHarness {
+        let mut harness = self.open_pages();
+        let editor = harness.state_mut().editor_mut();
+        let id = editor.diagram().shapes()[0].id;
+        editor.select([id]);
+        editor.set_link(id, Some(PageWay::Next));
         harness.run();
         harness
     }

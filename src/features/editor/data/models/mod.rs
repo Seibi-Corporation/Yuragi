@@ -62,7 +62,7 @@ mod work_draft;
 
 pub use animation::{Animation, Recipe};
 pub use background::{Background, Pattern};
-pub use block::{Block, BlockKind};
+pub use block::{Block, BlockKind, PageWay};
 pub use book::{Book, Page};
 pub use chip::{Chip, ShiftWay, WaveForm};
 pub use chip_kind::ChipKind;

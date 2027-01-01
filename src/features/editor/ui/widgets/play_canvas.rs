@@ -18,6 +18,7 @@ use super::editor_names::shape_name;
 use super::fork_painter::ForkPainter;
 use super::in_view::InView;
 use super::moving_shape::{paint_leaving, paint_moving};
+use super::page_turner::PageTurner;
 use super::part_painter::knob_radius;
 use super::signal_painter;
 use super::story_keys;
@@ -48,7 +49,7 @@ impl PlayCanvas {
         let backdrop = state.diagram().background.color;
         let used = backdrop.scope(&ctx, || {
             navigate(ui, view, state);
-            let camera = state.camera;
+            let camera = PageTurner::show(ui, state);
             state.player().and_then(|player| draw(ui, texts, player, &camera, &state.stage))
         });
         if let Some(Used::Reached(frame)) = used {

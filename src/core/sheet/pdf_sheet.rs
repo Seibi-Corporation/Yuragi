@@ -6,7 +6,9 @@ use krilla::image::Image;
 use krilla::metadata::Metadata;
 use krilla::num::NormalizedF32;
 use krilla::page::PageSettings;
-use krilla::paint::{Fill, FillRule, LineJoin, LinearGradient, SpreadMethod, Stop, Stroke};
+use krilla::paint::{
+    Fill, FillRule, LineJoin, LinearGradient, RadialGradient, SpreadMethod, Stop, Stroke,
+};
 use krilla::surface::Surface;
 use krilla::tagging::{ContentTag, Node, Tag, TagGroup, TagTree};
 use kurbo::{BezPath, PathEl};
@@ -80,12 +82,6 @@ fn figure(surface: &mut Surface<'_>, way: &Way) {
         match ink {
             Ink::Flat(color) => Fill { rule, ..flat(color) },
             Ink::Fade { ends: [from, to], colors } => {
-                let stop = |(offset, color): (NormalizedF32, Color32)| Stop {
-                    offset,
-                    color: ink_of(color).into(),
-                    opacity: solid(color),
-                };
-                let places = [NormalizedF32::ZERO, NormalizedF32::ONE];
                 let fade = LinearGradient {
                     x1: from.x,
                     y1: from.y,
@@ -93,7 +89,22 @@ fn figure(surface: &mut Surface<'_>, way: &Way) {
                     y2: to.y,
                     transform: Transform::default(),
                     spread_method: SpreadMethod::Pad,
-                    stops: places.into_iter().zip(colors).map(stop).collect(),
+                    stops: stops(colors),
+                    anti_alias: true,
+                };
+                Fill { paint: fade.into(), opacity: NormalizedF32::ONE, rule }
+            }
+            Ink::Round { middle, reach, colors } => {
+                let fade = RadialGradient {
+                    fx: 0.0,
+                    fy: 0.0,
+                    fr: 0.0,
+                    cx: 0.0,
+                    cy: 0.0,
+                    cr: 1.0,
+                    transform: Transform::from_row(reach.x, 0.0, 0.0, reach.y, middle.x, middle.y),
+                    spread_method: SpreadMethod::Pad,
+                    stops: stops(colors),
                     anti_alias: true,
                 };
                 Fill { paint: fade.into(), opacity: NormalizedF32::ONE, rule }
@@ -106,6 +117,16 @@ fn figure(surface: &mut Surface<'_>, way: &Way) {
     surface.set_fill(fill);
     surface.set_stroke(way.line.map(|line| stroke(line, way.is_round)));
     surface.draw_path(&path);
+}
+
+fn stops(colors: [Color32; 2]) -> Vec<Stop> {
+    let places = [NormalizedF32::ZERO, NormalizedF32::ONE];
+    let stop = |(offset, color): (NormalizedF32, Color32)| Stop {
+        offset,
+        color: ink_of(color).into(),
+        opacity: solid(color),
+    };
+    places.into_iter().zip(colors).map(stop).collect()
 }
 
 fn stroke(line: Line, is_round: bool) -> Stroke {

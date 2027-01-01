@@ -37,7 +37,7 @@ impl DrawingMaker {
                 corners(&[vec2(-lean, -1.0), vec2(1.0, -1.0), vec2(lean, 1.0), vec2(-1.0, 1.0)])
             }
             ShapeKind::Triangle => corners(&[vec2(0.0, -1.0), vec2(1.0, 1.0), vec2(-1.0, 1.0)]),
-            ShapeKind::Cylinder => cylinder(frame),
+            ShapeKind::Cylinder => return Some(cylinder(frame).into()),
             _ => return None,
         };
         Some(vec![contour])
@@ -139,7 +139,8 @@ fn rounded(frame: Rect) -> Contour {
 }
 
 /// The outside of a cylinder: its lid is only a line inside.
-fn cylinder(frame: Rect) -> Contour {
+/// Its edge, and the line of its lid.
+fn cylinder(frame: Rect) -> [Contour; 2] {
     let deep = frame.height().min(frame.width()) / f32::from(8_u8);
     let (across, down) = (
         Vec2::RIGHT * frame.width() / 2.0 * YuragiCanvas::DRAWING_ROUND,
@@ -154,5 +155,10 @@ fn cylinder(frame: Rect) -> Contour {
         Knot::new(frame.center_bottom(), across, -across),
         Knot::new(frame.left_bottom() - lid, down, Vec2::ZERO),
     ];
-    Contour { knots, is_closed: true }
+    let front = vec![
+        Knot::new(frame.left_top() + lid, Vec2::ZERO, down),
+        Knot::new(frame.center_top() + lid * 2.0, -across, across),
+        Knot::new(frame.right_top() + lid, down, Vec2::ZERO),
+    ];
+    [Contour { knots, is_closed: true }, Contour { knots: front, is_closed: false }]
 }

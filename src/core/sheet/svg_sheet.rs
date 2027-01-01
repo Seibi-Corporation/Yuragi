@@ -97,25 +97,26 @@ impl Page {
     fn way(&mut self, way: &Way) {
         let fill = way.fill.map(|ink| match ink {
             Ink::Flat(flat) => Ok(flat),
-            Ink::Fade { ends, colors } => {
-                let name = self.name("fade");
-                let _ = write!(
-                    self.code,
-                    r#"  <linearGradient id="{name}" gradientUnits="userSpaceOnUse""#
-                );
-                let [from, to] = ends;
-                for (side, value) in [("x1", from.x), ("y1", from.y), ("x2", to.x), ("y2", to.y)] {
-                    attribute(&mut self.code, side, &number(value));
-                }
-                self.code.push('>');
-                for (place, one) in ["0", "1"].into_iter().zip(colors) {
-                    self.code.push_str("<stop");
-                    attribute(&mut self.code, "offset", place);
-                    self.color("stop-color", "stop-opacity", one);
-                    self.code.push_str("/>");
-                }
-                self.code.push_str("</linearGradient>\n");
-                Err(name)
+            Ink::Fade { ends: [from, to], colors } => {
+                let sides = [("x1", from.x), ("y1", from.y), ("x2", to.x), ("y2", to.y)];
+                Err(self.gradient(
+                    "linearGradient",
+                    sides.map(|(side, at)| (side, number(at))),
+                    colors,
+                ))
+            }
+            Ink::Round { middle, reach, colors } => {
+                let [x, y] = [number(middle.x), number(middle.y)];
+                let scale =
+                    format!("translate({x} {y}) scale({} {})", number(reach.x), number(reach.y));
+                let zero = || "0".to_owned();
+                let sides = [("cx", zero()), ("cy", zero()), ("r", "1".to_owned())];
+                let [cx, cy, r] = sides;
+                Err(self.gradient(
+                    "radialGradient",
+                    [cx, cy, r, ("gradientTransform", scale)],
+                    colors,
+                ))
             }
         });
         self.code.push_str("  <path");
@@ -136,6 +137,24 @@ impl Page {
             }
         }
         self.code.push_str("/>\n");
+    }
+
+    /// Writes it before who uses it, and gives its name.
+    fn gradient(&mut self, kind: &str, sides: [(&str, String); 4], colors: [Color32; 2]) -> String {
+        let name = self.name("fade");
+        let _ = write!(self.code, r#"  <{kind} id="{name}" gradientUnits="userSpaceOnUse""#);
+        for (side, value) in sides {
+            attribute(&mut self.code, side, &value);
+        }
+        self.code.push('>');
+        for (place, one) in ["0", "1"].into_iter().zip(colors) {
+            self.code.push_str("<stop");
+            attribute(&mut self.code, "offset", place);
+            self.color("stop-color", "stop-opacity", one);
+            self.code.push_str("/>");
+        }
+        let _ = writeln!(self.code, "</{kind}>");
+        name
     }
 
     fn color(&mut self, name: &str, opacity: &str, one: Color32) {

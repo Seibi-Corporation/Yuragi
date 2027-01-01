@@ -77,6 +77,10 @@ impl Player {
                 }
                 (Vec::new(), *seconds)
             }
+            BlockKind::Turn { to } => {
+                self.cues.push(Cue::Turn(*to));
+                (Vec::new(), 0.0)
+            }
             _ => (Vec::new(), 0.0),
         }
     }

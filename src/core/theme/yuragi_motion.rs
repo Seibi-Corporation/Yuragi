@@ -66,6 +66,8 @@ impl YuragiMotion {
     pub const DEMO_TIMES: f64 = 2.0;
     /// Between one look and the next at the photos that are not open yet.
     pub const DARKROOM: f32 = 0.03;
+    /// How long a page takes to go out while another one comes in.
+    pub const PAGE_TURN: f32 = 0.55;
     /// What a person has to get ready before it records.
     pub const RECORD_SOON: f64 = 3.0;
     /// How much of the level of a voice is left in the next picture.

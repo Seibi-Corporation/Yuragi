@@ -47,6 +47,7 @@ mod learn_test;
 mod lever_test;
 mod library_state_test;
 mod library_test;
+mod links_test;
 mod logic_test;
 mod memory_test;
 mod morph_test;

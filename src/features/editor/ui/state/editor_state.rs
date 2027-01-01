@@ -4,12 +4,14 @@ use super::super::super::data::models::{Diagram, Noise, ObjectId, Reach, Shape};
 use super::super::super::data::services::{Arrange, Guide, Player, TruthTable, to_cells};
 use super::{
     AnimationEditing, Arrivals, BlocksTable, Camera, Change, CircuitTree, Compiling, CubeBrush,
-    CurveEditing, ExportDesk, FromText, Gesture, Held, History, Learning, PanelGroup, Parade, Pen,
-    PointsEditing, Reel, Selection, Show, SoundRoom, Stage, Studio, TextDraft, VideoDesk,
+    CurveEditing, ExportDesk, FromText, Gesture, Held, History, Learning, PageTurn, PanelGroup,
+    Parade, Pen, PointsEditing, Reel, Selection, Show, SoundRoom, Stage, Studio, TextDraft,
+    VideoDesk,
 };
 
 use super::from_text::LastText;
 use super::reel_acting::Actor;
+use crate::core::theme::YuragiMotion;
 
 /// One diagram while a person works on it. `commands` has what they can do to
 /// it, and `gestures` what they do by dragging.
@@ -88,6 +90,10 @@ pub struct EditorState {
     pub page_draft: Option<super::PageDraft>,
     /// The tab of the page has to come into view.
     pub sees_page: bool,
+    /// The page that goes out while the diagram is used.
+    pub(super) page_turn: Option<PageTurn>,
+    /// The one that was drawn before the use went to others.
+    pub(super) drawn_page: Option<u32>,
     /// The own colors of the figures are in view.
     pub shows_paints: bool,
     pub(super) programs: super::compiling::Programs,
@@ -177,6 +183,10 @@ impl EditorState {
             self.hear(Noise::Ready(kind), Noise::VOLUME);
         }
         self.camera.go_on(ctx);
+        let seconds = ctx.input(|input| input.stable_dt).min(YuragiMotion::FAST);
+        if self.go_on_turning(seconds, YuragiMotion::is_reduced(ctx)) {
+            ctx.request_repaint();
+        }
         self.go_on_film(ctx);
     }
 

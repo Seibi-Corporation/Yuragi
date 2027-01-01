@@ -153,5 +153,9 @@
   "svgRight": "A quarter to the right",
   "@svgRight": {
     "description": "Button: turns a figure as the clock goes."
+  },
+  "svgFadeRound": "From the middle out",
+  "@svgFadeRound": {
+    "description": "The inside of a figure goes from one color in the middle to another at its corners"
   }
 }

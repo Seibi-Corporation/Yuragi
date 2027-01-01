@@ -1,9 +1,10 @@
 //! The pages of a document. A diagram is the page that is in use, and it takes the
 //! others with it: so each step to undo knows in what page it was.
 
+use std::collections::BTreeSet;
 use std::sync::Arc;
 
-use super::Diagram;
+use super::{Diagram, PageWay};
 
 /// One page of a document.
 #[derive(Debug, Clone, PartialEq, Default)]
@@ -80,9 +81,27 @@ impl Diagram {
 
     /// The other way: for a file.
     #[must_use]
-    pub fn from_contents(pages: Vec<(String, Self)>, current: usize) -> Option<Self> {
-        let pages = (0..).zip(pages).map(|(id, (name, one))| (id, name, Arc::new(one.alone())));
+    pub fn from_contents(pages: Vec<(u32, String, Self)>, current: usize) -> Option<Self> {
+        let ids: BTreeSet<_> = pages.iter().map(|(id, ..)| *id).collect();
+        // The first files did not say which one is which.
+        let is_right = ids.len() == pages.len();
+        let pages = (0..).zip(pages).map(|(index, (id, name, one))| {
+            (if is_right { id } else { index }, name, Arc::new(one.alone()))
+        });
         Self::put_together(&pages.collect(), current)
+    }
+
+    /// Where a way leads from the page that is seen. Nowhere when there is no
+    /// such page.
+    #[must_use]
+    pub fn page_of(&self, way: PageWay) -> Option<usize> {
+        let (pages, here) = (self.pages(), self.page());
+        let page = match way {
+            PageWay::Next => Some(here + 1).filter(|page| *page < pages.len()),
+            PageWay::Before => here.checked_sub(1),
+            PageWay::To(id) => pages.iter().position(|page| page.id == id),
+        };
+        page.filter(|page| *page != here)
     }
 
     /// The same document, with another page in use.

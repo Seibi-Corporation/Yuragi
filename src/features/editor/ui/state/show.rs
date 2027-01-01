@@ -1,6 +1,7 @@
 //! To present the diagram: the canvas alone, with its film, its sounds and its
 //! parts that answer.
 
+use super::super::super::data::models::PageWay;
 use super::EditorState;
 
 /// The diagram while it is presented.
@@ -55,6 +56,7 @@ impl EditorState {
     pub fn go_next(&mut self) {
         let film = self.diagram.film();
         if self.reel.time >= film.seconds {
+            self.turn_in_use(PageWay::Next);
             return;
         }
         if self.reel.is_playing {
@@ -65,6 +67,9 @@ impl EditorState {
 
     /// Back to the stop before, and it waits there.
     pub fn go_back(&mut self) {
+        if self.reel.time <= 0.0 && self.turn_in_use(PageWay::Before) {
+            return;
+        }
         self.reel.time = self.diagram.film().last_stop(self.reel.time);
         self.reel.is_playing = false;
     }

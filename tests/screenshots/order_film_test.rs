@@ -71,7 +71,7 @@ fn film_of_order() {
     editor.select([ids[1]]);
     editor.repaint(YuragiTheme::Light, |paint| {
         paint.fill = Some([255, 214, 196, 255]);
-        paint.fade = Some(Fade { to: [217, 74, 43, 255], degrees: 90.0 });
+        paint.fade = Some(Fade { to: [217, 74, 43, 255], degrees: 90.0, round: None });
     });
     film.wait(20);
     press(&mut film, texts.order_look_copy);

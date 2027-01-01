@@ -62,12 +62,28 @@
   "@pagesRemove": {
     "description": "Button: removes a page. It can be undone."
   },
-  "pagesNext": "Next page",
+  "pagesNext": "the next one",
   "@pagesNext": {
-    "description": "An action with keys."
+    "description": "Where a piece goes: the page after this one"
   },
-  "pagesBefore": "Page before",
+  "pagesBefore": "the one before",
   "@pagesBefore": {
-    "description": "An action with keys."
+    "description": "Where a piece goes: the page before this one"
+  },
+  "pagesGo": "go to page",
+  "@pagesGo": {
+    "description": "A piece of a script: another page is seen"
+  },
+  "pagesLink": "When it is pressed, go to",
+  "@pagesLink": {
+    "description": "Choice that makes a link of a figure"
+  },
+  "pagesNoLink": "Nowhere",
+  "@pagesNoLink": {
+    "description": "The figure is not a link"
+  },
+  "pagesLost": "A page that is gone",
+  "@pagesLost": {
+    "description": "The page of a link was taken out"
   }
 }

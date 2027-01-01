@@ -13,6 +13,7 @@ use super::editor_names::{figure_name, swatch_name};
 use super::editor_toolbar::command_button;
 use super::figure_fields::FigureFields;
 use super::film_fields::FilmFields;
+use super::link_fields::LinkFields;
 use super::paint_fields::PaintFields;
 use super::pin_fields::PinFields;
 use super::place_fields::PlaceFields;
@@ -122,6 +123,7 @@ impl Inspector {
                 }
                 AnimationFields::entrance(ui, texts, state, library, shape);
                 ui.add_space(YuragiSpacing::GAP_16);
+                LinkFields::show(ui, texts, state, shape);
                 actions(ui, texts, state, shape);
                 ui.add_space(YuragiSpacing::GAP_16);
                 let muted = YuragiColors::of(ui.ctx()).muted;
@@ -146,8 +148,9 @@ fn lock(ui: &mut Ui, texts: &YuragiTexts, state: &mut EditorState) -> bool {
     } else {
         (YuragiIcons::LOCK_OPEN, texts.layers_lock_it)
     };
-    let button = YuragiButton::new(label, YuragiButtonVariant::Secondary).icon(icon);
+    let button = YuragiButton::new(label, YuragiButtonVariant::Secondary).icon(icon).compact();
     ui.horizontal_wrapped(|ui| {
+        ui.spacing_mut().item_spacing.x = YuragiSpacing::GAP_4;
         if button.show(ui).clicked() {
             state.turn_lock();
         }

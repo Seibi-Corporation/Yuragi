@@ -64,7 +64,7 @@ fn a_color_that_becomes_another_one_goes_and_comes() {
         let (mut state, id) = with(ShapeKind::Ellipse);
         state.repaint(LIGHT, |paint| {
             paint.fill = Some(RED);
-            paint.fade = Some(Fade { to: BLUE, degrees });
+            paint.fade = Some(Fade { to: BLUE, degrees, round: None });
             paint.follows_palette = false;
         });
         let (code, _) = SvgWriter::write([state.diagram().shape(id).unwrap()], LIGHT);
@@ -82,7 +82,7 @@ fn a_color_that_becomes_another_one_goes_and_comes() {
 
 #[test]
 fn the_colors_between_two_are_where_they_should() {
-    let fade = Fade { to: [0, 0, 0, 255], degrees: 0.0 };
+    let fade = Fade { to: [0, 0, 0, 255], degrees: 0.0, round: None };
     let white = [255; 4];
     assert_eq!(fade.at(white, vec2(0.0, 0.7)), white);
     assert_eq!(fade.at(white, vec2(1.0, 0.1)), [0, 0, 0, 255]);
@@ -233,4 +233,34 @@ fn a_color_changes_with_the_arrows_and_by_its_code() {
     harness.run();
     assert!(harness.query_by_label(texts.svg_light).is_none());
     assert!(!harness.state().editor().selection().is_empty());
+}
+
+#[test]
+fn a_round_gradient_comes_and_goes_with_its_middle() {
+    let code = r##"<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+        <radialGradient id="a" cx="0.3" cy="0.3" r="0.9899">
+            <stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#000000"/>
+        </radialGradient>
+        <rect width="100" height="100" fill="url(#a)"/></svg>"##;
+    let diagram = SvgReader::read(code).unwrap();
+    let paint = diagram.shapes()[0].drawing.as_ref().unwrap().paint().unwrap();
+    let fade = paint.fade.unwrap();
+    let middle = fade.round.unwrap();
+    assert!((middle[0] - 0.3).abs() < 0.01 && (middle[1] - 0.3).abs() < 0.01);
+    assert_eq!(paint.fill, Some([255, 255, 255, 255]));
+    assert!(fade.to[0] < 4, "{:?}", fade.to);
+    let (again, _) =
+        SvgWriter::write(diagram.shapes().iter().map(AsRef::as_ref), YuragiTheme::Light);
+    assert!(again.contains(r#"cx="0.3""#) && again.contains("</radialGradient>"));
+}
+
+#[test]
+fn a_cylinder_with_its_own_colors_keeps_its_lid() {
+    let mut state = EditorState::default();
+    let id = state.add_shape(ShapeKind::Cylinder, pos2(0.0, 0.0));
+    state.select([id]);
+    state.repaint(YuragiTheme::Light, |paint| paint.fill = Some([9, 9, 200, 255]));
+    let drawing = state.diagram().shape(id).unwrap().drawing.clone().unwrap();
+    let open = drawing.contours().iter().filter(|contour| !contour.is_closed);
+    assert_eq!((drawing.contours().len(), open.count()), (2, 1));
 }

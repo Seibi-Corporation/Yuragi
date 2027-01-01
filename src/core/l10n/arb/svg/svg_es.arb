@@ -35,5 +35,6 @@
   "svgTurn": "Voltear",
   "svgAcross": "Espejo de lado",
   "svgDown": "Espejo hacia abajo",
-  "svgRight": "Un cuarto a la derecha"
+  "svgRight": "Un cuarto a la derecha",
+  "svgFadeRound": "Del centro hacia afuera"
 }

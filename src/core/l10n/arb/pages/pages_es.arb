@@ -11,6 +11,10 @@
   "pagesEarlier": "Antes",
   "pagesLater": "Después",
   "pagesRemove": "Quitar la página",
-  "pagesNext": "Página siguiente",
-  "pagesBefore": "Página anterior"
+  "pagesNext": "la siguiente",
+  "pagesBefore": "la anterior",
+  "pagesGo": "ir a la página",
+  "pagesLink": "Al presionarla, ir a",
+  "pagesNoLink": "Ningún lado",
+  "pagesLost": "Una página que ya no está"
 }
