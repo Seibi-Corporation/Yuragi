@@ -2,7 +2,7 @@ use egui::{Align, Context, EventFilter, Layout, Response, Ui};
 
 use super::super::state::{Doubt, SettingsState};
 use crate::core::l10n::{YuragiSearch, YuragiTexts};
-use crate::core::shortcuts::YuragiAction;
+use crate::core::shortcuts::{YuragiAction, YuragiKeys};
 use crate::core::theme::{YuragiColors, YuragiIcons, YuragiSizes, YuragiSpacing, YuragiTypography};
 use crate::core::widgets::{
     YuragiButton, YuragiButtonVariant, YuragiIconButton, YuragiModal, YuragiNotice, YuragiText,
@@ -55,7 +55,7 @@ fn content(ui: &mut Ui, texts: &YuragiTexts, state: &mut SettingsState) {
     let mut asked = None;
     let mut is_empty = true;
     for action in YuragiAction::ALL {
-        let keys = ui.ctx().format_shortcut(&state.keys().of(action));
+        let keys = YuragiKeys::words(ui.ctx(), &state.keys().of(action));
         let label = action.label(texts);
         let is_found = [label, &keys].iter().any(|text| YuragiSearch::finds(text, &search));
         if !is_found {
@@ -150,7 +150,7 @@ fn hold(ui: &Ui, button: &Response, is_waiting: bool) {
 
 /// Why the keys were not taken, and what can be done.
 fn explain(ui: &mut Ui, texts: &YuragiTexts, state: &mut SettingsState, doubt: Doubt) {
-    let written = |keys| ui.ctx().format_shortcut(&keys);
+    let written = |keys| YuragiKeys::words(ui.ctx(), &keys);
     let (action, message, by) = match doubt {
         Doubt::Refused { action, keys } => (action, texts.settings_not_those(&written(keys)), None),
         Doubt::Taken { action, keys, by } => {

@@ -50,13 +50,15 @@ impl<'a> ToolButton<'a> {
 
 /// The name of an action and its keys.
 pub fn tip(ui: &Ui, texts: &YuragiTexts, label: &str, action: YuragiAction) -> String {
-    texts.editor_tip(label, &ui.ctx().format_shortcut(&YuragiKeys::now(ui.ctx(), action)))
+    texts.editor_tip(label, &YuragiKeys::words(ui.ctx(), &YuragiKeys::now(ui.ctx(), action)))
 }
 
 /// What a tool does, in a line.
 #[must_use]
 pub const fn about(action: YuragiAction, texts: &YuragiTexts) -> Option<&'static str> {
     Some(match action {
+        YuragiAction::Find => texts.finder_about,
+        YuragiAction::Menu => texts.finder_menu_about,
         YuragiAction::New => texts.learn_about_new,
         YuragiAction::Open => texts.learn_about_open,
         YuragiAction::Save => texts.learn_about_save,

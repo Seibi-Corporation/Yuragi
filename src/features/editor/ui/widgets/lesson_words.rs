@@ -43,7 +43,7 @@ pub fn step_words(step: LessonStep, texts: &YuragiTexts, ctx: &Context) -> Strin
         LessonStep::AddLamp => texts.learn_step_add_another(named(ShapeKind::Lamp)),
         LessonStep::SelectBoth => {
             let keys = YuragiKeys::now(ctx, YuragiAction::SelectAll);
-            texts.learn_step_select_both(&ctx.format_shortcut(&keys))
+            texts.learn_step_select_both(&YuragiKeys::words(ctx, &keys))
         }
         LessonStep::WriteText => texts.learn_step_write_text(texts.reading_example),
         LessonStep::Write => texts.learn_step_write.to_owned(),

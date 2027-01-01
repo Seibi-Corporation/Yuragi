@@ -34,6 +34,8 @@ fn what_is_looked_for_is_found_in_any_branch_and_opens_loose() {
     harness.state_mut().editor_mut().circuit_tree.search = "uart".to_owned();
     harness.run();
     assert!(harness.query_by_label(texts.circuits_group_gates).is_none());
+    harness.get_by_label(texts.circuits_kind_uart).scroll_to_me();
+    harness.run();
     harness.get_by_label(texts.circuits_kind_uart).click();
     harness.run();
     let shapes = harness.state().editor().diagram().shapes();

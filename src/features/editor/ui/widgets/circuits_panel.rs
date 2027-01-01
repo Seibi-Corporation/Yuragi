@@ -58,7 +58,7 @@ pub fn show(ui: &mut Ui, texts: &YuragiTexts, state: &mut EditorState) {
 }
 
 /// Its sheet is read once.
-fn drawn(ctx: &Context, kind: CircuitKind) -> Option<Arc<Diagram>> {
+pub fn drawn(ctx: &Context, kind: CircuitKind) -> Option<Arc<Diagram>> {
     let id = Id::unique(("yuragi_circuit", kind));
     if let Some(kept) = ctx.data(|data| data.get_temp::<Arc<Diagram>>(id)) {
         return Some(kept);

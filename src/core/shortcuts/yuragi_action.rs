@@ -7,6 +7,8 @@ use crate::core::l10n::YuragiTexts;
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
 pub enum YuragiAction {
+    Find,
+    Menu,
     New,
     Open,
     Save,
@@ -52,7 +54,9 @@ pub enum YuragiAction {
 }
 
 impl YuragiAction {
-    pub const ALL: [Self; 42] = [
+    pub const ALL: [Self; 44] = [
+        Self::Find,
+        Self::Menu,
         Self::New,
         Self::Open,
         Self::Save,
@@ -102,6 +106,8 @@ impl YuragiAction {
     #[must_use]
     pub const fn first_keys(self) -> KeyboardShortcut {
         match self {
+            Self::Find => command(Key::P),
+            Self::Menu => KeyboardShortcut::new(Modifiers::SHIFT, Key::F10),
             Self::New => command(Key::N),
             Self::Open => command(Key::O),
             Self::Save => command(Key::S),
@@ -162,6 +168,8 @@ impl YuragiAction {
     #[must_use]
     pub const fn label(self, texts: &YuragiTexts) -> &'static str {
         match self {
+            Self::Find => texts.finder_title,
+            Self::Menu => texts.finder_menu,
             Self::New => texts.editor_new,
             Self::Open => texts.editor_open,
             Self::Save => texts.editor_save,

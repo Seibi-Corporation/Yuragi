@@ -1,0 +1,18 @@
+{
+  "@@locale": "es",
+  "finderTitle": "Buscar todo",
+  "finderHint": "Escribe lo que quieres: una figura, una acción, una página o algo que dibujaste.",
+  "finderWords": "¿Qué necesitas?",
+  "finderNone": "Nada se llama así. Prueba con menos palabras.",
+  "finderDo": "Acciones",
+  "finderAdd": "Agregar al dibujo",
+  "finderGo": "Ir a",
+  "finderLast": "Lo último que usaste",
+  "finderAbout": "Encuentra cualquier acción, figura, circuito, tecnología o página por su nombre.",
+  "finderEmpty": "Haz clic en una figura o arrástrala aquí. Para buscar lo que sea, {keys}.",
+  "finderCut": "Cortar",
+  "finderCopy": "Copiar",
+  "finderPaste": "Pegar",
+  "finderMenu": "Qué se puede hacer aquí",
+  "finderMenuAbout": "Abre junto a lo seleccionado lo que se puede hacer con ello. Con el ratón, el botón derecho."
+}

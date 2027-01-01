@@ -36,6 +36,7 @@ mod film_lines_test;
 mod film_sounds_test;
 mod film_test;
 mod film_text_test;
+mod finder_test;
 mod fluid_test;
 mod formula_test;
 mod from_text_test;

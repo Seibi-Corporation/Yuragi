@@ -3,9 +3,10 @@ use egui::{
 };
 
 use super::super::super::data::models::ObjectId;
-use super::super::state::EditorState;
+use super::super::state::{ContextMenu, EditorState};
 use super::canvas_overlay::{gesture, guides, new_object, pattern};
 use super::cube_painter::CubePainter;
+use super::finder_window::keys_of_finder;
 use super::tech_painter::TechPainter;
 use super::{
     canvas_connectors, canvas_handles, canvas_shapes, canvas_text, cube_canvas, pen_canvas,
@@ -43,6 +44,9 @@ impl Canvas {
     fn draw(ui: &mut Ui, texts: &YuragiTexts, state: &mut EditorState, background: &Response) {
         let view = state.camera.view();
         let panning = navigate(ui, view, state);
+        if background.secondary_clicked() {
+            open_menu(ui, state, false);
+        }
         let colors = YuragiColors::of(ui.ctx());
         ui.painter().rect_filled(view, 0.0, colors.background);
         pattern(ui.painter(), &state.camera, state.diagram().background.pattern, colors.grid);
@@ -83,6 +87,13 @@ impl Canvas {
         {
             empty(ui, view, texts);
         }
+    }
+}
+
+/// The menu of the right button, under the pointer.
+pub fn open_menu(ui: &Ui, state: &mut EditorState, is_of_selection: bool) {
+    if let Some(place) = ui.input(|input| input.pointer.latest_pos()) {
+        state.context_menu = Some(ContextMenu { place, is_of_selection });
     }
 }
 
@@ -178,7 +189,7 @@ fn empty(ui: &Ui, view: Rect, texts: &YuragiTexts) {
         colors.text,
     );
     let hint = ui.painter().layout(
-        texts.editor_empty_hint.to_owned(),
+        texts.finder_empty(&keys_of_finder(ui.ctx())),
         YuragiTypography::BODY.font(),
         colors.muted,
         view.width() - 2.0 * YuragiCanvas::TEXT_MARGIN,

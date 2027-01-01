@@ -3,7 +3,7 @@ use egui::{Rect, Response, Role, Sense, Ui, Vec2, WidgetInfo};
 use super::super::super::data::models::Connector;
 use super::super::super::data::services::{ConnectorRoute, Lanes};
 use super::super::state::EditorState;
-use super::canvas::object_id;
+use super::canvas::{object_id, open_menu};
 use super::connector_painter::ConnectorPainter;
 use super::editor_names::connector_name;
 use super::fork_painter::ForkPainter;
@@ -38,7 +38,7 @@ pub fn show(ui: &Ui, texts: &YuragiTexts, state: &mut EditorState) -> Option<Res
         // Each stretch answers to the pointer; the middle, also to the keyboard.
         let id = object_id(one.id);
         let sense = Sense::click() - Sense::FOCUSABLE;
-        let mut pressed = false;
+        let (mut pressed, mut asked) = (false, false);
         let mut hovered = false;
         // From far away the lines are too thin to press; the middle still works.
         let is_near = state.camera.zoom() >= YuragiCanvas::FAR;
@@ -47,6 +47,7 @@ pub fn show(ui: &Ui, texts: &YuragiTexts, state: &mut EditorState) -> Option<Res
             let area = state.camera.rect_to_screen(stretch).expand(YuragiCanvas::EDGE_HIT / 2.0);
             let response = ui.interact(area, id.with(index), sense);
             pressed |= response.clicked();
+            asked |= response.secondary_clicked();
             hovered |= response.hovered();
         }
         let size = Vec2::splat(YuragiCanvas::HANDLE_HIT);
@@ -59,6 +60,10 @@ pub fn show(ui: &Ui, texts: &YuragiTexts, state: &mut EditorState) -> Option<Res
         });
         if response.gained_focus() {
             state.camera.glide(|camera| camera.reveal(Rect::from_pos(middle)));
+        }
+        if asked || response.secondary_clicked() {
+            state.select([one.id]);
+            open_menu(ui, state, true);
         }
         if pressed || response.clicked() {
             if ui.input(|input| input.modifiers.shift) {

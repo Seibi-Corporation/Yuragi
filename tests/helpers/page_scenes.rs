@@ -115,3 +115,23 @@ impl Scene {
         harness
     }
 }
+
+impl Scene {
+    /// The finder, with the answers of some words.
+    pub fn open_finder(self) -> AppHarness {
+        let mut harness = self.open_pages();
+        let editor = harness.state_mut().editor_mut();
+        editor.open_finder();
+        editor.finder_mut().unwrap().words = "sql".to_owned();
+        harness.run();
+        harness
+    }
+
+    /// The menu of the right button, over a figure.
+    pub fn open_context_menu(self) -> AppHarness {
+        let mut harness = self.open_selected();
+        harness.key_press_modifiers(egui::Modifiers::SHIFT, Key::F10);
+        harness.run();
+        harness
+    }
+}

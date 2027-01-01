@@ -683,3 +683,14 @@ invented caches, and here it can be seen with a lamp that takes two seconds to l
 
 Pages that go to other pages are a small thing, and they change what a diagram is:
 it stops being a sheet, and it is a place where you go in.
+
+## Too many things
+
+There came a day when I could not find my own work. Thirty-eight circuits, more than
+a hundred technologies, forty ways to do something, and each one with its correct
+place in a correct panel. Order was not the problem. Order only helps the one who
+made it.
+
+So now you write what you want. What surprised me is how much a finder says about the
+words: three things were called the same, and I had never seen them together. A
+person would have, the first day.

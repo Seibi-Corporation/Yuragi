@@ -31,6 +31,7 @@ impl Workshop {
     fn of(index: Option<usize>, name: String, content: Diagram) -> Self {
         let mut state = EditorState::default();
         state.replace(content.clone());
+        state.is_piece = true;
         Self { index, name, state, saved: content, asks: false }
     }
 

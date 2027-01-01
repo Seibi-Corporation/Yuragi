@@ -1239,6 +1239,36 @@ pub struct YuragiTexts {
     pub export_about: &'static str,
     /// The code of the language, for the programs that read a file aloud. It is never shown
     pub export_language: &'static str,
+    /// Name of the window that finds any action, figure or page, and of its button
+    pub finder_title: &'static str,
+    /// Under the field of the finder
+    pub finder_hint: &'static str,
+    /// Name of the field of the finder
+    pub finder_words: &'static str,
+    /// The finder has no answer
+    pub finder_none: &'static str,
+    /// A group of the finder
+    pub finder_do: &'static str,
+    /// A group of the finder
+    pub finder_add: &'static str,
+    /// A group of the finder: pages and things that are drawn
+    pub finder_go: &'static str,
+    /// A group of the finder
+    pub finder_last: &'static str,
+    /// What the button of the finder does
+    pub finder_about: &'static str,
+    /// On an empty canvas
+    finder_empty_template: &'static str,
+    /// In the menu of the right button
+    pub finder_cut: &'static str,
+    /// In the menu of the right button
+    pub finder_copy: &'static str,
+    /// In the menu of the right button
+    pub finder_paste: &'static str,
+    /// Name of the menu of the right button
+    pub finder_menu: &'static str,
+    /// What the keys of that menu do
+    pub finder_menu_about: &'static str,
     /// DEV ONLY: title of the gallery
     pub gallery_title: &'static str,
     /// DEV ONLY: line under the title
@@ -3949,6 +3979,21 @@ impl YuragiTexts {
         export_name: "Yuragi diagram",
         export_about: "Takes the drawing out as an image, an SVG, a PDF or an animated GIF.",
         export_language: "en",
+        finder_title: "Find anything",
+        finder_hint: "Write what you want: a figure, an action, a page or something that is drawn.",
+        finder_words: "What do you need?",
+        finder_none: "Nothing has that name. Try with fewer words.",
+        finder_do: "Actions",
+        finder_add: "Add to the drawing",
+        finder_go: "Go to",
+        finder_last: "What you used last",
+        finder_about: "Finds any action, figure, circuit, technology or page by its name.",
+        finder_empty_template: "Click a shape or drag it here. To find anything, {keys}.",
+        finder_cut: "Cut",
+        finder_copy: "Copy",
+        finder_paste: "Paste",
+        finder_menu: "What can be done here",
+        finder_menu_about: "Opens beside what is selected what can be done with it. With the mouse, the right button.",
         gallery_title: "Gallery",
         gallery_intro: "Every piece of the interface, to try it by hand.",
         gallery_brand: "Logo",
@@ -5614,6 +5659,21 @@ impl YuragiTexts {
         export_name: "Diagrama de Yuragi",
         export_about: "Saca el dibujo como imagen, SVG, PDF o GIF animado.",
         export_language: "es",
+        finder_title: "Buscar todo",
+        finder_hint: "Escribe lo que quieres: una figura, una acción, una página o algo que dibujaste.",
+        finder_words: "¿Qué necesitas?",
+        finder_none: "Nada se llama así. Prueba con menos palabras.",
+        finder_do: "Acciones",
+        finder_add: "Agregar al dibujo",
+        finder_go: "Ir a",
+        finder_last: "Lo último que usaste",
+        finder_about: "Encuentra cualquier acción, figura, circuito, tecnología o página por su nombre.",
+        finder_empty_template: "Haz clic en una figura o arrástrala aquí. Para buscar lo que sea, {keys}.",
+        finder_cut: "Cortar",
+        finder_copy: "Copiar",
+        finder_paste: "Pegar",
+        finder_menu: "Qué se puede hacer aquí",
+        finder_menu_about: "Abre junto a lo seleccionado lo que se puede hacer con ello. Con el ratón, el botón derecho.",
         gallery_title: "Galería",
         gallery_intro: "Todas las piezas de la interfaz, para probarlas a mano.",
         gallery_brand: "Logo",
@@ -6970,6 +7030,12 @@ impl YuragiTexts {
     #[must_use]
     pub fn export_preview(&self, name: &str) -> String {
         self.export_preview_template.replace("{name}", name)
+    }
+
+    /// On an empty canvas
+    #[must_use]
+    pub fn finder_empty(&self, keys: &str) -> String {
+        self.finder_empty_template.replace("{keys}", keys)
     }
 
     /// DEV ONLY: names the button that was pressed

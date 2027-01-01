@@ -128,9 +128,46 @@ impl YuragiKeys {
         Self::current(ctx).of(action)
     }
 
+    /// Some keys as a person reads them: with the sign that is on the key.
+    #[must_use]
+    pub fn words(ctx: &Context, keys: &KeyboardShortcut) -> String {
+        let written = ctx.format_shortcut(keys);
+        let (name, sign) = (keys.logical_key.name(), keys.logical_key.symbol_or_name());
+        match written.strip_suffix(name) {
+            // The arrows and others like them are not in the fonts.
+            Some(rest) if sign.is_ascii() => rest.to_owned() + sign,
+            _ => written,
+        }
+    }
+
+    /// Asks for an action as if its keys were pressed, from a menu. Who knows it
+    /// answers in the next picture.
+    pub fn ask(ctx: &Context, action: YuragiAction) {
+        let now = ctx.cumulative_frame_nr();
+        ctx.data_mut(|data| data.insert_temp(wish(), Some((action, now))));
+        ctx.request_repaint();
+    }
+
+    /// Says it once. What nobody answered soon is forgotten.
+    #[must_use]
+    pub fn was_asked(ctx: &Context, action: YuragiAction) -> bool {
+        let now = ctx.cumulative_frame_nr();
+        ctx.data_mut(|data| {
+            let wished: &mut Option<(YuragiAction, u64)> = data.get_temp_mut_or_default(wish());
+            let is_it = wished.is_some_and(|(one, since)| one == action && now <= since + SOON);
+            if is_it {
+                *wished = None;
+            }
+            is_it
+        })
+    }
+
     /// Whether they were pressed in this frame. Nobody else will see them.
     #[must_use]
     pub fn pressed(ui: &Ui, action: YuragiAction) -> bool {
+        if Self::was_asked(ui.ctx(), action) {
+            return true;
+        }
         let keys = Self::current(ui.ctx());
         let other = action.other_keys();
         let other = other.filter(|other| keys.user_of(action, other).is_none());
@@ -189,6 +226,13 @@ const fn is_function(key: Key) -> bool {
 fn name(action: YuragiAction) -> String {
     let written = serde_json::to_value(action).ok();
     written.and_then(|value| value.as_str().map(str::to_owned)).unwrap_or_default()
+}
+
+/// How many pictures an action waits for its answer.
+const SOON: u64 = 4;
+
+fn wish() -> Id {
+    Id::unique("yuragi_wish")
 }
 
 fn id() -> Id {

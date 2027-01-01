@@ -29,6 +29,9 @@ impl ShapesPanel {
             // Room for the focus ring, which the edge would cut.
             ui.add_space(YuragiSpacing::GAP_8);
             let opens = PanelTile::grid(ui, |ui| {
+                if PanelTile::icon(ui, YuragiIcons::SEARCH, texts.finder_title).clicked() {
+                    state.open_finder();
+                }
                 let library = PanelTile::icon(ui, YuragiIcons::LIBRARY, texts.library_title);
                 if PanelTile::icon(ui, YuragiIcons::FROM_TEXT, texts.reading_title).clicked() {
                     state.open_text(None);
@@ -126,10 +129,9 @@ fn shapes(
     });
 }
 
-/// The figures of UML, with words to start from.
-fn uml(ui: &mut Ui, texts: &YuragiTexts, state: &mut EditorState) {
-    YuragiText::new(texts.uml_panel, YuragiTypography::LABEL).show(ui);
-    let figures = [
+/// The figures of UML, with their names and words to start from.
+pub fn uml_figures(texts: &YuragiTexts) -> [(ShapeKind, &'static str, &'static str); 12] {
+    [
         (ShapeKind::Class, texts.uml_class, texts.uml_class_words),
         (ShapeKind::Class, texts.uml_interface, texts.uml_interface_words),
         (ShapeKind::Table, texts.uml_table, texts.uml_table_words),
@@ -142,9 +144,13 @@ fn uml(ui: &mut Ui, texts: &YuragiTexts, state: &mut EditorState) {
         (ShapeKind::Rounded, texts.uml_state, texts.uml_state),
         (ShapeKind::Finish, texts.uml_finish, ""),
         (ShapeKind::Hexagon, texts.uml_hexagon, ""),
-    ];
+    ]
+}
+
+fn uml(ui: &mut Ui, texts: &YuragiTexts, state: &mut EditorState) {
+    YuragiText::new(texts.uml_panel, YuragiTypography::LABEL).show(ui);
     PanelTile::grid(ui, |ui| {
-        for (kind, name, words) in figures {
+        for (kind, name, words) in uml_figures(texts) {
             let response = PanelTile::shape(ui, kind, name);
             answer(ui, &response, state, || NewObject::Filled(kind, words));
         }

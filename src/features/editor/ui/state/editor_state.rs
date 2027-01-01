@@ -90,6 +90,13 @@ pub struct EditorState {
     pub page_draft: Option<super::PageDraft>,
     /// The tab of the page has to come into view.
     pub sees_page: bool,
+    /// It only draws a widget of the library.
+    pub is_piece: bool,
+    /// To find anything by its name.
+    pub(super) finder: Option<super::Finder>,
+    pub(super) last_found: Vec<super::Finding>,
+    /// The menu of the right button.
+    pub context_menu: Option<super::ContextMenu>,
     /// The page that goes out while the diagram is used.
     pub(super) page_turn: Option<PageTurn>,
     /// The one that was drawn before the use went to others.
@@ -147,6 +154,7 @@ impl EditorState {
         let room = std::mem::take(&mut self.room);
         let video = std::mem::take(&mut self.video);
         let exporting = std::mem::take(&mut self.exporting);
+        let last_found = std::mem::take(&mut self.last_found);
         let copied_text = std::mem::take(&mut self.copied_text);
         let copied_look = self.copied_look.take();
         let studio = self.studio.is_some().then(Studio::default);
@@ -157,6 +165,7 @@ impl EditorState {
             room,
             video,
             exporting,
+            last_found,
             copied_text,
             copied_look,
             studio,

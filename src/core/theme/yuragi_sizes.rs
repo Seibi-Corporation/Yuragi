@@ -215,4 +215,12 @@ impl YuragiSizes {
     pub const RECORD_BAR: f32 = 480.0;
     pub const RECORD_DOT: f32 = 6.0;
     pub const RECORD_LEVEL: f32 = 72.0;
+    /// Something that can be done, in a menu, and its drawing.
+    pub const MENU_ROW: f32 = 36.0;
+    pub const MENU_PICTURE: f32 = 28.0;
+    /// The window that finds anything, and how tall its answers are.
+    pub const FINDER: f32 = 560.0;
+    pub const FINDER_TALL: f32 = 420.0;
+    /// The menu of the right button.
+    pub const CONTEXT_MENU: f32 = 288.0;
 }

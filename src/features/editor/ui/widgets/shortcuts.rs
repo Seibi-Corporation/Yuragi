@@ -1,4 +1,4 @@
-use egui::{Event, Key, Modifiers, Ui, Vec2};
+use egui::{Context, Event, Key, Modifiers, Ui, Vec2};
 
 use super::super::super::data::models::Side;
 use super::super::super::data::services::{
@@ -102,6 +102,12 @@ fn held(ui: &Ui, state: &mut EditorState) {
     for (action, held) in
         [(YuragiAction::SelectAll, Held::SelectAll), (YuragiAction::Duplicate, Held::Duplicate)]
     {
+        // From a menu there is no key to hold: it is done at once.
+        if YuragiKeys::was_asked(ui.ctx(), action) {
+            state.hold(held);
+            state.let_go();
+            continue;
+        }
         let keys = YuragiKeys::now(ui.ctx(), action);
         // A key that is held repeats itself, and that is not another press.
         let is_new = ui.input(|input| {
@@ -120,16 +126,20 @@ fn held(ui: &Ui, state: &mut EditorState) {
     }
 }
 
+/// Keeps what is selected, and tells the computer.
+pub fn take_copy(ctx: &Context, state: &mut EditorState, is_cut: bool) {
+    // The computer only tells of a paste when it has some text.
+    let texts: Vec<_> = state.selected_shapes().map(|shape| shape.text.as_str()).collect();
+    state.copied_text = texts.join("\n") + "\n";
+    ctx.copy_text(state.copied_text.clone());
+    if is_cut { state.cut_selection() } else { state.copy_selection() }
+}
+
 fn clipboard(ui: &Ui, texts: &YuragiTexts, state: &mut EditorState) {
     for event in ui.input(|input| input.events.clone()) {
         match event {
             Event::Copy | Event::Cut if !state.selection().is_empty() => {
-                // The computer only tells of a paste when it has some text.
-                let texts: Vec<_> =
-                    state.selected_shapes().map(|shape| shape.text.as_str()).collect();
-                state.copied_text = texts.join("\n") + "\n";
-                ui.ctx().copy_text(state.copied_text.clone());
-                if event == Event::Cut { state.cut_selection() } else { state.copy_selection() }
+                take_copy(ui.ctx(), state, event == Event::Cut);
             }
             Event::Paste(text) if SvgReader::is_svg(&text) => {
                 state.arrivals.bring(ui.ctx(), PictureSource::Svg(text), None);

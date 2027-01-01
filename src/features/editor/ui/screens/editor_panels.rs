@@ -2,8 +2,9 @@ use egui::{CentralPanel, Context, Frame, Panel, Stroke, Ui};
 
 use super::super::state::{DeskState, EditorState, Habits, LibraryState};
 use super::super::widgets::{
-    AnimationEditor, Canvas, CompilerWindow, CurveEditor, DropHint, ExportWindow, FromTextWindow,
-    PlayBar, PlayCanvas, SeekBar, Shortcuts, SvgWindow, TimesPanel, TruthWindow, VideoWindow,
+    AnimationEditor, Canvas, CompilerWindow, ContextMenuView, CurveEditor, DropHint, ExportWindow,
+    FinderWindow, FromTextWindow, PlayBar, PlayCanvas, SeekBar, Shortcuts, SvgWindow, TimesPanel,
+    TruthWindow, VideoWindow,
 };
 use super::desk_panels::DeskPanels;
 use super::studio_panels::StudioPanels;
@@ -128,6 +129,8 @@ impl EditorPanels {
         let seconds =
             (!state.diagram().shapes().is_empty()).then(|| state.diagram().film().seconds);
         VideoWindow::show(ui.ctx(), texts, &mut state.video, seconds, place);
+        ContextMenuView::show(ui.ctx(), texts, state);
+        FinderWindow::show(ui.ctx(), texts, state, library);
         ExportWindow::show(ui.ctx(), texts, state, place);
         SeekBar::show(ui.ctx(), texts, state, place);
         CurveEditor::show(ui.ctx(), texts, state, library);
@@ -154,6 +157,12 @@ impl EditorPanels {
         }
         if YuragiKeys::pressed(ui, YuragiAction::Export) {
             state.open_export();
+        }
+        if YuragiKeys::pressed(ui, YuragiAction::Find) {
+            state.open_finder();
+        }
+        if YuragiKeys::pressed(ui, YuragiAction::Menu) {
+            ContextMenuView::open(state);
         }
         if YuragiKeys::pressed(ui, YuragiAction::Record) {
             state.asks_to_record = true;

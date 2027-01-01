@@ -89,6 +89,11 @@ impl EditorState {
             self.copied_look = Some(look);
         }
     }
+    /// A look was copied, and there is where to put it.
+    #[must_use]
+    pub const fn can_paste_look(&self) -> bool {
+        self.copied_look.is_some() && !self.selection.is_empty()
+    }
 
     /// Gives that look to everything that is selected and can have it.
     pub fn paste_look(&mut self) {

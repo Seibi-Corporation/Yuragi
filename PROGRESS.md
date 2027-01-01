@@ -473,6 +473,17 @@ A system apart, in its own group of the library, in blocks and pixels.
 
 - A stack for the calls, and a disk that turns until its sector comes: 38 circuits.
 
+**Batch 15a, everything at hand**
+
+- A finder for everything, with its tile and Ctrl+P: actions, figures, circuits,
+  algorithms, technologies, blocks, widgets, pages and what is drawn. Some letters
+  and Enter. Empty, it shows what was used last.
+- It says where each thing is, its keys, and what cannot be done now. An action is
+  also found by what it does.
+- A menu with the right button, or Shift+F10, for a figure, a connector, several, or
+  the canvas.
+- The keys are written with the sign that is on the keyboard.
+
 ## Not in the first version
 
 Working together online, a mobile app, and opening `.drawio` files.

@@ -1,0 +1,68 @@
+{
+  "@@locale": "en",
+  "finderTitle": "Find anything",
+  "@finderTitle": {
+    "description": "Name of the window that finds any action, figure or page, and of its button"
+  },
+  "finderHint": "Write what you want: a figure, an action, a page or something that is drawn.",
+  "@finderHint": {
+    "description": "Under the field of the finder"
+  },
+  "finderWords": "What do you need?",
+  "@finderWords": {
+    "description": "Name of the field of the finder"
+  },
+  "finderNone": "Nothing has that name. Try with fewer words.",
+  "@finderNone": {
+    "description": "The finder has no answer"
+  },
+  "finderDo": "Actions",
+  "@finderDo": {
+    "description": "A group of the finder"
+  },
+  "finderAdd": "Add to the drawing",
+  "@finderAdd": {
+    "description": "A group of the finder"
+  },
+  "finderGo": "Go to",
+  "@finderGo": {
+    "description": "A group of the finder: pages and things that are drawn"
+  },
+  "finderLast": "What you used last",
+  "@finderLast": {
+    "description": "A group of the finder"
+  },
+  "finderAbout": "Finds any action, figure, circuit, technology or page by its name.",
+  "@finderAbout": {
+    "description": "What the button of the finder does"
+  },
+  "finderEmpty": "Click a shape or drag it here. To find anything, {keys}.",
+  "@finderEmpty": {
+    "description": "On an empty canvas",
+    "placeholders": {
+      "keys": {
+        "type": "String"
+      }
+    }
+  },
+  "finderCut": "Cut",
+  "@finderCut": {
+    "description": "In the menu of the right button"
+  },
+  "finderCopy": "Copy",
+  "@finderCopy": {
+    "description": "In the menu of the right button"
+  },
+  "finderPaste": "Paste",
+  "@finderPaste": {
+    "description": "In the menu of the right button"
+  },
+  "finderMenu": "What can be done here",
+  "@finderMenu": {
+    "description": "Name of the menu of the right button"
+  },
+  "finderMenuAbout": "Opens beside what is selected what can be done with it. With the mouse, the right button.",
+  "@finderMenuAbout": {
+    "description": "What the keys of that menu do"
+  }
+}

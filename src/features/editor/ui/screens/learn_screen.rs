@@ -56,7 +56,7 @@ impl LearnScreen {
                 .filter_map(|action| Some((action, about(action, texts)?)))
                 .collect();
             grid(ui, &tools, |ui, (action, about), width| {
-                let keys = ui.ctx().format_shortcut(&YuragiKeys::now(ui.ctx(), action));
+                let keys = YuragiKeys::words(ui.ctx(), &YuragiKeys::now(ui.ctx(), action));
                 let name = texts.editor_tip(action.label(texts), &keys);
                 let said = &texts.learn_said(&name, about);
                 let card = LessonCard { film: action, name: &name, about, said, is_button: false };

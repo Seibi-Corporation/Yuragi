@@ -32,6 +32,40 @@ pub(super) fn demo(action: YuragiAction, time: f32) -> Option<Vec<Prop>> {
             let side = |a: usize| Prop::line(PropKind::Line, tray[a], tray[a + 1]);
             vec![blue(pos2(100.0, 38.0) + down), side(0), side(1), side(2)]
         }
+        // One of many lights up when the glass goes over it.
+        YuragiAction::Find => {
+            let look = during(0.15, 0.7);
+            let found = if look >= 1.0 { YuragiSwatch::Blue } else { YuragiSwatch::Paper };
+            let small = |x: f32, y: f32, swatch| {
+                Prop::at(PropKind::Rounded, pos2(x, y), vec2(30.0, 20.0), swatch)
+            };
+            let glass = pos2(40.0, 74.0) + vec2(100.0, -42.0) * look;
+            let ring = Prop::at(PropKind::Circle, glass, vec2(40.0, 40.0), YuragiSwatch::Vermilion);
+            let paper = YuragiSwatch::Paper;
+            vec![
+                ring.seen(0.5),
+                small(60.0, 32.0, paper),
+                small(100.0, 32.0, paper),
+                small(140.0, 32.0, found),
+                small(100.0, 72.0, paper),
+                small(140.0, 72.0, paper),
+            ]
+        }
+        // The menu opens beside the figure.
+        YuragiAction::Menu => {
+            let open = during(0.3, 0.6);
+            let side = pos2(74.0, 52.0);
+            let size = vec2(60.0, 60.0 * open.max(0.01));
+            let sheet = pos2(138.0, 22.0 + size.y / 2.0);
+            let sheet = Prop::at(PropKind::Rounded, sheet, size, YuragiSwatch::Paper).seen(open);
+            let row = |y: f32, swatch| {
+                let place = pos2(138.0, 22.0 + y * open);
+                Prop::at(PropKind::Rounded, place, vec2(46.0, 10.0), swatch).seen(open)
+            };
+            let blue = YuragiSwatch::Blue;
+            let figure = Prop::figure(side, YuragiSwatch::Vermilion).scaled(0.8);
+            vec![figure, sheet, row(14.0, blue), row(30.0, blue), row(46.0, blue)]
+        }
         // The light of a camera looks at what happens.
         YuragiAction::Record => {
             let along = vec2(40.0, 0.0) * during(0.15, 0.8);

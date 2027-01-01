@@ -68,7 +68,7 @@ impl GestureFields {
             changed.pace = pace;
         }
         ui.add_space(YuragiSpacing::GAP_8);
-        let keys = ui.ctx().format_shortcut(&YuragiKeys::now(ui.ctx(), YuragiAction::SelectAll));
+        let keys = YuragiKeys::words(ui.ctx(), &YuragiKeys::now(ui.ctx(), YuragiAction::SelectAll));
         let choices = [
             YuragiChoice { value: true, label: texts.motion_soft_body },
             YuragiChoice { value: false, label: texts.motion_stiff },

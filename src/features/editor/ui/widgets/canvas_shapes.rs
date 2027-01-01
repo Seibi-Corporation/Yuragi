@@ -2,7 +2,7 @@ use egui::{EventFilter, Key, PointerButton, Response, Role, Sense, Ui, WidgetInf
 
 use super::super::super::data::models::Shape;
 use super::super::state::{EditorState, Held};
-use super::canvas::{follow, object_id, press};
+use super::canvas::{follow, object_id, open_menu, press};
 use super::editor_names::shape_name;
 use super::in_view::InView;
 use super::moving_shape::{paint_leaving, paint_moving};
@@ -78,6 +78,13 @@ fn answer(ui: &Ui, response: &Response, shape: &Shape, state: &mut EditorState) 
         let filter =
             EventFilter { horizontal_arrows: true, vertical_arrows: true, ..Default::default() };
         ui.memory_mut(|memory| memory.set_focus_lock_filter(response.id, filter));
+    }
+    if response.secondary_clicked() {
+        if !state.selection().contains(shape.id) {
+            state.choose(shape.id);
+        }
+        open_menu(ui, state, true);
+        return;
     }
     let (add, by_enter) = ui.input(|input| {
         let modifiers = input.modifiers;

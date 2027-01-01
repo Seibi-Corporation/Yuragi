@@ -21,7 +21,7 @@ pub use fields::{
 };
 pub use interaction::{YuragiAbout, YuragiFade, YuragiFocusRing, YuragiSpot, YuragiTooltip};
 pub use layout::{YuragiFold, YuragiPage, YuragiSection, YuragiView};
-pub use menus::YuragiMenu;
+pub use menus::{YuragiMenu, YuragiMenuRow};
 pub use selection::{
     YuragiCheck, YuragiChoice, YuragiChoiceGroup, YuragiIconSelect, YuragiSelect,
     YuragiSwatchChoice, YuragiSwatchPicker,

@@ -3,6 +3,8 @@ use super::{YuragiIcon, YuragiIcons};
 
 /// The icons to put several things in line.
 impl YuragiIcons {
+    pub const SEARCH: YuragiIcon =
+        icon("search", &[&[(15.5, 15.5), (21.0, 21.0)]], &[(10.0, 10.0, 7.0)]);
     /// The button of a camera.
     pub const RECORD: YuragiIcon =
         icon("record", &[], &[(12.0, 12.0, 9.0), (12.0, 12.0, 3.0), (12.0, 12.0, 1.0)]);

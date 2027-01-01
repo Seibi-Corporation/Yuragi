@@ -139,7 +139,19 @@ fn pin_gesture(
 pub fn new_object(ctx: &Context, state: &EditorState) {
     let Some(Gesture::New(object)) = state.gesture() else { return };
     let Some(place) = ctx.pointer_latest_pos() else { return };
-    let content = match object {
+    let content = object_content(object);
+    let Some(bounds) = content.bounds() else { return };
+    let frame = Rect::from_center_size(place, bounds.size() * state.camera.zoom());
+    let layer = LayerId::new(Order::Tooltip, egui::Id::unique("yuragi_new_object"));
+    let painter = ctx.layer_painter(layer);
+    picture(&painter, &content, frame, YuragiTheme::current(ctx));
+    let stroke = Stroke::new(YuragiBorders::THIN, YuragiColors::of(ctx).selection);
+    painter.rect_stroke(frame, 0.0, stroke, StrokeKind::Middle);
+}
+
+/// What an object will be, alone.
+pub fn object_content(object: &NewObject) -> Diagram {
+    match object {
         NewObject::Widget(content) | NewObject::Pieces(content) => content.clone(),
         NewObject::Chip(chip) => {
             let mut content = Diagram::default();
@@ -181,14 +193,7 @@ pub fn new_object(ctx: &Context, state: &EditorState) {
             content.add(*kind, frame, YuragiSwatch::default());
             content
         }
-    };
-    let Some(bounds) = content.bounds() else { return };
-    let frame = Rect::from_center_size(place, bounds.size() * state.camera.zoom());
-    let layer = LayerId::new(Order::Tooltip, egui::Id::unique("yuragi_new_object"));
-    let painter = ctx.layer_painter(layer);
-    picture(&painter, &content, frame, YuragiTheme::current(ctx));
-    let stroke = Stroke::new(YuragiBorders::THIN, YuragiColors::of(ctx).selection);
-    painter.rect_stroke(frame, 0.0, stroke, StrokeKind::Middle);
+    }
 }
 
 /// A diagram as large as it fits in a place.
