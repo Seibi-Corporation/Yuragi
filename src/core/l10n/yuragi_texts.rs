@@ -701,8 +701,6 @@ pub struct YuragiTexts {
     pub editor_send_back: &'static str,
     /// Deletes the selection
     pub editor_delete: &'static str,
-    /// Selects every shape
-    pub editor_select_all: &'static str,
     /// Makes the canvas look larger
     pub editor_zoom_in: &'static str,
     /// Makes the canvas look smaller
@@ -741,8 +739,6 @@ pub struct YuragiTexts {
     editor_connector_named_template: &'static str,
     /// Shown while there is nothing drawn
     pub editor_empty_title: &'static str,
-    /// How to begin
-    pub editor_empty_hint: &'static str,
     /// Title of the panel when several objects are selected
     editor_selected_template: &'static str,
     /// Distance from the left
@@ -855,10 +851,6 @@ pub struct YuragiTexts {
     pub editor_actions: &'static str,
     /// What an action is for
     pub editor_actions_hint: &'static str,
-    /// Adds what an object does
-    pub editor_action_add: &'static str,
-    /// Removes what an object does
-    pub editor_action_remove: &'static str,
     /// What starts an action
     pub editor_when: &'static str,
     /// What starts an action
@@ -871,30 +863,8 @@ pub struct YuragiTexts {
     pub editor_changed: &'static str,
     /// What starts an action
     pub editor_started: &'static str,
-    /// The object that changes
-    pub editor_then: &'static str,
-    /// What the object does
-    pub editor_does: &'static str,
-    /// What an object does
-    pub editor_turn_on: &'static str,
-    /// What an object does
-    pub editor_turn_off: &'static str,
-    /// What an object does: on to off, or off to on
-    pub editor_toggle: &'static str,
-    /// What an object does
-    pub editor_copy: &'static str,
-    /// What an object does
-    pub editor_set_level: &'static str,
-    /// What an object does
-    pub editor_paint: &'static str,
     /// What an object does
     pub editor_show: &'static str,
-    /// What an object does
-    pub editor_hide: &'static str,
-    /// The condition of an action
-    pub editor_only_if: &'static str,
-    /// An action with no condition
-    pub editor_always: &'static str,
     /// What is asked of an object
     pub editor_check: &'static str,
     /// A condition
@@ -955,10 +925,6 @@ pub struct YuragiTexts {
     pub editor_anticipate: &'static str,
     /// Shows an animation once
     pub editor_preview: &'static str,
-    /// What an object does
-    pub editor_animate: &'static str,
-    /// What an object does: takes the look of another
-    pub editor_morph: &'static str,
     /// The object whose look is taken
     pub editor_morph_into: &'static str,
     /// Title of the editor of curves
@@ -1249,8 +1215,6 @@ pub struct YuragiTexts {
     pub export_language: &'static str,
     /// Name of the window that finds any action, figure or page, and of its button
     pub finder_title: &'static str,
-    /// Under the field of the finder
-    pub finder_hint: &'static str,
     /// Name of the field of the finder
     pub finder_words: &'static str,
     /// The finder has no answer
@@ -1747,8 +1711,6 @@ pub struct YuragiTexts {
     pub motion_film_color: &'static str,
     /// A point of a value, for who hears the screen
     motion_film_point_template: &'static str,
-    /// The value of a point
-    pub motion_film_value: &'static str,
     /// The second of a point
     pub motion_film_at: &'static str,
     /// Shows or hides the values of an object
@@ -1767,8 +1729,6 @@ pub struct YuragiTexts {
     pub motion_voice_stop: &'static str,
     /// The name of what the microphone heard
     pub motion_voice_name: &'static str,
-    /// How long the recording is
-    motion_voice_now_template: &'static str,
     /// The name of a row of sounds
     motion_sound_row_template: &'static str,
     /// A sound of the timeline, for who hears the screen
@@ -2143,8 +2103,6 @@ pub struct YuragiTexts {
     pub record_window: &'static str,
     /// Only the canvas is recorded
     pub record_canvas: &'static str,
-    /// Button that begins: first it asks where to save it
-    pub record_start: &'static str,
     /// Button that rests the recording
     pub record_pause: &'static str,
     /// Button that goes on with a recording that rests
@@ -3732,7 +3690,6 @@ impl YuragiTexts {
         editor_front: "Bring to front",
         editor_send_back: "Send to back",
         editor_delete: "Delete",
-        editor_select_all: "Select all",
         editor_zoom_in: "Zoom in",
         editor_zoom_out: "Zoom out",
         editor_zoom_reset: "Actual size",
@@ -3752,7 +3709,6 @@ impl YuragiTexts {
         editor_connector: "Connector",
         editor_connector_named_template: "Connector from {from} to {to}",
         editor_empty_title: "Your canvas is ready",
-        editor_empty_hint: "Click a shape, or drag it here.",
         editor_selected_template: "{count} selected",
         editor_position_x: "X",
         editor_position_y: "Y",
@@ -3809,26 +3765,13 @@ impl YuragiTexts {
         editor_level: "Level at the start",
         editor_actions: "Actions",
         editor_actions_hint: "Join it with a connector and the signal goes by itself. Add an action for anything else.",
-        editor_action_add: "Add action",
-        editor_action_remove: "Remove action",
         editor_when: "When",
         editor_pressed: "it is pressed",
         editor_turned_on: "it turns on",
         editor_turned_off: "it turns off",
         editor_changed: "its level changes",
         editor_started: "the test starts",
-        editor_then: "Then",
-        editor_does: "does this",
-        editor_turn_on: "turns on",
-        editor_turn_off: "turns off",
-        editor_toggle: "switches",
-        editor_copy: "copies the level",
-        editor_set_level: "goes to a level",
-        editor_paint: "changes color",
         editor_show: "appears",
-        editor_hide: "disappears",
-        editor_only_if: "Only if",
-        editor_always: "always",
         editor_check: "it is",
         editor_is_on: "on",
         editor_is_off: "off",
@@ -3859,8 +3802,6 @@ impl YuragiTexts {
         editor_overshoot: "overshoot",
         editor_anticipate: "anticipate",
         editor_preview: "Play",
-        editor_animate: "moves",
-        editor_morph: "turns into",
         editor_morph_into: "This object",
         editor_curve_title: "Curve of the movement",
         editor_curve_hint: "Drag the two dots, or choose one and use the arrows. Across is the time; up, how much has moved.",
@@ -4006,7 +3947,6 @@ impl YuragiTexts {
         export_about: "Takes the drawing out as an image, an SVG, a PDF or an animated GIF.",
         export_language: "en",
         finder_title: "Find anything",
-        finder_hint: "Write what you want: a figure, an action, a page or something that is drawn.",
         finder_words: "What do you need?",
         finder_none: "Nothing has that name. Try with fewer words.",
         finder_do: "Actions",
@@ -4255,7 +4195,6 @@ impl YuragiTexts {
         motion_film_turn: "Turn (°)",
         motion_film_color: "Color",
         motion_film_point_template: "{property} of {name}: {value} at {time}",
-        motion_film_value: "Value",
         motion_film_at: "Moment",
         motion_film_unfold_template: "Values of {name}",
         motion_film_view: "Stretch in view",
@@ -4265,7 +4204,6 @@ impl YuragiTexts {
         motion_voice_start: "Record your voice",
         motion_voice_stop: "Stop recording",
         motion_voice_name: "Voice",
-        motion_voice_now_template: "Recording {time}",
         motion_sound_row_template: "Sound {number}",
         motion_sound_clip_template: "{name}, is heard from {from} to {to}",
         motion_sound_title: "Sound",
@@ -4453,7 +4391,6 @@ impl YuragiTexts {
         record_part: "What is recorded",
         record_window: "The whole window",
         record_canvas: "Only the drawing",
-        record_start: "Record",
         record_pause: "Pause",
         record_go_on: "Go on",
         record_stop: "Finish",
@@ -5423,7 +5360,6 @@ impl YuragiTexts {
         editor_front: "Traer al frente",
         editor_send_back: "Enviar al fondo",
         editor_delete: "Eliminar",
-        editor_select_all: "Seleccionar todo",
         editor_zoom_in: "Acercar",
         editor_zoom_out: "Alejar",
         editor_zoom_reset: "Tamaño real",
@@ -5443,7 +5379,6 @@ impl YuragiTexts {
         editor_connector: "Conector",
         editor_connector_named_template: "Conector de {from} a {to}",
         editor_empty_title: "Tu lienzo está listo",
-        editor_empty_hint: "Haz clic en una figura o arrástrala aquí.",
         editor_selected_template: "{count} seleccionados",
         editor_position_x: "X",
         editor_position_y: "Y",
@@ -5500,26 +5435,13 @@ impl YuragiTexts {
         editor_level: "Nivel al empezar",
         editor_actions: "Acciones",
         editor_actions_hint: "Únelo con un conector y la señal pasa sola. Agrega una acción para lo demás.",
-        editor_action_add: "Agregar acción",
-        editor_action_remove: "Quitar acción",
         editor_when: "Cuando",
         editor_pressed: "se presiona",
         editor_turned_on: "se enciende",
         editor_turned_off: "se apaga",
         editor_changed: "cambia su nivel",
         editor_started: "empieza la prueba",
-        editor_then: "Entonces",
-        editor_does: "hace esto",
-        editor_turn_on: "se enciende",
-        editor_turn_off: "se apaga",
-        editor_toggle: "cambia",
-        editor_copy: "copia el nivel",
-        editor_set_level: "va a un nivel",
-        editor_paint: "cambia de color",
         editor_show: "aparece",
-        editor_hide: "desaparece",
-        editor_only_if: "Solo si",
-        editor_always: "siempre",
         editor_check: "está",
         editor_is_on: "encendido",
         editor_is_off: "apagado",
@@ -5550,8 +5472,6 @@ impl YuragiTexts {
         editor_overshoot: "se pasa y regresa",
         editor_anticipate: "toma impulso",
         editor_preview: "Ver",
-        editor_animate: "se mueve",
-        editor_morph: "se convierte en",
         editor_morph_into: "Este objeto",
         editor_curve_title: "Curva del movimiento",
         editor_curve_hint: "Arrastra los dos puntos, o elige uno y usa las flechas. A lo ancho va el tiempo; hacia arriba, cuánto se ha movido.",
@@ -5697,7 +5617,6 @@ impl YuragiTexts {
         export_about: "Saca el dibujo como imagen, SVG, PDF o GIF animado.",
         export_language: "es",
         finder_title: "Buscar todo",
-        finder_hint: "Escribe lo que quieres: una figura, una acción, una página o algo que dibujaste.",
         finder_words: "¿Qué necesitas?",
         finder_none: "Nada se llama así. Prueba con menos palabras.",
         finder_do: "Acciones",
@@ -5946,7 +5865,6 @@ impl YuragiTexts {
         motion_film_turn: "Giro (°)",
         motion_film_color: "Color",
         motion_film_point_template: "{property} de {name}: {value} en {time}",
-        motion_film_value: "Valor",
         motion_film_at: "Momento",
         motion_film_unfold_template: "Valores de {name}",
         motion_film_view: "Tramo a la vista",
@@ -5956,7 +5874,6 @@ impl YuragiTexts {
         motion_voice_start: "Grabar tu voz",
         motion_voice_stop: "Detener la grabación",
         motion_voice_name: "Voz",
-        motion_voice_now_template: "Grabando {time}",
         motion_sound_row_template: "Sonido {number}",
         motion_sound_clip_template: "{name}, se oye de {from} a {to}",
         motion_sound_title: "Sonido",
@@ -6144,7 +6061,6 @@ impl YuragiTexts {
         record_part: "Qué se graba",
         record_window: "Toda la ventana",
         record_canvas: "Solo el dibujo",
-        record_start: "Grabar",
         record_pause: "Pausar",
         record_go_on: "Seguir",
         record_stop: "Terminar",
@@ -7326,12 +7242,6 @@ impl YuragiTexts {
     #[must_use]
     pub fn motion_film_unfold(&self, name: &str) -> String {
         self.motion_film_unfold_template.replace("{name}", name)
-    }
-
-    /// How long the recording is
-    #[must_use]
-    pub fn motion_voice_now(&self, time: &str) -> String {
-        self.motion_voice_now_template.replace("{time}", time)
     }
 
     /// The name of a row of sounds

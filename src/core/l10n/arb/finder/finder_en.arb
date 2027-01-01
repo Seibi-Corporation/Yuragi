@@ -4,10 +4,6 @@
   "@finderTitle": {
     "description": "Name of the window that finds any action, figure or page, and of its button"
   },
-  "finderHint": "Write what you want: a figure, an action, a page or something that is drawn.",
-  "@finderHint": {
-    "description": "Under the field of the finder"
-  },
   "finderWords": "What do you need?",
   "@finderWords": {
     "description": "Name of the field of the finder"

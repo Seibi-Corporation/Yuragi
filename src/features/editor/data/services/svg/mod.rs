@@ -2,6 +2,7 @@
 
 mod colors;
 mod fonts;
+mod guard;
 mod paints;
 mod reader;
 mod writer;

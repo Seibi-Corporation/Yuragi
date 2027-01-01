@@ -1,4 +1,4 @@
-use super::super::super::models::{Cube, CubeKind, ObjectId, Way};
+use super::super::super::models::{Cube, CubeKind, ObjectId};
 use super::{CubeNews, World, beside};
 
 /// How long things take, in tenths of a second.
@@ -216,11 +216,5 @@ impl World {
             self.plan();
             self.look();
         }
-    }
-
-    /// Where the front of something is, for who draws it.
-    #[must_use]
-    pub fn way_of(&self, id: ObjectId) -> Option<Way> {
-        self.living.get(&id).map(|one| one.cube.way)
     }
 }

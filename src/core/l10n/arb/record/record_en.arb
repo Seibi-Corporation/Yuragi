@@ -36,10 +36,6 @@
   "@recordCanvas": {
     "description": "Only the canvas is recorded"
   },
-  "recordStart": "Record",
-  "@recordStart": {
-    "description": "Button that begins: first it asks where to save it"
-  },
   "recordPause": "Pause",
   "@recordPause": {
     "description": "Button that rests the recording"

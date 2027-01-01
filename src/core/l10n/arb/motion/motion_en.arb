@@ -525,10 +525,6 @@
       }
     }
   },
-  "motionFilmValue": "Value",
-  "@motionFilmValue": {
-    "description": "The value of a point"
-  },
   "motionFilmAt": "Moment",
   "@motionFilmAt": {
     "description": "The second of a point"
@@ -569,15 +565,6 @@
   "motionVoiceName": "Voice",
   "@motionVoiceName": {
     "description": "The name of what the microphone heard"
-  },
-  "motionVoiceNow": "Recording {time}",
-  "@motionVoiceNow": {
-    "description": "How long the recording is",
-    "placeholders": {
-      "time": {
-        "type": "String"
-      }
-    }
   },
   "motionSoundRow": "Sound {number}",
   "@motionSoundRow": {

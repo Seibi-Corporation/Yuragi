@@ -8,7 +8,7 @@ use super::super::models::{
     Story, Tech, Texture,
 };
 use super::DiagramFile;
-use crate::core::theme::YuragiSwatch;
+use crate::core::theme::{YuragiCanvas, YuragiSwatch};
 
 /// A shape as it is written in a file.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
@@ -155,7 +155,7 @@ impl ShapeEntry {
         is_right.then(|| Shape {
             id: self.id,
             kind: self.kind,
-            frame: Rect::from_min_size(pos2(self.x, self.y), vec2(self.width, self.height)),
+            frame: near(self.x, self.y, self.width, self.height),
             text: self.text,
             swatch: self.color,
             group: self.group,
@@ -179,4 +179,13 @@ impl ShapeEntry {
             code: self.code,
         })
     }
+}
+
+/// Where it says, but never so far or so small that its size would be lost in
+/// the numbers: saved again, it could not be opened.
+fn near(x: f32, y: f32, width: f32, height: f32) -> Rect {
+    const FARTHEST: f32 = YuragiCanvas::FARTHEST;
+    let place = |number: f32| number.clamp(-FARTHEST, FARTHEST);
+    let size = |number: f32| number.clamp(YuragiCanvas::SMALLEST, FARTHEST);
+    Rect::from_min_size(pos2(place(x), place(y)), vec2(size(width), size(height)))
 }

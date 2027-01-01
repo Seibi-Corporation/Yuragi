@@ -106,6 +106,20 @@ impl NativeFileChooser {
     }
 }
 
+/// The path with this ending, once. What goes after a point can be part of the
+/// name, as in "plan 1.2": changing it would write over "plan 1".
+#[must_use]
+pub fn with_ending(path: PathBuf, ending: &str) -> PathBuf {
+    let has_it = path.extension().is_some_and(|one| one.eq_ignore_ascii_case(ending));
+    if has_it || ending.is_empty() {
+        return path;
+    }
+    let mut name = path.file_name().unwrap_or_default().to_owned();
+    name.push(".");
+    name.push(ending);
+    path.with_file_name(name)
+}
+
 impl FileChooser for NativeFileChooser {
     fn choose_to_open(&mut self, ctx: &Context, kind: FileKind) {
         self.ask(ctx, move || kind.dialog().pick_file());
@@ -113,11 +127,10 @@ impl FileChooser for NativeFileChooser {
 
     fn choose_to_save(&mut self, ctx: &Context, kind: FileKind, name: &str) {
         let ending = kind.endings().first().copied().unwrap_or_default();
-        let name = PathBuf::from(name).with_extension(ending);
-        let name = name.to_string_lossy().into_owned();
+        let name = with_ending(name.into(), ending).to_string_lossy().into_owned();
         self.ask(ctx, move || {
             let chosen = kind.dialog().set_file_name(name).save_file();
-            chosen.map(|path| path.with_extension(ending))
+            chosen.map(|path| with_ending(path, ending))
         });
     }
 

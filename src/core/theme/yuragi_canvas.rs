@@ -42,6 +42,10 @@ impl YuragiCanvas {
     pub const HANDLES_LINE: f32 = 0.01;
     /// The middle of a curve is this far from its ends to its handles.
     pub const CURVE_MIDDLE: f32 = 0.75;
+    /// How far from the middle a figure can be, and how small. Beyond, its size
+    /// would be lost in the numbers, and saved again it could not be opened.
+    pub const FARTHEST: f32 = 1_000_000.0;
+    pub const SMALLEST: f32 = 0.125;
     /// How many parts an SVG can have, and how much a small one grows.
     pub const SVG_PARTS: usize = 3000;
     pub const SVG_GROWS: f32 = 4.0;

@@ -25,7 +25,7 @@ pub use data::services::{
     CodeProblem, CodeProblemKind, Combining, CompileProblem, CompileProblemKind, Compiled,
     ConnectorRoute, CubeLook, CubeNews, CubePack, Cue, DEMO_SIZE, Devices, DiagramFile, DigitShape,
     DrawingMaker, DrawingMesh, DrawnPicture, Example, Figure, FilmText, Fork, Found, Graph, Guide,
-    ImageTracer, Lanes, Line, LinePath, Logic, Logo, LogoPack, Mood, MotionProblem,
+    ImageTracer, Lanes, LibraryFile, Line, LinePath, Logic, Logo, LogoPack, Mood, MotionProblem,
     MotionProblemKind, MotionText, NoiseMaker, Outline, PackFile, PackReader, PictureReader,
     PictureSource, Player, Processor, Prop, PropKind, STORY_SIZE, Scene, Sections, Seeking, Shot,
     SkinMaker, Snapping, SoundMixer, SoundReader, SvgProblem, SvgReader, SvgWriter, TECHS,

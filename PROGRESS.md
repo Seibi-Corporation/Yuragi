@@ -507,6 +507,19 @@ A system apart, in its own group of the library, in blocks and pixels.
   A change in a window is checked in one second, and now it is the compiler who says
   that a diagram knows nothing of a window.
 
+**Batch 16a, an audit of all the code**
+
+- Tests that attack: thousands of texts, drawings, pictures, sounds and files that are
+  wrong on purpose. `YURAGI_HOSTILE=25000 cargo test hostile_test` looks deeper.
+- Found and mended: a number in an SVG, or copies of copies, left the app without an
+  answer for ever; a broken sound could close it; a figure very far away was saved and
+  could not be opened again; a name such as "plan 1.2" lost its end, and could write
+  over "plan 1".
+- Files are written in a copy that reaches the disk before it takes their place.
+- A pack of logos cannot fill the memory. One library with a warning was updated.
+- Letters that our font does not have come from the fonts of the computer.
+- Texts and functions that nobody used are gone. 10,000 figures in view: 23 ms.
+
 ## Not in the first version
 
 Working together online, a mobile app, and opening `.drawio` files.

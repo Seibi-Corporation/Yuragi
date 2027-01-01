@@ -1,5 +1,6 @@
 use egui::{Rect, Vec2, vec2};
 use kurbo::{BezPath, Point};
+use usvg::roxmltree::{Document, ParsingOptions};
 use usvg::tiny_skia_path::PathSegment;
 use usvg::{Error, ImageHrefResolver, ImageKind, Node, Options, Resolvers, Transform, Tree};
 
@@ -7,6 +8,7 @@ use super::super::super::models::{Contour, Diagram, Paint, Shape, ShapeKind};
 use super::super::{DrawingMaker, PictureReader};
 use super::colors::{color, fade};
 use super::fonts::FONTS;
+use super::guard::is_safe;
 use crate::core::constants::FileNames;
 use crate::core::errors::Failure;
 use crate::core::theme::{YuragiCanvas, YuragiSwatch};
@@ -43,10 +45,17 @@ impl SvgReader {
         };
         let options = Options::default();
         let resolvers = Resolvers { image_href: images, font: &*FONTS };
-        let tree = Tree::from_str(text, &options, &resolvers).map_err(|error| match error {
+        let wrong = |error: Error| match error {
             Error::ParsingFailed(error) => SvgProblem::Line(error.pos().row),
             _ => SvgProblem::NoSize,
-        })?;
+        };
+        let way = ParsingOptions { allow_dtd: true, ..ParsingOptions::default() };
+        let document = Document::parse_with_options(text, way);
+        let document = document.map_err(|error| wrong(Error::ParsingFailed(error)))?;
+        if !is_safe(&document) {
+            return Err(SvgProblem::TooMuch);
+        }
+        let tree = Tree::from_xmltree(&document, &options, &resolvers).map_err(wrong)?;
         let mut parts = Vec::new();
         collect(tree.root().children(), "", &mut parts);
         match parts.len() {

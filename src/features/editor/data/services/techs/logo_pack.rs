@@ -47,16 +47,24 @@ impl LogoPack {
     /// A logo is never larger than this. More is not one.
     const LARGEST: u64 = 512 * 1024;
     const MOST: usize = 10_000;
+    /// The list of colors, and all the logos together.
+    const LIST: u64 = 16 * 1024 * 1024;
+    const WHOLE: usize = 64 * 1024 * 1024;
 
     /// Reads all the SVG of a packed file.
     pub fn read(file: impl Read + Seek) -> Result<Self, Failure> {
         let mut all = ZipArchive::new(file).map_err(|_| Failure::NoLogos)?;
         let mut pack = Self::default();
+        let mut weight = 0;
         for index in 0..all.len().min(Self::MOST) {
+            if weight > Self::WHOLE {
+                // A small file can open into one that fills the memory.
+                return Err(Failure::NoLogos);
+            }
             let Ok(entry) = all.by_index(index) else { continue };
             let is_list = entry.name().is_ok_and(|name| name.ends_with(COLORS));
             if is_list {
-                let list: Result<Vec<Entry>, _> = serde_json::from_reader(entry);
+                let list: Result<Vec<Entry>, _> = serde_json::from_reader(entry.take(Self::LIST));
                 pack.colors.extend(list.into_iter().flatten().filter_map(color));
                 continue;
             }
@@ -67,6 +75,7 @@ impl LogoPack {
             let Some(name) = name else { continue };
             let mut text = String::new();
             if entry.take(Self::LARGEST).read_to_string(&mut text).is_ok() {
+                weight += text.len();
                 // The first one is kept: "react-original" before "react-line".
                 pack.drawings.entry(plain(&name)).or_insert(text);
             }

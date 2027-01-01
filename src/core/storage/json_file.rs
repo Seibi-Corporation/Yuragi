@@ -5,6 +5,7 @@ use std::path::Path;
 use serde::Serialize;
 use serde::de::DeserializeOwned;
 
+use super::SafeFile;
 use crate::core::errors::Failure;
 
 /// Reads and writes one JSON file.
@@ -24,11 +25,6 @@ impl JsonFile {
     /// a file.
     pub fn write<T: Serialize>(path: &Path, value: &T) -> Result<(), Failure> {
         let text = serde_json::to_string_pretty(value).map_err(|_| Failure::Storage)?;
-        let folder = path.parent().ok_or(Failure::Storage)?;
-        let copy = path.with_extension("tmp");
-        fs::create_dir_all(folder)
-            .and_then(|()| fs::write(&copy, text))
-            .and_then(|()| fs::rename(&copy, path))
-            .map_err(|_| Failure::Storage)
+        SafeFile::write(path, text.as_bytes())
     }
 }

@@ -708,3 +708,15 @@ not a beginning.
 Later I put my own files in order, which nobody will see. A hundred and forty-eight in
 one folder, and I knew where each one was. That is exactly the problem: I knew. Order
 is a letter for somebody who was not there.
+
+## Trying to break it
+
+I spent a morning being my own enemy. I took good files and ruined them, twenty-five
+thousand times each, always with a seed so that I could repeat my own malice. I had
+been sure of this code. In a few minutes it stopped answering, because of a radius
+with thirty-nine zeros.
+
+What I keep is not the list of faults. It is that I had written, over a function, that
+a power cut could never leave half a file. I believed it. The sentence was good and
+the function did not do that. A comment is a promise somebody else will trust, so it
+should be the first thing one doubts.

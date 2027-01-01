@@ -1,5 +1,6 @@
 use std::fs;
 use std::io::Cursor;
+use std::panic::catch_unwind;
 use std::path::Path;
 
 use symphonia::core::codecs::audio::AudioDecoderOptions;
@@ -28,7 +29,8 @@ impl SoundReader {
     }
 
     pub fn read(bytes: Vec<u8>) -> Result<Sound, Failure> {
-        let wave = decode(&bytes)?;
+        // Some files that are wrong break the decoder itself. The app stays.
+        let wave = catch_unwind(|| decode(&bytes)).map_err(|_| Failure::NotSound)??;
         Ok(Sound::new(bytes, wave))
     }
 

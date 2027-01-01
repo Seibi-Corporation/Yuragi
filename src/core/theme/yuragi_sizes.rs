@@ -18,8 +18,6 @@ impl YuragiSizes {
     pub const SHAPE_SAMPLE: [f32; 2] = [36.0, 24.0];
     /// The panel of what is selected.
     pub const INSPECTOR: f32 = 208.0;
-    /// Room for "400 %".
-    pub const ZOOM_LABEL: f32 = 56.0;
     /// The least width that the drops need beside the words.
     pub const DROPS_MIN: f32 = 320.0;
     /// Where they go when there is less: beside the logo.

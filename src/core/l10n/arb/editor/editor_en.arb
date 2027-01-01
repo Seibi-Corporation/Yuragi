@@ -32,10 +32,6 @@
   "@editorDelete": {
     "description": "Deletes the selection"
   },
-  "editorSelectAll": "Select all",
-  "@editorSelectAll": {
-    "description": "Selects every shape"
-  },
   "editorZoomIn": "Zoom in",
   "@editorZoomIn": {
     "description": "Makes the canvas look larger"
@@ -147,10 +143,6 @@
   "editorEmptyTitle": "Your canvas is ready",
   "@editorEmptyTitle": {
     "description": "Shown while there is nothing drawn"
-  },
-  "editorEmptyHint": "Click a shape, or drag it here.",
-  "@editorEmptyHint": {
-    "description": "How to begin"
   },
   "editorSelected": "{count} selected",
   "@editorSelected": {
@@ -416,14 +408,6 @@
   "@editorActionsHint": {
     "description": "What an action is for"
   },
-  "editorActionAdd": "Add action",
-  "@editorActionAdd": {
-    "description": "Adds what an object does"
-  },
-  "editorActionRemove": "Remove action",
-  "@editorActionRemove": {
-    "description": "Removes what an object does"
-  },
   "editorWhen": "When",
   "@editorWhen": {
     "description": "What starts an action"
@@ -448,53 +432,9 @@
   "@editorStarted": {
     "description": "What starts an action"
   },
-  "editorThen": "Then",
-  "@editorThen": {
-    "description": "The object that changes"
-  },
-  "editorDoes": "does this",
-  "@editorDoes": {
-    "description": "What the object does"
-  },
-  "editorTurnOn": "turns on",
-  "@editorTurnOn": {
-    "description": "What an object does"
-  },
-  "editorTurnOff": "turns off",
-  "@editorTurnOff": {
-    "description": "What an object does"
-  },
-  "editorToggle": "switches",
-  "@editorToggle": {
-    "description": "What an object does: on to off, or off to on"
-  },
-  "editorCopy": "copies the level",
-  "@editorCopy": {
-    "description": "What an object does"
-  },
-  "editorSetLevel": "goes to a level",
-  "@editorSetLevel": {
-    "description": "What an object does"
-  },
-  "editorPaint": "changes color",
-  "@editorPaint": {
-    "description": "What an object does"
-  },
   "editorShow": "appears",
   "@editorShow": {
     "description": "What an object does"
-  },
-  "editorHide": "disappears",
-  "@editorHide": {
-    "description": "What an object does"
-  },
-  "editorOnlyIf": "Only if",
-  "@editorOnlyIf": {
-    "description": "The condition of an action"
-  },
-  "editorAlways": "always",
-  "@editorAlways": {
-    "description": "An action with no condition"
   },
   "editorCheck": "it is",
   "@editorCheck": {
@@ -615,14 +555,6 @@
   "editorPreview": "Play",
   "@editorPreview": {
     "description": "Shows an animation once"
-  },
-  "editorAnimate": "moves",
-  "@editorAnimate": {
-    "description": "What an object does"
-  },
-  "editorMorph": "turns into",
-  "@editorMorph": {
-    "description": "What an object does: takes the look of another"
   },
   "editorMorphInto": "This object",
   "@editorMorphInto": {

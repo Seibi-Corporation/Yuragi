@@ -1,7 +1,6 @@
 {
   "@@locale": "es",
   "finderTitle": "Buscar todo",
-  "finderHint": "Escribe lo que quieres: una figura, una acción, una página o algo que dibujaste.",
   "finderWords": "¿Qué necesitas?",
   "finderNone": "Nada se llama así. Prueba con menos palabras.",
   "finderDo": "Acciones",

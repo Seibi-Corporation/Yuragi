@@ -67,12 +67,6 @@ impl<'a> FloatReader<'a> {
         self.frames
     }
 
-    /// How many frames each chunk has. The last one can have fewer.
-    #[must_use]
-    pub const fn chunk_frames(&self) -> usize {
-        self.chunk
-    }
-
     #[must_use]
     pub const fn chunks(&self) -> usize {
         self.ends.len()

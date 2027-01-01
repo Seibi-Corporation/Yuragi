@@ -1,5 +1,6 @@
 mod codec_test;
 mod errors;
+mod files_test;
 mod l10n;
 mod motion;
 mod recorder_test;

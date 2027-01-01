@@ -12,6 +12,7 @@ use super::darkroom::{Darkroom, ExportLooks};
 use super::film_camera::{FilmCamera, FilmOrder};
 use crate::core::errors::Failure;
 use crate::core::sheet::{PdfSheet, Sheet, SheetReader, SvgSheet, Way, bounds_of};
+use crate::core::storage::SafeFile;
 use crate::core::theme::{YuragiColors, YuragiMotion, YuragiSizes, YuragiTheme};
 use crate::core::video::Raster;
 
@@ -90,7 +91,7 @@ impl StillCamera {
                 PdfSheet::write(&sheets, name, looks.texts.export_language)?
             }
         };
-        std::fs::write(path, file).map_err(|_| Failure::Storage)
+        SafeFile::write(path, &file)
     }
 
     /// Each point of it, with `scale` pixels for each point of the drawing.
