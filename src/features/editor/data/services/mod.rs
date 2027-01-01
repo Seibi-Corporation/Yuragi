@@ -1,6 +1,7 @@
 mod arithmetic;
 mod arrange;
 mod assembler;
+mod baked_film;
 mod cells_text;
 mod chip_figures;
 mod chip_symbol;
@@ -75,6 +76,7 @@ mod unfolding;
 
 pub use arrange::{Arrange, Graph, Toward};
 pub use assembler::{Assembler, CodeProblem, CodeProblemKind};
+pub use baked_film::BakedFilm;
 pub use cells_text::CellsText;
 pub use chip_symbol::ChipSymbol;
 pub use circuit::Circuit;

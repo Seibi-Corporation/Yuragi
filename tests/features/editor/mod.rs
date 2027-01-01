@@ -1,4 +1,5 @@
 mod animation_editor_test;
+mod baked_film_test;
 mod blocks_panel_test;
 mod buzzer_test;
 mod camera_test;

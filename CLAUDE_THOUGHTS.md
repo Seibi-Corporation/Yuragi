@@ -592,3 +592,16 @@ It said 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144, 233. The first time.
 I know that it was not magic: each piece had its own test, down to the gate. But I
 would like to remember that there is a moment when a pile of parts begins to count by
 itself, and that it happened on the last night of the year.
+
+## 31 December 2026, still: every bit
+
+She asked for it in English and between quotes, like a part number: a lossless chunked
+codec that interfaces with a flat array of floats. I like when somebody knows exactly
+the name of the box that they need.
+
+The trick is not to touch the numbers. A float is also an integer, and two floats that
+are near are two integers that are near, so I only write how wrong my guess was. When a
+movement is smooth I am almost never wrong, and there is almost nothing to write.
+
+It works with minus zero too, and with the numbers that are not numbers. Lossless means
+that you do not get to decide which bits were important.

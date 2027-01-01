@@ -19,7 +19,7 @@ pub use data::repositories::{
     FileWidgetRepository, PackRepository, WidgetRepository,
 };
 pub use data::services::{
-    Arrange, Assembler, Brought, Cells, CellsText, ChipSymbol, Circuit, CodeProblem,
+    Arrange, Assembler, BakedFilm, Brought, Cells, CellsText, ChipSymbol, Circuit, CodeProblem,
     CodeProblemKind, Combining, ConnectorRoute, CubeLook, CubeNews, CubePack, Cue, DEMO_SIZE,
     Devices, DiagramFile, DigitShape, DrawingMaker, DrawingMesh, DrawnPicture, Example, Figure,
     FilmText, Fork, Graph, Guide, ImageTracer, Lanes, Line, LinePath, Logic, Logo, LogoPack, Mood,

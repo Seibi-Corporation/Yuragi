@@ -1,5 +1,6 @@
 //! Shared code that knows no feature.
 
+pub mod codec;
 pub mod config;
 pub mod constants;
 pub mod errors;

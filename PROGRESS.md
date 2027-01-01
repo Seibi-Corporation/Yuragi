@@ -33,7 +33,7 @@
 | 13k | Things without a box, and their drawing opens in parts | Done |
 | 13l | A template opens in its loose pieces, with nothing over them | Done |
 | 13d | A computer from scratch: 36 circuits that open, in a tree | Done |
-| 13m | A lossless codec in chunks for the tracks of animation, over a flat array of numbers | Next |
+| 13m | A lossless codec in chunks for the tracks of animation, over a flat array of numbers | Done |
 | 14 | Pages, layers, exports and recording | |
 
 ## Works today
@@ -374,8 +374,12 @@ A system apart, in its own group of the library, in blocks and pixels.
 
 **Batch 13m, a codec for the tracks**
 
-- Lossless, in chunks that are read one by one, from and to a flat array of
-  numbers. For the tracks of animation.
+- `FloatCodec` and `FloatReader` in `core/codec`: lossless, in chunks that are read
+  one by one, from and to a flat array of floats. Each chunk and the list of them
+  have a sum, so what is damaged is never taken as good. `docs/float-codec.md`
+  tells the format.
+- `BakedFilm` bakes the tracks of the timeline, picture by picture, and gives back
+  the poses of any of them. Nothing of the app shows it yet.
 
 **Batch 14, order and exports**
 
