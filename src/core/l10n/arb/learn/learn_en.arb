@@ -88,7 +88,7 @@
   "@learnAboutAnimations": {
     "description": "What the tool Animations does, in a line"
   },
-  "learnAboutPresent": "Shows the diagram alone, with its movements and sounds.",
+  "learnAboutPresent": "Shows the diagram alone, with its movements, its moments and its notes.",
   "@learnAboutPresent": {
     "description": "What the tool Present does, in a line"
   },

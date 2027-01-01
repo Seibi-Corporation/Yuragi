@@ -1,22 +1,12 @@
-//! The other half of `focus_ring_test`, so that both can go at the same time.
+//! Another part of `focus_ring_test`, so that all can go at the same time.
 
 use super::focus_ring_test::walk;
 use crate::helpers::Scene;
 
 #[test]
-fn every_figure_of_uml_shows_its_ring() {
-    walk(Scene::open_uml, 70);
-}
-
-#[test]
 fn the_window_of_a_text_shows_its_ring() {
     walk(Scene::open_text, 5);
     walk(Scene::open_wrong_text, 4);
-}
-
-#[test]
-fn what_goes_in_order_shows_its_ring() {
-    walk(Scene::open_arranged, 98);
 }
 
 #[test]
@@ -30,12 +20,6 @@ fn every_gate_shows_its_ring() {
 fn every_part_of_a_circuit_shows_its_ring() {
     // Stop, the times, the table and the two switches.
     walk(Scene::open_logic, 5);
-}
-
-#[test]
-fn every_sum_shows_its_ring() {
-    // 21 of the bars and the panel, 15 to add, 21 of the ALU and the 15 parts.
-    walk(Scene::open_sums, 86);
 }
 
 #[test]
@@ -62,22 +46,6 @@ fn the_blocks_that_a_person_uses_show_their_ring() {
 }
 
 #[test]
-fn every_story_shows_its_ring() {
-    walk(Scene::open_stories, 118);
-}
-
-#[test]
-fn the_buttons_of_a_story_show_their_ring() {
-    // Stop, back, play and next.
-    walk(Scene::open_story_in_use, 4);
-}
-
-#[test]
-fn every_card_of_a_technology_shows_its_ring() {
-    walk(Scene::open_techs, 67);
-}
-
-#[test]
 fn every_key_of_a_device_shows_its_ring() {
     // Stop, the times, 8 switches, 16 keys and the keyboard.
     walk(Scene::open_devices_in_use, 27);
@@ -96,25 +64,9 @@ fn every_row_of_a_truth_table_shows_its_ring() {
 }
 
 #[test]
-fn every_electric_part_shows_its_ring() {
-    // 21 of the bars and the panel, 21 to add, 20 of the transistor and the 10
-    // parts.
-    walk(Scene::open_electric, 86);
-}
-
-#[test]
 fn every_branch_of_the_circuits_shows_its_ring() {
     // The bars and the panel, the search, the six branches and what is open.
     walk(Scene::open_circuits, 51);
-}
-
-#[test]
-fn the_compiler_shows_its_ring() {
-    // The program, the three steps, what is seen, and the three buttons.
-    walk(Scene::open_compiler, 8);
-    walk(Scene::open_compiler_orders, 8);
-    // Without the two that use it.
-    walk(Scene::open_wrong_compiler, 6);
 }
 
 #[test]
@@ -122,17 +74,4 @@ fn the_code_of_a_drawing_shows_its_ring() {
     walk(Scene::open_svg, 5);
     // Without the two that use it.
     walk(Scene::open_wrong_svg, 3);
-}
-
-#[test]
-fn a_formula_shows_its_ring() {
-    // The text, the 14 signs, how it is seen, the six examples, and two buttons.
-    walk(Scene::open_math, 24);
-    walk(Scene::open_wrong_math, 23);
-}
-
-#[test]
-fn the_versions_show_their_ring() {
-    // Three of them, how it was, and two buttons.
-    walk(Scene::open_versions, 6);
 }

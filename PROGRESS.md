@@ -37,6 +37,12 @@
 | 14 | Pages, layers, exports and recording | |
 
 ## Works today
+- Moments of a presentation, in the timeline: the camera travels to what is in
+  view when one is added, and its words are read below as subtitles. Both go to
+  the video too. Who listens to the screen hears them.
+- While it is presented: a laser pointer (L), a pencil to draw on top (P) that
+  leaves nothing in the diagram, and the notes of who presents in another window
+  (N), with what comes next and the time.
 - To learn: six lessons where the person does it. The app points at what comes
   next, says it, and goes on by itself. Shift + F1, or from the first screen.
 - The help of each tool says what it does in a line, with a small film that is

@@ -6,8 +6,8 @@ use egui::{
 use super::super::super::data::models::{DeskPlace, PanelKind};
 use super::super::state::{DeskState, EditorState, LibraryState};
 use super::super::widgets::{
-    BackgroundPanel, BlocksPanel, DeskMenu, FilmPanel, Inspector, LayersPanel, PanelGrip,
-    PartsPanel, ShapesPanel, SoundFields, edge, panel_name,
+    BackgroundPanel, BeatFields, BlocksPanel, DeskMenu, FilmPanel, Inspector, LayersPanel,
+    PanelGrip, PartsPanel, ShapesPanel, SoundFields, edge, panel_name,
 };
 use super::editor_panels::{EditorPanels, Side};
 use crate::core::l10n::YuragiTexts;
@@ -57,6 +57,7 @@ impl DeskPanels<'_> {
                 !self.desk.spot(kind).is_hidden
                     && (!self.state.selection().is_empty()
                         || self.state.shows_sound()
+                        || self.state.shows_beat()
                         || self.side != Side::Nothing)
             }
             PanelKind::Blocks => self.state.blocks().is_open,
@@ -143,6 +144,7 @@ impl DeskPanels<'_> {
                     _ if !state.selection().is_empty() => {
                         Inspector::show(ui, texts, state, library, self.desk);
                     }
+                    _ if state.shows_beat() => BeatFields::show(ui, texts, state),
                     _ if state.shows_sound() => SoundFields::show(ui, texts, state),
                     Side::Parts => PartsPanel::show(ui, texts, state),
                     Side::Background | Side::Nothing => BackgroundPanel::show(ui, texts, state),

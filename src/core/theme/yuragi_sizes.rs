@@ -91,6 +91,15 @@ impl YuragiSizes {
     pub const STUDIO_LINES: f32 = 4.0;
     /// The bar of a presentation, and how far it is from the edge.
     pub const SHOW_BAR: f32 = 24.0;
+    /// The words under a drawing: how tall the view is where they have their
+    /// own size, how much of its width they fill, how far up they are, and how
+    /// solid what is behind them is.
+    pub const SUBTITLES_VIEW: f32 = 720.0;
+    pub const SUBTITLES_WIDE: f32 = 0.72;
+    pub const SUBTITLES_UP: f32 = 0.11;
+    pub const SUBTITLES_SOLID: f32 = 0.9;
+    /// The window with the notes of who presents.
+    pub const NOTES: [f32; 2] = [520.0, 420.0];
     /// The lines of the small drawing of a class.
     pub const SAMPLE_SECTIONS: [f32; 2] = [0.35, 0.68];
     /// The lines of a wave: how far apart they are, and how thick.
@@ -129,6 +138,10 @@ impl YuragiSizes {
     pub const VIDEO_NOTE: f32 = 420.0;
     /// The one that the tools of the timeline need to say how long it is.
     pub const FILM_TIMES: f32 = 720.0;
+    /// The least room of a panel where a field has several lines.
+    pub const SEVERAL_LINES: f32 = 96.0;
+    /// Room for the moment and how long it all is.
+    pub const FILM_CLOCKS: f32 = 128.0;
     /// The points that a video is tall, whatever its pixels are.
     pub const VIDEO_HEIGHT: f32 = 720.0;
     /// The window of a diagram from a text, from where it has two columns, the

@@ -70,6 +70,17 @@ pub fn guides(ui: &Ui, state: &EditorState) {
     }
 }
 
+/// The part that the camera sees in the selected beat.
+pub fn beat(ui: &Ui, state: &EditorState) {
+    let Some(frame) = state.beat_frame() else { return };
+    let place = state.camera.rect_to_screen(frame);
+    let stroke = Stroke::new(YuragiBorders::THICK, YuragiColors::of(ui.ctx()).selection);
+    let corners = [place.left_top(), place.right_top(), place.right_bottom(), place.left_bottom()];
+    let around: Vec<_> = corners.into_iter().chain([place.left_top()]).collect();
+    let [dash, gap] = YuragiCanvas::DASH;
+    ui.painter().extend(egui::Shape::dashed_line(&around, stroke, dash, gap));
+}
+
 /// The box that selects, or the connector that looks for its end.
 pub fn gesture(ui: &Ui, state: &EditorState) {
     let color = YuragiColors::of(ui.ctx()).selection;

@@ -101,7 +101,7 @@ impl Film {
     }
 
     /// Makes the timeline as long as something that ends then.
-    fn make_room(&mut self, end: f32) {
+    pub(super) fn make_room(&mut self, end: f32) {
         let was = self.seconds;
         self.seconds = was.max(Self::after(end)).min(Self::LONGEST);
         for track in self.tracks.iter_mut().filter(|track| track.end >= was) {

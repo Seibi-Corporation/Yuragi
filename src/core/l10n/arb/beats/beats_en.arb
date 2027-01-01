@@ -1,0 +1,91 @@
+{
+  "@@locale": "en",
+  "beatsTitle": "Moments",
+  "@beatsTitle": {
+    "description": "Name of the row of the moments of a presentation: what the camera sees and what is read"
+  },
+  "beatsHint": "From here on, the camera goes to what you chose and its words are read below.",
+  "@beatsHint": {
+    "description": "Help of the fields of a moment"
+  },
+  "beatsAdd": "Save what I see as a moment",
+  "@beatsAdd": {
+    "description": "Button that adds a moment with what is in view"
+  },
+  "beatsOne": "Moment {number}, from {start} to {end}",
+  "@beatsOne": {
+    "description": "A moment in the timeline, for a screen reader",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      },
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "beatsWords": "Subtitle",
+  "@beatsWords": {
+    "description": "Field with the words that are read under the drawing"
+  },
+  "beatsNote": "Notes only for you",
+  "@beatsNote": {
+    "description": "Field with the notes of who presents"
+  },
+  "beatsCamera": "Camera",
+  "@beatsCamera": {
+    "description": "Title of what the camera sees"
+  },
+  "beatsLook": "Use this view",
+  "@beatsLook": {
+    "description": "Button: the camera will see what is in view now"
+  },
+  "beatsGo": "Go and see it",
+  "@beatsGo": {
+    "description": "Button that goes to what the camera sees in this moment"
+  },
+  "beatsStill": "Leave the camera still",
+  "@beatsStill": {
+    "description": "Button: the camera does not move in this moment"
+  },
+  "beatsTravel": "Seconds to arrive",
+  "@beatsTravel": {
+    "description": "How long the camera takes to arrive"
+  },
+  "beatsRemove": "Remove the moment",
+  "@beatsRemove": {
+    "description": "Button that removes a moment"
+  },
+  "beatsNotes": "Notes",
+  "@beatsNotes": {
+    "description": "Window with the notes of who presents, and the button that opens it"
+  },
+  "beatsNoNote": "No notes for this moment.",
+  "@beatsNoNote": {
+    "description": "When a moment has no notes"
+  },
+  "beatsNext": "Next: {words}",
+  "@beatsNext": {
+    "description": "What comes after this moment",
+    "placeholders": {
+      "words": {
+        "type": "String"
+      }
+    }
+  },
+  "beatsLight": "Laser pointer (L)",
+  "@beatsLight": {
+    "description": "Tool of who presents"
+  },
+  "beatsPencil": "Draw on top (P)",
+  "@beatsPencil": {
+    "description": "Tool of who presents"
+  },
+  "beatsErase": "Erase the last line (Z)",
+  "@beatsErase": {
+    "description": "Tool of who presents"
+  }
+}

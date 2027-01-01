@@ -1,16 +1,17 @@
 //! The drawing out of the app: an image, an SVG, a PDF and an animation.
 
-use egui::pos2;
+use egui::{Pos2, Rect, pos2, vec2};
 use image::codecs::gif::GifDecoder;
 use image::{AnimationDecoder as _, GenericImageView as _};
 use yuragi::core::l10n::AppLanguage;
 use yuragi::core::theme::YuragiTheme;
 use yuragi::features::editor::{
-    Cube, CubeKind, Diagram, EditorState, Example, ExportKind, ExportLooks, ExportOrder, Fade,
-    FilmCamera, FilmOrder, Recipe, ShapeKind, StillCamera, StoryKind, Tech, TechKind, TrickKind,
-    VideoProgress,
+    Beat, Cube, CubeKind, Diagram, EditorState, Example, ExportKind, ExportLooks, ExportOrder,
+    Fade, FilmCamera, FilmOrder, FilmPiece, Recipe, ShapeKind, StillCamera, StoryKind, Tech,
+    TechKind, TrickKind, VideoProgress,
 };
 
+use crate::helpers::beat_scenes::draw_beats;
 use crate::helpers::sample_drawing::draw_bitten;
 use crate::helpers::sample_picture::sample_picture;
 use crate::helpers::sample_uml::draw_uml;
@@ -198,6 +199,38 @@ fn an_animation_moves_and_lasts_as_the_film() {
         .sum();
     assert!((900.0..1100.0).contains(&lasts), "{lasts}");
     assert!(frames.iter().any(|one| one.buffer() != frames[0].buffer()));
+}
+
+#[test]
+fn a_video_has_the_camera_and_the_words_of_the_moments() {
+    let mut state = EditorState::default();
+    state.set_view(Rect::from_min_size(Pos2::ZERO, vec2(800.0, 600.0)));
+    let ids = draw_beats(&mut state);
+    let pictures = |page| {
+        let mut camera = FilmCamera::new(&FilmOrder::gif(page, looks(), 240.0));
+        for _ in 0..40 {
+            camera.next_picture();
+        }
+        camera.next_picture().0.to_vec()
+    };
+    let seen = pictures(state.diagram().clone());
+    let mut changed = |edit: fn(&mut Beat)| {
+        for id in ids {
+            state.select_piece(Some(FilmPiece::Beat(id)));
+            state.change_beat(edit);
+        }
+        let other = pictures(state.diagram().clone());
+
+        seen.iter().zip(&other).filter(|(one, other)| one != other).count()
+    };
+    // Each change stays for the next one.
+    let mut kept = 0;
+    assert_eq!(changed(|beat| beat.note.clear()), kept, "the notes are only for who presents");
+    for edit in [|beat: &mut Beat| beat.words.clear(), |beat: &mut Beat| beat.view = None] {
+        let now = changed(edit);
+        assert!(now > kept + 100, "{now}");
+        kept = now;
+    }
 }
 
 #[test]

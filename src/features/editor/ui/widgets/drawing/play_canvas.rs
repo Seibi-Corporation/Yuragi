@@ -22,6 +22,7 @@ use super::canvas_overlay::pattern;
 use super::device_keys;
 use super::in_view::InView;
 use super::page_turner::PageTurner;
+use super::show_tools::ShowTools;
 use super::story_keys;
 use super::used::Used;
 use crate::core::l10n::YuragiTexts;
@@ -58,6 +59,7 @@ impl PlayCanvas {
         if let (Some(used), Some(player)) = (used, state.player_mut()) {
             used.go(player);
         }
+        ShowTools::paint(ui, state);
         state.follow_cues();
     }
 }

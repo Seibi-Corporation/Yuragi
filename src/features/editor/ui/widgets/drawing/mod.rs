@@ -18,5 +18,7 @@ pub mod play_canvas;
 pub mod points_handles;
 pub mod shortcuts;
 pub mod show_canvas;
+pub mod show_tools;
 pub mod story_keys;
+pub mod subtitles;
 pub mod used;

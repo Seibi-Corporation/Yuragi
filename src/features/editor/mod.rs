@@ -4,16 +4,17 @@ use yuragi_diagrams::data;
 mod ui;
 
 pub use data::models::{
-    Animation, Background, Block, BlockKind, Check, Chip, ChipKind, CircuitGroup, CircuitKind,
-    Clip, Condition, Connector, ConnectorLook, Contour, Cube, CubeKind, Desk, DeskPlace,
-    DevicePlaces, Diagram, Drawing, Effect, End, Event, Expression, Fade, Film, FilmGrip, FilmLine,
-    FilmPiece, FilmPoint, FilmProperty, Flow, Formula, FormulaTarget, GestureKind, GestureMove,
-    Gestures, InspectorPart, Knot, Label, Layer, Lesson, LessonStep, Library, LineStyle, LineWay,
-    Looks, Math, Noise, NoiseId, ObjectId, OwnAnimation, OwnId, Page, PageWay, Paint, PanelKind,
-    PanelSpot, Pattern, Picture, Pin, PinId, Pose, Reach, Reading, ReadyNoise, Recipe, Rule,
-    SavedCurve, Script, Shape, ShapeKind, ShiftWay, Side, Sign, Signal, Skin, Slot, Sound,
-    SoundClip, StateTag, Step, Story, StoryKind, TaleKind, Tech, TechKind, TechMove, Texture, Tip,
-    Track, Trick, TrickKind, TrickWay, Wave, WaveForm, Way, Widget, WorkDraft,
+    Animation, Background, Beat, Block, BlockKind, Check, Chip, ChipKind, CircuitGroup,
+    CircuitKind, Clip, Condition, Connector, ConnectorLook, Contour, Cube, CubeKind, Desk,
+    DeskPlace, DevicePlaces, Diagram, Drawing, Effect, End, Event, Expression, Fade, Film,
+    FilmGrip, FilmLine, FilmPiece, FilmPoint, FilmProperty, Flow, Formula, FormulaTarget,
+    GestureKind, GestureMove, Gestures, InspectorPart, Knot, Label, Layer, Lesson, LessonStep,
+    Library, LineStyle, LineWay, Looks, Math, Noise, NoiseId, ObjectId, OwnAnimation, OwnId, Page,
+    PageWay, Paint, PanelKind, PanelSpot, Pattern, Picture, Pin, PinId, Pose, Reach, Reading,
+    ReadyNoise, Recipe, Rule, SavedCurve, Script, Shape, ShapeKind, ShiftWay, Side, Sign, Signal,
+    Skin, Slot, Sound, SoundClip, StateTag, Step, Story, StoryKind, TaleKind, Tech, TechKind,
+    TechMove, Texture, Tip, Track, Trick, TrickKind, TrickWay, Wave, WaveForm, Way, Widget,
+    WorkDraft,
 };
 pub use data::repositories::{
     DeskRepository, DiagramRepository, FileDeskRepository, FileDiagramRepository,
@@ -41,9 +42,9 @@ pub use ui::state::{
     ExportDesk, ExportKind, ExportOrder, ExportPart, FromText, Gesture, Grip, Held, KnotId,
     KnotPart, Learning, LibraryAction, LibraryNotice, LibraryPage, LibraryState, LogoDesk,
     MathEditing, Moment, NewObject, Notice, Order, PackShelf, PanelGroup, Parade, Piece, Recent,
-    RecordDesk, RecordPart, RecordStage, Reel, Seeker, Show, SoundRoom, Stage, Studio, StudioTab,
-    SvgEditing, Turning, Versions, VideoDesk, VideoProgress, VideoWork, Voice, Voicing, Wanted,
-    Workshop,
+    RecordDesk, RecordPart, RecordStage, Reel, Seeker, Show, ShowInk, ShowTool, SoundRoom, Stage,
+    Studio, StudioTab, SvgEditing, Turning, Versions, VideoDesk, VideoProgress, VideoWork, Voice,
+    Voicing, Wanted, Workshop,
 };
 pub use ui::widgets::{
     DemoPainter, EditorCommand, ExportLooks, FilmCamera, FilmOrder, PhotoCache, StillCamera, about,

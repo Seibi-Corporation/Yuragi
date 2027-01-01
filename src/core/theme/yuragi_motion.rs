@@ -144,6 +144,16 @@ impl YuragiMotion {
     pub const SECOND: f32 = 1000.0;
     pub const WEB_FRAMES: f32 = 30.0;
     pub const WEB_MOST: f32 = 240.0;
+    /// How long the camera takes to go to a beat, and its words to come.
+    pub const BEAT_TRAVEL: f32 = 1.2;
+    pub const BEAT_WORDS: f32 = 0.25;
+    /// How much more the camera sees in the middle of a long way.
+    pub const BEAT_BACK: f32 = 0.8;
+    /// How long one at the end of a timeline is, and when there is no room.
+    pub const BEAT_SECONDS: f32 = 3.0;
+    pub const BEAT_LEAST: f32 = 0.5;
+    /// How long the trail of the light of who presents is seen.
+    pub const LIGHT_TRAIL: f64 = 0.45;
     /// How long a formula takes to turn into another one.
     pub const FORMULA_TURNS: f32 = 1.0;
     /// How long a new formula takes to be written: with no signs, for each one,

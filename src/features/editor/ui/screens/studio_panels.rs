@@ -2,7 +2,8 @@ use egui::{Align2, CentralPanel, Frame, Panel, Rect, Ui, UiBuilder, vec2};
 
 use super::super::state::{DeskState, EditorState, LibraryState, StudioTab};
 use super::super::widgets::{
-    Canvas, FilmPanel, Inspector, PartsPanel, RigPanel, ShapesPanel, SoundFields, StageControls,
+    BeatFields, Canvas, FilmPanel, Inspector, PartsPanel, RigPanel, ShapesPanel, SoundFields,
+    StageControls,
 };
 use super::editor_panels::EditorPanels;
 use crate::core::l10n::YuragiTexts;
@@ -120,6 +121,8 @@ fn stage(
     panels.floating(&below, texts, state, library);
     if !state.selection().is_empty() {
         Inspector::show(&mut below, texts, state, library, desk);
+    } else if state.shows_beat() {
+        BeatFields::show(&mut below, texts, state);
     } else if state.shows_sound() {
         SoundFields::show(&mut below, texts, state);
     }

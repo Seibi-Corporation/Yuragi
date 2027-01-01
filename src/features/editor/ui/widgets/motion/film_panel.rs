@@ -27,6 +27,7 @@ impl FilmPanel {
         let lines: usize = unfolded.map(|track| track.lines.len()).sum();
         let count = |rows: usize| f32::from(u16::try_from(rows).unwrap_or(u16::MAX));
         let sounds = film.sound_rows().len() + usize::from(state.room.voice().is_some());
+        let sounds = sounds + usize::from(!film.beats.is_empty());
         let rows = count(film.tracks.len().max(usize::from(sounds == 0))) * YuragiSizes::FILM_ROW
             + count(lines + sounds) * YuragiSizes::FILM_LINE;
         let least = YuragiSizes::CONTROL
@@ -149,6 +150,7 @@ fn header(ui: &mut Ui, texts: &YuragiTexts, state: &mut EditorState, library: &L
         }
         sounds(ui, texts, state);
         if is_alone {
+            beat_button(ui, texts, state);
             // Apart, or its letters would touch the ring of the one beside.
             ui.add_space(YuragiSpacing::GAP_4);
             if window < YuragiSizes::FILM_TIMES {
@@ -174,6 +176,13 @@ fn header(ui: &mut Ui, texts: &YuragiTexts, state: &mut EditorState, library: &L
             });
         }
     });
+}
+
+/// Keeps what is seen as a moment.
+pub fn beat_button(ui: &mut Ui, texts: &YuragiTexts, state: &mut EditorState) {
+    if YuragiIconButton::new(YuragiIcons::BEAT, texts.beats_add).show(ui).clicked() {
+        state.add_beat();
+    }
 }
 
 /// Opens the window that makes a video.

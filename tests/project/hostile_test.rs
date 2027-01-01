@@ -1,6 +1,7 @@
 //! Nothing that comes from outside can close the app: texts, files, pictures
 //! and sounds that are wrong in many ways.
 
+use egui::{Pos2, Rect, vec2};
 use serde_json::{Value, to_string, to_value};
 use yuragi::features::editor::{
     Assembler, Compiled, Diagram, DiagramFile, Drawio, EditorState, LibraryFile, MotionText,
@@ -11,8 +12,8 @@ use crate::helpers::hostile::{Chance, spoil, spoil_bytes, spoil_values, survive,
 use crate::helpers::math_scenes::{SQUARES, add_formula};
 use crate::helpers::sample_sound::draw_sounds;
 use crate::helpers::{
-    Scene, sample_circuit, sample_cubes, sample_diagram, sample_drawing, sample_film, sample_lever,
-    sample_library, sample_logic, sample_picture, sample_texts, sample_uml,
+    Scene, beat_scenes, sample_circuit, sample_cubes, sample_diagram, sample_drawing, sample_film,
+    sample_lever, sample_library, sample_logic, sample_picture, sample_texts, sample_uml,
 };
 
 /// A button, its dust, and what it moves.
@@ -46,6 +47,10 @@ fn samples() -> Vec<Value> {
             sample_diagram::draw_sample(state);
         }),
         draw(&|state| _ = add_formula(state, SQUARES)),
+        draw(&|state| {
+            state.set_view(Rect::from_min_size(Pos2::ZERO, vec2(800.0, 600.0)));
+            beat_scenes::draw_beats(state);
+        }),
         sample_cubes::world(&CUBES),
     ];
     all.iter().map(|one| to_value(DiagramFile::from_diagram(one)).unwrap()).collect()

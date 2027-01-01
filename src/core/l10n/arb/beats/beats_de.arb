@@ -1,0 +1,21 @@
+{
+  "@@locale": "de",
+  "beatsTitle": "Momente",
+  "beatsHint": "Ab hier geht die Kamera zu dem, was du gewählt hast, und unten stehen die Worte.",
+  "beatsAdd": "Was ich sehe als Moment merken",
+  "beatsOne": "Moment {number}, von {start} bis {end}",
+  "beatsWords": "Untertitel",
+  "beatsNote": "Notizen nur für dich",
+  "beatsCamera": "Kamera",
+  "beatsLook": "Diese Ansicht nehmen",
+  "beatsGo": "Hingehen",
+  "beatsStill": "Kamera stehen lassen",
+  "beatsTravel": "Sekunden bis dahin",
+  "beatsRemove": "Moment entfernen",
+  "beatsNotes": "Notizen",
+  "beatsNoNote": "Keine Notizen für diesen Moment.",
+  "beatsNext": "Danach: {words}",
+  "beatsLight": "Laserpointer (L)",
+  "beatsPencil": "Darüber zeichnen (P)",
+  "beatsErase": "Letzten Strich löschen (Z)"
+}

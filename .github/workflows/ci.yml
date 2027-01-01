@@ -30,6 +30,8 @@ jobs:
             tests: "screenshots::focus_ring_test"
           - name: Focus ring, texts and parts
             tests: "text_focus_ring_test"
+          - name: Focus ring, stories and order
+            tests: "story_focus_ring_test"
           - name: Focus ring, pages and windows
             tests: "page_focus_ring_test"
           - name: Focus ring, films and lessons

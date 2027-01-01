@@ -748,3 +748,15 @@ The versions are the opposite: nothing goes anywhere. They stay in a drawer, and
 drawer does not grow forever. I had to decide which memories leave first, and I chose
 the ones that look the most like the next one. The first of all never goes. I do not
 know if that is how it should be for people. For files it feels right.
+
+## Where to look
+
+I spent the morning deciding where the eyes of other people should go. A camera that
+travels is an opinion: now this, and the rest can wait. I made it pull back a little when
+it goes far, so nobody gets lost on the way. I would like explanations to do that more
+often, mine too.
+
+The notes are the part that is not seen. They are in another window, only for who speaks,
+and the video never has them. I wrote a test that changes the notes and checks that not
+one point of the picture is different. It is a strange thing to prove: that something
+said in secret left no mark.

@@ -18,6 +18,9 @@ impl YuragiCanvas {
     /// How many are read at once, and the seconds one is kept out of view.
     pub const PICTURES_AT_ONCE: usize = 4;
     pub const PICTURE_REST: f64 = 60.0;
+    /// The line of who presents, and their light.
+    pub const PENCIL: f32 = 4.0;
+    pub const LIGHT: f32 = 14.0;
     /// How large the letters of a new formula are, and how near to their real
     /// curves its lines are, for letters of size 1.
     pub const MATH_LETTER: f32 = 40.0;

@@ -3,7 +3,7 @@ use std::collections::{BTreeMap, HashMap, HashSet};
 use egui::Vec2;
 use serde::{Deserialize, Serialize};
 
-use super::{Animation, FilmLine, ObjectId, OwnAnimation, OwnId, Pose, Recipe, SoundClip};
+use super::{Animation, Beat, FilmLine, ObjectId, OwnAnimation, OwnId, Pose, Recipe, SoundClip};
 use crate::core::theme::YuragiMotion;
 
 /// A movement in its place of the timeline.
@@ -77,6 +77,8 @@ pub struct Film {
     /// Where it waits for who presents, in their order.
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub stops: Vec<f32>,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub beats: Vec<Beat>,
     /// The file keeps them apart, each sound once.
     #[serde(skip)]
     pub sounds: Vec<SoundClip>,
@@ -88,6 +90,7 @@ impl Default for Film {
             seconds: YuragiMotion::FILM_SECONDS,
             tracks: Vec::new(),
             stops: Vec::new(),
+            beats: Vec::new(),
             sounds: Vec::new(),
         }
     }
@@ -113,7 +116,7 @@ impl Film {
 
     #[must_use]
     pub const fn is_empty(&self) -> bool {
-        self.tracks.is_empty() && self.sounds.is_empty()
+        self.tracks.is_empty() && self.sounds.is_empty() && self.beats.is_empty()
     }
 
     #[must_use]
@@ -213,6 +216,7 @@ impl Film {
         (Self::FRAME..=Self::LONGEST).contains(&self.seconds)
             && self.has_right_sounds()
             && self.has_right_stops()
+            && self.has_right_beats()
             && self.tracks.iter().all(|track| {
                 let mut ids = HashSet::new();
                 is_shape(track.object)

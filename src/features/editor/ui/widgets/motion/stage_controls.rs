@@ -3,11 +3,11 @@ use egui::{Align, Layout, Ui};
 use super::super::super::state::EditorState;
 use super::super::drawing::document_keys::present;
 use super::super::names::help::ToolButton;
-use super::film_panel::{times, transport, video_button};
+use super::film_panel::{beat_button, clock, times, transport, video_button};
 use crate::core::l10n::YuragiTexts;
 use crate::core::shortcuts::YuragiAction;
-use crate::core::theme::{YuragiIcons, YuragiSpacing};
-use crate::core::widgets::{YuragiChoice, YuragiChoiceGroup, YuragiIconButton};
+use crate::core::theme::{YuragiIcons, YuragiSizes, YuragiSpacing, YuragiTypography};
+use crate::core::widgets::{YuragiChoice, YuragiChoiceGroup, YuragiIconButton, YuragiText};
 
 /// What goes under the canvas of the studio: its time, and how it is presented.
 pub struct StageControls;
@@ -23,7 +23,12 @@ impl StageControls {
             if stop.show(ui).clicked() {
                 state.toggle_stop();
             }
-            times(ui, texts, state);
+            beat_button(ui, texts, state);
+            if ui.available_width() < YuragiSizes::FILM_CLOCKS {
+                YuragiText::new(&clock(state.reel.time), YuragiTypography::LABEL).show(ui);
+            } else {
+                times(ui, texts, state);
+            }
         });
         ui.add_space(YuragiSpacing::GAP_4);
         ui.horizontal(|ui| {

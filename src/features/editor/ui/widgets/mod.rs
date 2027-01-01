@@ -22,6 +22,7 @@ pub use drawing::shortcuts::Shortcuts;
 pub use drawing::show_canvas::ShowCanvas;
 pub use fields::inspector::Inspector;
 pub use motion::animation_editor::AnimationEditor;
+pub use motion::beat_fields::BeatFields;
 pub use motion::curve_editor::CurveEditor;
 pub use motion::film_panel::FilmPanel;
 pub use motion::rig_panel::RigPanel;

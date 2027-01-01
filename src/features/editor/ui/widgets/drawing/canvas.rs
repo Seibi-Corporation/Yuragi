@@ -9,7 +9,7 @@ use super::super::painters::tech_painter::TechPainter;
 use super::super::windows::finder_window::keys_of_finder;
 use super::canvas_connectors;
 use super::canvas_handles;
-use super::canvas_overlay::{gesture, guides, new_object, pattern};
+use super::canvas_overlay::{beat, gesture, guides, new_object, pattern};
 use super::canvas_shapes;
 use super::canvas_text;
 use super::cube_canvas;
@@ -53,6 +53,7 @@ impl Canvas {
         let colors = YuragiColors::of(ui.ctx());
         ui.painter().rect_filled(view, 0.0, colors.background);
         pattern(ui.painter(), &state.camera, state.diagram().background.pattern, colors.grid);
+        beat(ui, state);
         let connector = canvas_connectors::show(ui, texts, state);
         CubePainter::look(ui.ctx(), state.scene());
         TechPainter::set_alive(ui.ctx(), false);

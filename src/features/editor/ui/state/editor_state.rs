@@ -1,12 +1,12 @@
-use egui::{Context, Rect};
+use egui::{Context, Rect, Vec2};
 
 use super::super::super::data::models::{Diagram, Noise, ObjectId, Reach, Shape};
 use super::super::super::data::services::{Arrange, Guide, Player, TruthTable, to_cells};
 use super::{
     AnimationEditing, Arrivals, BlocksTable, Camera, Change, CircuitTree, Compiling, CubeBrush,
     CurveEditing, ExportDesk, FromText, Gesture, Held, History, Learning, PageTurn, PanelGroup,
-    Parade, Pen, PointsEditing, Reel, Selection, Show, SoundRoom, Stage, Studio, TextDraft,
-    VideoDesk,
+    Parade, Pen, PointsEditing, Reel, Selection, Show, ShowInk, SoundRoom, Stage, Studio,
+    TextDraft, VideoDesk,
 };
 
 use super::from_text::LastText;
@@ -79,6 +79,10 @@ pub struct EditorState {
     pub(super) compiling: Option<Compiling>,
     pub(super) svg: Option<super::SvgEditing>,
     pub(super) math: Option<super::MathEditing>,
+    /// The moment and the view that the camera followed last.
+    pub(super) filmed: Option<(f32, Vec2)>,
+    /// What is pointed at and drawn over the diagram while it is presented.
+    pub ink: ShowInk,
     /// The formula that stays in the middle while it is written, and the view
     /// where it already is there.
     pub(super) centered: Option<(ObjectId, Option<Rect>)>,
@@ -202,6 +206,7 @@ impl EditorState {
             ctx.request_repaint();
         }
         self.go_on_film(ctx);
+        self.follow_beats();
     }
 
     /// The selected shapes, in the order they were chosen.

@@ -131,6 +131,10 @@ impl FilmRuler {
     fn gaps(&self, ui: &Ui, x: f32) -> Vec<Rangef> {
         let focused = ui.memory(egui::Memory::focused);
         let piece = focused.and_then(|id| ui.ctx().read_response(id)).map(|one| one.rect);
+        // The one of the knob itself.
+        if piece == Some(self.area) {
+            return vec![Rangef::new(self.area.bottom(), self.area.bottom() + RING_ROOM)];
+        }
         let is_under = |piece: &Rect| {
             let is_crossed = piece.expand(RING_ROOM).x_range().contains(x);
             is_crossed && piece.top() > self.area.bottom() - RING_ROOM

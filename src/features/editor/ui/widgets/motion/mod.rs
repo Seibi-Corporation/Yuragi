@@ -3,7 +3,9 @@
 pub mod animation_editor;
 pub mod animation_fields;
 pub mod animation_preview;
+pub mod beat_fields;
 pub mod curve_editor;
+pub mod film_beats;
 pub mod film_curves;
 pub mod film_fields;
 pub mod film_panel;

@@ -1,10 +1,13 @@
 use egui::{
-    Align2, Area, Frame, Id, Key, Modifiers, Order, Sense, Stroke, Ui, ViewportCommand, vec2,
+    Align2, Area, Frame, Id, Key, Modifiers, Order, Role, Sense, Stroke, Ui, ViewportCommand,
+    WidgetInfo, vec2,
 };
 
-use super::super::super::state::EditorState;
+use super::super::super::state::{EditorState, ShowTool};
 use super::super::motion::film_panel::times;
+use super::super::windows::notes_window::NotesWindow;
 use super::play_canvas::PlayCanvas;
+use super::show_tools::ShowTools;
 use crate::core::constants::YuragiShortcuts;
 use crate::core::l10n::YuragiTexts;
 use crate::core::theme::{
@@ -24,6 +27,9 @@ enum Step {
     Back,
     Pause,
     Leave,
+    Take(ShowTool),
+    Erase,
+    Notes,
 }
 
 impl ShowCanvas {
@@ -32,6 +38,9 @@ impl ShowCanvas {
         // Under the parts of the diagram, that have the click for themselves.
         let back = ui.interact(view, Id::unique("yuragi_show"), Sense::click() - Sense::FOCUSABLE);
         PlayCanvas::show(ui, texts, state);
+        ShowTools::answer(ui, state);
+        NotesWindow::show(ui.ctx(), texts, state);
+        say(ui, state);
         let step = keys(ui).or_else(|| bar(ui, texts, state));
         let step = step.or_else(|| back.clicked().then_some(Step::Next));
         match step {
@@ -42,9 +51,27 @@ impl ShowCanvas {
             Some(Step::Back) => state.go_back(),
             Some(Step::Pause) => state.pause_show(),
             Some(Step::Leave) => leave(ui, state),
+            Some(Step::Take(tool)) => state.ink.take(tool),
+            Some(Step::Erase) => state.ink.erase(false),
+            Some(Step::Notes) => state.ink.has_notes = !state.ink.has_notes,
             None => {}
         }
     }
+}
+
+/// The words of the moment, for who hears the screen.
+fn say(ui: &Ui, state: &EditorState) {
+    let beat = state.diagram().film().beat_at(state.reel.time);
+    let Some(words) = beat.map(|beat| beat.words.trim()).filter(|words| !words.is_empty()) else {
+        return;
+    };
+    let place = state.camera.view();
+    let place = place.with_min_y(place.bottom() - place.height() * 0.5 * 0.5);
+    let response = ui.interact(place, Id::unique("yuragi_subtitles"), Sense::hover());
+    response.widget_info(|| WidgetInfo::labeled(Role::Label, true, words));
+    ui.ctx().accesskit_node_builder(response.id, |node| {
+        node.set_live(egui::accesskit::Live::Polite);
+    });
 }
 
 /// The window goes back to be as it was.
@@ -67,6 +94,16 @@ fn keys(ui: &Ui) -> Option<Step> {
     };
     if pressed(&[Key::Space, Key::Enter, Key::ArrowRight, Key::ArrowDown, Key::PageDown]) {
         return Some(Step::Next);
+    }
+    for (key, step) in [
+        (Key::L, Step::Take(ShowTool::Light)),
+        (Key::P, Step::Take(ShowTool::Pencil)),
+        (Key::Z, Step::Erase),
+        (Key::N, Step::Notes),
+    ] {
+        if pressed(&[key]) {
+            return Some(step);
+        }
     }
     pressed(&[Key::ArrowLeft, Key::ArrowUp, Key::PageUp]).then_some(Step::Back)
 }
@@ -123,6 +160,31 @@ fn bar(ui: &Ui, texts: &YuragiTexts, state: &EditorState) -> Option<Step> {
                 }
             }
             times(ui, texts, state);
+            let tool = state.ink.tool;
+            let tools = [
+                (YuragiIcons::LIGHT, texts.beats_light, ShowTool::Light),
+                (YuragiIcons::PEN, texts.beats_pencil, ShowTool::Pencil),
+            ];
+            for (icon, words, what) in tools {
+                let button = YuragiIconButton::new(icon, words).selected(tool == what).show(ui);
+                is_focused |= button.has_focus();
+                if button.clicked() {
+                    step = Some(Step::Take(what));
+                }
+            }
+            let has_lines = !state.ink.lines().is_empty();
+            let erase = YuragiIconButton::new(YuragiIcons::ERASER, texts.beats_erase);
+            let erase = erase.enabled(has_lines).show(ui);
+            is_focused |= erase.has_focus();
+            if erase.clicked() {
+                step = Some(Step::Erase);
+            }
+            let notes = YuragiIconButton::new(YuragiIcons::NOTES, texts.beats_notes);
+            let notes = notes.selected(state.ink.has_notes).show(ui);
+            is_focused |= notes.has_focus();
+            if notes.clicked() {
+                step = Some(Step::Notes);
+            }
             let leave = YuragiIconButton::new(YuragiIcons::CLOSE, texts.studio_leave).show(ui);
             is_focused |= leave.has_focus();
             if leave.clicked() {

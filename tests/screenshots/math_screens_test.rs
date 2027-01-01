@@ -71,3 +71,9 @@ fn editor_drawio() {
 fn editor_versions() {
     every_scene("editor_versions", Scene::open_versions);
 }
+
+#[test]
+fn editor_beats() {
+    every_scene("editor_beats", Scene::open_beats);
+    every_scene("editor_beat_show", Scene::open_beat_show);
+}

@@ -2,7 +2,7 @@
 //! parts that answer.
 
 use super::super::super::data::models::PageWay;
-use super::EditorState;
+use super::{EditorState, ShowInk};
 
 /// The diagram while it is presented.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -36,6 +36,7 @@ impl EditorState {
         self.reel.time = 0.0;
         self.reel.is_playing = true;
         self.fits_soon = true;
+        (self.filmed, self.ink) = (None, ShowInk::default());
     }
 
     /// Goes back to where the person was drawing.
@@ -43,6 +44,7 @@ impl EditorState {
         let show = self.show.take()?;
         self.stop_test();
         self.room.hush();
+        self.ink = ShowInk::default();
         self.reel.is_playing = false;
         if let Some(before) = self.before_show.take() {
             (self.reel.time, self.reel.is_open) = (before.time, before.is_open);

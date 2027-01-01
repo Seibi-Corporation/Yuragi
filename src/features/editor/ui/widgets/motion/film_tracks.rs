@@ -3,6 +3,7 @@ use egui::{Align2, Rect, Sense, Stroke, StrokeKind, Ui, Vec2, pos2, vec2};
 use super::super::super::super::data::models::{Clip, FilmPiece, ObjectId, Recipe, Track};
 use super::super::super::state::EditorState;
 use super::super::names::editor_names::{recipe_name, short_name};
+use super::film_beats::FilmBeats;
 use super::film_curves::{FilmCurves, property_name};
 use super::film_panel::clock;
 use super::film_pieces::FilmPieces;
@@ -22,6 +23,7 @@ pub struct FilmTracks {
 
 impl FilmTracks {
     pub fn show(&self, ui: &mut Ui, texts: &YuragiTexts, state: &mut EditorState) {
+        FilmBeats { tracks: self }.show(ui, texts, state);
         for track in state.diagram().film().tracks.clone() {
             let size = vec2(ui.available_width(), YuragiSizes::FILM_ROW);
             let (row, _) = ui.allocate_exact_size(size, Sense::hover());

@@ -1,3 +1,4 @@
+mod beats_film_test;
 mod blocks_film_test;
 mod circuits_film_test;
 mod compiler_film_test;
@@ -26,6 +27,7 @@ mod screens_test;
 mod sections_film_test;
 mod song_film_test;
 mod stories_film_test;
+mod story_focus_ring_test;
 mod studio_film_test;
 mod studio_screens_test;
 mod svg_film_test;

@@ -144,6 +144,21 @@ impl Camera {
         self.fit_up_to(bounds, 1.0);
     }
 
+    /// The part of the diagram that is in view.
+    #[must_use]
+    pub fn seen(&self) -> Rect {
+        Rect::from_min_size(self.corner, self.view.size() / self.zoom)
+    }
+
+    /// Fills the view with this part, whole and with nothing around that it can
+    /// avoid.
+    pub fn film(&mut self, part: Rect) {
+        let zoom = (self.view.size() / part.size().max(Vec2::splat(f32::EPSILON))).min_elem();
+        self.zoom = zoom.clamp(YuragiCanvas::ZOOM_MIN, YuragiCanvas::ZOOM_MAX);
+        self.corner = part.center() - self.view.size() / 2.0 / self.zoom;
+        self.goal = None;
+    }
+
     /// Puts `bounds` in the middle as large as they are, or smaller when they
     /// do not fit.
     pub fn center_on(&mut self, bounds: Rect) {

@@ -11,15 +11,16 @@ pub enum FilmPiece {
     /// The value of a property at a moment.
     Point(ObjectId, FilmProperty, u32),
     Sound(u32),
+    Beat(u32),
 }
 
 impl FilmPiece {
-    /// Whose it is. A sound is of nobody.
+    /// Whose it is. A sound and a beat are of nobody.
     #[must_use]
     pub const fn object(self) -> Option<ObjectId> {
         match self {
             Self::Bar(object) | Self::Clip(object, _) | Self::Point(object, ..) => Some(object),
-            Self::Sound(_) => None,
+            Self::Sound(_) | Self::Beat(_) => None,
         }
     }
 }
@@ -39,9 +40,12 @@ impl Film {
         if let FilmPiece::Sound(id) = piece {
             return self.sound(id).map(|clip| (clip.start, clip.end()));
         }
+        if let FilmPiece::Beat(id) = piece {
+            return self.beat(id).map(|beat| (beat.start, beat.end()));
+        }
         let track = self.track(piece.object()?)?;
         match piece {
-            FilmPiece::Sound(_) => None,
+            FilmPiece::Sound(_) | FilmPiece::Beat(_) => None,
             FilmPiece::Bar(_) => Some((track.start, track.end)),
             FilmPiece::Clip(_, id) => track.clip(id).map(|clip| (clip.start, clip.end())),
             FilmPiece::Point(_, property, id) => {
@@ -59,6 +63,10 @@ impl Film {
         }
         if let FilmPiece::Sound(id) = piece {
             self.carry_sound(id, grip, by);
+            return;
+        }
+        if let FilmPiece::Beat(id) = piece {
+            self.carry_beat(id, grip, by);
             return;
         }
         let Some(object) = piece.object() else { return };
@@ -96,7 +104,7 @@ impl Film {
                     }
                 }
             }
-            FilmPiece::Point(..) | FilmPiece::Sound(_) => {}
+            FilmPiece::Point(..) | FilmPiece::Sound(_) | FilmPiece::Beat(_) => {}
             FilmPiece::Clip(_, id) => {
                 // The one that brings the object in goes with the start of its
                 // bar, or the object would be seen before it comes.
@@ -157,6 +165,8 @@ impl Film {
         }
         let others = self.sounds.iter().filter(|clip| piece != FilmPiece::Sound(clip.id));
         places.extend(others.flat_map(|clip| [clip.start, clip.end()]));
+        let others = self.beats.iter().filter(|beat| piece != FilmPiece::Beat(beat.id));
+        places.extend(others.flat_map(|beat| [beat.start, beat.end()]));
         let edges: &[f32] = match grip {
             FilmGrip::Whole => &[start, end],
             FilmGrip::Start => &[start],
@@ -177,6 +187,7 @@ impl Film {
                 }
             }
             FilmPiece::Sound(id) => self.sounds.retain(|clip| clip.id != id),
+            FilmPiece::Beat(id) => self.beats.retain(|beat| beat.id != id),
             // Without points, the property is as always.
             FilmPiece::Point(object, property, id) => {
                 if let Some(track) = self.track_mut(object) {

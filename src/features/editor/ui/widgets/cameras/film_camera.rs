@@ -55,7 +55,7 @@ impl FilmOrder {
     /// Without a timeline, its stories are told by themselves, all of them.
     #[must_use]
     pub fn alive(mut diagram: Diagram) -> Diagram {
-        let has_film = !diagram.film().tracks.is_empty() || !diagram.film().sounds.is_empty();
+        let has_film = !diagram.film().is_empty();
         if has_film {
             return diagram;
         }

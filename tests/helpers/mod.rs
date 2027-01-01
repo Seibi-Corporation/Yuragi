@@ -1,6 +1,7 @@
 //! Shared by the tests.
 
 pub mod app_harness;
+pub mod beat_scenes;
 pub mod bench;
 pub mod circuit_scenes;
 mod compiler_scenes;
