@@ -16,14 +16,14 @@ fn the_window_of_a_text_shows_its_ring() {
 
 #[test]
 fn what_goes_in_order_shows_its_ring() {
-    walk(Scene::open_arranged, 93);
+    walk(Scene::open_arranged, 97);
 }
 
 #[test]
 fn every_gate_shows_its_ring() {
     // 21 of the bars and the panel, 24 to add, 24 of the selection and the 24
     // gates of the diagram, that are told apart by their numbers.
-    walk(Scene::open_gates, 103);
+    walk(Scene::open_gates, 107);
 }
 
 #[test]
@@ -35,13 +35,13 @@ fn every_part_of_a_circuit_shows_its_ring() {
 #[test]
 fn every_sum_shows_its_ring() {
     // 21 of the bars and the panel, 15 to add, 21 of the ALU and the 15 parts.
-    walk(Scene::open_sums, 82);
+    walk(Scene::open_sums, 86);
 }
 
 #[test]
 fn every_memory_shows_its_ring() {
     // 21 of the bars and the panel, 14 to add, 23 of the RAM and the 14 parts.
-    walk(Scene::open_memory, 82);
+    walk(Scene::open_memory, 86);
 }
 
 #[test]
@@ -52,7 +52,7 @@ fn a_circuit_with_a_memory_shows_its_ring() {
 
 #[test]
 fn every_block_with_energy_shows_its_ring() {
-    walk(Scene::open_cube_panel, 63);
+    walk(Scene::open_cube_panel, 66);
 }
 
 #[test]
@@ -63,7 +63,7 @@ fn the_blocks_that_a_person_uses_show_their_ring() {
 
 #[test]
 fn every_story_shows_its_ring() {
-    walk(Scene::open_stories, 114);
+    walk(Scene::open_stories, 118);
 }
 
 #[test]
@@ -74,7 +74,7 @@ fn the_buttons_of_a_story_show_their_ring() {
 
 #[test]
 fn every_card_of_a_technology_shows_its_ring() {
-    walk(Scene::open_techs, 59);
+    walk(Scene::open_techs, 67);
 }
 
 #[test]
@@ -99,7 +99,7 @@ fn every_row_of_a_truth_table_shows_its_ring() {
 fn every_electric_part_shows_its_ring() {
     // 21 of the bars and the panel, 21 to add, 20 of the transistor and the 10
     // parts.
-    walk(Scene::open_electric, 82);
+    walk(Scene::open_electric, 86);
 }
 
 #[test]

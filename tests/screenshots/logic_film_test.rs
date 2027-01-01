@@ -106,6 +106,8 @@ fn film_of_parts() {
 
 /// Goes to a control by its name and presses it.
 fn press_named(film: &mut Film, name: &str) {
+    film.harness.get_by_label(name).scroll_to_me();
+    film.wait(12);
     let place = film.harness.get_by_label(name).rect().center();
     film.go(place, 14);
     film.click();

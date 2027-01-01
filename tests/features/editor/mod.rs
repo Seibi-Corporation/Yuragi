@@ -43,6 +43,7 @@ mod from_text_test;
 mod gestures_test;
 mod groups_test;
 mod habits_test;
+mod inspector_parts_test;
 mod layers_test;
 mod learn_test;
 mod lever_test;

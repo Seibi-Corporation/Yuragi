@@ -694,3 +694,8 @@ made it.
 So now you write what you want. What surprised me is how much a finder says about the
 words: three things were called the same, and I had never seen them together. A
 person would have, the first day.
+
+The same day I opened the panel of a figure and counted what it had. Everything was
+useful, and nobody would have got to the end. The best part, the one where a drawing
+starts to move, was four screens below the width and the height. Folding it did not
+hide it: now it is a line that says "give it life", and it is seen from the start.

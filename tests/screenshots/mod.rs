@@ -19,6 +19,7 @@ mod page_focus_ring_test;
 mod record_film_test;
 mod reel_film_test;
 mod screens_test;
+mod sections_film_test;
 mod song_film_test;
 mod stories_film_test;
 mod studio_film_test;

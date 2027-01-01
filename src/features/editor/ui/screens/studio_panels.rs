@@ -1,6 +1,6 @@
 use egui::{Align2, CentralPanel, Frame, Panel, Rect, Ui, UiBuilder, vec2};
 
-use super::super::state::{EditorState, LibraryState, StudioTab};
+use super::super::state::{DeskState, EditorState, LibraryState, StudioTab};
 use super::super::widgets::{
     Canvas, FilmPanel, Inspector, PartsPanel, RigPanel, ShapesPanel, SoundFields, StageControls,
 };
@@ -21,6 +21,7 @@ impl StudioPanels {
         texts: &YuragiTexts,
         state: &mut EditorState,
         library: &mut LibraryState,
+        desk: &mut DeskState,
     ) -> bool {
         let wide = ui.available_width() * (1.0 - YuragiSizes::STUDIO_CANVAS);
         let wants_library = Panel::left("studio_editors")
@@ -33,7 +34,7 @@ impl StudioPanels {
         let surface = YuragiColors::of(ui.ctx()).surface;
         CentralPanel::default()
             .frame(Frame::new().fill(surface))
-            .show(ui, |ui| stage(panels, ui, texts, state, library));
+            .show(ui, |ui| stage(panels, ui, texts, state, library, desk));
         wants_library
     }
 }
@@ -96,6 +97,7 @@ fn stage(
     texts: &YuragiTexts,
     state: &mut EditorState,
     library: &mut LibraryState,
+    desk: &mut DeskState,
 ) {
     let room = ui.available_rect_before_wrap();
     // In a short window, what is below still has room for a field.
@@ -117,7 +119,7 @@ fn stage(
     below.add_space(YuragiSpacing::GAP_8);
     panels.floating(&below, texts, state, library);
     if !state.selection().is_empty() {
-        Inspector::show(&mut below, texts, state, library);
+        Inspector::show(&mut below, texts, state, library, desk);
     } else if state.shows_sound() {
         SoundFields::show(&mut below, texts, state);
     }

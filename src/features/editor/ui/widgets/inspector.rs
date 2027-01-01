@@ -1,35 +1,26 @@
-use egui::{Frame, Key, ScrollArea, Ui};
+use egui::{Frame, ScrollArea, Ui};
 
-use super::super::super::data::models::{Shape, ShapeKind};
-use super::super::state::{EditorState, LibraryState};
+use super::super::state::{DeskState, EditorState, LibraryState};
 use super::align_fields::AlignFields;
-use super::animation_fields::AnimationFields;
-use super::arrange_fields::ArrangeFields;
 use super::chip_fields::ChipFields;
 use super::connector_fields::ConnectorFields;
 use super::cube_fields::CubeFields;
 use super::editor_command::EditorCommand;
-use super::editor_names::{figure_name, swatch_name};
+use super::editor_names::figure_name;
 use super::editor_toolbar::command_button;
 use super::figure_fields::FigureFields;
 use super::film_fields::FilmFields;
-use super::link_fields::LinkFields;
-use super::paint_fields::PaintFields;
-use super::pin_fields::PinFields;
+use super::help;
+use super::inspector_parts::InspectorParts;
 use super::place_fields::PlaceFields;
 use super::state_fields::StateFields;
 use super::story_fields::StoryFields;
 use super::tech_fields::TechFields;
-use super::texture_fields::TextureFields;
 use super::widget_fields::WidgetFields;
 use crate::core::l10n::YuragiTexts;
-use crate::core::theme::{
-    YuragiColors, YuragiIcons, YuragiSpacing, YuragiSwatch, YuragiTheme, YuragiTypography,
-};
-use crate::core::widgets::{
-    YuragiButton, YuragiButtonVariant, YuragiSwatchChoice, YuragiSwatchPicker, YuragiText,
-    YuragiTextField,
-};
+use crate::core::shortcuts::YuragiAction;
+use crate::core::theme::{YuragiColors, YuragiIcons, YuragiSpacing, YuragiTypography};
+use crate::core::widgets::{YuragiButton, YuragiButtonVariant, YuragiIconButton, YuragiText};
 
 /// What can be changed in the selection.
 pub struct Inspector;
@@ -40,6 +31,7 @@ impl Inspector {
         texts: &YuragiTexts,
         state: &mut EditorState,
         library: &mut LibraryState,
+        desk: &mut DeskState,
     ) {
         // Room for the focus ring, which the edge of the scroll would cut.
         let inset = Frame::new().inner_margin(YuragiSpacing::GAP_4);
@@ -67,65 +59,22 @@ impl Inspector {
                 ConnectorFields::show(ui, texts, state, &one);
                 AlignFields::look(ui, texts, state);
             }
+            if state.selected_shapes().next().is_none() {
+                return;
+            }
             if let Some(shape) = &single {
-                // The blocks are in their cell, always with the same size.
-                if shape.cube.is_none() {
-                    PlaceFields::frame(ui, texts, state, shape);
-                }
                 PlaceFields::level(ui, texts, state, shape);
-                PlaceFields::cut(ui, texts, state, shape);
                 FigureFields::points(ui, texts, state, shape);
                 ChipFields::show(ui, texts, state, shape);
                 CubeFields::show(ui, texts, state, shape);
                 StoryFields::show(ui, texts, state, shape);
                 TechFields::show(ui, texts, state, library, shape);
-                ui.add_space(YuragiSpacing::GAP_12);
             }
-            if state.selected_shapes().next().is_some() {
-                WidgetFields::asked(ui, texts, state);
-                // The blocks bring their own look, and a photo alone has
-                // nothing to paint.
-                let has_look = |shape: &Shape| shape.cube.is_none();
-                let is_plain = state.selected_shapes().any(has_look);
-                let is_photo = |shape: &Shape| shape.kind == ShapeKind::Picture;
-                if state.selected_shapes().any(|shape| has_look(shape) && !is_photo(shape)) {
-                    swatches(ui, texts, state);
-                    PaintFields::show(ui, texts, state);
-                }
-                if is_plain && single.as_ref().is_none_or(|shape| shape.story.is_none()) {
-                    TextureFields::show(ui, texts, state);
-                }
-                AlignFields::look(ui, texts, state);
-                FigureFields::combine(ui, texts, state);
-                groups(ui, texts, state);
-                if is_plain && state.selected_shapes().nth(1).is_some() {
-                    ui.add_space(YuragiSpacing::GAP_16);
-                    AlignFields::show(ui, texts, state);
-                    ArrangeFields::show(ui, texts, state);
-                }
-                ChipFields::part(ui, texts, state);
-                if !has_states {
-                    ui.add_space(YuragiSpacing::GAP_12);
-                    StateFields::show(ui, texts, state);
-                }
-                ui.add_space(YuragiSpacing::GAP_16);
-                WidgetFields::parade(ui, texts, state, library);
-                ui.add_space(YuragiSpacing::GAP_12);
-                widget(ui, texts, state, library);
-            }
-            if let Some(shape) = &single {
-                ui.add_space(YuragiSpacing::GAP_16);
-                WidgetFields::part(ui, texts, state, shape);
-                ui.add_space(YuragiSpacing::GAP_16);
-                if shape.chip.is_none() && shape.cube.is_none() && shape.story.is_none() {
-                    PinFields::show(ui, texts, state, shape);
-                    ui.add_space(YuragiSpacing::GAP_16);
-                }
-                AnimationFields::entrance(ui, texts, state, library, shape);
-                ui.add_space(YuragiSpacing::GAP_16);
-                LinkFields::show(ui, texts, state, shape);
-                actions(ui, texts, state, shape);
-                ui.add_space(YuragiSpacing::GAP_16);
+            WidgetFields::asked(ui, texts, state);
+            let single = single.as_ref();
+            InspectorParts { texts, state, library, desk, single }.show(ui);
+            if let Some(shape) = single {
+                ui.add_space(YuragiSpacing::GAP_8);
                 let muted = YuragiColors::of(ui.ctx()).muted;
                 let sections = shape.kind.has_sections().then_some(texts.uml_sections_hint);
                 let hints = [texts.editor_write_hint, texts.editor_connect_hint];
@@ -143,23 +92,25 @@ impl Inspector {
 /// Locks the selection or lets it go. Says if there is nothing else to change.
 fn lock(ui: &mut Ui, texts: &YuragiTexts, state: &mut EditorState) -> bool {
     let is_locked = state.has_locked();
-    let (icon, label) = if is_locked {
-        (YuragiIcons::LOCK, texts.layers_let_go_it)
-    } else {
-        (YuragiIcons::LOCK_OPEN, texts.layers_lock_it)
-    };
-    let button = YuragiButton::new(label, YuragiButtonVariant::Secondary).icon(icon).compact();
-    ui.horizontal_wrapped(|ui| {
-        ui.spacing_mut().item_spacing.x = YuragiSpacing::GAP_4;
-        if button.show(ui).clicked() {
+    if is_locked {
+        let button = YuragiButton::new(texts.layers_let_go_it, YuragiButtonVariant::Secondary);
+        if button.icon(YuragiIcons::LOCK).show(ui).clicked() {
             state.turn_lock();
         }
-        if !is_locked {
+    } else {
+        ui.horizontal(|ui| {
+            ui.spacing_mut().item_spacing.x = YuragiSpacing::GAP_4;
+            let label = texts.layers_lock_it;
+            let tip = help::tip(ui, texts, label, YuragiAction::Lock);
+            let lock = YuragiIconButton::new(YuragiIcons::LOCK_OPEN, label).tip(&tip);
+            if lock.show(ui).clicked() {
+                state.turn_lock();
+            }
             for command in EditorCommand::ORDER {
                 command_button(ui, texts, state, command);
             }
-        }
-    });
+        });
+    }
     let is_all = state.selected_shapes().all(|shape| shape.is_locked);
     if is_all {
         let muted = YuragiColors::of(ui.ctx()).muted;
@@ -168,72 +119,4 @@ fn lock(ui: &mut Ui, texts: &YuragiTexts, state: &mut EditorState) -> bool {
     }
     ui.add_space(YuragiSpacing::GAP_8);
     is_all
-}
-
-/// What it does is told in the panel of the blocks.
-fn actions(ui: &mut Ui, texts: &YuragiTexts, state: &mut EditorState, shape: &Shape) {
-    YuragiText::new(texts.editor_actions, YuragiTypography::LABEL).show(ui);
-    let muted = YuragiColors::of(ui.ctx()).muted;
-    let hint = YuragiText::new(texts.editor_actions_hint, YuragiTypography::CAPTION);
-    hint.color(muted).show(ui);
-    let count = state.diagram().scripts_of(shape.id).count().to_string();
-    let label = texts.blocks_open(&count);
-    let open = YuragiButton::new(&label, YuragiButtonVariant::Secondary);
-    if open.show(ui).clicked() {
-        state.toggle_blocks();
-    }
-}
-
-fn swatches(ui: &mut Ui, texts: &YuragiTexts, state: &mut EditorState) {
-    // As they look on the canvas, which can be dark in a light app.
-    let theme = state.diagram().background.color.theme(YuragiTheme::current(ui.ctx()));
-    let choices = YuragiSwatch::ALL.map(|value| YuragiSwatchChoice {
-        value,
-        label: swatch_name(value, texts),
-        colors: value.colors(theme),
-    });
-    // The colors that an SVG brought are not one of these.
-    let own = |shape: &Shape| {
-        let paint = shape.drawing.as_ref().and_then(|one| one.paint());
-        paint.is_some_and(|paint| !paint.follows_palette)
-    };
-    let used: Vec<_> =
-        state.selected_shapes().map(|shape| (!own(shape)).then_some(shape.swatch)).collect();
-    let first = used.first().copied();
-    let chosen = first.filter(|first| used.iter().all(|other| other == first)).flatten();
-    if let Some(swatch) = YuragiSwatchPicker::new(texts.editor_color, &choices).show(ui, chosen) {
-        state.set_swatch(swatch);
-    }
-}
-
-fn groups(ui: &mut Ui, texts: &YuragiTexts, state: &mut EditorState) {
-    let button = |label| YuragiButton::new(label, YuragiButtonVariant::Secondary);
-    if state.can_group() && button(texts.editor_group).show(ui).clicked() {
-        state.group_selection();
-    }
-    if state.can_ungroup() && button(texts.editor_ungroup).show(ui).clicked() {
-        state.ungroup_selection();
-    }
-}
-
-/// Keeps the selection to use it again. The name starts as its first words.
-fn widget(ui: &mut Ui, texts: &YuragiTexts, state: &EditorState, library: &mut LibraryState) {
-    let things = state.selected_shapes().filter_map(|one| one.tech.as_ref());
-    let words = things.map(|tech| tech.name.as_str());
-    let words = words.chain(state.selected_shapes().map(|one| one.text.as_str()));
-    let first = words.into_iter().find(|text| !text.is_empty());
-    let kind = state.selected_shapes().next().map(|shape| figure_name(shape, texts));
-    let proposed = first.or(kind).unwrap_or_default();
-    let muted = YuragiColors::of(ui.ctx()).muted;
-    YuragiText::new(texts.editor_widget_hint, YuragiTypography::CAPTION).color(muted).show(ui);
-    let name = library.draft_name(state.selection().ids(), proposed);
-    let field = YuragiTextField::new(texts.editor_widget_name).show(ui, name);
-    let by_enter = field.lost_focus() && ui.input(|input| input.key_pressed(Key::Enter));
-    let name = name.clone();
-    let save = YuragiButton::new(texts.editor_widget_save, YuragiButtonVariant::Primary)
-        .enabled(!name.trim().is_empty())
-        .show(ui);
-    if save.clicked() || by_enter {
-        library.add(&name, state.selection_content());
-    }
 }

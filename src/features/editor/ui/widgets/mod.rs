@@ -67,6 +67,7 @@ mod gesture_fields;
 mod help;
 mod in_view;
 mod inspector;
+mod inspector_parts;
 mod layers_panel;
 mod lesson_card;
 mod lesson_guide;

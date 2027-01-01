@@ -677,6 +677,14 @@ pub struct YuragiTexts {
     pub desk_hide: &'static str,
     /// Button: every panel goes back to its usual place.
     pub desk_reset: &'static str,
+    /// A section of the panel of the selection: where it is, its size and how it goes with the others
+    pub desk_part_place: &'static str,
+    /// A section of the panel of the selection: color, lines and texture
+    pub desk_part_look: &'static str,
+    /// A section of the panel of the selection: movement, states, links and actions
+    pub desk_part_life: &'static str,
+    /// A section of the panel of the selection: keep it in the library
+    pub desk_part_reuse: &'static str,
     /// Goes back to the start screen
     pub editor_home: &'static str,
     /// Takes back the last change
@@ -3698,6 +3706,10 @@ impl YuragiTexts {
         desk_loose: "Loose",
         desk_hide: "Hide it",
         desk_reset: "As they came",
+        desk_part_place: "Place and order",
+        desk_part_look: "Look",
+        desk_part_life: "Give it life",
+        desk_part_reuse: "Use it again",
         editor_home: "Home",
         editor_undo: "Undo",
         editor_redo: "Redo",
@@ -5378,6 +5390,10 @@ impl YuragiTexts {
         desk_loose: "Suelto",
         desk_hide: "Ocultarlo",
         desk_reset: "Como al principio",
+        desk_part_place: "Lugar y orden",
+        desk_part_look: "Apariencia",
+        desk_part_life: "Dale vida",
+        desk_part_reuse: "Volver a usarlo",
         editor_home: "Inicio",
         editor_undo: "Deshacer",
         editor_redo: "Rehacer",

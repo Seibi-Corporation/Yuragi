@@ -5,7 +5,7 @@ use yuragi::app::{AppScreen, YuragiApp};
 use yuragi::core::config::AppEnvironment;
 use yuragi::core::l10n::AppLanguage;
 use yuragi::features::editor::{
-    Animation, CurveTarget, DocumentState, LibraryState, Recipe, Widget, WorkDraft,
+    Animation, CurveTarget, DocumentState, InspectorPart, LibraryState, Recipe, Widget, WorkDraft,
 };
 use yuragi::features::settings::{AppSettings, Appearance, Motion, SettingsState};
 
@@ -83,6 +83,10 @@ impl Scene {
                 YuragiApp::new(&cc.egui_ctx, settings, document, library, self.environment)
                     .with_sound(FakeSound::default().room())
             });
+        // Everything at hand. How they come is tested apart.
+        for part in InspectorPart::ALL {
+            harness.state_mut().desk_mut().open_part(part, true);
+        }
         if self.motion == Motion::Reduced {
             harness.run();
         } else {

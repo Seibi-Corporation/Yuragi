@@ -71,7 +71,7 @@ pub use circuit_kind::{CircuitGroup, CircuitKind};
 pub use connector::{Connector, End};
 pub use connector_look::{ConnectorLook, LineStyle, LineWay, Tip};
 pub use cube::{Cube, CubeKind, Way};
-pub use desk::{Desk, DeskPlace, PanelKind, PanelSpot};
+pub use desk::{Desk, DeskPlace, InspectorPart, PanelKind, PanelSpot};
 pub use device_places::DevicePlaces;
 pub use diagram::Diagram;
 pub use drawing::{Contour, Drawing, Fade, FlatDrawing, Knot, Paint};

@@ -56,5 +56,21 @@
   "deskReset": "As they came",
   "@deskReset": {
     "description": "Button: every panel goes back to its usual place."
+  },
+  "deskPartPlace": "Place and order",
+  "@deskPartPlace": {
+    "description": "A section of the panel of the selection: where it is, its size and how it goes with the others"
+  },
+  "deskPartLook": "Look",
+  "@deskPartLook": {
+    "description": "A section of the panel of the selection: color, lines and texture"
+  },
+  "deskPartLife": "Give it life",
+  "@deskPartLife": {
+    "description": "A section of the panel of the selection: movement, states, links and actions"
+  },
+  "deskPartReuse": "Use it again",
+  "@deskPartReuse": {
+    "description": "A section of the panel of the selection: keep it in the library"
   }
 }

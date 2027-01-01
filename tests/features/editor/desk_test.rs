@@ -12,7 +12,7 @@ use yuragi::features::editor::{
 use crate::helpers::{AppHarness, Scene};
 
 #[derive(Clone, Default)]
-struct FakeDesk(Rc<RefCell<Desk>>);
+pub struct FakeDesk(Rc<RefCell<Desk>>);
 
 impl DeskRepository for FakeDesk {
     fn load(&self) -> Desk {
@@ -81,6 +81,7 @@ fn a_loose_panel_covers_nothing_by_accident_and_is_used() {
 #[test]
 fn escape_leaves_the_panel_where_it_was() {
     let mut harness = Scene::default().open_editor();
+    harness.state_mut().desk_mut().reset();
     let from = harness.get_by_label("Move “Figures”").rect().center();
     harness.drag_at(from);
     harness.run();

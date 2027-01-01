@@ -12,5 +12,9 @@
   "deskBottom": "Abajo",
   "deskLoose": "Suelto",
   "deskHide": "Ocultarlo",
-  "deskReset": "Como al principio"
+  "deskReset": "Como al principio",
+  "deskPartPlace": "Lugar y orden",
+  "deskPartLook": "Apariencia",
+  "deskPartLife": "Dale vida",
+  "deskPartReuse": "Volver a usarlo"
 }

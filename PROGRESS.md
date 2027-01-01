@@ -484,6 +484,13 @@ A system apart, in its own group of the library, in blocks and pixels.
   the canvas.
 - The keys are written with the sign that is on the keyboard.
 
+**Batch 15b, the panel of the selection in order**
+
+- Four sections that fold: place and order, look, give it life, and use it again.
+  The last two come folded, so all of them are seen without going down.
+- They stay as the person left them, also the next day.
+- To lock, to bring to the front and to send back are one row.
+
 ## Not in the first version
 
 Working together online, a mobile app, and opening `.drawio` files.

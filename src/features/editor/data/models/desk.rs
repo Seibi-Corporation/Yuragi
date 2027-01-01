@@ -1,4 +1,4 @@
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
 
 use egui::{Rect, Vec2};
 use serde::{Deserialize, Serialize};
@@ -69,11 +69,35 @@ impl PanelSpot {
     }
 }
 
+/// The sections of the panel of the selection.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum InspectorPart {
+    Place,
+    Look,
+    /// Movement, states, links and actions.
+    Life,
+    /// To keep it in the library.
+    Reuse,
+}
+
+impl InspectorPart {
+    pub const ALL: [Self; 4] = [Self::Place, Self::Look, Self::Life, Self::Reuse];
+
+    /// The others are only their name, so all of them are seen from the start.
+    const fn is_usually_open(self) -> bool {
+        matches!(self, Self::Place | Self::Look)
+    }
+}
+
 /// Where each panel is. Only the ones that were moved are kept.
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
 #[serde(default)]
 pub struct Desk {
     spots: BTreeMap<PanelKind, PanelSpot>,
+    /// The sections that are not as they come.
+    #[serde(skip_serializing_if = "BTreeSet::is_empty")]
+    turned: BTreeSet<InspectorPart>,
 }
 
 impl Desk {
@@ -90,8 +114,21 @@ impl Desk {
     }
 
     #[must_use]
+    pub fn is_open(&self, part: InspectorPart) -> bool {
+        part.is_usually_open() != self.turned.contains(&part)
+    }
+
+    pub fn open(&mut self, part: InspectorPart, is_open: bool) {
+        if is_open == part.is_usually_open() {
+            self.turned.remove(&part);
+        } else {
+            self.turned.insert(part);
+        }
+    }
+
+    #[must_use]
     pub fn is_usual(&self) -> bool {
-        self.spots.is_empty()
+        self.spots.is_empty() && self.turned.is_empty()
     }
 
     /// What a file says can be anything.

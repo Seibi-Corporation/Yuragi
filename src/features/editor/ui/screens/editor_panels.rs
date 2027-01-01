@@ -96,7 +96,7 @@ impl EditorPanels {
         side: Side,
     ) -> bool {
         if state.studio().is_some() {
-            return StudioPanels::show(self, ui, texts, state, library);
+            return StudioPanels::show(self, ui, texts, state, library, desk);
         }
         let (panels, mut wants_library) = (self, false);
         let mut all = DeskPanels { panels, texts, state, library, desk, side, wants_library };

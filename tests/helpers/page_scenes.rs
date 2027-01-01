@@ -135,3 +135,13 @@ impl Scene {
         harness
     }
 }
+
+impl Scene {
+    /// A figure, with the sections of its panel as they come.
+    pub fn open_folded(self) -> AppHarness {
+        let mut harness = self.open_selected();
+        harness.state_mut().desk_mut().reset();
+        harness.run();
+        harness
+    }
+}

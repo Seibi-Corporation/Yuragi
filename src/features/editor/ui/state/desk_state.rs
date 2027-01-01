@@ -4,7 +4,7 @@ use std::collections::{BTreeMap, BTreeSet};
 
 use egui::{Pos2, Rect, Vec2, pos2, vec2};
 
-use super::super::super::data::models::{Desk, DeskPlace, PanelKind, PanelSpot};
+use super::super::super::data::models::{Desk, DeskPlace, InspectorPart, PanelKind, PanelSpot};
 use super::super::super::data::repositories::DeskRepository;
 use crate::core::theme::YuragiSizes;
 
@@ -43,6 +43,17 @@ impl DeskState {
     #[must_use]
     pub fn is_usual(&self) -> bool {
         self.desk.is_usual()
+    }
+
+    #[must_use]
+    pub fn is_part_open(&self, part: InspectorPart) -> bool {
+        self.desk.is_open(part)
+    }
+
+    /// Opens or folds a section, and keeps it for the next time.
+    pub fn open_part(&mut self, part: InspectorPart, is_open: bool) {
+        self.desk.open(part, is_open);
+        self.keep();
     }
 
     #[must_use]

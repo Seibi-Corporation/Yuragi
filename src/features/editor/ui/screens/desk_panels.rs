@@ -141,7 +141,7 @@ impl DeskPanels<'_> {
                 ui.set_max_width(ui.available_width().min(YuragiSizes::BLOCKS));
                 match self.side {
                     _ if !state.selection().is_empty() => {
-                        Inspector::show(ui, texts, state, library);
+                        Inspector::show(ui, texts, state, library, self.desk);
                     }
                     _ if state.shows_sound() => SoundFields::show(ui, texts, state),
                     Side::Parts => PartsPanel::show(ui, texts, state),
