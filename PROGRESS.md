@@ -37,6 +37,14 @@
 | 14 | Pages, layers, exports and recording | |
 
 ## Works today
+- Mind maps (Ctrl + Shift + I): Tab adds a branch and Enter one beside, the
+  arrows walk over the ideas, and the map puts itself in order on both sides. An
+  idea that is dropped over another one comes from it, with its branches.
+- Lanes for a process, in rows or in columns. What is over one goes with it, and
+  the ones that touch move together and keep the same width.
+- Themes for the whole diagram: vivid, pastel, blueprint, chalkboard and neon.
+  Who uses high contrast has it in all of them.
+- A line can have its own color.
 - Moments of a presentation, in the timeline: the camera travels to what is in
   view when one is added, and its words are read below as subtitles. Both go to
   the video too. Who listens to the screen hears them.

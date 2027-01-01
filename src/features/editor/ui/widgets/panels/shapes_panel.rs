@@ -2,6 +2,7 @@ use egui::{PointerButton, Response, ScrollArea, Ui};
 
 use super::super::super::super::data::models::{Chip, ChipKind, Cube, CubeKind, ShapeKind};
 use super::super::super::state::{CubeBrush, EditorState, LibraryState, NewObject, PanelGroup};
+use super::super::drawing::idea_keys;
 use super::super::names::chip_names::chip_name;
 use super::super::names::cube_names::cube_name;
 use super::super::names::editor_names::kind_name;
@@ -98,6 +99,9 @@ impl ShapesPanel {
                     state.select([]);
                     state.open_math();
                 }
+                if PanelTile::icon(ui, YuragiIcons::MAP, texts.ideas_title).clicked() {
+                    idea_keys::start(ui, texts, state);
+                }
                 if PanelTile::icon(ui, YuragiIcons::SVG, texts.svg_new).clicked() {
                     state.select([]);
                     state.open_svg(YuragiTheme::current(ui.ctx()), texts.svg_example);
@@ -136,7 +140,7 @@ fn shapes(
 }
 
 /// The figures of UML, with their names and words to start from.
-pub fn uml_figures(texts: &YuragiTexts) -> [(ShapeKind, &'static str, &'static str); 12] {
+pub fn uml_figures(texts: &YuragiTexts) -> [(ShapeKind, &'static str, &'static str); 14] {
     [
         (ShapeKind::Class, texts.uml_class, texts.uml_class_words),
         (ShapeKind::Class, texts.uml_interface, texts.uml_interface_words),
@@ -150,6 +154,8 @@ pub fn uml_figures(texts: &YuragiTexts) -> [(ShapeKind, &'static str, &'static s
         (ShapeKind::Rounded, texts.uml_state, texts.uml_state),
         (ShapeKind::Finish, texts.uml_finish, ""),
         (ShapeKind::Hexagon, texts.uml_hexagon, ""),
+        (ShapeKind::Lane, texts.lanes_one, texts.lanes_one),
+        (ShapeKind::LaneDown, texts.lanes_down, texts.lanes_down),
     ]
 }
 

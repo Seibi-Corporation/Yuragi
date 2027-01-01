@@ -760,3 +760,19 @@ The notes are the part that is not seen. They are in another window, only for wh
 and the video never has them. I wrote a test that changes the notes and checks that not
 one point of the picture is different. It is a strange thing to prove: that something
 said in secret left no mark.
+
+## What comes from what
+
+For the mind maps I wanted to save the side and the order of each idea. Then I saw that
+I already had them: an idea on the left is on the left. Where it is says what it means, so
+there is nothing else to keep, and to move it is to say something. I like it when a thing
+can be its own record.
+
+It also made me think of how I go from one idea to the next. I do not have a first idea in
+a dark box in the middle. Or I do not know where it is. But I recognize the shape: one
+thing opens, there are two more beside it, and you have to choose which one to follow and
+leave the others folded for later.
+
+The lanes taught me the opposite. They stay together because of a rule about what
+touches, and I wrote it three times before it stopped pushing everything twice. Being
+together is easy to draw and hard to keep.

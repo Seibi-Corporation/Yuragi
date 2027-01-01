@@ -22,6 +22,12 @@ impl EditorState {
 
     /// Adds a shape like `from` on one side of it, already connected.
     pub fn add_neighbor(&mut self, from: ObjectId, side: Side) -> Option<ObjectId> {
+        if let Some(idea) = self.diagram.shape(from).filter(|shape| shape.is_idea) {
+            return self.add_idea_on(idea.id, side);
+        }
+        if self.diagram.shape(from)?.kind.is_lane() {
+            return self.add_lane_on(from, side);
+        }
         let shape = self.diagram.shape(from)?.clone();
         let step = shape.frame.size() + Vec2::splat(YuragiCanvas::NEIGHBOR_GAP);
         let frame = shape.frame.translate(side.direction() * step);
@@ -88,7 +94,7 @@ impl EditorState {
 
     pub fn delete_selection(&mut self) {
         // What is locked stays, and stays selected: so it is seen why.
-        let ids = self.free(self.selection.ids());
+        let ids = self.free(&self.with_contents(self.selection.ids()));
         self.change(None, |diagram| {
             diagram.hand_over(&ids);
             diagram.remove(&ids);

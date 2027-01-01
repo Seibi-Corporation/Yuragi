@@ -63,6 +63,8 @@ pub struct ShapeEntry {
     layer: u32,
     #[serde(default, skip_serializing_if = "std::ops::Not::not")]
     is_locked: bool,
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    is_idea: bool,
 }
 
 #[expect(clippy::trivially_copy_pass_by_ref, reason = "serde")]
@@ -108,6 +110,7 @@ impl ShapeEntry {
             tech: shape.tech.clone(),
             layer: shape.layer,
             is_locked: shape.is_locked,
+            is_idea: shape.is_idea,
         }
     }
 
@@ -175,6 +178,7 @@ impl ShapeEntry {
             tech: self.tech,
             layer: self.layer,
             is_locked: self.is_locked,
+            is_idea: self.is_idea,
             cells: self.cells,
             code: self.code,
         })

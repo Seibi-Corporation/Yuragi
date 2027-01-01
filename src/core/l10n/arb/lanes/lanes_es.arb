@@ -1,0 +1,9 @@
+{
+  "@@locale": "es",
+  "lanesOne": "Carril",
+  "lanesDown": "Columna",
+  "lanesAdd": "Agregar un carril",
+  "lanesBefore": "Ponerlo antes",
+  "lanesAfter": "Ponerlo después",
+  "lanesHint": "Lo que está sobre un carril va con él. Los carriles que se tocan se mueven juntos y miden lo mismo de ancho."
+}

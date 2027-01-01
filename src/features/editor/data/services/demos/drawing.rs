@@ -130,6 +130,21 @@ pub(super) fn demo(action: YuragiAction, time: f32) -> Option<Vec<Prop>> {
             });
             each.collect()
         }
+        YuragiAction::MindMap => {
+            // The branches come out of the middle, one after another.
+            let ends = [pos2(160.0, 24.0), pos2(40.0, 24.0), pos2(160.0, 80.0), pos2(40.0, 80.0)];
+            let looks = [blue(MIDDLE), green(MIDDLE), blue(MIDDLE), green(MIDDLE)];
+            let mut all = Vec::new();
+            for ((index, end), look) in (0_u8..).zip(ends).zip(looks) {
+                let start = 0.15 + 0.17 * f32::from(index);
+                let out = during(start, start + 0.2);
+                let now = MIDDLE.lerp(end, out);
+                all.push(Prop::line(PropKind::Line, MIDDLE, now).seen(out));
+                all.push(Prop::figure(now, look.swatch).scaled(0.6).seen(out));
+            }
+            all.push(amber(MIDDLE));
+            all
+        }
         YuragiAction::ZoomIn | YuragiAction::ZoomOut | YuragiAction::Fit => {
             let [from, to] = match action {
                 YuragiAction::ZoomIn => [0.6, 1.4],

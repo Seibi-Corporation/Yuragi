@@ -4,18 +4,18 @@ use super::super::super::super::data::models::Connector;
 use super::super::super::super::data::services::{ConnectorRoute, Lanes};
 use super::super::super::state::EditorState;
 use super::super::names::editor_names::connector_name;
-use super::super::painters::connector_painter::ConnectorPainter;
+use super::super::painters::connector_painter::{ConnectorPainter, line_color};
 use super::super::painters::fork_painter::ForkPainter;
 use super::canvas::{object_id, open_menu};
 use super::in_view::InView;
 use crate::core::l10n::YuragiTexts;
-use crate::core::theme::{YuragiCanvas, YuragiColors};
+use crate::core::theme::{YuragiCanvas, YuragiColors, YuragiTheme};
 
 /// Draws the connectors and selects the one that is pressed. Returns the one
 /// with the keyboard.
 pub fn show(ui: &Ui, texts: &YuragiTexts, state: &mut EditorState) -> Option<Response> {
     let mut focused = None;
-    let colors = YuragiColors::of(ui.ctx());
+    let (colors, theme) = (YuragiColors::of(ui.ctx()), YuragiTheme::current(ui.ctx()));
     let diagram = state.diagram();
     let place = |one: &Connector| {
         let ends = (diagram.shape(one.from)?, diagram.shape(one.to)?);
@@ -73,7 +73,7 @@ pub fn show(ui: &Ui, texts: &YuragiTexts, state: &mut EditorState) -> Option<Res
             }
         }
         let is_marked = hovered || response.hovered() || state.selection().contains(one.id);
-        let color = if is_marked { colors.selection } else { colors.text };
+        let color = if is_marked { colors.selection } else { line_color(&one, theme) };
         // A line is seen as much as its two ends.
         let color = color.gamma_multiply(seen);
         let painter = ConnectorPainter { painter: ui.painter(), camera: &state.camera, color };

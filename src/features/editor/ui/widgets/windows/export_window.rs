@@ -123,7 +123,7 @@ fn preview(ui: &mut Ui, texts: &YuragiTexts, name: &str, page: &Diagram, is_clea
     response.widget_info(|| WidgetInfo::labeled(Role::Image, true, &told));
     let ctx = ui.ctx().clone();
     let border = Stroke::new(YuragiBorders::THIN, YuragiColors::of(&ctx).border);
-    page.background.color.scope(&ctx, || {
+    page.background.scope(&ctx, || {
         let painter = ui.painter().with_clip_rect(area.intersect(ui.clip_rect()));
         if is_clear {
             squares(&painter, area);

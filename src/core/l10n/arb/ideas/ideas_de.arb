@@ -1,0 +1,12 @@
+{
+  "@@locale": "de",
+  "ideasTitle": "Mindmap",
+  "ideasAbout": "Ideen, die sich verzweigen und selbst ordnen.",
+  "ideasFirst": "Hauptidee",
+  "ideasBranch": "Zweig hinzufügen",
+  "ideasBeside": "Daneben hinzufügen",
+  "ideasUp": "Nach oben",
+  "ideasDown": "Nach unten",
+  "ideasHint": "Tab fügt einen Zweig hinzu, Enter eine daneben. Die Pfeile gehen von einer zur anderen, mit Umschalt ändern sie die Reihenfolge. Escape verlässt die Karte.",
+  "ideasOne": "Idee"
+}

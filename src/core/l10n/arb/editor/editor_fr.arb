@@ -221,5 +221,12 @@
   "editorLikeHint": "Il garde ses connecteurs et est présent dans tous les états.",
   "editorAwayNamed": "{name}, absent de cet état",
   "editorStateBefore": "État précédent",
-  "editorStateAfter": "État suivant"
+  "editorStateAfter": "État suivant",
+  "editorDress": "Thème",
+  "editorDressYuragi": "Yuragi",
+  "editorDressVivid": "Vif",
+  "editorDressPastel": "Pastel",
+  "editorDressBlueprint": "Plan",
+  "editorDressChalkboard": "Tableau noir",
+  "editorDressNeon": "Néon"
 }

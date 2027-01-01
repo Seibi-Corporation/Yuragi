@@ -1,0 +1,12 @@
+{
+  "@@locale": "fr",
+  "ideasTitle": "Carte mentale",
+  "ideasAbout": "Des idées qui se ramifient et se rangent seules.",
+  "ideasFirst": "Idée centrale",
+  "ideasBranch": "Ajouter une branche",
+  "ideasBeside": "En ajouter une à côté",
+  "ideasUp": "La monter",
+  "ideasDown": "La descendre",
+  "ideasHint": "Tab ajoute une branche et Entrée une à côté. Les flèches vont de l’une à l’autre, et avec Maj elles changent l’ordre. Échap quitte la carte.",
+  "ideasOne": "Idée"
+}

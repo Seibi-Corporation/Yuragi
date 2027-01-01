@@ -3,10 +3,12 @@ use egui::Ui;
 use super::super::super::super::data::models::{Connector, LineStyle, LineWay, Tip};
 use super::super::super::state::EditorState;
 use super::super::names::editor_names::tip_name;
+use super::inspector_parts::swatch_choices;
 use crate::core::l10n::YuragiTexts;
-use crate::core::theme::YuragiSpacing;
+use crate::core::theme::{YuragiSpacing, YuragiSwatch};
 use crate::core::widgets::{
-    YuragiButton, YuragiButtonVariant, YuragiChoice, YuragiSelect, YuragiTextField,
+    YuragiButton, YuragiButtonVariant, YuragiChoice, YuragiSelect, YuragiSwatchPicker,
+    YuragiTextField,
 };
 
 /// What can be set in a connector: its line, its ends and its words.
@@ -46,6 +48,14 @@ impl ConnectorFields {
         });
         if let Some(way) = YuragiSelect::new(texts.uml_way, &ways).show(ui, look.way) {
             look.way = way;
+        }
+        // The one of paper is the one of the lines of the theme.
+        let paper = YuragiSwatch::default();
+        let color = Some(look.color.unwrap_or(paper));
+        let choices = swatch_choices(ui, texts, state);
+        let picker = YuragiSwatchPicker::new(texts.editor_color, &choices);
+        if let Some(color) = picker.show(ui, color) {
+            look.color = Some(color).filter(|color| *color != paper);
         }
         for (label, words) in [
             (texts.uml_words, &mut look.words),

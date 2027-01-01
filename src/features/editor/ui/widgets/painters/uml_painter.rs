@@ -1,6 +1,7 @@
 use egui::{Painter, Pos2, Rect, Shape as Drawing, Stroke, StrokeKind, pos2, vec2};
 
 use super::super::super::super::data::models::ShapeKind;
+use super::super::super::super::data::services::Pools;
 use crate::core::theme::{YuragiCanvas, YuragiSwatchColors};
 
 /// The figures of UML. The lines between the parts of a class go with its
@@ -59,6 +60,15 @@ pub fn figure(
             let ends = [frame.center_top(), frame.center_bottom()];
             let [dash, gap] = YuragiCanvas::DASH.map(|size| size * zoom);
             painter.extend(Drawing::dashed_line(&ends, stroke, dash, gap));
+        }
+        ShapeKind::Lane | ShapeKind::LaneDown => {
+            // As in the diagram, whatever the zoom is.
+            let real = Rect::from_min_size(frame.min, frame.size() / zoom);
+            let name = Pools::name_of(kind, real);
+            let name = Rect::from_min_size(frame.min, name.size() * zoom);
+            let body = colors.fill.gamma_multiply(YuragiCanvas::LANE_BODY);
+            painter.rect(frame, 0.0, body, stroke, StrokeKind::Middle);
+            painter.rect(name, 0.0, colors.fill, stroke, StrokeKind::Middle);
         }
         ShapeKind::Hexagon => {
             let lean = (frame.width() * YuragiCanvas::HEXAGON_LEAN).min(frame.height() / 2.0);

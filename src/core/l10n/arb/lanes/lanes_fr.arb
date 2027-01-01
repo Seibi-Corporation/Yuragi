@@ -1,0 +1,9 @@
+{
+  "@@locale": "fr",
+  "lanesOne": "Couloir",
+  "lanesDown": "Colonne",
+  "lanesAdd": "Ajouter un couloir",
+  "lanesBefore": "Mettre avant",
+  "lanesAfter": "Mettre après",
+  "lanesHint": "Ce qui est sur un couloir va avec lui. Les couloirs qui se touchent bougent ensemble et gardent la même largeur."
+}

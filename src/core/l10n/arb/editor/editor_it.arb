@@ -221,5 +221,12 @@
   "editorLikeHint": "Tiene i suoi connettori ed è in tutti gli stati.",
   "editorAwayNamed": "{name}, non in questo stato",
   "editorStateBefore": "Stato precedente",
-  "editorStateAfter": "Stato successivo"
+  "editorStateAfter": "Stato successivo",
+  "editorDress": "Tema",
+  "editorDressYuragi": "Yuragi",
+  "editorDressVivid": "Vivace",
+  "editorDressPastel": "Pastello",
+  "editorDressBlueprint": "Progetto",
+  "editorDressChalkboard": "Lavagna",
+  "editorDressNeon": "Neon"
 }

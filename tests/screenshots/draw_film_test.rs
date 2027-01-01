@@ -55,7 +55,7 @@ fn film_of_draw() {
     drag(&mut film, place, place + Vec2::new(-232.0, 60.0));
     let editor = film.harness.state_mut().editor_mut();
     let color = YuragiBackdrop::Blue;
-    editor.set_background(Background { color, pattern: Pattern::Lines });
+    editor.set_background(Background { color, pattern: Pattern::Lines, ..Background::default() });
     film.wait(24);
     let editor = film.harness.state_mut().editor_mut();
     editor.set_background(Background::default());

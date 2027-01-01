@@ -63,3 +63,14 @@ fn a_formula_shows_its_ring() {
     walk(Scene::open_math, 24);
     walk(Scene::open_wrong_math, 23);
 }
+
+#[test]
+fn a_mind_map_shows_its_ring() {
+    // Without one selected: there, the key that walks adds a branch.
+    walk(Scene::open_ideas, 60);
+}
+
+#[test]
+fn the_lanes_show_their_ring() {
+    walk(Scene::open_lane, 60);
+}

@@ -5,13 +5,21 @@ use egui::{
 use super::super::super::super::data::models::{Connector, LineStyle, Tip};
 use super::super::super::super::data::services::{ConnectorRoute, LinePath};
 use super::super::super::state::Camera;
-use crate::core::theme::{YuragiCanvas, YuragiColors, YuragiSpacing, YuragiTypography};
+use crate::core::theme::{
+    YuragiCanvas, YuragiColors, YuragiSpacing, YuragiTheme, YuragiTypography,
+};
 
 /// Draws connectors: their line, what their ends have, and their words.
 pub struct ConnectorPainter<'a> {
     pub painter: &'a Painter,
     pub camera: &'a Camera,
     pub color: Color32,
+}
+
+/// Its own color, or the one of the lines of a theme.
+pub fn line_color(one: &Connector, theme: YuragiTheme) -> Color32 {
+    let own = one.look.color.map(|swatch| swatch.colors(theme).outline);
+    own.unwrap_or_else(|| YuragiColors::for_theme(theme).text)
 }
 
 /// The line with an arrow at the end.

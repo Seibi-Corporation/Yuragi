@@ -74,16 +74,16 @@ fn film_of_beats() {
     editor.fit_all();
     film.wait(70);
     film.harness.state_mut().editor_mut().start_show(false);
-    film.wait(150);
+    film.wait(190);
     film.harness.key_press(Key::L);
-    for place in ring(pos2(640.0, 330.0), 90.0) {
+    for place in ring(pos2(357.0, 245.0), 95.0).chain(ring(pos2(357.0, 245.0), 95.0)) {
         film.go(place, 1);
     }
-    film.wait(60);
+    film.wait(10);
     film.harness.key_press(Key::P);
-    film.go(pos2(757.0, 330.0), 4);
+    film.go(pos2(932.0, 275.0), 14);
     film.button(true);
-    for place in ring(pos2(640.0, 330.0), 90.0) {
+    for place in ring(pos2(810.0, 275.0), 94.0) {
         film.go(place, 1);
     }
     film.button(false);

@@ -9,7 +9,7 @@ use super::cube_names::cube_name;
 use super::story_names::story_name;
 use crate::core::l10n::YuragiTexts;
 use crate::core::motion::YuragiCurve;
-use crate::core::theme::{YuragiBackdrop, YuragiSwatch};
+use crate::core::theme::{YuragiBackdrop, YuragiDress, YuragiSwatch};
 
 pub const fn kind_name(kind: ShapeKind, texts: &YuragiTexts) -> &'static str {
     match kind {
@@ -41,6 +41,8 @@ pub const fn kind_name(kind: ShapeKind, texts: &YuragiTexts) -> &'static str {
         ShapeKind::Finish => texts.uml_finish,
         ShapeKind::Lifeline => texts.uml_lifeline,
         ShapeKind::Hexagon => texts.uml_hexagon,
+        ShapeKind::Lane => texts.lanes_one,
+        ShapeKind::LaneDown => texts.lanes_down,
     }
 }
 
@@ -61,6 +63,17 @@ pub const fn backdrop_name(backdrop: YuragiBackdrop, texts: &YuragiTexts) -> &'s
     }
 }
 
+pub const fn dress_name(dress: YuragiDress, texts: &YuragiTexts) -> &'static str {
+    match dress {
+        YuragiDress::Yuragi => texts.editor_dress_yuragi,
+        YuragiDress::Vivid => texts.editor_dress_vivid,
+        YuragiDress::Pastel => texts.editor_dress_pastel,
+        YuragiDress::Blueprint => texts.editor_dress_blueprint,
+        YuragiDress::Chalkboard => texts.editor_dress_chalkboard,
+        YuragiDress::Neon => texts.editor_dress_neon,
+    }
+}
+
 /// What a shape is. A photo is one with any cut.
 pub fn figure_name(shape: &Shape, texts: &YuragiTexts) -> &'static str {
     if let Some(cube) = &shape.cube {
@@ -75,6 +88,9 @@ pub fn figure_name(shape: &Shape, texts: &YuragiTexts) -> &'static str {
     if let Some(chip) = &shape.chip {
         return chip_name(chip.kind, texts);
     }
+    if shape.is_idea {
+        return texts.ideas_one;
+    }
     if shape.picture.is_some() { texts.editor_picture } else { kind_name(shape.kind, texts) }
 }
 
@@ -88,9 +104,13 @@ pub fn shape_name(shape: &Shape, texts: &YuragiTexts) -> String {
     }
 }
 
-/// What it says: its words, or its formula.
+/// What it says: its words, its formula, or the technology that it is.
 fn words(shape: &Shape) -> &str {
-    shape.math().map_or_else(|| shape.called(), |math| &math.text)
+    match (&shape.tech, shape.math()) {
+        (_, Some(math)) => &math.text,
+        (Some(tech), _) if shape.text.is_empty() => &tech.name,
+        _ => shape.called(),
+    }
 }
 
 /// The states of a widget, with the name of the first one.
@@ -114,7 +134,7 @@ pub fn short_name(shape: &Shape, texts: &YuragiTexts) -> String {
 pub fn connector_name(one: &Connector, diagram: &Diagram, texts: &YuragiTexts) -> String {
     let end = |id| {
         diagram.shape(id).map_or_else(String::new, |shape| {
-            if shape.chip.is_some() {
+            if shape.chip.is_some() || shape.tech.is_some() {
                 short_name(shape, texts)
             } else if shape.text.is_empty() {
                 figure_name(shape, texts).to_owned()

@@ -7,13 +7,19 @@ use super::{
     YuragiTypography,
 };
 
-/// The themes of the app. Only colors and outlines change between them.
+/// The themes of the app. Only colors and outlines change between them. The last
+/// ones are only for what is drawn: see `YuragiDress`.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum YuragiTheme {
     #[default]
     Light,
     Dark,
     HighContrast,
+    Vivid,
+    Pastel,
+    Blueprint,
+    Chalkboard,
+    Neon,
 }
 
 impl YuragiTheme {

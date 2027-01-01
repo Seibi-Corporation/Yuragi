@@ -9,7 +9,7 @@ use crate::core::theme::YuragiCanvas;
 
 impl EditorState {
     pub fn copy_selection(&mut self) {
-        let copied = self.diagram.only(self.selection.ids());
+        let copied = self.diagram.only(&self.with_contents(self.selection.ids()));
         if !copied.shapes().is_empty() {
             self.clipboard = copied;
             self.copied_here = true;

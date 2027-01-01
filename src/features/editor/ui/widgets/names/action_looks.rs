@@ -23,6 +23,7 @@ pub const fn action_icon(action: YuragiAction) -> YuragiIcon {
         YuragiAction::FromText => YuragiIcons::FROM_TEXT,
         YuragiAction::Versions => YuragiIcons::UNDO,
         YuragiAction::Formula => YuragiIcons::FORMULA,
+        YuragiAction::MindMap => YuragiIcons::MAP,
         YuragiAction::Arrange => YuragiIcons::GAPS_DOWN,
         YuragiAction::Blocks => YuragiIcons::BLOCKS,
         YuragiAction::Library => YuragiIcons::LIBRARY,

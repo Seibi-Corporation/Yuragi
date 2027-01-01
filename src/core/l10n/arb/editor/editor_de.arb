@@ -221,5 +221,12 @@
   "editorLikeHint": "Es behält seine Verbinder und ist in jedem Zustand da.",
   "editorAwayNamed": "{name}, nicht in diesem Zustand",
   "editorStateBefore": "Voriger Zustand",
-  "editorStateAfter": "Nächster Zustand"
+  "editorStateAfter": "Nächster Zustand",
+  "editorDress": "Thema",
+  "editorDressYuragi": "Yuragi",
+  "editorDressVivid": "Kräftig",
+  "editorDressPastel": "Pastell",
+  "editorDressBlueprint": "Bauplan",
+  "editorDressChalkboard": "Tafel",
+  "editorDressNeon": "Neon"
 }

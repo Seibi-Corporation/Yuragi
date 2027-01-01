@@ -2,6 +2,23 @@ use super::YuragiCanvas;
 
 /// The photos of the canvas, and the pictures that paint a color.
 impl YuragiCanvas {
+    /// A lane of each kind, and the room of its name.
+    pub const LANE_ROW: [f32; 2] = [720.0, 144.0];
+    pub const LANE_COLUMN: [f32; 2] = [240.0, 480.0];
+    pub const LANE_NAME: f32 = 120.0;
+    pub const LANE_NAME_DOWN: f32 = 48.0;
+    /// Two edges this near are the same one.
+    pub const LANE_NEAR: f32 = 1.5;
+    /// How much of its color is seen behind what it holds.
+    pub const LANE_BODY: f32 = 0.35;
+    /// The first idea of a mind map, the others, and the room between them.
+    pub const IDEA_FIRST: [f32; 2] = [184.0, 64.0];
+    pub const IDEA: [f32; 2] = [96.0, 36.0];
+    pub const IDEA_WORDS: [f32; 2] = [40.0, 32.0];
+    /// The widest that the words make one.
+    pub const IDEA_WIDEST: f32 = 240.0;
+    pub const IDEA_BESIDE: f32 = 16.0;
+    pub const IDEA_ALONG: f32 = 64.0;
     /// The longest side of a new photo, and the round of its corners.
     pub const PICTURE: f32 = 320.0;
     pub const PICTURE_ROUND: f32 = 8.0;

@@ -9,7 +9,7 @@ use super::super::painters::tech_painter::TechPainter;
 use super::super::windows::finder_window::keys_of_finder;
 use super::canvas_connectors;
 use super::canvas_handles;
-use super::canvas_overlay::{beat, gesture, guides, new_object, pattern};
+use super::canvas_overlay::{beat, change_dress, gesture, guides, new_object, pattern};
 use super::canvas_shapes;
 use super::canvas_text;
 use super::cube_canvas;
@@ -17,7 +17,7 @@ use super::pen_canvas;
 use super::points_handles;
 use crate::core::l10n::YuragiTexts;
 use crate::core::theme::{
-    YuragiCanvas, YuragiColors, YuragiRadius, YuragiSpacing, YuragiTypography,
+    YuragiCanvas, YuragiColors, YuragiRadius, YuragiSpacing, YuragiTheme, YuragiTypography,
 };
 use crate::core::widgets::YuragiFocusRing;
 
@@ -40,8 +40,10 @@ impl Canvas {
         let ui = &mut ui.new_child(UiBuilder::new().max_rect(view));
         ui.set_clip_rect(view);
         let ctx = ui.ctx().clone();
-        let backdrop = state.diagram().background.color;
+        let backdrop = state.diagram().background;
         backdrop.scope(&ctx, || Self::draw(ui, texts, state, &background));
+        let color = backdrop.dress.color(backdrop.color, YuragiTheme::current(&ctx));
+        change_dress(ui, view, color);
     }
 
     fn draw(ui: &mut Ui, texts: &YuragiTexts, state: &mut EditorState, background: &Response) {
@@ -53,6 +55,7 @@ impl Canvas {
         let colors = YuragiColors::of(ui.ctx());
         ui.painter().rect_filled(view, 0.0, colors.background);
         pattern(ui.painter(), &state.camera, state.diagram().background.pattern, colors.grid);
+        canvas_shapes::lanes(ui, state);
         beat(ui, state);
         let connector = canvas_connectors::show(ui, texts, state);
         CubePainter::look(ui.ctx(), state.scene());

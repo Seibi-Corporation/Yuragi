@@ -1,10 +1,12 @@
-use egui::{EventFilter, Key, PointerButton, Response, Role, Sense, Ui, WidgetInfo};
+use egui::{EventFilter, Key, PointerButton, Rect, Response, Role, Sense, Ui, WidgetInfo};
 
 use super::super::super::super::data::models::Shape;
+use super::super::super::super::data::services::Pools;
 use super::super::super::state::{EditorState, Held};
 use super::super::names::editor_names::shape_name;
 use super::super::painters::moving_shape::{paint_leaving, paint_moving};
 use super::canvas::{follow, object_id, open_menu, press};
+use super::idea_keys;
 use super::in_view::InView;
 use crate::core::l10n::YuragiTexts;
 
@@ -29,7 +31,14 @@ pub fn show(
             continue;
         }
         let frame = state.camera.rect_to_screen(state.stage.frame(shape));
-        let response = ui.interact(frame, object_id(shape.id), Sense::click_and_drag());
+        // Of a lane, only its name: what is over it is chosen with a box.
+        let area = if shape.kind.is_lane() {
+            let name = Pools::name_of(shape.kind, shape.frame).size();
+            Rect::from_min_size(frame.min, name * state.camera.zoom())
+        } else {
+            frame
+        };
+        let response = ui.interact(area, object_id(shape.id), Sense::click_and_drag());
         let is_selected = state.selection().contains(shape.id);
         response.widget_info(|| {
             let name = shape_name(shape, texts);
@@ -47,7 +56,22 @@ pub fn show(
     focused
 }
 
+/// The lanes go under everything, also under the lines.
+pub fn lanes(ui: &Ui, state: &EditorState) {
+    let in_view = InView::of(ui, &state.camera);
+    let shapes = in_view.pick(state.diagram().shapes(), |shape| shape.id, |one| Some(one.frame));
+    for shape in shapes.iter().filter(|shape| shape.kind.is_lane()) {
+        paint_now(ui, shape, state);
+    }
+}
+
 fn paint(ui: &Ui, shape: &Shape, state: &EditorState) {
+    if !shape.kind.is_lane() {
+        paint_now(ui, shape, state);
+    }
+}
+
+fn paint_now(ui: &Ui, shape: &Shape, state: &EditorState) {
     // The answer of this frame may have moved it, or taken it away.
     let Some(shape) = state.scene().shape(shape.id) else { return };
     if state.is_away(shape.id) {
@@ -78,6 +102,12 @@ fn answer(ui: &Ui, response: &Response, shape: &Shape, state: &mut EditorState) 
         let filter =
             EventFilter { horizontal_arrows: true, vertical_arrows: true, ..Default::default() };
         ui.memory_mut(|memory| memory.set_focus_lock_filter(response.id, filter));
+        if state.single_idea() == Some(shape.id) && state.draft().is_none() {
+            idea_keys::hold(ui, response);
+            if idea_keys::answer(ui, state, shape.id) {
+                return;
+            }
+        }
     }
     if response.secondary_clicked() {
         if !state.selection().contains(shape.id) {
@@ -102,6 +132,10 @@ fn answer(ui: &Ui, response: &Response, shape: &Shape, state: &mut EditorState) 
             state.start_text(shape.id, None);
         } else {
             state.choose(shape.id);
+            if shape.is_idea {
+                // Its keys work from now on.
+                response.request_focus();
+            }
         }
     }
     if response.drag_started_by(PointerButton::Primary)

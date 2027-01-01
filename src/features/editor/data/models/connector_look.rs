@@ -1,5 +1,7 @@
 use serde::{Deserialize, Serialize};
 
+use crate::core::theme::YuragiSwatch;
+
 /// What an end of a connector has.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
@@ -79,6 +81,9 @@ pub struct ConnectorLook {
     pub end: Option<Tip>,
     pub line: LineStyle,
     pub way: LineWay,
+    /// Without one, it is the one of the lines of the theme.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub color: Option<YuragiSwatch>,
     #[serde(skip_serializing_if = "String::is_empty")]
     pub words: String,
     #[serde(skip_serializing_if = "String::is_empty")]

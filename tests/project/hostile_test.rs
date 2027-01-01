@@ -12,8 +12,9 @@ use crate::helpers::hostile::{Chance, spoil, spoil_bytes, spoil_values, survive,
 use crate::helpers::math_scenes::{SQUARES, add_formula};
 use crate::helpers::sample_sound::draw_sounds;
 use crate::helpers::{
-    Scene, beat_scenes, sample_circuit, sample_cubes, sample_diagram, sample_drawing, sample_film,
-    sample_lever, sample_library, sample_logic, sample_picture, sample_texts, sample_uml,
+    Scene, beat_scenes, idea_scenes, lane_scenes, sample_circuit, sample_cubes, sample_diagram,
+    sample_drawing, sample_film, sample_lever, sample_library, sample_logic, sample_picture,
+    sample_texts, sample_uml,
 };
 
 /// A button, its dust, and what it moves.
@@ -51,6 +52,8 @@ fn samples() -> Vec<Value> {
             state.set_view(Rect::from_min_size(Pos2::ZERO, vec2(800.0, 600.0)));
             beat_scenes::draw_beats(state);
         }),
+        draw(&|state| _ = idea_scenes::draw_map(state)),
+        draw(&|state| _ = lane_scenes::draw_lanes(state)),
         sample_cubes::world(&CUBES),
     ];
     all.iter().map(|one| to_value(DiagramFile::from_diagram(one)).unwrap()).collect()

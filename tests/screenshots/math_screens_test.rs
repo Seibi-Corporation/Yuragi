@@ -77,3 +77,24 @@ fn editor_beats() {
     every_scene("editor_beats", Scene::open_beats);
     every_scene("editor_beat_show", Scene::open_beat_show);
 }
+
+#[test]
+fn editor_ideas() {
+    every_scene("editor_ideas", Scene::open_ideas);
+    every_scene("editor_idea", Scene::open_idea);
+}
+
+#[test]
+fn editor_lanes() {
+    every_scene("editor_lanes", Scene::open_lanes);
+    every_scene("editor_lane", Scene::open_lane);
+}
+
+#[test]
+fn editor_dresses() {
+    every_scene("editor_dress_vivid", Scene::open_vivid);
+    every_scene("editor_dress_pastel", Scene::open_pastel);
+    every_scene("editor_dress_blueprint", Scene::open_blueprint);
+    every_scene("editor_dress_chalkboard", Scene::open_chalkboard);
+    every_scene("editor_dress_neon", Scene::open_neon);
+}

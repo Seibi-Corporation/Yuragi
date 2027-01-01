@@ -27,7 +27,7 @@ impl PaintFields {
         if !state.can_paint() {
             return;
         }
-        let theme = state.diagram().background.color.theme(YuragiTheme::current(ui.ctx()));
+        let theme = state.diagram().background.theme(YuragiTheme::current(ui.ctx()));
         let Some((paint, is_own)) = state.paint_seen(theme) else { return };
         ui.add_space(YuragiSpacing::GAP_8);
         // What already has its own colors shows them.

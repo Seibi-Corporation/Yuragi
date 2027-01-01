@@ -7,11 +7,12 @@ use egui::{
 };
 
 use super::super::super::super::data::models::{Shape, ShapeKind};
-use super::super::super::super::data::services::Sections;
+use super::super::super::super::data::services::{Pools, Sections};
 use super::super::super::state::EditorState;
 use super::super::painters::drawing_painter::solid;
 use super::super::painters::sections_painter;
 use super::super::painters::texture_painter::TexturePainter;
+use super::idea_keys;
 use crate::core::constants::YuragiShortcuts;
 use crate::core::l10n::YuragiTexts;
 use crate::core::theme::{
@@ -52,9 +53,10 @@ pub fn show(ui: &mut Ui, texts: &YuragiTexts, state: &mut EditorState) {
     let Some(draft) = state.draft().cloned() else { return };
     let Some(shape) = state.diagram().shape(draft.id).cloned() else { return };
     // Before the field sees them: Enter ends, Shift and Enter starts a line.
-    let (done, cancel) = ui.input_mut(|input| {
+    let (branch, done, cancel) = ui.input_mut(|input| {
         let new_line = input.modifiers.shift;
         (
+            shape.is_idea && input.consume_key(Modifiers::NONE, Key::Tab),
             !new_line && input.consume_key(Modifiers::NONE, Key::Enter),
             input.consume_shortcut(&YuragiShortcuts::CANCEL),
         )
@@ -64,6 +66,7 @@ pub fn show(ui: &mut Ui, texts: &YuragiTexts, state: &mut EditorState) {
         return;
     }
 
+    let done = done || branch;
     let zoom = state.camera.zoom();
     let frame = state.camera.rect_to_screen(shape.frame);
     let color = color(ui.ctx(), &shape);
@@ -86,6 +89,8 @@ pub fn show(ui: &mut Ui, texts: &YuragiTexts, state: &mut EditorState) {
         .frame(Frame::NONE)
         .margin(Margin::ZERO)
         .desired_rows(1)
+        // In a mind map, this key adds a branch.
+        .lock_focus(shape.is_idea)
         .desired_width(width)
         .align(align)
         .return_key(YuragiShortcuts::NEW_LINE);
@@ -103,6 +108,10 @@ pub fn show(ui: &mut Ui, texts: &YuragiTexts, state: &mut EditorState) {
         memory.cursor.set_char_range(Some(egui::text::CCursorRange::one(end)));
         memory.store(ui.ctx(), id);
     } else if done || response.lost_focus() {
+        if shape.is_idea {
+            idea_keys::finish(ui, state, &shape, &text, [done, branch]);
+            return;
+        }
         let margin = 2.0 * YuragiCanvas::TEXT_MARGIN;
         let height = lay_out(ui.painter(), &shape, &text, 1.0).size().y + margin;
         let height = if has_sections { Sections::height(&text) } else { height };
@@ -141,6 +150,10 @@ fn place(shape: &Shape, frame: Rect, height: f32, zoom: f32) -> Rect {
         let tab = frame.min + vec2(frame.width() * wide, high * zoom) / 2.0;
         return Rect::from_center_size(tab, size);
     }
+    if shape.kind.is_lane() {
+        let name = Pools::name_of(shape.kind, shape.frame).size() * zoom;
+        return Rect::from_center_size(frame.min + name / 2.0, size);
+    }
     Rect::from_center_size(frame.center(), size)
 }
 
@@ -163,6 +176,10 @@ fn color(ctx: &Context, shape: &Shape) -> Color32 {
 fn text_width(shape: &Shape) -> f32 {
     if shape.has_words_below() {
         return shape.frame.width().max(YuragiCanvas::SHAPE[0]);
+    }
+    if shape.kind.is_lane() {
+        let name = Pools::name_of(shape.kind, shape.frame).width();
+        return (name - 2.0 * YuragiCanvas::TEXT_MARGIN).max(YuragiCanvas::TEXT_MARGIN);
     }
     let room = shape.frame.width() * shape.kind.text_width() - 2.0 * YuragiCanvas::TEXT_MARGIN;
     room.max(YuragiCanvas::TEXT_MARGIN)

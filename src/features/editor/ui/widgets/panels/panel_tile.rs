@@ -17,8 +17,9 @@ use super::super::painters::story_painter::StoryPainter;
 use super::super::painters::tech_painter::TechPainter;
 use super::super::painters::thing_painter::ThingLook;
 use crate::core::theme::{
-    YuragiBorders, YuragiCanvas, YuragiColors, YuragiIcon, YuragiIcons, YuragiRadius, YuragiSizes,
-    YuragiSpacing, YuragiSwatch, YuragiTheme, YuragiTypography,
+    YuragiBackdrop, YuragiBorders, YuragiCanvas, YuragiColors, YuragiDress, YuragiIcon,
+    YuragiIcons, YuragiRadius, YuragiSizes, YuragiSpacing, YuragiSwatch, YuragiTheme,
+    YuragiTypography,
 };
 use crate::core::widgets::{
     YuragiFade, YuragiFocusRing, YuragiIconButton, YuragiIconView, YuragiSpot, YuragiTooltip,
@@ -117,11 +118,30 @@ impl PanelTile {
         let place = Rect::from_center_size(room.center(), Vec2::splat(side));
         paint_in(ui.painter(), &sample(cube, place), place, 1.0, false);
         if is_on {
-            let line = Stroke::new(YuragiBorders::THICK, YuragiColors::of(ui.ctx()).selection);
-            let radius = YuragiRadius::CONTROL;
-            ui.painter().rect_stroke(response.rect, radius, line, StrokeKind::Inside);
+            chosen(ui, &response, true);
             response.widget_info(|| WidgetInfo::selected(Role::Button, true, true, name));
         }
+        response
+    }
+
+    /// A few figures as they are seen with a theme.
+    pub fn dress(
+        ui: &mut Ui,
+        dress: YuragiDress,
+        backdrop: YuragiBackdrop,
+        name: &str,
+        is_on: bool,
+    ) -> Response {
+        let (response, room) = frame(ui, name);
+        let app = YuragiTheme::current(ui.ctx());
+        let sheet = room.shrink(YuragiSpacing::GAP_4);
+        let edge = Stroke::new(YuragiBorders::THIN, YuragiColors::of(ui.ctx()).border);
+        let color = dress.color(backdrop, app);
+        ui.painter().rect(sheet, YuragiRadius::CONTROL, color, edge, StrokeKind::Inside);
+        let place = sheet.shrink(YuragiSpacing::GAP_8);
+        picture(ui.painter(), &dressed_sample(), place, dress.theme(backdrop, app));
+        chosen(ui, &response, is_on);
+        response.widget_info(|| WidgetInfo::selected(Role::RadioButton, true, is_on, name));
         response
     }
 
@@ -161,6 +181,34 @@ impl PanelTile {
         let remove = YuragiIconButton::new(YuragiIcons::CLOSE, remove).small().show(&mut ui);
         (response, remove.clicked())
     }
+}
+
+fn chosen(ui: &Ui, response: &Response, is_on: bool) {
+    if is_on {
+        let line = Stroke::new(YuragiBorders::THICK, YuragiColors::of(ui.ctx()).selection);
+        ui.painter().rect_stroke(response.rect, YuragiRadius::CONTROL, line, StrokeKind::Inside);
+    }
+}
+
+/// Three figures with their colors, joined.
+fn dressed_sample() -> Diagram {
+    let mut sample = Diagram::default();
+    let looks = [
+        (ShapeKind::Ellipse, YuragiSwatch::Vermilion),
+        (ShapeKind::Rounded, YuragiSwatch::Blue),
+        (ShapeKind::Diamond, YuragiSwatch::Green),
+    ];
+    let side = YuragiSizes::SHAPE_TILE;
+    let mut before = None;
+    for (index, (kind, swatch)) in (0_u8..).zip(looks) {
+        let x = f32::from(index) * 2.0 * side;
+        let frame = Rect::from_min_size(pos2(x, 0.0), Vec2::splat(side));
+        let id = sample.add(kind, frame, swatch);
+        if let Some(before) = before.replace(id) {
+            sample.connect(before, id);
+        }
+    }
+    sample
 }
 
 /// Where the lines of a class go in its small drawing.

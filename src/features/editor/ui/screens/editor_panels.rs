@@ -4,7 +4,7 @@ use super::super::state::{DeskState, EditorState, Habits, LibraryState};
 use super::super::widgets::{
     AnimationEditor, Canvas, CompilerWindow, ContextMenuView, CurveEditor, DropHint, ExportWindow,
     FinderWindow, FromTextWindow, MathWindow, PlayBar, PlayCanvas, SeekBar, Shortcuts, SvgWindow,
-    TimesPanel, TruthWindow, VideoWindow,
+    TimesPanel, TruthWindow, VideoWindow, start_map,
 };
 use super::desk_panels::DeskPanels;
 use super::studio_panels::StudioPanels;
@@ -173,6 +173,9 @@ impl EditorPanels {
         }
         if YuragiKeys::pressed(ui, YuragiAction::Formula) {
             state.open_math();
+        }
+        if YuragiKeys::pressed(ui, YuragiAction::MindMap) {
+            start_map(ui, texts, state);
         }
         if YuragiKeys::pressed(ui, YuragiAction::Arrange) && state.can_arrange() {
             state.arrange();

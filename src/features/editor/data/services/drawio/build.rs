@@ -92,7 +92,11 @@ impl<'a> Page<'a> {
     fn shape(&mut self, cell: &'a Cell, has_things: bool) {
         let Some(frame) = cell.frame else { return };
         let is_box = has_things && cell.style.is_container();
-        let kind = if is_box { ShapeKind::Package } else { cell.style.kind() };
+        let kind = match cell.style.kind() {
+            _ if is_box && cell.style.is_lane() => ShapeKind::Lane,
+            _ if is_box => ShapeKind::Package,
+            kind => kind,
+        };
         let size = frame.size().max(Vec2::splat(YuragiCanvas::DRAWING_LEAST));
         // A word is never cut in two because our letters are a little wider.
         let words = cell.words.split_whitespace().map(|word| word.chars().count()).max();
@@ -122,6 +126,8 @@ impl<'a> Page<'a> {
     fn table(&mut self, cell: &Cell, inside: &[&'a Cell]) -> Option<ObjectId> {
         let is_rows = cell.style.is_container()
             && !inside.is_empty()
+            // Of lanes, each one is a figure.
+            && !inside.iter().any(|one| one.style.is_container())
             && cell.style.get("childLayout").is_some_and(|way| way.ends_with("Layout"));
         let frame = cell.frame.filter(|_| is_rows)?;
         let is_table = cell.style.get("shape") == Some("table");

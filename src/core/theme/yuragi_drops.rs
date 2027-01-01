@@ -55,9 +55,9 @@ impl YuragiDrops {
     #[must_use]
     pub const fn of(theme: YuragiTheme) -> [YuragiDrop; 6] {
         let ink = match theme {
-            YuragiTheme::Light => P::INK_800,
             YuragiTheme::Dark => P::WHITE,
             YuragiTheme::HighContrast => P::BLACK,
+            _ => P::INK_800,
         };
         [
             drop([0.58, 0.36], [0.17, 0.10], 0.20, 0.0, P::VERMILION_500),

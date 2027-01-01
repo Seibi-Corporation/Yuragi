@@ -151,7 +151,7 @@ impl StillCamera {
         let step = f64::from(YuragiMotion::DARKROOM);
         self.room.run(placed.size, scale, [step, step], |ui: &mut Ui| {
             let ctx = ui.ctx().clone();
-            placed.drawing.background.color.scope(&ctx, || {
+            placed.drawing.background.scope(&ctx, || {
                 let painter = ui.painter().with_clip_rect(Rect::EVERYTHING);
                 if has_background {
                     let page = Rect::from_min_size(Pos2::ZERO, placed.size);

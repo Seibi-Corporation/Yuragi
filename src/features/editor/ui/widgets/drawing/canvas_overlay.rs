@@ -1,6 +1,6 @@
 //! What is drawn around the diagram and is not part of it.
 
-use egui::{Context, LayerId, Order, Painter, Pos2, Rect, Stroke, StrokeKind, Ui};
+use egui::{Color32, Context, LayerId, Order, Painter, Pos2, Rect, Stroke, StrokeKind, Ui};
 
 use super::super::super::super::data::models::{
     Cube, Diagram, Pattern, Shape, ShapeKind, Side, Story,
@@ -8,7 +8,7 @@ use super::super::super::super::data::models::{
 use super::super::super::super::data::services::{ConnectorRoute, Lanes};
 use super::super::super::state::{Camera, EditorState, Gesture, NewObject};
 use super::super::painters::chip_painter::ChipPainter;
-use super::super::painters::connector_painter::{ConnectorPainter, paint_route};
+use super::super::painters::connector_painter::{ConnectorPainter, line_color, paint_route};
 use super::super::painters::cube_painter::CubePainter;
 use super::super::painters::drawing_painter::DrawingPainter;
 use super::super::painters::moving_shape::{look, uncovered};
@@ -21,7 +21,8 @@ use super::super::painters::texture_painter::TexturePainter;
 use super::canvas_text::paint_text;
 use super::cube_canvas::sample;
 use crate::core::theme::{
-    YuragiBorders, YuragiCanvas, YuragiColors, YuragiRadius, YuragiSwatch, YuragiTheme,
+    YuragiBorders, YuragiCanvas, YuragiColors, YuragiMotion, YuragiRadius, YuragiSwatch,
+    YuragiTheme,
 };
 
 /// The dots or lines of the background. They thin out when the canvas is far.
@@ -224,18 +225,24 @@ pub fn picture(painter: &Painter, content: &Diagram, place: Rect, theme: YuragiT
     CubePainter::look(painter.ctx(), content);
     let Some(bounds) = content.bounds() else { return };
     let camera = Camera::picture(place, bounds);
+    let zoom = camera.zoom();
+    let outline = YuragiCanvas::OUTLINE * zoom.max(0.5);
+    let seen = || content.shapes().iter().filter(|shape| !shape.is_away());
+    // The lanes are behind everything, also behind the lines.
+    for shape in seen().filter(|shape| shape.kind.is_lane()) {
+        let (frame, colors) = (camera.rect_to_screen(shape.frame), shape.swatch.colors(theme));
+        ShapePainter::paint(painter, shape.kind, frame, colors, outline, zoom, shape.level);
+    }
     let lanes = Lanes::of(content, |shape| shape.frame);
     for one in content.connectors() {
         let end = |id| content.shape(id).filter(|shape| !shape.is_away());
         if let (Some(from), Some(to)) = (end(one.from), end(one.to)) {
             let route = lanes.route(one, (from, from.frame), (to, to.frame));
-            let color = YuragiColors::for_theme(theme).text;
+            let color = line_color(one, theme);
             ConnectorPainter { painter, camera: &camera, color }.show(one, &route);
         }
     }
-    let zoom = camera.zoom();
-    let outline = YuragiCanvas::OUTLINE * zoom.max(0.5);
-    for shape in content.shapes().iter().filter(|shape| !shape.is_away()) {
+    for shape in seen().filter(|shape| !shape.kind.is_lane()) {
         let frame = camera.rect_to_screen(shape.frame);
         PhotoPainter::paint(painter, shape, frame, zoom);
         DrawingPainter::paint(painter, shape, frame, zoom);
@@ -246,5 +253,20 @@ pub fn picture(painter: &Painter, content: &Diagram, place: Rect, theme: YuragiT
         PinPainter::paint(painter, shape, frame, zoom);
         StoryPainter::paint(painter, shape, frame);
         TechPainter::paint(painter, shape, frame);
+    }
+}
+
+/// Another theme comes little by little, as a light that grows.
+pub fn change_dress(ui: &Ui, view: Rect, color: Color32) {
+    let id = egui::Id::unique("yuragi_canvas_dress");
+    let now = ui.input(|input| input.time);
+    let known = ui.ctx().data(|data| data.get_temp::<(Color32, f64)>(id));
+    let (last, when) = known.unwrap_or((color, f64::NEG_INFINITY));
+    let when = if last == color { when } else { now };
+    ui.ctx().data_mut(|data| data.insert_temp(id, (color, when)));
+    let left = 1.0 - ((now - when) as f32 / YuragiMotion::LONG);
+    if left > 0.0 && !YuragiMotion::is_reduced(ui.ctx()) {
+        ui.painter().rect_filled(view, 0.0, color.gamma_multiply(left));
+        ui.ctx().request_repaint();
     }
 }

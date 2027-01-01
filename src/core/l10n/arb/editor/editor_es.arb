@@ -227,5 +227,12 @@
   "editorLikeHint": "Conserva sus conectores y está en todos los estados.",
   "editorAwayNamed": "{name}, no está en este estado",
   "editorStateBefore": "Estado anterior",
-  "editorStateAfter": "Estado siguiente"
+  "editorStateAfter": "Estado siguiente",
+  "editorDress": "Tema",
+  "editorDressYuragi": "Yuragi",
+  "editorDressVivid": "Vivo",
+  "editorDressPastel": "Pastel",
+  "editorDressBlueprint": "Plano",
+  "editorDressChalkboard": "Pizarrón",
+  "editorDressNeon": "Neón"
 }

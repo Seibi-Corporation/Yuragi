@@ -6,7 +6,7 @@ use egui::{Pos2, Rect, Vec2, vec2};
 use super::super::super::data::models::{
     Chip, Contour, Cube, Diagram, End, ObjectId, Shape, ShapeKind, StoryKind, Tech,
 };
-use super::super::super::data::services::{Snapping, to_cells};
+use super::super::super::data::services::{Ideas, Pools, Snapping, to_cells};
 use super::{EditorState, KnotId, KnotPart};
 use crate::core::theme::YuragiCanvas;
 
@@ -90,7 +90,9 @@ pub enum Gesture {
 
 impl EditorState {
     pub fn start_move(&mut self, start: Pos2) {
-        let free = self.selected_shapes().filter(|shape| !shape.is_locked);
+        let ids = self.that_move_with(self.selection.ids());
+        let all = ids.iter().filter_map(|id| self.diagram.shape(*id));
+        let free = all.filter(|shape| !self.diagram.is_locked(shape.id));
         let frames: Vec<_> = free.map(|shape| (shape.id, shape.frame)).collect();
         let ids: Vec<_> = frames.iter().map(|(id, _)| *id).collect();
         self.start(Gesture::Move { start, frames });
@@ -140,9 +142,7 @@ impl EditorState {
                 let keeps = |shape: &Shape| shape.picture.is_some() || shape.is_math();
                 let even = even != self.diagram.shape(id).is_some_and(keeps);
                 let resized = resize(frame, grip, pointer - start, free, even);
-                if let Some(shape) = self.diagram.shape_mut(id) {
-                    shape.frame = resized;
-                }
+                self.resize_to(id, resized);
             }
             Some(Gesture::Connect { from, .. }) => {
                 self.gesture = Some(Gesture::Connect { from, pointer });
@@ -209,7 +209,12 @@ impl EditorState {
         if let Some(Gesture::Stretch { frames, .. }) = &gesture {
             self.finish_stretch(frames);
         }
+        if matches!(gesture, Some(Gesture::Move { .. })) {
+            self.drop_idea(pointer);
+        }
         if let Some(before) = &self.before_gesture {
+            Ideas::arrange(&mut self.diagram);
+            Pools::settle(before, &mut self.diagram);
             self.diagram.carry_states(before, self.reach);
             to_cells(&mut self.diagram);
             self.diagram.settle(before, self.layer());

@@ -11,6 +11,7 @@ use super::chip_fields::ChipFields;
 use super::connector_fields::ConnectorFields;
 use super::cube_fields::CubeFields;
 use super::figure_fields::FigureFields;
+use super::idea_fields::IdeaFields;
 use super::inspector_parts::InspectorParts;
 use super::place_fields::PlaceFields;
 use super::state_fields::StateFields;
@@ -63,6 +64,12 @@ impl Inspector {
                 return;
             }
             if let Some(shape) = &single {
+                if shape.is_idea {
+                    IdeaFields::show(ui, texts, state, shape.id);
+                }
+                if shape.kind.is_lane() {
+                    IdeaFields::lane(ui, texts, state, shape.id);
+                }
                 PlaceFields::level(ui, texts, state, shape);
                 FigureFields::points(ui, texts, state, shape);
                 ChipFields::show(ui, texts, state, shape);

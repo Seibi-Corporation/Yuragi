@@ -100,7 +100,9 @@ fn with_dots(ui: &Ui, state: &mut EditorState) -> Option<Shape> {
     // While the button is down it stays the same: a quick drag leaves the shape
     // before the connector begins.
     if !ui.input(|input| input.pointer.any_down() || input.pointer.any_released()) {
-        state.dots = under_pointer(ui, state).or_else(|| state.single_shape()).map(|one| one.id);
+        state.dots = under_pointer(ui, state)
+            .or_else(|| state.single_shape().filter(|shape| !shape.kind.is_lane()))
+            .map(|one| one.id);
     }
     let is_free = matches!(state.gesture(), None | Some(Gesture::Connect { .. }));
     let is_single = state.selection().ids().len() < 2;
@@ -113,7 +115,10 @@ fn under_pointer<'a>(ui: &Ui, state: &'a EditorState) -> Option<&'a Shape> {
     // The selected one wins, so its dots do not jump to a neighbor.
     let shapes = state.diagram().shapes().iter().rev().map(AsRef::as_ref);
     let mut near = state.single_shape().into_iter().chain(shapes);
-    near.find(|shape| state.camera.rect_to_screen(shape.frame).expand(reach).contains(place))
+    near.find(|shape| {
+        !shape.kind.is_lane()
+            && state.camera.rect_to_screen(shape.frame).expand(reach).contains(place)
+    })
 }
 
 fn dots(ui: &Ui, state: &mut EditorState, shape: &Shape) {

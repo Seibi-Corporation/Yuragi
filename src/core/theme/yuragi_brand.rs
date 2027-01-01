@@ -45,7 +45,7 @@ impl YuragiBrand {
     pub const fn horizontal(theme: YuragiTheme) -> YuragiLogoFile {
         match theme {
             YuragiTheme::Dark => Self::HORIZONTAL_ON_INK,
-            YuragiTheme::Light | YuragiTheme::HighContrast => Self::HORIZONTAL_FULL_COLOR,
+            _ => Self::HORIZONTAL_FULL_COLOR,
         }
     }
 
@@ -53,7 +53,7 @@ impl YuragiBrand {
     pub const fn symbol(theme: YuragiTheme) -> YuragiLogoFile {
         match theme {
             YuragiTheme::Dark => Self::SYMBOL_ON_INK,
-            YuragiTheme::Light | YuragiTheme::HighContrast => Self::SYMBOL_FULL_COLOR,
+            _ => Self::SYMBOL_FULL_COLOR,
         }
     }
 }

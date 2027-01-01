@@ -1,0 +1,9 @@
+{
+  "@@locale": "it",
+  "lanesOne": "Corsia",
+  "lanesDown": "Colonna",
+  "lanesAdd": "Aggiungi una corsia",
+  "lanesBefore": "Mettila prima",
+  "lanesAfter": "Mettila dopo",
+  "lanesHint": "Ciò che è su una corsia va con lei. Le corsie che si toccano si muovono insieme e hanno la stessa larghezza."
+}

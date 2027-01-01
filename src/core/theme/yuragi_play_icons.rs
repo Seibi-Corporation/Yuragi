@@ -164,6 +164,28 @@ impl YuragiIcons {
         ]],
         &[],
     );
+    /// An idea, and what comes from it on both sides.
+    pub const MAP: YuragiIcon = icon(
+        "map",
+        &[
+            &[(9.0, 9.0), (15.0, 9.0), (15.0, 15.0), (9.0, 15.0), (9.0, 9.0)],
+            &[(15.0, 12.0), (18.0, 12.0), (18.0, 5.0), (21.0, 5.0)],
+            &[(18.0, 12.0), (18.0, 19.0), (21.0, 19.0)],
+            &[(9.0, 12.0), (3.0, 12.0)],
+        ],
+        &[],
+    );
+    /// One place up, and one place down.
+    pub const RISE: YuragiIcon = icon(
+        "rise",
+        &[&[(12.0, 20.0), (12.0, 4.0)], &[(6.0, 10.0), (12.0, 4.0), (18.0, 10.0)]],
+        &[],
+    );
+    pub const SINK: YuragiIcon = icon(
+        "sink",
+        &[&[(12.0, 4.0), (12.0, 20.0)], &[(6.0, 14.0), (12.0, 20.0), (18.0, 14.0)]],
+        &[],
+    );
     /// Lines of words that end in a shape.
     pub const FROM_TEXT: YuragiIcon = icon(
         "from_text",

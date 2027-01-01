@@ -77,7 +77,9 @@ impl ShapePainter {
             | ShapeKind::Start
             | ShapeKind::Finish
             | ShapeKind::Lifeline
-            | ShapeKind::Hexagon => {
+            | ShapeKind::Hexagon
+            | ShapeKind::Lane
+            | ShapeKind::LaneDown => {
                 uml_painter::figure(painter, kind, frame, colors, stroke, zoom);
             }
             ShapeKind::Meter => part_painter::meter(painter, frame, colors, stroke, level),

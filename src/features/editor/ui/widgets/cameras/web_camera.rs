@@ -1,11 +1,11 @@
 use egui::{Painter, Pos2, Rect, Ui, Vec2};
 use serde::Serialize;
 
-use super::super::super::super::data::models::{Diagram, ObjectId, Shape};
+use super::super::super::super::data::models::{Connector, Diagram, ObjectId, Shape};
 use super::super::super::super::data::services::Lanes;
 use super::super::super::state::{Camera, ExportOrder};
 use super::super::drawing::canvas_overlay::picture_with_words;
-use super::super::painters::connector_painter::ConnectorPainter;
+use super::super::painters::connector_painter::{ConnectorPainter, line_color};
 use super::darkroom::{Darkroom, ExportLooks};
 use super::web_things::{WebAnimation, WebPage, WebTeller};
 use crate::core::errors::Failure;
@@ -67,7 +67,7 @@ impl WebCamera {
         let animations = teller.animations;
         let book = WebBook { pages, animations, first: order.first, words };
         let book = serde_json::to_string(&book).map_err(|_| Failure::ExportFailed)?;
-        let back = order.pages.first().map(|(_, page)| page.background.color);
+        let back = order.pages.first().map(|(_, page)| page.background);
         let colors = back.map_or_else(
             || YuragiColors::for_theme(looks.theme),
             |color| color.scope(&camera.room.ctx, || YuragiColors::of(&camera.room.ctx)),
@@ -105,16 +105,17 @@ impl WebCamera {
             let Some(one) = page.connector(id) else { return };
             if let (Some(from), Some(to)) = (end(one.from), end(one.to)) {
                 let route = lanes.route(one, (from, from.frame), (to, to.frame));
-                let color = YuragiColors::for_theme(theme).text;
+                let color = line_color(one, theme);
                 ConnectorPainter { painter, camera: &camera, color }.show(one, &route);
             }
         })
     }
 
     /// The color of the words and the lines of a page.
-    pub(super) fn ink(&self, page: &Diagram) -> String {
+    pub(super) fn ink(&self, page: &Diagram, one: &Connector) -> String {
         let ctx = &self.room.ctx;
-        WebSheet::color(page.background.color.scope(ctx, || YuragiColors::of(ctx).text))
+        let ink = || line_color(one, YuragiTheme::current(ctx));
+        WebSheet::color(page.background.scope(ctx, ink))
     }
 
     fn code(
@@ -123,7 +124,7 @@ impl WebCamera {
         paint: impl Fn(&Painter, YuragiTheme),
     ) -> Result<String, Failure> {
         let step = f64::from(YuragiMotion::DARKROOM);
-        let background = page.background.color;
+        let background = page.background;
         let size = self.size;
         let shoot = |room: &Darkroom| {
             room.run(size, YuragiSizes::PATCH_SCALE, [step, step], |ui: &mut Ui| {

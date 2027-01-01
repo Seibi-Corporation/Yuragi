@@ -96,7 +96,7 @@ impl YuragiSizes {
     /// solid what is behind them is.
     pub const SUBTITLES_VIEW: f32 = 720.0;
     pub const SUBTITLES_WIDE: f32 = 0.72;
-    pub const SUBTITLES_UP: f32 = 0.11;
+    pub const SUBTITLES_UP: f32 = 0.125;
     pub const SUBTITLES_SOLID: f32 = 0.9;
     /// The window with the notes of who presents.
     pub const NOTES: [f32; 2] = [520.0, 420.0];

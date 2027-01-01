@@ -24,6 +24,8 @@ pub enum Change {
     Film,
     Texture,
     Paint,
+    /// A new idea, and the words that it is born with.
+    Idea,
 }
 
 /// The diagrams before and after the current one.

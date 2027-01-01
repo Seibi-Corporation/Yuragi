@@ -25,6 +25,7 @@ pub enum YuragiAction {
     Record,
     FromText,
     Formula,
+    MindMap,
     Arrange,
     Blocks,
     Library,
@@ -56,7 +57,7 @@ pub enum YuragiAction {
 }
 
 impl YuragiAction {
-    pub const ALL: [Self; 46] = [
+    pub const ALL: [Self; 47] = [
         Self::Find,
         Self::Menu,
         Self::New,
@@ -75,6 +76,7 @@ impl YuragiAction {
         Self::Record,
         Self::FromText,
         Self::Formula,
+        Self::MindMap,
         Self::Arrange,
         Self::Blocks,
         Self::Library,
@@ -128,6 +130,7 @@ impl YuragiAction {
             Self::Record => command_shift(Key::R),
             Self::FromText => command_shift(Key::D),
             Self::Formula => command_shift(Key::M),
+            Self::MindMap => command_shift(Key::I),
             Self::Arrange => command_shift(Key::A),
             Self::Blocks => command(Key::B),
             Self::Library => command_shift(Key::L),
@@ -192,6 +195,7 @@ impl YuragiAction {
             Self::Record => texts.record_title,
             Self::FromText => texts.reading_title,
             Self::Formula => texts.math_title,
+            Self::MindMap => texts.ideas_title,
             Self::Arrange => texts.reading_arrange,
             Self::Blocks => texts.blocks_title,
             Self::Library => texts.library_title,

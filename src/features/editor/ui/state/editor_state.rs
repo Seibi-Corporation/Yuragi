@@ -1,7 +1,9 @@
 use egui::{Context, Rect, Vec2};
 
 use super::super::super::data::models::{Diagram, Noise, ObjectId, Reach, Shape};
-use super::super::super::data::services::{Arrange, Guide, Player, TruthTable, to_cells};
+use super::super::super::data::services::{
+    Arrange, Guide, Ideas, Player, Pools, TruthTable, to_cells,
+};
 use super::{
     AnimationEditing, Arrivals, BlocksTable, Camera, Change, CircuitTree, Compiling, CubeBrush,
     CurveEditing, ExportDesk, FromText, Gesture, Held, History, Learning, PageTurn, PanelGroup,
@@ -274,6 +276,8 @@ impl EditorState {
         self.stop_acting();
         let before = self.diagram.clone();
         let result = edit(&mut self.diagram);
+        Ideas::arrange(&mut self.diagram);
+        Pools::settle(&before, &mut self.diagram);
         self.diagram.carry_states(&before, self.reach);
         to_cells(&mut self.diagram);
         self.diagram.settle(&before, self.layer());

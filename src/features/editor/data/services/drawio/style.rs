@@ -33,6 +33,11 @@ impl Style {
         self.has("group")
     }
 
+    /// Its name is on the left, as in the lanes of a process.
+    pub fn is_lane(&self) -> bool {
+        self.get("horizontal") == Some("0")
+    }
+
     /// A box with a title, and other things inside.
     pub fn is_container(&self) -> bool {
         self.has("swimlane") || self.get("shape").is_some_and(|shape| shape == "table")

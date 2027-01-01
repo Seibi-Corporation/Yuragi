@@ -1033,5 +1033,33 @@
   "editorStateAfter": "Next state",
   "@editorStateAfter": {
     "description": "Button: shows the next state."
+  },
+  "editorDress": "Theme",
+  "@editorDress": {
+    "description": "The whole look of a diagram: its background and its colors"
+  },
+  "editorDressYuragi": "Yuragi",
+  "@editorDressYuragi": {
+    "description": "The look of a diagram with the colors of the app"
+  },
+  "editorDressVivid": "Vivid",
+  "@editorDressVivid": {
+    "description": "A look with solid colors"
+  },
+  "editorDressPastel": "Pastel",
+  "@editorDressPastel": {
+    "description": "A look with soft colors"
+  },
+  "editorDressBlueprint": "Blueprint",
+  "@editorDressBlueprint": {
+    "description": "A look with white lines on blue, as the plan of a house"
+  },
+  "editorDressChalkboard": "Chalkboard",
+  "@editorDressChalkboard": {
+    "description": "A look with lines on a green board"
+  },
+  "editorDressNeon": "Neon",
+  "@editorDressNeon": {
+    "description": "A look with lines of light at night"
   }
 }

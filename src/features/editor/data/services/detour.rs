@@ -20,7 +20,7 @@ impl Detour {
         if diagram.shapes().len() * diagram.connectors().len() > MOST {
             return Vec::new();
         }
-        let is_solid = |shape: &&Shape| shape.kind != ShapeKind::Lifeline;
+        let is_solid = |shape: &&Shape| shape.kind != ShapeKind::Lifeline && !shape.kind.is_lane();
         let shapes = diagram.shapes().iter().map(AsRef::as_ref).filter(is_solid);
         shapes.map(|shape| (shape, frame(shape))).collect()
     }

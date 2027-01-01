@@ -1,0 +1,27 @@
+{
+  "@@locale": "en",
+  "lanesOne": "Lane",
+  "@lanesOne": {
+    "description": "A row of a process, with the name of who does it on the left"
+  },
+  "lanesDown": "Column",
+  "@lanesDown": {
+    "description": "A lane that goes down, with its name above"
+  },
+  "lanesAdd": "Add a lane",
+  "@lanesAdd": {
+    "description": "Button: one more lane after this one"
+  },
+  "lanesBefore": "Move it back",
+  "@lanesBefore": {
+    "description": "Button: this lane changes its place with the one before"
+  },
+  "lanesAfter": "Move it on",
+  "@lanesAfter": {
+    "description": "Button: this lane changes its place with the one after"
+  },
+  "lanesHint": "What is over a lane goes with it. The lanes that touch move together and keep the same width.",
+  "@lanesHint": {
+    "description": "How the lanes of a process work"
+  }
+}

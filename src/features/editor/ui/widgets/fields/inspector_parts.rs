@@ -160,14 +160,23 @@ fn actions(ui: &mut Ui, texts: &YuragiTexts, state: &mut EditorState, shape: &Sh
     }
 }
 
-fn swatches(ui: &mut Ui, texts: &YuragiTexts, state: &mut EditorState) {
-    // As they look on the canvas, which can be dark in a light app.
-    let theme = state.diagram().background.color.theme(YuragiTheme::current(ui.ctx()));
-    let choices = YuragiSwatch::ALL.map(|value| YuragiSwatchChoice {
+/// The colors of the palette, as they look on the canvas, which can be dark in a
+/// light app.
+pub fn swatch_choices<'a>(
+    ui: &Ui,
+    texts: &'a YuragiTexts,
+    state: &EditorState,
+) -> [YuragiSwatchChoice<'a, YuragiSwatch>; YuragiSwatch::ALL.len()] {
+    let theme = state.diagram().background.theme(YuragiTheme::current(ui.ctx()));
+    YuragiSwatch::ALL.map(|value| YuragiSwatchChoice {
         value,
         label: swatch_name(value, texts),
         colors: value.colors(theme),
-    });
+    })
+}
+
+fn swatches(ui: &mut Ui, texts: &YuragiTexts, state: &mut EditorState) {
+    let choices = swatch_choices(ui, texts, state);
     // The colors that an SVG brought are not one of these.
     let own = |shape: &Shape| {
         let paint = shape.drawing.as_ref().and_then(|one| one.paint());

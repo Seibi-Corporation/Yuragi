@@ -41,6 +41,8 @@
       });
       this.svg.hidden = true;
       this.svg.setAttribute("hidden", "");
+      // The lanes go under everything, also under the lines.
+      this.under = make("g", {}, this.svg);
       const lines = make("g", {}, this.svg);
       for (const line of page.lines) this.addLine(line, lines);
       for (const shape of page.shapes) this.addShape(shape);
@@ -53,7 +55,8 @@
     }
 
     addShape(shape) {
-      const node = make("g", { class: "thing" }, this.svg);
+      const isLane = shape.kind.startsWith("lane");
+      const node = make("g", { class: "thing" }, isLane ? this.under : this.svg);
       // Where it can be pressed, also between its lines.
       const hit = shape.does ? make("rect", { class: "hit" }, node) : null;
       const pose = make("g", { class: "pose" }, node);

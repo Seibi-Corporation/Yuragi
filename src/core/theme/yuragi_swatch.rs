@@ -63,8 +63,11 @@ impl YuragiSwatch {
             Self::Blue => P::BLUE_300,
             Self::Crimson => P::CRIMSON_300,
             Self::Ink => match theme {
-                YuragiTheme::Dark => P::INK_800,
-                YuragiTheme::Light | YuragiTheme::HighContrast => P::WHITE,
+                YuragiTheme::Light
+                | YuragiTheme::HighContrast
+                | YuragiTheme::Vivid
+                | YuragiTheme::Pastel => P::WHITE,
+                _ => P::INK_800,
             },
         };
         let base = self.base(theme);
@@ -100,7 +103,47 @@ impl YuragiSwatch {
                 Self::Crimson => colors(P::WHITE, P::CRIMSON_700, P::BLACK),
                 Self::Ink => colors(P::BLACK, P::BLACK, P::WHITE),
             },
+            YuragiTheme::Vivid => match self {
+                Self::Paper => colors(P::INK_50, P::INK_800, P::INK_800),
+                Self::Vermilion => colors(P::VERMILION_600, P::VERMILION_600, P::WHITE),
+                Self::Amber => colors(P::AMBER_400, P::AMBER_800, P::INK_800),
+                Self::Green => colors(P::GREEN_700, P::GREEN_700, P::WHITE),
+                Self::Blue => colors(P::BLUE_600, P::BLUE_600, P::WHITE),
+                Self::Crimson => colors(P::CRIMSON_600, P::CRIMSON_600, P::WHITE),
+                Self::Ink => colors(P::INK_800, P::INK_800, P::WHITE),
+            },
+            YuragiTheme::Pastel => match self {
+                Self::Paper => colors(P::WHITE, P::INK_800, P::INK_800),
+                Self::Vermilion => colors(P::VERMILION_300, P::VERMILION_800, P::INK_800),
+                Self::Amber => colors(P::AMBER_400, P::AMBER_800, P::INK_800),
+                Self::Green => colors(P::GREEN_300, P::GREEN_800, P::INK_800),
+                Self::Blue => colors(P::BLUE_300, P::BLUE_700, P::INK_800),
+                Self::Crimson => colors(P::CRIMSON_300, P::CRIMSON_700, P::INK_900),
+                Self::Ink => colors(P::INK_800, P::INK_800, P::WHITE),
+            },
+            YuragiTheme::Blueprint => self.lines(P::BLUE_900, P::WHITE),
+            YuragiTheme::Chalkboard => self.lines(P::GREEN_900, P::WHITE),
+            YuragiTheme::Neon => {
+                let YuragiSwatchColors { outline, .. } = self.lines(P::INK_900, P::WHITE);
+                self.lines(P::INK_900, outline)
+            }
         }
+    }
+}
+
+impl YuragiSwatch {
+    /// Only its outline, over the background.
+    const fn lines(self, back: Color32, text: Color32) -> YuragiSwatchColors {
+        let outline = match self {
+            Self::Paper => P::WHITE,
+            Self::Vermilion => P::VERMILION_400,
+            Self::Amber => P::AMBER_400,
+            Self::Green => P::GREEN_300,
+            Self::Blue => P::BLUE_300,
+            Self::Crimson => P::CRIMSON_300,
+            Self::Ink => return colors(P::INK_100, P::INK_100, P::INK_800),
+        };
+        colors(back, outline, text)
     }
 }
 

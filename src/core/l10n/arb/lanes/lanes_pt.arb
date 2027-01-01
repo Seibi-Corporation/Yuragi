@@ -1,0 +1,9 @@
+{
+  "@@locale": "pt",
+  "lanesOne": "Raia",
+  "lanesDown": "Coluna",
+  "lanesAdd": "Adicionar uma raia",
+  "lanesBefore": "Pôr antes",
+  "lanesAfter": "Pôr depois",
+  "lanesHint": "O que está sobre uma raia vai com ela. As raias que se tocam se movem juntas e têm a mesma largura."
+}

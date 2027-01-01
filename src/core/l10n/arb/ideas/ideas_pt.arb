@@ -1,0 +1,12 @@
+{
+  "@@locale": "pt",
+  "ideasTitle": "Mapa mental",
+  "ideasAbout": "Ideias que se ramificam e se arrumam sozinhas.",
+  "ideasFirst": "Ideia central",
+  "ideasBranch": "Adicionar um ramo",
+  "ideasBeside": "Adicionar uma ao lado",
+  "ideasUp": "Subir",
+  "ideasDown": "Descer",
+  "ideasHint": "Tab adiciona um ramo e Enter uma ao lado. As setas vão de uma a outra, e com Shift mudam a ordem. Escape sai do mapa.",
+  "ideasOne": "Ideia"
+}

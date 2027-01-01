@@ -96,6 +96,9 @@ impl EditorState {
             if let Some(shape) = diagram.shape_mut(id) {
                 shape.text = words;
             }
+            if kind.is_lane() {
+                diagram.send_to_back(&[id]);
+            }
             id
         });
         self.select([id]);

@@ -1,0 +1,12 @@
+{
+  "@@locale": "it",
+  "ideasTitle": "Mappa mentale",
+  "ideasAbout": "Idee che si ramificano e si ordinano da sole.",
+  "ideasFirst": "Idea centrale",
+  "ideasBranch": "Aggiungi un ramo",
+  "ideasBeside": "Aggiungine una accanto",
+  "ideasUp": "Spostala su",
+  "ideasDown": "Spostala giù",
+  "ideasHint": "Tab aggiunge un ramo e Invio una accanto. Le frecce vanno da una all’altra, e con Maiusc cambiano l’ordine. Esc esce dalla mappa.",
+  "ideasOne": "Idea"
+}

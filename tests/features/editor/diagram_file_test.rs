@@ -1,5 +1,5 @@
 use yuragi::core::errors::Failure;
-use yuragi::core::theme::YuragiBackdrop;
+use yuragi::core::theme::{YuragiBackdrop, YuragiDress};
 use yuragi::features::editor::{Background, Diagram, DiagramFile, EditorState, Pattern, WorkDraft};
 
 use crate::helpers::sample_diagram::draw_sample;
@@ -13,7 +13,11 @@ fn read(text: &str) -> Result<Diagram, Failure> {
 fn everything_that_is_drawn_comes_back() {
     let mut state = EditorState::default();
     draw_sample(&mut state);
-    state.set_background(Background { color: YuragiBackdrop::Blue, pattern: Pattern::Lines });
+    state.set_background(Background {
+        color: YuragiBackdrop::Blue,
+        pattern: Pattern::Lines,
+        dress: YuragiDress::Neon,
+    });
     let text = serde_json::to_string(&DiagramFile::from_diagram(state.diagram())).unwrap();
     assert_eq!(&read(&text).unwrap(), state.diagram());
 }

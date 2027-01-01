@@ -1,8 +1,7 @@
 use std::time::Duration;
 
 use egui::{
-    CursorIcon, EventFilter, Key, Modifiers, Rect, Response, Role, Sense, Ui, UiBuilder, Vec2,
-    WidgetInfo,
+    CursorIcon, EventFilter, Key, Modifiers, Rect, Response, Role, Sense, Ui, UiBuilder, WidgetInfo,
 };
 
 use super::super::super::super::data::models::{ChipKind, Diagram, Shape, ShapeKind};
@@ -10,7 +9,7 @@ use super::super::super::super::data::services::{Devices, Lanes, Player};
 use super::super::super::state::{Camera, EditorState, Stage};
 use super::super::names::chip_names::spoken_reading;
 use super::super::names::editor_names::shape_name;
-use super::super::painters::connector_painter::ConnectorPainter;
+use super::super::painters::connector_painter::{ConnectorPainter, line_color};
 use super::super::painters::cube_painter::CubePainter;
 use super::super::painters::fork_painter::ForkPainter;
 use super::super::painters::moving_shape::{paint_leaving, paint_moving};
@@ -22,11 +21,12 @@ use super::canvas_overlay::pattern;
 use super::device_keys;
 use super::in_view::InView;
 use super::page_turner::PageTurner;
+use super::part_hands::{drag, hold};
 use super::show_tools::ShowTools;
 use super::story_keys;
 use super::used::Used;
 use crate::core::l10n::YuragiTexts;
-use crate::core::theme::{YuragiCanvas, YuragiColors, YuragiRadius};
+use crate::core::theme::{YuragiCanvas, YuragiColors, YuragiRadius, YuragiTheme};
 use crate::core::widgets::YuragiFocusRing;
 
 /// The diagram while it is used: its parts answer to who presses them.
@@ -47,7 +47,7 @@ impl PlayCanvas {
         let ui = &mut ui.new_child(UiBuilder::new().max_rect(view));
         ui.set_clip_rect(view);
         let ctx = ui.ctx().clone();
-        let backdrop = state.diagram().background.color;
+        let backdrop = state.diagram().background;
         let used = backdrop.scope(&ctx, || {
             navigate(ui, view, state);
             let camera = PageTurner::show(ui, state);
@@ -78,13 +78,20 @@ fn draw(
     let area = InView::area(camera);
     CubePainter::look(ui.ctx(), diagram);
     TechPainter::set_alive(ui.ctx(), true);
+    // The lanes go under everything, also under the lines.
+    let lanes = diagram.shapes().iter().filter(|shape| shape.kind.is_lane());
+    for shape in lanes.filter(|shape| !player.is_hidden(shape.id) && !player.is_gone(shape.id)) {
+        paint_moving(ui.painter(), shape, camera, stage, true);
+    }
     connectors(ui, player, diagram, camera, stage, area);
     let mut used = None;
     let mut focused = None;
     for shape in diagram.shapes().iter().filter(|shape| !player.is_gone(shape.id)) {
         let is_hidden = player.is_hidden(shape.id);
         if area.intersects(shape.frame) || !stage.is_empty() {
-            paint_moving(ui.painter(), shape, camera, stage, true);
+            if !shape.kind.is_lane() {
+                paint_moving(ui.painter(), shape, camera, stage, true);
+            }
             if is_hidden {
                 continue;
             }
@@ -143,7 +150,7 @@ fn connectors(
     stage: &Stage,
     area: Rect,
 ) {
-    let colors = YuragiColors::of(ui.ctx());
+    let (colors, theme) = (YuragiColors::of(ui.ctx()), YuragiTheme::current(ui.ctx()));
     let mut forks = ForkPainter::default();
     let lanes = Lanes::of(diagram, |shape| stage.seen(shape));
     for one in diagram.connectors() {
@@ -163,7 +170,7 @@ fn connectors(
             forks.add(one, &route, color);
             continue;
         }
-        let color = if from.is_on() { colors.selection } else { colors.text };
+        let color = if from.is_on() { colors.selection } else { line_color(one, theme) };
         let color = color.gamma_multiply(stage.line_part(one, from, to));
         ConnectorPainter { painter: ui.painter(), camera, color }.show(one, &route);
     }
@@ -188,59 +195,6 @@ fn part(ui: &Ui, texts: &YuragiTexts, shape: &Shape, frame: Rect, is_movable: bo
         ui.set_cursor_icon(CursorIcon::PointingHand);
     }
     response
-}
-
-/// It goes with the pointer, or with the arrows when it has the keyboard.
-fn drag(ui: &Ui, response: &Response, shape: &Shape, camera: &Camera) -> Option<Used> {
-    if response.dragged() {
-        let by = response.drag_delta() / camera.zoom();
-        return (by != Vec2::ZERO).then_some(Used::Dragged(shape.id, by, false));
-    }
-    if response.drag_stopped() {
-        return Some(Used::Dragged(shape.id, Vec2::ZERO, true));
-    }
-    if !response.has_focus() || shape.kind == ShapeKind::Slider {
-        return None;
-    }
-    let filter =
-        EventFilter { horizontal_arrows: true, vertical_arrows: true, ..Default::default() };
-    ui.memory_mut(|memory| memory.set_focus_lock_filter(response.id, filter));
-    let keys = [
-        (Key::ArrowUp, Vec2::UP),
-        (Key::ArrowDown, Vec2::DOWN),
-        (Key::ArrowLeft, Vec2::LEFT),
-        (Key::ArrowRight, Vec2::RIGHT),
-    ];
-    let by = keys.into_iter().fold(Vec2::ZERO, |by, (key, way)| {
-        let times = ui.input_mut(|input| input.count_and_consume_key(Modifiers::NONE, key));
-        by + way * times as f32 * YuragiCanvas::SNAP * 2.0
-    });
-    (by != Vec2::ZERO).then_some(Used::Dragged(shape.id, by, true))
-}
-
-/// A button that is on only while it is held, with the pointer or the keyboard.
-fn hold(ui: &Ui, response: &Response, shape: &Shape, player: &Player) -> Option<Used> {
-    let is_plate = Player::is_held_cube(shape);
-    if !is_plate {
-        shape.chip.filter(|chip| chip.kind.is_pressed())?;
-    }
-    let by_keys = response.has_focus()
-        && ui.input(|input| input.key_down(Key::Space) || input.key_down(Key::Enter));
-    let is_down = response.is_pointer_button_down_on() || by_keys;
-    let was = if is_plate {
-        player.world().and_then(|world| world.get(shape.id)).is_some_and(|one| one.is_held)
-    } else {
-        player.circuit().is_some_and(|circuit| circuit.is_pressed(shape.id))
-    };
-    // The table can press it too, and that stays until something is let go.
-    let is_let_go = ui.input(|input| {
-        let keys = [Key::Space, Key::Enter].into_iter().any(|key| input.key_released(key));
-        input.pointer.any_released() || keys
-    });
-    if was && !is_let_go {
-        return None;
-    }
-    (is_down != was).then_some(Used::Held(shape.id, is_down))
 }
 
 /// Says what a probe or a screen shows to who hears it.

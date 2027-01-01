@@ -62,8 +62,18 @@ impl YuragiBackdrop {
     /// Draws with the colors that go on this background.
     pub fn scope<R>(self, ctx: &Context, draw: impl FnOnce() -> R) -> R {
         let app = YuragiTheme::current(ctx);
-        self.theme(app).set_current(ctx);
-        ctx.data_mut(|data| data.insert_temp(id(), Some(self.color(app))));
+        Self::draw_on(ctx, self.theme(app), self.color(app), draw)
+    }
+
+    pub(super) fn draw_on<R>(
+        ctx: &Context,
+        theme: YuragiTheme,
+        color: Color32,
+        draw: impl FnOnce() -> R,
+    ) -> R {
+        let app = YuragiTheme::current(ctx);
+        theme.set_current(ctx);
+        ctx.data_mut(|data| data.insert_temp(id(), Some(color)));
         let result = draw();
         ctx.data_mut(|data| data.insert_temp(id(), None::<Color32>));
         app.set_current(ctx);

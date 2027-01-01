@@ -1,0 +1,39 @@
+{
+  "@@locale": "en",
+  "ideasTitle": "Mind map",
+  "@ideasTitle": {
+    "description": "Name of the diagram where ideas come from others, and the button that starts one"
+  },
+  "ideasAbout": "Ideas that branch and put themselves in order.",
+  "@ideasAbout": {
+    "description": "What a mind map is, in one line"
+  },
+  "ideasFirst": "Main idea",
+  "@ideasFirst": {
+    "description": "Words of the first idea of a new mind map"
+  },
+  "ideasBranch": "Add a branch",
+  "@ideasBranch": {
+    "description": "Button: an idea that comes from this one"
+  },
+  "ideasBeside": "Add one beside",
+  "@ideasBeside": {
+    "description": "Button: an idea that comes from the same one as this"
+  },
+  "ideasUp": "Move it up",
+  "@ideasUp": {
+    "description": "Button: the idea goes before the one above"
+  },
+  "ideasDown": "Move it down",
+  "@ideasDown": {
+    "description": "Button: the idea goes after the one below"
+  },
+  "ideasHint": "Tab adds a branch and Enter one beside. The arrows go from one to another, and with Shift they change its order. Escape leaves the map.",
+  "@ideasHint": {
+    "description": "The keys of a mind map"
+  },
+  "ideasOne": "Idea",
+  "@ideasOne": {
+    "description": "Name of one idea of a mind map"
+  }
+}

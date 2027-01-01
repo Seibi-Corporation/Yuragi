@@ -8,6 +8,7 @@ pub mod code_field;
 pub mod connector_fields;
 pub mod cube_fields;
 pub mod figure_fields;
+pub mod idea_fields;
 pub mod inspector;
 pub mod inspector_parts;
 pub mod link_fields;

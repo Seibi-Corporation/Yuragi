@@ -9,6 +9,7 @@ use super::super::names::editor_names::short_name;
 use super::super::panels::editor_command::EditorCommand;
 use super::canvas::object_id;
 use super::canvas_text::field_id;
+use super::idea_keys;
 use crate::core::constants::YuragiShortcuts;
 use crate::core::l10n::YuragiTexts;
 use crate::core::shortcuts::{YuragiAction, YuragiKeys};
@@ -83,7 +84,9 @@ impl Shortcuts {
             state.diagram().shapes().iter().any(|shape| object_id(shape.id) == focused)
         });
         if on_canvas {
-            arrows(ui, state);
+            if !idea_keys::arrows(ui, state) {
+                arrows(ui, state);
+            }
             if !turn(ui, state) {
                 write(ui, state);
             }

@@ -26,14 +26,14 @@ pub use data::services::{
     CodeProblem, CodeProblemKind, Combining, CompileProblem, CompileProblemKind, Compiled,
     ConnectorRoute, CubeLook, CubeNews, CubePack, Cue, DEMO_SIZE, Devices, DiagramFile, DigitShape,
     DrawingMaker, DrawingMesh, Drawio, DrawnPicture, Example, Figure, FilmText, Fork, Found, Graph,
-    Guide, ImageTracer, Lanes, LibraryFile, Line, LinePath, Logic, Logo, LogoPack, MATH_EXAMPLES,
-    MATH_SIGNS, MathProblem, Mood, MotionProblem, MotionProblemKind, MotionText, NoiseMaker,
-    Outline, PackFile, PackReader, PictureReader, PictureSource, Player, Processor, Prop, PropKind,
-    STORY_SIZE, Scene, Sections, Seeking, Shot, SkinMaker, Snapping, SoundMixer, SoundReader,
-    SvgProblem, SvgReader, SvgWriter, TECHS, TechPlaces, Telling, TextKind, TextProblem,
-    TextProblemKind, Token, Tone, ToneMixer, Toward, Trace, Traces, TruthTable, Typesetter,
-    UnfoldWords, World, cell_at, circuit, copy_of, corner_of, cut, demo, particles, picture_of,
-    piece, scenes, story_place, story_steps, techs, unfold,
+    Guide, IdeaSide, Ideas, ImageTracer, Lanes, LibraryFile, Line, LinePath, Logic, Logo, LogoPack,
+    MATH_EXAMPLES, MATH_SIGNS, MathProblem, Mood, MotionProblem, MotionProblemKind, MotionText,
+    NoiseMaker, Outline, PackFile, PackReader, PictureReader, PictureSource, Player, Pools,
+    Processor, Prop, PropKind, STORY_SIZE, Scene, Sections, Seeking, Shot, SkinMaker, Snapping,
+    SoundMixer, SoundReader, SvgProblem, SvgReader, SvgWriter, TECHS, TechPlaces, Telling,
+    TextKind, TextProblem, TextProblemKind, Token, Tone, ToneMixer, Toward, Trace, Traces,
+    TruthTable, Typesetter, UnfoldWords, World, cell_at, circuit, copy_of, corner_of, cut, demo,
+    particles, picture_of, piece, scenes, story_place, story_steps, techs, unfold,
 };
 pub use ui::screens::{EditorAction, EditorScreen, LearnAction, LearnScreen};
 pub use ui::state::{

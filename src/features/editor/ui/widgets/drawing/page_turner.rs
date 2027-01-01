@@ -14,7 +14,7 @@ impl PageTurner {
         let width = state.camera.view().width();
         let [was, now] = turn.places().map(|place| vec2(place * width, 0.0));
         let (camera, ctx) = (turn.camera.moved(was), ui.ctx().clone());
-        turn.was.background.color.scope(&ctx, || {
+        turn.was.background.scope(&ctx, || {
             let (colors, painter) = (YuragiColors::of(&ctx), ui.painter());
             painter.rect_filled(camera.view(), 0.0, colors.background);
             pattern(painter, &camera, turn.was.background.pattern, colors.grid);

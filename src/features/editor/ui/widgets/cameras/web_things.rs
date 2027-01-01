@@ -127,7 +127,7 @@ impl WebTeller {
                 id: one.id,
                 from: one.from,
                 to: one.to,
-                color: camera.ink(page),
+                color: camera.ink(page, one),
                 dash: match one.look.line {
                     LineStyle::Dashed => "dashed",
                     LineStyle::Dotted => "dotted",

@@ -1,0 +1,9 @@
+{
+  "@@locale": "de",
+  "lanesOne": "Bahn",
+  "lanesDown": "Spalte",
+  "lanesAdd": "Bahn hinzufügen",
+  "lanesBefore": "Davor setzen",
+  "lanesAfter": "Dahinter setzen",
+  "lanesHint": "Was auf einer Bahn liegt, geht mit ihr. Bahnen, die sich berühren, bewegen sich zusammen und bleiben gleich breit."
+}

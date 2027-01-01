@@ -23,6 +23,8 @@ mod from_text;
 mod gestures;
 mod habits;
 mod history;
+mod ideas;
+mod lanes;
 mod layers;
 mod learning;
 mod library_page;

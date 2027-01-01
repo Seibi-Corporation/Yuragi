@@ -61,7 +61,7 @@ impl FilmCurves<'_> {
         let area = self.ruler.area;
         if line.property == FilmProperty::Color {
             // A band with the color of each moment.
-            let theme = state.diagram().background.color.theme(YuragiTheme::current(ui.ctx()));
+            let theme = state.diagram().background.theme(YuragiTheme::current(ui.ctx()));
             let mut x = area.left();
             let film = state.diagram().film();
             while x < area.right() {

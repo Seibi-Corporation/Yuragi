@@ -80,8 +80,23 @@ impl YuragiColors {
             YuragiTheme::Light => LIGHT,
             YuragiTheme::Dark => DARK,
             YuragiTheme::HighContrast => HIGH_CONTRAST,
+            YuragiTheme::Vivid => on(LIGHT, P::WHITE, P::INK_100, P::VERMILION_500),
+            YuragiTheme::Pastel => on(LIGHT, P::AMBER_100, P::AMBER_400, P::VERMILION_600),
+            YuragiTheme::Blueprint => on(DARK, P::BLUE_900, P::BLUE_700, P::AMBER_400),
+            YuragiTheme::Chalkboard => on(DARK, P::GREEN_900, P::GREEN_800, P::AMBER_400),
+            YuragiTheme::Neon => on(DARK, P::INK_900, P::INK_800, P::VERMILION_500),
         }
     }
+}
+
+/// The colors of a theme over another background.
+const fn on(
+    theme: YuragiColors,
+    background: Color32,
+    grid: Color32,
+    mark: Color32,
+) -> YuragiColors {
+    YuragiColors { background, grid, selection: mark, ..theme }
 }
 
 const fn fill(rest: Color32, hover: Color32, pressed: Color32, text: Color32) -> YuragiFill {
