@@ -13,6 +13,7 @@ mod library_film_test;
 mod logic_film_test;
 mod movement_film_test;
 mod order_film_test;
+mod record_film_test;
 mod reel_film_test;
 mod screens_test;
 mod song_film_test;

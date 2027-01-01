@@ -53,6 +53,8 @@ pub struct EditorState {
     pub video: VideoDesk,
     /// The pictures of it that go out of the app.
     pub exporting: ExportDesk,
+    /// The person wants to record the window, or to end it.
+    pub asks_to_record: bool,
     /// What moves by itself now.
     pub stage: Stage,
     pub(super) held: Option<Held>,

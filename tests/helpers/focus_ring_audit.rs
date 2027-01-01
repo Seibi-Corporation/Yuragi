@@ -94,6 +94,7 @@ fn check(harness: &mut AppHarness, title: &str, rect: Rect) {
             || harness.state().editor().svg().is_some()
             || harness.state().editor().video.is_open
             || harness.state().editor().exporting.is_open
+            || harness.state().recording().is_open
             || harness.state().editor().animation_editing().is_some()
             || harness.state().settings().shortcuts().is_some()
             || egui::Popup::is_any_open(&harness.ctx);
@@ -141,8 +142,10 @@ fn loose(harness: &AppHarness) -> Vec<Rect> {
     let desk = harness.state().desk();
     let mut loose: Vec<_> =
         desk.at(DeskPlace::Loose).into_iter().map(|kind| desk.loose_frame(kind)).collect();
-    let bar = egui::Id::unique("yuragi_seek");
-    loose.extend(harness.ctx.memory(|memory| memory.area_rect(bar)));
+    for bar in ["yuragi_seek", "yuragi_record"] {
+        let bar = egui::Id::unique(bar);
+        loose.extend(harness.ctx.memory(|memory| memory.area_rect(bar)));
+    }
     loose
 }
 

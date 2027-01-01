@@ -76,6 +76,14 @@ impl EditorPanels {
         bar.show_separator_line(false).frame(self.frame.inner_margin(margin)).show(ui, content);
     }
 
+    /// The bar of a recording, over the one of below.
+    pub fn recording(&self, ui: &mut Ui, content: impl FnOnce(&mut Ui)) {
+        let size = YuragiSizes::CONTROL + 2.0 * YuragiSpacing::GAP_8;
+        let bar = Panel::bottom("editor_recording").exact_size(size).resizable(false);
+        let frame = self.frame.inner_margin(YuragiSpacing::GAP_4);
+        bar.show_separator_line(false).frame(frame).show(ui, content);
+    }
+
     /// Everything between the bars. Says if the person wants the library.
     pub fn show(
         &self,
@@ -146,6 +154,9 @@ impl EditorPanels {
         }
         if YuragiKeys::pressed(ui, YuragiAction::Export) {
             state.open_export();
+        }
+        if YuragiKeys::pressed(ui, YuragiAction::Record) {
+            state.asks_to_record = true;
         }
         if YuragiKeys::pressed(ui, YuragiAction::FromText) {
             state.open_text(None);

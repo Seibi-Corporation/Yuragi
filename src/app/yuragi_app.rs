@@ -8,8 +8,8 @@ use crate::core::platform::FileKind;
 use crate::core::shortcuts::{YuragiAction, YuragiKeys};
 use crate::core::theme::{YuragiBrand, YuragiMotion, YuragiTypography};
 use crate::features::editor::{
-    DeskState, DocumentAction, DocumentState, EditorAction, EditorScreen, EditorState, LearnAction,
-    LearnScreen, LibraryAction, LibraryPage, LibraryState, SoundRoom, Workshop,
+    DocumentAction, DocumentState, EditorAction, EditorScreen, EditorState, LearnAction,
+    LearnScreen, LibraryAction, LibraryPage, LibraryState, Workshop,
 };
 use crate::features::gallery::{GalleryAction, GalleryScreen};
 use crate::features::settings::{Motion, SettingsMenu, SettingsState, ShortcutsEditor};
@@ -24,7 +24,7 @@ pub struct YuragiApp {
     before_learn: AppScreen,
     settings: SettingsState,
     gallery: GalleryScreen,
-    editor: EditorScreen,
+    pub(super) editor: EditorScreen,
     /// The one the window has now.
     title: String,
 }
@@ -57,28 +57,6 @@ impl YuragiApp {
     }
 
     /// With the panels where they were the last time.
-    #[must_use]
-    pub fn with_desk(mut self, desk: DeskState) -> Self {
-        *self.editor.desk_mut() = desk;
-        self
-    }
-
-    #[must_use]
-    pub const fn desk(&self) -> &DeskState {
-        self.editor.desk()
-    }
-
-    pub const fn desk_mut(&mut self) -> &mut DeskState {
-        self.editor.desk_mut()
-    }
-
-    /// Gives it the speakers and the microphone. Without them it is silent.
-    #[must_use]
-    pub fn with_sound(mut self, room: SoundRoom) -> Self {
-        self.editor.state_mut().room = room;
-        self
-    }
-
     #[must_use]
     pub const fn screen(&self) -> AppScreen {
         self.screen
@@ -283,5 +261,9 @@ impl YuragiApp {
 impl eframe::App for YuragiApp {
     fn ui(&mut self, ui: &mut Ui, _frame: &mut eframe::Frame) {
         self.show(ui);
+    }
+
+    fn on_exit(&mut self, _gl: Option<&eframe::glow::Context>) {
+        self.editor.finish_recording();
     }
 }

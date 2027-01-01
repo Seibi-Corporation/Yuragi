@@ -80,6 +80,7 @@ pub const fn about(action: YuragiAction, texts: &YuragiTexts) -> Option<&'static
         YuragiAction::Studio => texts.learn_about_studio,
         YuragiAction::Animations => texts.learn_about_animations,
         YuragiAction::Present => texts.learn_about_present,
+        YuragiAction::Record => texts.record_about,
         YuragiAction::Export => texts.export_about,
         YuragiAction::Video => texts.learn_about_video,
         YuragiAction::Blocks => texts.learn_about_blocks,

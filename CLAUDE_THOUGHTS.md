@@ -662,3 +662,14 @@ under the other, and not being able to say which is which.
 A GIF is old and has only 256 colors, and even so it is the one that people send.
 Writing only what changed makes it small, and also still: what does not move does not
 tremble.
+
+## Recording
+
+A video of something that happens now has no second chance. The pictures come when
+the screen has them, the voice comes in pieces of another size, and the sounds of the
+app come from a third place. The first idea was to put each piece after the one
+before, and that drifts: a little late each time is a lot after ten minutes. So every
+piece says when it was, and the line of time is the only one that decides.
+
+I also learned to count to three. It is not technical at all, and it is what makes it
+feel made by somebody who has recorded something before.

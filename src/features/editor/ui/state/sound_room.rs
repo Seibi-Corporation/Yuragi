@@ -8,6 +8,7 @@ use egui::Context;
 
 use super::super::super::data::models::{ObjectId, ReadyNoise, Sound, SoundClip};
 use super::super::super::data::services::{Shot, SoundMixer, SoundReader, Tone, ToneMixer};
+use super::{SoundTap, Voice};
 use crate::core::errors::Failure;
 use crate::core::platform::{Microphone, SoundFormat, Speaker};
 use crate::core::theme::YuragiMotion;
@@ -20,32 +21,6 @@ pub(super) struct Tape {
     time: f64,
     buzzers: ToneMixer,
     pub(super) shots: Vec<Shot>,
-}
-
-/// A voice while it is recorded.
-#[derive(Debug, Default)]
-pub struct Voice {
-    pub name: String,
-    /// The moment of the timeline where it starts.
-    pub start: f32,
-    pub rate: u32,
-    pub samples: Vec<f32>,
-}
-
-impl Voice {
-    #[must_use]
-    pub fn seconds(&self) -> f32 {
-        self.samples.len() as f32 / self.rate.max(1) as f32
-    }
-
-    /// The loudest between two moments of it.
-    #[must_use]
-    pub fn peak(&self, from: f32, to: f32) -> f32 {
-        let place =
-            |time: f32| ((time.max(0.0) * self.rate as f32) as usize).min(self.samples.len());
-        let samples = &self.samples[place(from)..place(to).max(place(from))];
-        samples.iter().fold(0.0, |most: f32, sample| most.max(sample.abs()))
-    }
 }
 
 struct Arriving {
@@ -84,6 +59,8 @@ pub struct SoundRoom {
     pub(super) ready: BTreeMap<ReadyNoise, Sound>,
     pub(super) notes: BTreeMap<u8, Sound>,
     failure: Option<Failure>,
+    /// Who keeps what is heard, while it records.
+    tap: Arc<Mutex<Option<SoundTap>>>,
 }
 
 impl fmt::Debug for SoundRoom {
@@ -96,6 +73,13 @@ impl SoundRoom {
     #[must_use]
     pub fn new(speaker: Box<dyn Speaker>, microphone: Box<dyn Microphone>) -> Self {
         Self { speaker: Some(speaker), microphone: Some(microphone), ..Self::default() }
+    }
+
+    /// From now on somebody else hears it too, or nobody.
+    pub fn tap(&self, tap: Option<SoundTap>) {
+        if let Ok(mut one) = self.tap.lock() {
+            *one = tap;
+        }
     }
 
     /// One that only sounds.
@@ -211,14 +195,22 @@ impl SoundRoom {
         let mixer = SoundMixer { clips: clips.to_vec() };
         self.tape = Arc::new(Mutex::new(Tape { mixer, time: f64::from(time), ..Tape::default() }));
         let tape = Arc::clone(&self.tape);
-        let source = move |out: &mut [f32], format: SoundFormat| match tape.lock() {
-            Ok(mut tape) => {
-                let now = tape.time;
-                tape.time = tape.mixer.fill(now, format, out);
-                tape.buzzers.fill(format, out);
-                Shot::fill(&mut tape.shots, format, out);
+        let tap = Arc::clone(&self.tap);
+        let source = move |out: &mut [f32], format: SoundFormat| {
+            match tape.lock() {
+                Ok(mut tape) => {
+                    let now = tape.time;
+                    tape.time = tape.mixer.fill(now, format, out);
+                    tape.buzzers.fill(format, out);
+                    Shot::fill(&mut tape.shots, format, out);
+                }
+                Err(_) => out.fill(0.0),
             }
-            Err(_) => out.fill(0.0),
+            if let Ok(tap) = tap.lock()
+                && let Some(tap) = tap.as_ref()
+            {
+                tap.hear(out, format);
+            }
         };
         let played = self.speaker.as_mut().map(|speaker| speaker.play(Box::new(source)));
         match played {

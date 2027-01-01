@@ -5,12 +5,13 @@ use egui::{CentralPanel, Context, Ui, ViewportCommand};
 use super::super::super::data::models::Lesson;
 use super::super::super::data::services::PictureSource;
 use super::super::state::{
-    DeskState, DocumentAction, DocumentState, EditorState, LibraryPage, LibraryState, Wanted,
-    Workshop,
+    DeskState, DocumentAction, DocumentState, EditorState, LibraryPage, LibraryState, RecordDesk,
+    RecordStage, Wanted, Workshop,
 };
 use super::super::widgets::{
     CubePainter, DocumentKeys, DocumentToast, EditorToolbar, ExportLooks, FilmCamera, FilmOrder,
-    LessonGuide, SaveQuestion, ShowCanvas, StatusBar, StillCamera, TechPainter, page_tabs,
+    LessonGuide, RecordStrip, SaveQuestion, ShowCanvas, StatusBar, StillCamera, TechPainter,
+    page_tabs,
 };
 use super::editor_panels::{EditorPanels, Side};
 use crate::core::l10n::YuragiTexts;
@@ -32,6 +33,7 @@ pub struct EditorScreen {
     /// Where the panels are.
     pub(super) desk: DeskState,
     shows_background: bool,
+    pub(super) recording: RecordDesk,
     pub(super) page: LibraryPage,
     /// The widget that is being drawn.
     pub(super) workshop: Option<Workshop>,
@@ -46,6 +48,7 @@ impl EditorScreen {
             library,
             desk: DeskState::default(),
             shows_background: false,
+            recording: RecordDesk::default(),
             page: LibraryPage::default(),
             workshop: None,
         }
@@ -145,6 +148,7 @@ impl EditorScreen {
                 let order = FilmOrder::of(ctx, state, texts);
                 state.video.start(FilmCamera::start(ctx, order, path));
             }
+            Some((Wanted::Recording, path)) => self.recording.begin_soon(ctx, path),
             Some((Wanted::Export(_), path)) => {
                 let state = self.canvas();
                 if let Some(order) = state.exporting.take_order() {
@@ -180,6 +184,7 @@ impl EditorScreen {
         if let Some((kind, name)) = self.canvas().exporting.take_wish() {
             self.document.ask(ctx, Wanted::Export(kind), &name);
         }
+        self.record(ctx, texts);
         if let Some(order) = self.canvas().exporting.take_copy() {
             let looks = ExportLooks::of(ctx, texts);
             self.canvas().exporting.copy(ctx, move || StillCamera::copy(&order, &looks));
@@ -209,13 +214,18 @@ impl EditorScreen {
         texts: &YuragiTexts,
         settings: impl FnOnce(&mut Ui),
     ) -> Option<EditorAction> {
-        let Self { state, document, library, desk, shows_background, .. } = self;
+        let Self { state, document, library, desk, shows_background, recording, .. } = self;
         if state.show().is_some() {
             CentralPanel::no_frame().show(ui, |ui| ShowCanvas::show(ui, texts, state));
             return None;
         }
         let panels = EditorPanels::new(ui.ctx(), state, library);
+        let now = ui.input(|input| input.time);
+        let is_recording = recording.stage(now) != RecordStage::Nothing;
         if state.player().is_some() {
+            if is_recording {
+                panels.recording(ui, |ui| RecordStrip::show(ui, texts, recording, &mut state.room));
+            }
             panels.play(ui, texts, state);
             return None;
         }
@@ -223,6 +233,9 @@ impl EditorScreen {
             EditorToolbar::show(ui, texts, state, document, shows_background, settings)
         });
         panels.bottom(ui, |ui| StatusBar::show(ui, texts, state, desk, document));
+        if is_recording {
+            panels.recording(ui, |ui| RecordStrip::show(ui, texts, recording, &mut state.room));
+        }
         if state.diagram().pages().len() > 1 {
             panels.pages(ui, |ui| page_tabs(ui, texts, state));
         }

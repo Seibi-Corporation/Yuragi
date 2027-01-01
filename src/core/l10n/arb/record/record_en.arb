@@ -1,0 +1,88 @@
+{
+  "@@locale": "en",
+  "recordTitle": "Record the screen",
+  "@recordTitle": {
+    "description": "Title of the window that records Yuragi while it is used, and name of its button"
+  },
+  "recordHint": "A video of Yuragi while you use it, to explain something step by step.",
+  "@recordHint": {
+    "description": "What the recording is good for"
+  },
+  "recordVoice": "Microphone",
+  "@recordVoice": {
+    "description": "Name of the choice of the microphone"
+  },
+  "recordVoiceNone": "None",
+  "@recordVoiceNone": {
+    "description": "No microphone is used"
+  },
+  "recordVoiceUsual": "The one of the computer",
+  "@recordVoiceUsual": {
+    "description": "The usual microphone of the system"
+  },
+  "recordSound": "The sounds of Yuragi too",
+  "@recordSound": {
+    "description": "Check: what the app plays goes to the video"
+  },
+  "recordPart": "What is recorded",
+  "@recordPart": {
+    "description": "Name of the choice of the part of the window"
+  },
+  "recordWindow": "The whole window",
+  "@recordWindow": {
+    "description": "All of the window of the app is recorded"
+  },
+  "recordCanvas": "Only the drawing",
+  "@recordCanvas": {
+    "description": "Only the canvas is recorded"
+  },
+  "recordStart": "Record",
+  "@recordStart": {
+    "description": "Button that begins: first it asks where to save it"
+  },
+  "recordPause": "Pause",
+  "@recordPause": {
+    "description": "Button that rests the recording"
+  },
+  "recordGoOn": "Go on",
+  "@recordGoOn": {
+    "description": "Button that goes on with a recording that rests"
+  },
+  "recordStop": "Finish",
+  "@recordStop": {
+    "description": "Button that ends the recording"
+  },
+  "recordNow": "Recording",
+  "@recordNow": {
+    "description": "While it records"
+  },
+  "recordResting": "Paused",
+  "@recordResting": {
+    "description": "While the recording rests"
+  },
+  "recordSaving": "Saving the video",
+  "@recordSaving": {
+    "description": "The recording ended and its file is being closed"
+  },
+  "recordLevel": "How loud you are heard",
+  "@recordLevel": {
+    "description": "Name of the bar that shows the level of the microphone"
+  },
+  "recordSoon": "Recording in {seconds}",
+  "@recordSoon": {
+    "description": "Before it begins",
+    "placeholders": {
+      "seconds": {
+        "type": "String"
+      }
+    }
+  },
+  "recordName": "Recording of Yuragi",
+  "@recordName": {
+    "description": "Name of the file of a recording"
+  },
+  "recordAbout": "Records Yuragi in a video while you use it, with your voice if you want.",
+  "@recordAbout": {
+    "description": "What the button that records does"
+  }
+}

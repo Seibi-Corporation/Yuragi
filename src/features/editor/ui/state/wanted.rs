@@ -11,6 +11,8 @@ pub enum Wanted {
     ShareWidgets,
     /// Where the video goes.
     Video,
+    /// Where what is recorded goes.
+    Recording,
     /// Where a picture of the drawing goes.
     Export(ExportKind),
     /// For the blocks.
@@ -31,7 +33,7 @@ impl Wanted {
             Self::Logos => (FileKind::Logos, false),
             Self::BringWidgets => (FileKind::Library, false),
             Self::ShareWidgets => (FileKind::Library, true),
-            Self::Video => (FileKind::Video, true),
+            Self::Video | Self::Recording => (FileKind::Video, true),
             Self::Export(kind) => (kind.file(), true),
         }
     }

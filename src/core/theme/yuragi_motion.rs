@@ -66,6 +66,12 @@ impl YuragiMotion {
     pub const DEMO_TIMES: f64 = 2.0;
     /// Between one look and the next at the photos that are not open yet.
     pub const DARKROOM: f32 = 0.03;
+    /// What a person has to get ready before it records.
+    pub const RECORD_SOON: f64 = 3.0;
+    /// How much of the level of a voice is left in the next picture.
+    pub const RECORD_FALL: f32 = 0.85;
+    /// What the app waits for a video when it closes.
+    pub const RECORD_CLOSE: std::time::Duration = std::time::Duration::from_secs(10);
     /// How long a video is made before it says how much is left.
     pub const VIDEO_GUESS: f32 = 1.0;
     /// How long the bar of a presentation stays after the pointer rests.

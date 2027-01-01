@@ -130,6 +130,11 @@ impl VideoDesk {
         }
     }
 
+    /// How something else went that ends in a file.
+    pub fn tell(&mut self, done: Result<PathBuf, Failure>) {
+        self.done = Some(done);
+    }
+
     /// Looks if it is ready.
     pub fn go_on(&mut self) {
         let Some(work) = &self.work else { return };

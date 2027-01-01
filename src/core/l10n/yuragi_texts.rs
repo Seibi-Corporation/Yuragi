@@ -2075,6 +2075,46 @@ pub struct YuragiTexts {
     pub reading_circle: &'static str,
     /// A way to put in order.
     pub reading_grid: &'static str,
+    /// Title of the window that records Yuragi while it is used, and name of its button
+    pub record_title: &'static str,
+    /// What the recording is good for
+    pub record_hint: &'static str,
+    /// Name of the choice of the microphone
+    pub record_voice: &'static str,
+    /// No microphone is used
+    pub record_voice_none: &'static str,
+    /// The usual microphone of the system
+    pub record_voice_usual: &'static str,
+    /// Check: what the app plays goes to the video
+    pub record_sound: &'static str,
+    /// Name of the choice of the part of the window
+    pub record_part: &'static str,
+    /// All of the window of the app is recorded
+    pub record_window: &'static str,
+    /// Only the canvas is recorded
+    pub record_canvas: &'static str,
+    /// Button that begins: first it asks where to save it
+    pub record_start: &'static str,
+    /// Button that rests the recording
+    pub record_pause: &'static str,
+    /// Button that goes on with a recording that rests
+    pub record_go_on: &'static str,
+    /// Button that ends the recording
+    pub record_stop: &'static str,
+    /// While it records
+    pub record_now: &'static str,
+    /// While the recording rests
+    pub record_resting: &'static str,
+    /// The recording ended and its file is being closed
+    pub record_saving: &'static str,
+    /// Name of the bar that shows the level of the microphone
+    pub record_level: &'static str,
+    /// Before it begins
+    record_soon_template: &'static str,
+    /// Name of the file of a recording
+    pub record_name: &'static str,
+    /// What the button that records does
+    pub record_about: &'static str,
     /// An action with keys.
     pub seek_title: &'static str,
     /// Field.
@@ -4313,6 +4353,26 @@ impl YuragiTexts {
         reading_organic: "Loose, near who it is joined to",
         reading_circle: "In a circle",
         reading_grid: "In rows",
+        record_title: "Record the screen",
+        record_hint: "A video of Yuragi while you use it, to explain something step by step.",
+        record_voice: "Microphone",
+        record_voice_none: "None",
+        record_voice_usual: "The one of the computer",
+        record_sound: "The sounds of Yuragi too",
+        record_part: "What is recorded",
+        record_window: "The whole window",
+        record_canvas: "Only the drawing",
+        record_start: "Record",
+        record_pause: "Pause",
+        record_go_on: "Go on",
+        record_stop: "Finish",
+        record_now: "Recording",
+        record_resting: "Paused",
+        record_saving: "Saving the video",
+        record_level: "How loud you are heard",
+        record_soon_template: "Recording in {seconds}",
+        record_name: "Recording of Yuragi",
+        record_about: "Records Yuragi in a video while you use it, with your voice if you want.",
         seek_title: "Find and replace",
         seek_words: "Find",
         seek_with: "Replace with",
@@ -5951,6 +6011,26 @@ impl YuragiTexts {
         reading_organic: "Libre, cerca de lo que se une",
         reading_circle: "En círculo",
         reading_grid: "En filas",
+        record_title: "Grabar la pantalla",
+        record_hint: "Un video de Yuragi mientras lo usas, para explicar algo paso a paso.",
+        record_voice: "Micrófono",
+        record_voice_none: "Ninguno",
+        record_voice_usual: "El de la computadora",
+        record_sound: "También los sonidos de Yuragi",
+        record_part: "Qué se graba",
+        record_window: "Toda la ventana",
+        record_canvas: "Solo el dibujo",
+        record_start: "Grabar",
+        record_pause: "Pausar",
+        record_go_on: "Seguir",
+        record_stop: "Terminar",
+        record_now: "Grabando",
+        record_resting: "En pausa",
+        record_saving: "Guardando el video",
+        record_level: "Qué tan fuerte se te oye",
+        record_soon_template: "Se graba en {seconds}",
+        record_name: "Grabación de Yuragi",
+        record_about: "Graba Yuragi en un video mientras lo usas, con tu voz si quieres.",
         seek_title: "Buscar y cambiar",
         seek_words: "Buscar",
         seek_with: "Cambiar por",
@@ -7186,6 +7266,12 @@ impl YuragiTexts {
     #[must_use]
     pub fn reading_not_closed(&self, line: &str) -> String {
         self.reading_not_closed_template.replace("{line}", line)
+    }
+
+    /// Before it begins
+    #[must_use]
+    pub fn record_soon(&self, seconds: &str) -> String {
+        self.record_soon_template.replace("{seconds}", seconds)
     }
 
     /// How many things have the words.

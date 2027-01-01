@@ -64,6 +64,7 @@ mod play_test;
 mod player_test;
 mod reading_test;
 mod recipes_test;
+mod recording_test;
 mod rules_test;
 mod script_test;
 mod snapping_test;

@@ -154,3 +154,10 @@ fn editor_export() {
     every_scene("editor_export", Scene::open_export);
     every_scene("editor_export_image", Scene::open_export_image);
 }
+
+#[test]
+fn editor_recording() {
+    every_scene("editor_record", Scene::open_record);
+    every_scene("editor_record_strip", Scene::open_record_strip);
+    every_scene("library_record", Scene::open_record_float);
+}

@@ -211,4 +211,8 @@ impl YuragiSizes {
     pub const PICTURE_SCALES: [f32; 3] = [1.0, 2.0, 4.0];
     /// How tall the drawing is in the window that exports it.
     pub const EXPORT_PREVIEW: f32 = 168.0;
+    /// The bar of a recording where it floats, its mark, and its level.
+    pub const RECORD_BAR: f32 = 480.0;
+    pub const RECORD_DOT: f32 = 6.0;
+    pub const RECORD_LEVEL: f32 = 72.0;
 }

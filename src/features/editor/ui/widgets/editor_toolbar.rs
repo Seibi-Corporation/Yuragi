@@ -41,6 +41,13 @@ impl EditorToolbar {
                 {
                     state.start_test();
                 }
+                let record = YuragiAction::Record;
+                if ToolButton::new(YuragiIcons::RECORD, texts.record_title, record)
+                    .show(ui, texts)
+                    .clicked()
+                {
+                    state.asks_to_record = true;
+                }
                 settings(ui);
                 let action = YuragiAction::FullScreen;
                 let label = texts.editor_full_screen;

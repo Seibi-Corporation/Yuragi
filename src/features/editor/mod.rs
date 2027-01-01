@@ -39,9 +39,9 @@ pub use ui::state::{
     CurveEditing, CurveTarget, DeskState, DocumentAction, DocumentState, DraggedPanel, EditorState,
     ExportDesk, ExportKind, ExportOrder, ExportPart, FromText, Gesture, Grip, Held, KnotId,
     KnotPart, Learning, LibraryAction, LibraryNotice, LibraryPage, LibraryState, LogoDesk, Moment,
-    NewObject, Notice, Order, PackShelf, PanelGroup, Parade, Piece, Reel, Seeker, Show, SoundRoom,
-    Stage, Studio, StudioTab, SvgEditing, Turning, VideoDesk, VideoProgress, VideoWork, Voice,
-    Wanted, Workshop,
+    NewObject, Notice, Order, PackShelf, PanelGroup, Parade, Piece, RecordDesk, RecordPart,
+    RecordStage, Reel, Seeker, Show, SoundRoom, Stage, Studio, StudioTab, SvgEditing, Turning,
+    VideoDesk, VideoProgress, VideoWork, Voice, Voicing, Wanted, Workshop,
 };
 pub use ui::widgets::{
     DemoPainter, EditorCommand, ExportLooks, FilmCamera, FilmOrder, PhotoCache, StillCamera, about,

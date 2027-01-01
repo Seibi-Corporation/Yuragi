@@ -450,8 +450,13 @@ A system apart, in its own group of the library, in blocks and pixels.
 
 **Batch 14e, recording**
 
-- Record Yuragi in a video while it is used, with sound: which microphone, or
-  none, what part of the window, and the quality. A mark shows while it records.
+- Yuragi records itself in a video while it is used, with its button and
+  Ctrl+Shift+R: all the window or only the drawing, with which microphone or with
+  none, and with the sounds of the app or without them.
+- It counts to three, and a bar says that it records, for how long, and how loud the
+  person is heard. It rests and goes on, and it follows to every screen.
+- A computer that is busy loses a picture, and never the moment of the sound. The
+  file is whole also when the app closes in the middle.
 
 **Batch 14f, pages that answer**
 

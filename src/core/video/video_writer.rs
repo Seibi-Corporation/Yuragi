@@ -84,11 +84,22 @@ impl VideoWriter {
 
     /// A picture, and what is heard while it is seen.
     pub fn add(&mut self, pixels: &[Color32], sound: &[f32]) -> Result<(), Failure> {
+        self.add_picture(pixels)?;
+        self.add_sound(sound)
+    }
+
+    pub fn add_picture(&mut self, pixels: &[Color32]) -> Result<(), Failure> {
         self.picture.fill(pixels);
         let sample = self.pictures.add(&self.picture)?;
         let written = self.file.add(&mut self.seen, &sample.bytes, sample.is_whole);
         written.map_err(|_| Failure::Storage)?;
         self.count += 1;
+        Ok(())
+    }
+
+    /// Both sides, one after the other. It can come before or after the picture
+    /// of its moment.
+    pub fn add_sound(&mut self, sound: &[f32]) -> Result<(), Failure> {
         let pushed = self.sound.push_pcm(sound, Self::SIDES, Self::SOUND_RATE);
         pushed.map_err(|_| Failure::VideoFailed)?;
         self.write_sound()

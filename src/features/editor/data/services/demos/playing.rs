@@ -32,6 +32,16 @@ pub(super) fn demo(action: YuragiAction, time: f32) -> Option<Vec<Prop>> {
             let side = |a: usize| Prop::line(PropKind::Line, tray[a], tray[a + 1]);
             vec![blue(pos2(100.0, 38.0) + down), side(0), side(1), side(2)]
         }
+        // The light of a camera looks at what happens.
+        YuragiAction::Record => {
+            let along = vec2(40.0, 0.0) * during(0.15, 0.8);
+            let frame = [pos2(44.0, 20.0), pos2(156.0, 20.0), pos2(156.0, 84.0), pos2(44.0, 84.0)];
+            let side = |a: usize| Prop::line(PropKind::Line, frame[a], frame[(a + 1) % 4]);
+            let light = vec2(8.0, 8.0) * (1.0 + 0.4 * (during(0.3, 0.5) - during(0.5, 0.7)));
+            let light =
+                Prop::at(PropKind::Circle, pos2(146.0, 30.0), light, YuragiSwatch::Vermilion);
+            vec![side(0), side(1), side(2), side(3), blue(pos2(80.0, 54.0) + along), light]
+        }
         // The same way, but out of its tray.
         YuragiAction::Export => {
             let up = vec2(0.0, -26.0) * during(0.25, 0.7);

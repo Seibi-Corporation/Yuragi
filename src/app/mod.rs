@@ -3,6 +3,7 @@
 mod app_screen;
 mod window;
 mod yuragi_app;
+mod yuragi_parts;
 
 pub use app_screen::AppScreen;
 pub use window::run;

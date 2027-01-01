@@ -10,7 +10,8 @@ use yuragi::core::platform::{
 };
 use yuragi::features::editor::{
     DeskState, DocumentState, FileDeskRepository, FileDiagramRepository, FileLogoRepository,
-    FileTextureRepository, FileWidgetRepository, LibraryState, LogoDesk, PackShelf, SoundRoom,
+    FileTextureRepository, FileWidgetRepository, LibraryState, LogoDesk, PackShelf, RecordDesk,
+    SoundRoom,
 };
 use yuragi::features::settings::{FileSettingsRepository, SettingsState};
 
@@ -34,6 +35,7 @@ fn main() -> eframe::Result {
         let desk = FileDeskRepository::new(AppPaths::desk_file());
         app = app.with_desk(DeskState::load(Box::new(desk)));
         app = app.with_sound(SoundRoom::new(Box::new(NativeSpeaker::default()), microphone));
+        app = app.with_recording(RecordDesk::new(Box::new(NativeMicrophone::default())));
         if let Some(file) = file {
             app.open_file(ctx, file);
         }

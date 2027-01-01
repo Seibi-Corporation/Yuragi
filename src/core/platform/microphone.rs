@@ -7,6 +7,12 @@ use crate::core::errors::Failure;
 
 /// Who hears the voice of a person.
 pub trait Microphone {
+    /// The ones that are plugged in, by their names.
+    fn names(&self) -> Vec<String> {
+        Vec::new()
+    }
+    /// The next time it listens with this one, or with the usual one.
+    fn use_one(&mut self, _name: Option<String>) {}
     /// Starts to listen. Gives how many samples there are in a second.
     fn start(&mut self) -> Result<u32, Failure>;
     /// What it heard since the last time, from -1 to 1, of one side.
@@ -14,16 +20,35 @@ pub trait Microphone {
     fn stop(&mut self);
 }
 
-/// The one that the computer uses now.
+/// The one that the computer uses now, until another one is chosen.
 #[derive(Default)]
 pub struct NativeMicrophone {
+    chosen: Option<String>,
     open: Option<(Stream, Receiver<Vec<f32>>)>,
 }
 
 impl Microphone for NativeMicrophone {
+    fn names(&self) -> Vec<String> {
+        let devices = cpal::default_host().input_devices();
+        let mut names: Vec<_> =
+            devices.into_iter().flatten().filter_map(|one| name(&one)).collect();
+        names.sort();
+        names.dedup();
+        names
+    }
+
+    fn use_one(&mut self, name: Option<String>) {
+        self.chosen = name;
+    }
+
     fn start(&mut self) -> Result<u32, Failure> {
         self.stop();
-        let device = cpal::default_host().default_input_device().ok_or(Failure::NoMicrophone)?;
+        let host = cpal::default_host();
+        // One that was unplugged gives its place to the usual one.
+        let chosen = self.chosen.as_ref().and_then(|chosen| {
+            host.input_devices().ok()?.find(|one| name(one).as_ref() == Some(chosen))
+        });
+        let device = chosen.or_else(|| host.default_input_device()).ok_or(Failure::NoMicrophone)?;
         let found = device.default_input_config().map_err(|_| Failure::NoMicrophone)?;
         let (format, config) = (found.sample_format(), StreamConfig::from(found));
         let rate = config.sample_rate;
@@ -49,6 +74,10 @@ impl Microphone for NativeMicrophone {
     fn stop(&mut self) {
         self.open = None;
     }
+}
+
+fn name(device: &Device) -> Option<String> {
+    Some(device.description().ok()?.name().to_owned())
 }
 
 fn open<S: SizedSample>(

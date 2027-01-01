@@ -10,6 +10,7 @@ impl YuragiIcons {
         Self::PLUS,
         Self::SAVE,
         Self::EXPORT,
+        Self::RECORD,
         Self::VIDEO,
         Self::PLAY,
         Self::DELETE,
