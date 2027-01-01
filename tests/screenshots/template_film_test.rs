@@ -1,0 +1,110 @@
+//! A ready-made animation that a person changes and keeps as a template:
+//! `cargo test --test yuragi_tests film_of_template -- --ignored`.
+
+use egui::pos2;
+use egui_kittest::kittest::Queryable as _;
+use yuragi::core::l10n::AppLanguage;
+use yuragi::core::theme::YuragiSwatch;
+use yuragi::features::editor::{ObjectId, Reach, Shape, StoryKind, TaleKind};
+use yuragi::features::settings::Appearance;
+
+use crate::helpers::film::Film;
+
+fn press(film: &mut Film, label: &str) {
+    film.harness.get_by_label(label).scroll_to_me();
+    film.wait(4);
+    let place = film.harness.get_by_label(label).rect().center();
+    film.go(place, 16);
+    film.click();
+    film.wait(14);
+}
+
+fn click_on(film: &mut Film, id: ObjectId, times: u8) {
+    let editor = film.harness.state().editor();
+    let place = editor.camera.to_screen(editor.diagram().shape(id).unwrap().frame.center());
+    film.go(place, 18);
+    for _ in 0..times {
+        film.click();
+        // Apart, or they would be a double click.
+        film.wait(14);
+    }
+}
+
+fn find(film: &Film, is_it: impl Fn(&Shape) -> bool) -> ObjectId {
+    let shapes = film.harness.state().editor().diagram().shapes();
+    shapes.iter().find(|shape| is_it(shape)).unwrap().id
+}
+
+/// The second worker takes the second job, at the same time as the first one.
+fn share_the_work(film: &mut Film, second: ObjectId, job: ObjectId) {
+    let first = find(film, |shape| shape.text == "1");
+    let editor = film.harness.state_mut().editor_mut();
+    editor.reach = Reach::This;
+    for (state, color) in [(3, YuragiSwatch::Amber), (4, YuragiSwatch::Green)] {
+        editor.select([job]);
+        editor.show_state(state);
+        let frame = |id| editor.diagram().shape(id).unwrap().frame;
+        let worker = find_worker(editor.diagram().shapes(), second);
+        let by = frame(second).center() - frame(worker).center();
+        let place = frame(first).translate(by);
+        editor.set_frame(job, place);
+        editor.select([job, second]);
+        editor.set_swatch(color);
+    }
+    for state in [7, 6, 5] {
+        editor.remove_state(state);
+    }
+    editor.select([]);
+}
+
+fn find_worker(shapes: &[std::sync::Arc<Shape>], other: ObjectId) -> ObjectId {
+    let name = |shape: &Shape| shape.tech.as_ref().map(|tech| tech.name.clone());
+    let wanted = shapes.iter().find(|shape| shape.id == other).and_then(|shape| name(shape));
+    shapes.iter().find(|shape| shape.id != other && name(shape) == wanted).unwrap().id
+}
+
+#[test]
+#[ignore = "it only makes the pictures of a video"]
+fn film_of_template() {
+    let texts = AppLanguage::Spanish.texts();
+    let mut film = Film::new("template", Appearance::Light);
+    let editor = film.harness.state_mut().editor_mut();
+    editor.add_story(StoryKind::Tale(TaleKind::Jobs), pos2(400.0, 300.0));
+    film.wait(30);
+    press(&mut film, texts.editor_take_apart);
+    film.wait(40);
+    let called = |name: &'static str| {
+        move |shape: &Shape| shape.tech.as_ref().is_some_and(|tech| tech.name == name)
+    };
+    let worker = find(&film, called(texts.tales_label_worker));
+    click_on(&mut film, worker, 1);
+    press(&mut film, texts.editor_like);
+    film.wait(30);
+    let second = film.harness.state().editor().selection().single().unwrap();
+    let job = find(&film, |shape| shape.text == "2");
+    share_the_work(&mut film, second, job);
+    film.wait(30);
+    film.harness.state_mut().editor_mut().select([second]);
+    film.wait(10);
+    for state in [0, 3, 4, 0] {
+        film.harness.state_mut().editor_mut().show_state(state);
+        film.wait(32);
+    }
+    let editor = film.harness.state_mut().editor_mut();
+    editor.select([]);
+    editor.start_test();
+    film.wait(4);
+    film.harness.state_mut().editor_mut().fit_all();
+    film.wait(20);
+    let play = find(&film, |shape| shape.text == texts.editor_take_apart_play);
+    click_on(&mut film, play, 1);
+    film.wait(230);
+    film.harness.state_mut().editor_mut().stop_test();
+    film.wait(10);
+    click_on(&mut film, worker, 1);
+    film.harness.state_mut().editor_mut().select_all();
+    film.wait(10);
+    press(&mut film, texts.editor_widget_save);
+    film.wait(50);
+    film.save_sound();
+}

@@ -99,6 +99,12 @@ pub struct YuragiTexts {
     pub blocks_volume: &'static str,
     /// A piece: the widget goes from one of its states to the next one, and from the last to the first.
     pub blocks_next_state: &'static str,
+    /// A piece: the widget goes to the state before.
+    pub blocks_previous_state: &'static str,
+    /// A piece: the widget goes through all its states, one by one.
+    pub blocks_each_state: &'static str,
+    /// Before the seconds that a widget stays in each state.
+    pub blocks_resting: &'static str,
     /// Name of a part that works with signals
     pub chips_power: &'static str,
     /// Name of a part that works with signals
@@ -959,6 +965,40 @@ pub struct YuragiTexts {
     pub editor_no_texture: &'static str,
     /// How large each piece of a texture is, in parts of a hundred.
     pub editor_texture_size: &'static str,
+    /// Button: a ready-made animation becomes loose pieces.
+    pub editor_take_apart: &'static str,
+    /// Under the button that makes an animation editable.
+    pub editor_take_apart_hint: &'static str,
+    /// Button of an animation that was made editable: the step before.
+    pub editor_take_apart_back: &'static str,
+    /// Button of an animation that was made editable: go through all its steps.
+    pub editor_take_apart_play: &'static str,
+    /// Button of an animation that was made editable: the next step.
+    pub editor_take_apart_next: &'static str,
+    /// The name of a state that is a step of an animation.
+    editor_step_template: &'static str,
+    /// Which states take what the person changes.
+    pub editor_reach: &'static str,
+    /// Choice: a change is only for the state that is seen.
+    pub editor_reach_this: &'static str,
+    /// Choice: a change is for all the states of the widget.
+    pub editor_reach_all: &'static str,
+    /// If a part is seen in the state that is shown.
+    pub editor_away: &'static str,
+    /// Choice: the part is seen in this state.
+    pub editor_away_no: &'static str,
+    /// Choice: the part is not seen in this state.
+    pub editor_away_yes: &'static str,
+    /// Button: one more part like the selected one, with its connectors.
+    pub editor_like: &'static str,
+    /// Under the button that adds another part.
+    pub editor_like_hint: &'static str,
+    /// For who hears it: a part that is not seen in this state.
+    editor_away_named_template: &'static str,
+    /// Button: shows the state before.
+    pub editor_state_before: &'static str,
+    /// Button: shows the next state.
+    pub editor_state_after: &'static str,
     /// The disk refused to write
     pub error_storage: &'static str,
     /// The file cannot be understood
@@ -2873,6 +2913,9 @@ impl YuragiTexts {
         blocks_sounds: "Sound",
         blocks_volume: "volume",
         blocks_next_state: "go to the next state",
+        blocks_previous_state: "go to the previous state",
+        blocks_each_state: "go through the states",
+        blocks_resting: "staying",
         chips_power: "Always on",
         chips_ground: "Ground",
         chips_constant: "Constant",
@@ -3245,7 +3288,7 @@ impl YuragiTexts {
         editor_states: "States",
         editor_state_first: "normal",
         editor_states_hint: "Add one to draw how it looks at another moment, as on or off.",
-        editor_states_use: "What you change is of this state. The blocks go from one to another.",
+        editor_states_use: "Blocks go from one state to another.",
         editor_state_name: "Name of the state",
         editor_state_add: "State",
         editor_state_new_template: "state {number}",
@@ -3303,6 +3346,23 @@ impl YuragiTexts {
         editor_texture: "Texture",
         editor_no_texture: "none",
         editor_texture_size: "Size of the texture (%)",
+        editor_take_apart: "Make it editable",
+        editor_take_apart_hint: "It becomes loose pieces, with a state for each step. Then you can copy them, add more, and save it as your own template.",
+        editor_take_apart_back: "Back",
+        editor_take_apart_play: "Play",
+        editor_take_apart_next: "Next",
+        editor_step_template: "step {number}",
+        editor_reach: "Changes go to",
+        editor_reach_this: "This state",
+        editor_reach_all: "All states",
+        editor_away: "In this state",
+        editor_away_no: "It is seen",
+        editor_away_yes: "It is not there",
+        editor_like: "Add another one",
+        editor_like_hint: "It keeps its connectors and is there in every state.",
+        editor_away_named_template: "{name}, not in this state",
+        editor_state_before: "Previous state",
+        editor_state_after: "Next state",
         error_storage: "It could not be saved on this computer. What you see stays here until you close Yuragi.",
         error_unreadable: "This file is not from Yuragi, or it is damaged.",
         error_too_new: "This file was made with a newer Yuragi. Update the app to open it.",
@@ -4285,6 +4345,9 @@ impl YuragiTexts {
         blocks_sounds: "Sonido",
         blocks_volume: "volumen",
         blocks_next_state: "pasar al siguiente estado",
+        blocks_previous_state: "pasar al estado anterior",
+        blocks_each_state: "recorrer los estados",
+        blocks_resting: "quedándose",
         chips_power: "Siempre encendido",
         chips_ground: "Tierra",
         chips_constant: "Constante",
@@ -4657,7 +4720,7 @@ impl YuragiTexts {
         editor_states: "Estados",
         editor_state_first: "normal",
         editor_states_hint: "Agrega uno para dibujar cómo se ve en otro momento, como encendido o apagado.",
-        editor_states_use: "Lo que cambies es de este estado. Los bloques pasan de uno a otro.",
+        editor_states_use: "Los bloques pasan de un estado a otro.",
         editor_state_name: "Nombre del estado",
         editor_state_add: "Estado",
         editor_state_new_template: "estado {number}",
@@ -4715,6 +4778,23 @@ impl YuragiTexts {
         editor_texture: "Textura",
         editor_no_texture: "ninguna",
         editor_texture_size: "Tamaño de la textura (%)",
+        editor_take_apart: "Hacerla editable",
+        editor_take_apart_hint: "Se vuelve piezas sueltas, con un estado por cada paso. Así las copias, agregas más y la guardas como plantilla tuya.",
+        editor_take_apart_back: "Atrás",
+        editor_take_apart_play: "Reproducir",
+        editor_take_apart_next: "Siguiente",
+        editor_step_template: "paso {number}",
+        editor_reach: "Los cambios van a",
+        editor_reach_this: "Este estado",
+        editor_reach_all: "Todos",
+        editor_away: "En este estado",
+        editor_away_no: "Se ve",
+        editor_away_yes: "No está",
+        editor_like: "Agregar otro igual",
+        editor_like_hint: "Conserva sus conectores y está en todos los estados.",
+        editor_away_named_template: "{name}, no está en este estado",
+        editor_state_before: "Estado anterior",
+        editor_state_after: "Estado siguiente",
         error_storage: "No se pudo guardar en esta computadora. Lo que ves sigue aquí hasta que cierres Yuragi.",
         error_unreadable: "Este archivo no es de Yuragi o está dañado.",
         error_too_new: "Este archivo se hizo con una versión más nueva de Yuragi. Actualiza la app para abrirlo.",
@@ -5868,6 +5948,18 @@ impl YuragiTexts {
     #[must_use]
     pub fn editor_pin_remove(&self, name: &str) -> String {
         self.editor_pin_remove_template.replace("{name}", name)
+    }
+
+    /// The name of a state that is a step of an animation.
+    #[must_use]
+    pub fn editor_step(&self, number: &str) -> String {
+        self.editor_step_template.replace("{number}", number)
+    }
+
+    /// For who hears it: a part that is not seen in this state.
+    #[must_use]
+    pub fn editor_away_named(&self, name: &str) -> String {
+        self.editor_away_named_template.replace("{name}", name)
     }
 
     /// DEV ONLY: names the button that was pressed

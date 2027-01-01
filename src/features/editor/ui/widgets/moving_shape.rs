@@ -10,6 +10,7 @@ use super::canvas_text::{lay_out, paint_text};
 use super::chip_painter::ChipPainter;
 use super::cube_painter::CubePainter;
 use super::drawing_painter::{DrawingPainter, Look};
+use super::fading_shape::FadingShape;
 use super::liquid_shape::LiquidShape;
 use super::photo_painter::{PhotoPainter, fan};
 use super::pin_painter::PinPainter;
@@ -28,9 +29,19 @@ pub fn paint_moving(
     stage: &Stage,
     has_words: bool,
 ) {
+    let moment = stage.moment(shape.id);
+    if let Some(Moment::Morph { was, done }) = moment
+        && FadingShape::fades(was, shape)
+    {
+        FadingShape { painter, camera, stage }.paint(was, shape, done);
+        return;
+    }
     let frame = camera.rect_to_screen(stage.frame(shape));
     let zoom = camera.zoom();
-    match stage.moment(shape.id) {
+    let mut painter = painter.clone();
+    painter.multiply_opacity(stage.part_of(shape));
+    let painter = &painter;
+    match moment {
         None => paint_in(painter, shape, frame, zoom, has_words),
         Some(Moment::Soft(body, arm)) => {
             paint_soft(painter, shape, frame, zoom, (body, arm * zoom), has_words);
@@ -232,8 +243,11 @@ fn paint_morph(painter: &Painter, was: &Shape, now: &Shape, camera: &Camera, don
     // The old words leave before the new ones come.
     let here =
         Rect::from_center_size(frames[0].center().lerp(frames[1].center(), done), frames[1].size());
-    let (shape, opacity) =
-        if part < 0.5 { (was, 1.0 - 2.0 * part) } else { (now, 2.0 * part - 1.0) };
+    let (shape, opacity) = match part {
+        _ if was.text == now.text => (now, 1.0),
+        part if part < 0.5 => (was, 1.0 - 2.0 * part),
+        part => (now, 2.0 * part - 1.0),
+    };
     let mut painter = painter.clone();
     painter.multiply_opacity(opacity);
     paint_text(&painter, shape, here, zoom);

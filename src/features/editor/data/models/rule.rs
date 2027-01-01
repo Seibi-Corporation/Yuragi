@@ -111,6 +111,18 @@ pub enum Effect {
         seconds: f32,
         curve: YuragiCurve,
     },
+    /// The other way around.
+    PreviousState {
+        seconds: f32,
+        curve: YuragiCurve,
+    },
+    /// Goes through all the states of its widget, until the last one. `rests`
+    /// is how long it stays in each one.
+    EachState {
+        seconds: f32,
+        rests: f32,
+        curve: YuragiCurve,
+    },
     /// Goes to another state of its widget.
     GoTo {
         state: u32,
@@ -127,9 +139,13 @@ impl Effect {
             Self::Animate(animation) => animation.is_right(),
             Self::Morph { seconds, curve, .. }
             | Self::GoTo { seconds, curve, .. }
-            | Self::NextState { seconds, curve } => {
+            | Self::NextState { seconds, curve }
+            | Self::PreviousState { seconds, curve }
+            | Self::EachState { seconds, curve, .. } => {
                 let like = Animation::new(super::Recipe::Fade, *seconds);
+                let rests = if let Self::EachState { rests, .. } = self { *rests } else { 0.0 };
                 Animation { curve: *curve, ..like }.is_right()
+                    && (0.0..=Animation::LONGEST).contains(&rests)
             }
             Self::SetLevel(level) => level.is_finite(),
             Self::Sound { volume, .. } => (0.0..=Noise::LOUDEST).contains(volume),

@@ -70,7 +70,7 @@ fn the_blocks_that_a_person_uses_show_their_ring() {
 
 #[test]
 fn every_story_shows_its_ring() {
-    walk(Scene::open_stories, 104);
+    walk(Scene::open_stories, 105);
 }
 
 #[test]

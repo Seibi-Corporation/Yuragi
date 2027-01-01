@@ -164,7 +164,14 @@ fn deed(
             time(ui, texts, seconds);
             return curve_field(ui, lists, curve);
         }
-        Effect::NextState { seconds, curve } => {
+        Effect::EachState { seconds, rests, curve } => {
+            time(ui, texts, seconds);
+            word(ui, texts.blocks_resting);
+            number(ui, texts.blocks_resting, rests, [0.0, Animation::LONGEST], 2);
+            word(ui, texts.blocks_seconds);
+            return curve_field(ui, lists, curve);
+        }
+        Effect::NextState { seconds, curve } | Effect::PreviousState { seconds, curve } => {
             time(ui, texts, seconds);
             return curve_field(ui, lists, curve);
         }

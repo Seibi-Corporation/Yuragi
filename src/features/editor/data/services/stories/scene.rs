@@ -1,4 +1,5 @@
 use super::super::super::models::{Label, TaleKind};
+use crate::core::theme::YuragiSwatch;
 
 /// How something stands out. The line of the scene always says it too.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
@@ -13,6 +14,20 @@ pub enum Mood {
     Pick,
     /// It does not count any more.
     Faint,
+}
+
+impl Mood {
+    /// The color of each one.
+    #[must_use]
+    pub const fn swatch(self) -> YuragiSwatch {
+        match self {
+            Self::Rest | Self::Faint => YuragiSwatch::Paper,
+            Self::Look => YuragiSwatch::Amber,
+            Self::Move => YuragiSwatch::Vermilion,
+            Self::Done => YuragiSwatch::Green,
+            Self::Pick => YuragiSwatch::Blue,
+        }
+    }
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]

@@ -789,7 +789,7 @@
   "@editorStatesHint": {
     "description": "What the states are for"
   },
-  "editorStatesUse": "What you change is of this state. The blocks go from one to another.",
+  "editorStatesUse": "Blocks go from one state to another.",
   "@editorStatesUse": {
     "description": "How to use the states"
   },
@@ -1035,5 +1035,83 @@
   "editorTextureSize": "Size of the texture (%)",
   "@editorTextureSize": {
     "description": "How large each piece of a texture is, in parts of a hundred."
+  },
+  "editorTakeApart": "Make it editable",
+  "@editorTakeApart": {
+    "description": "Button: a ready-made animation becomes loose pieces."
+  },
+  "editorTakeApartHint": "It becomes loose pieces, with a state for each step. Then you can copy them, add more, and save it as your own template.",
+  "@editorTakeApartHint": {
+    "description": "Under the button that makes an animation editable."
+  },
+  "editorTakeApartBack": "Back",
+  "@editorTakeApartBack": {
+    "description": "Button of an animation that was made editable: the step before."
+  },
+  "editorTakeApartPlay": "Play",
+  "@editorTakeApartPlay": {
+    "description": "Button of an animation that was made editable: go through all its steps."
+  },
+  "editorTakeApartNext": "Next",
+  "@editorTakeApartNext": {
+    "description": "Button of an animation that was made editable: the next step."
+  },
+  "editorStep": "step {number}",
+  "@editorStep": {
+    "description": "The name of a state that is a step of an animation.",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "editorReach": "Changes go to",
+  "@editorReach": {
+    "description": "Which states take what the person changes."
+  },
+  "editorReachThis": "This state",
+  "@editorReachThis": {
+    "description": "Choice: a change is only for the state that is seen."
+  },
+  "editorReachAll": "All states",
+  "@editorReachAll": {
+    "description": "Choice: a change is for all the states of the widget."
+  },
+  "editorAway": "In this state",
+  "@editorAway": {
+    "description": "If a part is seen in the state that is shown."
+  },
+  "editorAwayNo": "It is seen",
+  "@editorAwayNo": {
+    "description": "Choice: the part is seen in this state."
+  },
+  "editorAwayYes": "It is not there",
+  "@editorAwayYes": {
+    "description": "Choice: the part is not seen in this state."
+  },
+  "editorLike": "Add another one",
+  "@editorLike": {
+    "description": "Button: one more part like the selected one, with its connectors."
+  },
+  "editorLikeHint": "It keeps its connectors and is there in every state.",
+  "@editorLikeHint": {
+    "description": "Under the button that adds another part."
+  },
+  "editorAwayNamed": "{name}, not in this state",
+  "@editorAwayNamed": {
+    "description": "For who hears it: a part that is not seen in this state.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "editorStateBefore": "Previous state",
+  "@editorStateBefore": {
+    "description": "Button: shows the state before."
+  },
+  "editorStateAfter": "Next state",
+  "@editorStateAfter": {
+    "description": "Button: shows the next state."
   }
 }

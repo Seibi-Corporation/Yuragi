@@ -3,6 +3,7 @@ use egui::Ui;
 use super::super::super::data::models::{Shape, Story, StoryKind};
 use super::super::super::data::services::{story_place, story_steps};
 use super::super::state::EditorState;
+use super::state_fields::StateFields;
 use super::story_names::story_name;
 use crate::core::l10n::YuragiTexts;
 use crate::core::theme::{YuragiColors, YuragiSpacing, YuragiTypography};
@@ -26,6 +27,10 @@ impl StoryFields {
         let Some(was) = &shape.story else { return };
         let mut story = was.clone();
         ui.add_space(YuragiSpacing::GAP_8);
+        if StateFields::take_apart(ui, texts, state, (shape.id, was.kind)) {
+            return;
+        }
+        ui.add_space(YuragiSpacing::GAP_12);
         let kinds: Vec<_> = StoryKind::all()
             .map(|kind| YuragiChoice { value: kind, label: story_name(kind, texts) })
             .collect();

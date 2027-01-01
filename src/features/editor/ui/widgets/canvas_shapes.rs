@@ -27,7 +27,9 @@ pub fn show(
         let response = ui.interact(frame, object_id(shape.id), Sense::click_and_drag());
         let is_selected = state.selection().contains(shape.id);
         response.widget_info(|| {
-            WidgetInfo::selected(Role::Button, true, is_selected, shape_name(shape, texts))
+            let name = shape_name(shape, texts);
+            let name = if shape.is_away() { texts.editor_away_named(&name) } else { name };
+            WidgetInfo::selected(Role::Button, true, is_selected, name)
         });
         if !panning {
             answer(ui, &response, shape, state);

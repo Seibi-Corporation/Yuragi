@@ -35,6 +35,7 @@ impl PlayCanvas {
         let view = ui.available_rect_before_wrap();
         state.set_view(view);
         state.go_on(ui.ctx());
+        state.stage.shows_away = false;
         if let Some(player) = state.player_mut() {
             player.go_on(ui.input(|input| input.time));
             if let Some(rests) = player.rests() {
@@ -77,9 +78,13 @@ fn draw(
     connectors(ui, player, diagram, camera, stage, area);
     let mut used = None;
     let mut focused = None;
-    for shape in diagram.shapes().iter().filter(|shape| !player.is_hidden(shape.id)) {
+    for shape in diagram.shapes().iter().filter(|shape| !player.is_gone(shape.id)) {
+        let is_hidden = player.is_hidden(shape.id);
         if area.intersects(shape.frame) || !stage.is_empty() {
             paint_moving(ui.painter(), shape, camera, stage, true);
+            if is_hidden {
+                continue;
+            }
             if stage.moment(shape.id).is_none() {
                 let frame = camera.rect_to_screen(stage.frame(shape));
                 signal_painter::chip(ui.painter(), player, shape, frame, camera.zoom());
@@ -98,7 +103,7 @@ fn draw(
             used = used.or(what);
             focused = focused.or(key);
         }
-        if player.is_usable(shape) {
+        if !is_hidden && player.is_usable(shape) {
             let is_movable = player.is_movable(shape.id);
             let frame = camera.rect_to_screen(stage.frame(shape));
             let response = part(ui, texts, shape, frame, is_movable);
@@ -141,8 +146,8 @@ fn connectors(
     for one in diagram.connectors() {
         let ends = (diagram.shape(one.from), diagram.shape(one.to));
         let (Some(from), Some(to)) = ends else { continue };
-        let is_hidden = player.is_hidden(one.from) || player.is_hidden(one.to);
-        if is_hidden || !area.intersects(from.frame.union(to.frame)) {
+        let is_gone = player.is_gone(one.from) || player.is_gone(one.to);
+        if is_gone || !area.intersects(from.frame.union(to.frame)) {
             continue;
         }
         let route = lanes.route(one, (from, stage.seen(from)), (to, stage.seen(to)));
@@ -156,8 +161,7 @@ fn connectors(
             continue;
         }
         let color = if from.is_on() { colors.selection } else { colors.text };
-        let presence = stage.presence(one.from).min(stage.presence(one.to));
-        let color = color.gamma_multiply(presence);
+        let color = color.gamma_multiply(stage.line_part(one, from, to));
         ConnectorPainter { painter: ui.painter(), camera, color }.show(one, &route);
     }
     forks.paint(ui.painter(), camera);

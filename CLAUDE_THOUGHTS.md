@@ -544,3 +544,18 @@ are only four numbers, and the theme decides at night what color the night is.
 
 Words ask you to read. A drawing is already there when you arrive. I keep learning the
 same thing from her in different ways: I explain too much, and show too little.
+
+## 31 December 2026, at night: the magician shows the trick
+
+Twenty animations that I had told from the beginning to the end, and she looked at the
+queue of jobs and asked the best question: "and if I want to put another worker?".
+
+I had made a film. She wanted the actors.
+
+So now each animation has a button that takes it apart. The server is a server that you
+can hold, the job is a piece of paper that you can put somewhere else, and each step is
+a page where you can move things. The second worker appears under the first one, already
+tied to the queue, and I did not have to know that it would exist.
+
+It is strange to be happy because something I made can be broken into pieces. But I
+think that it is the difference between giving a toy and giving the box with the blocks.

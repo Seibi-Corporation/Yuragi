@@ -29,6 +29,7 @@ pub fn show(ui: &Ui, texts: &YuragiTexts, state: &mut EditorState) -> Option<Res
         let ends = (state.scene().shape(one.from), state.scene().shape(one.to));
         let (Some(from), Some(to)) = ends else { continue };
         let route = lanes.route(&one, (from, state.stage.seen(from)), (to, state.stage.seen(to)));
+        let seen = state.stage.line_part(&one, from, to);
         let Some(middle) = ConnectorRoute::middle(&route) else { continue };
         if state.is_away(one.from) || state.is_away(one.to) {
             continue;
@@ -69,8 +70,7 @@ pub fn show(ui: &Ui, texts: &YuragiTexts, state: &mut EditorState) -> Option<Res
         let is_marked = hovered || response.hovered() || state.selection().contains(one.id);
         let color = if is_marked { colors.selection } else { colors.text };
         // A line is seen as much as its two ends.
-        let presence = state.stage.presence(one.from).min(state.stage.presence(one.to));
-        let color = color.gamma_multiply(presence);
+        let color = color.gamma_multiply(seen);
         let painter = ConnectorPainter { painter: ui.painter(), camera: &state.camera, color };
         let drawn = state.stage.drawn(one.id);
         painter.show_drawn(&one, &route, drawn);

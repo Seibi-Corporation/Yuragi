@@ -12,6 +12,7 @@ impl EditorState {
         let copied = self.diagram.only(self.selection.ids());
         if !copied.shapes().is_empty() {
             self.clipboard = copied;
+            self.copied_here = true;
         }
     }
 
@@ -32,7 +33,14 @@ impl EditorState {
             }
         }
         let copied = self.clipboard.clone();
-        let ids = self.change(None, |diagram| diagram.insert(&copied, Vec2::ZERO));
+        let is_here = self.copied_here;
+        let ids = self.change(None, |diagram| {
+            let new = diagram.insert(&copied, Vec2::ZERO);
+            if is_here {
+                diagram.join_widget(&copied, &new);
+            }
+            new
+        });
         if !ids.is_empty() {
             self.select(ids);
         }

@@ -202,5 +202,17 @@
   "blocksNextState": "go to the next state",
   "@blocksNextState": {
     "description": "A piece: the widget goes from one of its states to the next one, and from the last to the first."
+  },
+  "blocksPreviousState": "go to the previous state",
+  "@blocksPreviousState": {
+    "description": "A piece: the widget goes to the state before."
+  },
+  "blocksEachState": "go through the states",
+  "@blocksEachState": {
+    "description": "A piece: the widget goes through all its states, one by one."
+  },
+  "blocksResting": "staying",
+  "@blocksResting": {
+    "description": "Before the seconds that a widget stays in each state."
   }
 }

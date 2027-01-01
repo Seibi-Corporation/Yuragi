@@ -212,7 +212,9 @@ impl EditorState {
     pub fn fit_all(&mut self) {
         // Who looks at a presentation is farther than who draws.
         let most = if self.show.is_some() { YuragiCanvas::ZOOM_SHOWN } else { 1.0 };
-        match self.diagram.bounds() {
+        // Also where its parts go in their other states.
+        let places = self.diagram.shapes().iter().flat_map(|shape| shape.places());
+        match places.chain(self.diagram.bounds()).reduce(Rect::union) {
             Some(bounds) => self.camera.glide(|camera| camera.fit_up_to(bounds, most)),
             None => self.camera.glide(Camera::reset_zoom),
         }

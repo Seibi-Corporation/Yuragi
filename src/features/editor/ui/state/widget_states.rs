@@ -1,10 +1,12 @@
 //! What the parts of a widget share: its states, and coming in one by one.
 
+use egui::{Rect, Vec2};
+
 use super::super::super::data::models::{Animation, ObjectId, Recipe, Shape, StateTag};
 use super::super::super::data::services::Cue;
 use super::EditorState;
 use crate::core::motion::YuragiCurve;
-use crate::core::theme::YuragiMotion;
+use crate::core::theme::{YuragiCanvas, YuragiMotion};
 
 /// Who goes first when several come in.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
@@ -75,7 +77,9 @@ impl EditorState {
         self.close_step();
         let (seconds, curve) = (YuragiMotion::NORMAL, YuragiCurve::EASE_IN_OUT);
         self.stage.clear();
-        for was in was.into_iter().filter(|was| self.diagram.shape(was.id) != Some(was)) {
+        let is_same =
+            |was: &Shape| self.diagram.shape(was.id).is_some_and(|now| now.is_seen_as(was));
+        for was in was.into_iter().filter(|was| !is_same(was)) {
             self.stage.follow(Cue::Morph { was: Box::new(was), seconds, curve }, &self.diagram);
         }
     }
@@ -95,6 +99,40 @@ impl EditorState {
     pub fn remove_state(&mut self, state: u32) {
         let ids = self.selected_widget();
         self.change(None, |diagram| diagram.remove_state(&ids, state));
+    }
+
+    /// Puts the selected parts in the state that is seen, or takes them out.
+    pub fn set_away(&mut self, is_away: bool) {
+        let ids = self.selection.ids().to_vec();
+        self.change(None, |diagram| {
+            for id in ids {
+                if let Some(shape) = diagram.shape_mut(id) {
+                    shape.set_away(is_away);
+                }
+            }
+        });
+    }
+
+    /// Adds one more like the selected parts, under them, with the same lines
+    /// and in every state.
+    pub fn add_like(&mut self) {
+        let frames = self.selected_shapes().map(|shape| shape.frame);
+        let Some(from) = frames.reduce(Rect::union) else { return };
+        // What goes by there in another state needs its place too.
+        let others: Vec<_> =
+            self.diagram.shapes().iter().flat_map(|shape| shape.places()).collect();
+        let mut by = Vec2::DOWN * (from.height() + YuragiCanvas::ARRANGE_BESIDE);
+        while others.iter().any(|other| other.intersects(from.translate(by))) {
+            by += Vec2::DOWN * YuragiCanvas::SNAP;
+        }
+        let copied = self.diagram.only(self.selection.ids());
+        let ids = self.change(None, |diagram| {
+            let new = diagram.insert(&copied, by);
+            diagram.join_widget(&copied, &new);
+            new
+        });
+        self.select(ids);
+        self.camera.glide(|camera| camera.reveal(from.translate(by)));
     }
 
     /// Makes the selected parts come in one after another, and shows it.

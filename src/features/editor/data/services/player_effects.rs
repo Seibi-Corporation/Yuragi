@@ -38,23 +38,28 @@ impl Player {
                 self.morph(target, into, seconds, curve);
                 Vec::new()
             }
-            Effect::NextState { seconds, curve } => {
+            Effect::NextState { seconds, curve } | Effect::PreviousState { seconds, curve } => {
                 let group = self.diagram.group_of(target);
                 let states = self.diagram.states(&group);
                 let now = self.diagram.state_now(&group).id;
                 let place = states.iter().position(|state| state.id == now).unwrap_or_default();
-                let Some(next) = states.get((place + 1) % states.len().max(1)) else {
-                    return Vec::new();
-                };
+                let is_back = matches!(effect, Effect::PreviousState { .. });
+                // Before the first one there is nothing, and after the last one
+                // it begins again.
+                let next = if is_back { place.checked_sub(1) } else { Some(place + 1) };
+                let next = next.and_then(|next| states.get(next % states.len().max(1)));
+                let Some(next) = next else { return Vec::new() };
                 self.change(Effect::GoTo { state: next.id, seconds, curve }, target, source)
             }
+            // The script goes through them, one by one.
+            Effect::EachState { .. } => Vec::new(),
             Effect::GoTo { state, seconds, curve } => {
                 let group = self.diagram.group_of(target);
                 let was: Vec<_> =
                     group.iter().filter_map(|id| self.diagram.shape(*id).cloned()).collect();
                 self.diagram.show_state(&group, state);
                 for was in was {
-                    if self.diagram.shape(was.id).is_some_and(|now| *now != was) {
+                    if self.diagram.shape(was.id).is_some_and(|now| !now.is_seen_as(&was)) {
                         self.cues.push(Cue::Morph { was: Box::new(was), seconds, curve });
                     }
                 }
@@ -62,6 +67,9 @@ impl Player {
             }
             Effect::Show => {
                 self.hidden.remove(&target);
+                if let Some(shape) = self.diagram.shape_mut(target) {
+                    shape.set_away(false);
+                }
                 Vec::new()
             }
             Effect::Hide => {

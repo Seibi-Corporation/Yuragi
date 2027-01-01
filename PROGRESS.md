@@ -29,6 +29,7 @@
 | 13c | Movements that explain computing, and examples ready to use | Done |
 | 13h | More algorithms, servers, APIs, databases and frameworks, and cards of technologies | Done |
 | 13i | A drawing for each thing of a system: servers, databases, phones | Done |
+| 13j | The ready-made animations become pieces that a person changes and keeps | Done |
 | 13d | A computer from scratch: many more parts, in a tree of the library | Next |
 | 14 | Pages, layers, exports and recording | |
 
@@ -322,6 +323,18 @@ A system apart, in its own group of the library, in blocks and pixels.
 - The animations of servers, databases and frameworks use them, with the name
   under each one. What happens changes their color little by little.
 - 40 of them are in the panel, as cards for any diagram.
+
+**Batch 13j, animations as templates**
+
+- "Make it editable" turns any ready-made animation into loose pieces, with a
+  state for each step and its buttons to go back, play and go on.
+- A part can be out of a state, and a line too. What is changed goes to one
+  state or to all of them.
+- "Add another one" copies a part with its lines and in every state. Pasting a
+  part of a widget does the same.
+- A new state goes after the one that is seen. Two new pieces: the previous
+  state, and going through all of them.
+- It is kept in the library, and shared in a file, as any other widget.
 
 **Batch 13d, a computer from scratch**
 

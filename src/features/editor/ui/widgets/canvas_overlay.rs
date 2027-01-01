@@ -196,7 +196,7 @@ pub fn picture_with_words(painter: &Painter, content: &Diagram, place: Rect, the
     picture(painter, content, place, theme);
     let Some(bounds) = content.bounds() else { return };
     let camera = Camera::picture(place, bounds);
-    for shape in content.shapes() {
+    for shape in content.shapes().iter().filter(|shape| !shape.is_away()) {
         paint_text(painter, shape, camera.rect_to_screen(shape.frame), camera.zoom());
     }
 }
@@ -208,7 +208,8 @@ pub fn picture(painter: &Painter, content: &Diagram, place: Rect, theme: YuragiT
     let camera = Camera::picture(place, bounds);
     let lanes = Lanes::of(content, |shape| shape.frame);
     for one in content.connectors() {
-        if let (Some(from), Some(to)) = (content.shape(one.from), content.shape(one.to)) {
+        let end = |id| content.shape(id).filter(|shape| !shape.is_away());
+        if let (Some(from), Some(to)) = (end(one.from), end(one.to)) {
             let route = lanes.route(one, (from, from.frame), (to, to.frame));
             let color = YuragiColors::for_theme(theme).text;
             ConnectorPainter { painter, camera: &camera, color }.show(one, &route);
@@ -216,7 +217,7 @@ pub fn picture(painter: &Painter, content: &Diagram, place: Rect, theme: YuragiT
     }
     let zoom = camera.zoom();
     let outline = YuragiCanvas::OUTLINE * zoom.max(0.5);
-    for shape in content.shapes() {
+    for shape in content.shapes().iter().filter(|shape| !shape.is_away()) {
         let frame = camera.rect_to_screen(shape.frame);
         PhotoPainter::paint(painter, shape, frame, zoom);
         DrawingPainter::paint(painter, shape, frame, zoom);

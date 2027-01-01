@@ -87,6 +87,8 @@ pub const fn effect_name(effect: Effect, texts: &YuragiTexts) -> &'static str {
         Effect::Morph { .. } => texts.blocks_morph,
         Effect::GoTo { .. } => texts.blocks_go_to,
         Effect::NextState { .. } => texts.blocks_next_state,
+        Effect::PreviousState { .. } => texts.blocks_previous_state,
+        Effect::EachState { .. } => texts.blocks_each_state,
     }
 }
 
@@ -128,7 +130,9 @@ pub const fn block_swatch(kind: &BlockKind) -> YuragiSwatch {
                 Effect::Animate(_)
                 | Effect::Morph { .. }
                 | Effect::GoTo { .. }
-                | Effect::NextState { .. },
+                | Effect::NextState { .. }
+                | Effect::PreviousState { .. }
+                | Effect::EachState { .. },
             ..
         }
         | BlockKind::Move { .. } => YuragiSwatch::Vermilion,

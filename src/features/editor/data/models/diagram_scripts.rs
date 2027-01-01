@@ -49,6 +49,13 @@ impl Diagram {
         self.scripts.iter().find_map(|script| script.find(id))
     }
 
+    /// Changes what has to be changed in all the pieces.
+    pub(super) fn change_blocks(&mut self, change: impl Fn(&mut BlockKind)) {
+        for script in Arc::make_mut(&mut self.scripts) {
+            script.visit_mut(&mut |block| change(&mut block.kind));
+        }
+    }
+
     /// Changes a piece. The ones inside are part of its kind.
     pub fn set_block(&mut self, id: ObjectId, kind: BlockKind) {
         let mut scripts = Arc::make_mut(&mut self.scripts).iter_mut();

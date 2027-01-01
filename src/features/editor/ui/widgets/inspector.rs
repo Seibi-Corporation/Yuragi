@@ -11,6 +11,7 @@ use super::editor_names::{figure_name, kind_name, swatch_name};
 use super::figure_fields::FigureFields;
 use super::film_fields::FilmFields;
 use super::pin_fields::PinFields;
+use super::state_fields::StateFields;
 use super::story_fields::StoryFields;
 use super::tech_fields::TechFields;
 use super::texture_fields::TextureFields;
@@ -46,6 +47,12 @@ impl Inspector {
             };
             YuragiText::new(&title, YuragiTypography::TITLE_3).show(ui);
             ui.add_space(YuragiSpacing::GAP_8);
+            // What is changed is of a state, so it is said before anything else.
+            let has_states = state.diagram().states(&state.selected_widget()).len() > 1;
+            if has_states {
+                StateFields::show(ui, texts, state);
+                ui.add_space(YuragiSpacing::GAP_16);
+            }
             FilmFields::show(ui, texts, state, library);
             if let Some(one) = state.single_connector().cloned() {
                 ConnectorFields::show(ui, texts, state, &one);
@@ -84,8 +91,10 @@ impl Inspector {
                     ArrangeFields::show(ui, texts, state);
                 }
                 ChipFields::part(ui, texts, state);
-                ui.add_space(YuragiSpacing::GAP_12);
-                WidgetFields::states(ui, texts, state);
+                if !has_states {
+                    ui.add_space(YuragiSpacing::GAP_12);
+                    StateFields::show(ui, texts, state);
+                }
                 ui.add_space(YuragiSpacing::GAP_16);
                 WidgetFields::parade(ui, texts, state, library);
                 ui.add_space(YuragiSpacing::GAP_12);

@@ -25,6 +25,7 @@ impl Canvas {
         let view = ui.available_rect_before_wrap();
         state.set_view(view);
         state.go_on(ui.ctx());
+        state.stage.shows_away = !state.reel.is_playing;
         // The keyboard goes from shape to shape, so the canvas itself is not a
         // stop for the Tab key.
         let sense = Sense::click_and_drag() - Sense::FOCUSABLE;

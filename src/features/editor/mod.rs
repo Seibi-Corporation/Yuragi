@@ -9,7 +9,7 @@ pub use data::models::{
     Expression, Film, FilmGrip, FilmLine, FilmPiece, FilmPoint, FilmProperty, Flow, Formula,
     FormulaTarget, GestureKind, GestureMove, Gestures, Knot, Label, Lesson, LessonStep, Library,
     LineStyle, LineWay, Looks, Noise, NoiseId, ObjectId, OwnAnimation, OwnId, Paint, Pattern,
-    Picture, Pin, PinId, Pose, Reading, ReadyNoise, Recipe, Rule, SavedCurve, Script, Shape,
+    Picture, Pin, PinId, Pose, Reach, Reading, ReadyNoise, Recipe, Rule, SavedCurve, Script, Shape,
     ShapeKind, ShiftWay, Side, Signal, Skin, Slot, Sound, SoundClip, StateTag, Step, Story,
     StoryKind, TaleKind, Tech, TechKind, TechMove, Texture, Tip, Track, Trick, TrickKind, TrickWay,
     Wave, WaveForm, Way, Widget, WorkDraft,
@@ -26,9 +26,9 @@ pub use data::services::{
     MotionProblem, MotionProblemKind, MotionText, NoiseMaker, Outline, PackFile, PackReader,
     PictureReader, PictureSource, Player, Prop, PropKind, STORY_SIZE, Scene, Sections, Shot,
     SkinMaker, Snapping, SoundMixer, SoundReader, SvgReader, TECHS, Telling, TextKind, TextProblem,
-    TextProblemKind, Token, Tone, ToneMixer, Toward, Trace, Traces, TruthTable, World, cell_at,
-    copy_of, corner_of, cut, demo, particles, picture_of, piece, scenes, story_place, story_steps,
-    techs,
+    TextProblemKind, Token, Tone, ToneMixer, Toward, Trace, Traces, TruthTable, UnfoldWords, World,
+    cell_at, copy_of, corner_of, cut, demo, particles, picture_of, piece, scenes, story_place,
+    story_steps, techs, unfold,
 };
 pub use ui::screens::{EditorAction, EditorScreen, LearnAction, LearnScreen};
 pub use ui::state::{

@@ -7,7 +7,7 @@ use super::super::super::data::services::{Figure, Mood};
 use super::scene_painter::ScenePainter;
 use super::thing_painter::{ThingLook, ThingPainter};
 use crate::core::theme::{
-    YuragiCanvas, YuragiColors, YuragiRadius, YuragiSwatch, YuragiSwatchColors, YuragiTypography,
+    YuragiCanvas, YuragiColors, YuragiRadius, YuragiSwatchColors, YuragiTypography,
 };
 
 /// A token at a moment.
@@ -82,7 +82,7 @@ impl ScenePainter<'_> {
                 let line = YuragiColors::of(painter.ctx()).divider;
                 ThingLook::Faint { line, paper: self.background }
             }
-            mood => ThingLook::Tinted(swatch(mood)),
+            mood => ThingLook::Tinted(mood.swatch()),
         };
         let [was, will] = moods.map(look);
         if was != will && done < 1.0 {
@@ -134,16 +134,5 @@ impl ScenePainter<'_> {
         }
         let corner = Align2::CENTER_CENTER.anchor_size(place.center(), galley.size()).min;
         painter.galley(corner, galley, one.colors.text);
-    }
-}
-
-/// The color of each mood.
-pub(super) const fn swatch(mood: Mood) -> YuragiSwatch {
-    match mood {
-        Mood::Rest | Mood::Faint => YuragiSwatch::Paper,
-        Mood::Look => YuragiSwatch::Amber,
-        Mood::Move => YuragiSwatch::Vermilion,
-        Mood::Done => YuragiSwatch::Green,
-        Mood::Pick => YuragiSwatch::Blue,
     }
 }

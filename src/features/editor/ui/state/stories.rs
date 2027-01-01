@@ -1,8 +1,11 @@
 //! The stories of computing, and the technologies, in the editor.
 
-use egui::Pos2;
+use egui::{Pos2, pos2};
 
-use super::super::super::data::models::{ObjectId, Shape, ShapeKind, Story, StoryKind, Tech};
+use super::super::super::data::models::{
+    ObjectId, Reach, Shape, ShapeKind, Story, StoryKind, Tech,
+};
+use super::super::super::data::services::{Snapping, UnfoldWords, unfold};
 use super::{Change, EditorState};
 
 impl EditorState {
@@ -29,6 +32,25 @@ impl EditorState {
     pub fn set_story_step(&mut self, id: ObjectId, step: usize, steps: usize) {
         let level = step as f32 / steps.max(1) as f32 * Shape::FULL;
         self.set_level(id, level);
+    }
+
+    /// A story becomes loose pieces, that a person can change. They go around
+    /// its place, and they stay selected.
+    pub fn take_apart(&mut self, id: ObjectId, words: &UnfoldWords<'_>) {
+        let Some(shape) = self.diagram.shape(id) else { return };
+        let (Some(story), center) = (shape.story.clone(), shape.frame.center()) else { return };
+        let pieces = unfold(&story, words);
+        let by = pos2(Snapping::on_grid(center.x), Snapping::on_grid(center.y)).to_vec2();
+        let ids = self.change(None, |diagram| {
+            diagram.remove(&[id]);
+            diagram.insert(&pieces, by)
+        });
+        self.select(ids);
+        // A piece that is added or put somewhere is there in all the states.
+        self.reach = Reach::All;
+        if let Some(bounds) = pieces.bounds() {
+            self.camera.glide(|camera| camera.fit(bounds.translate(by)));
+        }
     }
 
     pub fn add_tech(&mut self, tech: Tech, center: Pos2) -> ObjectId {

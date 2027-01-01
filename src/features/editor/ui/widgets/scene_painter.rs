@@ -2,7 +2,7 @@ use egui::{Align2, Color32, FontId, Painter, Pos2, Rect, Shape as Drawing, Strok
 
 use super::super::super::data::services::{Figure, Link, Mood, STORY_SIZE, Scene, Token};
 use super::tale_names::label_words;
-use super::token_painter::{Seen, swatch};
+use super::token_painter::Seen;
 use crate::core::l10n::YuragiTexts;
 use crate::core::motion::YuragiCurve;
 use crate::core::theme::{
@@ -56,7 +56,7 @@ impl ScenePainter<'_> {
     }
 
     fn colors(&self, tone: Mood) -> YuragiSwatchColors {
-        let colors = swatch(tone).colors(YuragiTheme::current(self.painter.ctx()));
+        let colors = tone.swatch().colors(YuragiTheme::current(self.painter.ctx()));
         if tone != Mood::Faint {
             return colors;
         }

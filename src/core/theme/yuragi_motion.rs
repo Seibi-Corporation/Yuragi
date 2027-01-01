@@ -45,6 +45,10 @@ impl YuragiMotion {
     pub const STORY_PACES: [f32; 2] = [0.1, 10.0];
     /// Before a story that repeats begins again.
     pub const STORY_RESTS: f64 = 2.5;
+    /// The pieces of a story that was taken apart: how long they go from one
+    /// state to the next one, and how long they stay.
+    pub const UNFOLDED_MOVES: f32 = 0.7;
+    pub const UNFOLDED_RESTS: f32 = 0.9;
     /// How many times the blocks with energy go on in a second.
     pub const CUBE_TICKS: f64 = 10.0;
     /// How long the head of a piston takes to go out.

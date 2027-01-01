@@ -1,6 +1,6 @@
 use egui::{Context, Rect};
 
-use super::super::super::data::models::{Diagram, Noise, ObjectId, Shape};
+use super::super::super::data::models::{Diagram, Noise, ObjectId, Reach, Shape};
 use super::super::super::data::services::{Arrange, Guide, Player, TruthTable, to_cells};
 use super::{
     AnimationEditing, Arrivals, BlocksTable, Camera, Change, CubeBrush, CurveEditing, FromText,
@@ -62,6 +62,10 @@ pub struct EditorState {
     pub(super) pen: Option<Pen>,
     /// How the parts come in, while it is chosen.
     pub parade: Parade,
+    /// The states of a widget that take what is changed.
+    pub reach: Reach,
+    /// What was copied is of this diagram.
+    pub(super) copied_here: bool,
     pub panel: PanelGroup,
     /// What is looked for between the technologies.
     pub tech_search: String,
@@ -204,7 +208,7 @@ impl EditorState {
         self.stop_acting();
         let before = self.diagram.clone();
         let result = edit(&mut self.diagram);
-        self.diagram.carry_states(&before);
+        self.diagram.carry_states(&before, self.reach);
         to_cells(&mut self.diagram);
         if self.diagram != before {
             self.stage.follow_change(&before, &self.diagram);

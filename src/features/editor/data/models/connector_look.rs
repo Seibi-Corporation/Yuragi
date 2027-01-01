@@ -85,6 +85,9 @@ pub struct ConnectorLook {
     pub start_words: String,
     #[serde(skip_serializing_if = "String::is_empty")]
     pub end_words: String,
+    /// The states of its widget where it is not seen.
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub away: Vec<u32>,
 }
 
 impl ConnectorLook {

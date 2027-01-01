@@ -2,13 +2,11 @@ use std::collections::{BTreeMap, BTreeSet, VecDeque};
 
 use egui::Rect;
 
-use super::super::models::{
-    Animation, BlockKind, Condition, Diagram, Effect, Event, Noise, ObjectId, Shape, ShapeKind,
-};
+use super::super::models::{Animation, Diagram, Event, Noise, ObjectId, Shape, ShapeKind};
 use super::circuit::Circuit;
 use super::cubes::World;
 use super::player_stories::Telling;
-use super::script_run::{Run, Step};
+use super::script_run::Run;
 use super::traces::Traces;
 use crate::core::motion::YuragiCurve;
 use crate::core::theme::YuragiMotion;
@@ -18,7 +16,7 @@ use crate::core::theme::YuragiMotion;
 const MOST_CHANGES: u32 = 8;
 /// How many pieces a script can go through at once. The rest waits for the
 /// next frame, so a large repetition does not stop the window.
-const MOST_STEPS: u32 = 2000;
+pub(super) const MOST_STEPS: u32 = 2000;
 
 /// A diagram that is being used: its parts answer, and the one that is drawn
 /// stays as it was.
@@ -129,6 +127,12 @@ impl Player {
 
     #[must_use]
     pub fn is_hidden(&self, id: ObjectId) -> bool {
+        self.hidden.contains(&id) || self.diagram.shape(id).is_some_and(Shape::is_away)
+    }
+
+    /// A piece took it away, and it is not seen going.
+    #[must_use]
+    pub fn is_gone(&self, id: ObjectId) -> bool {
         self.hidden.contains(&id)
     }
 
@@ -196,8 +200,14 @@ impl Player {
             let scripts = self.diagram.scripts_of(id).filter(|script| script.when == event);
             let begins: Vec<Run> = scripts.map(|script| Run::of(script, self.now)).collect();
             for run in begins {
+                let was = self.runs.iter().find(|other| other.script == run.script);
+                let was_walking = was.is_some_and(Run::is_walking);
                 // One that is still going begins again.
                 self.runs.retain(|other| other.script != run.script);
+                if was_walking {
+                    // It goes through the states: pressed again, it stays.
+                    continue;
+                }
                 waiting.extend(self.advance(run));
             }
         }
@@ -240,58 +250,5 @@ impl Player {
         let rests =
             wakes.chain(clock).chain(cubes).chain(self.story_rests()).min_by(f64::total_cmp);
         rests.map(|rests| rests / f64::from(self.pace))
-    }
-
-    /// Goes piece by piece until one takes time.
-    fn advance(&mut self, mut run: Run) -> Vec<Happened> {
-        let mut happened = Vec::new();
-        let mut steps = 0;
-        loop {
-            steps += 1;
-            let is_true =
-                |condition: Condition| condition.check.is_true(self.level(condition.object));
-            let seconds = match run.step(is_true) {
-                Step::End => return happened,
-                Step::Rest => 0.0,
-                Step::Wait(seconds) => seconds,
-                Step::Do(kind) => {
-                    let (more, seconds) = self.apply(&kind, run.source);
-                    happened.extend(more);
-                    if seconds <= 0.0 && steps < MOST_STEPS {
-                        continue;
-                    }
-                    seconds
-                }
-            };
-            run.wakes = self.now + f64::from(seconds);
-            self.runs.push(run);
-            return happened;
-        }
-    }
-
-    /// Says what happened, and how long it takes.
-    fn apply(&mut self, kind: &BlockKind, source: ObjectId) -> (Vec<Happened>, f32) {
-        match kind {
-            BlockKind::Do { target, effect } => {
-                let seconds = match effect {
-                    Effect::Animate(animation) => animation.delay + animation.seconds,
-                    Effect::GoTo { seconds, .. } | Effect::NextState { seconds, .. } => *seconds,
-                    Effect::Morph { seconds, .. } => *seconds,
-                    _ => 0.0,
-                };
-                (self.change(*effect, *target, source), seconds)
-            }
-            BlockKind::Move { target, by, seconds, curve } => {
-                for id in self.diagram.group_of(*target) {
-                    if let Some(shape) = self.diagram.shape_mut(id) {
-                        let from = shape.frame;
-                        shape.translate(egui::Vec2::from(*by));
-                        self.cues.push(Cue::Move { id, from, seconds: *seconds, curve: *curve });
-                    }
-                }
-                (Vec::new(), *seconds)
-            }
-            _ => (Vec::new(), 0.0),
-        }
     }
 }

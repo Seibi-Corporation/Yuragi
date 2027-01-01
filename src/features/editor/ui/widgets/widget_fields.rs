@@ -1,13 +1,13 @@
 use egui::Ui;
 
-use super::super::super::data::models::{Animation, Recipe, Shape, StateTag};
+use super::super::super::data::models::{Animation, Recipe, Shape};
 use super::super::state::{EditorState, LibraryState, Order};
 use super::animation_fields::{AnimationFields, curve_choices};
-use super::editor_names::{recipe_name, short_name, state_names, swatch_name};
+use super::editor_names::{recipe_name, short_name, swatch_name};
 use super::move_picture::MovePicture;
 use crate::core::l10n::YuragiTexts;
 use crate::core::theme::{
-    YuragiColors, YuragiIcons, YuragiMotion, YuragiSpacing, YuragiSwatch, YuragiTypography,
+    YuragiIcons, YuragiMotion, YuragiSpacing, YuragiSwatch, YuragiTypography,
 };
 use crate::core::widgets::{
     YuragiButton, YuragiButtonVariant, YuragiChoice, YuragiChoiceGroup, YuragiNumberField,
@@ -66,42 +66,6 @@ impl WidgetFields {
             });
         }
         ui.add_space(YuragiSpacing::GAP_12);
-    }
-
-    /// The states of the widget. What is changed belongs to the chosen one.
-    pub fn states(ui: &mut Ui, texts: &YuragiTexts, state: &mut EditorState) {
-        let ids = state.selected_widget();
-        let names = state_names(state.diagram(), &ids, texts);
-        let now = state.diagram().state_now(&ids);
-        let muted = YuragiColors::of(ui.ctx()).muted;
-        let choices: Vec<_> =
-            names.iter().map(|(value, label)| YuragiChoice { value: *value, label }).collect();
-        let group = YuragiChoiceGroup::new(texts.editor_states, &choices);
-        if let Some(chosen) = group.show(ui, now.id) {
-            state.show_state(chosen);
-        }
-        let hint = if names.len() > 1 { texts.editor_states_use } else { texts.editor_states_hint };
-        YuragiText::new(hint, YuragiTypography::CAPTION).color(muted).show(ui);
-        if now.id != 0 {
-            let mut name = now.name.clone();
-            if YuragiTextField::new(texts.editor_state_name).show(ui, &mut name).changed() {
-                state.rename_state(&StateTag { id: now.id, name });
-            }
-        }
-        ui.horizontal_wrapped(|ui| {
-            let add = YuragiButton::new(texts.editor_state_add, YuragiButtonVariant::Secondary);
-            if add.icon(YuragiIcons::PLUS).show(ui).clicked() {
-                let number = names.len();
-                state.add_state(&texts.editor_state_new(&number.to_string()));
-            }
-            if now.id != 0 {
-                let remove =
-                    YuragiButton::new(texts.editor_state_remove, YuragiButtonVariant::Text);
-                if remove.show(ui).clicked() {
-                    state.remove_state(now.id);
-                }
-            }
-        });
     }
 
     /// The parts come in one after another.

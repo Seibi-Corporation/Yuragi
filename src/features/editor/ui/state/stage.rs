@@ -57,6 +57,8 @@ pub struct Stage {
     pub(super) lines: BTreeMap<ObjectId, (f32, Option<f64>)>,
     /// How the timeline says that each object is at the moment that is seen.
     pub(super) film: Option<BTreeMap<ObjectId, Pose>>,
+    /// What is not there in a state is seen a little, to draw it.
+    pub shows_away: bool,
     /// The colors that it changes.
     pub(super) tints: BTreeMap<ObjectId, Tint>,
 }

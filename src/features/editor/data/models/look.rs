@@ -17,31 +17,43 @@ pub struct StateTag {
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct Look {
     pub tag: StateTag,
-    kind: ShapeKind,
+    pub(super) kind: ShapeKind,
     /// Left, top, right and bottom.
-    frame: [f32; 4],
+    pub(super) frame: [f32; 4],
     #[serde(default)]
-    color: YuragiSwatch,
+    pub(super) color: YuragiSwatch,
     #[serde(default, skip_serializing_if = "String::is_empty")]
-    text: String,
+    pub(super) text: String,
     #[serde(default, skip_serializing_if = "Option::is_none")]
-    drawing: Option<Drawing>,
+    pub(super) drawing: Option<Drawing>,
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    is_away: bool,
 }
 
 /// The states of a shape: the one that is seen, and how it is in the others.
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
 pub struct Looks {
-    now: StateTag,
-    kept: Vec<Look>,
+    pub(super) now: StateTag,
+    pub(super) kept: Vec<Look>,
+    /// In this state it is not seen.
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    is_away: bool,
 }
 
 impl Looks {
     /// Only the first state.
-    pub const NONE: Self = Self { now: StateTag { id: 0, name: String::new() }, kept: Vec::new() };
+    pub const NONE: Self =
+        Self { now: StateTag { id: 0, name: String::new() }, kept: Vec::new(), is_away: false };
 
     #[must_use]
     pub const fn is_empty(&self) -> bool {
-        self.kept.is_empty()
+        self.kept.is_empty() && !self.is_away
+    }
+
+    /// The state that is seen.
+    #[must_use]
+    pub const fn now(&self) -> u32 {
+        self.now.id
     }
 
     fn tags(&self) -> impl Iterator<Item = &StateTag> {
@@ -82,6 +94,7 @@ impl Shape {
             color: self.swatch,
             text: self.text.clone(),
             drawing: self.drawing.clone(),
+            is_away: self.looks.is_away,
         }
     }
 
@@ -97,7 +110,13 @@ impl Shape {
         self.looks.kept.push(was);
         self.looks.now = tag.clone();
         if let Some(Look {
-            kind, frame: [left, top, right, bottom], color, text, drawing, ..
+            kind,
+            frame: [left, top, right, bottom],
+            color,
+            text,
+            drawing,
+            is_away,
+            ..
         }) = new
         {
             self.kind = kind;
@@ -105,7 +124,35 @@ impl Shape {
             self.swatch = color;
             self.text = text;
             self.drawing = drawing;
+            self.looks.is_away = is_away;
         }
+    }
+
+    /// It looks the same as another one, whatever their states are.
+    #[must_use]
+    pub fn is_seen_as(&self, other: &Self) -> bool {
+        let look = |shape: &Self| (shape.kind, shape.frame, shape.swatch, shape.is_away());
+        look(self) == look(other) && self.text == other.text && self.drawing == other.drawing
+    }
+
+    /// Where it is in each of its states, without the ones where it is not.
+    pub fn places(&self) -> impl Iterator<Item = Rect> {
+        let kept = self.looks.kept.iter().filter(|look| !look.is_away);
+        let kept = kept.map(|look| {
+            let [left, top, right, bottom] = look.frame;
+            Rect::from_min_max(egui::pos2(left, top), egui::pos2(right, bottom))
+        });
+        kept.chain((!self.is_away()).then_some(self.frame))
+    }
+
+    /// In the state that is seen, it is not there.
+    #[must_use]
+    pub const fn is_away(&self) -> bool {
+        self.looks.is_away
+    }
+
+    pub const fn set_away(&mut self, is_away: bool) {
+        self.looks.is_away = is_away;
     }
 
     /// Moves it in all its states.
@@ -150,16 +197,21 @@ impl Diagram {
         }
     }
 
-    /// Adds a state that starts like the one that is seen, and goes to it.
+    /// Adds a state that starts like the one that is seen, and goes to it. It
+    /// goes right after it, and the next ones make room.
     pub fn add_state(&mut self, ids: &[ObjectId], name: &str) -> u32 {
-        let last = self.states(ids).last().map_or(0, |tag| tag.id);
-        let tag = StateTag { id: last.saturating_add(1), name: name.to_owned() };
+        let new = self.state_now(ids).id.saturating_add(1);
+        if self.states(ids).iter().any(|tag| tag.id == new) {
+            self.number_states(ids, |id| if id >= new { id.saturating_add(1) } else { id });
+        }
+        self.copy_lines(ids, new - 1, new);
+        let tag = StateTag { id: new, name: name.to_owned() };
         for id in ids {
             if let Some(shape) = self.shapes.get_mut(*id) {
                 shape.show(&tag);
             }
         }
-        tag.id
+        new
     }
 
     pub fn rename_state(&mut self, ids: &[ObjectId], id: u32, name: &str) {
@@ -187,29 +239,6 @@ impl Diagram {
                 shape.looks.kept.retain(|look| look.tag.id != id);
             }
         }
-    }
-
-    /// A widget that was moved whole goes to its new place in all its states. A
-    /// part that moved alone only did in the one that is seen.
-    pub fn carry_states(&mut self, before: &Self) {
-        let has_moved = |shape: &Shape| {
-            let was = before.shape(shape.id).filter(|was| was.looks.now == shape.looks.now)?;
-            let by = shape.frame.min - was.frame.min;
-            let is_same_size = (shape.frame.max - was.frame.max - by).length() < 0.5;
-            (is_same_size && by != Vec2::ZERO).then_some(by)
-        };
-        let with_states = self.shapes.iter().filter(|shape| !shape.looks.is_empty());
-        let moved: Vec<_> =
-            with_states.filter_map(|shape| Some((shape.id, has_moved(shape)?))).collect();
-        for (id, by) in moved {
-            let group = self.group_of(id);
-            let is_whole = group.iter().all(|one| {
-                let other = self.shape(*one).and_then(has_moved);
-                other.is_some_and(|other| (other - by).length() < 0.5)
-            });
-            if is_whole && let Some(shape) = self.shapes.get_mut(id) {
-                shape.looks.translate(by);
-            }
-        }
+        self.copy_lines(ids, id, 0);
     }
 }

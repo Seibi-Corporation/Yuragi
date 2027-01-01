@@ -9,6 +9,8 @@ pub struct Run {
     pub wakes: f64,
     /// The lists it is inside of, from the outside in.
     lists: Vec<List>,
+    /// It goes through the states of a widget.
+    is_walking: bool,
 }
 
 #[derive(Debug, Clone, PartialEq)]
@@ -41,7 +43,26 @@ impl Run {
     #[must_use]
     pub fn of(script: &Script, now: f64) -> Self {
         let list = List { blocks: script.blocks.clone(), next: 0, left: Left::Times(0) };
-        Self { script: script.id, source: script.source, wakes: now, lists: vec![list] }
+        Self {
+            script: script.id,
+            source: script.source,
+            wakes: now,
+            lists: vec![list],
+            is_walking: false,
+        }
+    }
+
+    #[must_use]
+    pub const fn is_walking(&self) -> bool {
+        self.is_walking
+    }
+
+    /// Does some pieces so many times before what comes next.
+    pub fn walk(&mut self, pieces: [BlockKind; 2], times: u16) {
+        let Some(more) = times.checked_sub(1) else { return };
+        let blocks = pieces.map(|kind| Block { id: ObjectId::default(), kind }).to_vec();
+        self.lists.push(List { blocks, next: 0, left: Left::Times(more) });
+        self.is_walking = true;
     }
 
     /// Goes to the next piece that asks for something.

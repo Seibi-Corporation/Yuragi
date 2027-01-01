@@ -201,7 +201,7 @@ impl EditorState {
             self.finish_stretch(frames);
         }
         if let Some(before) = &self.before_gesture {
-            self.diagram.carry_states(before);
+            self.diagram.carry_states(before, self.reach);
             to_cells(&mut self.diagram);
         }
         if let Some(before) = self.before_gesture.take()

@@ -4,6 +4,8 @@
 pub struct YuragiSizes;
 
 impl YuragiSizes {
+    /// More choices than these are better in a list.
+    pub const CHOICES_AT_ONCE: usize = 3;
     /// Height of a button or a field.
     pub const CONTROL: f32 = 36.0;
     /// Height of the same pieces in side panels. Over the 24 px WCAG asks for.
