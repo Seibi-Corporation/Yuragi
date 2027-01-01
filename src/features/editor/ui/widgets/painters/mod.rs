@@ -1,0 +1,32 @@
+//! How each thing is painted.
+
+pub mod chip_painter;
+pub mod connector_painter;
+pub mod cube_painter;
+pub mod demo_painter;
+pub mod device_painter;
+pub mod drawing_painter;
+pub mod fading_shape;
+pub mod fork_painter;
+pub mod liquid_shape;
+pub mod mark_painter;
+pub mod moving_shape;
+pub mod part_painter;
+pub mod particle_painter;
+pub mod photo_cache;
+pub mod photo_painter;
+pub mod pin_labels;
+pub mod pin_painter;
+pub mod round_fade;
+pub mod scene_painter;
+pub mod sections_painter;
+pub mod shape_painter;
+pub mod signal_painter;
+pub mod story_painter;
+pub mod story_places;
+pub mod tech_painter;
+pub mod texture_painter;
+pub mod thing_painter;
+pub mod token_painter;
+pub mod trick_painter;
+pub mod uml_painter;

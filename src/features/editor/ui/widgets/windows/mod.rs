@@ -1,0 +1,19 @@
+//! What opens over the canvas.
+
+pub mod compiler_stages;
+pub mod compiler_window;
+pub mod document_toast;
+pub mod export_window;
+pub mod finder_items;
+pub mod finder_window;
+pub mod from_text_window;
+pub mod lesson_card;
+pub mod lesson_guide;
+pub mod record_strip;
+pub mod record_window;
+pub mod save_question;
+pub mod svg_window;
+pub mod truth_window;
+pub mod two_sides;
+pub mod video_strip;
+pub mod video_window;
