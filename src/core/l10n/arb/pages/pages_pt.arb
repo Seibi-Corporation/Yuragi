@@ -1,0 +1,20 @@
+{
+  "@@locale": "pt",
+  "pagesTitle": "Páginas",
+  "pagesTitleNow": "Páginas: {name}, {count} no total",
+  "pagesNumber": "Página {number}",
+  "pagesNew": "Nova página",
+  "pagesName": "Nome da página",
+  "pagesRename": "Mudar seu nome",
+  "pagesCopy": "Outra igual",
+  "pagesCopyOf": "{name}, cópia",
+  "pagesEarlier": "Antes",
+  "pagesLater": "Depois",
+  "pagesRemove": "Tirar a página",
+  "pagesNext": "a próxima",
+  "pagesBefore": "a anterior",
+  "pagesGo": "ir para a página",
+  "pagesLink": "Ao ser pressionado, ir para",
+  "pagesNoLink": "Lugar nenhum",
+  "pagesLost": "Uma página que não existe mais"
+}

@@ -225,4 +225,6 @@ impl YuragiSizes {
     pub const CONTEXT_MENU: f32 = 288.0;
     /// The words of the first screen, before what there is to open.
     pub const HERO: f32 = 372.0;
+    /// The list of languages.
+    pub const LANGUAGES: f32 = 304.0;
 }

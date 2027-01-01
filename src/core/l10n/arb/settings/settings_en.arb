@@ -128,5 +128,134 @@
   "settingsFixed": "Always the same: Esc cancels, Enter writes, the arrows move, Tab goes on, and Ctrl with C, X and V copies, cuts and pastes.",
   "@settingsFixed": {
     "description": "Keys that cannot be changed"
+  },
+  "settingsLanguageFind": "Find a language",
+  "@settingsLanguageFind": {
+    "description": "Field over the list of languages"
+  },
+  "settingsLanguageNone": "No language has that name.",
+  "@settingsLanguageNone": {
+    "description": "The list of languages has nothing for those words"
+  },
+  "settingsLanguageNow": "Language: {name}",
+  "@settingsLanguageNow": {
+    "description": "Button that opens the list of languages",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsLanguageInSpanish": "Spanish",
+  "@settingsLanguageInSpanish": {
+    "description": "The name of Spanish"
+  },
+  "settingsLanguageInEnglish": "English",
+  "@settingsLanguageInEnglish": {
+    "description": "The name of English"
+  },
+  "settingsLanguagePortuguese": "Português",
+  "@settingsLanguagePortuguese": {
+    "description": "The name of Portuguese in that language: the same in all of them"
+  },
+  "settingsLanguageInPortuguese": "Portuguese",
+  "@settingsLanguageInPortuguese": {
+    "description": "The name of Portuguese"
+  },
+  "settingsLanguageFrench": "Français",
+  "@settingsLanguageFrench": {
+    "description": "The name of French in that language: the same in all of them"
+  },
+  "settingsLanguageInFrench": "French",
+  "@settingsLanguageInFrench": {
+    "description": "The name of French"
+  },
+  "settingsLanguageItalian": "Italiano",
+  "@settingsLanguageItalian": {
+    "description": "The name of Italian in that language: the same in all of them"
+  },
+  "settingsLanguageInItalian": "Italian",
+  "@settingsLanguageInItalian": {
+    "description": "The name of Italian"
+  },
+  "settingsLanguageGerman": "Deutsch",
+  "@settingsLanguageGerman": {
+    "description": "The name of German in that language: the same in all of them"
+  },
+  "settingsLanguageInGerman": "German",
+  "@settingsLanguageInGerman": {
+    "description": "The name of German"
+  },
+  "settingsLanguageCatalan": "Català",
+  "@settingsLanguageCatalan": {
+    "description": "The name of Catalan in that language: the same in all of them"
+  },
+  "settingsLanguageInCatalan": "Catalan",
+  "@settingsLanguageInCatalan": {
+    "description": "The name of Catalan"
+  },
+  "settingsLanguageDutch": "Nederlands",
+  "@settingsLanguageDutch": {
+    "description": "The name of Dutch in that language: the same in all of them"
+  },
+  "settingsLanguageInDutch": "Dutch",
+  "@settingsLanguageInDutch": {
+    "description": "The name of Dutch"
+  },
+  "settingsLanguagePolish": "Polski",
+  "@settingsLanguagePolish": {
+    "description": "The name of Polish in that language: the same in all of them"
+  },
+  "settingsLanguageInPolish": "Polish",
+  "@settingsLanguageInPolish": {
+    "description": "The name of Polish"
+  },
+  "settingsLanguageRussian": "Русский",
+  "@settingsLanguageRussian": {
+    "description": "The name of Russian in that language: the same in all of them"
+  },
+  "settingsLanguageInRussian": "Russian",
+  "@settingsLanguageInRussian": {
+    "description": "The name of Russian"
+  },
+  "settingsLanguageTurkish": "Türkçe",
+  "@settingsLanguageTurkish": {
+    "description": "The name of Turkish in that language: the same in all of them"
+  },
+  "settingsLanguageInTurkish": "Turkish",
+  "@settingsLanguageInTurkish": {
+    "description": "The name of Turkish"
+  },
+  "settingsLanguageIndonesian": "Bahasa Indonesia",
+  "@settingsLanguageIndonesian": {
+    "description": "The name of Indonesian in that language: the same in all of them"
+  },
+  "settingsLanguageInIndonesian": "Indonesian",
+  "@settingsLanguageInIndonesian": {
+    "description": "The name of Indonesian"
+  },
+  "settingsLanguageJapanese": "日本語",
+  "@settingsLanguageJapanese": {
+    "description": "The name of Japanese in that language: the same in all of them"
+  },
+  "settingsLanguageInJapanese": "Japanese",
+  "@settingsLanguageInJapanese": {
+    "description": "The name of Japanese"
+  },
+  "settingsLanguageChinese": "简体中文",
+  "@settingsLanguageChinese": {
+    "description": "The name of Chinese (simplified) in that language: the same in all of them"
+  },
+  "settingsLanguageInChinese": "Chinese (simplified)",
+  "@settingsLanguageInChinese": {
+    "description": "The name of Chinese (simplified)"
+  },
+  "settingsLanguageKorean": "한국어",
+  "@settingsLanguageKorean": {
+    "description": "The name of Korean in that language: the same in all of them"
+  },
+  "settingsLanguageInKorean": "Korean",
+  "@settingsLanguageInKorean": {
+    "description": "The name of Korean"
   }
 }

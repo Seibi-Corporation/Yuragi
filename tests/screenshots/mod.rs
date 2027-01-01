@@ -9,6 +9,7 @@ mod film_focus_ring_test;
 mod film_test;
 mod finder_film_test;
 mod focus_ring_test;
+mod language_film_test;
 mod lever_film_test;
 mod library_film_test;
 mod links_film_test;

@@ -1,0 +1,21 @@
+{
+  "@@locale": "pt",
+  "videoTitle": "Exportar vídeo",
+  "videoHint": "Um MP4 da linha do tempo do início ao fim, com seu som, em 1080p e a 30 quadros por segundo.",
+  "videoQuality": "Qualidade",
+  "videoLight": "Leve",
+  "videoGood": "Boa",
+  "videoBest": "A melhor",
+  "videoLightHint": "O menor arquivo, para enviar por mensagem.",
+  "videoGoodHint": "Nítido e sem pesar. Serve para quase tudo.",
+  "videoBestHint": "O maior arquivo, para editar depois ou publicar.",
+  "videoLasts": "Dura {time}",
+  "videoStart": "Escolher onde salvar",
+  "videoEmpty": "Desenhe algo primeiro, e poderá ser um vídeo.",
+  "videoWorking": "Exportando",
+  "videoLeft": "Faltam cerca de {time}",
+  "videoGoOn": "Você pode continuar desenhando.",
+  "videoDone": "{name} está pronto",
+  "videoSaveName": "Vídeo do Yuragi",
+  "videoTold": "Exportando, {percent}"
+}

@@ -1,0 +1,20 @@
+{
+  "@@locale": "pt",
+  "galleryTitle": "Galeria",
+  "galleryIntro": "Todas as peças da interface, para testar com as mãos.",
+  "galleryButtons": "Botões",
+  "galleryIcons": "Ícones",
+  "galleryTypography": "Estilos de texto",
+  "galleryNotices": "Avisos",
+  "gallerySave": "Salvar",
+  "galleryAnimate": "Animar",
+  "galleryCancel": "Cancelar",
+  "galleryLearn": "Saber mais",
+  "galleryDelete": "Excluir",
+  "galleryUnavailable": "Indisponível",
+  "galleryLastPressed": "Último pressionado: {name}",
+  "galleryNoticeInfo": "Segure Ctrl + A e arraste para esticar um objeto.",
+  "galleryNoticeSuccess": "Seu widget foi salvo.",
+  "galleryNoticeWarning": "Este texto é difícil de ler. Use uma cor mais escura.",
+  "galleryNoticeError": "O arquivo não foi aberto."
+}

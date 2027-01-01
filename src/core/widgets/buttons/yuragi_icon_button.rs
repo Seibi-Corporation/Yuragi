@@ -5,6 +5,9 @@ use crate::core::theme::{YuragiColors, YuragiIcon, YuragiRadius, YuragiSizes};
 use crate::core::widgets::brand::YuragiIconView;
 use crate::core::widgets::interaction::{YuragiAbout, YuragiFocusRing, YuragiSpot, YuragiTooltip};
 
+/// What draws itself in a place.
+type Painting<'a> = &'a dyn Fn(&Ui, Rect);
+
 /// A button with only an icon. Its name shows when the pointer rests on it.
 #[must_use]
 pub struct YuragiIconButton<'a> {
@@ -16,6 +19,7 @@ pub struct YuragiIconButton<'a> {
     selected: Option<bool>,
     size: f32,
     outlined: bool,
+    picture: Option<Painting<'a>>,
 }
 
 impl<'a> YuragiIconButton<'a> {
@@ -30,6 +34,7 @@ impl<'a> YuragiIconButton<'a> {
             selected: None,
             size: YuragiSizes::CONTROL,
             outlined: false,
+            picture: None,
         }
     }
 
@@ -42,6 +47,12 @@ impl<'a> YuragiIconButton<'a> {
     /// What it does, in a line and with a drawing.
     pub const fn about(mut self, words: &'a str, picture: &'a dyn Fn(&mut Ui)) -> Self {
         self.about = Some((words, picture));
+        self
+    }
+
+    /// Draws itself in the place of the icon.
+    pub const fn picture(mut self, picture: Painting<'a>) -> Self {
+        self.picture = Some(picture);
         self
     }
 
@@ -90,7 +101,10 @@ impl<'a> YuragiIconButton<'a> {
             rect.center(),
             Vec2::splat(self.size * YuragiSizes::ICON / YuragiSizes::CONTROL),
         );
-        YuragiIconView::paint(ui.painter(), self.icon, place, look.text);
+        match self.picture {
+            Some(picture) => picture(ui, place),
+            None => YuragiIconView::paint(ui.painter(), self.icon, place, look.text),
+        }
         YuragiFocusRing::show(ui, &response, YuragiRadius::CONTROL);
         YuragiSpot::tell(ui, self.label, rect);
         YuragiTooltip::show_about(response, self.tip.unwrap_or(self.label), self.about)

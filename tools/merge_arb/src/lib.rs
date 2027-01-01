@@ -10,7 +10,11 @@ use std::path::Path;
 use serde_json::{Map, Value};
 
 /// The languages of the app. English is the template of the others.
-pub const LOCALES: [&str; 2] = ["en", "es"];
+pub const LOCALES: [&str; 15] =
+    ["en", "es", "pt", "fr", "it", "de", "ca", "nl", "pl", "ru", "tr", "id", "ja", "zh", "ko"];
+/// The first ones are always whole. In the others, what is missing is said in
+/// English until somebody translates it.
+pub const WHOLE: usize = 2;
 
 /// Every problem found, so they can be fixed in one go.
 pub type Problems = Vec<String>;
@@ -29,6 +33,8 @@ pub struct Entry {
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Merged {
     pub entries: Vec<Entry>,
+    /// The language and the name of each text that is still in English.
+    pub missing: Vec<(&'static str, String)>,
 }
 
 impl Merged {
@@ -61,22 +67,28 @@ impl Merged {
 pub fn merge(arb: &Path) -> Result<Merged, Problems> {
     let mut entries = Vec::new();
     let mut problems = Vec::new();
+    let mut missing = Vec::new();
     for feature in features(arb)? {
         let folder = arb.join(&feature);
         problems.extend(checks::unexpected_files(&folder, &feature));
         let mut maps = Vec::new();
-        for locale in LOCALES {
-            match read(&folder.join(format!("{feature}_{locale}.arb"))) {
+        for (index, locale) in LOCALES.into_iter().enumerate() {
+            let path = folder.join(format!("{feature}_{locale}.arb"));
+            if index >= WHOLE && !path.exists() {
+                maps.push(Map::from_iter([("@@locale".to_owned(), locale.into())]));
+                continue;
+            }
+            match read(&path) {
                 Ok(map) => maps.push(map),
                 Err(problem) => problems.push(problem),
             }
         }
         if maps.len() == LOCALES.len() {
-            checks::read_entries(&feature, &maps, &mut entries, &mut problems);
+            checks::read_entries(&feature, &maps, &mut entries, &mut missing, &mut problems);
         }
     }
     problems.extend(checks::repeated_keys(&entries));
-    if problems.is_empty() { Ok(Merged { entries }) } else { Err(problems) }
+    if problems.is_empty() { Ok(Merged { entries, missing }) } else { Err(problems) }
 }
 
 fn features(arb: &Path) -> Result<Vec<String>, Problems> {

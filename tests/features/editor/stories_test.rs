@@ -179,7 +179,7 @@ fn the_numbers_are_read_as_a_person_writes_them() {
 
 #[test]
 fn each_line_is_said_in_both_languages() {
-    let [spanish, english] = AppLanguage::ALL.map(AppLanguage::texts);
+    let [spanish, english] = [AppLanguage::Spanish, AppLanguage::English].map(AppLanguage::texts);
     assert_ne!(spanish.stories_line_sorted, english.stories_line_sorted);
     for steps in 1..200 {
         for step in 0..=steps {

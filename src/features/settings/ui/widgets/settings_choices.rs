@@ -1,5 +1,5 @@
 use super::super::super::data::models::{Appearance, Motion};
-use crate::core::l10n::{AppLanguage, YuragiTexts};
+use crate::core::l10n::YuragiTexts;
 use crate::core::widgets::YuragiChoice;
 
 pub const fn themes(texts: &YuragiTexts) -> [YuragiChoice<'static, Appearance>; 4] {
@@ -8,13 +8,6 @@ pub const fn themes(texts: &YuragiTexts) -> [YuragiChoice<'static, Appearance>; 
         YuragiChoice { value: Appearance::Light, label: texts.settings_theme_light },
         YuragiChoice { value: Appearance::Dark, label: texts.settings_theme_dark },
         YuragiChoice { value: Appearance::HighContrast, label: texts.settings_theme_high_contrast },
-    ]
-}
-
-pub const fn languages(texts: &YuragiTexts) -> [YuragiChoice<'static, AppLanguage>; 2] {
-    [
-        YuragiChoice { value: AppLanguage::Spanish, label: texts.settings_language_spanish },
-        YuragiChoice { value: AppLanguage::English, label: texts.settings_language_english },
     ]
 }
 

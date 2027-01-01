@@ -2,7 +2,8 @@ use egui::Ui;
 
 use super::super::state::SettingsState;
 use super::SettingsControls;
-use super::settings_choices::{languages, motions, themes};
+use super::language_list::LanguageList;
+use super::settings_choices::{motions, themes};
 use crate::core::theme::{YuragiIcons, YuragiSpacing};
 use crate::core::widgets::{
     YuragiIconButton, YuragiIconSelect, YuragiMenu, YuragiNotice, YuragiTone,
@@ -26,12 +27,7 @@ impl SettingsMenu {
         if let Some(chosen) = motion.show(ui, state.motion()) {
             state.set_motion(chosen);
         }
-        let languages = languages(texts);
-        let label = texts.settings_language;
-        let language = YuragiIconSelect::new(YuragiIcons::LANGUAGE, label, &languages);
-        if let Some(chosen) = language.show(ui, state.language()) {
-            state.set_language(chosen);
-        }
+        LanguageList::show_button(ui, state);
         let themes = themes(texts);
         let theme = YuragiIconSelect::new(YuragiIcons::THEME, texts.settings_theme, &themes);
         if let Some(chosen) = theme.show(ui, state.appearance()) {

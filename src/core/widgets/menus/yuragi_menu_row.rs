@@ -2,7 +2,8 @@ use egui::text::{LayoutJob, TextWrapping};
 use egui::{Align2, Rect, Response, Role, Sense, Ui, Vec2, WidgetInfo, vec2};
 
 use crate::core::theme::{
-    YuragiColors, YuragiIcon, YuragiRadius, YuragiSizes, YuragiSpacing, YuragiTypography,
+    YuragiColors, YuragiIcon, YuragiIcons, YuragiRadius, YuragiSizes, YuragiSpacing,
+    YuragiTypography,
 };
 use crate::core::widgets::brand::YuragiIconView;
 use crate::core::widgets::interaction::{YuragiFade, YuragiFocusRing};
@@ -20,11 +21,26 @@ pub struct YuragiMenuRow<'a> {
     picture: Option<Painting<'a>>,
     is_enabled: bool,
     is_first: bool,
+    /// What a screen reader says, when it is more than the label.
+    said: Option<&'a str>,
+    selected: Option<bool>,
+    /// It opens and folds what is under it.
+    open: Option<bool>,
 }
 
 impl<'a> YuragiMenuRow<'a> {
     pub const fn new(label: &'a str) -> Self {
-        Self { label, note: "", icon: None, picture: None, is_enabled: true, is_first: false }
+        Self {
+            label,
+            note: "",
+            icon: None,
+            picture: None,
+            is_enabled: true,
+            is_first: false,
+            said: None,
+            selected: None,
+            open: None,
+        }
     }
 
     pub const fn note(mut self, note: &'a str) -> Self {
@@ -54,12 +70,35 @@ impl<'a> YuragiMenuRow<'a> {
         self
     }
 
+    pub const fn said(mut self, said: &'a str) -> Self {
+        self.said = Some(said);
+        self
+    }
+
+    /// For a list where one is in use. It is said with a mark, and not only
+    /// with a color.
+    pub const fn selected(mut self, is_selected: bool) -> Self {
+        self.selected = Some(is_selected);
+        self
+    }
+
+    pub const fn open(mut self, is_open: bool) -> Self {
+        self.open = Some(is_open);
+        self
+    }
+
     pub fn show(self, ui: &mut Ui) -> Response {
         let colors = YuragiColors::of(ui.ctx());
         let size = vec2(ui.available_width(), YuragiSizes::MENU_ROW);
         let sense = if self.is_enabled { Sense::click() } else { Sense::hover() };
         let (place, response) = ui.allocate_exact_size(size, sense);
-        response.widget_info(|| WidgetInfo::labeled(Role::Button, self.is_enabled, self.label));
+        response.widget_info(|| WidgetInfo {
+            selected: self.selected,
+            ..WidgetInfo::labeled(Role::Button, self.is_enabled, self.said.unwrap_or(self.label))
+        });
+        if let Some(is_open) = self.open {
+            ui.ctx().accesskit_node_builder(response.id, |node| node.set_expanded(is_open));
+        }
         let rest = if self.is_first { colors.hover } else { colors.surface };
         let fill = if self.is_enabled {
             YuragiFade::color(&response, rest, colors.hover, colors.pressed)
@@ -68,7 +107,21 @@ impl<'a> YuragiMenuRow<'a> {
         };
         ui.painter().rect_filled(place, YuragiRadius::CONTROL, fill);
         let ink = if self.is_enabled { colors.text } else { colors.muted };
-        let inside = place.shrink2(vec2(YuragiSpacing::GAP_8, 0.0));
+        let mut inside = place.shrink2(vec2(YuragiSpacing::GAP_8, 0.0));
+        let mark = match (self.selected, self.open) {
+            (Some(true), _) => Some(YuragiIcons::CHECK),
+            (_, Some(true)) => Some(YuragiIcons::EXPAND),
+            (_, Some(false)) => Some(YuragiIcons::FOLDED),
+            _ => None,
+        };
+        let size = Vec2::splat(YuragiSizes::ICON);
+        let end = Align2::RIGHT_CENTER.align_size_within_rect(size, inside);
+        if let Some(mark) = mark {
+            YuragiIconView::paint(ui.painter(), mark, end, ink);
+        }
+        if self.selected.is_some() || mark.is_some() {
+            inside.max.x = end.left() - YuragiSpacing::GAP_8;
+        }
         let drawing = Vec2::splat(YuragiSizes::MENU_PICTURE);
         let drawing = Align2::LEFT_CENTER.align_size_within_rect(drawing, inside);
         if let Some(picture) = self.picture {

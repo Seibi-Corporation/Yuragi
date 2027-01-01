@@ -1,0 +1,20 @@
+{
+  "@@locale": "pt",
+  "deskTitle": "Painéis",
+  "deskShapes": "Figuras",
+  "deskSelection": "Seleção",
+  "deskBlocks": "Blocos",
+  "deskFilm": "Linha do tempo",
+  "deskMove": "Mover “{panel}”",
+  "deskPlace": "Onde",
+  "deskLeft": "Esquerda",
+  "deskRight": "Direita",
+  "deskBottom": "Embaixo",
+  "deskLoose": "Solto",
+  "deskHide": "Ocultar",
+  "deskReset": "Como vieram",
+  "deskPartPlace": "Lugar e ordem",
+  "deskPartLook": "Aparência",
+  "deskPartLife": "Dê vida",
+  "deskPartReuse": "Usar de novo"
+}

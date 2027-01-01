@@ -1,7 +1,8 @@
 use egui::Ui;
 
 use super::super::state::SettingsState;
-use super::settings_choices::{languages, motions, themes};
+use super::language_list::LanguageList;
+use super::settings_choices::{motions, themes};
 use crate::core::theme::YuragiSpacing;
 use crate::core::widgets::{
     YuragiButton, YuragiButtonVariant, YuragiChoiceGroup, YuragiNotice, YuragiTone,
@@ -19,11 +20,7 @@ impl SettingsControls {
             state.set_appearance(chosen);
         }
         ui.add_space(YuragiSpacing::GAP_12);
-        let languages = languages(texts);
-        let language = YuragiChoiceGroup::new(texts.settings_language, &languages);
-        if let Some(chosen) = language.show(ui, state.language()) {
-            state.set_language(chosen);
-        }
+        LanguageList::show_folded(ui, state);
         ui.add_space(YuragiSpacing::GAP_12);
         let motions = motions(texts);
         let motion = YuragiChoiceGroup::new(texts.settings_motion, &motions);

@@ -22,7 +22,7 @@ fn a_new_theme_and_language_show_at_once() {
     harness.get_by_label("Dark").click();
     harness.run();
     assert_eq!(YuragiTheme::current(&harness.ctx), YuragiTheme::Dark);
-    open_menu(&mut harness, AppLanguage::English.texts().settings_language);
+    open_menu(&mut harness, &AppLanguage::English.texts().settings_language_now("English"));
     harness.get_by_label("Español").click();
     harness.run();
     assert!(harness.query_by_label(AppLanguage::Spanish.texts().welcome_title).is_some());

@@ -1,0 +1,21 @@
+{
+  "@@locale": "pt",
+  "layersTitle": "Camadas",
+  "layersHint": "O que é novo vai para a que está escolhida.",
+  "layersNumber": "Camada {number}",
+  "layersShow": "Mostrar “{name}”",
+  "layersHide": "Ocultar “{name}”",
+  "layersLock": "Bloquear “{name}”",
+  "layersLetGo": "Desbloquear “{name}”",
+  "layersName": "Nome da camada",
+  "layersNew": "Nova camada",
+  "layersTake": "Trazer a seleção para cá",
+  "layersRename": "Mudar seu nome",
+  "layersUp": "Subir",
+  "layersDown": "Descer",
+  "layersRemove": "Tirar a camada",
+  "layersLockIt": "Bloquear",
+  "layersLetGoIt": "Desbloquear",
+  "layersTurnLock": "Bloquear ou desbloquear",
+  "layersLockedHint": "Fica como está: não se move, não muda nem some."
+}

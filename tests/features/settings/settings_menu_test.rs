@@ -34,7 +34,13 @@ fn the_editor_has_everything_in_one_menu() {
     let texts = AppLanguage::English.texts();
     let mut harness = Scene::default().open_editor();
     open_menu(&mut harness, texts.settings_open);
-    for label in [texts.settings_theme_dark, texts.settings_language_spanish] {
-        assert!(harness.query_by_label(label).is_some(), "{label}");
-    }
+    assert!(harness.query_by_label(texts.settings_theme_dark).is_some());
+    // The languages are folded: they are many.
+    harness.get_by_label(&texts.settings_language_now("English")).click();
+    harness.run();
+    harness.get_by_label("Español").scroll_to_me();
+    harness.run();
+    harness.get_by_label("Español").click();
+    harness.run();
+    assert_eq!(harness.state().settings().language(), AppLanguage::Spanish);
 }

@@ -11,7 +11,7 @@ mod menus;
 mod selection;
 mod text;
 
-pub use brand::{YuragiIconView, YuragiLivingDrops, YuragiLogo};
+pub use brand::{YuragiFlagView, YuragiIconView, YuragiLivingDrops, YuragiLogo};
 pub use buttons::{YuragiButton, YuragiButtonVariant, YuragiIconButton};
 pub use dialogs::{YuragiDialog, YuragiDialogAnswer, YuragiModal};
 pub use feedback::{YuragiNotice, YuragiProgress, YuragiToast, YuragiToastEnd, YuragiTone};
