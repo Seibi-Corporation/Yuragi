@@ -72,8 +72,8 @@ impl TechPainter {
         if is_alive && tech.movement != TechMove::Still && !YuragiMotion::is_reduced(ctx) {
             let time = ctx.input(|input| input.time) / YuragiMotion::TECH_TURN;
             // Each one in its own moment, as leaves.
-            let apart =
-                f64::from(place.center().x + place.center().y) / f64::from(place.width() * 8.0);
+            let across = place.center().x + place.center().y;
+            let apart = f64::from(across / YuragiCanvas::TECH[0]);
             let part = (time + apart).rem_euclid(1.0) as f32;
             now = moved(
                 painter,
