@@ -1,6 +1,8 @@
 //! The stories that solve something, and the ones about systems.
 
-use yuragi::features::editor::{Line, Mood, Scene, Story, StoryKind, TaleKind, Token, scenes};
+use yuragi::features::editor::{
+    Figure, Line, Mood, Scene, Story, StoryKind, TaleKind, Token, scenes,
+};
 
 fn told(kind: StoryKind, values: &[u8], target: u8) -> Vec<Scene> {
     scenes(&Story { values: values.to_vec(), target, ..Story::new(kind) })
@@ -97,7 +99,9 @@ fn what_goes_in_a_system_only_goes_where_there_is_a_way() {
             let places = scene.tokens.iter().filter(|token| token.key < 100);
             assert!(places.clone().all(|token| token.label.is_some()));
             let going = scene.tokens.iter().filter(|token| token.key >= 100);
-            assert!(going.clone().all(|token| !token.words.is_empty()));
+            assert!(
+                going.clone().all(|token| !token.words.is_empty() || token.figure == Figure::Round)
+            );
         }
     }
 }

@@ -18,13 +18,16 @@ pub fn show(ui: &mut Ui, texts: &YuragiTexts, state: &mut EditorState) {
     let muted = YuragiColors::of(ui.ctx()).muted;
     YuragiText::new(texts.circuits_hint, YuragiTypography::CAPTION).color(muted).show(ui);
     ui.add_space(YuragiSpacing::GAP_12);
-    if PanelTile::icon(ui, YuragiIcons::FROM_TEXT, texts.compiler_title).clicked() {
-        state.open_compiler(None, texts.compiler_example);
-    }
-    ui.add_space(YuragiSpacing::GAP_8);
     let search = state.circuit_tree.search.trim().to_owned();
     let is_found = |kind: &&CircuitKind| YuragiSearch::finds(circuit_name(**kind, texts), &search);
-    let mut has_some = false;
+    // It gives the program of the processor of all these circuits.
+    let mut has_some = YuragiSearch::finds(texts.compiler_title, &search);
+    if has_some {
+        if PanelTile::icon(ui, YuragiIcons::FROM_TEXT, texts.compiler_title).clicked() {
+            state.open_compiler(None, texts.compiler_example);
+        }
+        ui.add_space(YuragiSpacing::GAP_8);
+    }
     for group in CircuitGroup::ALL {
         let found: Vec<_> = group.kinds().iter().filter(is_found).collect();
         if found.is_empty() {
