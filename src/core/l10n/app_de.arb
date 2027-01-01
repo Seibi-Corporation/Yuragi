@@ -605,6 +605,8 @@
   "exportName": "Yuragi-Diagramm",
   "exportAbout": "Gibt die Zeichnung als Bild, SVG, PDF oder animiertes GIF aus.",
   "exportLanguage": "de",
+  "exportWeb": "Webseite",
+  "exportWebHint": "Eine Datei, die jeder Browser öffnet, auch am Handy. Animationen und Knöpfe funktionieren, ohne Ton.",
   "finderTitle": "Alles finden",
   "finderWords": "Was brauchst du?",
   "finderNone": "Nichts heißt so. Versuch es mit weniger Wörtern.",

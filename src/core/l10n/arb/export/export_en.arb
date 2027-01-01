@@ -120,5 +120,13 @@
   "exportLanguage": "en",
   "@exportLanguage": {
     "description": "The code of the language, for the programs that read a file aloud. It is never shown"
+  },
+  "exportWeb": "Web page",
+  "@exportWeb": {
+    "description": "A format to export: one file for the browser"
+  },
+  "exportWebHint": "One file that opens in any browser, also on a phone. Its animations and buttons work, without sound.",
+  "@exportWebHint": {
+    "description": "Help of the web page format"
   }
 }

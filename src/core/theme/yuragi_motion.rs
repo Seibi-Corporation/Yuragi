@@ -139,6 +139,11 @@ impl YuragiMotion {
     /// How late a sign of a formula starts to be written after the one before,
     /// as a part of the time of one, and how many are written at once.
     pub const WRITTEN: [f32; 2] = [0.2, 4.0];
+    /// In a page of the internet: its time goes in thousandths, and how many
+    /// pictures of a movement it has in a second, and at most.
+    pub const SECOND: f32 = 1000.0;
+    pub const WEB_FRAMES: f32 = 30.0;
+    pub const WEB_MOST: f32 = 240.0;
     /// How long a formula takes to turn into another one.
     pub const FORMULA_TURNS: f32 = 1.0;
     /// How long a new formula takes to be written: with no signs, for each one,

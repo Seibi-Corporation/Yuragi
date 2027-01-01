@@ -10,6 +10,7 @@ use super::super::super::state::{ExportKind, ExportOrder, VideoWork};
 use super::super::drawing::canvas_overlay::picture_with_words;
 use super::darkroom::{Darkroom, ExportLooks};
 use super::film_camera::{FilmCamera, FilmOrder};
+use super::web_camera::WebCamera;
 use crate::core::errors::Failure;
 use crate::core::sheet::{PdfSheet, Sheet, SheetReader, SvgSheet, Way, bounds_of};
 use crate::core::storage::SafeFile;
@@ -74,11 +75,16 @@ impl StillCamera {
         path: &Path,
         tell: &dyn Fn(u32),
     ) -> Result<(), Failure> {
+        if order.kind == ExportKind::Web {
+            return SafeFile::write(path, WebCamera::write(order, looks, tell)?.as_bytes());
+        }
         let mut camera = Self::new(order, looks);
         let (name, first) = order.pages.first().ok_or(Failure::ExportFailed)?;
         let file = match order.kind {
             ExportKind::Png | ExportKind::Gif => png(&camera.picture(first, order.size)?)?,
-            ExportKind::Svg => SvgSheet::write(&camera.sheet(name, first)?)?.into_bytes(),
+            ExportKind::Svg | ExportKind::Web => {
+                SvgSheet::write(&camera.sheet(name, first)?)?.into_bytes()
+            }
             ExportKind::Pdf => {
                 let mut sheets = Vec::new();
                 for (done, (name, page)) in (1..).zip(&order.pages) {

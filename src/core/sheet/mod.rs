@@ -8,9 +8,11 @@ mod reader_words;
 mod svg_code;
 mod svg_sheet;
 mod ways;
+mod web_sheet;
 
 pub use mark::{Ink, Letter, Mark, Patch, Sheet, Way, Words};
 pub use pdf_sheet::PdfSheet;
 pub use reader::{SheetReader, bounds_of};
 pub use svg_code::{attribute, color, escaped, number};
 pub use svg_sheet::SvgSheet;
+pub use web_sheet::WebSheet;

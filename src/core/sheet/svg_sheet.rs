@@ -12,7 +12,7 @@ use kurbo::{BezPath, PathEl, Point};
 use super::mark::{Ink, Mark, Patch, Sheet, Way, Words};
 use super::svg_code::{attribute, color, escaped, number};
 use crate::core::errors::Failure;
-use crate::core::theme::YuragiTypography;
+use crate::core::theme::{YuragiTypography, YuragiWeight};
 
 /// A sheet as an SVG: any browser opens it, and its words can be copied.
 pub struct SvgSheet;
@@ -22,59 +22,77 @@ pub struct SvgSheet;
 struct Page {
     code: String,
     names: usize,
+    /// What the names of this part have before.
+    part: String,
     clip: Option<Rect>,
 }
 
 impl SvgSheet {
     pub fn write(sheet: &Sheet) -> Result<String, Failure> {
-        let mut page = Page::default();
+        let mut page = Page::new("");
         let [wide, tall] = [number(sheet.size.x), number(sheet.size.y)];
         let _ = writeln!(
             page.code,
             r#"<svg xmlns="http://www.w3.org/2000/svg" width="{wide}" height="{tall}" viewBox="0 0 {wide} {tall}" role="img">"#,
         );
         let _ = writeln!(page.code, "  <title>{}</title>", escaped(&sheet.name));
-        page.fonts(sheet);
-        for (clip, mark) in &sheet.marks {
-            page.cut(*clip);
-            match mark {
-                Mark::Way(way) => page.way(way),
-                Mark::Words(words) => page.words(words),
-                Mark::Patch(patch) => page.patch(patch)?,
-            }
-        }
-        page.cut(None);
-        page.code.push_str("</svg>\n");
-        Ok(page.code)
-    }
-}
-
-impl Page {
-    /// The letters go inside, so they are the same in every computer.
-    fn fonts(&mut self, sheet: &Sheet) {
         let used = sheet.marks.iter().filter_map(|(_, mark)| match mark {
             Mark::Words(words) => Some(words.weight),
             _ => None,
         });
         let used: BTreeSet<_> = used.collect();
-        if used.is_empty() {
-            return;
+        if !used.is_empty() {
+            let _ = writeln!(page.code, "  <style>\n{}  </style>", Self::fonts(used));
         }
-        self.code.push_str("  <style>\n");
-        for weight in used {
+        page.marks(sheet)?;
+        page.code.push_str("</svg>\n");
+        Ok(page.code)
+    }
+
+    /// Only what is painted, to go inside of another one. `name` is not the one
+    /// of any other part of it.
+    pub fn part(sheet: &Sheet, name: &str) -> Result<String, Failure> {
+        let mut page = Page::new(name);
+        page.marks(sheet)?;
+        Ok(page.code)
+    }
+
+    /// The letters go inside, so they are the same in every computer.
+    pub fn fonts(weights: impl IntoIterator<Item = YuragiWeight>) -> String {
+        let mut code = String::new();
+        for weight in weights {
             let (family, number) = (YuragiTypography::FAMILY, weight.number());
             let file = STANDARD.encode(weight.file());
             let _ = writeln!(
-                self.code,
+                code,
                 "    @font-face {{ font-family: {family}; font-weight: {number}; src: url(data:font/ttf;base64,{file}); }}",
             );
         }
-        self.code.push_str("  </style>\n");
+        code
+    }
+}
+
+impl Page {
+    fn new(part: &str) -> Self {
+        Self { part: part.to_owned(), ..Self::default() }
+    }
+
+    fn marks(&mut self, sheet: &Sheet) -> Result<(), Failure> {
+        for (clip, mark) in &sheet.marks {
+            self.cut(*clip);
+            match mark {
+                Mark::Way(way) => self.way(way),
+                Mark::Words(words) => self.words(words),
+                Mark::Patch(patch) => self.patch(patch)?,
+            }
+        }
+        self.cut(None);
+        Ok(())
     }
 
     fn name(&mut self, kind: &str) -> String {
         self.names += 1;
-        format!("{kind}{}", self.names)
+        format!("{kind}{}{}", self.part, self.names)
     }
 
     /// From now on, only what is in this part is seen.

@@ -69,7 +69,8 @@ fn order(ctx: &Context, texts: &YuragiTexts, state: &mut EditorState) {
         // The first one that has something.
         match pages.iter().find(|(_, page)| !page.shapes().is_empty()) {
             Some((name, page)) => {
-                let is_clear = desk.is_clear && desk.kind != ExportKind::Gif;
+                let is_clear =
+                    desk.is_clear && !matches!(desk.kind, ExportKind::Gif | ExportKind::Web);
                 preview(ui, texts, name, page, is_clear);
                 fields(ui, texts, desk, page, offer);
             }
@@ -93,18 +94,19 @@ fn order(ctx: &Context, texts: &YuragiTexts, state: &mut EditorState) {
         }
         answer
     });
+    let (ids, first) = state.exported_ids();
     let desk = &mut state.exporting;
     match answer.or_else(|| left.then_some(Answer::Close)) {
         Some(Answer::Save) => {
-            let order =
-                ExportOrder { kind: desk.kind, pages, size: desk.size(), is_clear: desk.is_clear };
+            let (kind, size, is_clear) = (desk.kind, desk.size(), desk.is_clear);
+            let order = ExportOrder { kind, pages, size, is_clear, ids, first };
             desk.want(order);
         }
         Some(Answer::Copy) => {
             let is_png = desk.kind == ExportKind::Png;
             let size = if is_png { desk.size() } else { YuragiSizes::PICTURE_SCALES[1] };
             let kind = ExportKind::Png;
-            desk.want_copy(ExportOrder { kind, pages, size, is_clear: desk.is_clear });
+            desk.want_copy(ExportOrder { kind, pages, size, is_clear: desk.is_clear, ids, first });
         }
         Some(Answer::Close) => desk.close(),
         None => {}
@@ -180,7 +182,7 @@ fn fields(ui: &mut Ui, texts: &YuragiTexts, desk: &mut ExportDesk, page: &Diagra
         ui.add_space(YuragiSpacing::GAP_8);
     }
     // In an animation it would leave a trace.
-    if desk.kind != ExportKind::Gif
+    if !matches!(desk.kind, ExportKind::Gif | ExportKind::Web)
         && YuragiCheck::new(texts.export_clear, desk.is_clear).show(ui).clicked()
     {
         desk.is_clear = !desk.is_clear;
@@ -188,8 +190,8 @@ fn fields(ui: &mut Ui, texts: &YuragiTexts, desk: &mut ExportDesk, page: &Diagra
 }
 
 fn parts(ui: &mut Ui, texts: &YuragiTexts, desk: &mut ExportDesk, offer: Offer) {
-    // Only a PDF has room for more than one.
-    let has_book = offer.has_pages && desk.kind == ExportKind::Pdf;
+    // Only these have room for more than one.
+    let has_book = offer.has_pages && matches!(desk.kind, ExportKind::Pdf | ExportKind::Web);
     if desk.part == ExportPart::Book && !has_book {
         desk.part = ExportPart::Page;
     }
@@ -229,5 +231,6 @@ const fn about(kind: ExportKind, texts: &YuragiTexts) -> [&'static str; 2] {
         ExportKind::Svg => [texts.export_svg, texts.export_svg_hint],
         ExportKind::Pdf => [texts.export_pdf, texts.export_pdf_hint],
         ExportKind::Gif => [texts.export_gif, texts.export_gif_hint],
+        ExportKind::Web => [texts.export_web, texts.export_web_hint],
     }
 }

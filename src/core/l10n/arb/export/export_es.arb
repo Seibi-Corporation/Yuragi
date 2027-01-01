@@ -26,5 +26,7 @@
   "exportEmpty": "Primero dibuja algo y podrás exportarlo.",
   "exportName": "Diagrama de Yuragi",
   "exportAbout": "Saca el dibujo como imagen, SVG, PDF o GIF animado.",
-  "exportLanguage": "es"
+  "exportLanguage": "es",
+  "exportWeb": "Página web",
+  "exportWebHint": "Un solo archivo que abre en cualquier navegador, también en el celular. Sus animaciones y botones funcionan, sin sonido."
 }

@@ -25,6 +25,7 @@ impl FileNames {
     pub const SVG: &'static str = "svg";
     pub const PDF: &'static str = "pdf";
     pub const GIF: &'static str = "gif";
+    pub const WEB: &'static str = "html";
     /// The one of a file that is not complete yet.
     pub const UNDONE: &'static str = "part";
     /// The first tag in the code of a drawing.

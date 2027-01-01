@@ -64,13 +64,13 @@ eframe.workspace = true
 egui.workspace = true
 image.workspace = true
 serde.workspace = true
+serde_json.workspace = true
 kurbo.workspace = true
 yuragi_core.workspace = true
 yuragi_diagrams.workspace = true
 
 [dev-dependencies]
 openh264.workspace = true
-serde_json.workspace = true
 usvg.workspace = true
 egui_kittest = { version = "0.38", features = ["eframe", "wgpu"] }
 merge_arb = { path = "tools/merge_arb" }

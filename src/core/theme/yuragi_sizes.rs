@@ -134,6 +134,8 @@ impl YuragiSizes {
     /// The window of a diagram from a text, from where it has two columns, the
     /// least and the most of its field, what is over and under it, and the
     /// list of the kinds.
+    /// Around a drawing in its page of the internet.
+    pub const WEB_MARGIN: f32 = 56.0;
     pub const FROM_TEXT: f32 = 1040.0;
     pub const FROM_TEXT_COLUMNS: f32 = 480.0;
     pub const FROM_TEXT_FIELD: [f32; 2] = [120.0, 440.0];

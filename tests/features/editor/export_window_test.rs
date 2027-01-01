@@ -87,7 +87,12 @@ fn every_page_has_its_name() {
     state.exporting.part = ExportPart::Page;
     let pages = state.exported("Plan");
     assert_eq!(pages.len(), 1);
-    state.exporting.want(ExportOrder { kind: ExportKind::Png, pages, size: 1.0, is_clear: false });
+    state.exporting.want(ExportOrder {
+        kind: ExportKind::Png,
+        pages,
+        size: 1.0,
+        ..ExportOrder::default()
+    });
     let (_, name) = state.exporting.take_wish().expect("a wish");
     assert_eq!(name, "Plan - Costos 2027", "no folder comes from a name");
     assert!(state.exporting.take_wish().is_none());

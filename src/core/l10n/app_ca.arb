@@ -605,6 +605,8 @@
   "exportName": "Yuragi diagram",
   "exportAbout": "Takes the drawing out as an image, an SVG, a PDF or an animated GIF.",
   "exportLanguage": "en",
+  "exportWeb": "Web page",
+  "exportWebHint": "One file that opens in any browser, also on a phone. Its animations and buttons work, without sound.",
   "finderTitle": "Find anything",
   "finderWords": "What do you need?",
   "finderNone": "Nothing has that name. Try with fewer words.",

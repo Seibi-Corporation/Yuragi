@@ -22,7 +22,7 @@ fn looks() -> ExportLooks {
 
 fn order(kind: ExportKind, pages: Vec<Diagram>) -> ExportOrder {
     let pages = pages.into_iter().map(|page| ("Ventas".to_owned(), page)).collect();
-    ExportOrder { kind, pages, size: 2.0, is_clear: false }
+    ExportOrder { kind, pages, size: 2.0, ..ExportOrder::default() }
 }
 
 /// Something of each kind: words, a photo, a block, a drawing and a card.

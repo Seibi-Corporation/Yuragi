@@ -70,8 +70,8 @@ fn the_bar_that_looks_for_words_shows_its_ring() {
 
 #[test]
 fn the_window_that_exports_shows_its_ring() {
-    walk(Scene::open_export, 11);
-    walk(Scene::open_export_image, 11);
+    walk(Scene::open_export, 12);
+    walk(Scene::open_export_image, 12);
 }
 
 #[test]

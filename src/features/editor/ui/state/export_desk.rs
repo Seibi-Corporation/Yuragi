@@ -16,10 +16,12 @@ pub enum ExportKind {
     Svg,
     Pdf,
     Gif,
+    /// A page of the internet, that moves and answers.
+    Web,
 }
 
 impl ExportKind {
-    pub const ALL: [Self; 4] = [Self::Png, Self::Svg, Self::Pdf, Self::Gif];
+    pub const ALL: [Self; 5] = [Self::Png, Self::Svg, Self::Pdf, Self::Gif, Self::Web];
 
     #[must_use]
     pub const fn file(self) -> FileKind {
@@ -28,6 +30,7 @@ impl ExportKind {
             Self::Svg => FileKind::Svg,
             Self::Pdf => FileKind::Pdf,
             Self::Gif => FileKind::Gif,
+            Self::Web => FileKind::Web,
         }
     }
 
@@ -37,7 +40,7 @@ impl ExportKind {
         match self {
             Self::Png => Some(YuragiSizes::PICTURE_SCALES),
             Self::Gif => Some(YuragiSizes::GIF_SIDES),
-            Self::Svg | Self::Pdf => None,
+            Self::Svg | Self::Pdf | Self::Web => None,
         }
     }
 }
@@ -48,12 +51,12 @@ pub enum ExportPart {
     #[default]
     Page,
     Selection,
-    /// Every page, one after another. Only a PDF has room for them.
+    /// Every page, one after another. Only a PDF and the internet have room.
     Book,
 }
 
 /// What was asked for, as it was in that moment.
-#[derive(Debug, Clone, PartialEq)]
+#[derive(Debug, Clone, PartialEq, Default)]
 pub struct ExportOrder {
     pub kind: ExportKind,
     /// Each drawing with its name.
@@ -61,6 +64,9 @@ pub struct ExportOrder {
     /// The pixels of each point, or the longest side.
     pub size: f32,
     pub is_clear: bool,
+    /// What each page is called by the scripts, and the one that is seen first.
+    pub ids: Vec<u32>,
+    pub first: usize,
 }
 
 /// The window that exports, and what was asked for in it.
@@ -209,6 +215,17 @@ impl EditorState {
         // One at a time.
         if self.video.work.is_none() {
             self.exporting.open(!self.selection.ids().is_empty());
+        }
+    }
+
+    /// What the scripts call each page, and the one that is seen first.
+    #[must_use]
+    pub fn exported_ids(&self) -> (Vec<u32>, usize) {
+        let pages = self.diagram.pages().into_iter().map(|page| page.id);
+        if self.exporting.template().is_none() && self.exporting.part == ExportPart::Book {
+            (pages.collect(), self.diagram.page())
+        } else {
+            (vec![self.diagram.page_id()], 0)
         }
     }
 

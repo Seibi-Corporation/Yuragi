@@ -30,6 +30,7 @@ pub enum FileKind {
     Svg,
     Pdf,
     Gif,
+    Web,
     /// A pack of textures for the blocks.
     Textures,
     /// A pack of logos, in SVG.
@@ -50,6 +51,7 @@ impl FileKind {
             Self::Svg => &[FileNames::SVG],
             Self::Pdf => &[FileNames::PDF],
             Self::Gif => &[FileNames::GIF],
+            Self::Web => &[FileNames::WEB],
             Self::Textures => &FileNames::TEXTURES,
             Self::Logos => &[FileNames::LOGOS],
         }
