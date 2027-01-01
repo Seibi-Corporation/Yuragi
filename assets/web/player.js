@@ -268,7 +268,8 @@
       const tip = line.tip
         ? `<path fill="${line.color}" d="M${end} L${back[0] - way[1] * 5},${back[1] + way[0] * 5} L${back[0] + way[1] * 5},${back[1] - way[0] * 5}Z"/>` : "";
       const last = line.tip ? back : end;
-      const dash = line.dash ? ` stroke-dasharray="${line.dash}"` : "";
+      const gaps = { dashed: "8 6", dotted: "2 4" }[line.dash];
+      const dash = gaps ? ` stroke-dasharray="${gaps}"` : "";
       line.node.innerHTML = `<g><path fill="none" stroke="${line.color}" stroke-width="2"${dash} d="M${start} L${last}"/>${tip}</g>`;
     }
 

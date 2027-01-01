@@ -66,3 +66,8 @@ fn open_drawio(scene: Scene) -> AppHarness {
 fn editor_drawio() {
     every_scene("editor_drawio", open_drawio);
 }
+
+#[test]
+fn editor_versions() {
+    every_scene("editor_versions", Scene::open_versions);
+}

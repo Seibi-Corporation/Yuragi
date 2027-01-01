@@ -17,7 +17,7 @@ pub use data::models::{
 };
 pub use data::repositories::{
     DeskRepository, DiagramRepository, FileDeskRepository, FileDiagramRepository,
-    FileLogoRepository, FileTextureRepository, FileWidgetRepository, PackRepository,
+    FileLogoRepository, FileTextureRepository, FileVersions, FileWidgetRepository, PackRepository,
     WidgetRepository,
 };
 pub use data::services::{
@@ -36,13 +36,14 @@ pub use data::services::{
 };
 pub use ui::screens::{EditorAction, EditorScreen, LearnAction, LearnScreen};
 pub use ui::state::{
-    AnimationEditing, BlocksTable, Camera, CompileStep, Compiling, CopiedLook, CubeBrush,
+    Ago, AnimationEditing, BlocksTable, Camera, CompileStep, Compiling, CopiedLook, CubeBrush,
     CurveEditing, CurveTarget, DeskState, DocumentAction, DocumentState, DraggedPanel, EditorState,
     ExportDesk, ExportKind, ExportOrder, ExportPart, FromText, Gesture, Grip, Held, KnotId,
     KnotPart, Learning, LibraryAction, LibraryNotice, LibraryPage, LibraryState, LogoDesk,
     MathEditing, Moment, NewObject, Notice, Order, PackShelf, PanelGroup, Parade, Piece, Recent,
     RecordDesk, RecordPart, RecordStage, Reel, Seeker, Show, SoundRoom, Stage, Studio, StudioTab,
-    SvgEditing, Turning, VideoDesk, VideoProgress, VideoWork, Voice, Voicing, Wanted, Workshop,
+    SvgEditing, Turning, Versions, VideoDesk, VideoProgress, VideoWork, Voice, Voicing, Wanted,
+    Workshop,
 };
 pub use ui::widgets::{
     DemoPainter, EditorCommand, ExportLooks, FilmCamera, FilmOrder, PhotoCache, StillCamera, about,

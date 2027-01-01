@@ -1,7 +1,13 @@
 //! Where a formula is written.
 
+use std::path::PathBuf;
+use std::time::{Duration, SystemTime};
+
+use egui::{Key, Modifiers};
 use yuragi::features::editor::EditorState;
 
+use super::fake_files::FakeFiles;
+use super::sample_diagram::draw_sample;
 use super::{AppHarness, Scene};
 
 pub const SQUARES: &str = r"x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}";
@@ -19,6 +25,27 @@ pub fn add_formula(state: &mut EditorState, text: &str) -> yuragi::features::edi
 }
 
 impl Scene {
+    /// Three versions of a file, and the window where they are.
+    pub fn open_versions(self) -> AppHarness {
+        let files = FakeFiles::default();
+        let mut state = EditorState::default();
+        let path = PathBuf::from("plan.yuragi");
+        for hours in [50, 3, 0_u64] {
+            draw_sample(&mut state);
+            let when = SystemTime::now() - Duration::from_secs(hours * 3600 + 120);
+            files.versions.borrow_mut().push((path.clone(), when, state.diagram().clone()));
+        }
+        files.files.borrow_mut().insert(path.clone(), state.diagram().clone());
+        let mut harness = self.open_files(files);
+        let ctx = harness.ctx.clone();
+        harness.state_mut().open_file(&ctx, path);
+        harness.run();
+        harness.key_press_modifiers(Modifiers::COMMAND | Modifiers::SHIFT, Key::H);
+        harness.run();
+        assert!(harness.state().document().versions().is_some());
+        harness
+    }
+
     pub fn open_math(self) -> AppHarness {
         self.open_math_with(SQUARES)
     }

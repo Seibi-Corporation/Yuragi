@@ -196,6 +196,14 @@ impl EditorState {
     }
 
     /// Opens the text of a shape. `typed` replaces the one it had.
+    /// Everything is another thing, in one step that can be undone.
+    pub fn become_other(&mut self, other: Diagram) {
+        self.select([]);
+        self.change(None, |diagram| *diagram = other);
+        self.stage.clear();
+        self.fit_all();
+    }
+
     pub fn start_text(&mut self, id: ObjectId, typed: Option<String>) {
         if self.diagram.shape(id).is_some_and(Shape::is_math) {
             self.select([id]);

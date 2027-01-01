@@ -1,0 +1,14 @@
+{
+  "@@locale": "es",
+  "versionsTitle": "Versiones",
+  "versionsHint": "Se guarda una cada vez que guardas. Volver a una se puede deshacer.",
+  "versionsAbout": "Mira cómo estaba el archivo cada vez que lo guardaste y vuelve atrás.",
+  "versionsNone": "Todavía no hay versiones. Guarda el diagrama y aquí estará la primera.",
+  "versionsBack": "Volver a esta",
+  "versionsSeen": "Así estaba: {when}",
+  "versionsNow": "Hace un momento",
+  "versionsMinutes": "Hace {count} min",
+  "versionsHours": "Hace {count} h",
+  "versionsDays": "Hace {count} d",
+  "versionsCount": "Figuras: {count}"
+}

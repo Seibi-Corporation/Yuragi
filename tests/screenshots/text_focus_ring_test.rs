@@ -130,3 +130,9 @@ fn a_formula_shows_its_ring() {
     walk(Scene::open_math, 24);
     walk(Scene::open_wrong_math, 23);
 }
+
+#[test]
+fn the_versions_show_their_ring() {
+    // Three of them, how it was, and two buttons.
+    walk(Scene::open_versions, 6);
+}

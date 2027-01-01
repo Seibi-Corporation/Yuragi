@@ -1,0 +1,72 @@
+{
+  "@@locale": "en",
+  "versionsTitle": "Versions",
+  "@versionsTitle": {
+    "description": "Title of the window with the saved versions of a file"
+  },
+  "versionsHint": "One is kept each time you save. Going back can be undone.",
+  "@versionsHint": {
+    "description": "Help of the window of the versions"
+  },
+  "versionsAbout": "See how the file was each time you saved it, and go back.",
+  "@versionsAbout": {
+    "description": "What the versions tool does, in a line"
+  },
+  "versionsNone": "There are no versions yet. Save the diagram and the first one will be here.",
+  "@versionsNone": {
+    "description": "When a file has no versions"
+  },
+  "versionsBack": "Go back to this one",
+  "@versionsBack": {
+    "description": "Button that brings a version back"
+  },
+  "versionsSeen": "How it was: {when}",
+  "@versionsSeen": {
+    "description": "Name of the picture of a version",
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "versionsNow": "Just now",
+  "@versionsNow": {
+    "description": "When a version was saved: less than a minute ago"
+  },
+  "versionsMinutes": "{count} min ago",
+  "@versionsMinutes": {
+    "description": "When a version was saved",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "versionsHours": "{count} h ago",
+  "@versionsHours": {
+    "description": "When a version was saved",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "versionsDays": "{count} d ago",
+  "@versionsDays": {
+    "description": "When a version was saved, in days",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "versionsCount": "Figures: {count}",
+  "@versionsCount": {
+    "description": "How many figures a version has",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  }
+}

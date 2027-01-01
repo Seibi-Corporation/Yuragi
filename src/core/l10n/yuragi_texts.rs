@@ -3413,6 +3413,28 @@ pub struct YuragiTexts {
     pub uml_end_words: &'static str,
     /// Changes the direction of a connector
     pub uml_turn: &'static str,
+    /// Title of the window with the saved versions of a file
+    pub versions_title: &'static str,
+    /// Help of the window of the versions
+    pub versions_hint: &'static str,
+    /// What the versions tool does, in a line
+    pub versions_about: &'static str,
+    /// When a file has no versions
+    pub versions_none: &'static str,
+    /// Button that brings a version back
+    pub versions_back: &'static str,
+    /// Name of the picture of a version
+    versions_seen_template: &'static str,
+    /// When a version was saved: less than a minute ago
+    pub versions_now: &'static str,
+    /// When a version was saved
+    versions_minutes_template: &'static str,
+    /// When a version was saved
+    versions_hours_template: &'static str,
+    /// When a version was saved, in days
+    versions_days_template: &'static str,
+    /// How many figures a version has
+    versions_count_template: &'static str,
     /// Title of the window that makes a video, and name of its button
     pub video_title: &'static str,
     /// What the video will have
@@ -5184,6 +5206,17 @@ impl YuragiTexts {
         uml_start_words: "Words at the start",
         uml_end_words: "Words at the end",
         uml_turn: "Turn it around",
+        versions_title: "Versions",
+        versions_hint: "One is kept each time you save. Going back can be undone.",
+        versions_about: "See how the file was each time you saved it, and go back.",
+        versions_none: "There are no versions yet. Save the diagram and the first one will be here.",
+        versions_back: "Go back to this one",
+        versions_seen_template: "How it was: {when}",
+        versions_now: "Just now",
+        versions_minutes_template: "{count} min ago",
+        versions_hours_template: "{count} h ago",
+        versions_days_template: "{count} d ago",
+        versions_count_template: "Figures: {count}",
         video_title: "Export video",
         video_hint: "An MP4 of the timeline from start to end, with its sound, in 1080p and at 30 pictures a second.",
         video_quality: "Quality",
@@ -6923,6 +6956,17 @@ impl YuragiTexts {
         uml_start_words: "Palabras al inicio",
         uml_end_words: "Palabras al final",
         uml_turn: "Voltear",
+        versions_title: "Versiones",
+        versions_hint: "Se guarda una cada vez que guardas. Volver a una se puede deshacer.",
+        versions_about: "Mira cómo estaba el archivo cada vez que lo guardaste y vuelve atrás.",
+        versions_none: "Todavía no hay versiones. Guarda el diagrama y aquí estará la primera.",
+        versions_back: "Volver a esta",
+        versions_seen_template: "Así estaba: {when}",
+        versions_now: "Hace un momento",
+        versions_minutes_template: "Hace {count} min",
+        versions_hours_template: "Hace {count} h",
+        versions_days_template: "Hace {count} d",
+        versions_count_template: "Figuras: {count}",
         video_title: "Exportar video",
         video_hint: "Un MP4 de la línea de tiempo, de principio a fin y con su sonido, en 1080p y a 30 imágenes por segundo.",
         video_quality: "Calidad",
@@ -8662,6 +8706,17 @@ impl YuragiTexts {
         uml_start_words: "Palavras no início",
         uml_end_words: "Palavras no fim",
         uml_turn: "Inverter",
+        versions_title: "Versões",
+        versions_hint: "Uma é guardada sempre que você salva. Voltar a uma pode ser desfeito.",
+        versions_about: "Veja como o arquivo estava a cada vez que salvou e volte atrás.",
+        versions_none: "Ainda não há versões. Salve o diagrama e a primeira estará aqui.",
+        versions_back: "Voltar a esta",
+        versions_seen_template: "Como estava: {when}",
+        versions_now: "Agora mesmo",
+        versions_minutes_template: "Há {count} min",
+        versions_hours_template: "Há {count} h",
+        versions_days_template: "Há {count} d",
+        versions_count_template: "Figuras: {count}",
         video_title: "Exportar vídeo",
         video_hint: "Um MP4 da linha do tempo do início ao fim, com seu som, em 1080p e a 30 quadros por segundo.",
         video_quality: "Qualidade",
@@ -10401,6 +10456,17 @@ impl YuragiTexts {
         uml_start_words: "Mots au début",
         uml_end_words: "Mots à la fin",
         uml_turn: "L’inverser",
+        versions_title: "Versions",
+        versions_hint: "Une est gardée à chaque enregistrement. Revenir en arrière peut s’annuler.",
+        versions_about: "Voyez le fichier à chaque enregistrement et revenez en arrière.",
+        versions_none: "Pas encore de versions. Enregistrez le diagramme et la première sera ici.",
+        versions_back: "Revenir à celle-ci",
+        versions_seen_template: "Tel qu’il était : {when}",
+        versions_now: "À l’instant",
+        versions_minutes_template: "Il y a {count} min",
+        versions_hours_template: "Il y a {count} h",
+        versions_days_template: "Il y a {count} j",
+        versions_count_template: "Formes : {count}",
         video_title: "Exporter la vidéo",
         video_hint: "Un MP4 de la ligne de temps du début à la fin, avec son son, en 1080p et à 30 images par seconde.",
         video_quality: "Qualité",
@@ -12140,6 +12206,17 @@ impl YuragiTexts {
         uml_start_words: "Parole all’inizio",
         uml_end_words: "Parole alla fine",
         uml_turn: "Invertilo",
+        versions_title: "Versioni",
+        versions_hint: "Se ne conserva una a ogni salvataggio. Tornare indietro si può annullare.",
+        versions_about: "Guarda com’era il file a ogni salvataggio e torna indietro.",
+        versions_none: "Non ci sono ancora versioni. Salva il diagramma e qui ci sarà la prima.",
+        versions_back: "Torna a questa",
+        versions_seen_template: "Com’era: {when}",
+        versions_now: "Proprio ora",
+        versions_minutes_template: "{count} min fa",
+        versions_hours_template: "{count} h fa",
+        versions_days_template: "{count} g fa",
+        versions_count_template: "Forme: {count}",
         video_title: "Esporta video",
         video_hint: "Un MP4 della linea del tempo dall’inizio alla fine, con il suo suono, in 1080p e a 30 immagini al secondo.",
         video_quality: "Qualità",
@@ -13879,6 +13956,17 @@ impl YuragiTexts {
         uml_start_words: "Wörter am Anfang",
         uml_end_words: "Wörter am Ende",
         uml_turn: "Umdrehen",
+        versions_title: "Versionen",
+        versions_hint: "Bei jedem Speichern wird eine behalten. Zurückgehen lässt sich rückgängig machen.",
+        versions_about: "Sieh, wie die Datei bei jedem Speichern war, und geh zurück.",
+        versions_none: "Es gibt noch keine Versionen. Speichere das Diagramm, dann ist hier die erste.",
+        versions_back: "Zu dieser zurück",
+        versions_seen_template: "So war es: {when}",
+        versions_now: "Gerade eben",
+        versions_minutes_template: "Vor {count} Min.",
+        versions_hours_template: "Vor {count} Std.",
+        versions_days_template: "Vor {count} T.",
+        versions_count_template: "Formen: {count}",
         video_title: "Video exportieren",
         video_hint: "Ein MP4 der Zeitleiste von Anfang bis Ende, mit ihrem Ton, in 1080p und mit 30 Bildern pro Sekunde.",
         video_quality: "Qualität",
@@ -15618,6 +15706,17 @@ impl YuragiTexts {
         uml_start_words: "Words at the start",
         uml_end_words: "Words at the end",
         uml_turn: "Turn it around",
+        versions_title: "Versions",
+        versions_hint: "One is kept each time you save. Going back can be undone.",
+        versions_about: "See how the file was each time you saved it, and go back.",
+        versions_none: "There are no versions yet. Save the diagram and the first one will be here.",
+        versions_back: "Go back to this one",
+        versions_seen_template: "How it was: {when}",
+        versions_now: "Just now",
+        versions_minutes_template: "{count} min ago",
+        versions_hours_template: "{count} h ago",
+        versions_days_template: "{count} d ago",
+        versions_count_template: "Figures: {count}",
         video_title: "Export video",
         video_hint: "An MP4 of the timeline from start to end, with its sound, in 1080p and at 30 pictures a second.",
         video_quality: "Quality",
@@ -17357,6 +17456,17 @@ impl YuragiTexts {
         uml_start_words: "Words at the start",
         uml_end_words: "Words at the end",
         uml_turn: "Turn it around",
+        versions_title: "Versions",
+        versions_hint: "One is kept each time you save. Going back can be undone.",
+        versions_about: "See how the file was each time you saved it, and go back.",
+        versions_none: "There are no versions yet. Save the diagram and the first one will be here.",
+        versions_back: "Go back to this one",
+        versions_seen_template: "How it was: {when}",
+        versions_now: "Just now",
+        versions_minutes_template: "{count} min ago",
+        versions_hours_template: "{count} h ago",
+        versions_days_template: "{count} d ago",
+        versions_count_template: "Figures: {count}",
         video_title: "Export video",
         video_hint: "An MP4 of the timeline from start to end, with its sound, in 1080p and at 30 pictures a second.",
         video_quality: "Quality",
@@ -19096,6 +19206,17 @@ impl YuragiTexts {
         uml_start_words: "Words at the start",
         uml_end_words: "Words at the end",
         uml_turn: "Turn it around",
+        versions_title: "Versions",
+        versions_hint: "One is kept each time you save. Going back can be undone.",
+        versions_about: "See how the file was each time you saved it, and go back.",
+        versions_none: "There are no versions yet. Save the diagram and the first one will be here.",
+        versions_back: "Go back to this one",
+        versions_seen_template: "How it was: {when}",
+        versions_now: "Just now",
+        versions_minutes_template: "{count} min ago",
+        versions_hours_template: "{count} h ago",
+        versions_days_template: "{count} d ago",
+        versions_count_template: "Figures: {count}",
         video_title: "Export video",
         video_hint: "An MP4 of the timeline from start to end, with its sound, in 1080p and at 30 pictures a second.",
         video_quality: "Quality",
@@ -20835,6 +20956,17 @@ impl YuragiTexts {
         uml_start_words: "Words at the start",
         uml_end_words: "Words at the end",
         uml_turn: "Turn it around",
+        versions_title: "Versions",
+        versions_hint: "One is kept each time you save. Going back can be undone.",
+        versions_about: "See how the file was each time you saved it, and go back.",
+        versions_none: "There are no versions yet. Save the diagram and the first one will be here.",
+        versions_back: "Go back to this one",
+        versions_seen_template: "How it was: {when}",
+        versions_now: "Just now",
+        versions_minutes_template: "{count} min ago",
+        versions_hours_template: "{count} h ago",
+        versions_days_template: "{count} d ago",
+        versions_count_template: "Figures: {count}",
         video_title: "Export video",
         video_hint: "An MP4 of the timeline from start to end, with its sound, in 1080p and at 30 pictures a second.",
         video_quality: "Quality",
@@ -22574,6 +22706,17 @@ impl YuragiTexts {
         uml_start_words: "Words at the start",
         uml_end_words: "Words at the end",
         uml_turn: "Turn it around",
+        versions_title: "Versions",
+        versions_hint: "One is kept each time you save. Going back can be undone.",
+        versions_about: "See how the file was each time you saved it, and go back.",
+        versions_none: "There are no versions yet. Save the diagram and the first one will be here.",
+        versions_back: "Go back to this one",
+        versions_seen_template: "How it was: {when}",
+        versions_now: "Just now",
+        versions_minutes_template: "{count} min ago",
+        versions_hours_template: "{count} h ago",
+        versions_days_template: "{count} d ago",
+        versions_count_template: "Figures: {count}",
         video_title: "Export video",
         video_hint: "An MP4 of the timeline from start to end, with its sound, in 1080p and at 30 pictures a second.",
         video_quality: "Quality",
@@ -24313,6 +24456,17 @@ impl YuragiTexts {
         uml_start_words: "Words at the start",
         uml_end_words: "Words at the end",
         uml_turn: "Turn it around",
+        versions_title: "Versions",
+        versions_hint: "One is kept each time you save. Going back can be undone.",
+        versions_about: "See how the file was each time you saved it, and go back.",
+        versions_none: "There are no versions yet. Save the diagram and the first one will be here.",
+        versions_back: "Go back to this one",
+        versions_seen_template: "How it was: {when}",
+        versions_now: "Just now",
+        versions_minutes_template: "{count} min ago",
+        versions_hours_template: "{count} h ago",
+        versions_days_template: "{count} d ago",
+        versions_count_template: "Figures: {count}",
         video_title: "Export video",
         video_hint: "An MP4 of the timeline from start to end, with its sound, in 1080p and at 30 pictures a second.",
         video_quality: "Quality",
@@ -26052,6 +26206,17 @@ impl YuragiTexts {
         uml_start_words: "Words at the start",
         uml_end_words: "Words at the end",
         uml_turn: "Turn it around",
+        versions_title: "Versions",
+        versions_hint: "One is kept each time you save. Going back can be undone.",
+        versions_about: "See how the file was each time you saved it, and go back.",
+        versions_none: "There are no versions yet. Save the diagram and the first one will be here.",
+        versions_back: "Go back to this one",
+        versions_seen_template: "How it was: {when}",
+        versions_now: "Just now",
+        versions_minutes_template: "{count} min ago",
+        versions_hours_template: "{count} h ago",
+        versions_days_template: "{count} d ago",
+        versions_count_template: "Figures: {count}",
         video_title: "Export video",
         video_hint: "An MP4 of the timeline from start to end, with its sound, in 1080p and at 30 pictures a second.",
         video_quality: "Quality",
@@ -27791,6 +27956,17 @@ impl YuragiTexts {
         uml_start_words: "Words at the start",
         uml_end_words: "Words at the end",
         uml_turn: "Turn it around",
+        versions_title: "Versions",
+        versions_hint: "One is kept each time you save. Going back can be undone.",
+        versions_about: "See how the file was each time you saved it, and go back.",
+        versions_none: "There are no versions yet. Save the diagram and the first one will be here.",
+        versions_back: "Go back to this one",
+        versions_seen_template: "How it was: {when}",
+        versions_now: "Just now",
+        versions_minutes_template: "{count} min ago",
+        versions_hours_template: "{count} h ago",
+        versions_days_template: "{count} d ago",
+        versions_count_template: "Figures: {count}",
         video_title: "Export video",
         video_hint: "An MP4 of the timeline from start to end, with its sound, in 1080p and at 30 pictures a second.",
         video_quality: "Quality",
@@ -29530,6 +29706,17 @@ impl YuragiTexts {
         uml_start_words: "Words at the start",
         uml_end_words: "Words at the end",
         uml_turn: "Turn it around",
+        versions_title: "Versions",
+        versions_hint: "One is kept each time you save. Going back can be undone.",
+        versions_about: "See how the file was each time you saved it, and go back.",
+        versions_none: "There are no versions yet. Save the diagram and the first one will be here.",
+        versions_back: "Go back to this one",
+        versions_seen_template: "How it was: {when}",
+        versions_now: "Just now",
+        versions_minutes_template: "{count} min ago",
+        versions_hours_template: "{count} h ago",
+        versions_days_template: "{count} d ago",
+        versions_count_template: "Figures: {count}",
         video_title: "Export video",
         video_hint: "An MP4 of the timeline from start to end, with its sound, in 1080p and at 30 pictures a second.",
         video_quality: "Quality",
@@ -30659,6 +30846,36 @@ impl YuragiTexts {
     #[must_use]
     pub fn techs_logo_ready(&self, name: &str) -> String {
         self.techs_logo_ready_template.replace("{name}", name)
+    }
+
+    /// Name of the picture of a version
+    #[must_use]
+    pub fn versions_seen(&self, when: &str) -> String {
+        self.versions_seen_template.replace("{when}", when)
+    }
+
+    /// When a version was saved
+    #[must_use]
+    pub fn versions_minutes(&self, count: &str) -> String {
+        self.versions_minutes_template.replace("{count}", count)
+    }
+
+    /// When a version was saved
+    #[must_use]
+    pub fn versions_hours(&self, count: &str) -> String {
+        self.versions_hours_template.replace("{count}", count)
+    }
+
+    /// When a version was saved, in days
+    #[must_use]
+    pub fn versions_days(&self, count: &str) -> String {
+        self.versions_days_template.replace("{count}", count)
+    }
+
+    /// How many figures a version has
+    #[must_use]
+    pub fn versions_count(&self, count: &str) -> String {
+        self.versions_count_template.replace("{count}", count)
     }
 
     /// How long the video is

@@ -1,0 +1,14 @@
+{
+  "@@locale": "de",
+  "versionsTitle": "Versionen",
+  "versionsHint": "Bei jedem Speichern wird eine behalten. Zurückgehen lässt sich rückgängig machen.",
+  "versionsAbout": "Sieh, wie die Datei bei jedem Speichern war, und geh zurück.",
+  "versionsNone": "Es gibt noch keine Versionen. Speichere das Diagramm, dann ist hier die erste.",
+  "versionsBack": "Zu dieser zurück",
+  "versionsSeen": "So war es: {when}",
+  "versionsNow": "Gerade eben",
+  "versionsMinutes": "Vor {count} Min.",
+  "versionsHours": "Vor {count} Std.",
+  "versionsDays": "Vor {count} T.",
+  "versionsCount": "Formen: {count}"
+}

@@ -129,8 +129,8 @@ impl WebTeller {
                 to: one.to,
                 color: camera.ink(page),
                 dash: match one.look.line {
-                    LineStyle::Dashed => "8 6",
-                    LineStyle::Dotted => "2 4",
+                    LineStyle::Dashed => "dashed",
+                    LineStyle::Dotted => "dotted",
                     LineStyle::Solid | LineStyle::Thick => "",
                 },
                 tip: one.tips()[1] != Tip::None,

@@ -1,4 +1,5 @@
 use std::path::{Path, PathBuf};
+use std::time::SystemTime;
 
 use super::super::models::{Diagram, WorkDraft};
 use crate::core::errors::Failure;
@@ -14,4 +15,7 @@ pub trait DiagramRepository {
     /// The last ones that were open, the last one first.
     fn recents(&self) -> Vec<PathBuf>;
     fn keep_recents(&self, paths: &[PathBuf]);
+    /// When each version of a file was saved, the last one first.
+    fn versions(&self, path: &Path) -> Vec<SystemTime>;
+    fn version(&self, path: &Path, when: SystemTime) -> Result<Diagram, Failure>;
 }

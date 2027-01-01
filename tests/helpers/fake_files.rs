@@ -2,6 +2,7 @@ use std::cell::RefCell;
 use std::collections::{BTreeMap, VecDeque};
 use std::path::{Path, PathBuf};
 use std::rc::Rc;
+use std::time::SystemTime;
 
 use egui::Context;
 use yuragi::core::errors::Failure;
@@ -19,6 +20,8 @@ pub struct FakeFiles {
     pub proposed: Rc<RefCell<Vec<String>>>,
     pub recents: Rc<RefCell<Vec<PathBuf>>>,
     pub asked: Rc<RefCell<bool>>,
+    /// Of which file, when, and how it was.
+    pub versions: Rc<RefCell<Vec<(PathBuf, SystemTime, Diagram)>>>,
     /// The disk is full.
     pub broken: bool,
 }
@@ -57,6 +60,18 @@ impl DiagramRepository for FakeFiles {
 
     fn forget_draft(&self) {
         *self.draft.borrow_mut() = None;
+    }
+
+    fn versions(&self, path: &Path) -> Vec<SystemTime> {
+        let versions = self.versions.borrow();
+        let own = versions.iter().filter(|(of, ..)| of == path);
+        own.rev().map(|(_, when, _)| *when).collect()
+    }
+
+    fn version(&self, _path: &Path, when: SystemTime) -> Result<Diagram, Failure> {
+        let versions = self.versions.borrow();
+        let found = versions.iter().find(|(_, one, _)| *one == when);
+        found.map(|(.., diagram)| diagram.clone()).ok_or(Failure::Storage)
     }
 
     fn recents(&self) -> Vec<PathBuf> {

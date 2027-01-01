@@ -16,6 +16,9 @@ impl DocumentKeys {
         if pressed(YuragiAction::Save) {
             document.save(ctx, state);
         }
+        if pressed(YuragiAction::Versions) {
+            document.open_versions();
+        }
         if pressed(YuragiAction::Open) {
             document.request(ctx, state, DocumentAction::Open);
         }

@@ -100,6 +100,7 @@ fn rows(state: &EditorState, menu: ContextMenu) -> Vec<Row> {
             Row::Apart,
             Row::Do(Do::Test),
             Row::Do(Do::Export),
+            Row::Do(Do::Versions),
         ];
     }
     let shapes = state.selected_shapes().count();

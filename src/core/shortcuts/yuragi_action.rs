@@ -13,6 +13,7 @@ pub enum YuragiAction {
     Open,
     Save,
     SaveAs,
+    Versions,
     Test,
     FullScreen,
     Animations,
@@ -55,13 +56,14 @@ pub enum YuragiAction {
 }
 
 impl YuragiAction {
-    pub const ALL: [Self; 45] = [
+    pub const ALL: [Self; 46] = [
         Self::Find,
         Self::Menu,
         Self::New,
         Self::Open,
         Self::Save,
         Self::SaveAs,
+        Self::Versions,
         Self::Test,
         Self::FullScreen,
         Self::Animations,
@@ -114,6 +116,7 @@ impl YuragiAction {
             Self::Open => command(Key::O),
             Self::Save => command(Key::S),
             Self::SaveAs => command_shift(Key::S),
+            Self::Versions => command_shift(Key::H),
             Self::Test => plain(Key::F5),
             Self::FullScreen => plain(Key::F11),
             Self::Animations => command(Key::M),
@@ -177,6 +180,7 @@ impl YuragiAction {
             Self::Open => texts.editor_open,
             Self::Save => texts.editor_save,
             Self::SaveAs => texts.editor_save_as,
+            Self::Versions => texts.versions_title,
             Self::Test => texts.editor_test,
             Self::FullScreen => texts.editor_full_screen,
             Self::Animations => texts.motion_title,

@@ -49,6 +49,12 @@ impl AppPaths {
     pub fn recents_file() -> Option<PathBuf> {
         folders().map(|folders| folders.data_local_dir().join(FileNames::RECENTS))
     }
+
+    /// `None` when the computer gives no folder for data.
+    #[must_use]
+    pub fn versions_folder() -> Option<PathBuf> {
+        folders().map(|folders| folders.data_local_dir().join(FileNames::VERSIONS))
+    }
 }
 
 fn folders() -> Option<ProjectDirs> {

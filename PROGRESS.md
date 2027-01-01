@@ -549,6 +549,16 @@ A system apart, in its own group of the library, in blocks and pixels.
   the nearest one of ours, which can be read in every theme.
 - The file of the other tool is never written: a new one is saved.
 
+**Batch 17c, a page of the internet and versions**
+
+- A document goes out as one `.html` that opens in any browser without internet. Its
+  widgets, buttons, sliders, scripts, entrances, timeline, stories and pages work, with
+  the mouse, a finger and the keyboard. Circuits, blocks with energy and sounds stay
+  still there. `tools/web_check.py` uses one in a real browser.
+- Each time a file is saved, how it was is kept in the folder of the app: sixty of each
+  one, and the ones that tell the least leave first. `Ctrl+Shift+H` shows them, and
+  going back is one more change that can be undone.
+
 ## Not in the first version
 
 Working together online, and a mobile app.

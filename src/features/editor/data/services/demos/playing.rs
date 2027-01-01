@@ -20,6 +20,23 @@ pub(super) fn demo(action: YuragiAction, time: f32) -> Option<Vec<Prop>> {
             let up = vec2(0.0, 60.0) * (1.0 - during(0.2, 0.7));
             vec![sheet(MIDDLE + up).seen(during(0.2, 0.5))]
         }
+        YuragiAction::Versions => {
+            // Three sheets, and the one of before comes to the front.
+            let sheet = |index: f32, swatch| {
+                let start = 0.1 + 0.12 * index;
+                let place = pos2(56.0 + 44.0 * index, 50.0);
+                Prop::at(PropKind::Square, place, vec2(34.0, 46.0), swatch)
+                    .seen(during(start, start + 0.12))
+            };
+            let chosen =
+                Prop::at(PropKind::Chosen, pos2(56.0, 50.0), vec2(42.0, 54.0), YuragiSwatch::Ink);
+            vec![
+                sheet(0.0, YuragiSwatch::Blue).scaled(1.0 + 0.2 * during(0.65, 0.85)),
+                sheet(1.0, YuragiSwatch::Amber),
+                sheet(2.0, YuragiSwatch::Green),
+                chosen.seen(during(0.55, 0.65)),
+            ]
+        }
         YuragiAction::Open => {
             let grown = during(0.3, 0.8);
             let page = sheet(MIDDLE).scaled(0.5 + 0.5 * grown);

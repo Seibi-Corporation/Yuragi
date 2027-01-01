@@ -1,0 +1,14 @@
+{
+  "@@locale": "it",
+  "versionsTitle": "Versioni",
+  "versionsHint": "Se ne conserva una a ogni salvataggio. Tornare indietro si può annullare.",
+  "versionsAbout": "Guarda com’era il file a ogni salvataggio e torna indietro.",
+  "versionsNone": "Non ci sono ancora versioni. Salva il diagramma e qui ci sarà la prima.",
+  "versionsBack": "Torna a questa",
+  "versionsSeen": "Com’era: {when}",
+  "versionsNow": "Proprio ora",
+  "versionsMinutes": "{count} min fa",
+  "versionsHours": "{count} h fa",
+  "versionsDays": "{count} g fa",
+  "versionsCount": "Forme: {count}"
+}

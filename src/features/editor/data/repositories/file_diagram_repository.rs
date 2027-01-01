@@ -1,9 +1,10 @@
 use std::fs;
 use std::path::{Path, PathBuf};
+use std::time::SystemTime;
 
 use super::super::models::{Diagram, WorkDraft};
 use super::super::services::{DiagramFile, Drawio};
-use super::DiagramRepository;
+use super::{DiagramRepository, FileVersions};
 use crate::core::constants::FileNames;
 use crate::core::errors::Failure;
 use crate::core::storage::JsonFile;
@@ -12,13 +13,21 @@ use crate::core::storage::JsonFile;
 pub struct FileDiagramRepository {
     draft: Option<PathBuf>,
     recents: Option<PathBuf>,
+    versions: Option<FileVersions>,
 }
 
 impl FileDiagramRepository {
     /// `draft` is the file of the unsaved work. Without it there is none.
     #[must_use]
     pub const fn new(draft: Option<PathBuf>) -> Self {
-        Self { draft, recents: None }
+        Self { draft, recents: None, versions: None }
+    }
+
+    /// The folder where each version of a file stays.
+    #[must_use]
+    pub fn with_versions(mut self, folder: Option<PathBuf>) -> Self {
+        self.versions = folder.map(FileVersions::new);
+        self
     }
 
     /// It is a file of the app, and not the one of another tool.
@@ -50,7 +59,19 @@ impl DiagramRepository for FileDiagramRepository {
     }
 
     fn save(&self, path: &Path, diagram: &Diagram) -> Result<(), Failure> {
-        JsonFile::write(path, &DiagramFile::from_diagram(diagram))
+        if let Some(versions) = &self.versions
+            && versions.of(path).is_empty()
+            && let Ok(was) = fs::metadata(path).and_then(|file| file.modified())
+        {
+            // How it was before the app kept versions of it.
+            let _ = versions.keep(path, was);
+        }
+        JsonFile::write(path, &DiagramFile::from_diagram(diagram))?;
+        if let Some(versions) = &self.versions {
+            // The file is saved, which is what the person asked for.
+            let _ = versions.keep(path, SystemTime::now());
+        }
+        Ok(())
     }
 
     fn draft(&self) -> Option<WorkDraft> {
@@ -68,6 +89,15 @@ impl DiagramRepository for FileDiagramRepository {
             // It fails when there is none, which is what we want.
             let _ = fs::remove_file(path);
         }
+    }
+
+    fn versions(&self, path: &Path) -> Vec<SystemTime> {
+        self.versions.as_ref().map(|versions| versions.of(path)).unwrap_or_default()
+    }
+
+    fn version(&self, path: &Path, when: SystemTime) -> Result<Diagram, Failure> {
+        let versions = self.versions.as_ref().ok_or(Failure::Storage)?;
+        self.open(&versions.file(path, when))
     }
 
     fn recents(&self) -> Vec<PathBuf> {

@@ -21,6 +21,7 @@ pub const fn action_icon(action: YuragiAction) -> YuragiIcon {
         YuragiAction::Export => YuragiIcons::EXPORT,
         YuragiAction::Record => YuragiIcons::RECORD,
         YuragiAction::FromText => YuragiIcons::FROM_TEXT,
+        YuragiAction::Versions => YuragiIcons::UNDO,
         YuragiAction::Formula => YuragiIcons::FORMULA,
         YuragiAction::Arrange => YuragiIcons::GAPS_DOWN,
         YuragiAction::Blocks => YuragiIcons::BLOCKS,

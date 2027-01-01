@@ -88,6 +88,7 @@ fn check(harness: &mut AppHarness, title: &str, rect: Rect) {
         }
         // A dialog or a menu covers the rest on purpose.
         let is_dialog = harness.state().document().question().is_some()
+            || harness.state().document().versions().is_some()
             || harness.state().editor().finder().is_some()
             || harness.state().editor().context_menu.is_some()
             || harness.state().editor().curve_editing().is_some()

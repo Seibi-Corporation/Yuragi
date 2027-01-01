@@ -17,5 +17,6 @@ pub mod save_question;
 pub mod svg_window;
 pub mod truth_window;
 pub mod two_sides;
+pub mod versions_window;
 pub mod video_strip;
 pub mod video_window;

@@ -1,0 +1,14 @@
+{
+  "@@locale": "fr",
+  "versionsTitle": "Versions",
+  "versionsHint": "Une est gardée à chaque enregistrement. Revenir en arrière peut s’annuler.",
+  "versionsAbout": "Voyez le fichier à chaque enregistrement et revenez en arrière.",
+  "versionsNone": "Pas encore de versions. Enregistrez le diagramme et la première sera ici.",
+  "versionsBack": "Revenir à celle-ci",
+  "versionsSeen": "Tel qu’il était : {when}",
+  "versionsNow": "À l’instant",
+  "versionsMinutes": "Il y a {count} min",
+  "versionsHours": "Il y a {count} h",
+  "versionsDays": "Il y a {count} j",
+  "versionsCount": "Formes : {count}"
+}

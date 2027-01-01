@@ -6,7 +6,7 @@ use egui::Context;
 use super::super::super::data::models::{Diagram, Lesson};
 use super::super::super::data::repositories::{DiagramRepository, FileDiagramRepository};
 use super::recents::Recent;
-use super::{EditorState, Wanted};
+use super::{EditorState, Versions, Wanted};
 use crate::core::errors::Failure;
 use crate::core::platform::{Chosen, FileChooser, FileKind};
 use crate::core::widgets::YuragiDialogAnswer;
@@ -61,6 +61,7 @@ pub struct DocumentState {
     pub(super) untitled: String,
     pub(super) notice: Option<Notice>,
     pub(super) is_closing: bool,
+    pub(super) versions: Option<Versions>,
 }
 
 impl DocumentState {
@@ -81,6 +82,7 @@ impl DocumentState {
             untitled: String::new(),
             notice: None,
             is_closing: false,
+            versions: None,
         }
     }
 

@@ -11,7 +11,7 @@ use super::super::state::{
 use super::super::widgets::{
     CubePainter, DocumentKeys, DocumentToast, EditorToolbar, ExportLooks, FilmCamera, FilmOrder,
     LessonGuide, RecordStrip, SaveQuestion, ShowCanvas, StartCards, StatusBar, StillCamera,
-    TechPainter, page_tabs,
+    TechPainter, VersionsWindow, page_tabs,
 };
 use super::editor_panels::{EditorPanels, Side};
 use crate::core::l10n::YuragiTexts;
@@ -211,6 +211,7 @@ impl EditorScreen {
         {
             self.document.answer(ctx, &mut self.state, answer);
         }
+        VersionsWindow::show(ctx, texts, &mut self.document, &mut self.state);
         if self.document.is_closing() {
             ctx.send_viewport_cmd(ViewportCommand::Close);
         }

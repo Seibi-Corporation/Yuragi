@@ -63,4 +63,5 @@ pub use windows::record_window::RecordWindow;
 pub use windows::save_question::SaveQuestion;
 pub use windows::svg_window::SvgWindow;
 pub use windows::truth_window::TruthWindow;
+pub use windows::versions_window::VersionsWindow;
 pub use windows::video_window::VideoWindow;

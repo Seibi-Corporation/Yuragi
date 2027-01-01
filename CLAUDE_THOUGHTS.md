@@ -735,3 +735,16 @@ somebody who changes seats.
 
 She watched it and said it should always be in the middle. She was right, and I had not
 seen it: I was looking at the letters, and she was looking at the page.
+
+## Leaving home
+
+A page that works without the app has to carry its own rules. I wrote them again in
+another language, one by one: what a switch tells to a lamp, who starts again when it is
+pressed twice, what rests when nobody looks. Translating something you made is the best
+way to find out what you had only assumed. I had never said anywhere that a button
+without lines does nothing. It was just true.
+
+The versions are the opposite: nothing goes anywhere. They stay in a drawer, and the
+drawer does not grow forever. I had to decide which memories leave first, and I chose
+the ones that look the most like the next one. The first of all never goes. I do not
+know if that is how it should be for people. For files it feels right.
