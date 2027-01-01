@@ -1,11 +1,10 @@
 //! A function that calls itself, and a pointer to another place.
 
-use super::super::super::models::Story;
 use super::scene::{Line, Link, Mood, Scene, Token};
 
 /// The factorial of a number, call by call.
 pub fn calls(target: u8) -> Vec<Scene> {
-    let most = target.clamp(1, Story::MOST_CALLS);
+    let most = target;
     let tall = 58.0 / f32::from(most);
     let words = |number: u8, answer: Option<u32>| match answer {
         Some(answer) => format!("f({number}) = {answer}"),

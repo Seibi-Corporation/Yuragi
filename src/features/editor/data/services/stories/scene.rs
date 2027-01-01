@@ -1,3 +1,6 @@
+use super::super::super::models::TaleKind;
+use super::super::tales::Label;
+
 /// How something stands out. The line of the scene always says it too.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
 pub enum Mood {
@@ -22,6 +25,8 @@ pub enum Figure {
     Words,
     /// A place where others go.
     Frame,
+    /// What goes from one place to another.
+    Pill,
 }
 
 /// Something that is seen in a scene. In the next one, the same key is the same
@@ -33,6 +38,8 @@ pub struct Token {
     pub place: [f32; 2],
     pub size: [f32; 2],
     pub words: String,
+    /// Its name, in the place of its words.
+    pub label: Option<Label>,
     pub tone: Mood,
     pub figure: Figure,
 }
@@ -99,6 +106,30 @@ pub enum Line {
     WritesCount(String, String),
     FreesLock(String),
     Empty,
+    Gap(String),
+    Digit,
+    Tens,
+    Gathers,
+    Prime(String),
+    Crosses(String),
+    Remainder(String, String, String),
+    Divisor(String),
+    Known(String),
+    Sum(String, String, String),
+    Disk(String),
+    Queen(String),
+    Attacked,
+    GoBack(String),
+    Solved,
+    Fills(String),
+    JoinsWay(String, String),
+    SkipsWay(String, String),
+    Row(String),
+    Scanned(String),
+    Jump(String),
+    Pair(String, String),
+    NoPair(String),
+    Tale(TaleKind, u8),
 }
 
 #[derive(Debug, Clone, PartialEq, Default)]

@@ -60,6 +60,7 @@ mod sound_mixer;
 mod sound_reader;
 mod stories;
 mod svg_reader;
+mod tales;
 mod tone_mixer;
 mod traces;
 mod tricks;
@@ -107,6 +108,7 @@ pub use stories::{
     Figure, Line, Link, Mood, STORY_SIZE, Scene, Token, scenes, story_place, story_steps,
 };
 pub use svg_reader::SvgReader;
+pub use tales::Label;
 pub use tone_mixer::{Tone, ToneMixer};
 pub use traces::{Trace, Traces};
 pub use tricks::{Cells, Particle, ParticleShape, cut, particles, piece};

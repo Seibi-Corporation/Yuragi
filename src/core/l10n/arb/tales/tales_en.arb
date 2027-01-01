@@ -1,0 +1,919 @@
+{
+  "@@locale": "en",
+  "talesKindHttp": "Web request",
+  "@talesKindHttp": {
+    "description": "The name of an animation about how a system works"
+  },
+  "talesHttpStep0": "A browser and a server, each in its own computer.",
+  "@talesHttpStep0": {
+    "description": "A line of the animation \"Web request\""
+  },
+  "talesHttpStep1": "The browser prepares a request: it wants a page.",
+  "@talesHttpStep1": {
+    "description": "A line of the animation \"Web request\""
+  },
+  "talesHttpStep2": "The request travels through the network.",
+  "@talesHttpStep2": {
+    "description": "A line of the animation \"Web request\""
+  },
+  "talesHttpStep3": "The server reads it and looks for the page.",
+  "@talesHttpStep3": {
+    "description": "A line of the animation \"Web request\""
+  },
+  "talesHttpStep4": "It answers 200: all went well, and the page goes with it.",
+  "@talesHttpStep4": {
+    "description": "A line of the animation \"Web request\""
+  },
+  "talesHttpStep5": "The browser receives it and draws it.",
+  "@talesHttpStep5": {
+    "description": "A line of the animation \"Web request\""
+  },
+  "talesKindRest": "REST API",
+  "@talesKindRest": {
+    "description": "The name of an animation about how a system works"
+  },
+  "talesRestStep0": "An API: each verb asks for something different.",
+  "@talesRestStep0": {
+    "description": "A line of the animation \"REST API\""
+  },
+  "talesRestStep1": "POST creates something new.",
+  "@talesRestStep1": {
+    "description": "A line of the animation \"REST API\""
+  },
+  "talesRestStep2": "The API keeps it in the database.",
+  "@talesRestStep2": {
+    "description": "A line of the animation \"REST API\""
+  },
+  "talesRestStep3": "201: it was created.",
+  "@talesRestStep3": {
+    "description": "A line of the animation \"REST API\""
+  },
+  "talesRestStep4": "GET reads it, and changes nothing.",
+  "@talesRestStep4": {
+    "description": "A line of the animation \"REST API\""
+  },
+  "talesRestStep5": "200: here it is.",
+  "@talesRestStep5": {
+    "description": "A line of the animation \"REST API\""
+  },
+  "talesRestStep6": "PUT puts another one in its place.",
+  "@talesRestStep6": {
+    "description": "A line of the animation \"REST API\""
+  },
+  "talesRestStep7": "DELETE takes it out.",
+  "@talesRestStep7": {
+    "description": "A line of the animation \"REST API\""
+  },
+  "talesRestStep8": "It is asked for once more.",
+  "@talesRestStep8": {
+    "description": "A line of the animation \"REST API\""
+  },
+  "talesRestStep9": "404: it is not there any more.",
+  "@talesRestStep9": {
+    "description": "A line of the animation \"REST API\""
+  },
+  "talesKindDns": "DNS",
+  "@talesKindDns": {
+    "description": "The name of an animation about how a system works"
+  },
+  "talesDnsStep0": "A name is easy for people. Computers need a number.",
+  "@talesDnsStep0": {
+    "description": "A line of the animation \"DNS\""
+  },
+  "talesDnsStep1": "The browser asks where that name is.",
+  "@talesDnsStep1": {
+    "description": "A line of the animation \"DNS\""
+  },
+  "talesDnsStep2": "The root only knows who takes care of .com.",
+  "@talesDnsStep2": {
+    "description": "A line of the animation \"DNS\""
+  },
+  "talesDnsStep3": ".com knows who takes care of that site.",
+  "@talesDnsStep3": {
+    "description": "A line of the animation \"DNS\""
+  },
+  "talesDnsStep4": "The last one knows the number.",
+  "@talesDnsStep4": {
+    "description": "A line of the animation \"DNS\""
+  },
+  "talesDnsStep5": "The answer is kept, for the next time.",
+  "@talesDnsStep5": {
+    "description": "A line of the animation \"DNS\""
+  },
+  "talesDnsStep6": "Now the browser knows where to go.",
+  "@talesDnsStep6": {
+    "description": "A line of the animation \"DNS\""
+  },
+  "talesKindTcp": "TCP connection",
+  "@talesKindTcp": {
+    "description": "The name of an animation about how a system works"
+  },
+  "talesTcpStep0": "Before they talk, both of them say hello.",
+  "@talesTcpStep0": {
+    "description": "A line of the animation \"TCP connection\""
+  },
+  "talesTcpStep1": "Can you hear me?",
+  "@talesTcpStep1": {
+    "description": "A line of the animation \"TCP connection\""
+  },
+  "talesTcpStep2": "Yes. And you, can you hear me?",
+  "@talesTcpStep2": {
+    "description": "A line of the animation \"TCP connection\""
+  },
+  "talesTcpStep3": "Yes. The connection is open.",
+  "@talesTcpStep3": {
+    "description": "A line of the animation \"TCP connection\""
+  },
+  "talesTcpStep4": "The first part goes.",
+  "@talesTcpStep4": {
+    "description": "A line of the animation \"TCP connection\""
+  },
+  "talesTcpStep5": "The server says that it came.",
+  "@talesTcpStep5": {
+    "description": "A line of the animation \"TCP connection\""
+  },
+  "talesTcpStep6": "The second one is lost, and nobody answers.",
+  "@talesTcpStep6": {
+    "description": "A line of the animation \"TCP connection\""
+  },
+  "talesTcpStep7": "So it is sent again.",
+  "@talesTcpStep7": {
+    "description": "A line of the animation \"TCP connection\""
+  },
+  "talesTcpStep8": "Now it came. Nothing is missing.",
+  "@talesTcpStep8": {
+    "description": "A line of the animation \"TCP connection\""
+  },
+  "talesKindTls": "Safe connection",
+  "@talesKindTls": {
+    "description": "The name of an animation about how a system works"
+  },
+  "talesTlsStep0": "How two that never met keep a secret.",
+  "@talesTlsStep0": {
+    "description": "A line of the animation \"Safe connection\""
+  },
+  "talesTlsStep1": "The browser asks to talk in private.",
+  "@talesTlsStep1": {
+    "description": "A line of the animation \"Safe connection\""
+  },
+  "talesTlsStep2": "The server shows its certificate.",
+  "@talesTlsStep2": {
+    "description": "A line of the animation \"Safe connection\""
+  },
+  "talesTlsStep3": "The browser checks who signed it.",
+  "@talesTlsStep3": {
+    "description": "A line of the animation \"Safe connection\""
+  },
+  "talesTlsStep4": "Together they make a key that nobody else has.",
+  "@talesTlsStep4": {
+    "description": "A line of the animation \"Safe connection\""
+  },
+  "talesTlsStep5": "From now on, whoever listens only sees noise.",
+  "@talesTlsStep5": {
+    "description": "A line of the animation \"Safe connection\""
+  },
+  "talesKindBalancer": "Load balancer",
+  "@talesKindBalancer": {
+    "description": "The name of an animation about how a system works"
+  },
+  "talesBalancerStep0": "Many requests for only one server are too many.",
+  "@talesBalancerStep0": {
+    "description": "A line of the animation \"Load balancer\""
+  },
+  "talesBalancerStep1": "The balancer receives all of them.",
+  "@talesBalancerStep1": {
+    "description": "A line of the animation \"Load balancer\""
+  },
+  "talesBalancerStep2": "The first one goes to a server.",
+  "@talesBalancerStep2": {
+    "description": "A line of the animation \"Load balancer\""
+  },
+  "talesBalancerStep3": "The second one goes to another.",
+  "@talesBalancerStep3": {
+    "description": "A line of the animation \"Load balancer\""
+  },
+  "talesBalancerStep4": "And the third one, to the last.",
+  "@talesBalancerStep4": {
+    "description": "A line of the animation \"Load balancer\""
+  },
+  "talesBalancerStep5": "One of them falls. The balancer sees it.",
+  "@talesBalancerStep5": {
+    "description": "A line of the animation \"Load balancer\""
+  },
+  "talesBalancerStep6": "It does not send anything to it.",
+  "@talesBalancerStep6": {
+    "description": "A line of the animation \"Load balancer\""
+  },
+  "talesBalancerStep7": "The page is still there, and nobody noticed.",
+  "@talesBalancerStep7": {
+    "description": "A line of the animation \"Load balancer\""
+  },
+  "talesKindSocket": "WebSocket",
+  "@talesKindSocket": {
+    "description": "The name of an animation about how a system works"
+  },
+  "talesSocketStep0": "A chat cannot ask every second if there is something new.",
+  "@talesSocketStep0": {
+    "description": "A line of the animation \"WebSocket\""
+  },
+  "talesSocketStep1": "It begins as any request.",
+  "@talesSocketStep1": {
+    "description": "A line of the animation \"WebSocket\""
+  },
+  "talesSocketStep2": "101: the connection stays open.",
+  "@talesSocketStep2": {
+    "description": "A line of the animation \"WebSocket\""
+  },
+  "talesSocketStep3": "The browser says something.",
+  "@talesSocketStep3": {
+    "description": "A line of the animation \"WebSocket\""
+  },
+  "talesSocketStep4": "The server speaks too, without being asked.",
+  "@talesSocketStep4": {
+    "description": "A line of the animation \"WebSocket\""
+  },
+  "talesSocketStep5": "And again, as many times as it needs.",
+  "@talesSocketStep5": {
+    "description": "A line of the animation \"WebSocket\""
+  },
+  "talesKindLogin": "Sign-in with a token",
+  "@talesKindLogin": {
+    "description": "The name of an animation about how a system works"
+  },
+  "talesLoginStep0": "How an API knows who asks.",
+  "@talesLoginStep0": {
+    "description": "A line of the animation \"Sign-in with a token\""
+  },
+  "talesLoginStep1": "The person writes the password only here.",
+  "@talesLoginStep1": {
+    "description": "A line of the animation \"Sign-in with a token\""
+  },
+  "talesLoginStep2": "If it is right, a signed token is made.",
+  "@talesLoginStep2": {
+    "description": "A line of the animation \"Sign-in with a token\""
+  },
+  "talesLoginStep3": "The app keeps it, not the password.",
+  "@talesLoginStep3": {
+    "description": "A line of the animation \"Sign-in with a token\""
+  },
+  "talesLoginStep4": "Each request takes it along.",
+  "@talesLoginStep4": {
+    "description": "A line of the animation \"Sign-in with a token\""
+  },
+  "talesLoginStep5": "The API checks the signature: it is real.",
+  "@talesLoginStep5": {
+    "description": "A line of the animation \"Sign-in with a token\""
+  },
+  "talesLoginStep6": "And gives back what was asked for.",
+  "@talesLoginStep6": {
+    "description": "A line of the animation \"Sign-in with a token\""
+  },
+  "talesLoginStep7": "Without a token, or with an old one: 401.",
+  "@talesLoginStep7": {
+    "description": "A line of the animation \"Sign-in with a token\""
+  },
+  "talesKindJobs": "Job queue",
+  "@talesKindJobs": {
+    "description": "The name of an animation about how a system works"
+  },
+  "talesJobsStep0": "Some work is slow, and nobody wants to wait.",
+  "@talesJobsStep0": {
+    "description": "A line of the animation \"Job queue\""
+  },
+  "talesJobsStep1": "The API leaves the work in a queue.",
+  "@talesJobsStep1": {
+    "description": "A line of the animation \"Job queue\""
+  },
+  "talesJobsStep2": "It answers at once, and goes on.",
+  "@talesJobsStep2": {
+    "description": "A line of the animation \"Job queue\""
+  },
+  "talesJobsStep3": "The worker takes one when it can.",
+  "@talesJobsStep3": {
+    "description": "A line of the animation \"Job queue\""
+  },
+  "talesJobsStep4": "It is done.",
+  "@talesJobsStep4": {
+    "description": "A line of the animation \"Job queue\""
+  },
+  "talesJobsStep5": "The worker falls with the next one.",
+  "@talesJobsStep5": {
+    "description": "A line of the animation \"Job queue\""
+  },
+  "talesJobsStep6": "The work goes back to the queue: it is not lost.",
+  "@talesJobsStep6": {
+    "description": "A line of the animation \"Job queue\""
+  },
+  "talesJobsStep7": "Another worker ends it.",
+  "@talesJobsStep7": {
+    "description": "A line of the animation \"Job queue\""
+  },
+  "talesKindTopics": "Publish and subscribe",
+  "@talesKindTopics": {
+    "description": "The name of an animation about how a system works"
+  },
+  "talesTopicsStep0": "One tells something, and does not know who listens.",
+  "@talesTopicsStep0": {
+    "description": "A line of the animation \"Publish and subscribe\""
+  },
+  "talesTopicsStep1": "The news goes to a topic.",
+  "@talesTopicsStep1": {
+    "description": "A line of the animation \"Publish and subscribe\""
+  },
+  "talesTopicsStep2": "Each one that is subscribed gets a copy.",
+  "@talesTopicsStep2": {
+    "description": "A line of the animation \"Publish and subscribe\""
+  },
+  "talesTopicsStep3": "Each one does something different with it.",
+  "@talesTopicsStep3": {
+    "description": "A line of the animation \"Publish and subscribe\""
+  },
+  "talesKindServices": "Microservices",
+  "@talesKindServices": {
+    "description": "The name of an animation about how a system works"
+  },
+  "talesServicesStep0": "A large program, in small ones that talk to each other.",
+  "@talesServicesStep0": {
+    "description": "A line of the animation \"Microservices\""
+  },
+  "talesServicesStep1": "Everything comes through one door.",
+  "@talesServicesStep1": {
+    "description": "A line of the animation \"Microservices\""
+  },
+  "talesServicesStep2": "First: who is it?",
+  "@talesServicesStep2": {
+    "description": "A line of the animation \"Microservices\""
+  },
+  "talesServicesStep3": "Then the order is written.",
+  "@talesServicesStep3": {
+    "description": "A line of the animation \"Microservices\""
+  },
+  "talesServicesStep4": "And it is paid for.",
+  "@talesServicesStep4": {
+    "description": "A line of the animation \"Microservices\""
+  },
+  "talesServicesStep5": "The answers come together.",
+  "@talesServicesStep5": {
+    "description": "A line of the animation \"Microservices\""
+  },
+  "talesServicesStep6": "If one of them changes, the others do not notice.",
+  "@talesServicesStep6": {
+    "description": "A line of the animation \"Microservices\""
+  },
+  "talesKindContainers": "Containers",
+  "@talesKindContainers": {
+    "description": "The name of an animation about how a system works"
+  },
+  "talesContainersStep0": "\"In my computer it works.\"",
+  "@talesContainersStep0": {
+    "description": "A line of the animation \"Containers\""
+  },
+  "talesContainersStep1": "The code is packed with all that it needs.",
+  "@talesContainersStep1": {
+    "description": "A line of the animation \"Containers\""
+  },
+  "talesContainersStep2": "From the image comes a container, the same everywhere.",
+  "@talesContainersStep2": {
+    "description": "A line of the animation \"Containers\""
+  },
+  "talesContainersStep3": "More people come: more containers.",
+  "@talesContainersStep3": {
+    "description": "A line of the animation \"Containers\""
+  },
+  "talesContainersStep4": "One falls.",
+  "@talesContainersStep4": {
+    "description": "A line of the animation \"Containers\""
+  },
+  "talesContainersStep5": "Another one takes its place by itself.",
+  "@talesContainersStep5": {
+    "description": "A line of the animation \"Containers\""
+  },
+  "talesKindCopies": "Content close to you",
+  "@talesKindCopies": {
+    "description": "The name of an animation about how a system works"
+  },
+  "talesCopiesStep0": "The server can be on the other side of the world.",
+  "@talesCopiesStep0": {
+    "description": "A line of the animation \"Content close to you\""
+  },
+  "talesCopiesStep1": "The nearest copy is asked for a photo.",
+  "@talesCopiesStep1": {
+    "description": "A line of the animation \"Content close to you\""
+  },
+  "talesCopiesStep2": "It does not have it: it goes to the origin.",
+  "@talesCopiesStep2": {
+    "description": "A line of the animation \"Content close to you\""
+  },
+  "talesCopiesStep3": "It comes back, and a copy stays here.",
+  "@talesCopiesStep3": {
+    "description": "A line of the animation \"Content close to you\""
+  },
+  "talesCopiesStep4": "The first person waited a little.",
+  "@talesCopiesStep4": {
+    "description": "A line of the animation \"Content close to you\""
+  },
+  "talesCopiesStep5": "The next ones get it at once.",
+  "@talesCopiesStep5": {
+    "description": "A line of the animation \"Content close to you\""
+  },
+  "talesKindTransaction": "Transaction",
+  "@talesKindTransaction": {
+    "description": "The name of an animation about how a system works"
+  },
+  "talesTransactionStep0": "30 go from one account to the other.",
+  "@talesTransactionStep0": {
+    "description": "A line of the animation \"Transaction\""
+  },
+  "talesTransactionStep1": "They come out of the first one.",
+  "@talesTransactionStep1": {
+    "description": "A line of the animation \"Transaction\""
+  },
+  "talesTransactionStep2": "And the power goes out. 30 are nowhere!",
+  "@talesTransactionStep2": {
+    "description": "A line of the animation \"Transaction\""
+  },
+  "talesTransactionStep3": "ROLLBACK: everything as it was before.",
+  "@talesTransactionStep3": {
+    "description": "A line of the animation \"Transaction\""
+  },
+  "talesTransactionStep4": "It begins again.",
+  "@talesTransactionStep4": {
+    "description": "A line of the animation \"Transaction\""
+  },
+  "talesTransactionStep5": "They come into the second one.",
+  "@talesTransactionStep5": {
+    "description": "A line of the animation \"Transaction\""
+  },
+  "talesTransactionStep6": "COMMIT: all of it, or nothing.",
+  "@talesTransactionStep6": {
+    "description": "A line of the animation \"Transaction\""
+  },
+  "talesKindReplicas": "Replicas",
+  "@talesKindReplicas": {
+    "description": "The name of an animation about how a system works"
+  },
+  "talesReplicasStep0": "One database that falls takes everything with it.",
+  "@talesReplicasStep0": {
+    "description": "A line of the animation \"Replicas\""
+  },
+  "talesReplicasStep1": "It is written in the main one.",
+  "@talesReplicasStep1": {
+    "description": "A line of the animation \"Replicas\""
+  },
+  "talesReplicasStep2": "The main one tells the copies.",
+  "@talesReplicasStep2": {
+    "description": "A line of the animation \"Replicas\""
+  },
+  "talesReplicasStep3": "The copies help with the reading.",
+  "@talesReplicasStep3": {
+    "description": "A line of the animation \"Replicas\""
+  },
+  "talesReplicasStep4": "The main one falls.",
+  "@talesReplicasStep4": {
+    "description": "A line of the animation \"Replicas\""
+  },
+  "talesReplicasStep5": "A copy becomes the main one, and it goes on.",
+  "@talesReplicasStep5": {
+    "description": "A line of the animation \"Replicas\""
+  },
+  "talesKindShards": "Shards",
+  "@talesKindShards": {
+    "description": "The name of an animation about how a system works"
+  },
+  "talesShardsStep0": "It does not fit in one server: it is divided.",
+  "@talesShardsStep0": {
+    "description": "A line of the animation \"Shards\""
+  },
+  "talesShardsStep1": "The first letter says where it goes.",
+  "@talesShardsStep1": {
+    "description": "A line of the animation \"Shards\""
+  },
+  "talesShardsStep2": "B is in the first part.",
+  "@talesShardsStep2": {
+    "description": "A line of the animation \"Shards\""
+  },
+  "talesShardsStep3": "M is in the second one.",
+  "@talesShardsStep3": {
+    "description": "A line of the animation \"Shards\""
+  },
+  "talesShardsStep4": "T is in the third one.",
+  "@talesShardsStep4": {
+    "description": "A line of the animation \"Shards\""
+  },
+  "talesShardsStep5": "To look for Beto, only one server works.",
+  "@talesShardsStep5": {
+    "description": "A line of the animation \"Shards\""
+  },
+  "talesKindMvc": "MVC",
+  "@talesKindMvc": {
+    "description": "The name of an animation about how a system works"
+  },
+  "talesMvcStep0": "Three parts, and each one with one job.",
+  "@talesMvcStep0": {
+    "description": "A line of the animation \"MVC\""
+  },
+  "talesMvcStep1": "The controller receives what the person does.",
+  "@talesMvcStep1": {
+    "description": "A line of the animation \"MVC\""
+  },
+  "talesMvcStep2": "It asks the model to change.",
+  "@talesMvcStep2": {
+    "description": "A line of the animation \"MVC\""
+  },
+  "talesMvcStep3": "The view takes the new data.",
+  "@talesMvcStep3": {
+    "description": "A line of the animation \"MVC\""
+  },
+  "talesMvcStep4": "And the person sees it.",
+  "@talesMvcStep4": {
+    "description": "A line of the animation \"MVC\""
+  },
+  "talesKindComponents": "Components",
+  "@talesKindComponents": {
+    "description": "The name of an animation about how a system works"
+  },
+  "talesComponentsStep0": "A page is a tree of components.",
+  "@talesComponentsStep0": {
+    "description": "A line of the animation \"Components\""
+  },
+  "talesComponentsStep1": "Something changes in one of them.",
+  "@talesComponentsStep1": {
+    "description": "A line of the animation \"Components\""
+  },
+  "talesComponentsStep2": "The new tree is compared with the old one.",
+  "@talesComponentsStep2": {
+    "description": "A line of the animation \"Components\""
+  },
+  "talesComponentsStep3": "All the rest is the same.",
+  "@talesComponentsStep3": {
+    "description": "A line of the animation \"Components\""
+  },
+  "talesComponentsStep4": "Only what changed is drawn again.",
+  "@talesComponentsStep4": {
+    "description": "A line of the animation \"Components\""
+  },
+  "talesKindEvents": "Event loop",
+  "@talesKindEvents": {
+    "description": "The name of an animation about how a system works"
+  },
+  "talesEventsStep0": "Only one thing at a time, and nobody waits.",
+  "@talesEventsStep0": {
+    "description": "A line of the animation \"Event loop\""
+  },
+  "talesEventsStep1": "A works.",
+  "@talesEventsStep1": {
+    "description": "A line of the animation \"Event loop\""
+  },
+  "talesEventsStep2": "A asks for B in a while. The timer counts apart.",
+  "@talesEventsStep2": {
+    "description": "A line of the animation \"Event loop\""
+  },
+  "talesEventsStep3": "Meanwhile, C works.",
+  "@talesEventsStep3": {
+    "description": "A line of the animation \"Event loop\""
+  },
+  "talesEventsStep4": "The time is over: B goes to the queue.",
+  "@talesEventsStep4": {
+    "description": "A line of the animation \"Event loop\""
+  },
+  "talesEventsStep5": "The loop looks: is the stack empty?",
+  "@talesEventsStep5": {
+    "description": "A line of the animation \"Event loop\""
+  },
+  "talesEventsStep6": "Now it is. B works.",
+  "@talesEventsStep6": {
+    "description": "A line of the animation \"Event loop\""
+  },
+  "talesKindRelease": "From code to the public",
+  "@talesKindRelease": {
+    "description": "The name of an animation about how a system works"
+  },
+  "talesReleaseStep0": "Each change goes the same way, without hands.",
+  "@talesReleaseStep0": {
+    "description": "A line of the animation \"From code to the public\""
+  },
+  "talesReleaseStep1": "The tests look at it.",
+  "@talesReleaseStep1": {
+    "description": "A line of the animation \"From code to the public\""
+  },
+  "talesReleaseStep2": "One fails: it goes back.",
+  "@talesReleaseStep2": {
+    "description": "A line of the animation \"From code to the public\""
+  },
+  "talesReleaseStep3": "It is fixed, and all of them pass.",
+  "@talesReleaseStep3": {
+    "description": "A line of the animation \"From code to the public\""
+  },
+  "talesReleaseStep4": "It is put together.",
+  "@talesReleaseStep4": {
+    "description": "A line of the animation \"From code to the public\""
+  },
+  "talesReleaseStep5": "It is tried in a place like the real one.",
+  "@talesReleaseStep5": {
+    "description": "A line of the animation \"From code to the public\""
+  },
+  "talesReleaseStep6": "And it reaches the people.",
+  "@talesReleaseStep6": {
+    "description": "A line of the animation \"From code to the public\""
+  },
+  "talesKindMiddleware": "Middleware",
+  "@talesKindMiddleware": {
+    "description": "The name of an animation about how a system works"
+  },
+  "talesMiddlewareStep0": "Before the answer, each request goes through some hands.",
+  "@talesMiddlewareStep0": {
+    "description": "A line of the animation \"Middleware\""
+  },
+  "talesMiddlewareStep1": "One writes down that it came.",
+  "@talesMiddlewareStep1": {
+    "description": "A line of the animation \"Middleware\""
+  },
+  "talesMiddlewareStep2": "Another one looks at who it is.",
+  "@talesMiddlewareStep2": {
+    "description": "A line of the animation \"Middleware\""
+  },
+  "talesMiddlewareStep3": "Only then it gets to its route.",
+  "@talesMiddlewareStep3": {
+    "description": "A line of the animation \"Middleware\""
+  },
+  "talesMiddlewareStep4": "And the answer comes back the same way.",
+  "@talesMiddlewareStep4": {
+    "description": "A line of the animation \"Middleware\""
+  },
+  "talesMiddlewareStep5": "Another one comes, without permission.",
+  "@talesMiddlewareStep5": {
+    "description": "A line of the animation \"Middleware\""
+  },
+  "talesMiddlewareStep6": "403: it never touches the route.",
+  "@talesMiddlewareStep6": {
+    "description": "A line of the animation \"Middleware\""
+  },
+  "talesKindMapper": "ORM",
+  "@talesKindMapper": {
+    "description": "The name of an animation about how a system works"
+  },
+  "talesMapperStep0": "The program thinks in objects, and the database in tables.",
+  "@talesMapperStep0": {
+    "description": "A line of the animation \"ORM\""
+  },
+  "talesMapperStep1": "The program only says: keep it.",
+  "@talesMapperStep1": {
+    "description": "A line of the animation \"ORM\""
+  },
+  "talesMapperStep2": "The ORM writes the SQL.",
+  "@talesMapperStep2": {
+    "description": "A line of the animation \"ORM\""
+  },
+  "talesMapperStep3": "To read, the same.",
+  "@talesMapperStep3": {
+    "description": "A line of the animation \"ORM\""
+  },
+  "talesMapperStep4": "A row comes back.",
+  "@talesMapperStep4": {
+    "description": "A line of the animation \"ORM\""
+  },
+  "talesMapperStep5": "And it becomes an object again.",
+  "@talesMapperStep5": {
+    "description": "A line of the animation \"ORM\""
+  },
+  "talesLabelBrowser": "Browser",
+  "@talesLabelBrowser": {
+    "description": "A part of a system. It has to be short"
+  },
+  "talesLabelServer": "Server",
+  "@talesLabelServer": {
+    "description": "A part of a system. It has to be short"
+  },
+  "talesLabelClient": "Client",
+  "@talesLabelClient": {
+    "description": "A part of a system. It has to be short"
+  },
+  "talesLabelApi": "API",
+  "@talesLabelApi": {
+    "description": "A part of a system. It has to be short"
+  },
+  "talesLabelDatabase": "Database",
+  "@talesLabelDatabase": {
+    "description": "A part of a system. It has to be short"
+  },
+  "talesLabelResolver": "DNS",
+  "@talesLabelResolver": {
+    "description": "A part of a system. It has to be short"
+  },
+  "talesLabelRoot": "Root",
+  "@talesLabelRoot": {
+    "description": "A part of a system. It has to be short"
+  },
+  "talesLabelDomains": ".com",
+  "@talesLabelDomains": {
+    "description": "A part of a system. It has to be short"
+  },
+  "talesLabelSite": "Site",
+  "@talesLabelSite": {
+    "description": "A part of a system. It has to be short"
+  },
+  "talesLabelBalancer": "Balancer",
+  "@talesLabelBalancer": {
+    "description": "A part of a system. It has to be short"
+  },
+  "talesLabelAuth": "Sign-in",
+  "@talesLabelAuth": {
+    "description": "A part of a system. It has to be short"
+  },
+  "talesLabelQueue": "Queue",
+  "@talesLabelQueue": {
+    "description": "A part of a system. It has to be short"
+  },
+  "talesLabelWorker": "Worker",
+  "@talesLabelWorker": {
+    "description": "A part of a system. It has to be short"
+  },
+  "talesLabelPublisher": "Publisher",
+  "@talesLabelPublisher": {
+    "description": "A part of a system. It has to be short"
+  },
+  "talesLabelTopic": "Topic",
+  "@talesLabelTopic": {
+    "description": "A part of a system. It has to be short"
+  },
+  "talesLabelMail": "Mail",
+  "@talesLabelMail": {
+    "description": "A part of a system. It has to be short"
+  },
+  "talesLabelPhone": "Phone",
+  "@talesLabelPhone": {
+    "description": "A part of a system. It has to be short"
+  },
+  "talesLabelRecords": "Records",
+  "@talesLabelRecords": {
+    "description": "A part of a system. It has to be short"
+  },
+  "talesLabelApp": "App",
+  "@talesLabelApp": {
+    "description": "A part of a system. It has to be short"
+  },
+  "talesLabelGateway": "Gateway",
+  "@talesLabelGateway": {
+    "description": "A part of a system. It has to be short"
+  },
+  "talesLabelUsers": "Users",
+  "@talesLabelUsers": {
+    "description": "A part of a system. It has to be short"
+  },
+  "talesLabelOrders": "Orders",
+  "@talesLabelOrders": {
+    "description": "A part of a system. It has to be short"
+  },
+  "talesLabelPayments": "Payments",
+  "@talesLabelPayments": {
+    "description": "A part of a system. It has to be short"
+  },
+  "talesLabelCode": "Code",
+  "@talesLabelCode": {
+    "description": "A part of a system. It has to be short"
+  },
+  "talesLabelImage": "Image",
+  "@talesLabelImage": {
+    "description": "A part of a system. It has to be short"
+  },
+  "talesLabelContainer": "Container",
+  "@talesLabelContainer": {
+    "description": "A part of a system. It has to be short"
+  },
+  "talesLabelNear": "Near copy",
+  "@talesLabelNear": {
+    "description": "A part of a system. It has to be short"
+  },
+  "talesLabelOrigin": "Origin",
+  "@talesLabelOrigin": {
+    "description": "A part of a system. It has to be short"
+  },
+  "talesLabelAccountOne": "Account 1",
+  "@talesLabelAccountOne": {
+    "description": "A part of a system. It has to be short"
+  },
+  "talesLabelAccountTwo": "Account 2",
+  "@talesLabelAccountTwo": {
+    "description": "A part of a system. It has to be short"
+  },
+  "talesLabelMain": "Main",
+  "@talesLabelMain": {
+    "description": "A part of a system. It has to be short"
+  },
+  "talesLabelCopy": "Copy",
+  "@talesLabelCopy": {
+    "description": "A part of a system. It has to be short"
+  },
+  "talesLabelRouter": "Router",
+  "@talesLabelRouter": {
+    "description": "A part of a system. It has to be short"
+  },
+  "talesLabelFirstPart": "A – H",
+  "@talesLabelFirstPart": {
+    "description": "A part of a system. It has to be short"
+  },
+  "talesLabelSecondPart": "I – P",
+  "@talesLabelSecondPart": {
+    "description": "A part of a system. It has to be short"
+  },
+  "talesLabelThirdPart": "Q – Z",
+  "@talesLabelThirdPart": {
+    "description": "A part of a system. It has to be short"
+  },
+  "talesLabelUser": "User",
+  "@talesLabelUser": {
+    "description": "A part of a system. It has to be short"
+  },
+  "talesLabelController": "Controller",
+  "@talesLabelController": {
+    "description": "A part of a system. It has to be short"
+  },
+  "talesLabelModel": "Model",
+  "@talesLabelModel": {
+    "description": "A part of a system. It has to be short"
+  },
+  "talesLabelView": "View",
+  "@talesLabelView": {
+    "description": "A part of a system. It has to be short"
+  },
+  "talesLabelHeader": "Header",
+  "@talesLabelHeader": {
+    "description": "A part of a system. It has to be short"
+  },
+  "talesLabelList": "List",
+  "@talesLabelList": {
+    "description": "A part of a system. It has to be short"
+  },
+  "talesLabelItem": "Item",
+  "@talesLabelItem": {
+    "description": "A part of a system. It has to be short"
+  },
+  "talesLabelFooter": "Footer",
+  "@talesLabelFooter": {
+    "description": "A part of a system. It has to be short"
+  },
+  "talesLabelStack": "Stack",
+  "@talesLabelStack": {
+    "description": "A part of a system. It has to be short"
+  },
+  "talesLabelLoop": "Event loop",
+  "@talesLabelLoop": {
+    "description": "A part of a system. It has to be short"
+  },
+  "talesLabelTimer": "Timer",
+  "@talesLabelTimer": {
+    "description": "A part of a system. It has to be short"
+  },
+  "talesLabelTests": "Tests",
+  "@talesLabelTests": {
+    "description": "A part of a system. It has to be short"
+  },
+  "talesLabelBuild": "Build",
+  "@talesLabelBuild": {
+    "description": "A part of a system. It has to be short"
+  },
+  "talesLabelTrial": "Trial",
+  "@talesLabelTrial": {
+    "description": "A part of a system. It has to be short"
+  },
+  "talesLabelLive": "Live",
+  "@talesLabelLive": {
+    "description": "A part of a system. It has to be short"
+  },
+  "talesLabelLog": "Log",
+  "@talesLabelLog": {
+    "description": "A part of a system. It has to be short"
+  },
+  "talesLabelRoute": "Route",
+  "@talesLabelRoute": {
+    "description": "A part of a system. It has to be short"
+  },
+  "talesLabelObject": "Object",
+  "@talesLabelObject": {
+    "description": "A part of a system. It has to be short"
+  },
+  "talesLabelMapper": "ORM",
+  "@talesLabelMapper": {
+    "description": "A part of a system. It has to be short"
+  },
+  "talesLabelTable": "Table",
+  "@talesLabelTable": {
+    "description": "A part of a system. It has to be short"
+  },
+  "talesGroupWeb": "Web and APIs",
+  "@talesGroupWeb": {
+    "description": "A group of animations"
+  },
+  "talesGroupServers": "Servers",
+  "@talesGroupServers": {
+    "description": "A group of animations"
+  },
+  "talesGroupData": "Databases",
+  "@talesGroupData": {
+    "description": "A group of animations"
+  },
+  "talesGroupFrameworks": "Frameworks",
+  "@talesGroupFrameworks": {
+    "description": "A group of animations"
+  }
+}

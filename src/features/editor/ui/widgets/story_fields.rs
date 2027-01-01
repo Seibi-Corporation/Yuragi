@@ -37,17 +37,18 @@ impl StoryFields {
             values(ui, texts, shape, &mut story);
         }
         if story.kind.has_target() {
-            let least = if story.kind == StoryKind::Calls { 1 } else { 0 };
-            let is_call = story.kind == StoryKind::Calls;
-            let most = if is_call { Story::MOST_CALLS } else { Story::LARGEST };
+            let [least, most] = story.kind.target_ends().map(f32::from);
             let label = match story.kind {
+                StoryKind::Fibonacci => texts.stories_until,
+                StoryKind::Hanoi => texts.stories_disks,
+                StoryKind::Queens => texts.stories_queens,
                 StoryKind::Calls => texts.stories_of,
                 StoryKind::List => texts.stories_new,
                 _ => texts.stories_target,
             };
             let mut target = f32::from(story.target);
             let field = YuragiNumberField::new(label, ui.available_width());
-            field.least(least as f32).most(f32::from(most)).show(ui, &mut target);
+            field.least(least).most(most).show(ui, &mut target);
             story.target = target.round() as u8;
         }
         let field = YuragiNumberField::new(texts.stories_pace, ui.available_width());

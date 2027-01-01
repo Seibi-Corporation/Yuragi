@@ -147,7 +147,7 @@ impl YuragiCanvas {
     pub const STORY_LINE: f32 = 36.0;
     pub const STORY_BUTTON: f32 = 32.0;
     /// How much of a token its words can take, across and down.
-    pub const TOKEN_WORDS: [f32; 2] = [0.86, 0.62];
+    pub const TOKEN_WORDS: [f32; 2] = [0.86, 0.8];
     /// The tallest words of a token, in the units of the scene.
     pub const TOKEN_TALL: f32 = 5.0;
     /// The head of the arrow of a story, in the units of the scene.

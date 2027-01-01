@@ -11,8 +11,8 @@ pub use data::models::{
     LineStyle, LineWay, Looks, Noise, NoiseId, ObjectId, OwnAnimation, OwnId, Paint, Pattern,
     Picture, Pin, PinId, Pose, Reading, ReadyNoise, Recipe, Rule, SavedCurve, Script, Shape,
     ShapeKind, ShiftWay, Side, Signal, Skin, Slot, Sound, SoundClip, StateTag, Step, Story,
-    StoryKind, Texture, Tip, Track, Trick, TrickKind, TrickWay, Wave, WaveForm, Way, Widget,
-    WorkDraft,
+    StoryKind, TaleKind, Texture, Tip, Track, Trick, TrickKind, TrickWay, Wave, WaveForm, Way,
+    Widget, WorkDraft,
 };
 pub use data::repositories::{
     DiagramRepository, FileDiagramRepository, FileTextureRepository, FileWidgetRepository,

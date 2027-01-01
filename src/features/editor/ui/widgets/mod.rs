@@ -95,6 +95,8 @@ mod story_keys;
 mod story_names;
 mod story_painter;
 mod story_places;
+mod tale_names;
+mod tale_words;
 mod texture_fields;
 mod texture_painter;
 mod times_panel;

@@ -6,12 +6,16 @@ mod graphs;
 mod keeping;
 mod linking;
 mod machines;
+mod numbers;
+mod puzzles;
 mod scene;
 mod sorting;
+mod tables;
 mod trees;
 mod working;
 
 use super::super::models::{Shape, Story, StoryKind};
+use super::tales::tale;
 
 pub use scene::{Figure, Line, Link, Mood, Scene, Token};
 
@@ -22,28 +26,43 @@ pub const STORY_SIZE: [f32; 2] = [100.0, 60.0];
 #[must_use]
 pub fn scenes(story: &Story) -> Vec<Scene> {
     let Story { kind, values, target, .. } = story;
+    let [least, most] = kind.target_ends();
+    let target = (*target).clamp(least, most);
     match kind {
         StoryKind::Bubble => sorting::bubble(values),
         StoryKind::Insertion => sorting::insertion(values),
         StoryKind::Selection => sorting::selection(values),
         StoryKind::Merge => sorting::merge(values),
         StoryKind::Quick => sorting::quick(values),
-        StoryKind::Linear => finding::linear(values, *target),
-        StoryKind::Binary => finding::binary(values, *target),
+        StoryKind::Linear => finding::linear(values, target),
+        StoryKind::Binary => finding::binary(values, target),
         StoryKind::Stack => keeping::stack(values),
         StoryKind::Queue => keeping::queue(values),
         StoryKind::Hash => keeping::hash(values),
-        StoryKind::List => linking::list(values, *target),
+        StoryKind::List => linking::list(values, target),
         StoryKind::Heap => trees::heap(values),
-        StoryKind::Tree => trees::tree(values, *target),
+        StoryKind::Tree => trees::tree(values, target),
         StoryKind::Breadth => graphs::walk(false),
         StoryKind::Depth => graphs::walk(true),
         StoryKind::Shortest => graphs::shortest(),
-        StoryKind::Calls => working::calls(*target),
+        StoryKind::Calls => working::calls(target),
         StoryKind::Pointers => working::pointers(),
         StoryKind::Network => machines::network(),
         StoryKind::Cache => machines::cache(values),
         StoryKind::Threads => machines::threads(),
+        StoryKind::Shell => sorting::shell(values),
+        StoryKind::Cocktail => sorting::cocktail(values),
+        StoryKind::Radix => numbers::radix(values),
+        StoryKind::Sieve => numbers::sieve(),
+        StoryKind::Euclid => numbers::euclid(values),
+        StoryKind::Fibonacci => numbers::fibonacci(target),
+        StoryKind::Hanoi => puzzles::hanoi(target),
+        StoryKind::Queens => puzzles::queens(target),
+        StoryKind::Flood => puzzles::flood(),
+        StoryKind::Spanning => graphs::spanning(),
+        StoryKind::Index => tables::index(values, target),
+        StoryKind::Join => tables::join(),
+        StoryKind::Tale(kind) => tale(*kind),
     }
 }
 

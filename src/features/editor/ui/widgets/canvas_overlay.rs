@@ -15,6 +15,7 @@ use super::moving_shape::{look, uncovered};
 use super::photo_painter::PhotoPainter;
 use super::pin_painter::PinPainter;
 use super::shape_painter::ShapePainter;
+use super::story_painter::StoryPainter;
 use super::texture_painter::TexturePainter;
 use crate::core::theme::{
     YuragiBorders, YuragiCanvas, YuragiColors, YuragiRadius, YuragiSwatch, YuragiTheme,
@@ -214,5 +215,6 @@ pub fn picture(painter: &Painter, content: &Diagram, place: Rect, theme: YuragiT
         ShapePainter::paint(painter, shape.kind, frame, colors, outline, zoom, shape.level);
         ChipPainter::paint(painter, shape, frame, zoom);
         PinPainter::paint(painter, shape, frame, zoom);
+        StoryPainter::paint(painter, shape, frame);
     }
 }

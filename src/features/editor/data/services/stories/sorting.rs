@@ -223,3 +223,56 @@ fn join(bars: &mut Bars<'_>, first: usize, middle: usize, end: usize) {
     let words = (first..end).map(|place| bars.word(place)).collect::<Vec<_>>().join(", ");
     bars.tell(Line::Joined(words), &tones);
 }
+
+/// As insertion, but first between the ones that are far.
+pub fn shell(values: &[u8]) -> Vec<Scene> {
+    let mut bars = Bars::new(values);
+    let mut gap = values.len() / 2;
+    while gap > 0 {
+        bars.tell(Line::Gap(gap.to_string()), &[]);
+        for next in gap..values.len() {
+            let mut place = next;
+            while place >= gap {
+                bars.compare(place - gap, place);
+                if bars.at(place - gap) <= bars.at(place) {
+                    break;
+                }
+                bars.swap(place - gap, place);
+                place -= gap;
+            }
+        }
+        gap /= 2;
+    }
+    bars.finish()
+}
+
+/// As bubble, to one side and then to the other.
+pub fn cocktail(values: &[u8]) -> Vec<Scene> {
+    let mut bars = Bars::new(values);
+    let (mut first, mut last) = (0, values.len().saturating_sub(1));
+    while first < last {
+        let mut is_sorted = true;
+        for is_back in [false, true] {
+            if first >= last {
+                break;
+            }
+            let mut places: Vec<_> = (first..last).collect();
+            if is_back {
+                places.reverse();
+            }
+            for place in places {
+                bars.compare(place, place + 1);
+                if bars.at(place) > bars.at(place + 1) {
+                    bars.swap(place, place + 1);
+                    is_sorted = false;
+                }
+            }
+            bars.is_in_place(if is_back { first } else { last });
+            if is_sorted {
+                return bars.finish();
+            }
+            if is_back { first += 1 } else { last -= 1 }
+        }
+    }
+    bars.finish()
+}

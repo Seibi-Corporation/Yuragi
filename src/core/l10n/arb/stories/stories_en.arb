@@ -692,5 +692,312 @@
   "storiesStepsSlide": "Step",
   "@storiesStepsSlide": {
     "description": "The words of a slider"
+  },
+  "storiesKindShell": "Shell sort",
+  "@storiesKindShell": {
+    "description": "The name of a story of computing"
+  },
+  "storiesKindCocktail": "Cocktail sort",
+  "@storiesKindCocktail": {
+    "description": "The name of a story of computing"
+  },
+  "storiesKindRadix": "Radix sort",
+  "@storiesKindRadix": {
+    "description": "The name of a story of computing"
+  },
+  "storiesKindSpanning": "Smallest joining tree",
+  "@storiesKindSpanning": {
+    "description": "The name of a story of computing"
+  },
+  "storiesKindFlood": "Paint bucket",
+  "@storiesKindFlood": {
+    "description": "The name of a story of computing"
+  },
+  "storiesKindSieve": "Sieve of primes",
+  "@storiesKindSieve": {
+    "description": "The name of a story of computing"
+  },
+  "storiesKindEuclid": "Greatest divisor",
+  "@storiesKindEuclid": {
+    "description": "The name of a story of computing"
+  },
+  "storiesKindFibonacci": "Fibonacci",
+  "@storiesKindFibonacci": {
+    "description": "The name of a story of computing"
+  },
+  "storiesKindHanoi": "Towers of Hanoi",
+  "@storiesKindHanoi": {
+    "description": "The name of a story of computing"
+  },
+  "storiesKindQueens": "Queens on a board",
+  "@storiesKindQueens": {
+    "description": "The name of a story of computing"
+  },
+  "storiesKindIndex": "Index",
+  "@storiesKindIndex": {
+    "description": "The name of a story of computing"
+  },
+  "storiesKindJoin": "Joining tables",
+  "@storiesKindJoin": {
+    "description": "The name of a story of computing"
+  },
+  "storiesStartSpanning": "Every place joined, with the lowest cost.",
+  "@storiesStartSpanning": {
+    "description": "The first line of a story"
+  },
+  "storiesStartFlood": "The paint falls on one cell.",
+  "@storiesStartFlood": {
+    "description": "The first line of a story"
+  },
+  "storiesStartSieve": "Which of these numbers are prime?",
+  "@storiesStartSieve": {
+    "description": "The first line of a story"
+  },
+  "storiesStartEuclid": "The largest number that divides both of them.",
+  "@storiesStartEuclid": {
+    "description": "The first line of a story"
+  },
+  "storiesStartFibonacci": "Each one is the sum of the two before.",
+  "@storiesStartFibonacci": {
+    "description": "The first line of a story"
+  },
+  "storiesStartHanoi": "The tower goes to the last peg, disk by disk.",
+  "@storiesStartHanoi": {
+    "description": "The first line of a story"
+  },
+  "storiesStartQueens": "No queen can see another one.",
+  "@storiesStartQueens": {
+    "description": "The first line of a story"
+  },
+  "storiesStartIndex": "A row is looked for. First, without an index.",
+  "@storiesStartIndex": {
+    "description": "The first line of a story"
+  },
+  "storiesStartJoin": "People on the left, and their orders.",
+  "@storiesStartJoin": {
+    "description": "The first line of a story"
+  },
+  "storiesLineGap": "Now the ones that are {a} places apart.",
+  "@storiesLineGap": {
+    "description": "What happens in a step of a story",
+    "placeholders": {
+      "a": {
+        "type": "String"
+      }
+    }
+  },
+  "storiesLineDigit": "Each one falls in the place of its last figure.",
+  "@storiesLineDigit": {
+    "description": "What happens in a step of a story"
+  },
+  "storiesLineTens": "Now, in the place of its first figure.",
+  "@storiesLineTens": {
+    "description": "What happens in a step of a story"
+  },
+  "storiesLineGathers": "They are gathered from left to right.",
+  "@storiesLineGathers": {
+    "description": "What happens in a step of a story"
+  },
+  "storiesLinePrime": "Nobody crossed out {a}: it is prime.",
+  "@storiesLinePrime": {
+    "description": "What happens in a step of a story",
+    "placeholders": {
+      "a": {
+        "type": "String"
+      }
+    }
+  },
+  "storiesLineCrosses": "The ones that {a} divides are crossed out.",
+  "@storiesLineCrosses": {
+    "description": "What happens in a step of a story",
+    "placeholders": {
+      "a": {
+        "type": "String"
+      }
+    }
+  },
+  "storiesLineRemainder": "{a} divided by {b} leaves {c}.",
+  "@storiesLineRemainder": {
+    "description": "What happens in a step of a story",
+    "placeholders": {
+      "a": {
+        "type": "String"
+      },
+      "b": {
+        "type": "String"
+      },
+      "c": {
+        "type": "String"
+      }
+    }
+  },
+  "storiesLineDivisor": "Nothing is left: it was {a}.",
+  "@storiesLineDivisor": {
+    "description": "What happens in a step of a story",
+    "placeholders": {
+      "a": {
+        "type": "String"
+      }
+    }
+  },
+  "storiesLineKnown": "The first ones are known: {a}.",
+  "@storiesLineKnown": {
+    "description": "What happens in a step of a story",
+    "placeholders": {
+      "a": {
+        "type": "String"
+      }
+    }
+  },
+  "storiesLineSum": "{a} + {b} = {c}. It is kept, to not do it again.",
+  "@storiesLineSum": {
+    "description": "What happens in a step of a story",
+    "placeholders": {
+      "a": {
+        "type": "String"
+      },
+      "b": {
+        "type": "String"
+      },
+      "c": {
+        "type": "String"
+      }
+    }
+  },
+  "storiesLineDisk": "Disk {a} moves.",
+  "@storiesLineDisk": {
+    "description": "What happens in a step of a story",
+    "placeholders": {
+      "a": {
+        "type": "String"
+      }
+    }
+  },
+  "storiesLineQueen": "Queen {a} is safe here.",
+  "@storiesLineQueen": {
+    "description": "What happens in a step of a story",
+    "placeholders": {
+      "a": {
+        "type": "String"
+      }
+    }
+  },
+  "storiesLineAttacked": "Another queen sees this place.",
+  "@storiesLineAttacked": {
+    "description": "What happens in a step of a story"
+  },
+  "storiesLineGoBack": "There is no place left: queen {a} has to move.",
+  "@storiesLineGoBack": {
+    "description": "What happens in a step of a story",
+    "placeholders": {
+      "a": {
+        "type": "String"
+      }
+    }
+  },
+  "storiesLineSolved": "Done.",
+  "@storiesLineSolved": {
+    "description": "What happens in a step of a story"
+  },
+  "storiesLineFills": "New cells: {a}.",
+  "@storiesLineFills": {
+    "description": "What happens in a step of a story",
+    "placeholders": {
+      "a": {
+        "type": "String"
+      }
+    }
+  },
+  "storiesLineJoinsWay": "The cheapest way that is left joins {a} and {b}.",
+  "@storiesLineJoinsWay": {
+    "description": "What happens in a step of a story",
+    "placeholders": {
+      "a": {
+        "type": "String"
+      },
+      "b": {
+        "type": "String"
+      }
+    }
+  },
+  "storiesLineSkipsWay": "{a} and {b} are joined already: it is not needed.",
+  "@storiesLineSkipsWay": {
+    "description": "What happens in a step of a story",
+    "placeholders": {
+      "a": {
+        "type": "String"
+      },
+      "b": {
+        "type": "String"
+      }
+    }
+  },
+  "storiesLineRow": "The row with {a} is read.",
+  "@storiesLineRow": {
+    "description": "What happens in a step of a story",
+    "placeholders": {
+      "a": {
+        "type": "String"
+      }
+    }
+  },
+  "storiesLineScanned": "Rows that were read: {a}.",
+  "@storiesLineScanned": {
+    "description": "What happens in a step of a story",
+    "placeholders": {
+      "a": {
+        "type": "String"
+      }
+    }
+  },
+  "storiesLineJump": "The index has {a} in the middle: half of it is left out.",
+  "@storiesLineJump": {
+    "description": "What happens in a step of a story",
+    "placeholders": {
+      "a": {
+        "type": "String"
+      }
+    }
+  },
+  "storiesLinePair": "{a} is of {b}: a new row.",
+  "@storiesLinePair": {
+    "description": "What happens in a step of a story",
+    "placeholders": {
+      "a": {
+        "type": "String"
+      },
+      "b": {
+        "type": "String"
+      }
+    }
+  },
+  "storiesLineNoPair": "{a} is of nobody that is here: it stays out.",
+  "@storiesLineNoPair": {
+    "description": "What happens in a step of a story",
+    "placeholders": {
+      "a": {
+        "type": "String"
+      }
+    }
+  },
+  "storiesLineIndexed": "Now with an index: the same numbers, in order.",
+  "@storiesLineIndexed": {
+    "description": "What happens in a step of a story"
+  },
+  "storiesSolving": "Solve",
+  "@storiesSolving": {
+    "description": "A group of stories"
+  },
+  "storiesDisks": "Disks",
+  "@storiesDisks": {
+    "description": "A field of a story"
+  },
+  "storiesQueens": "Queens",
+  "@storiesQueens": {
+    "description": "A field of a story"
+  },
+  "storiesUntil": "Until place",
+  "@storiesUntil": {
+    "description": "A field of a story"
   }
 }

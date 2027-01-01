@@ -151,3 +151,37 @@ pub fn shortest() -> Vec<Scene> {
     scenes.push(scene(tones, true, &used, &table(&costs), line));
     scenes
 }
+
+/// The cheapest ways that join every place, without going around.
+pub fn spanning() -> Vec<Scene> {
+    let mut ways = WAYS;
+    ways.sort_by_key(|(_, _, cost)| *cost);
+    // Each place begins alone, in its own group.
+    let mut groups: [usize; 7] = std::array::from_fn(|place| place);
+    let mut tones = [Mood::Rest; 7];
+    let mut used = Vec::new();
+    let mut total = 0;
+    let mut scenes = vec![scene(tones, true, &used, &[], Line::Start)];
+    for (from, to, cost) in ways {
+        let names = (name(from), name(to));
+        let row = |total: u8| vec![(0, total.to_string())];
+        if groups[from] == groups[to] {
+            let mut now = tones;
+            (now[from], now[to]) = (Mood::Look, Mood::Look);
+            let line = Line::SkipsWay(names.0, names.1);
+            scenes.push(scene(now, true, &used, &row(total), line));
+            continue;
+        }
+        let (old, new) = (groups[to], groups[from]);
+        for group in groups.iter_mut().filter(|group| **group == old) {
+            *group = new;
+        }
+        total += cost;
+        used.push((from, to));
+        (tones[from], tones[to]) = (Mood::Done, Mood::Done);
+        let line = Line::JoinsWay(names.0, names.1);
+        scenes.push(scene(tones, true, &used, &row(total), line));
+    }
+    scenes.push(scene(tones, true, &used, &[(0, total.to_string())], Line::AllSeen));
+    scenes
+}

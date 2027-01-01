@@ -1997,6 +1997,104 @@ pub struct YuragiTexts {
     pub stories_race_start: &'static str,
     /// The words of a slider
     pub stories_steps_slide: &'static str,
+    /// The name of a story of computing
+    pub stories_kind_shell: &'static str,
+    /// The name of a story of computing
+    pub stories_kind_cocktail: &'static str,
+    /// The name of a story of computing
+    pub stories_kind_radix: &'static str,
+    /// The name of a story of computing
+    pub stories_kind_spanning: &'static str,
+    /// The name of a story of computing
+    pub stories_kind_flood: &'static str,
+    /// The name of a story of computing
+    pub stories_kind_sieve: &'static str,
+    /// The name of a story of computing
+    pub stories_kind_euclid: &'static str,
+    /// The name of a story of computing
+    pub stories_kind_fibonacci: &'static str,
+    /// The name of a story of computing
+    pub stories_kind_hanoi: &'static str,
+    /// The name of a story of computing
+    pub stories_kind_queens: &'static str,
+    /// The name of a story of computing
+    pub stories_kind_index: &'static str,
+    /// The name of a story of computing
+    pub stories_kind_join: &'static str,
+    /// The first line of a story
+    pub stories_start_spanning: &'static str,
+    /// The first line of a story
+    pub stories_start_flood: &'static str,
+    /// The first line of a story
+    pub stories_start_sieve: &'static str,
+    /// The first line of a story
+    pub stories_start_euclid: &'static str,
+    /// The first line of a story
+    pub stories_start_fibonacci: &'static str,
+    /// The first line of a story
+    pub stories_start_hanoi: &'static str,
+    /// The first line of a story
+    pub stories_start_queens: &'static str,
+    /// The first line of a story
+    pub stories_start_index: &'static str,
+    /// The first line of a story
+    pub stories_start_join: &'static str,
+    /// What happens in a step of a story
+    stories_line_gap_template: &'static str,
+    /// What happens in a step of a story
+    pub stories_line_digit: &'static str,
+    /// What happens in a step of a story
+    pub stories_line_tens: &'static str,
+    /// What happens in a step of a story
+    pub stories_line_gathers: &'static str,
+    /// What happens in a step of a story
+    stories_line_prime_template: &'static str,
+    /// What happens in a step of a story
+    stories_line_crosses_template: &'static str,
+    /// What happens in a step of a story
+    stories_line_remainder_template: &'static str,
+    /// What happens in a step of a story
+    stories_line_divisor_template: &'static str,
+    /// What happens in a step of a story
+    stories_line_known_template: &'static str,
+    /// What happens in a step of a story
+    stories_line_sum_template: &'static str,
+    /// What happens in a step of a story
+    stories_line_disk_template: &'static str,
+    /// What happens in a step of a story
+    stories_line_queen_template: &'static str,
+    /// What happens in a step of a story
+    pub stories_line_attacked: &'static str,
+    /// What happens in a step of a story
+    stories_line_go_back_template: &'static str,
+    /// What happens in a step of a story
+    pub stories_line_solved: &'static str,
+    /// What happens in a step of a story
+    stories_line_fills_template: &'static str,
+    /// What happens in a step of a story
+    stories_line_joins_way_template: &'static str,
+    /// What happens in a step of a story
+    stories_line_skips_way_template: &'static str,
+    /// What happens in a step of a story
+    stories_line_row_template: &'static str,
+    /// What happens in a step of a story
+    stories_line_scanned_template: &'static str,
+    /// What happens in a step of a story
+    stories_line_jump_template: &'static str,
+    /// What happens in a step of a story
+    stories_line_pair_template: &'static str,
+    /// What happens in a step of a story
+    stories_line_no_pair_template: &'static str,
+    /// What happens in a step of a story
+    pub stories_line_indexed: &'static str,
+    /// A group of stories
+    pub stories_solving: &'static str,
+    /// A field of a story
+    pub stories_disks: &'static str,
+    /// A field of a story
+    pub stories_queens: &'static str,
+    /// A field of a story
+    pub stories_until: &'static str,
     /// A way to arrange the window, to make animations
     pub studio_title: &'static str,
     /// Goes back to the usual arrangement
@@ -2033,6 +2131,464 @@ pub struct YuragiTexts {
     pub studio_back: &'static str,
     /// Goes back to the editor
     pub studio_leave: &'static str,
+    /// The name of an animation about how a system works
+    pub tales_kind_http: &'static str,
+    /// A line of the animation "Web request"
+    pub tales_http_step0: &'static str,
+    /// A line of the animation "Web request"
+    pub tales_http_step1: &'static str,
+    /// A line of the animation "Web request"
+    pub tales_http_step2: &'static str,
+    /// A line of the animation "Web request"
+    pub tales_http_step3: &'static str,
+    /// A line of the animation "Web request"
+    pub tales_http_step4: &'static str,
+    /// A line of the animation "Web request"
+    pub tales_http_step5: &'static str,
+    /// The name of an animation about how a system works
+    pub tales_kind_rest: &'static str,
+    /// A line of the animation "REST API"
+    pub tales_rest_step0: &'static str,
+    /// A line of the animation "REST API"
+    pub tales_rest_step1: &'static str,
+    /// A line of the animation "REST API"
+    pub tales_rest_step2: &'static str,
+    /// A line of the animation "REST API"
+    pub tales_rest_step3: &'static str,
+    /// A line of the animation "REST API"
+    pub tales_rest_step4: &'static str,
+    /// A line of the animation "REST API"
+    pub tales_rest_step5: &'static str,
+    /// A line of the animation "REST API"
+    pub tales_rest_step6: &'static str,
+    /// A line of the animation "REST API"
+    pub tales_rest_step7: &'static str,
+    /// A line of the animation "REST API"
+    pub tales_rest_step8: &'static str,
+    /// A line of the animation "REST API"
+    pub tales_rest_step9: &'static str,
+    /// The name of an animation about how a system works
+    pub tales_kind_dns: &'static str,
+    /// A line of the animation "DNS"
+    pub tales_dns_step0: &'static str,
+    /// A line of the animation "DNS"
+    pub tales_dns_step1: &'static str,
+    /// A line of the animation "DNS"
+    pub tales_dns_step2: &'static str,
+    /// A line of the animation "DNS"
+    pub tales_dns_step3: &'static str,
+    /// A line of the animation "DNS"
+    pub tales_dns_step4: &'static str,
+    /// A line of the animation "DNS"
+    pub tales_dns_step5: &'static str,
+    /// A line of the animation "DNS"
+    pub tales_dns_step6: &'static str,
+    /// The name of an animation about how a system works
+    pub tales_kind_tcp: &'static str,
+    /// A line of the animation "TCP connection"
+    pub tales_tcp_step0: &'static str,
+    /// A line of the animation "TCP connection"
+    pub tales_tcp_step1: &'static str,
+    /// A line of the animation "TCP connection"
+    pub tales_tcp_step2: &'static str,
+    /// A line of the animation "TCP connection"
+    pub tales_tcp_step3: &'static str,
+    /// A line of the animation "TCP connection"
+    pub tales_tcp_step4: &'static str,
+    /// A line of the animation "TCP connection"
+    pub tales_tcp_step5: &'static str,
+    /// A line of the animation "TCP connection"
+    pub tales_tcp_step6: &'static str,
+    /// A line of the animation "TCP connection"
+    pub tales_tcp_step7: &'static str,
+    /// A line of the animation "TCP connection"
+    pub tales_tcp_step8: &'static str,
+    /// The name of an animation about how a system works
+    pub tales_kind_tls: &'static str,
+    /// A line of the animation "Safe connection"
+    pub tales_tls_step0: &'static str,
+    /// A line of the animation "Safe connection"
+    pub tales_tls_step1: &'static str,
+    /// A line of the animation "Safe connection"
+    pub tales_tls_step2: &'static str,
+    /// A line of the animation "Safe connection"
+    pub tales_tls_step3: &'static str,
+    /// A line of the animation "Safe connection"
+    pub tales_tls_step4: &'static str,
+    /// A line of the animation "Safe connection"
+    pub tales_tls_step5: &'static str,
+    /// The name of an animation about how a system works
+    pub tales_kind_balancer: &'static str,
+    /// A line of the animation "Load balancer"
+    pub tales_balancer_step0: &'static str,
+    /// A line of the animation "Load balancer"
+    pub tales_balancer_step1: &'static str,
+    /// A line of the animation "Load balancer"
+    pub tales_balancer_step2: &'static str,
+    /// A line of the animation "Load balancer"
+    pub tales_balancer_step3: &'static str,
+    /// A line of the animation "Load balancer"
+    pub tales_balancer_step4: &'static str,
+    /// A line of the animation "Load balancer"
+    pub tales_balancer_step5: &'static str,
+    /// A line of the animation "Load balancer"
+    pub tales_balancer_step6: &'static str,
+    /// A line of the animation "Load balancer"
+    pub tales_balancer_step7: &'static str,
+    /// The name of an animation about how a system works
+    pub tales_kind_socket: &'static str,
+    /// A line of the animation "WebSocket"
+    pub tales_socket_step0: &'static str,
+    /// A line of the animation "WebSocket"
+    pub tales_socket_step1: &'static str,
+    /// A line of the animation "WebSocket"
+    pub tales_socket_step2: &'static str,
+    /// A line of the animation "WebSocket"
+    pub tales_socket_step3: &'static str,
+    /// A line of the animation "WebSocket"
+    pub tales_socket_step4: &'static str,
+    /// A line of the animation "WebSocket"
+    pub tales_socket_step5: &'static str,
+    /// The name of an animation about how a system works
+    pub tales_kind_login: &'static str,
+    /// A line of the animation "Sign-in with a token"
+    pub tales_login_step0: &'static str,
+    /// A line of the animation "Sign-in with a token"
+    pub tales_login_step1: &'static str,
+    /// A line of the animation "Sign-in with a token"
+    pub tales_login_step2: &'static str,
+    /// A line of the animation "Sign-in with a token"
+    pub tales_login_step3: &'static str,
+    /// A line of the animation "Sign-in with a token"
+    pub tales_login_step4: &'static str,
+    /// A line of the animation "Sign-in with a token"
+    pub tales_login_step5: &'static str,
+    /// A line of the animation "Sign-in with a token"
+    pub tales_login_step6: &'static str,
+    /// A line of the animation "Sign-in with a token"
+    pub tales_login_step7: &'static str,
+    /// The name of an animation about how a system works
+    pub tales_kind_jobs: &'static str,
+    /// A line of the animation "Job queue"
+    pub tales_jobs_step0: &'static str,
+    /// A line of the animation "Job queue"
+    pub tales_jobs_step1: &'static str,
+    /// A line of the animation "Job queue"
+    pub tales_jobs_step2: &'static str,
+    /// A line of the animation "Job queue"
+    pub tales_jobs_step3: &'static str,
+    /// A line of the animation "Job queue"
+    pub tales_jobs_step4: &'static str,
+    /// A line of the animation "Job queue"
+    pub tales_jobs_step5: &'static str,
+    /// A line of the animation "Job queue"
+    pub tales_jobs_step6: &'static str,
+    /// A line of the animation "Job queue"
+    pub tales_jobs_step7: &'static str,
+    /// The name of an animation about how a system works
+    pub tales_kind_topics: &'static str,
+    /// A line of the animation "Publish and subscribe"
+    pub tales_topics_step0: &'static str,
+    /// A line of the animation "Publish and subscribe"
+    pub tales_topics_step1: &'static str,
+    /// A line of the animation "Publish and subscribe"
+    pub tales_topics_step2: &'static str,
+    /// A line of the animation "Publish and subscribe"
+    pub tales_topics_step3: &'static str,
+    /// The name of an animation about how a system works
+    pub tales_kind_services: &'static str,
+    /// A line of the animation "Microservices"
+    pub tales_services_step0: &'static str,
+    /// A line of the animation "Microservices"
+    pub tales_services_step1: &'static str,
+    /// A line of the animation "Microservices"
+    pub tales_services_step2: &'static str,
+    /// A line of the animation "Microservices"
+    pub tales_services_step3: &'static str,
+    /// A line of the animation "Microservices"
+    pub tales_services_step4: &'static str,
+    /// A line of the animation "Microservices"
+    pub tales_services_step5: &'static str,
+    /// A line of the animation "Microservices"
+    pub tales_services_step6: &'static str,
+    /// The name of an animation about how a system works
+    pub tales_kind_containers: &'static str,
+    /// A line of the animation "Containers"
+    pub tales_containers_step0: &'static str,
+    /// A line of the animation "Containers"
+    pub tales_containers_step1: &'static str,
+    /// A line of the animation "Containers"
+    pub tales_containers_step2: &'static str,
+    /// A line of the animation "Containers"
+    pub tales_containers_step3: &'static str,
+    /// A line of the animation "Containers"
+    pub tales_containers_step4: &'static str,
+    /// A line of the animation "Containers"
+    pub tales_containers_step5: &'static str,
+    /// The name of an animation about how a system works
+    pub tales_kind_copies: &'static str,
+    /// A line of the animation "Content close to you"
+    pub tales_copies_step0: &'static str,
+    /// A line of the animation "Content close to you"
+    pub tales_copies_step1: &'static str,
+    /// A line of the animation "Content close to you"
+    pub tales_copies_step2: &'static str,
+    /// A line of the animation "Content close to you"
+    pub tales_copies_step3: &'static str,
+    /// A line of the animation "Content close to you"
+    pub tales_copies_step4: &'static str,
+    /// A line of the animation "Content close to you"
+    pub tales_copies_step5: &'static str,
+    /// The name of an animation about how a system works
+    pub tales_kind_transaction: &'static str,
+    /// A line of the animation "Transaction"
+    pub tales_transaction_step0: &'static str,
+    /// A line of the animation "Transaction"
+    pub tales_transaction_step1: &'static str,
+    /// A line of the animation "Transaction"
+    pub tales_transaction_step2: &'static str,
+    /// A line of the animation "Transaction"
+    pub tales_transaction_step3: &'static str,
+    /// A line of the animation "Transaction"
+    pub tales_transaction_step4: &'static str,
+    /// A line of the animation "Transaction"
+    pub tales_transaction_step5: &'static str,
+    /// A line of the animation "Transaction"
+    pub tales_transaction_step6: &'static str,
+    /// The name of an animation about how a system works
+    pub tales_kind_replicas: &'static str,
+    /// A line of the animation "Replicas"
+    pub tales_replicas_step0: &'static str,
+    /// A line of the animation "Replicas"
+    pub tales_replicas_step1: &'static str,
+    /// A line of the animation "Replicas"
+    pub tales_replicas_step2: &'static str,
+    /// A line of the animation "Replicas"
+    pub tales_replicas_step3: &'static str,
+    /// A line of the animation "Replicas"
+    pub tales_replicas_step4: &'static str,
+    /// A line of the animation "Replicas"
+    pub tales_replicas_step5: &'static str,
+    /// The name of an animation about how a system works
+    pub tales_kind_shards: &'static str,
+    /// A line of the animation "Shards"
+    pub tales_shards_step0: &'static str,
+    /// A line of the animation "Shards"
+    pub tales_shards_step1: &'static str,
+    /// A line of the animation "Shards"
+    pub tales_shards_step2: &'static str,
+    /// A line of the animation "Shards"
+    pub tales_shards_step3: &'static str,
+    /// A line of the animation "Shards"
+    pub tales_shards_step4: &'static str,
+    /// A line of the animation "Shards"
+    pub tales_shards_step5: &'static str,
+    /// The name of an animation about how a system works
+    pub tales_kind_mvc: &'static str,
+    /// A line of the animation "MVC"
+    pub tales_mvc_step0: &'static str,
+    /// A line of the animation "MVC"
+    pub tales_mvc_step1: &'static str,
+    /// A line of the animation "MVC"
+    pub tales_mvc_step2: &'static str,
+    /// A line of the animation "MVC"
+    pub tales_mvc_step3: &'static str,
+    /// A line of the animation "MVC"
+    pub tales_mvc_step4: &'static str,
+    /// The name of an animation about how a system works
+    pub tales_kind_components: &'static str,
+    /// A line of the animation "Components"
+    pub tales_components_step0: &'static str,
+    /// A line of the animation "Components"
+    pub tales_components_step1: &'static str,
+    /// A line of the animation "Components"
+    pub tales_components_step2: &'static str,
+    /// A line of the animation "Components"
+    pub tales_components_step3: &'static str,
+    /// A line of the animation "Components"
+    pub tales_components_step4: &'static str,
+    /// The name of an animation about how a system works
+    pub tales_kind_events: &'static str,
+    /// A line of the animation "Event loop"
+    pub tales_events_step0: &'static str,
+    /// A line of the animation "Event loop"
+    pub tales_events_step1: &'static str,
+    /// A line of the animation "Event loop"
+    pub tales_events_step2: &'static str,
+    /// A line of the animation "Event loop"
+    pub tales_events_step3: &'static str,
+    /// A line of the animation "Event loop"
+    pub tales_events_step4: &'static str,
+    /// A line of the animation "Event loop"
+    pub tales_events_step5: &'static str,
+    /// A line of the animation "Event loop"
+    pub tales_events_step6: &'static str,
+    /// The name of an animation about how a system works
+    pub tales_kind_release: &'static str,
+    /// A line of the animation "From code to the public"
+    pub tales_release_step0: &'static str,
+    /// A line of the animation "From code to the public"
+    pub tales_release_step1: &'static str,
+    /// A line of the animation "From code to the public"
+    pub tales_release_step2: &'static str,
+    /// A line of the animation "From code to the public"
+    pub tales_release_step3: &'static str,
+    /// A line of the animation "From code to the public"
+    pub tales_release_step4: &'static str,
+    /// A line of the animation "From code to the public"
+    pub tales_release_step5: &'static str,
+    /// A line of the animation "From code to the public"
+    pub tales_release_step6: &'static str,
+    /// The name of an animation about how a system works
+    pub tales_kind_middleware: &'static str,
+    /// A line of the animation "Middleware"
+    pub tales_middleware_step0: &'static str,
+    /// A line of the animation "Middleware"
+    pub tales_middleware_step1: &'static str,
+    /// A line of the animation "Middleware"
+    pub tales_middleware_step2: &'static str,
+    /// A line of the animation "Middleware"
+    pub tales_middleware_step3: &'static str,
+    /// A line of the animation "Middleware"
+    pub tales_middleware_step4: &'static str,
+    /// A line of the animation "Middleware"
+    pub tales_middleware_step5: &'static str,
+    /// A line of the animation "Middleware"
+    pub tales_middleware_step6: &'static str,
+    /// The name of an animation about how a system works
+    pub tales_kind_mapper: &'static str,
+    /// A line of the animation "ORM"
+    pub tales_mapper_step0: &'static str,
+    /// A line of the animation "ORM"
+    pub tales_mapper_step1: &'static str,
+    /// A line of the animation "ORM"
+    pub tales_mapper_step2: &'static str,
+    /// A line of the animation "ORM"
+    pub tales_mapper_step3: &'static str,
+    /// A line of the animation "ORM"
+    pub tales_mapper_step4: &'static str,
+    /// A line of the animation "ORM"
+    pub tales_mapper_step5: &'static str,
+    /// A part of a system. It has to be short
+    pub tales_label_browser: &'static str,
+    /// A part of a system. It has to be short
+    pub tales_label_server: &'static str,
+    /// A part of a system. It has to be short
+    pub tales_label_client: &'static str,
+    /// A part of a system. It has to be short
+    pub tales_label_api: &'static str,
+    /// A part of a system. It has to be short
+    pub tales_label_database: &'static str,
+    /// A part of a system. It has to be short
+    pub tales_label_resolver: &'static str,
+    /// A part of a system. It has to be short
+    pub tales_label_root: &'static str,
+    /// A part of a system. It has to be short
+    pub tales_label_domains: &'static str,
+    /// A part of a system. It has to be short
+    pub tales_label_site: &'static str,
+    /// A part of a system. It has to be short
+    pub tales_label_balancer: &'static str,
+    /// A part of a system. It has to be short
+    pub tales_label_auth: &'static str,
+    /// A part of a system. It has to be short
+    pub tales_label_queue: &'static str,
+    /// A part of a system. It has to be short
+    pub tales_label_worker: &'static str,
+    /// A part of a system. It has to be short
+    pub tales_label_publisher: &'static str,
+    /// A part of a system. It has to be short
+    pub tales_label_topic: &'static str,
+    /// A part of a system. It has to be short
+    pub tales_label_mail: &'static str,
+    /// A part of a system. It has to be short
+    pub tales_label_phone: &'static str,
+    /// A part of a system. It has to be short
+    pub tales_label_records: &'static str,
+    /// A part of a system. It has to be short
+    pub tales_label_app: &'static str,
+    /// A part of a system. It has to be short
+    pub tales_label_gateway: &'static str,
+    /// A part of a system. It has to be short
+    pub tales_label_users: &'static str,
+    /// A part of a system. It has to be short
+    pub tales_label_orders: &'static str,
+    /// A part of a system. It has to be short
+    pub tales_label_payments: &'static str,
+    /// A part of a system. It has to be short
+    pub tales_label_code: &'static str,
+    /// A part of a system. It has to be short
+    pub tales_label_image: &'static str,
+    /// A part of a system. It has to be short
+    pub tales_label_container: &'static str,
+    /// A part of a system. It has to be short
+    pub tales_label_near: &'static str,
+    /// A part of a system. It has to be short
+    pub tales_label_origin: &'static str,
+    /// A part of a system. It has to be short
+    pub tales_label_account_one: &'static str,
+    /// A part of a system. It has to be short
+    pub tales_label_account_two: &'static str,
+    /// A part of a system. It has to be short
+    pub tales_label_main: &'static str,
+    /// A part of a system. It has to be short
+    pub tales_label_copy: &'static str,
+    /// A part of a system. It has to be short
+    pub tales_label_router: &'static str,
+    /// A part of a system. It has to be short
+    pub tales_label_first_part: &'static str,
+    /// A part of a system. It has to be short
+    pub tales_label_second_part: &'static str,
+    /// A part of a system. It has to be short
+    pub tales_label_third_part: &'static str,
+    /// A part of a system. It has to be short
+    pub tales_label_user: &'static str,
+    /// A part of a system. It has to be short
+    pub tales_label_controller: &'static str,
+    /// A part of a system. It has to be short
+    pub tales_label_model: &'static str,
+    /// A part of a system. It has to be short
+    pub tales_label_view: &'static str,
+    /// A part of a system. It has to be short
+    pub tales_label_header: &'static str,
+    /// A part of a system. It has to be short
+    pub tales_label_list: &'static str,
+    /// A part of a system. It has to be short
+    pub tales_label_item: &'static str,
+    /// A part of a system. It has to be short
+    pub tales_label_footer: &'static str,
+    /// A part of a system. It has to be short
+    pub tales_label_stack: &'static str,
+    /// A part of a system. It has to be short
+    pub tales_label_loop: &'static str,
+    /// A part of a system. It has to be short
+    pub tales_label_timer: &'static str,
+    /// A part of a system. It has to be short
+    pub tales_label_tests: &'static str,
+    /// A part of a system. It has to be short
+    pub tales_label_build: &'static str,
+    /// A part of a system. It has to be short
+    pub tales_label_trial: &'static str,
+    /// A part of a system. It has to be short
+    pub tales_label_live: &'static str,
+    /// A part of a system. It has to be short
+    pub tales_label_log: &'static str,
+    /// A part of a system. It has to be short
+    pub tales_label_route: &'static str,
+    /// A part of a system. It has to be short
+    pub tales_label_object: &'static str,
+    /// A part of a system. It has to be short
+    pub tales_label_mapper: &'static str,
+    /// A part of a system. It has to be short
+    pub tales_label_table: &'static str,
+    /// A group of animations
+    pub tales_group_web: &'static str,
+    /// A group of animations
+    pub tales_group_servers: &'static str,
+    /// A group of animations
+    pub tales_group_data: &'static str,
+    /// A group of animations
+    pub tales_group_frameworks: &'static str,
     /// The group of figures of UML
     pub uml_panel: &'static str,
     /// A figure of UML
@@ -3172,6 +3728,55 @@ impl YuragiTexts {
         stories_steps: "Heap with a slider",
         stories_race_start: "Start",
         stories_steps_slide: "Step",
+        stories_kind_shell: "Shell sort",
+        stories_kind_cocktail: "Cocktail sort",
+        stories_kind_radix: "Radix sort",
+        stories_kind_spanning: "Smallest joining tree",
+        stories_kind_flood: "Paint bucket",
+        stories_kind_sieve: "Sieve of primes",
+        stories_kind_euclid: "Greatest divisor",
+        stories_kind_fibonacci: "Fibonacci",
+        stories_kind_hanoi: "Towers of Hanoi",
+        stories_kind_queens: "Queens on a board",
+        stories_kind_index: "Index",
+        stories_kind_join: "Joining tables",
+        stories_start_spanning: "Every place joined, with the lowest cost.",
+        stories_start_flood: "The paint falls on one cell.",
+        stories_start_sieve: "Which of these numbers are prime?",
+        stories_start_euclid: "The largest number that divides both of them.",
+        stories_start_fibonacci: "Each one is the sum of the two before.",
+        stories_start_hanoi: "The tower goes to the last peg, disk by disk.",
+        stories_start_queens: "No queen can see another one.",
+        stories_start_index: "A row is looked for. First, without an index.",
+        stories_start_join: "People on the left, and their orders.",
+        stories_line_gap_template: "Now the ones that are {a} places apart.",
+        stories_line_digit: "Each one falls in the place of its last figure.",
+        stories_line_tens: "Now, in the place of its first figure.",
+        stories_line_gathers: "They are gathered from left to right.",
+        stories_line_prime_template: "Nobody crossed out {a}: it is prime.",
+        stories_line_crosses_template: "The ones that {a} divides are crossed out.",
+        stories_line_remainder_template: "{a} divided by {b} leaves {c}.",
+        stories_line_divisor_template: "Nothing is left: it was {a}.",
+        stories_line_known_template: "The first ones are known: {a}.",
+        stories_line_sum_template: "{a} + {b} = {c}. It is kept, to not do it again.",
+        stories_line_disk_template: "Disk {a} moves.",
+        stories_line_queen_template: "Queen {a} is safe here.",
+        stories_line_attacked: "Another queen sees this place.",
+        stories_line_go_back_template: "There is no place left: queen {a} has to move.",
+        stories_line_solved: "Done.",
+        stories_line_fills_template: "New cells: {a}.",
+        stories_line_joins_way_template: "The cheapest way that is left joins {a} and {b}.",
+        stories_line_skips_way_template: "{a} and {b} are joined already: it is not needed.",
+        stories_line_row_template: "The row with {a} is read.",
+        stories_line_scanned_template: "Rows that were read: {a}.",
+        stories_line_jump_template: "The index has {a} in the middle: half of it is left out.",
+        stories_line_pair_template: "{a} is of {b}: a new row.",
+        stories_line_no_pair_template: "{a} is of nobody that is here: it stays out.",
+        stories_line_indexed: "Now with an index: the same numbers, in order.",
+        stories_solving: "Solve",
+        stories_disks: "Disks",
+        stories_queens: "Queens",
+        stories_until: "Until place",
         studio_title: "Studio",
         studio_close: "Leave the studio",
         studio_tabs: "Editors",
@@ -3190,6 +3795,235 @@ impl YuragiTexts {
         studio_next: "Go on",
         studio_back: "Step back",
         studio_leave: "Stop presenting",
+        tales_kind_http: "Web request",
+        tales_http_step0: "A browser and a server, each in its own computer.",
+        tales_http_step1: "The browser prepares a request: it wants a page.",
+        tales_http_step2: "The request travels through the network.",
+        tales_http_step3: "The server reads it and looks for the page.",
+        tales_http_step4: "It answers 200: all went well, and the page goes with it.",
+        tales_http_step5: "The browser receives it and draws it.",
+        tales_kind_rest: "REST API",
+        tales_rest_step0: "An API: each verb asks for something different.",
+        tales_rest_step1: "POST creates something new.",
+        tales_rest_step2: "The API keeps it in the database.",
+        tales_rest_step3: "201: it was created.",
+        tales_rest_step4: "GET reads it, and changes nothing.",
+        tales_rest_step5: "200: here it is.",
+        tales_rest_step6: "PUT puts another one in its place.",
+        tales_rest_step7: "DELETE takes it out.",
+        tales_rest_step8: "It is asked for once more.",
+        tales_rest_step9: "404: it is not there any more.",
+        tales_kind_dns: "DNS",
+        tales_dns_step0: "A name is easy for people. Computers need a number.",
+        tales_dns_step1: "The browser asks where that name is.",
+        tales_dns_step2: "The root only knows who takes care of .com.",
+        tales_dns_step3: ".com knows who takes care of that site.",
+        tales_dns_step4: "The last one knows the number.",
+        tales_dns_step5: "The answer is kept, for the next time.",
+        tales_dns_step6: "Now the browser knows where to go.",
+        tales_kind_tcp: "TCP connection",
+        tales_tcp_step0: "Before they talk, both of them say hello.",
+        tales_tcp_step1: "Can you hear me?",
+        tales_tcp_step2: "Yes. And you, can you hear me?",
+        tales_tcp_step3: "Yes. The connection is open.",
+        tales_tcp_step4: "The first part goes.",
+        tales_tcp_step5: "The server says that it came.",
+        tales_tcp_step6: "The second one is lost, and nobody answers.",
+        tales_tcp_step7: "So it is sent again.",
+        tales_tcp_step8: "Now it came. Nothing is missing.",
+        tales_kind_tls: "Safe connection",
+        tales_tls_step0: "How two that never met keep a secret.",
+        tales_tls_step1: "The browser asks to talk in private.",
+        tales_tls_step2: "The server shows its certificate.",
+        tales_tls_step3: "The browser checks who signed it.",
+        tales_tls_step4: "Together they make a key that nobody else has.",
+        tales_tls_step5: "From now on, whoever listens only sees noise.",
+        tales_kind_balancer: "Load balancer",
+        tales_balancer_step0: "Many requests for only one server are too many.",
+        tales_balancer_step1: "The balancer receives all of them.",
+        tales_balancer_step2: "The first one goes to a server.",
+        tales_balancer_step3: "The second one goes to another.",
+        tales_balancer_step4: "And the third one, to the last.",
+        tales_balancer_step5: "One of them falls. The balancer sees it.",
+        tales_balancer_step6: "It does not send anything to it.",
+        tales_balancer_step7: "The page is still there, and nobody noticed.",
+        tales_kind_socket: "WebSocket",
+        tales_socket_step0: "A chat cannot ask every second if there is something new.",
+        tales_socket_step1: "It begins as any request.",
+        tales_socket_step2: "101: the connection stays open.",
+        tales_socket_step3: "The browser says something.",
+        tales_socket_step4: "The server speaks too, without being asked.",
+        tales_socket_step5: "And again, as many times as it needs.",
+        tales_kind_login: "Sign-in with a token",
+        tales_login_step0: "How an API knows who asks.",
+        tales_login_step1: "The person writes the password only here.",
+        tales_login_step2: "If it is right, a signed token is made.",
+        tales_login_step3: "The app keeps it, not the password.",
+        tales_login_step4: "Each request takes it along.",
+        tales_login_step5: "The API checks the signature: it is real.",
+        tales_login_step6: "And gives back what was asked for.",
+        tales_login_step7: "Without a token, or with an old one: 401.",
+        tales_kind_jobs: "Job queue",
+        tales_jobs_step0: "Some work is slow, and nobody wants to wait.",
+        tales_jobs_step1: "The API leaves the work in a queue.",
+        tales_jobs_step2: "It answers at once, and goes on.",
+        tales_jobs_step3: "The worker takes one when it can.",
+        tales_jobs_step4: "It is done.",
+        tales_jobs_step5: "The worker falls with the next one.",
+        tales_jobs_step6: "The work goes back to the queue: it is not lost.",
+        tales_jobs_step7: "Another worker ends it.",
+        tales_kind_topics: "Publish and subscribe",
+        tales_topics_step0: "One tells something, and does not know who listens.",
+        tales_topics_step1: "The news goes to a topic.",
+        tales_topics_step2: "Each one that is subscribed gets a copy.",
+        tales_topics_step3: "Each one does something different with it.",
+        tales_kind_services: "Microservices",
+        tales_services_step0: "A large program, in small ones that talk to each other.",
+        tales_services_step1: "Everything comes through one door.",
+        tales_services_step2: "First: who is it?",
+        tales_services_step3: "Then the order is written.",
+        tales_services_step4: "And it is paid for.",
+        tales_services_step5: "The answers come together.",
+        tales_services_step6: "If one of them changes, the others do not notice.",
+        tales_kind_containers: "Containers",
+        tales_containers_step0: "\"In my computer it works.\"",
+        tales_containers_step1: "The code is packed with all that it needs.",
+        tales_containers_step2: "From the image comes a container, the same everywhere.",
+        tales_containers_step3: "More people come: more containers.",
+        tales_containers_step4: "One falls.",
+        tales_containers_step5: "Another one takes its place by itself.",
+        tales_kind_copies: "Content close to you",
+        tales_copies_step0: "The server can be on the other side of the world.",
+        tales_copies_step1: "The nearest copy is asked for a photo.",
+        tales_copies_step2: "It does not have it: it goes to the origin.",
+        tales_copies_step3: "It comes back, and a copy stays here.",
+        tales_copies_step4: "The first person waited a little.",
+        tales_copies_step5: "The next ones get it at once.",
+        tales_kind_transaction: "Transaction",
+        tales_transaction_step0: "30 go from one account to the other.",
+        tales_transaction_step1: "They come out of the first one.",
+        tales_transaction_step2: "And the power goes out. 30 are nowhere!",
+        tales_transaction_step3: "ROLLBACK: everything as it was before.",
+        tales_transaction_step4: "It begins again.",
+        tales_transaction_step5: "They come into the second one.",
+        tales_transaction_step6: "COMMIT: all of it, or nothing.",
+        tales_kind_replicas: "Replicas",
+        tales_replicas_step0: "One database that falls takes everything with it.",
+        tales_replicas_step1: "It is written in the main one.",
+        tales_replicas_step2: "The main one tells the copies.",
+        tales_replicas_step3: "The copies help with the reading.",
+        tales_replicas_step4: "The main one falls.",
+        tales_replicas_step5: "A copy becomes the main one, and it goes on.",
+        tales_kind_shards: "Shards",
+        tales_shards_step0: "It does not fit in one server: it is divided.",
+        tales_shards_step1: "The first letter says where it goes.",
+        tales_shards_step2: "B is in the first part.",
+        tales_shards_step3: "M is in the second one.",
+        tales_shards_step4: "T is in the third one.",
+        tales_shards_step5: "To look for Beto, only one server works.",
+        tales_kind_mvc: "MVC",
+        tales_mvc_step0: "Three parts, and each one with one job.",
+        tales_mvc_step1: "The controller receives what the person does.",
+        tales_mvc_step2: "It asks the model to change.",
+        tales_mvc_step3: "The view takes the new data.",
+        tales_mvc_step4: "And the person sees it.",
+        tales_kind_components: "Components",
+        tales_components_step0: "A page is a tree of components.",
+        tales_components_step1: "Something changes in one of them.",
+        tales_components_step2: "The new tree is compared with the old one.",
+        tales_components_step3: "All the rest is the same.",
+        tales_components_step4: "Only what changed is drawn again.",
+        tales_kind_events: "Event loop",
+        tales_events_step0: "Only one thing at a time, and nobody waits.",
+        tales_events_step1: "A works.",
+        tales_events_step2: "A asks for B in a while. The timer counts apart.",
+        tales_events_step3: "Meanwhile, C works.",
+        tales_events_step4: "The time is over: B goes to the queue.",
+        tales_events_step5: "The loop looks: is the stack empty?",
+        tales_events_step6: "Now it is. B works.",
+        tales_kind_release: "From code to the public",
+        tales_release_step0: "Each change goes the same way, without hands.",
+        tales_release_step1: "The tests look at it.",
+        tales_release_step2: "One fails: it goes back.",
+        tales_release_step3: "It is fixed, and all of them pass.",
+        tales_release_step4: "It is put together.",
+        tales_release_step5: "It is tried in a place like the real one.",
+        tales_release_step6: "And it reaches the people.",
+        tales_kind_middleware: "Middleware",
+        tales_middleware_step0: "Before the answer, each request goes through some hands.",
+        tales_middleware_step1: "One writes down that it came.",
+        tales_middleware_step2: "Another one looks at who it is.",
+        tales_middleware_step3: "Only then it gets to its route.",
+        tales_middleware_step4: "And the answer comes back the same way.",
+        tales_middleware_step5: "Another one comes, without permission.",
+        tales_middleware_step6: "403: it never touches the route.",
+        tales_kind_mapper: "ORM",
+        tales_mapper_step0: "The program thinks in objects, and the database in tables.",
+        tales_mapper_step1: "The program only says: keep it.",
+        tales_mapper_step2: "The ORM writes the SQL.",
+        tales_mapper_step3: "To read, the same.",
+        tales_mapper_step4: "A row comes back.",
+        tales_mapper_step5: "And it becomes an object again.",
+        tales_label_browser: "Browser",
+        tales_label_server: "Server",
+        tales_label_client: "Client",
+        tales_label_api: "API",
+        tales_label_database: "Database",
+        tales_label_resolver: "DNS",
+        tales_label_root: "Root",
+        tales_label_domains: ".com",
+        tales_label_site: "Site",
+        tales_label_balancer: "Balancer",
+        tales_label_auth: "Sign-in",
+        tales_label_queue: "Queue",
+        tales_label_worker: "Worker",
+        tales_label_publisher: "Publisher",
+        tales_label_topic: "Topic",
+        tales_label_mail: "Mail",
+        tales_label_phone: "Phone",
+        tales_label_records: "Records",
+        tales_label_app: "App",
+        tales_label_gateway: "Gateway",
+        tales_label_users: "Users",
+        tales_label_orders: "Orders",
+        tales_label_payments: "Payments",
+        tales_label_code: "Code",
+        tales_label_image: "Image",
+        tales_label_container: "Container",
+        tales_label_near: "Near copy",
+        tales_label_origin: "Origin",
+        tales_label_account_one: "Account 1",
+        tales_label_account_two: "Account 2",
+        tales_label_main: "Main",
+        tales_label_copy: "Copy",
+        tales_label_router: "Router",
+        tales_label_first_part: "A – H",
+        tales_label_second_part: "I – P",
+        tales_label_third_part: "Q – Z",
+        tales_label_user: "User",
+        tales_label_controller: "Controller",
+        tales_label_model: "Model",
+        tales_label_view: "View",
+        tales_label_header: "Header",
+        tales_label_list: "List",
+        tales_label_item: "Item",
+        tales_label_footer: "Footer",
+        tales_label_stack: "Stack",
+        tales_label_loop: "Event loop",
+        tales_label_timer: "Timer",
+        tales_label_tests: "Tests",
+        tales_label_build: "Build",
+        tales_label_trial: "Trial",
+        tales_label_live: "Live",
+        tales_label_log: "Log",
+        tales_label_route: "Route",
+        tales_label_object: "Object",
+        tales_label_mapper: "ORM",
+        tales_label_table: "Table",
+        tales_group_web: "Web and APIs",
+        tales_group_servers: "Servers",
+        tales_group_data: "Databases",
+        tales_group_frameworks: "Frameworks",
         uml_panel: "UML and data",
         uml_class: "Class",
         uml_interface: "Interface",
@@ -4259,6 +5093,55 @@ impl YuragiTexts {
         stories_steps: "Montículo con deslizador",
         stories_race_start: "Empezar",
         stories_steps_slide: "Paso",
+        stories_kind_shell: "Orden Shell",
+        stories_kind_cocktail: "Orden de coctel",
+        stories_kind_radix: "Orden por cifras",
+        stories_kind_spanning: "Árbol de expansión mínima",
+        stories_kind_flood: "Bote de pintura",
+        stories_kind_sieve: "Criba de primos",
+        stories_kind_euclid: "Máximo común divisor",
+        stories_kind_fibonacci: "Fibonacci",
+        stories_kind_hanoi: "Torres de Hanói",
+        stories_kind_queens: "Reinas en el tablero",
+        stories_kind_index: "Índice",
+        stories_kind_join: "Unir tablas",
+        stories_start_spanning: "Todos los lugares unidos, con el menor costo.",
+        stories_start_flood: "La pintura cae en una casilla.",
+        stories_start_sieve: "¿Cuáles de estos números son primos?",
+        stories_start_euclid: "El número más grande que divide a los dos.",
+        stories_start_fibonacci: "Cada uno es la suma de los dos anteriores.",
+        stories_start_hanoi: "La torre va al último poste, disco por disco.",
+        stories_start_queens: "Ninguna reina puede ver a otra.",
+        stories_start_index: "Se busca una fila. Primero, sin índice.",
+        stories_start_join: "A la izquierda personas, y sus pedidos.",
+        stories_line_gap_template: "Ahora los que están a {a} lugares.",
+        stories_line_digit: "Cada uno cae en el lugar de su última cifra.",
+        stories_line_tens: "Ahora, en el lugar de su primera cifra.",
+        stories_line_gathers: "Se recogen de izquierda a derecha.",
+        stories_line_prime_template: "Nadie tachó el {a}: es primo.",
+        stories_line_crosses_template: "Se tachan los que divide el {a}.",
+        stories_line_remainder_template: "{a} entre {b} deja {c}.",
+        stories_line_divisor_template: "No sobra nada: era {a}.",
+        stories_line_known_template: "Los primeros ya se saben: {a}.",
+        stories_line_sum_template: "{a} + {b} = {c}. Se guarda, para no repetirlo.",
+        stories_line_disk_template: "Se mueve el disco {a}.",
+        stories_line_queen_template: "La reina {a} está a salvo aquí.",
+        stories_line_attacked: "Otra reina ve este lugar.",
+        stories_line_go_back_template: "Ya no hay lugar: la reina {a} se tiene que mover.",
+        stories_line_solved: "Listo.",
+        stories_line_fills_template: "Casillas nuevas: {a}.",
+        stories_line_joins_way_template: "El camino más barato que queda une {a} y {b}.",
+        stories_line_skips_way_template: "{a} y {b} ya están unidos: no hace falta.",
+        stories_line_row_template: "Se lee la fila del {a}.",
+        stories_line_scanned_template: "Filas que se leyeron: {a}.",
+        stories_line_jump_template: "El índice tiene {a} en medio: se descarta la mitad.",
+        stories_line_pair_template: "{a} es de {b}: una fila nueva.",
+        stories_line_no_pair_template: "{a} no es de nadie que esté aquí: queda fuera.",
+        stories_line_indexed: "Ahora con un índice: los mismos números, en orden.",
+        stories_solving: "Resolver",
+        stories_disks: "Discos",
+        stories_queens: "Reinas",
+        stories_until: "Hasta el lugar",
         studio_title: "Estudio",
         studio_close: "Salir del estudio",
         studio_tabs: "Editores",
@@ -4277,6 +5160,235 @@ impl YuragiTexts {
         studio_next: "Seguir",
         studio_back: "Regresar un paso",
         studio_leave: "Terminar",
+        tales_kind_http: "Petición web",
+        tales_http_step0: "Un navegador y un servidor, cada uno en su computadora.",
+        tales_http_step1: "El navegador prepara una petición: quiere una página.",
+        tales_http_step2: "La petición viaja por la red.",
+        tales_http_step3: "El servidor la lee y busca la página.",
+        tales_http_step4: "Responde 200: todo salió bien, y va con la página.",
+        tales_http_step5: "El navegador la recibe y la dibuja.",
+        tales_kind_rest: "API REST",
+        tales_rest_step0: "Una API: cada verbo pide algo distinto.",
+        tales_rest_step1: "POST crea algo nuevo.",
+        tales_rest_step2: "La API lo guarda en la base de datos.",
+        tales_rest_step3: "201: se creó.",
+        tales_rest_step4: "GET lo lee, y no cambia nada.",
+        tales_rest_step5: "200: aquí está.",
+        tales_rest_step6: "PUT pone otro en su lugar.",
+        tales_rest_step7: "DELETE lo borra.",
+        tales_rest_step8: "Se pide una vez más.",
+        tales_rest_step9: "404: ya no existe.",
+        tales_kind_dns: "DNS",
+        tales_dns_step0: "Un nombre es fácil para las personas. Las computadoras necesitan un número.",
+        tales_dns_step1: "El navegador pregunta dónde está ese nombre.",
+        tales_dns_step2: "La raíz solo sabe quién se encarga de .com.",
+        tales_dns_step3: ".com sabe quién se encarga de ese sitio.",
+        tales_dns_step4: "El último sabe el número.",
+        tales_dns_step5: "La respuesta se guarda, para la próxima vez.",
+        tales_dns_step6: "Ahora el navegador sabe a dónde ir.",
+        tales_kind_tcp: "Conexión TCP",
+        tales_tcp_step0: "Antes de hablar, los dos se saludan.",
+        tales_tcp_step1: "¿Me escuchas?",
+        tales_tcp_step2: "Sí. ¿Y tú a mí?",
+        tales_tcp_step3: "Sí. La conexión está abierta.",
+        tales_tcp_step4: "Sale la primera parte.",
+        tales_tcp_step5: "El servidor avisa que llegó.",
+        tales_tcp_step6: "La segunda se pierde, y nadie contesta.",
+        tales_tcp_step7: "Entonces se manda otra vez.",
+        tales_tcp_step8: "Ahora sí llegó. No falta nada.",
+        tales_kind_tls: "Conexión segura",
+        tales_tls_step0: "Cómo guardan un secreto dos que no se conocen.",
+        tales_tls_step1: "El navegador pide hablar en privado.",
+        tales_tls_step2: "El servidor muestra su certificado.",
+        tales_tls_step3: "El navegador revisa quién lo firmó.",
+        tales_tls_step4: "Entre los dos hacen una llave que nadie más tiene.",
+        tales_tls_step5: "Desde ahora, quien escuche solo ve ruido.",
+        tales_kind_balancer: "Balanceador",
+        tales_balancer_step0: "Muchas peticiones para un solo servidor son demasiadas.",
+        tales_balancer_step1: "El balanceador las recibe todas.",
+        tales_balancer_step2: "La primera va a un servidor.",
+        tales_balancer_step3: "La segunda va a otro.",
+        tales_balancer_step4: "Y la tercera, al último.",
+        tales_balancer_step5: "Uno se cae. El balanceador se da cuenta.",
+        tales_balancer_step6: "Ya no le manda nada.",
+        tales_balancer_step7: "La página sigue en pie, y nadie lo notó.",
+        tales_kind_socket: "WebSocket",
+        tales_socket_step0: "Un chat no puede preguntar cada segundo si hay algo nuevo.",
+        tales_socket_step1: "Empieza como cualquier petición.",
+        tales_socket_step2: "101: la conexión se queda abierta.",
+        tales_socket_step3: "El navegador dice algo.",
+        tales_socket_step4: "El servidor también habla, sin que le pregunten.",
+        tales_socket_step5: "Y otra vez, cuantas veces haga falta.",
+        tales_kind_login: "Inicio de sesión con token",
+        tales_login_step0: "Cómo sabe una API quién pregunta.",
+        tales_login_step1: "La persona escribe su contraseña solo aquí.",
+        tales_login_step2: "Si es correcta, se hace un token firmado.",
+        tales_login_step3: "La app guarda el token, no la contraseña.",
+        tales_login_step4: "Cada petición lo lleva consigo.",
+        tales_login_step5: "La API revisa la firma: es auténtica.",
+        tales_login_step6: "Y devuelve lo que se pidió.",
+        tales_login_step7: "Sin token, o con uno vencido: 401.",
+        tales_kind_jobs: "Cola de trabajos",
+        tales_jobs_step0: "Hay trabajos lentos, y nadie quiere esperar.",
+        tales_jobs_step1: "La API deja el trabajo en una cola.",
+        tales_jobs_step2: "Contesta de inmediato, y sigue.",
+        tales_jobs_step3: "El trabajador toma uno cuando puede.",
+        tales_jobs_step4: "Listo.",
+        tales_jobs_step5: "El trabajador se cae con el siguiente.",
+        tales_jobs_step6: "El trabajo regresa a la cola: no se pierde.",
+        tales_jobs_step7: "Otro trabajador lo termina.",
+        tales_kind_topics: "Publicar y suscribirse",
+        tales_topics_step0: "Uno avisa algo, y no sabe quién escucha.",
+        tales_topics_step1: "La noticia va a un tema.",
+        tales_topics_step2: "Cada suscrito recibe una copia.",
+        tales_topics_step3: "Cada uno hace algo distinto con ella.",
+        tales_kind_services: "Microservicios",
+        tales_services_step0: "Un programa grande, en varios chicos que se hablan.",
+        tales_services_step1: "Todo entra por una sola puerta.",
+        tales_services_step2: "Primero: ¿quién es?",
+        tales_services_step3: "Luego se anota el pedido.",
+        tales_services_step4: "Y se cobra.",
+        tales_services_step5: "Las respuestas se juntan.",
+        tales_services_step6: "Si uno cambia, los demás ni se enteran.",
+        tales_kind_containers: "Contenedores",
+        tales_containers_step0: "\"En mi computadora sí funciona.\"",
+        tales_containers_step1: "El código se empaca con todo lo que necesita.",
+        tales_containers_step2: "De la imagen sale un contenedor, igual en todas partes.",
+        tales_containers_step3: "Llega más gente: más contenedores.",
+        tales_containers_step4: "Uno se cae.",
+        tales_containers_step5: "Otro toma su lugar solo.",
+        tales_kind_copies: "Contenido cerca de ti",
+        tales_copies_step0: "El servidor puede estar al otro lado del mundo.",
+        tales_copies_step1: "Se le pide una foto a la copia más cercana.",
+        tales_copies_step2: "No la tiene: va hasta el origen.",
+        tales_copies_step3: "Regresa, y aquí se queda una copia.",
+        tales_copies_step4: "La primera persona esperó un poco.",
+        tales_copies_step5: "A las siguientes les llega al instante.",
+        tales_kind_transaction: "Transacción",
+        tales_transaction_step0: "30 pasan de una cuenta a la otra.",
+        tales_transaction_step1: "Salen de la primera.",
+        tales_transaction_step2: "Y se va la luz. ¡30 no están en ningún lado!",
+        tales_transaction_step3: "ROLLBACK: todo como estaba antes.",
+        tales_transaction_step4: "Empieza otra vez.",
+        tales_transaction_step5: "Entran en la segunda.",
+        tales_transaction_step6: "COMMIT: todo, o nada.",
+        tales_kind_replicas: "Réplicas",
+        tales_replicas_step0: "Una base de datos que se cae se lleva todo.",
+        tales_replicas_step1: "Se escribe en la principal.",
+        tales_replicas_step2: "La principal les avisa a las copias.",
+        tales_replicas_step3: "Las copias ayudan a leer.",
+        tales_replicas_step4: "La principal se cae.",
+        tales_replicas_step5: "Una copia pasa a ser la principal, y todo sigue.",
+        tales_kind_shards: "Particiones",
+        tales_shards_step0: "No cabe en un solo servidor: se divide.",
+        tales_shards_step1: "La primera letra dice a dónde va.",
+        tales_shards_step2: "La B está en la primera parte.",
+        tales_shards_step3: "La M está en la segunda.",
+        tales_shards_step4: "La T está en la tercera.",
+        tales_shards_step5: "Para buscar a Beto, solo trabaja un servidor.",
+        tales_kind_mvc: "MVC",
+        tales_mvc_step0: "Tres partes, cada una con un solo trabajo.",
+        tales_mvc_step1: "El controlador recibe lo que hace la persona.",
+        tales_mvc_step2: "Le pide al modelo que cambie.",
+        tales_mvc_step3: "La vista toma los datos nuevos.",
+        tales_mvc_step4: "Y la persona lo ve.",
+        tales_kind_components: "Componentes",
+        tales_components_step0: "Una página es un árbol de componentes.",
+        tales_components_step1: "Algo cambia en uno de ellos.",
+        tales_components_step2: "El árbol nuevo se compara con el de antes.",
+        tales_components_step3: "Todo lo demás es igual.",
+        tales_components_step4: "Solo se vuelve a dibujar lo que cambió.",
+        tales_kind_events: "Ciclo de eventos",
+        tales_events_step0: "Una sola cosa a la vez, y nadie espera.",
+        tales_events_step1: "A trabaja.",
+        tales_events_step2: "A pide B para más tarde. El reloj cuenta aparte.",
+        tales_events_step3: "Mientras tanto, C trabaja.",
+        tales_events_step4: "Se cumple el tiempo: B va a la cola.",
+        tales_events_step5: "El ciclo revisa: ¿la pila está vacía?",
+        tales_events_step6: "Ahora sí. B trabaja.",
+        tales_kind_release: "Del código al público",
+        tales_release_step0: "Cada cambio recorre el mismo camino, sin manos.",
+        tales_release_step1: "Las pruebas lo revisan.",
+        tales_release_step2: "Una falla: se regresa.",
+        tales_release_step3: "Se corrige, y pasan todas.",
+        tales_release_step4: "Se arma.",
+        tales_release_step5: "Se prueba en un lugar igual al real.",
+        tales_release_step6: "Y le llega a la gente.",
+        tales_kind_middleware: "Middleware",
+        tales_middleware_step0: "Antes de la respuesta, cada petición pasa por varias manos.",
+        tales_middleware_step1: "Una anota que llegó.",
+        tales_middleware_step2: "Otra revisa quién es.",
+        tales_middleware_step3: "Solo entonces llega a su ruta.",
+        tales_middleware_step4: "Y la respuesta regresa por el mismo camino.",
+        tales_middleware_step5: "Llega otra, sin permiso.",
+        tales_middleware_step6: "403: nunca toca la ruta.",
+        tales_kind_mapper: "ORM",
+        tales_mapper_step0: "El programa piensa en objetos, y la base de datos en tablas.",
+        tales_mapper_step1: "El programa solo dice: guárdalo.",
+        tales_mapper_step2: "El ORM escribe el SQL.",
+        tales_mapper_step3: "Para leer, lo mismo.",
+        tales_mapper_step4: "Regresa una fila.",
+        tales_mapper_step5: "Y vuelve a ser un objeto.",
+        tales_label_browser: "Navegador",
+        tales_label_server: "Servidor",
+        tales_label_client: "Cliente",
+        tales_label_api: "API",
+        tales_label_database: "Base de datos",
+        tales_label_resolver: "DNS",
+        tales_label_root: "Raíz",
+        tales_label_domains: ".com",
+        tales_label_site: "Sitio",
+        tales_label_balancer: "Balanceador",
+        tales_label_auth: "Acceso",
+        tales_label_queue: "Cola",
+        tales_label_worker: "Trabajador",
+        tales_label_publisher: "Publica",
+        tales_label_topic: "Tema",
+        tales_label_mail: "Correo",
+        tales_label_phone: "Teléfono",
+        tales_label_records: "Registro",
+        tales_label_app: "App",
+        tales_label_gateway: "Entrada",
+        tales_label_users: "Usuarios",
+        tales_label_orders: "Pedidos",
+        tales_label_payments: "Pagos",
+        tales_label_code: "Código",
+        tales_label_image: "Imagen",
+        tales_label_container: "Contenedor",
+        tales_label_near: "Copia cercana",
+        tales_label_origin: "Origen",
+        tales_label_account_one: "Cuenta 1",
+        tales_label_account_two: "Cuenta 2",
+        tales_label_main: "Principal",
+        tales_label_copy: "Copia",
+        tales_label_router: "Reparte",
+        tales_label_first_part: "A – H",
+        tales_label_second_part: "I – P",
+        tales_label_third_part: "Q – Z",
+        tales_label_user: "Usuario",
+        tales_label_controller: "Controlador",
+        tales_label_model: "Modelo",
+        tales_label_view: "Vista",
+        tales_label_header: "Encabezado",
+        tales_label_list: "Lista",
+        tales_label_item: "Elemento",
+        tales_label_footer: "Pie",
+        tales_label_stack: "Pila",
+        tales_label_loop: "Ciclo",
+        tales_label_timer: "Reloj",
+        tales_label_tests: "Pruebas",
+        tales_label_build: "Armado",
+        tales_label_trial: "Ensayo",
+        tales_label_live: "En vivo",
+        tales_label_log: "Bitácora",
+        tales_label_route: "Ruta",
+        tales_label_object: "Objeto",
+        tales_label_mapper: "ORM",
+        tales_label_table: "Tabla",
+        tales_group_web: "Web y APIs",
+        tales_group_servers: "Servidores",
+        tales_group_data: "Bases de datos",
+        tales_group_frameworks: "Frameworks",
         uml_panel: "UML y datos",
         uml_class: "Clase",
         uml_interface: "Interfaz",
@@ -5132,6 +6244,114 @@ impl YuragiTexts {
     #[must_use]
     pub fn stories_line_waits(&self, a: &str) -> String {
         self.stories_line_waits_template.replace("{a}", a)
+    }
+
+    /// What happens in a step of a story
+    #[must_use]
+    pub fn stories_line_gap(&self, a: &str) -> String {
+        self.stories_line_gap_template.replace("{a}", a)
+    }
+
+    /// What happens in a step of a story
+    #[must_use]
+    pub fn stories_line_prime(&self, a: &str) -> String {
+        self.stories_line_prime_template.replace("{a}", a)
+    }
+
+    /// What happens in a step of a story
+    #[must_use]
+    pub fn stories_line_crosses(&self, a: &str) -> String {
+        self.stories_line_crosses_template.replace("{a}", a)
+    }
+
+    /// What happens in a step of a story
+    #[must_use]
+    pub fn stories_line_remainder(&self, a: &str, b: &str, c: &str) -> String {
+        self.stories_line_remainder_template.replace("{a}", a).replace("{b}", b).replace("{c}", c)
+    }
+
+    /// What happens in a step of a story
+    #[must_use]
+    pub fn stories_line_divisor(&self, a: &str) -> String {
+        self.stories_line_divisor_template.replace("{a}", a)
+    }
+
+    /// What happens in a step of a story
+    #[must_use]
+    pub fn stories_line_known(&self, a: &str) -> String {
+        self.stories_line_known_template.replace("{a}", a)
+    }
+
+    /// What happens in a step of a story
+    #[must_use]
+    pub fn stories_line_sum(&self, a: &str, b: &str, c: &str) -> String {
+        self.stories_line_sum_template.replace("{a}", a).replace("{b}", b).replace("{c}", c)
+    }
+
+    /// What happens in a step of a story
+    #[must_use]
+    pub fn stories_line_disk(&self, a: &str) -> String {
+        self.stories_line_disk_template.replace("{a}", a)
+    }
+
+    /// What happens in a step of a story
+    #[must_use]
+    pub fn stories_line_queen(&self, a: &str) -> String {
+        self.stories_line_queen_template.replace("{a}", a)
+    }
+
+    /// What happens in a step of a story
+    #[must_use]
+    pub fn stories_line_go_back(&self, a: &str) -> String {
+        self.stories_line_go_back_template.replace("{a}", a)
+    }
+
+    /// What happens in a step of a story
+    #[must_use]
+    pub fn stories_line_fills(&self, a: &str) -> String {
+        self.stories_line_fills_template.replace("{a}", a)
+    }
+
+    /// What happens in a step of a story
+    #[must_use]
+    pub fn stories_line_joins_way(&self, a: &str, b: &str) -> String {
+        self.stories_line_joins_way_template.replace("{a}", a).replace("{b}", b)
+    }
+
+    /// What happens in a step of a story
+    #[must_use]
+    pub fn stories_line_skips_way(&self, a: &str, b: &str) -> String {
+        self.stories_line_skips_way_template.replace("{a}", a).replace("{b}", b)
+    }
+
+    /// What happens in a step of a story
+    #[must_use]
+    pub fn stories_line_row(&self, a: &str) -> String {
+        self.stories_line_row_template.replace("{a}", a)
+    }
+
+    /// What happens in a step of a story
+    #[must_use]
+    pub fn stories_line_scanned(&self, a: &str) -> String {
+        self.stories_line_scanned_template.replace("{a}", a)
+    }
+
+    /// What happens in a step of a story
+    #[must_use]
+    pub fn stories_line_jump(&self, a: &str) -> String {
+        self.stories_line_jump_template.replace("{a}", a)
+    }
+
+    /// What happens in a step of a story
+    #[must_use]
+    pub fn stories_line_pair(&self, a: &str, b: &str) -> String {
+        self.stories_line_pair_template.replace("{a}", a).replace("{b}", b)
+    }
+
+    /// What happens in a step of a story
+    #[must_use]
+    pub fn stories_line_no_pair(&self, a: &str) -> String {
+        self.stories_line_no_pair_template.replace("{a}", a)
     }
 
     /// How long the video is

@@ -1,5 +1,7 @@
 use super::super::super::data::models::StoryKind;
 use super::super::super::data::services::Line;
+use super::tale_names::tale_name;
+use super::tale_words::tale_words;
 use crate::core::l10n::YuragiTexts;
 
 pub const fn story_name(kind: StoryKind, texts: &YuragiTexts) -> &'static str {
@@ -25,6 +27,19 @@ pub const fn story_name(kind: StoryKind, texts: &YuragiTexts) -> &'static str {
         StoryKind::Network => texts.stories_kind_network,
         StoryKind::Cache => texts.stories_kind_cache,
         StoryKind::Threads => texts.stories_kind_threads,
+        StoryKind::Shell => texts.stories_kind_shell,
+        StoryKind::Cocktail => texts.stories_kind_cocktail,
+        StoryKind::Radix => texts.stories_kind_radix,
+        StoryKind::Spanning => texts.stories_kind_spanning,
+        StoryKind::Flood => texts.stories_kind_flood,
+        StoryKind::Sieve => texts.stories_kind_sieve,
+        StoryKind::Euclid => texts.stories_kind_euclid,
+        StoryKind::Fibonacci => texts.stories_kind_fibonacci,
+        StoryKind::Hanoi => texts.stories_kind_hanoi,
+        StoryKind::Queens => texts.stories_kind_queens,
+        StoryKind::Index => texts.stories_kind_index,
+        StoryKind::Join => texts.stories_kind_join,
+        StoryKind::Tale(kind) => tale_name(kind, texts),
     }
 }
 
@@ -35,7 +50,10 @@ const fn start(kind: StoryKind, texts: &YuragiTexts) -> &'static str {
         | StoryKind::Insertion
         | StoryKind::Selection
         | StoryKind::Merge
-        | StoryKind::Quick => texts.stories_start_order,
+        | StoryKind::Quick
+        | StoryKind::Shell
+        | StoryKind::Cocktail
+        | StoryKind::Radix => texts.stories_start_order,
         StoryKind::Linear | StoryKind::Binary => texts.stories_start_find,
         StoryKind::Stack => texts.stories_start_stack,
         StoryKind::Queue => texts.stories_start_queue,
@@ -51,6 +69,16 @@ const fn start(kind: StoryKind, texts: &YuragiTexts) -> &'static str {
         StoryKind::Network => texts.stories_start_network,
         StoryKind::Cache => texts.stories_start_cache,
         StoryKind::Threads => texts.stories_start_threads,
+        StoryKind::Spanning => texts.stories_start_spanning,
+        StoryKind::Flood => texts.stories_start_flood,
+        StoryKind::Sieve => texts.stories_start_sieve,
+        StoryKind::Euclid => texts.stories_start_euclid,
+        StoryKind::Fibonacci => texts.stories_start_fibonacci,
+        StoryKind::Hanoi => texts.stories_start_hanoi,
+        StoryKind::Queens => texts.stories_start_queens,
+        StoryKind::Index => texts.stories_start_index,
+        StoryKind::Join => texts.stories_start_join,
+        StoryKind::Tale(_) => "",
     }
 }
 
@@ -103,6 +131,31 @@ pub fn line_words(line: &Line, kind: StoryKind, texts: &YuragiTexts) -> String {
         Line::WaitsLock(a) => texts.stories_line_waits_lock(a),
         Line::WritesCount(a, b) => texts.stories_line_writes_count(a, b),
         Line::FreesLock(a) => texts.stories_line_frees_lock(a),
+        Line::Gathers if kind == StoryKind::Index => texts.stories_line_indexed.to_owned(),
+        Line::Gap(a) => texts.stories_line_gap(a),
+        Line::Digit => texts.stories_line_digit.to_owned(),
+        Line::Tens => texts.stories_line_tens.to_owned(),
+        Line::Gathers => texts.stories_line_gathers.to_owned(),
+        Line::Prime(a) => texts.stories_line_prime(a),
+        Line::Crosses(a) => texts.stories_line_crosses(a),
+        Line::Remainder(a, b, c) => texts.stories_line_remainder(a, b, c),
+        Line::Divisor(a) => texts.stories_line_divisor(a),
+        Line::Known(a) => texts.stories_line_known(a),
+        Line::Sum(a, b, c) => texts.stories_line_sum(a, b, c),
+        Line::Disk(a) => texts.stories_line_disk(a),
+        Line::Queen(a) => texts.stories_line_queen(a),
+        Line::Attacked => texts.stories_line_attacked.to_owned(),
+        Line::GoBack(a) => texts.stories_line_go_back(a),
+        Line::Solved => texts.stories_line_solved.to_owned(),
+        Line::Fills(a) => texts.stories_line_fills(a),
+        Line::JoinsWay(a, b) => texts.stories_line_joins_way(a, b),
+        Line::SkipsWay(a, b) => texts.stories_line_skips_way(a, b),
+        Line::Row(a) => texts.stories_line_row(a),
+        Line::Scanned(a) => texts.stories_line_scanned(a),
+        Line::Jump(a) => texts.stories_line_jump(a),
+        Line::Pair(a, b) => texts.stories_line_pair(a, b),
+        Line::NoPair(a) => texts.stories_line_no_pair(a),
+        Line::Tale(kind, step) => tale_words(*kind, *step, texts).to_owned(),
         Line::Empty => texts.stories_line_empty.to_owned(),
     }
 }

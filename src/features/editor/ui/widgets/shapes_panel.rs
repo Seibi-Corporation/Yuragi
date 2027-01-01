@@ -1,6 +1,8 @@
 use egui::{PointerButton, Response, ScrollArea, Ui};
 
-use super::super::super::data::models::{Chip, ChipKind, Cube, CubeKind, ShapeKind, StoryKind};
+use super::super::super::data::models::{
+    Chip, ChipKind, Cube, CubeKind, ShapeKind, StoryKind, TaleKind,
+};
 use super::super::state::{CubeBrush, EditorState, LibraryState, NewObject, PanelGroup};
 use super::chip_names::chip_name;
 use super::cube_names::cube_name;
@@ -167,18 +169,25 @@ fn cubes(ui: &mut Ui, texts: &YuragiTexts, state: &mut EditorState, library: &mu
 
 /// Computing, told with movement.
 fn stories(ui: &mut Ui, texts: &YuragiTexts, state: &mut EditorState) {
-    let groups: [(&str, &[StoryKind]); 5] = [
-        (texts.stories_sorting, &StoryKind::SORTING),
-        (texts.stories_finding, &StoryKind::FINDING),
-        (texts.stories_keeping, &StoryKind::KEEPING),
-        (texts.stories_walking, &StoryKind::WALKING),
-        (texts.stories_working, &StoryKind::WORKING),
+    let tales = |kinds: &[TaleKind]| kinds.iter().copied().map(StoryKind::Tale).collect();
+    let data: Vec<StoryKind> = tales(&TaleKind::DATA);
+    let groups: [(&str, Vec<StoryKind>); 10] = [
+        (texts.stories_sorting, StoryKind::SORTING.to_vec()),
+        (texts.stories_finding, StoryKind::FINDING.to_vec()),
+        (texts.stories_keeping, StoryKind::KEEPING.to_vec()),
+        (texts.stories_walking, StoryKind::WALKING.to_vec()),
+        (texts.stories_solving, StoryKind::SOLVING.to_vec()),
+        (texts.tales_group_web, tales(&TaleKind::WEB)),
+        (texts.tales_group_servers, tales(&TaleKind::SERVERS)),
+        (texts.tales_group_data, StoryKind::ROWS.into_iter().chain(data).collect()),
+        (texts.tales_group_frameworks, tales(&TaleKind::FRAMEWORKS)),
+        (texts.stories_working, StoryKind::WORKING.to_vec()),
     ];
     for (title, kinds) in groups {
         YuragiText::new(title, YuragiTypography::LABEL).show(ui);
         for kind in kinds {
-            let response = PanelTile::story(ui, *kind, story_name(*kind, texts));
-            answer(ui, &response, state, || NewObject::Story(*kind));
+            let response = PanelTile::story(ui, kind, story_name(kind, texts));
+            answer(ui, &response, state, || NewObject::Story(kind));
         }
         ui.add_space(YuragiSpacing::GAP_12);
     }

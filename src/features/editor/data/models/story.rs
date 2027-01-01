@@ -1,5 +1,6 @@
 use serde::{Deserialize, Serialize};
 
+use super::TaleKind;
 use crate::core::theme::YuragiMotion;
 
 /// Something of computing that is told with movement.
@@ -11,6 +12,9 @@ pub enum StoryKind {
     Selection,
     Merge,
     Quick,
+    Shell,
+    Cocktail,
+    Radix,
     Linear,
     Binary,
     Stack,
@@ -22,20 +26,44 @@ pub enum StoryKind {
     Breadth,
     Depth,
     Shortest,
+    Spanning,
+    Flood,
     Calls,
     Pointers,
     Network,
     Cache,
     Threads,
+    Sieve,
+    Euclid,
+    Fibonacci,
+    Hanoi,
+    Queens,
+    Index,
+    Join,
+    /// The parts of a system that talk to each other.
+    Tale(TaleKind),
 }
 
 impl StoryKind {
-    pub const SORTING: [Self; 5] =
-        [Self::Bubble, Self::Insertion, Self::Selection, Self::Merge, Self::Quick];
+    pub const SORTING: [Self; 8] = [
+        Self::Bubble,
+        Self::Cocktail,
+        Self::Insertion,
+        Self::Shell,
+        Self::Selection,
+        Self::Merge,
+        Self::Quick,
+        Self::Radix,
+    ];
     pub const FINDING: [Self; 2] = [Self::Linear, Self::Binary];
     pub const KEEPING: [Self; 6] =
         [Self::Stack, Self::Queue, Self::List, Self::Hash, Self::Heap, Self::Tree];
-    pub const WALKING: [Self; 3] = [Self::Breadth, Self::Depth, Self::Shortest];
+    pub const WALKING: [Self; 5] =
+        [Self::Breadth, Self::Depth, Self::Shortest, Self::Spanning, Self::Flood];
+    pub const SOLVING: [Self; 5] =
+        [Self::Sieve, Self::Euclid, Self::Fibonacci, Self::Hanoi, Self::Queens];
+    /// The ones of databases that work with rows.
+    pub const ROWS: [Self; 2] = [Self::Index, Self::Join];
     pub const WORKING: [Self; 5] =
         [Self::Calls, Self::Pointers, Self::Network, Self::Cache, Self::Threads];
 
@@ -45,7 +73,10 @@ impl StoryKind {
             .chain(Self::FINDING)
             .chain(Self::KEEPING)
             .chain(Self::WALKING)
+            .chain(Self::SOLVING)
             .chain(Self::WORKING)
+            .chain(Self::ROWS)
+            .chain(TaleKind::all().map(Self::Tale))
     }
 
     /// It is told with the numbers of the person.
@@ -58,6 +89,11 @@ impl StoryKind {
                 | Self::Selection
                 | Self::Merge
                 | Self::Quick
+                | Self::Shell
+                | Self::Cocktail
+                | Self::Radix
+                | Self::Euclid
+                | Self::Index
                 | Self::Linear
                 | Self::Binary
                 | Self::Stack
@@ -73,7 +109,30 @@ impl StoryKind {
     /// It has one number apart: the one that is looked for, or put in.
     #[must_use]
     pub const fn has_target(self) -> bool {
-        matches!(self, Self::Linear | Self::Binary | Self::List | Self::Tree | Self::Calls)
+        matches!(
+            self,
+            Self::Linear
+                | Self::Binary
+                | Self::List
+                | Self::Tree
+                | Self::Index
+                | Self::Calls
+                | Self::Fibonacci
+                | Self::Hanoi
+                | Self::Queens
+        )
+    }
+
+    /// From where to where the number apart can go.
+    #[must_use]
+    pub const fn target_ends(self) -> [u8; 2] {
+        match self {
+            Self::Calls => [1, 6],
+            Self::Fibonacci => [2, 10],
+            Self::Hanoi => [1, 4],
+            Self::Queens => [4, 5],
+            _ => [0, Story::LARGEST],
+        }
     }
 }
 
@@ -97,8 +156,6 @@ impl Story {
     pub const MOST: usize = 12;
     /// The largest number that fits.
     pub const LARGEST: u8 = 99;
-    /// The largest number that calls itself.
-    pub const MOST_CALLS: u8 = 6;
     pub const PACES: [f32; 2] = YuragiMotion::STORY_PACES;
 
     /// One with numbers that tell it well.
@@ -111,12 +168,17 @@ impl Story {
             StoryKind::Heap => &[9, 5, 14, 3, 8, 1],
             StoryKind::Tree => &[8, 3, 10, 1, 6, 14, 4],
             StoryKind::Cache => &[1, 2, 3, 1, 4, 2, 5, 1],
+            StoryKind::Euclid => &[48, 18],
+            StoryKind::Radix => &[42, 7, 65, 23, 81, 12, 50, 36],
+            StoryKind::Index => &[9, 2, 14, 5, 11, 3, 6, 8],
             StoryKind::Merge => &[6, 2, 9, 4, 7, 1, 8, 3],
             _ if kind.has_values() => &[7, 3, 9, 1, 6, 4],
             _ => &[],
         };
         let target = match kind {
-            StoryKind::Calls => 4,
+            StoryKind::Calls | StoryKind::Queens => 4,
+            StoryKind::Fibonacci => 8,
+            StoryKind::Hanoi => 3,
             StoryKind::List => 9,
             _ => 6,
         };
