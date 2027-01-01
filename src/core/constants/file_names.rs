@@ -31,4 +31,6 @@ impl FileNames {
     pub const WIDGETS: &'static str = "widgets.json";
     /// The work that was not saved when the app closed by surprise.
     pub const DRAFT: &'static str = "draft.json";
+    /// Where the last diagrams are.
+    pub const RECENTS: &'static str = "recents.json";
 }

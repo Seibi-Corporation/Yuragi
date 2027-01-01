@@ -491,6 +491,14 @@ A system apart, in its own group of the library, in blocks and pixels.
 - They stay as the person left them, also the next day.
 - To lock, to bring to the front and to send back are one row.
 
+**Batch 15c, a first screen with something to open**
+
+- The last six diagrams with their drawing, their name and their folder. One that is
+  in a disk that was taken out waits without being seen. The list can be forgotten,
+  and the files stay.
+- Six that are made, to start from: a process, a database, a sequence, a web
+  request, a sort that moves, and a circuit that adds.
+
 ## Not in the first version
 
 Working together online, a mobile app, and opening `.drawio` files.

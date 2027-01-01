@@ -3365,6 +3365,20 @@ pub struct YuragiTexts {
     pub welcome_open_gallery: &'static str,
     /// Chooses a file to open
     pub welcome_open: &'static str,
+    /// Title of the last diagrams
+    pub welcome_recents: &'static str,
+    /// Button that empties the list of the last diagrams. The files stay
+    pub welcome_forget: &'static str,
+    /// Title of the diagrams to start from
+    pub welcome_starts: &'static str,
+    /// A diagram to start from: a flow of steps
+    pub welcome_start_flow: &'static str,
+    /// A diagram to start from: tables and how they join
+    pub welcome_start_data: &'static str,
+    /// A diagram to start from: a sequence of messages
+    pub welcome_start_talk: &'static str,
+    /// A diagram to start from
+    pub welcome_start_circuit: &'static str,
 }
 
 impl YuragiTexts {
@@ -5050,6 +5064,13 @@ impl YuragiTexts {
         welcome_start: "Start drawing",
         welcome_open_gallery: "Open the gallery",
         welcome_open: "Open a diagram",
+        welcome_recents: "Go on with",
+        welcome_forget: "Forget this list",
+        welcome_starts: "Or start from one that is made",
+        welcome_start_flow: "A process",
+        welcome_start_data: "A database",
+        welcome_start_talk: "Who tells whom",
+        welcome_start_circuit: "A circuit that adds",
     };
 
     pub const ES: Self = Self {
@@ -6734,6 +6755,13 @@ impl YuragiTexts {
         welcome_start: "Empezar a dibujar",
         welcome_open_gallery: "Abrir la galería",
         welcome_open: "Abrir un diagrama",
+        welcome_recents: "Sigue con",
+        welcome_forget: "Olvidar esta lista",
+        welcome_starts: "O empieza con uno ya hecho",
+        welcome_start_flow: "Un proceso",
+        welcome_start_data: "Una base de datos",
+        welcome_start_talk: "Quién le dice a quién",
+        welcome_start_circuit: "Un circuito que suma",
     };
 
     /// Button of the panel of a shape

@@ -171,7 +171,13 @@ impl YuragiApp {
         match self.screen {
             AppScreen::Welcome => {
                 let has_gallery = self.environment.has_gallery();
-                match WelcomeScreen::show(ui, texts, has_gallery, settings) {
+                let mut is_open = false;
+                let below = |ui: &mut Ui| is_open = self.editor.show_starts(ui, texts);
+                let action = WelcomeScreen::show(ui, texts, has_gallery, settings, below);
+                if is_open {
+                    self.screen = AppScreen::Editor;
+                }
+                match action {
                     Some(WelcomeAction::Start) => self.screen = AppScreen::Editor,
                     Some(WelcomeAction::Open) => {
                         self.screen = AppScreen::Editor;

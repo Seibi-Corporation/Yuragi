@@ -32,7 +32,8 @@ pub fn walk(open: fn(Scene) -> AppHarness, controls: usize) {
 
 #[test]
 fn every_control_of_the_welcome_screen_shows_its_ring() {
-    walk(Scene::open, 9);
+    // The settings, 5 buttons, and 6 diagrams to start from.
+    walk(Scene::open, 15);
 }
 
 #[test]
@@ -76,7 +77,7 @@ fn every_control_of_the_widgets_shows_its_ring() {
 #[test]
 fn every_option_of_the_settings_shows_its_ring() {
     // 4 themes, and the others of the start screen.
-    walk(Scene::open_settings, 13);
+    walk(Scene::open_settings, 19);
 }
 
 #[test]

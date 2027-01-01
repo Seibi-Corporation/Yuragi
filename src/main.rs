@@ -19,6 +19,7 @@ fn main() -> eframe::Result {
     let settings = FileSettingsRepository::new(AppPaths::settings_file());
     let settings = SettingsState::load(Box::new(settings));
     let diagrams = FileDiagramRepository::new(AppPaths::draft_file());
+    let diagrams = diagrams.with_recents(AppPaths::recents_file());
     let document = DocumentState::new(Box::new(diagrams), Box::new(NativeFileChooser::default()));
     let widgets = FileWidgetRepository::new(AppPaths::widgets_file());
     let mut library = LibraryState::load(Box::new(widgets));

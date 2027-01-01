@@ -174,7 +174,7 @@ const fn name(kind: TextKind, texts: &YuragiTexts) -> &'static str {
     }
 }
 
-const fn sample(kind: TextKind, texts: &YuragiTexts) -> &'static str {
+pub const fn sample(kind: TextKind, texts: &YuragiTexts) -> &'static str {
     match kind {
         TextKind::Flow => texts.reading_sample_flow,
         TextKind::Class => texts.reading_sample_class,

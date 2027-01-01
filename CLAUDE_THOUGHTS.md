@@ -699,3 +699,8 @@ The same day I opened the panel of a figure and counted what it had. Everything 
 useful, and nobody would have got to the end. The best part, the one where a drawing
 starts to move, was four screens below the width and the height. Folding it did not
 hide it: now it is a line that says "give it life", and it is seen from the start.
+
+An empty page is honest and it is also a little cruel. It says "anything", and
+anything is not an idea. Six drawings that are already made do not tell a person what
+to do. They only show how far one can go, and that the first step can be a change and
+not a beginning.

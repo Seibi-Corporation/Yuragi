@@ -19,5 +19,33 @@
   "welcomeOpen": "Open a diagram",
   "@welcomeOpen": {
     "description": "Chooses a file to open"
+  },
+  "welcomeRecents": "Go on with",
+  "@welcomeRecents": {
+    "description": "Title of the last diagrams"
+  },
+  "welcomeForget": "Forget this list",
+  "@welcomeForget": {
+    "description": "Button that empties the list of the last diagrams. The files stay"
+  },
+  "welcomeStarts": "Or start from one that is made",
+  "@welcomeStarts": {
+    "description": "Title of the diagrams to start from"
+  },
+  "welcomeStartFlow": "A process",
+  "@welcomeStartFlow": {
+    "description": "A diagram to start from: a flow of steps"
+  },
+  "welcomeStartData": "A database",
+  "@welcomeStartData": {
+    "description": "A diagram to start from: tables and how they join"
+  },
+  "welcomeStartTalk": "Who tells whom",
+  "@welcomeStartTalk": {
+    "description": "A diagram to start from: a sequence of messages"
+  },
+  "welcomeStartCircuit": "A circuit that adds",
+  "@welcomeStartCircuit": {
+    "description": "A diagram to start from"
   }
 }

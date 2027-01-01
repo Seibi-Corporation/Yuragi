@@ -1680,5 +1680,12 @@
   "welcomeMessage": "Draw shapes, join them and make them move.",
   "welcomeStart": "Start drawing",
   "welcomeOpenGallery": "Open the gallery",
-  "welcomeOpen": "Open a diagram"
+  "welcomeOpen": "Open a diagram",
+  "welcomeRecents": "Go on with",
+  "welcomeForget": "Forget this list",
+  "welcomeStarts": "Or start from one that is made",
+  "welcomeStartFlow": "A process",
+  "welcomeStartData": "A database",
+  "welcomeStartTalk": "Who tells whom",
+  "welcomeStartCircuit": "A circuit that adds"
 }

@@ -1,4 +1,4 @@
-use std::path::Path;
+use std::path::{Path, PathBuf};
 
 use super::super::models::{Diagram, WorkDraft};
 use crate::core::errors::Failure;
@@ -11,4 +11,7 @@ pub trait DiagramRepository {
     fn draft(&self) -> Option<WorkDraft>;
     fn keep_draft(&self, draft: &WorkDraft) -> Result<(), Failure>;
     fn forget_draft(&self);
+    /// The last ones that were open, the last one first.
+    fn recents(&self) -> Vec<PathBuf>;
+    fn keep_recents(&self, paths: &[PathBuf]);
 }

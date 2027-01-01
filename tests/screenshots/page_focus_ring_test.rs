@@ -101,3 +101,8 @@ fn the_menu_of_the_right_button_shows_its_ring() {
 fn the_folded_sections_show_their_ring() {
     walk(Scene::open_folded, 72);
 }
+
+#[test]
+fn the_last_diagrams_show_their_ring() {
+    walk(Scene::open_recents, 18);
+}

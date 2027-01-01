@@ -55,6 +55,8 @@ impl YuragiSizes {
     /// The least width of a widget in the library, and its height over width.
     pub const CARD: f32 = 208.0;
     pub const CARD_TALL: f32 = 0.62;
+    /// The most in a line where there are only a few.
+    pub const CARDS_ACROSS: u8 = 3;
     /// How much its drawing grows under the pointer.
     pub const CARD_GROWS: f32 = 0.05;
     pub const LIBRARY_DETAIL: f32 = 640.0;
@@ -223,4 +225,6 @@ impl YuragiSizes {
     pub const FINDER_TALL: f32 = 420.0;
     /// The menu of the right button.
     pub const CONTEXT_MENU: f32 = 288.0;
+    /// The words of the first screen, before what there is to open.
+    pub const HERO: f32 = 400.0;
 }

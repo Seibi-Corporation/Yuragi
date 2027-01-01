@@ -5,5 +5,12 @@
   "welcomeMessage": "Dibuja figuras, únelas y dales movimiento.",
   "welcomeStart": "Empezar a dibujar",
   "welcomeOpenGallery": "Abrir la galería",
-  "welcomeOpen": "Abrir un diagrama"
+  "welcomeOpen": "Abrir un diagrama",
+  "welcomeRecents": "Sigue con",
+  "welcomeForget": "Olvidar esta lista",
+  "welcomeStarts": "O empieza con uno ya hecho",
+  "welcomeStartFlow": "Un proceso",
+  "welcomeStartData": "Una base de datos",
+  "welcomeStartTalk": "Quién le dice a quién",
+  "welcomeStartCircuit": "Un circuito que suma"
 }

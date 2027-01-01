@@ -1,10 +1,12 @@
 use std::path::PathBuf;
+use std::sync::Arc;
 use std::time::Duration;
 
 use egui::Context;
 
 use super::super::super::data::models::{Diagram, Lesson, WorkDraft};
 use super::super::super::data::repositories::DiagramRepository;
+use super::recents::Recent;
 use super::{EditorState, Wanted};
 use crate::core::errors::Failure;
 use crate::core::platform::{Chosen, FileChooser, FileKind};
@@ -14,12 +16,14 @@ use crate::core::widgets::YuragiDialogAnswer;
 const DRAFT_EVERY: Duration = Duration::from_secs(2);
 
 /// Something that would lose the changes that are not saved.
-#[derive(Debug, Clone, PartialEq, Eq)]
+#[derive(Debug, Clone, PartialEq)]
 pub enum DocumentAction {
     New,
     /// Asks which file.
     Open,
     OpenFile(PathBuf),
+    /// One that is made, without a file yet.
+    Begin(Arc<Diagram>),
     /// A lesson, on an empty sheet. With how many widgets are kept.
     Learn(Lesson, usize),
     Close,
@@ -33,7 +37,7 @@ pub enum Notice {
 }
 
 /// Why the window of files is open.
-#[derive(Debug, Clone, PartialEq, Eq)]
+#[derive(Debug, Clone, PartialEq)]
 enum Waiting {
     Open,
     /// Once saved, it goes on with the action.
@@ -43,7 +47,9 @@ enum Waiting {
 
 /// The file of the diagram: where it is, and whether it has the last changes.
 pub struct DocumentState {
-    repository: Box<dyn DiagramRepository>,
+    pub(super) repository: Box<dyn DiagramRepository>,
+    /// The last one first.
+    pub(super) recents: Vec<Recent>,
     chooser: Box<dyn FileChooser>,
     path: Option<PathBuf>,
     /// The diagram as it is in the file.
@@ -62,8 +68,10 @@ pub struct DocumentState {
 impl DocumentState {
     #[must_use]
     pub fn new(repository: Box<dyn DiagramRepository>, chooser: Box<dyn FileChooser>) -> Self {
+        let recents = repository.recents().into_iter().map(Recent::new).collect();
         Self {
             repository,
+            recents,
             chooser,
             path: None,
             saved: Diagram::default(),
@@ -185,6 +193,11 @@ impl DocumentState {
                 state.replace(Diagram::default());
                 self.settle(Diagram::default(), None);
             }
+            DocumentAction::Begin(diagram) => {
+                state.replace(Diagram::clone(&diagram));
+                self.settle(Arc::unwrap_or_clone(diagram), None);
+                state.fit_all();
+            }
             DocumentAction::Open => {
                 self.waiting = Some(Waiting::Open);
                 self.chooser.choose_to_open(ctx, FileKind::Diagram);
@@ -210,6 +223,9 @@ impl DocumentState {
 
     /// The file and the screen are the same now.
     fn settle(&mut self, diagram: Diagram, path: Option<PathBuf>) {
+        if let Some(path) = &path {
+            self.remember(path, &diagram);
+        }
         (self.saved, self.path) = (diagram, path);
         (self.notice, self.drafted) = (None, None);
         self.repository.forget_draft();

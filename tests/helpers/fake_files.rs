@@ -17,6 +17,7 @@ pub struct FakeFiles {
     pub choices: Rc<RefCell<VecDeque<Chosen>>>,
     /// The names that were proposed to save.
     pub proposed: Rc<RefCell<Vec<String>>>,
+    pub recents: Rc<RefCell<Vec<PathBuf>>>,
     pub asked: Rc<RefCell<bool>>,
     /// The disk is full.
     pub broken: bool,
@@ -56,6 +57,14 @@ impl DiagramRepository for FakeFiles {
 
     fn forget_draft(&self) {
         *self.draft.borrow_mut() = None;
+    }
+
+    fn recents(&self) -> Vec<PathBuf> {
+        self.recents.borrow().clone()
+    }
+
+    fn keep_recents(&self, paths: &[PathBuf]) {
+        *self.recents.borrow_mut() = paths.to_vec();
     }
 }
 

@@ -10,13 +10,21 @@ use crate::core::storage::JsonFile;
 /// Diagrams in files of the computer.
 pub struct FileDiagramRepository {
     draft: Option<PathBuf>,
+    recents: Option<PathBuf>,
 }
 
 impl FileDiagramRepository {
     /// `draft` is the file of the unsaved work. Without it there is none.
     #[must_use]
     pub const fn new(draft: Option<PathBuf>) -> Self {
-        Self { draft }
+        Self { draft, recents: None }
+    }
+
+    /// The file with the list of the last ones.
+    #[must_use]
+    pub fn with_recents(mut self, recents: Option<PathBuf>) -> Self {
+        self.recents = recents;
+        self
     }
 }
 
@@ -44,6 +52,18 @@ impl DiagramRepository for FileDiagramRepository {
         if let Some(path) = &self.draft {
             // It fails when there is none, which is what we want.
             let _ = fs::remove_file(path);
+        }
+    }
+
+    fn recents(&self) -> Vec<PathBuf> {
+        let read = self.recents.as_deref().and_then(|path| JsonFile::read(path).ok().flatten());
+        read.unwrap_or_default()
+    }
+
+    fn keep_recents(&self, paths: &[PathBuf]) {
+        if let Some(path) = &self.recents {
+            // Without the list the files are still there.
+            let _ = JsonFile::write(path, &paths);
         }
     }
 }

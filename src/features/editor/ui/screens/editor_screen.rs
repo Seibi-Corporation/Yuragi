@@ -10,8 +10,8 @@ use super::super::state::{
 };
 use super::super::widgets::{
     CubePainter, DocumentKeys, DocumentToast, EditorToolbar, ExportLooks, FilmCamera, FilmOrder,
-    LessonGuide, RecordStrip, SaveQuestion, ShowCanvas, StatusBar, StillCamera, TechPainter,
-    page_tabs,
+    LessonGuide, RecordStrip, SaveQuestion, ShowCanvas, StartCards, StatusBar, StillCamera,
+    TechPainter, page_tabs,
 };
 use super::editor_panels::{EditorPanels, Side};
 use crate::core::l10n::YuragiTexts;
@@ -104,6 +104,15 @@ impl EditorScreen {
         }
         self.leave_workshop();
         self.document.request(ctx, &mut self.state, action);
+    }
+
+    /// The last diagrams, and the ones to start from. Says if one was opened.
+    pub fn show_starts(&mut self, ui: &mut Ui, texts: &YuragiTexts) -> bool {
+        let action = StartCards::show(ui, texts, &mut self.document);
+        action.is_some_and(|action| {
+            self.request(ui.ctx(), action);
+            true
+        })
     }
 
     /// Photos dropped on the window. They land under the pointer.

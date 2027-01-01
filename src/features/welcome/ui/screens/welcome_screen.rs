@@ -19,12 +19,14 @@ pub enum WelcomeAction {
 pub struct WelcomeScreen;
 
 impl WelcomeScreen {
-    /// `settings` draws the buttons of the settings, which are another feature.
+    /// `settings` draws the buttons of the settings, and `below` what there is
+    /// to open: they are other features.
     pub fn show(
         ui: &mut Ui,
         texts: &YuragiTexts,
         has_gallery: bool,
         settings: impl FnOnce(&mut Ui),
+        below: impl FnOnce(&mut Ui),
     ) -> Option<WelcomeAction> {
         YuragiPage::show(ui, "welcome", |ui| {
             let mut action = None;
@@ -44,35 +46,42 @@ impl WelcomeScreen {
                 YuragiText::body(texts.welcome_message).color(muted).show(ui);
             });
             ui.add_space(YuragiSpacing::GAP_32);
-            // Never as far as the drops.
-            let width = ui.available_width().min(YuragiSizes::TEXT_MAX);
-            ui.set_max_width(width);
-            ui.horizontal_wrapped(|ui| {
-                let start = YuragiButton::new(texts.welcome_start, YuragiButtonVariant::Primary);
-                if start.icon(YuragiIcons::ARROW).show(ui).clicked() {
-                    action = Some(WelcomeAction::Start);
-                }
-                let open = YuragiButton::new(texts.welcome_open, YuragiButtonVariant::Secondary);
-                if open.icon(YuragiIcons::OPEN).show(ui).clicked() {
-                    action = Some(WelcomeAction::Open);
-                }
-                let library =
-                    YuragiButton::new(texts.library_title, YuragiButtonVariant::Secondary);
-                if library.icon(YuragiIcons::LIBRARY).show(ui).clicked() {
-                    action = Some(WelcomeAction::OpenLibrary);
-                }
-                let learn = YuragiButton::new(texts.learn_title, YuragiButtonVariant::Secondary);
-                if learn.icon(YuragiIcons::LEARN).show(ui).clicked() {
-                    action = Some(WelcomeAction::Learn);
-                }
-                if has_gallery {
-                    let label = texts.welcome_open_gallery;
-                    let open = YuragiButton::new(label, YuragiButtonVariant::Text);
-                    if open.icon(YuragiIcons::GALLERY).show(ui).clicked() {
-                        action = Some(WelcomeAction::OpenGallery);
+            let buttons = |ui: &mut Ui| {
+                // Never as far as the drops.
+                ui.set_max_width(ui.available_width().min(YuragiSizes::TEXT_MAX));
+                ui.horizontal_wrapped(|ui| {
+                    let start =
+                        YuragiButton::new(texts.welcome_start, YuragiButtonVariant::Primary);
+                    if start.icon(YuragiIcons::ARROW).show(ui).clicked() {
+                        action = Some(WelcomeAction::Start);
                     }
-                }
-            });
+                    let open =
+                        YuragiButton::new(texts.welcome_open, YuragiButtonVariant::Secondary);
+                    if open.icon(YuragiIcons::OPEN).show(ui).clicked() {
+                        action = Some(WelcomeAction::Open);
+                    }
+                    let library =
+                        YuragiButton::new(texts.library_title, YuragiButtonVariant::Secondary);
+                    if library.icon(YuragiIcons::LIBRARY).show(ui).clicked() {
+                        action = Some(WelcomeAction::OpenLibrary);
+                    }
+                    let learn =
+                        YuragiButton::new(texts.learn_title, YuragiButtonVariant::Secondary);
+                    if learn.icon(YuragiIcons::LEARN).show(ui).clicked() {
+                        action = Some(WelcomeAction::Learn);
+                    }
+                    if has_gallery {
+                        let label = texts.welcome_open_gallery;
+                        let open = YuragiButton::new(label, YuragiButtonVariant::Text);
+                        if open.icon(YuragiIcons::GALLERY).show(ui).clicked() {
+                            action = Some(WelcomeAction::OpenGallery);
+                        }
+                    }
+                });
+            };
+            ui.scope(buttons);
+            ui.add_space(YuragiSpacing::GAP_48);
+            below(ui);
             action
         })
     }
@@ -86,8 +95,10 @@ fn drops_area(ui: &Ui) -> Rect {
     let left = content.left() + YuragiSizes::TEXT_MAX + YuragiSpacing::GAP_24;
     if view.right() - left >= YuragiSizes::DROPS_MIN {
         // Under the button of the corner.
-        let top = content.top() + YuragiSizes::CONTROL;
-        let bottom = content.top() - YuragiSpacing::GAP_32 + view.height();
+        let top = content.top() + YuragiSizes::CONTROL + YuragiSpacing::GAP_24;
+        // What there is to open goes below.
+        let bottom = view.height().min(YuragiSizes::HERO);
+        let bottom = content.top() - YuragiSpacing::GAP_32 + bottom;
         return Rect::from_min_max(pos2(left, top), pos2(view.right(), bottom));
     }
     let corner = content.right_top() + Vec2::DOWN * YuragiSpacing::GAP_48;

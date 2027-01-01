@@ -145,3 +145,16 @@ impl Scene {
         harness
     }
 }
+
+impl Scene {
+    /// The first screen, with the last diagrams.
+    pub fn open_recents(self) -> AppHarness {
+        let sample = self.open_sample().state().editor().diagram().clone();
+        let files = super::fake_files::FakeFiles::default();
+        for name in ["home/Kitchen.yuragi", "work/Orders.yuragi"] {
+            files.files.borrow_mut().insert(name.into(), sample.clone());
+            files.recents.borrow_mut().push(name.into());
+        }
+        self.open_files(files)
+    }
+}
