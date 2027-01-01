@@ -99,7 +99,8 @@ impl DeskPanels<'_> {
             }
             // In a small window, the sides keep most of the room.
             (_, DeskPlace::Bottom) => {
-                (YuragiSizes::DESK_LOW * 2.0).min(window.height() * YuragiSizes::DESK_USUAL)
+                let usual = YuragiSizes::DESK_LOW * 2.0;
+                usual.min(window.height() * YuragiSizes::DESK_USUAL).max(YuragiSizes::DESK_LOWEST)
             }
             (PanelKind::Shapes, _) => YuragiSizes::SHAPES_PANEL,
             (PanelKind::Selection | PanelKind::Layers, _) => YuragiSizes::INSPECTOR,

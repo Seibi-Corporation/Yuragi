@@ -1,5 +1,5 @@
 use egui::emath::GuiRounding as _;
-use egui::{Color32, Response, Stroke, StrokeKind, Ui, vec2};
+use egui::{Align, Color32, Response, Stroke, StrokeKind, Ui, vec2};
 
 use crate::core::theme::{YuragiBorders, YuragiColors, YuragiSpacing};
 
@@ -43,7 +43,9 @@ impl YuragiFocusRing {
             // In a small one, as far from one edge as from the other.
             let spare = (ui.clip_rect().height() - response.rect.height()) / 2.0;
             let away = YuragiSpacing::GAP_32.min(spare.max(YuragiBorders::FOCUS_OUTSET));
-            ui.scroll_to_rect(response.rect.expand2(vec2(YuragiSpacing::GAP_32, away)), None);
+            // Where it only just fits, in the middle: both of its edges are seen.
+            let align = (spare < YuragiSpacing::GAP_32).then_some(Align::Center);
+            ui.scroll_to_rect(response.rect.expand2(vec2(YuragiSpacing::GAP_32, away)), align);
         }
         let color = YuragiColors::of(ui.ctx()).focus_ring;
         ui.painter().rect_stroke(

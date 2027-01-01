@@ -156,7 +156,7 @@ impl YuragiSizes {
     /// The least that a drawing of the panel takes of a row.
     pub const TILE: f32 = 92.0;
     /// What takes a panel, and how far apart its points are.
-    pub const GRIP: f32 = 16.0;
+    pub const GRIP: f32 = 12.0;
     pub const GRIP_DOTS: f32 = 5.0;
     /// The edge of a panel that makes it larger.
     pub const GRIP_EDGE: f32 = 4.0;
@@ -171,6 +171,7 @@ impl YuragiSizes {
     pub const DESK_ASIDE: f32 = 32.0;
     /// What a panel takes of the window under the canvas, until it is pulled.
     pub const DESK_USUAL: f32 = 0.34;
+    pub const DESK_LOWEST: f32 = 168.0;
     /// The most of the room that a side takes.
     pub const DESK_MOST: f32 = 0.6;
     /// How solid the place is where a panel would be left.

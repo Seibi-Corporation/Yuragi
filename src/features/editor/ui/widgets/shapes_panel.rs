@@ -27,7 +27,7 @@ impl ShapesPanel {
     ) -> bool {
         let content = |ui: &mut Ui| {
             // Room for the focus ring, which the edge would cut.
-            ui.add_space(YuragiSpacing::GAP_4);
+            ui.add_space(YuragiSpacing::GAP_8);
             let opens = PanelTile::grid(ui, |ui| {
                 let library = PanelTile::icon(ui, YuragiIcons::LIBRARY, texts.library_title);
                 if PanelTile::icon(ui, YuragiIcons::FROM_TEXT, texts.reading_title).clicked() {
@@ -102,6 +102,10 @@ impl ShapesPanel {
             ui.add_space(YuragiSpacing::GAP_4);
             opens
         };
+        if ui.available_height() < 2.0 * YuragiSizes::SHAPE_TILE {
+            // Only one drawing fits: the fade of the edges would cover it.
+            ui.spacing_mut().scroll.fade.strength = 0.0;
+        }
         ScrollArea::vertical().auto_shrink(false).show(ui, content).inner
     }
 }

@@ -7,7 +7,7 @@ use super::super::super::data::models::{DeskPlace, PanelKind};
 use super::super::state::DeskState;
 use crate::core::l10n::YuragiTexts;
 use crate::core::theme::{
-    YuragiColors, YuragiRadius, YuragiSizes, YuragiSpacing, YuragiTypography,
+    YuragiBorders, YuragiColors, YuragiRadius, YuragiSizes, YuragiSpacing, YuragiTypography,
 };
 use crate::core::widgets::{
     YuragiButton, YuragiButtonVariant, YuragiChoice, YuragiChoiceGroup, YuragiFade,
@@ -38,8 +38,12 @@ impl PanelGrip {
         size: f32,
     ) -> bool {
         let inset = YuragiSpacing::GAP_4;
-        let wide = vec2(ui.available_width(), YuragiSizes::GRIP);
-        let (place, _) = ui.allocate_exact_size(wide, Sense::hover());
+        // Over a part of the margin: what the panel has is worth more.
+        let corner = ui.cursor().min - vec2(0.0, inset / 2.0);
+        let place = Rect::from_min_size(corner, vec2(ui.available_width(), YuragiSizes::GRIP));
+        // Room under it for its focus ring.
+        let below = YuragiBorders::FOCUS_OUTSET + 1.0 - ui.spacing().item_spacing.y;
+        ui.advance_cursor_after_rect(place.with_max_y(place.bottom() + below));
         let id = ui.scope_id().with(("yuragi_grip", kind));
         let place = place.shrink2(vec2(inset, 0.0));
         let response = ui.interact(place, id, Sense::click_and_drag());

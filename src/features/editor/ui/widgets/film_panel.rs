@@ -40,7 +40,6 @@ impl FilmPanel {
 
     pub fn show(ui: &mut Ui, texts: &YuragiTexts, state: &mut EditorState, library: &LibraryState) {
         header(ui, texts, state, library);
-        ui.add_space(YuragiSpacing::GAP_4);
         if state.diagram().film().is_empty() && state.room.voice().is_none() {
             let muted = YuragiColors::of(ui.ctx()).muted;
             YuragiText::body(texts.motion_film_empty).color(muted).show(ui);

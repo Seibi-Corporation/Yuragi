@@ -14,12 +14,15 @@ const WINDOWS: [(Vec2, f32); 3] =
 pub fn walk(open: fn(Scene) -> AppHarness, controls: usize) {
     for appearance in [Appearance::Light, Appearance::Dark, Appearance::HighContrast] {
         for language in AppLanguage::ALL {
-            for (size, scale) in WINDOWS {
+            let quick = std::env::var("YURAGI_QUICK").ok();
+            // With "zoom", the one where everything is the largest.
+            let first = if quick.as_deref() == Some("zoom") { WINDOWS.len() - 1 } else { 0 };
+            for (size, scale) in WINDOWS.into_iter().skip(first) {
                 let scene = Scene { size, scale, appearance, language, ..Scene::default() };
                 let names = audit(&mut open(scene), &format!("{scene:?}"));
                 assert_eq!(names.len(), controls, "{scene:?}: {names:?}");
                 // Only the first one, to count them while working.
-                if std::env::var_os("YURAGI_QUICK").is_some() {
+                if quick.is_some() {
                     return;
                 }
             }
