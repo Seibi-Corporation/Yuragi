@@ -1044,18 +1044,6 @@
   "@editorTakeApartHint": {
     "description": "Under the button that makes an animation editable."
   },
-  "editorTakeApartBack": "Back",
-  "@editorTakeApartBack": {
-    "description": "Button of an animation that was made editable: the step before."
-  },
-  "editorTakeApartPlay": "Play",
-  "@editorTakeApartPlay": {
-    "description": "Button of an animation that was made editable: go through all its steps."
-  },
-  "editorTakeApartNext": "Next",
-  "@editorTakeApartNext": {
-    "description": "Button of an animation that was made editable: the next step."
-  },
   "editorStep": "step {number}",
   "@editorStep": {
     "description": "The name of a state that is a step of an animation.",

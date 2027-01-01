@@ -570,3 +570,13 @@ a border around it. It is not a decision, it is a way of not deciding.
 
 Without the box they can breathe, and the line goes to the gear itself. And now the
 drawing opens too: one gear can be blue if she wants. Happy new year, Isis.
+
+## 31 December 2026, almost midnight: "first tell me if you understand"
+
+I had understood three times, and each time a little less than I believed. She stopped
+me in the middle of a command and asked me to say it with my own words. It took me one
+minute, and it was worth more than the last hour of work.
+
+What she wanted was smaller than what I was making. No title, no buttons, no card. You
+choose it, it opens, and it is yours. I kept adding things around the drawing so that
+the drawing would be complete, and it already was.

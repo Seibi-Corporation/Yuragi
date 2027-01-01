@@ -107,6 +107,7 @@ impl Diagram {
         if let Some(part) = widget.first() {
             self.group_with(*part, new);
         }
+        self.forget_walks(new);
         let all: Vec<_> = widget.iter().chain(new).copied().collect();
         self.show_state(&all, now);
     }

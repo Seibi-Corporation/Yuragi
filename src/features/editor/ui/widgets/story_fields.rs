@@ -27,7 +27,7 @@ impl StoryFields {
         let Some(was) = &shape.story else { return };
         let mut story = was.clone();
         ui.add_space(YuragiSpacing::GAP_8);
-        if StateFields::take_apart(ui, texts, state, (shape.id, was.kind)) {
+        if StateFields::take_apart(ui, texts, state, shape.id) {
             return;
         }
         ui.add_space(YuragiSpacing::GAP_12);

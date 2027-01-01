@@ -31,6 +31,7 @@
 | 13i | A drawing for each thing of a system: servers, databases, phones | Done |
 | 13j | The ready-made animations become pieces that a person changes and keeps | Done |
 | 13k | Things without a box, and their drawing opens in parts | Done |
+| 13l | A template opens in its loose pieces, with nothing over them | Done |
 | 13d | A computer from scratch: many more parts, in a tree of the library | Next |
 | 14 | Pages, layers, exports and recording | |
 
@@ -346,6 +347,15 @@ A system apart, in its own group of the library, in blocks and pixels.
   color, in every state, and it keeps its lines and its blocks.
 - A part that is copied goes to another animation: choose one of its parts and
   paste. It takes the steps of its new place.
+
+**Batch 13l, templates that open**
+
+- A system that is chosen in the panel comes already in its pieces: no card, no
+  title and no buttons. What is saved or shared is only the drawing.
+- It plays by itself while the diagram is used, and begins again. Any piece can
+  be taken out, and the rest still moves.
+- A click takes one piece. The algorithms that count with the numbers of the
+  person keep their card, and "Make it editable" opens them too.
 
 **Batch 13d, a computer from scratch**
 

@@ -8,15 +8,12 @@ use yuragi::features::editor::{
 
 fn words() -> UnfoldWords<'static> {
     UnfoldWords {
-        name: "jobs",
-        line: &|line| format!("{line:?}"),
         label: &|label| match label {
             Label::Worker => "worker",
             Label::Queue => "queue",
             _ => "other",
         },
         step: &|step| format!("step {step}"),
-        buttons: ["back", "play", "next"],
     }
 }
 
@@ -54,10 +51,8 @@ fn each_scene_of_every_story_is_a_state() {
         for (tag, scene) in states.iter().zip(&told) {
             diagram.show_state(&ids, tag.id);
             let seen = diagram.shapes().iter().filter(|shape| !shape.is_away()).count();
-            // The name, what happens, and the three buttons.
-            assert_eq!(seen, scene.tokens.len() + 5, "{kind:?} in {}", tag.id);
-            let line = format!("{:?}", scene.line);
-            assert!(diagram.shapes().iter().any(|shape| shape.text == line));
+            // Nothing else: no name, words nor buttons over them.
+            assert_eq!(seen, scene.tokens.len(), "{kind:?} in {}", tag.id);
             let lines = diagram.connectors().iter();
             let lines = lines.filter(|one| !one.look.away.contains(&tag.id)).count();
             let mut links: Vec<_> = scene.links.iter().map(|link| (link.from, link.to)).collect();
@@ -73,10 +68,21 @@ fn each_scene_of_every_story_is_a_state() {
 }
 
 #[test]
-fn its_buttons_go_from_a_state_to_another() {
-    let diagram = pieces(StoryKind::Tale(TaleKind::Jobs));
+fn the_pieces_of_a_script_go_from_a_state_to_another() {
+    let mut diagram = pieces(StoryKind::Tale(TaleKind::Jobs));
     let ids = all(&diagram);
-    let [back, play, next] = words().buttons.map(|name| find(&diagram, name));
+    diagram.remove_script(diagram.scripts()[0].id);
+    let [back, play, next] = ["other", "queue", "worker"].map(|name| find(&diagram, name));
+    let (seconds, curve) = (0.7, yuragi::core::motion::YuragiCurve::EASE_IN_OUT);
+    for (source, effect) in [
+        (back, Effect::PreviousState { seconds, curve }),
+        (play, Effect::EachState { seconds, rests: 0.9, curve }),
+        (next, Effect::NextState { seconds, curve }),
+    ] {
+        let script = diagram.add_script(source, Event::Pressed);
+        let slot = Slot { script, within: None, index: 0 };
+        diagram.add_block(slot, BlockKind::Do { target: source, effect });
+    }
     let mut player = Player::start(&diagram);
     let now = |player: &Player| player.diagram().state_now(&ids).id;
     player.press(next);
@@ -118,7 +124,8 @@ fn what_is_not_there_comes_little_by_little() {
     let mut player = Player::start(&diagram);
     let job = player.diagram().shapes().iter().find(|shape| shape.text == "1").unwrap().id;
     assert!(player.is_hidden(job) && !player.is_gone(job));
-    player.press(find(&diagram, "next"));
+    player.go_on(0.0);
+    player.go_on(1.0);
     assert!(!player.is_hidden(job));
     let came = |cue: &Cue| matches!(cue, Cue::Morph { was, .. } if was.id == job && was.is_away());
     assert!(player.take_cues().iter().any(came));

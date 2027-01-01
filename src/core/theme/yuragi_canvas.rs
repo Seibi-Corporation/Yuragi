@@ -170,8 +170,6 @@ impl YuragiCanvas {
     /// what goes from one place to another.
     pub const UNFOLDED: f32 = 8.0;
     pub const UNFOLDED_PILL: f32 = 5.0;
-    /// The words above and below a story that was taken apart.
-    pub const UNFOLDED_WORDS: [f32; 2] = [800.0, 48.0];
     /// How much of what is not there in a state is seen while it is drawn.
     pub const AWAY: f32 = 0.3;
     /// Between a shape and the connected one that a click creates.

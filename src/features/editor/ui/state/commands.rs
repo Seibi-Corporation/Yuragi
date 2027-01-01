@@ -88,7 +88,10 @@ impl EditorState {
 
     pub fn delete_selection(&mut self) {
         let ids = self.selection.ids().to_vec();
-        self.change(None, |diagram| diagram.remove(&ids));
+        self.change(None, |diagram| {
+            diagram.hand_over(&ids);
+            diagram.remove(&ids);
+        });
         self.selection.clear();
     }
 

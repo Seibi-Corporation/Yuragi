@@ -1,11 +1,10 @@
 //! A ready-made animation that a person changes and keeps as a template:
 //! `cargo test --test yuragi_tests film_of_template -- --ignored`.
 
-use egui::pos2;
 use egui_kittest::kittest::Queryable as _;
 use yuragi::core::l10n::AppLanguage;
 use yuragi::core::theme::YuragiSwatch;
-use yuragi::features::editor::{ObjectId, Reach, Shape, StoryKind, TaleKind};
+use yuragi::features::editor::{ObjectId, PanelGroup, Reach, Shape};
 use yuragi::features::settings::Appearance;
 
 use crate::helpers::film::Film;
@@ -68,10 +67,10 @@ fn paste_into_another(film: &mut Film) {
     let texts = AppLanguage::Spanish.texts();
     let editor = film.harness.state_mut().editor_mut();
     let before = editor.diagram().shapes().len();
-    let side = editor.diagram().bounds().unwrap().right();
-    editor.add_story(StoryKind::Tale(TaleKind::Topics), pos2(side + 480.0, 300.0));
+    editor.select([]);
     film.wait(10);
-    press(film, texts.editor_take_apart);
+    press(film, texts.tales_kind_topics);
+    film.wait(40);
     let editor = film.harness.state_mut().editor_mut();
     let second = editor.selection().ids().to_vec();
     editor.select([]);
@@ -80,7 +79,7 @@ fn paste_into_another(film: &mut Film) {
     let queue = find(film, |shape| {
         shape.tech.as_ref().is_some_and(|tech| tech.name == texts.tales_label_queue)
     });
-    click_on(film, queue, 2);
+    click_on(film, queue, 1);
     film.harness.state_mut().editor_mut().copy_selection();
     film.wait(16);
     let shapes = film.harness.state().editor().diagram().shapes();
@@ -89,7 +88,7 @@ fn paste_into_another(film: &mut Film) {
             && shape.tech.as_ref().is_some_and(|tech| tech.name == texts.tales_label_publisher)
     };
     let place = shapes.iter().find(|shape| wanted(shape)).unwrap().id;
-    click_on(film, place, 2);
+    click_on(film, place, 1);
     let editor = film.harness.state_mut().editor_mut();
     editor.paste();
     assert!(editor.diagram().shapes().len() > before + second.len());
@@ -101,11 +100,10 @@ fn paste_into_another(film: &mut Film) {
 fn film_of_template() {
     let texts = AppLanguage::Spanish.texts();
     let mut film = Film::new("template", Appearance::Light);
-    let editor = film.harness.state_mut().editor_mut();
-    editor.add_story(StoryKind::Tale(TaleKind::Jobs), pos2(400.0, 300.0));
-    film.wait(30);
-    press(&mut film, texts.editor_take_apart);
-    film.wait(40);
+    film.harness.state_mut().editor_mut().panel = PanelGroup::Stories;
+    film.wait(20);
+    press(&mut film, texts.tales_kind_jobs);
+    film.wait(50);
     let called = |name: &'static str| {
         move |shape: &Shape| shape.tech.as_ref().is_some_and(|tech| tech.name == name)
     };
@@ -140,9 +138,7 @@ fn film_of_template() {
     film.wait(4);
     film.harness.state_mut().editor_mut().fit_all();
     film.wait(20);
-    let play = find(&film, |shape| shape.text == texts.editor_take_apart_play);
-    click_on(&mut film, play, 1);
-    film.wait(230);
+    film.wait(260);
     film.harness.state_mut().editor_mut().stop_test();
     film.wait(10);
     click_on(&mut film, worker, 1);

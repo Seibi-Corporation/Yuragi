@@ -969,12 +969,6 @@ pub struct YuragiTexts {
     pub editor_take_apart: &'static str,
     /// Under the button that makes an animation editable.
     pub editor_take_apart_hint: &'static str,
-    /// Button of an animation that was made editable: the step before.
-    pub editor_take_apart_back: &'static str,
-    /// Button of an animation that was made editable: go through all its steps.
-    pub editor_take_apart_play: &'static str,
-    /// Button of an animation that was made editable: the next step.
-    pub editor_take_apart_next: &'static str,
     /// The name of a state that is a step of an animation.
     editor_step_template: &'static str,
     /// Which states take what the person changes.
@@ -3358,9 +3352,6 @@ impl YuragiTexts {
         editor_texture_size: "Size of the texture (%)",
         editor_take_apart: "Make it editable",
         editor_take_apart_hint: "It becomes loose pieces, with a state for each step. Then you can copy them, add more, and save it as your own template.",
-        editor_take_apart_back: "Back",
-        editor_take_apart_play: "Play",
-        editor_take_apart_next: "Next",
         editor_step_template: "step {number}",
         editor_reach: "Changes go to",
         editor_reach_this: "This state",
@@ -4795,9 +4786,6 @@ impl YuragiTexts {
         editor_texture_size: "Tamaño de la textura (%)",
         editor_take_apart: "Hacerla editable",
         editor_take_apart_hint: "Se vuelve piezas sueltas, con un estado por cada paso. Así las copias, agregas más y la guardas como plantilla tuya.",
-        editor_take_apart_back: "Atrás",
-        editor_take_apart_play: "Reproducir",
-        editor_take_apart_next: "Siguiente",
         editor_step_template: "paso {number}",
         editor_reach: "Los cambios van a",
         editor_reach_this: "Este estado",

@@ -8,6 +8,7 @@ use super::chip_names::chip_name;
 use super::cube_names::cube_name;
 use super::editor_names::kind_name;
 use super::panel_tile::PanelTile;
+use super::state_fields::template;
 use super::story_names::story_name;
 use super::techs_panel;
 use crate::core::l10n::YuragiTexts;
@@ -193,7 +194,12 @@ fn stories(ui: &mut Ui, texts: &YuragiTexts, state: &mut EditorState) {
         YuragiText::new(title, YuragiTypography::LABEL).show(ui);
         for kind in kinds {
             let response = PanelTile::story(ui, kind, story_name(kind, texts));
-            answer(ui, &response, state, || NewObject::Story(kind));
+            // A system opens in its pieces. The ones that count with numbers keep
+            // their card, where the person writes them.
+            answer(ui, &response, state, || match kind {
+                StoryKind::Tale(_) => NewObject::Widget(template(kind, texts)),
+                _ => NewObject::Story(kind),
+            });
         }
         ui.add_space(YuragiSpacing::GAP_12);
     }

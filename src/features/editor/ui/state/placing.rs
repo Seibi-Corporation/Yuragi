@@ -40,7 +40,13 @@ impl EditorState {
         let ids = self.selection.ids();
         let frames = ids.iter().filter_map(|id| Some(self.diagram.shape(*id)?.frame));
         if let Some(frame) = frames.reduce(Rect::union) {
-            self.camera.glide(|camera| camera.reveal(frame));
+            let size = frame.size() * self.camera.zoom();
+            let view = self.camera.view();
+            let fits = size.x <= view.width() && size.y <= view.height();
+            self.camera.glide(|camera| {
+                // A template can be larger than what is in view.
+                if fits { camera.reveal(frame) } else { camera.fit(frame) }
+            });
         }
     }
 

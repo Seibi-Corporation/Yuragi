@@ -20,6 +20,7 @@ mod diagram_groups;
 mod diagram_noises;
 mod diagram_renewal;
 mod diagram_scripts;
+mod diagram_walks;
 mod drawing;
 mod film;
 mod film_lines;

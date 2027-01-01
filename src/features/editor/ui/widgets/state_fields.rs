@@ -1,10 +1,11 @@
 use egui::Ui;
 
-use super::super::super::data::models::{ObjectId, Reach, Shape, StateTag, StoryKind};
-use super::super::super::data::services::{Line, UnfoldWords};
+use super::super::super::data::models::{
+    Diagram, ObjectId, Reach, Shape, StateTag, Story, StoryKind,
+};
+use super::super::super::data::services::{UnfoldWords, unfold};
 use super::super::state::EditorState;
 use super::editor_names::state_names;
-use super::story_names::{line_words, story_name};
 use super::tale_names::label_words;
 use crate::core::l10n::YuragiTexts;
 use crate::core::theme::{YuragiColors, YuragiIcons, YuragiSizes, YuragiSpacing, YuragiTypography};
@@ -69,7 +70,7 @@ impl StateFields {
         ui: &mut Ui,
         texts: &YuragiTexts,
         state: &mut EditorState,
-        (id, kind): (ObjectId, StoryKind),
+        id: ObjectId,
     ) -> bool {
         let button = YuragiButton::new(texts.editor_take_apart, YuragiButtonVariant::Primary);
         let is_asked = button.show(ui).clicked();
@@ -77,21 +78,19 @@ impl StateFields {
         let hint = YuragiText::new(texts.editor_take_apart_hint, YuragiTypography::CAPTION);
         hint.color(muted).show(ui);
         if is_asked {
-            let words = UnfoldWords {
-                name: story_name(kind, texts),
-                line: &|line: &Line| line_words(line, kind, texts),
-                label: &|label| label_words(label, texts),
-                step: &|step| texts.editor_step(&step.to_string()),
-                buttons: [
-                    texts.editor_take_apart_back,
-                    texts.editor_take_apart_play,
-                    texts.editor_take_apart_next,
-                ],
-            };
-            state.take_apart(id, &words);
+            let step = |step: usize| texts.editor_step(&step.to_string());
+            let label = |label| label_words(label, texts);
+            state.take_apart(id, &UnfoldWords { label: &label, step: &step });
         }
         is_asked
     }
+}
+
+/// A ready-made animation, open: its pieces, to do anything with them.
+pub fn template(kind: StoryKind, texts: &YuragiTexts) -> Diagram {
+    let label = |label| label_words(label, texts);
+    let step = |step: usize| texts.editor_step(&step.to_string());
+    unfold(&Story::new(kind), &UnfoldWords { label: &label, step: &step })
 }
 
 /// A list, and a button at each side of the steps to go one by one.

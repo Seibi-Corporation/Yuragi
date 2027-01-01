@@ -45,6 +45,7 @@ impl Diagram {
             return;
         }
         self.set_group(new, Some(group));
+        self.forget_walks(new);
         let copy = |id| was.iter().position(|one| *one == id).and_then(|at| new.get(at)).copied();
         let lines: Vec<_> = self
             .connectors()

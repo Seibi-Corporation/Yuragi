@@ -8,15 +8,12 @@ use yuragi::features::editor::{
 
 fn words() -> UnfoldWords<'static> {
     UnfoldWords {
-        name: "jobs",
-        line: &|line| format!("{line:?}"),
         label: &|label| match label {
             Label::Worker => "worker",
             Label::Queue => "queue",
             _ => "other",
         },
         step: &|step| format!("step {step}"),
-        buttons: ["back", "play", "next"],
     }
 }
 
@@ -61,7 +58,7 @@ fn a_part_of_an_animation_goes_to_another_one() {
     state.copy_selection();
     state.select(second.clone());
     state.show_state(2);
-    state.select([second[6]]);
+    state.select([second[1]]);
     state.paste();
     let new = state.selection().single().unwrap();
     assert!(state.diagram().group_of(new).contains(&second[0]));
@@ -72,11 +69,10 @@ fn a_part_of_an_animation_goes_to_another_one() {
     let frame = |state: &EditorState, id| state.diagram().shape(id).unwrap().frame;
     let others = second.iter().filter(|id| !state.diagram().shape(**id).unwrap().is_away());
     assert!(others.into_iter().all(|id| !frame(&state, *id).intersects(frame(&state, new))));
-    // It works with the buttons of its new widget.
+    // It moves with its new widget, and only once.
+    assert_eq!(state.diagram().scripts().len(), 2);
     let mut player = Player::start(state.diagram());
-    let next =
-        *second.iter().find(|id| state.diagram().shape(**id).unwrap().text == "next").unwrap();
-    player.press(next);
+    (0..30).for_each(|picture| player.go_on(f64::from(picture) / 20.0));
     assert_eq!(player.diagram().state_now(&[new]).id, 3);
     // Once more, beside the one that was pasted.
     state.paste();
@@ -104,7 +100,7 @@ fn a_loose_figure_can_join_an_animation() {
     let figure = state.add_shape(ShapeKind::Ellipse, pos2(2400.0, 0.0));
     state.select([figure]);
     state.copy_selection();
-    state.select([widget[6]]);
+    state.select([widget[1]]);
     state.paste();
     let new = state.selection().single().unwrap();
     assert!(state.diagram().group_of(new).contains(&widget[0]));

@@ -2,7 +2,7 @@
 
 use egui::{Pos2, Rect, Vec2};
 
-use super::super::super::data::models::{Background, Diagram, ObjectId};
+use super::super::super::data::models::{Background, Diagram, ObjectId, Reach};
 use super::super::super::data::services::{Snapping, cell_at, corner_of};
 use super::EditorState;
 use crate::core::theme::YuragiCanvas;
@@ -108,6 +108,10 @@ impl EditorState {
             ids
         });
         self.select(ids);
+        if content.shapes().iter().any(|shape| !shape.looks.is_empty()) {
+            // A piece that is put somewhere is there in all its states.
+            self.reach = Reach::All;
+        }
     }
 
     /// The same in the middle of the view, or in an empty diagram that was

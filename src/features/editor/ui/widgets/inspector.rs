@@ -242,7 +242,10 @@ fn groups(ui: &mut Ui, texts: &YuragiTexts, state: &mut EditorState) {
 
 /// Keeps the selection to use it again. The name starts as its first words.
 fn widget(ui: &mut Ui, texts: &YuragiTexts, state: &EditorState, library: &mut LibraryState) {
-    let first = state.selected_shapes().map(|one| one.text.as_str()).find(|text| !text.is_empty());
+    let things = state.selected_shapes().filter_map(|one| one.tech.as_ref());
+    let words = things.map(|tech| tech.name.as_str());
+    let words = words.chain(state.selected_shapes().map(|one| one.text.as_str()));
+    let first = words.into_iter().find(|text| !text.is_empty());
     let kind = state.selected_shapes().next().map(|shape| figure_name(shape, texts));
     let proposed = first.or(kind).unwrap_or_default();
     let muted = YuragiColors::of(ui.ctx()).muted;
