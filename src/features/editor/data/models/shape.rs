@@ -187,6 +187,9 @@ pub struct Shape {
     pub cube: Option<Cube>,
     pub story: Option<Story>,
     pub tech: Option<Tech>,
+    /// The number of its layer.
+    pub layer: u32,
+    pub is_locked: bool,
 }
 
 impl Shape {
@@ -216,6 +219,8 @@ impl Shape {
             cube: None,
             story: None,
             tech: None,
+            layer: 0,
+            is_locked: false,
         }
     }
 

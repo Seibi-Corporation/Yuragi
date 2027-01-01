@@ -40,6 +40,7 @@ mod from_text_test;
 mod gestures_test;
 mod groups_test;
 mod habits_test;
+mod layers_test;
 mod learn_test;
 mod lever_test;
 mod library_state_test;

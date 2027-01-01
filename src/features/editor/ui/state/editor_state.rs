@@ -72,6 +72,11 @@ pub struct EditorState {
     pub circuit_tree: CircuitTree,
     pub(super) compiling: Option<Compiling>,
     pub(super) svg: Option<super::SvgEditing>,
+    /// The layer that takes what is new.
+    pub(super) layer: u32,
+    pub layer_draft: Option<super::LayerDraft>,
+    /// The panel of the layers is open.
+    pub shows_layers: bool,
     /// What was seen of each page.
     pub(super) page_views: std::collections::HashMap<u32, Camera>,
     pub page_draft: Option<super::PageDraft>,
@@ -210,7 +215,9 @@ impl EditorState {
     }
 
     pub fn select_all(&mut self) {
-        let ids: Vec<_> = self.diagram.shapes().iter().map(|shape| shape.id).collect();
+        let diagram = &self.diagram;
+        let all = diagram.shapes().iter().filter(|shape| !diagram.is_out_of_reach(shape));
+        let ids: Vec<_> = all.map(|shape| shape.id).collect();
         self.select(ids);
     }
 
@@ -230,6 +237,7 @@ impl EditorState {
         let result = edit(&mut self.diagram);
         self.diagram.carry_states(&before, self.reach);
         to_cells(&mut self.diagram);
+        self.diagram.settle(&before, self.layer());
         if self.diagram != before {
             self.stage.follow_change(&before, &self.diagram);
             self.history.record(before, change);

@@ -19,7 +19,8 @@ use super::texture_fields::TextureFields;
 use super::widget_fields::WidgetFields;
 use crate::core::l10n::YuragiTexts;
 use crate::core::theme::{
-    YuragiCanvas, YuragiColors, YuragiSpacing, YuragiSwatch, YuragiTheme, YuragiTypography,
+    YuragiCanvas, YuragiColors, YuragiIcons, YuragiSpacing, YuragiSwatch, YuragiTheme,
+    YuragiTypography,
 };
 use crate::core::widgets::{
     YuragiButton, YuragiButtonVariant, YuragiChoice, YuragiNumberField, YuragiSelect,
@@ -48,6 +49,9 @@ impl Inspector {
             };
             YuragiText::new(&title, YuragiTypography::TITLE_3).show(ui);
             ui.add_space(YuragiSpacing::GAP_8);
+            if state.selected_shapes().next().is_some() && lock(ui, texts, state) {
+                return;
+            }
             // What is changed is of a state, so it is said before anything else.
             let has_states = state.diagram().states(&state.selected_widget()).len() > 1;
             if has_states {
@@ -126,6 +130,28 @@ impl Inspector {
         let scroll = ScrollArea::vertical().auto_shrink(false);
         scroll.show(ui, |ui| inset.show(ui, content));
     }
+}
+
+/// Locks the selection or lets it go. Says if there is nothing else to change.
+fn lock(ui: &mut Ui, texts: &YuragiTexts, state: &mut EditorState) -> bool {
+    let is_locked = state.has_locked();
+    let (icon, label) = if is_locked {
+        (YuragiIcons::LOCK, texts.layers_let_go_it)
+    } else {
+        (YuragiIcons::LOCK_OPEN, texts.layers_lock_it)
+    };
+    let button = YuragiButton::new(label, YuragiButtonVariant::Secondary).icon(icon);
+    if button.show(ui).clicked() {
+        state.turn_lock();
+    }
+    let is_all = state.selected_shapes().all(|shape| shape.is_locked);
+    if is_all {
+        let muted = YuragiColors::of(ui.ctx()).muted;
+        let hint = YuragiText::new(texts.layers_locked_hint, YuragiTypography::CAPTION);
+        hint.color(muted).show(ui);
+    }
+    ui.add_space(YuragiSpacing::GAP_8);
+    is_all
 }
 
 /// What it does is told in the panel of the blocks.

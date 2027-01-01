@@ -152,7 +152,7 @@ impl DeskState {
     const fn least(kind: PanelKind) -> f32 {
         match kind {
             PanelKind::Shapes => YuragiSizes::SHAPES_PANEL,
-            PanelKind::Selection => YuragiSizes::INSPECTOR,
+            PanelKind::Selection | PanelKind::Layers => YuragiSizes::INSPECTOR,
             PanelKind::Blocks | PanelKind::Film => YuragiSizes::DESK_WIDE,
         }
     }

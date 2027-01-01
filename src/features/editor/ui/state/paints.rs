@@ -2,7 +2,7 @@
 
 use egui::{Pos2, Rect, Vec2, pos2};
 
-use super::super::super::data::models::{Contour, Knot, ObjectId, Paint, ShapeKind};
+use super::super::super::data::models::{Contour, Knot, ObjectId, Paint, Shape, ShapeKind};
 use super::super::super::data::services::{DrawingMaker, SvgWriter, seen_paint};
 use super::{Change, EditorState};
 use crate::core::theme::YuragiTheme;
@@ -34,7 +34,8 @@ impl EditorState {
     /// Every selected thing is a figure that can have colors of its own.
     #[must_use]
     pub fn can_paint(&self) -> bool {
-        self.selected_shapes().next().is_some() && self.selected_shapes().all(SvgWriter::can_write)
+        let can = |shape: &Shape| SvgWriter::can_write(shape) && !shape.is_locked;
+        self.selected_shapes().next().is_some() && self.selected_shapes().all(can)
     }
 
     /// The colors of the first one, and if they are its own.

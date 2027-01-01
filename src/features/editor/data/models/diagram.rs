@@ -4,8 +4,8 @@ use std::sync::Arc;
 use egui::{Rect, Vec2};
 
 use super::{
-    Background, Book, Chip, Connector, ConnectorLook, End, Film, KeptNoise, NoiseId, ObjectId,
-    OwnAnimation, OwnId, Pin, Script, Shape, ShapeKind, Shapes,
+    Background, Book, Chip, Connector, ConnectorLook, End, Film, KeptNoise, Layer, NoiseId,
+    ObjectId, OwnAnimation, OwnId, Pin, Script, Shape, ShapeKind, Shapes, Stash,
 };
 use crate::core::theme::YuragiSwatch;
 
@@ -24,6 +24,8 @@ pub struct Diagram {
     pub(super) last_id: u32,
     /// The other pages, and which one this is.
     pub(super) book: Arc<Book>,
+    pub(super) layers: Arc<Vec<Layer>>,
+    pub(super) hidden: Arc<Stash>,
     pub background: Background,
 }
 
@@ -172,7 +174,7 @@ impl Diagram {
     /// Adds a copy of everything another diagram has, moved. Returns the new
     /// shapes; its groups are kept, apart from the ones that are here.
     pub fn insert(&mut self, other: &Self, by: Vec2) -> Vec<ObjectId> {
-        let last = self.shapes.iter().filter_map(|shape| shape.group).max().unwrap_or_default();
+        let last = self.last_group().unwrap_or_default();
         let mut own = HashMap::new();
         for (id, animation) in other.animations.iter() {
             own.insert(*id, self.own_like(animation));
@@ -218,6 +220,7 @@ impl Diagram {
     #[must_use]
     pub fn only(&self, ids: &[ObjectId]) -> Self {
         let mut part = self.alone();
+        (part.layers, part.hidden) = (Arc::default(), Arc::default());
         let ids: HashSet<_> = ids.iter().collect();
         let all = self.shapes.iter().map(|shape| shape.id);
         let rest: Vec<_> = all.filter(|id| !ids.contains(id)).collect();

@@ -9,7 +9,7 @@ use super::desk_panels::DeskPanels;
 use super::studio_panels::StudioPanels;
 use crate::core::l10n::YuragiTexts;
 use crate::core::shortcuts::{YuragiAction, YuragiKeys};
-use crate::core::theme::{YuragiBorders, YuragiColors, YuragiSpacing};
+use crate::core::theme::{YuragiBorders, YuragiColors, YuragiSizes, YuragiSpacing};
 
 /// What shows on the right while nothing is selected.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -69,8 +69,11 @@ impl EditorPanels {
 
     /// The tabs of the pages, over the bar.
     pub fn pages(&self, ui: &mut Ui, content: impl FnOnce(&mut Ui)) {
-        let bar = Panel::bottom("editor_pages").show_separator_line(false).frame(self.frame);
-        bar.show(ui, content);
+        // Always the same, or the canvas would jump with them.
+        let margin = YuragiSpacing::GAP_4;
+        let size = YuragiSizes::CONTROL + 2.0 * (margin + margin);
+        let bar = Panel::bottom("editor_pages").exact_size(size).resizable(false);
+        bar.show_separator_line(false).frame(self.frame.inner_margin(margin)).show(ui, content);
     }
 
     /// Everything between the bars. Says if the person wants the library.

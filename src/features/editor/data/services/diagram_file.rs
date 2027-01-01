@@ -1,4 +1,4 @@
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
 use std::path::PathBuf;
 
 use base64::Engine as _;
@@ -6,8 +6,8 @@ use base64::prelude::BASE64_STANDARD;
 use serde::{Deserialize, Serialize};
 
 use super::super::models::{
-    Background, Connector, Diagram, Film, ObjectId, OwnAnimation, OwnId, Picture, Rule, Script,
-    Shape, WorkDraft,
+    Background, Connector, Diagram, Film, Layer, ObjectId, OwnAnimation, OwnId, Picture, Rule,
+    Script, Shape, WorkDraft,
 };
 use super::shape_entry::ShapeEntry;
 use super::{PictureReader, SoundsFile};
@@ -47,6 +47,9 @@ pub struct DiagramFile {
     /// Each photo once, in base 64.
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pictures: Vec<String>,
+    /// When there is more than one. An older app opens the file without them.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    layers: Vec<Layer>,
     /// When there are several, all of them are here, and nothing out of them.
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pages: Vec<PageEntry>,
@@ -82,6 +85,8 @@ impl DiagramFile {
     }
 
     fn from_page(diagram: &Diagram) -> Self {
+        let layers = Some(diagram.layers()).filter(|layers| *layers != [Layer::default()]);
+        let diagram = &diagram.whole();
         let mut pictures: Vec<&Picture> = Vec::new();
         let mut place = |picture| {
             pictures.iter().position(|one| *one == picture).unwrap_or_else(|| {
@@ -106,6 +111,7 @@ impl DiagramFile {
             sounds: SoundsFile::from_diagram(diagram),
             film: Some(diagram.film().clone()).filter(|film| *film != Film::default()),
             pictures: pictures.iter().map(|one| BASE64_STANDARD.encode(one.bytes())).collect(),
+            layers: layers.unwrap_or_default(),
             pages: Vec::new(),
             page: 0,
         }
@@ -139,7 +145,13 @@ impl DiagramFile {
             let diagram = Diagram::from_contents(pages, self.page).ok_or(Failure::Unreadable)?;
             return Ok(WorkDraft { diagram, path: self.path });
         }
-        let mut last = self.last_id();
+        let last_id = self.last_id();
+        let layers = self.layers;
+        let ids: BTreeSet<_> = layers.iter().map(|layer| layer.id).collect();
+        if ids.len() != layers.len() {
+            return Err(Failure::Unreadable);
+        }
+        let mut last = last_id;
         let mut scripts = self.scripts;
         scripts.extend(self.rules.iter().map(|rule| {
             Script::from_rule(rule, || {
@@ -176,6 +188,10 @@ impl DiagramFile {
             .and_then(|mut diagram| {
                 let fits =
                     diagram.set_noises(noises) && film.is_none_or(|film| diagram.set_film(film));
+                // The last thing: what is hidden has to be right too.
+                if !layers.is_empty() {
+                    diagram.set_layers(layers);
+                }
                 fits.then_some(diagram)
             })
             .ok_or(Failure::Unreadable)?;

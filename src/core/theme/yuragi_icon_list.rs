@@ -68,5 +68,9 @@ impl YuragiIcons {
         Self::SVG,
         Self::PANELS,
         Self::PAGES,
+        Self::EYE,
+        Self::EYE_CLOSED,
+        Self::LOCK,
+        Self::LOCK_OPEN,
     ];
 }

@@ -1,0 +1,112 @@
+{
+  "@@locale": "en",
+  "layersTitle": "Layers",
+  "@layersTitle": {
+    "description": "Name of the panel of the layers of a page."
+  },
+  "layersHint": "What is new goes to the one that is chosen.",
+  "@layersHint": {
+    "description": "Under the title of the layers."
+  },
+  "layersNumber": "Layer {number}",
+  "@layersNumber": {
+    "description": "The name of a layer that has none.",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "layersCount": "{name} ({count})",
+  "@layersCount": {
+    "description": "A layer, and how many things it has.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "layersShow": "Show “{name}”",
+  "@layersShow": {
+    "description": "Button of a hidden layer.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "layersHide": "Hide “{name}”",
+  "@layersHide": {
+    "description": "Button of a layer that is seen.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "layersLock": "Lock “{name}”",
+  "@layersLock": {
+    "description": "Button: nothing in the layer can be changed.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "layersLetGo": "Unlock “{name}”",
+  "@layersLetGo": {
+    "description": "Button: what is in the layer can be changed again.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "layersName": "Name of the layer",
+  "@layersName": {
+    "description": "Field."
+  },
+  "layersNew": "New layer",
+  "@layersNew": {
+    "description": "Button: one more layer."
+  },
+  "layersTake": "Bring the selection here",
+  "@layersTake": {
+    "description": "Button: what is selected goes to this layer."
+  },
+  "layersRename": "Change its name",
+  "@layersRename": {
+    "description": "Button of a layer."
+  },
+  "layersUp": "Move it up",
+  "@layersUp": {
+    "description": "Button: the layer goes over the next one."
+  },
+  "layersDown": "Move it down",
+  "@layersDown": {
+    "description": "Button: the layer goes under the one before."
+  },
+  "layersRemove": "Take the layer out",
+  "@layersRemove": {
+    "description": "Button: its things go to another layer."
+  },
+  "layersLockIt": "Lock",
+  "@layersLockIt": {
+    "description": "Button: what is selected cannot be changed."
+  },
+  "layersLetGoIt": "Unlock",
+  "@layersLetGoIt": {
+    "description": "Button: what is selected can be changed again."
+  },
+  "layersTurnLock": "Lock or unlock",
+  "@layersTurnLock": {
+    "description": "An action with keys."
+  },
+  "layersLockedHint": "It stays as it is: it does not move, change or go away.",
+  "@layersLockedHint": {
+    "description": "Under the button, when what is selected is locked."
+  }
+}

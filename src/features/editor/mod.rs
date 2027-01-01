@@ -8,12 +8,12 @@ pub use data::models::{
     Clip, Condition, Connector, ConnectorLook, Contour, Cube, CubeKind, Desk, DeskPlace,
     DevicePlaces, Diagram, Drawing, Effect, End, Event, Expression, Fade, Film, FilmGrip, FilmLine,
     FilmPiece, FilmPoint, FilmProperty, Flow, Formula, FormulaTarget, GestureKind, GestureMove,
-    Gestures, Knot, Label, Lesson, LessonStep, Library, LineStyle, LineWay, Looks, Noise, NoiseId,
-    ObjectId, OwnAnimation, OwnId, Page, Paint, PanelKind, PanelSpot, Pattern, Picture, Pin, PinId,
-    Pose, Reach, Reading, ReadyNoise, Recipe, Rule, SavedCurve, Script, Shape, ShapeKind, ShiftWay,
-    Side, Signal, Skin, Slot, Sound, SoundClip, StateTag, Step, Story, StoryKind, TaleKind, Tech,
-    TechKind, TechMove, Texture, Tip, Track, Trick, TrickKind, TrickWay, Wave, WaveForm, Way,
-    Widget, WorkDraft,
+    Gestures, Knot, Label, Layer, Lesson, LessonStep, Library, LineStyle, LineWay, Looks, Noise,
+    NoiseId, ObjectId, OwnAnimation, OwnId, Page, Paint, PanelKind, PanelSpot, Pattern, Picture,
+    Pin, PinId, Pose, Reach, Reading, ReadyNoise, Recipe, Rule, SavedCurve, Script, Shape,
+    ShapeKind, ShiftWay, Side, Signal, Skin, Slot, Sound, SoundClip, StateTag, Step, Story,
+    StoryKind, TaleKind, Tech, TechKind, TechMove, Texture, Tip, Track, Trick, TrickKind, TrickWay,
+    Wave, WaveForm, Way, Widget, WorkDraft,
 };
 pub use data::repositories::{
     DeskRepository, DiagramRepository, FileDeskRepository, FileDiagramRepository,

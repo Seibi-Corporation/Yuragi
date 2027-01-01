@@ -140,4 +140,5 @@ fn editor_desk() {
 fn editor_pages() {
     every_scene("editor_pages", Scene::open_pages);
     every_scene("editor_pages_menu", Scene::open_pages_menu);
+    every_scene("editor_layers", Scene::open_layers);
 }

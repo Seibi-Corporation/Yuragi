@@ -54,7 +54,7 @@ fn every_shape_and_connector_shows_its_ring() {
 fn every_control_of_the_inspector_shows_its_ring() {
     // The same, with 4 more commands, 4 fields, 7 colors, and the name and
     // button of a widget.
-    walk(Scene::open_selected, 74);
+    walk(Scene::open_selected, 75);
 }
 
 #[test]
@@ -67,7 +67,7 @@ fn every_control_of_the_background_shows_its_ring() {
 fn every_control_of_the_widgets_shows_its_ring() {
     // The ones of the drawn diagram, 5 more commands, 2 of the widget in the
     // panel, 7 colors, group, and the name and button of a widget.
-    walk(Scene::open_widgets, 78);
+    walk(Scene::open_widgets, 79);
 }
 
 #[test]
@@ -80,7 +80,7 @@ fn every_option_of_the_settings_shows_its_ring() {
 fn every_field_of_an_action_shows_its_ring() {
     // The bars, the panel and the drawing, with the 4 lists and 2 buttons of
     // an action.
-    walk(Scene::open_circuit, 71);
+    walk(Scene::open_circuit, 72);
 }
 
 #[test]
@@ -105,7 +105,7 @@ fn every_control_of_the_animations_shows_its_ring() {
 #[test]
 fn every_shortcut_shows_its_ring() {
     // The search, 29 actions and done.
-    walk(Scene::open_shortcuts, 37);
+    walk(Scene::open_shortcuts, 39);
 }
 
 #[test]
@@ -142,15 +142,15 @@ fn every_control_of_a_widget_on_the_table_shows_its_ring() {
 
 #[test]
 fn every_photo_shows_its_ring() {
-    walk(Scene::open_pictures, 69);
+    walk(Scene::open_pictures, 70);
 }
 
 #[test]
 fn every_control_of_the_points_shows_its_ring() {
-    walk(Scene::open_points, 80);
+    walk(Scene::open_points, 81);
 }
 
 #[test]
 fn every_control_of_the_pins_shows_its_ring() {
-    walk(Scene::open_pins, 69);
+    walk(Scene::open_pins, 70);
 }

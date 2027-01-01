@@ -37,6 +37,7 @@ impl DeskMenu {
             PanelKind::Shapes | PanelKind::Selection => !desk.spot(kind).is_hidden,
             PanelKind::Blocks => state.blocks().is_open,
             PanelKind::Film => state.reel.is_open,
+            PanelKind::Layers => state.shows_layers,
         }
     }
 
@@ -46,6 +47,7 @@ impl DeskMenu {
             PanelKind::Shapes | PanelKind::Selection => desk.hide(kind, !is_on),
             PanelKind::Blocks if state.blocks().is_open != is_on => state.toggle_blocks(),
             PanelKind::Film if state.reel.is_open != is_on => state.toggle_film(),
+            PanelKind::Layers => state.shows_layers = is_on,
             _ => {}
         }
     }

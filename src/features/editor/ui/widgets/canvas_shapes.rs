@@ -23,6 +23,11 @@ pub fn show(
     let in_view = InView::of(ui, &state.camera);
     let shapes = in_view.pick(state.diagram().shapes(), |shape| shape.id, |one| Some(one.frame));
     for shape in &shapes {
+        if state.diagram().is_out_of_reach(shape) {
+            // The pointer and the keyboard go through it.
+            paint(ui, shape, state);
+            continue;
+        }
         let frame = state.camera.rect_to_screen(state.stage.frame(shape));
         let response = ui.interact(frame, object_id(shape.id), Sense::click_and_drag());
         let is_selected = state.selection().contains(shape.id);

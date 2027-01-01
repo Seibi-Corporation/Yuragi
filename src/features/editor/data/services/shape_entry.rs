@@ -59,6 +59,15 @@ pub struct ShapeEntry {
     story: Option<Story>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     tech: Option<Tech>,
+    #[serde(default, skip_serializing_if = "is_first")]
+    layer: u32,
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    is_locked: bool,
+}
+
+#[expect(clippy::trivially_copy_pass_by_ref, reason = "serde")]
+const fn is_first(layer: &u32) -> bool {
+    *layer == 0
 }
 
 /// Most shapes have no level, and their files need not say so.
@@ -97,6 +106,8 @@ impl ShapeEntry {
             cube: shape.cube,
             story: shape.story.clone(),
             tech: shape.tech.clone(),
+            layer: shape.layer,
+            is_locked: shape.is_locked,
         }
     }
 
@@ -162,6 +173,8 @@ impl ShapeEntry {
             cube: self.cube,
             story: self.story,
             tech: self.tech,
+            layer: self.layer,
+            is_locked: self.is_locked,
             cells: self.cells,
             code: self.code,
         })

@@ -32,7 +32,9 @@ pub struct PointsEditing {
 impl EditorState {
     /// Shows the points of a figure, which becomes a drawing.
     pub fn edit_points(&mut self, id: ObjectId) {
-        let Some(shape) = self.diagram.shape(id) else { return };
+        let Some(shape) = self.diagram.shape(id).filter(|_| !self.diagram.is_locked(id)) else {
+            return;
+        };
         if shape.kind != ShapeKind::Drawing {
             let Some(contours) = DrawingMaker::contours(shape) else { return };
             let before = self.diagram.clone();
@@ -202,7 +204,7 @@ impl EditorState {
         self.selected_shapes().nth(1).is_some()
             && self
                 .selected_shapes()
-                .all(|shape| shape.kind.has_points() && shape.picture.is_none())
+                .all(|shape| shape.kind.has_points() && shape.picture.is_none() && !shape.is_locked)
     }
 
     /// Makes one figure of the selected ones. The one below keeps its look and

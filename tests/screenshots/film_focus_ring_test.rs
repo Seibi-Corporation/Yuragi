@@ -7,7 +7,7 @@ use crate::helpers::Scene;
 #[test]
 fn the_video_shows_its_ring() {
     walk(Scene::open_video, 5);
-    walk(Scene::open_video_strip, 111);
+    walk(Scene::open_video_strip, 112);
 }
 
 #[test]
@@ -24,26 +24,26 @@ fn every_control_of_the_workshop_shows_its_ring() {
 fn a_part_of_mine_shows_its_ring() {
     // 21 of the bars and the panel, 15 to add, 21 of the part, 4 shapes and 2
     // connectors.
-    walk(Scene::open_own_part, 69);
+    walk(Scene::open_own_part, 70);
 }
 
 #[test]
 fn every_piece_of_the_timeline_shows_its_ring() {
     // The timeline has 10 of its own, 3 bars and 7 movements. The fields of the
     // one that is selected are 9, and the ones of this moment 6.
-    walk(Scene::open_film, 110);
+    walk(Scene::open_film, 111);
 }
 
 #[test]
 fn every_point_of_a_curve_shows_its_ring() {
     // The timeline has 10 of its own, a bar, what unfolds it and 15 points.
-    walk(Scene::open_film_curves, 108);
+    walk(Scene::open_film_curves, 109);
 }
 
 #[test]
 fn an_empty_timeline_shows_its_ring() {
     // The timeline has 7 of its own: 3 of the time, 2 of the sound and 2 to add.
-    walk(Scene::open_empty_film, 77);
+    walk(Scene::open_empty_film, 78);
 }
 
 #[test]
@@ -57,7 +57,7 @@ fn every_sound_of_the_timeline_shows_its_ring() {
 fn the_code_of_the_studio_shows_its_ring() {
     // The bars have 19, the tabs 6, the code, 5 of the drawing, 7 below it and
     // 29 of the figure.
-    walk(Scene::open_studio_rig, 72);
+    walk(Scene::open_studio_rig, 73);
 }
 
 #[test]
@@ -70,7 +70,7 @@ fn the_shapes_of_the_studio_show_their_ring() {
 fn the_tracks_of_the_studio_show_their_ring() {
     // 19 of the bars, 4 tabs, 7 of the timeline, 3 bars, 7 movements, 5 of the
     // drawing, 7 below it and 29 of the figure.
-    walk(Scene::open_studio_assets, 86);
+    walk(Scene::open_studio_assets, 87);
 }
 
 #[test]

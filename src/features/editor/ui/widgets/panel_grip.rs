@@ -24,6 +24,7 @@ pub const fn panel_name<'a>(kind: PanelKind, texts: &YuragiTexts) -> &'a str {
         PanelKind::Selection => texts.desk_selection,
         PanelKind::Blocks => texts.desk_blocks,
         PanelKind::Film => texts.desk_film,
+        PanelKind::Layers => texts.layers_title,
     }
 }
 

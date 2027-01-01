@@ -1215,6 +1215,44 @@ pub struct YuragiTexts {
     pub gallery_notice_warning: &'static str,
     /// DEV ONLY: sample error notice
     pub gallery_notice_error: &'static str,
+    /// Name of the panel of the layers of a page.
+    pub layers_title: &'static str,
+    /// Under the title of the layers.
+    pub layers_hint: &'static str,
+    /// The name of a layer that has none.
+    layers_number_template: &'static str,
+    /// A layer, and how many things it has.
+    layers_count_template: &'static str,
+    /// Button of a hidden layer.
+    layers_show_template: &'static str,
+    /// Button of a layer that is seen.
+    layers_hide_template: &'static str,
+    /// Button: nothing in the layer can be changed.
+    layers_lock_template: &'static str,
+    /// Button: what is in the layer can be changed again.
+    layers_let_go_template: &'static str,
+    /// Field.
+    pub layers_name: &'static str,
+    /// Button: one more layer.
+    pub layers_new: &'static str,
+    /// Button: what is selected goes to this layer.
+    pub layers_take: &'static str,
+    /// Button of a layer.
+    pub layers_rename: &'static str,
+    /// Button: the layer goes over the next one.
+    pub layers_up: &'static str,
+    /// Button: the layer goes under the one before.
+    pub layers_down: &'static str,
+    /// Button: its things go to another layer.
+    pub layers_remove: &'static str,
+    /// Button: what is selected cannot be changed.
+    pub layers_lock_it: &'static str,
+    /// Button: what is selected can be changed again.
+    pub layers_let_go_it: &'static str,
+    /// An action with keys.
+    pub layers_turn_lock: &'static str,
+    /// Under the button, when what is selected is locked.
+    pub layers_locked_hint: &'static str,
     /// What the tool New does, in a line
     pub learn_about_new: &'static str,
     /// What the tool Open does, in a line
@@ -3741,6 +3779,25 @@ impl YuragiTexts {
         gallery_notice_success: "Your widget was saved.",
         gallery_notice_warning: "This text is hard to read. Use a darker color.",
         gallery_notice_error: "The file was not opened.",
+        layers_title: "Layers",
+        layers_hint: "What is new goes to the one that is chosen.",
+        layers_number_template: "Layer {number}",
+        layers_count_template: "{name} ({count})",
+        layers_show_template: "Show “{name}”",
+        layers_hide_template: "Hide “{name}”",
+        layers_lock_template: "Lock “{name}”",
+        layers_let_go_template: "Unlock “{name}”",
+        layers_name: "Name of the layer",
+        layers_new: "New layer",
+        layers_take: "Bring the selection here",
+        layers_rename: "Change its name",
+        layers_up: "Move it up",
+        layers_down: "Move it down",
+        layers_remove: "Take the layer out",
+        layers_lock_it: "Lock",
+        layers_let_go_it: "Unlock",
+        layers_turn_lock: "Lock or unlock",
+        layers_locked_hint: "It stays as it is: it does not move, change or go away.",
         learn_about_new: "Starts with an empty sheet. It asks before it lets go of what is not saved.",
         learn_about_open: "Brings a diagram that you saved.",
         learn_about_save: "Keeps the diagram in a file of your computer.",
@@ -5308,6 +5365,25 @@ impl YuragiTexts {
         gallery_notice_success: "Tu widget se guardó.",
         gallery_notice_warning: "Este texto cuesta leerse. Usa un color más oscuro.",
         gallery_notice_error: "El archivo no se abrió.",
+        layers_title: "Capas",
+        layers_hint: "Lo nuevo va a la que esté elegida.",
+        layers_number_template: "Capa {number}",
+        layers_count_template: "{name} ({count})",
+        layers_show_template: "Mostrar «{name}»",
+        layers_hide_template: "Ocultar «{name}»",
+        layers_lock_template: "Bloquear «{name}»",
+        layers_let_go_template: "Desbloquear «{name}»",
+        layers_name: "Nombre de la capa",
+        layers_new: "Capa nueva",
+        layers_take: "Traer aquí la selección",
+        layers_rename: "Cambiar su nombre",
+        layers_up: "Subirla",
+        layers_down: "Bajarla",
+        layers_remove: "Quitar la capa",
+        layers_lock_it: "Bloquear",
+        layers_let_go_it: "Desbloquear",
+        layers_turn_lock: "Bloquear o desbloquear",
+        layers_locked_hint: "Se queda como está: no se mueve, no cambia y no se borra.",
         learn_about_new: "Empieza en una hoja en blanco. Te pregunta antes de soltar lo que no guardaste.",
         learn_about_open: "Trae un diagrama que guardaste.",
         learn_about_save: "Guarda el diagrama en un archivo de tu computadora.",
@@ -6572,6 +6648,42 @@ impl YuragiTexts {
     #[must_use]
     pub fn gallery_last_pressed(&self, name: &str) -> String {
         self.gallery_last_pressed_template.replace("{name}", name)
+    }
+
+    /// The name of a layer that has none.
+    #[must_use]
+    pub fn layers_number(&self, number: &str) -> String {
+        self.layers_number_template.replace("{number}", number)
+    }
+
+    /// A layer, and how many things it has.
+    #[must_use]
+    pub fn layers_count(&self, name: &str, count: &str) -> String {
+        self.layers_count_template.replace("{name}", name).replace("{count}", count)
+    }
+
+    /// Button of a hidden layer.
+    #[must_use]
+    pub fn layers_show(&self, name: &str) -> String {
+        self.layers_show_template.replace("{name}", name)
+    }
+
+    /// Button of a layer that is seen.
+    #[must_use]
+    pub fn layers_hide(&self, name: &str) -> String {
+        self.layers_hide_template.replace("{name}", name)
+    }
+
+    /// Button: nothing in the layer can be changed.
+    #[must_use]
+    pub fn layers_lock(&self, name: &str) -> String {
+        self.layers_lock_template.replace("{name}", name)
+    }
+
+    /// Button: what is in the layer can be changed again.
+    #[must_use]
+    pub fn layers_let_go(&self, name: &str) -> String {
+        self.layers_let_go_template.replace("{name}", name)
     }
 
     /// Which step of a lesson it is

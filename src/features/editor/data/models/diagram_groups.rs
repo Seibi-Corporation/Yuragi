@@ -15,8 +15,8 @@ impl Diagram {
 
     /// Makes them move as one, out of any group they were in.
     pub fn group(&mut self, ids: &[ObjectId]) {
-        let last = self.shapes.iter().filter_map(|shape| shape.group).max();
-        self.set_group(ids, Some(last.unwrap_or_default() + 1));
+        let last = self.last_group().unwrap_or_default();
+        self.set_group(ids, Some(last + 1));
     }
 
     /// Puts shapes beside another one, in its group or in a new one.

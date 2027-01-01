@@ -6,8 +6,8 @@ use egui::{
 use super::super::super::data::models::{DeskPlace, PanelKind};
 use super::super::state::{DeskState, EditorState, LibraryState};
 use super::super::widgets::{
-    BackgroundPanel, BlocksPanel, DeskMenu, FilmPanel, Inspector, PanelGrip, PartsPanel,
-    ShapesPanel, SoundFields, edge, panel_name,
+    BackgroundPanel, BlocksPanel, DeskMenu, FilmPanel, Inspector, LayersPanel, PanelGrip,
+    PartsPanel, ShapesPanel, SoundFields, edge, panel_name,
 };
 use super::editor_panels::{EditorPanels, Side};
 use crate::core::l10n::YuragiTexts;
@@ -61,6 +61,7 @@ impl DeskPanels<'_> {
             }
             PanelKind::Blocks => self.state.blocks().is_open,
             PanelKind::Film => self.state.reel.is_open,
+            PanelKind::Layers => self.state.shows_layers,
         }
     }
 
@@ -101,7 +102,7 @@ impl DeskPanels<'_> {
                 (YuragiSizes::DESK_LOW * 2.0).min(window.height() * YuragiSizes::DESK_USUAL)
             }
             (PanelKind::Shapes, _) => YuragiSizes::SHAPES_PANEL,
-            (PanelKind::Selection, _) => YuragiSizes::INSPECTOR,
+            (PanelKind::Selection | PanelKind::Layers, _) => YuragiSizes::INSPECTOR,
             (PanelKind::Blocks | PanelKind::Film, _) => {
                 YuragiSizes::BLOCKS.min(window.width() * YuragiSizes::BLOCKS_MOST)
             }
@@ -133,6 +134,7 @@ impl DeskPanels<'_> {
             }
             PanelKind::Blocks => BlocksPanel::show(ui, texts, state, library),
             PanelKind::Film => FilmPanel::show(ui, texts, state, library),
+            PanelKind::Layers => LayersPanel::show(ui, texts, state),
             PanelKind::Selection => {
                 // A field as wide as the window would be hard to follow.
                 ui.set_max_width(ui.available_width().min(YuragiSizes::BLOCKS));

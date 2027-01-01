@@ -60,6 +60,7 @@ mod gesture_fields;
 mod help;
 mod in_view;
 mod inspector;
+mod layers_panel;
 mod lesson_card;
 mod lesson_guide;
 mod lesson_words;
@@ -170,6 +171,7 @@ pub use video_window::VideoWindow;
 pub use workshop_bar::{WorkshopAnswer, WorkshopBar};
 
 pub use desk_menu::DeskMenu;
+pub use layers_panel::LayersPanel;
 pub use pages_menu::page_tabs;
 pub use panel_grip::{PanelGrip, edge, panel_name};
 pub use svg_window::SvgWindow;

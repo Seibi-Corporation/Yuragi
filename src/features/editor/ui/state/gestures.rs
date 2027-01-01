@@ -90,14 +90,16 @@ pub enum Gesture {
 
 impl EditorState {
     pub fn start_move(&mut self, start: Pos2) {
-        let frames: Vec<_> = self.selected_shapes().map(|shape| (shape.id, shape.frame)).collect();
+        let free = self.selected_shapes().filter(|shape| !shape.is_locked);
+        let frames: Vec<_> = free.map(|shape| (shape.id, shape.frame)).collect();
         let ids: Vec<_> = frames.iter().map(|(id, _)| *id).collect();
         self.start(Gesture::Move { start, frames });
         self.stage.carry(ids);
     }
 
     pub fn start_resize(&mut self, id: ObjectId, grip: Grip, start: Pos2) {
-        if let Some(frame) = self.diagram.shape(id).map(|shape| shape.frame) {
+        let shape = self.diagram.shape(id).filter(|_| !self.diagram.is_locked(id));
+        if let Some(frame) = shape.map(|shape| shape.frame) {
             self.start(Gesture::Resize { id, grip, start, frame });
         }
     }
@@ -181,7 +183,11 @@ impl EditorState {
 
     fn select_box(&mut self, start: Pos2, pointer: Pos2, kept: Vec<ObjectId>) {
         let area = Rect::from_two_pos(start, pointer);
-        let touched = self.diagram.shapes().iter().filter(|shape| area.intersects(shape.frame));
+        let diagram = &self.diagram;
+        let touched = diagram
+            .shapes()
+            .iter()
+            .filter(|shape| area.intersects(shape.frame) && !diagram.is_out_of_reach(shape));
         let mut ids: Vec<_> = Vec::new();
         for id in touched.flat_map(|shape| self.diagram.group_of(shape.id)) {
             if !kept.contains(&id) && !ids.contains(&id) {
@@ -205,6 +211,7 @@ impl EditorState {
         if let Some(before) = &self.before_gesture {
             self.diagram.carry_states(before, self.reach);
             to_cells(&mut self.diagram);
+            self.diagram.settle(before, self.layer());
         }
         if let Some(before) = self.before_gesture.take()
             && before != self.diagram

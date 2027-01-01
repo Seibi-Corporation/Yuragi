@@ -3,7 +3,8 @@ use egui::{CursorIcon, PointerButton, Pos2, Rect, Sense, Stroke, StrokeKind, Ui,
 use super::super::super::data::models::{End, Shape, Side};
 use super::super::state::{EditorState, Gesture, Grip};
 use super::canvas::{follow, object_id, press};
-use crate::core::theme::{YuragiBorders, YuragiCanvas, YuragiColors};
+use crate::core::theme::{YuragiBorders, YuragiCanvas, YuragiColors, YuragiIcons, YuragiSizes};
+use crate::core::widgets::YuragiIconView;
 
 /// The outline of the selection, its corners and the dots that connect. Each
 /// has its way without dragging: the fields of the panel, and Ctrl and arrows.
@@ -23,11 +24,15 @@ pub fn show(ui: &Ui, state: &mut EditorState, panning: bool) {
             state.camera.rect_to_screen(state.stage.frame(shape)).expand(YuragiBorders::THICK);
         ui.painter().rect_stroke(frame, 0.0, stroke, StrokeKind::Middle);
     }
+    let locked: Vec<_> = state.selected_shapes().filter(|shape| shape.is_locked).collect();
+    for shape in locked {
+        lock(ui, state.camera.rect_to_screen(shape.frame));
+    }
     if is_playing || panning || state.draft().is_some() || state.stage.is_acting() {
         return;
     }
     // The cubes have always the same size.
-    let sized = state.single_shape().filter(|shape| shape.cube.is_none());
+    let sized = state.single_shape().filter(|shape| shape.cube.is_none() && !shape.is_locked);
     if let Some(shape) = sized.filter(|shape| is_in_place(state, shape)).cloned() {
         grips(ui, state, &shape);
     }
@@ -35,6 +40,15 @@ pub fn show(ui: &Ui, state: &mut EditorState, panning: bool) {
     if let Some(shape) = dotted.filter(|shape| is_in_place(state, shape)) {
         dots(ui, state, &shape);
     }
+}
+
+/// A sign at the corner of what does not move.
+fn lock(ui: &Ui, frame: Rect) {
+    let colors = YuragiColors::of(ui.ctx());
+    let place = Rect::from_center_size(frame.right_top(), Vec2::splat(YuragiSizes::ICON_LARGE));
+    ui.painter().circle_filled(place.center(), place.width() / 2.0, colors.selection);
+    let icon = Rect::from_center_size(place.center(), place.size() * 0.5);
+    YuragiIconView::paint(ui.painter(), YuragiIcons::LOCK, icon, colors.surface);
 }
 
 /// The timeline does not have it somewhere else now.

@@ -13,16 +13,18 @@ pub enum PanelKind {
     Selection,
     Blocks,
     Film,
+    Layers,
 }
 
 impl PanelKind {
-    pub const ALL: [Self; 4] = [Self::Shapes, Self::Selection, Self::Blocks, Self::Film];
+    pub const ALL: [Self; 5] =
+        [Self::Shapes, Self::Selection, Self::Blocks, Self::Film, Self::Layers];
 
     #[must_use]
     pub const fn usual_place(self) -> DeskPlace {
         match self {
             Self::Shapes => DeskPlace::Left,
-            Self::Selection | Self::Blocks => DeskPlace::Right,
+            Self::Selection | Self::Blocks | Self::Layers => DeskPlace::Right,
             Self::Film => DeskPlace::Bottom,
         }
     }

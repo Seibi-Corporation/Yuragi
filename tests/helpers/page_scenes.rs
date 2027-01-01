@@ -28,3 +28,28 @@ impl Scene {
         harness
     }
 }
+
+impl Scene {
+    /// Three layers: one hidden and one locked, with something of each selected.
+    pub fn open_layers(self) -> AppHarness {
+        let mut harness = self.open_sample();
+        let editor = harness.state_mut().editor_mut();
+        let ids: Vec<_> = editor.diagram().shapes().iter().map(|shape| shape.id).collect();
+        for (name, id) in [("Notes", ids[2]), ("Result", ids[3])] {
+            editor.add_layer();
+            let layer = editor.layer();
+            editor.change_layer(layer, |layer| layer.name = name.to_owned());
+            editor.select([id]);
+            editor.take_to_layer(layer);
+        }
+        let layers = editor.diagram().layers();
+        editor.change_layer(layers[1].id, |layer| layer.is_hidden = true);
+        editor.change_layer(layers[2].id, |layer| layer.is_locked = true);
+        editor.use_layer(0);
+        editor.select([ids[0]]);
+        editor.turn_lock();
+        editor.shows_layers = true;
+        harness.run();
+        harness
+    }
+}

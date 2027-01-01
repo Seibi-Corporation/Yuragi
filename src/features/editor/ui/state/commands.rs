@@ -87,12 +87,13 @@ impl EditorState {
     }
 
     pub fn delete_selection(&mut self) {
-        let ids = self.selection.ids().to_vec();
+        // What is locked stays, and stays selected: so it is seen why.
+        let ids = self.free(self.selection.ids());
         self.change(None, |diagram| {
             diagram.hand_over(&ids);
             diagram.remove(&ids);
         });
-        self.selection.clear();
+        self.selection.retain(|id| !ids.contains(&id));
     }
 
     /// Moves the selection a little, as the arrow keys do.
@@ -196,7 +197,7 @@ impl EditorState {
 
     /// Opens the text of a shape. `typed` replaces the one it had.
     pub fn start_text(&mut self, id: ObjectId, typed: Option<String>) {
-        if let Some(shape) = self.diagram.shape(id) {
+        if let Some(shape) = self.diagram.shape(id).filter(|_| !self.diagram.is_locked(id)) {
             let text = typed.unwrap_or_else(|| shape.text.clone());
             self.select([id]);
             self.draft = Some(TextDraft { id, text, is_new: true });

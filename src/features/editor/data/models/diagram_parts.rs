@@ -56,6 +56,8 @@ impl Diagram {
             film: Arc::default(),
             last_id,
             book: Arc::default(),
+            layers: Arc::default(),
+            hidden: Arc::default(),
             background,
         })?;
         let are_joined = diagram.connectors.iter().all(|one| diagram.can_join(one));

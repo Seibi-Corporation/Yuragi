@@ -42,10 +42,12 @@ pub enum YuragiAction {
     Fit,
     NextPage,
     PageBefore,
+    Layers,
+    Lock,
 }
 
 impl YuragiAction {
-    pub const ALL: [Self; 35] = [
+    pub const ALL: [Self; 37] = [
         Self::New,
         Self::Open,
         Self::Save,
@@ -81,6 +83,8 @@ impl YuragiAction {
         Self::Fit,
         Self::NextPage,
         Self::PageBefore,
+        Self::Layers,
+        Self::Lock,
     ];
 
     /// The keys it has until the person chooses others. `COMMAND` is Ctrl, or
@@ -123,6 +127,8 @@ impl YuragiAction {
             Self::Fit => command(Key::Num1),
             Self::NextPage => command(Key::PageDown),
             Self::PageBefore => command(Key::PageUp),
+            Self::Layers => command(Key::K),
+            Self::Lock => command_shift(Key::K),
         }
     }
 
@@ -176,6 +182,8 @@ impl YuragiAction {
             Self::Fit => texts.editor_fit,
             Self::NextPage => texts.pages_next,
             Self::PageBefore => texts.pages_before,
+            Self::Layers => texts.layers_title,
+            Self::Lock => texts.layers_turn_lock,
         }
     }
 }
