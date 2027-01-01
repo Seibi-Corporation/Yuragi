@@ -5172,32 +5172,61 @@ dependencies = [
 name = "yuragi"
 version = "0.1.0"
 dependencies = [
- "base64 0.22.1",
- "cpal",
- "directories",
  "eframe",
  "egui",
  "egui_kittest",
+ "image",
+ "kurbo",
+ "merge_arb",
+ "openh264",
+ "serde",
+ "serde_json",
+ "tempfile",
+ "usvg",
+ "winresource",
+ "yuragi_core",
+ "yuragi_diagrams",
+ "zip",
+]
+
+[[package]]
+name = "yuragi_core"
+version = "0.1.0"
+dependencies = [
+ "base64 0.22.1",
+ "cpal",
+ "directories",
+ "egui",
  "gif",
- "i_overlay",
  "image",
  "krilla",
  "kurbo",
- "lyon_tessellation",
- "merge_arb",
  "openh264",
  "rfd",
  "rusty_aac",
  "serde",
  "serde_json",
  "skrifa 0.50.0",
- "symphonia",
  "sys-locale",
- "tempfile",
  "ureq",
+]
+
+[[package]]
+name = "yuragi_diagrams"
+version = "0.1.0"
+dependencies = [
+ "base64 0.22.1",
+ "egui",
+ "i_overlay",
+ "image",
+ "kurbo",
+ "lyon_tessellation",
+ "serde",
+ "serde_json",
+ "symphonia",
  "usvg",
  "vtracer",
- "winresource",
+ "yuragi_core",
  "zip",
 ]
 

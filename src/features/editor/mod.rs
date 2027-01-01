@@ -1,6 +1,6 @@
 //! The canvas: draw shapes, join them, and use them again.
 
-mod data;
+use yuragi_diagrams::data;
 mod ui;
 
 pub use data::models::{

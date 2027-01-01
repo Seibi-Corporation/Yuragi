@@ -4,5 +4,6 @@
 //! features, `features` are the areas a person uses, `core` is shared.
 
 pub mod app;
-pub mod core;
 pub mod features;
+
+pub use yuragi_core::core;

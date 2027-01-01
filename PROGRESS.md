@@ -499,6 +499,14 @@ A system apart, in its own group of the library, in blocks and pixels.
 - Six that are made, to start from: a process, a database, a sequence, a web
   request, a sort that moves, and a circuit that adds.
 
+**Batch 15d, the code in order**
+
+- The 148 files of widgets of the editor are in ten folders, by what they are for, and
+  a test keeps them from being a heap again.
+- What is shared and the diagrams are crates of their own, without moving their files.
+  A change in a window is checked in one second, and now it is the compiler who says
+  that a diagram knows nothing of a window.
+
 ## Not in the first version
 
 Working together online, a mobile app, and opening `.drawio` files.

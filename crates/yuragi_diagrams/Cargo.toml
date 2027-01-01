@@ -1,0 +1,31 @@
+[package]
+name = "yuragi_diagrams"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "The diagrams of Yuragi, without a window"
+publish = false
+
+# The code is with the rest, in its layer. Apart, it is compiled only when it
+# changes, and it cannot know what is above it.
+[lib]
+path = "../../src/features/editor/yuragi_diagrams.rs"
+
+[dependencies]
+egui.workspace = true
+image.workspace = true
+base64.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+kurbo.workspace = true
+usvg.workspace = true
+lyon_tessellation.workspace = true
+i_overlay.workspace = true
+symphonia.workspace = true
+zip.workspace = true
+vtracer.workspace = true
+yuragi_core.workspace = true
+
+[lints]
+workspace = true

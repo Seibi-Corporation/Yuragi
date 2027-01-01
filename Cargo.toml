@@ -1,5 +1,5 @@
 [workspace]
-members = ["tools/merge_arb"]
+members = ["crates/yuragi_core", "crates/yuragi_diagrams", "tools/merge_arb"]
 
 [workspace.package]
 edition = "2024"
@@ -7,7 +7,31 @@ rust-version = "1.95"
 license = "Apache-2.0"
 
 [workspace.dependencies]
+base64 = "0.22"
+cpal = "0.18"
+directories = "6"
+eframe = { version = "0.38", default-features = false, features = ["accesskit", "default_fonts", "glow", "wayland", "x11"] }
+egui = "0.38"
+gif = "0.14"
+i_overlay = "9.5.0"
+image = { version = "0.25", default-features = false, features = ["bmp", "gif", "jpeg", "png", "webp"] }
+krilla = { version = "0.8.2", default-features = false, features = ["raster-images"] }
+kurbo = "0.13.2"
+lyon_tessellation = { version = "1.0.23", default-features = false, features = ["std"] }
+openh264 = "0.9.11"
+rfd = "0.18"
+rusty_aac = { version = "2.3.1", default-features = false }
+serde = { version = "1", features = ["derive"] }
 serde_json = { version = "1", features = ["preserve_order"] }
+skrifa = { version = "0.50", default-features = false, features = ["std"] }
+symphonia = { version = "0.6", default-features = false, features = ["aac", "adpcm", "flac", "isomp4", "mp3", "ogg", "pcm", "vorbis", "wav"] }
+sys-locale = "0.3"
+ureq = { version = "3.6.1", features = ["platform-verifier"] }
+usvg = { version = "0.51.0", default-features = false, features = ["fontdb"] }
+vtracer = "1.1.0"
+zip = { version = "9.10.1", default-features = false, features = ["deflate"] }
+yuragi_core = { path = "crates/yuragi_core" }
+yuragi_diagrams = { path = "crates/yuragi_diagrams" }
 
 [workspace.lints.rust]
 unsafe_code = "forbid"
@@ -30,35 +54,22 @@ build = "build.rs"
 autotests = false
 
 [dependencies]
-eframe = { version = "0.38", default-features = false, features = ["accesskit", "default_fonts", "glow", "wayland", "x11"] }
-egui = "0.38"
-image = { version = "0.25", default-features = false, features = ["bmp", "gif", "jpeg", "png", "webp"] }
-base64 = "0.22"
-directories = "6"
-serde = { version = "1", features = ["derive"] }
-serde_json.workspace = true
-sys-locale = "0.3"
-rfd = "0.18"
-usvg = { version = "0.51.0", default-features = false, features = ["fontdb"] }
-lyon_tessellation = { version = "1.0.23", default-features = false, features = ["std"] }
-i_overlay = "9.5.0"
-kurbo = "0.13.2"
-cpal = "0.18"
-openh264 = "0.9.11"
-rusty_aac = { version = "2.3.1", default-features = false }
-symphonia = { version = "0.6", default-features = false, features = ["aac", "adpcm", "flac", "isomp4", "mp3", "ogg", "pcm", "vorbis", "wav"] }
-zip = { version = "9.10.1", default-features = false, features = ["deflate"] }
-vtracer = "1.1.0"
-ureq = { version = "3.6.1", features = ["platform-verifier"] }
-krilla = { version = "0.8.2", default-features = false, features = ["raster-images"] }
-skrifa = { version = "0.50", default-features = false, features = ["std"] }
-gif = "0.14"
+eframe.workspace = true
+egui.workspace = true
+image.workspace = true
+serde.workspace = true
+kurbo.workspace = true
+yuragi_core.workspace = true
+yuragi_diagrams.workspace = true
 
 [dev-dependencies]
+openh264.workspace = true
+serde_json.workspace = true
+usvg.workspace = true
 egui_kittest = { version = "0.38", features = ["eframe", "wgpu"] }
 merge_arb = { path = "tools/merge_arb" }
 tempfile = "3"
-zip = { version = "9.10.1", default-features = false, features = ["deflate"] }
+zip.workspace = true
 
 [target.'cfg(windows)'.build-dependencies]
 winresource = "0.1"

@@ -704,3 +704,7 @@ An empty page is honest and it is also a little cruel. It says "anything", and
 anything is not an idea. Six drawings that are already made do not tell a person what
 to do. They only show how far one can go, and that the first step can be a change and
 not a beginning.
+
+Later I put my own files in order, which nobody will see. A hundred and forty-eight in
+one folder, and I knew where each one was. That is exactly the problem: I knew. Order
+is a letter for somebody who was not there.
