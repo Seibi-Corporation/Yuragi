@@ -72,6 +72,9 @@ impl Contour {
 pub struct Paint {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub fill: Option<[u8; 4]>,
+    /// The fill goes little by little to another color.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub fade: Option<Fade>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub line: Option<[u8; 4]>,
     #[serde(default)]
@@ -80,6 +83,35 @@ pub struct Paint {
     /// and its line stays as thick as it was.
     #[serde(default, skip_serializing_if = "std::ops::Not::not")]
     pub follows_palette: bool,
+}
+
+/// The color at the other side, and the way to it: 0 is to the right, and 90
+/// down. Both colors are at the corners of the frame.
+#[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize)]
+pub struct Fade {
+    pub to: [u8; 4],
+    pub degrees: f32,
+}
+
+impl Fade {
+    /// Where the first color is and where the last one, in a frame that goes
+    /// from 0 to 1.
+    #[must_use]
+    pub fn ends(&self) -> [Vec2; 2] {
+        let way = Vec2::angled(self.degrees.to_radians());
+        let reach = way * (way.x.abs() + way.y.abs()) / 2.0;
+        [Vec2::splat(0.5) - reach, Vec2::splat(0.5) + reach]
+    }
+
+    /// The color of a place of that frame.
+    #[must_use]
+    pub fn at(&self, from: [u8; 4], place: Vec2) -> [u8; 4] {
+        let [start, end] = self.ends();
+        let way = end - start;
+        let done = ((place - start).dot(way) / way.length_sq()).clamp(0.0, 1.0);
+        let mix = |one: usize| egui::lerp(f32::from(from[one])..=f32::from(self.to[one]), done);
+        [0, 1, 2, 3].map(|one| mix(one).round() as u8)
+    }
 }
 
 /// A figure that a person made point by point. Its points go from 0 to 1 in
@@ -187,7 +219,11 @@ impl Drawing {
             && !self.0.contours.is_empty()
             && knots()
                 .all(|knot| knot.at.iter().chain(&knot.before).chain(&knot.after).all(is_near))
-            && self.0.paint.is_none_or(|paint| is_near(&paint.width) && paint.width >= 0.0)
+            && self.0.paint.is_none_or(|paint| {
+                is_near(&paint.width)
+                    && paint.width >= 0.0
+                    && paint.fade.is_none_or(|fade| fade.degrees.is_finite())
+            })
     }
 
     /// Half way to another one with the same points: each goes to its own.

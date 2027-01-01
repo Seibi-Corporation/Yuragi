@@ -6,6 +6,10 @@ use egui::Color32;
 pub struct YuragiPalette;
 
 impl YuragiPalette {
+    /// How much of the light of a color each of its parts gives, and the light
+    /// that there always is, as WCAG 2.2 says.
+    pub const LUMINANCE: [f32; 3] = [0.2126, 0.7152, 0.0722];
+    pub const LUMINANCE_LEAST: f32 = 0.05;
     pub const WHITE: Color32 = Color32::WHITE;
     pub const BLACK: Color32 = Color32::BLACK;
 

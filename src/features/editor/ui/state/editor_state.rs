@@ -71,6 +71,9 @@ pub struct EditorState {
     pub panel: PanelGroup,
     pub circuit_tree: CircuitTree,
     pub(super) compiling: Option<Compiling>,
+    pub(super) svg: Option<super::SvgEditing>,
+    /// The own colors of the figures are in view.
+    pub shows_paints: bool,
     pub(super) programs: super::compiling::Programs,
     /// What is looked for between the technologies.
     pub tech_search: String,

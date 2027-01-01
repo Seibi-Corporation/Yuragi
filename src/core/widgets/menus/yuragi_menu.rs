@@ -1,5 +1,6 @@
 use egui::{
-    Frame, LayerId, Popup, PopupCloseBehavior, RectAlign, Response, ScrollArea, Stroke, Ui,
+    Frame, Key, LayerId, Modifiers, Popup, PopupCloseBehavior, RectAlign, Response, ScrollArea,
+    Stroke, Ui,
 };
 
 use crate::core::theme::{YuragiBorders, YuragiColors, YuragiRadius, YuragiSizes, YuragiSpacing};
@@ -24,6 +25,8 @@ impl YuragiMenu {
         // The room under the button, so a small window never cuts the menu.
         let below = button.ctx.content_rect().bottom() - button.rect.bottom();
         let room = below - 2.0 * YuragiSpacing::GAP_12 - YuragiSpacing::GAP_16;
+        let id = Popup::default_response_id(button);
+        let was_open = Popup::is_id_open(&button.ctx, id);
         let menu = Popup::from_toggle_button_response(button)
             .align(RectAlign::BOTTOM_END)
             .gap(YuragiSpacing::GAP_4)
@@ -41,6 +44,10 @@ impl YuragiMenu {
             && Self::was_left(button, menu.response.layer_id)
         {
             Self::close(button);
+        }
+        if was_open && !Popup::is_id_open(&button.ctx, id) {
+            // Escape only closes the menu, and nothing under it.
+            button.ctx.input_mut(|input| input.consume_key(Modifiers::NONE, Key::Escape));
         }
     }
 

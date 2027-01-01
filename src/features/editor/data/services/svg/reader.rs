@@ -1,13 +1,27 @@
-use egui::{Rect, vec2};
+use egui::{Rect, Vec2, vec2};
 use kurbo::{BezPath, Point};
 use usvg::tiny_skia_path::PathSegment;
-use usvg::{ImageHrefResolver, ImageKind, Node, Options, Resolvers, Transform, Tree};
+use usvg::{Error, ImageHrefResolver, ImageKind, Node, Options, Resolvers, Transform, Tree};
 
-use super::super::models::{Contour, Diagram, Paint, Shape, ShapeKind};
-use super::{DrawingMaker, PictureReader};
+use super::super::super::models::{Contour, Diagram, Paint, Shape, ShapeKind};
+use super::super::{DrawingMaker, PictureReader};
+use super::colors::{color, fade};
+use super::fonts::FONTS;
 use crate::core::constants::FileNames;
 use crate::core::errors::Failure;
 use crate::core::theme::{YuragiCanvas, YuragiSwatch};
+
+/// Why the code of a drawing is not understood.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum SvgProblem {
+    /// Something is not closed, or is not in its place, in this line.
+    Line(u32),
+    /// It does not say how large it is.
+    NoSize,
+    /// It has nothing that is seen.
+    Empty,
+    TooMuch,
+}
 
 /// Brings an SVG as parts that can be moved one by one.
 pub struct SvgReader;
@@ -20,20 +34,31 @@ impl SvgReader {
         text.starts_with('<') && text.split('<').any(|tag| tag.starts_with(FileNames::SVG_TAG))
     }
 
-    pub fn read(text: &str) -> Result<Diagram, Failure> {
+    /// Its parts as large as they say, and how wide and tall it is.
+    pub fn parts(text: &str) -> Result<(Vec<Shape>, Vec2), SvgProblem> {
         // A drawing never opens other files of the computer.
         let images = ImageHrefResolver {
             resolve_data: ImageHrefResolver::default_data_resolver(),
             resolve_string: Box::new(|_, _, _| None),
         };
-        let resolvers = Resolvers { image_href: images };
-        let tree = Tree::from_str(text, &Options::default(), &resolvers);
-        let tree = tree.map_err(|_| Failure::NotPicture)?;
+        let options = Options::default();
+        let resolvers = Resolvers { image_href: images, font: &*FONTS };
+        let tree = Tree::from_str(text, &options, &resolvers).map_err(|error| match error {
+            Error::ParsingFailed(error) => SvgProblem::Line(error.pos().row),
+            _ => SvgProblem::NoSize,
+        })?;
         let mut parts = Vec::new();
         collect(tree.root().children(), "", &mut parts);
-        if parts.is_empty() || parts.len() > YuragiCanvas::SVG_PARTS {
-            return Err(Failure::NotPicture);
+        match parts.len() {
+            0 => Err(SvgProblem::Empty),
+            count if count > YuragiCanvas::SVG_PARTS => Err(SvgProblem::TooMuch),
+            _ => Ok((parts, vec2(tree.size().width(), tree.size().height()))),
         }
+    }
+
+    /// As a picture that is brought: neither very small nor very large.
+    pub fn read(text: &str) -> Result<Diagram, Failure> {
+        let (parts, _) = Self::parts(text).map_err(|_| Failure::NotPicture)?;
         let bounds = parts.iter().map(|part| part.frame).reduce(Rect::union);
         let largest = bounds.map_or(1.0, |bounds| bounds.size().max_elem().max(1.0));
         // A small icon grows, and a large poster shrinks.
@@ -66,6 +91,11 @@ fn collect(nodes: &[Node], name: &str, parts: &mut Vec<Shape>) {
                 None
             }
             Node::Path(path) if path.is_visible() => drawing(path),
+            // The letters are figures too, with the fonts that the app brings.
+            Node::Text(text) => {
+                collect(text.flattened().children(), own, parts);
+                None
+            }
             Node::Image(image) if image.is_visible() => photo(image),
             _ => None,
         };
@@ -88,8 +118,10 @@ fn drawing(node: &usvg::Path) -> Option<Shape> {
             ..one
         })
         .collect();
-    let (drawing, frame) =
-        DrawingMaker::fit(&contours, Some(Paint { fill, line, width, follows_palette: false }))?;
+    let (drawing, frame) = DrawingMaker::fit(&contours, None)?;
+    let faded = node.fill().and_then(|fill| fade(fill, transform, frame));
+    let (fill, fade) = faded.map_or((fill, None), |(from, fade)| (Some(from), Some(fade)));
+    let drawing = drawing.painted(Some(Paint { fill, fade, line, width, ..Paint::default() }));
     let mut shape = Shape::sample(ShapeKind::Drawing, frame, YuragiSwatch::default());
     shape.drawing = Some(drawing);
     Some(shape)
@@ -130,21 +162,4 @@ fn placed(path: &usvg::tiny_skia_path::Path, transform: Transform) -> BezPath {
         }
     }
     placed
-}
-
-/// A gradient becomes the color of its middle.
-fn color(paint: &usvg::Paint, opacity: f32) -> [u8; 4] {
-    let middle = |stops: &[usvg::Stop]| {
-        let stop = stops.get(stops.len() / 2);
-        stop.map(|stop| (stop.color(), stop.opacity().get()))
-    };
-    let found = match paint {
-        usvg::Paint::Color(color) => Some((*color, 1.0)),
-        usvg::Paint::LinearGradient(gradient) => middle(gradient.stops()),
-        usvg::Paint::RadialGradient(gradient) => middle(gradient.stops()),
-        usvg::Paint::Pattern(_) => None,
-    };
-    let (color, own) = found.unwrap_or((usvg::Color::black(), 1.0));
-    let solid = usvg::Opacity::new_clamped(own * opacity).to_u8();
-    [color.red, color.green, color.blue, solid]
 }

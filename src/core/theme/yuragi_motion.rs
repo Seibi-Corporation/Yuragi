@@ -6,6 +6,8 @@ use egui::{Context, Id};
 pub struct YuragiMotion;
 
 impl YuragiMotion {
+    /// What an arrow moves a slider, alone and with Shift.
+    pub const SLIDER_STEPS: [f32; 2] = [0.01, 0.1];
     /// Hover and pressed.
     pub const FAST: f32 = 0.10;
     /// Checkbox, switch, tooltip.

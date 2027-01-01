@@ -143,6 +143,12 @@ impl YuragiSizes {
     pub const TREE_LEAST: f32 = 0.8;
     /// How wide a letter of a program is in its tree, more or less.
     pub const CODE_LETTER: f32 = 9.0;
+    /// Where a color goes to another, in degrees: down, and a whole turn.
+    pub const FADE_DOWN: f32 = 90.0;
+    pub const FADE_TURN: f32 = 360.0;
+    /// The band of a slider, and how wide what is pulled is.
+    pub const SLIDER: f32 = 12.0;
+    pub const SLIDER_KNOB: f32 = 12.0;
     /// What an arrow moves something that is larger than its place.
     pub const VIEW_STEP: f32 = 48.0;
     /// The program of a processor, beside the diagram.

@@ -3,6 +3,7 @@ use egui::{Context, Key, Modifiers, Ui};
 use super::super::super::data::services::{CompileProblem, CompileProblemKind};
 use super::super::state::{Compiling, EditorState};
 use super::compiler_stages::seeing;
+use super::two_sides::two_sides;
 use crate::core::l10n::YuragiTexts;
 use crate::core::theme::{YuragiColors, YuragiSizes, YuragiSpacing, YuragiTypography};
 use crate::core::widgets::{
@@ -57,28 +58,7 @@ fn content(ui: &mut Ui, texts: &YuragiTexts, open: &mut Compiling) {
     YuragiText::new(texts.compiler_title, YuragiTypography::TITLE_2).show(ui);
     YuragiText::body(texts.compiler_hint).color(muted).show(ui);
     ui.add_space(YuragiSpacing::GAP_8);
-    let gap = YuragiSpacing::GAP_16;
-    let width = ui.available_width();
-    let has_columns = width >= YuragiSizes::FROM_TEXT_COLUMNS;
-    let column = if has_columns { (width - gap) / 2.0 } else { width };
-    let window = ui.ctx().content_rect().height();
-    let [least, most] = YuragiSizes::FROM_TEXT_FIELD;
-    let height = (window - YuragiSizes::FROM_TEXT_AROUND).clamp(least, most);
-    if has_columns {
-        ui.horizontal_top(|ui| {
-            ui.spacing_mut().item_spacing.x = gap;
-            for part in [writing, seeing] {
-                ui.vertical(|ui| {
-                    ui.set_width(column);
-                    part(ui, texts, open, height);
-                });
-            }
-        });
-    } else {
-        writing(ui, texts, open, height);
-        ui.add_space(YuragiSpacing::GAP_8);
-        seeing(ui, texts, open, height);
-    }
+    two_sides(ui, texts, open, [writing, seeing]);
 }
 
 fn writing(ui: &mut Ui, texts: &YuragiTexts, open: &mut Compiling, height: f32) {

@@ -281,6 +281,10 @@ impl YuragiIcons {
         Self::CUT,
         Self::SHARE,
         Self::EXCEPT,
+        Self::ACROSS,
+        Self::DOWN,
+        Self::TURN,
+        Self::SVG,
     ];
 }
 

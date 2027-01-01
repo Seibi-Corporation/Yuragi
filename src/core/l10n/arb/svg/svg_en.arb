@@ -1,0 +1,157 @@
+{
+  "@@locale": "en",
+  "svgTitle": "SVG code",
+  "@svgTitle": {
+    "description": "Title of the window with the code of a drawing."
+  },
+  "svgHint": "Write or change the code, and see it at the side at once.",
+  "@svgHint": {
+    "description": "Under the title of the window."
+  },
+  "svgText": "The code",
+  "@svgText": {
+    "description": "The field with the code of a drawing."
+  },
+  "svgSeen": "How it looks",
+  "@svgSeen": {
+    "description": "Over the picture of a drawing."
+  },
+  "svgCount": "Pieces: {count}",
+  "@svgCount": {
+    "description": "How many pieces a drawing has.",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "svgUse": "Put it on the canvas",
+  "@svgUse": {
+    "description": "Button: the drawing goes to the diagram, in loose pieces."
+  },
+  "svgChange": "Change my figures",
+  "@svgChange": {
+    "description": "Button: the figures become what the code says."
+  },
+  "svgCopy": "Copy the code",
+  "@svgCopy": {
+    "description": "Button: the code goes to the clipboard."
+  },
+  "svgNew": "From SVG code",
+  "@svgNew": {
+    "description": "Tile of the panel that opens the code of a new drawing."
+  },
+  "svgSee": "See its SVG code",
+  "@svgSee": {
+    "description": "Button: opens the code of the selected figures."
+  },
+  "svgExample": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 160 120\">\n  <linearGradient id=\"sky\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n    <stop offset=\"0\" stop-color=\"#1c2f6b\"/>\n    <stop offset=\"1\" stop-color=\"#f4a259\"/>\n  </linearGradient>\n  <!-- The sky -->\n  <rect width=\"160\" height=\"120\" rx=\"12\" fill=\"url(#sky)\"/>\n  <!-- The sun and a mountain -->\n  <circle cx=\"112\" cy=\"58\" r=\"18\" fill=\"#fff3d6\"/>\n  <path d=\"M0 96 L44 52 L76 84 L104 60 L160 108 L160 108 C160 115 155 120 148 120 L12 120 C5 120 0 115 0 108 Z\" fill=\"#241a2e\"/>\n</svg>",
+  "@svgExample": {
+    "description": "A drawing to begin with. Only what is between the signs of a comment is translated."
+  },
+  "svgProblemLine": "Line {line}: something is not closed, or is not in its place.",
+  "@svgProblemLine": {
+    "description": "A problem of the code of a drawing.",
+    "placeholders": {
+      "line": {
+        "type": "String"
+      }
+    }
+  },
+  "svgProblemSize": "Say how large it is, with viewBox=\"0 0 100 100\".",
+  "@svgProblemSize": {
+    "description": "A problem of the code of a drawing."
+  },
+  "svgProblemEmpty": "There is nothing to see yet.",
+  "@svgProblemEmpty": {
+    "description": "A problem of the code of a drawing."
+  },
+  "svgProblemMuch": "It has too many pieces to move them one by one.",
+  "@svgProblemMuch": {
+    "description": "A problem of the code of a drawing."
+  },
+  "svgColors": "Colors of its own",
+  "@svgColors": {
+    "description": "Opens the fields for any color."
+  },
+  "svgInside": "Inside",
+  "@svgInside": {
+    "description": "Choice: what is inside of a figure."
+  },
+  "svgNothing": "Nothing",
+  "@svgNothing": {
+    "description": "Choice: without a color."
+  },
+  "svgOneColor": "A color",
+  "@svgOneColor": {
+    "description": "Choice: one color."
+  },
+  "svgFade": "From one to another",
+  "@svgFade": {
+    "description": "Choice: a color that becomes another one."
+  },
+  "svgColor": "Color",
+  "@svgColor": {
+    "description": "The color inside of a figure."
+  },
+  "svgFrom": "From",
+  "@svgFrom": {
+    "description": "The first of two colors."
+  },
+  "svgTo": "To",
+  "@svgTo": {
+    "description": "The last of two colors."
+  },
+  "svgWay": "Way, in degrees",
+  "@svgWay": {
+    "description": "Where a color goes to the other: 0 is to the right, and 90 down."
+  },
+  "svgLine": "Line",
+  "@svgLine": {
+    "description": "Choice: the line around a figure."
+  },
+  "svgLineColor": "Color of the line",
+  "@svgLineColor": {
+    "description": "The color around a figure."
+  },
+  "svgLineWidth": "Width of the line",
+  "@svgLineWidth": {
+    "description": "How thick the line around a figure is."
+  },
+  "svgHue": "Hue",
+  "@svgHue": {
+    "description": "Slider of a color."
+  },
+  "svgSaturation": "Strength",
+  "@svgSaturation": {
+    "description": "Slider: from gray to a strong color."
+  },
+  "svgLight": "Light",
+  "@svgLight": {
+    "description": "Slider: from black to the color."
+  },
+  "svgSolid": "Solid",
+  "@svgSolid": {
+    "description": "Slider: from nothing to a solid color."
+  },
+  "svgCode": "Code",
+  "@svgCode": {
+    "description": "The code of a color, as #d94a2b."
+  },
+  "svgTurn": "Turn",
+  "@svgTurn": {
+    "description": "Over the buttons that turn a figure."
+  },
+  "svgAcross": "Mirror at its side",
+  "@svgAcross": {
+    "description": "Button: turns a figure from left to right."
+  },
+  "svgDown": "Mirror under it",
+  "@svgDown": {
+    "description": "Button: turns a figure from top to bottom."
+  },
+  "svgRight": "A quarter to the right",
+  "@svgRight": {
+    "description": "Button: turns a figure as the clock goes."
+  }
+}

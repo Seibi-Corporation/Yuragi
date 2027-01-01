@@ -2307,6 +2307,78 @@ pub struct YuragiTexts {
     pub studio_back: &'static str,
     /// Goes back to the editor
     pub studio_leave: &'static str,
+    /// Title of the window with the code of a drawing.
+    pub svg_title: &'static str,
+    /// Under the title of the window.
+    pub svg_hint: &'static str,
+    /// The field with the code of a drawing.
+    pub svg_text: &'static str,
+    /// Over the picture of a drawing.
+    pub svg_seen: &'static str,
+    /// How many pieces a drawing has.
+    svg_count_template: &'static str,
+    /// Button: the drawing goes to the diagram, in loose pieces.
+    pub svg_use: &'static str,
+    /// Button: the figures become what the code says.
+    pub svg_change: &'static str,
+    /// Button: the code goes to the clipboard.
+    pub svg_copy: &'static str,
+    /// Tile of the panel that opens the code of a new drawing.
+    pub svg_new: &'static str,
+    /// Button: opens the code of the selected figures.
+    pub svg_see: &'static str,
+    /// A drawing to begin with. Only what is between the signs of a comment is translated.
+    pub svg_example: &'static str,
+    /// A problem of the code of a drawing.
+    svg_problem_line_template: &'static str,
+    /// A problem of the code of a drawing.
+    pub svg_problem_size: &'static str,
+    /// A problem of the code of a drawing.
+    pub svg_problem_empty: &'static str,
+    /// A problem of the code of a drawing.
+    pub svg_problem_much: &'static str,
+    /// Opens the fields for any color.
+    pub svg_colors: &'static str,
+    /// Choice: what is inside of a figure.
+    pub svg_inside: &'static str,
+    /// Choice: without a color.
+    pub svg_nothing: &'static str,
+    /// Choice: one color.
+    pub svg_one_color: &'static str,
+    /// Choice: a color that becomes another one.
+    pub svg_fade: &'static str,
+    /// The color inside of a figure.
+    pub svg_color: &'static str,
+    /// The first of two colors.
+    pub svg_from: &'static str,
+    /// The last of two colors.
+    pub svg_to: &'static str,
+    /// Where a color goes to the other: 0 is to the right, and 90 down.
+    pub svg_way: &'static str,
+    /// Choice: the line around a figure.
+    pub svg_line: &'static str,
+    /// The color around a figure.
+    pub svg_line_color: &'static str,
+    /// How thick the line around a figure is.
+    pub svg_line_width: &'static str,
+    /// Slider of a color.
+    pub svg_hue: &'static str,
+    /// Slider: from gray to a strong color.
+    pub svg_saturation: &'static str,
+    /// Slider: from black to the color.
+    pub svg_light: &'static str,
+    /// Slider: from nothing to a solid color.
+    pub svg_solid: &'static str,
+    /// The code of a color, as #d94a2b.
+    pub svg_code: &'static str,
+    /// Over the buttons that turn a figure.
+    pub svg_turn: &'static str,
+    /// Button: turns a figure from left to right.
+    pub svg_across: &'static str,
+    /// Button: turns a figure from top to bottom.
+    pub svg_down: &'static str,
+    /// Button: turns a figure as the clock goes.
+    pub svg_right: &'static str,
     /// The name of an animation about how a system works
     pub tales_kind_http: &'static str,
     /// A line of the animation "Web request"
@@ -4163,6 +4235,42 @@ impl YuragiTexts {
         studio_next: "Go on",
         studio_back: "Step back",
         studio_leave: "Stop presenting",
+        svg_title: "SVG code",
+        svg_hint: "Write or change the code, and see it at the side at once.",
+        svg_text: "The code",
+        svg_seen: "How it looks",
+        svg_count_template: "Pieces: {count}",
+        svg_use: "Put it on the canvas",
+        svg_change: "Change my figures",
+        svg_copy: "Copy the code",
+        svg_new: "From SVG code",
+        svg_see: "See its SVG code",
+        svg_example: "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 160 120\">\n  <linearGradient id=\"sky\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n    <stop offset=\"0\" stop-color=\"#1c2f6b\"/>\n    <stop offset=\"1\" stop-color=\"#f4a259\"/>\n  </linearGradient>\n  <!-- The sky -->\n  <rect width=\"160\" height=\"120\" rx=\"12\" fill=\"url(#sky)\"/>\n  <!-- The sun and a mountain -->\n  <circle cx=\"112\" cy=\"58\" r=\"18\" fill=\"#fff3d6\"/>\n  <path d=\"M0 96 L44 52 L76 84 L104 60 L160 108 L160 108 C160 115 155 120 148 120 L12 120 C5 120 0 115 0 108 Z\" fill=\"#241a2e\"/>\n</svg>",
+        svg_problem_line_template: "Line {line}: something is not closed, or is not in its place.",
+        svg_problem_size: "Say how large it is, with viewBox=\"0 0 100 100\".",
+        svg_problem_empty: "There is nothing to see yet.",
+        svg_problem_much: "It has too many pieces to move them one by one.",
+        svg_colors: "Colors of its own",
+        svg_inside: "Inside",
+        svg_nothing: "Nothing",
+        svg_one_color: "A color",
+        svg_fade: "From one to another",
+        svg_color: "Color",
+        svg_from: "From",
+        svg_to: "To",
+        svg_way: "Way, in degrees",
+        svg_line: "Line",
+        svg_line_color: "Color of the line",
+        svg_line_width: "Width of the line",
+        svg_hue: "Hue",
+        svg_saturation: "Strength",
+        svg_light: "Light",
+        svg_solid: "Solid",
+        svg_code: "Code",
+        svg_turn: "Turn",
+        svg_across: "Mirror at its side",
+        svg_down: "Mirror under it",
+        svg_right: "A quarter to the right",
         tales_kind_http: "Web request",
         tales_http_step0: "A browser and a server, each in its own computer.",
         tales_http_step1: "The browser prepares a request: it wants a page.",
@@ -5668,6 +5776,42 @@ impl YuragiTexts {
         studio_next: "Seguir",
         studio_back: "Regresar un paso",
         studio_leave: "Terminar",
+        svg_title: "Código SVG",
+        svg_hint: "Escribe o cambia el código y míralo al lado al momento.",
+        svg_text: "El código",
+        svg_seen: "Cómo se ve",
+        svg_count_template: "Piezas: {count}",
+        svg_use: "Poner en el lienzo",
+        svg_change: "Cambiar mis figuras",
+        svg_copy: "Copiar el código",
+        svg_new: "Desde código SVG",
+        svg_see: "Ver su código SVG",
+        svg_example: "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 160 120\">\n  <linearGradient id=\"sky\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n    <stop offset=\"0\" stop-color=\"#1c2f6b\"/>\n    <stop offset=\"1\" stop-color=\"#f4a259\"/>\n  </linearGradient>\n  <!-- El cielo -->\n  <rect width=\"160\" height=\"120\" rx=\"12\" fill=\"url(#sky)\"/>\n  <!-- El sol y una montaña -->\n  <circle cx=\"112\" cy=\"58\" r=\"18\" fill=\"#fff3d6\"/>\n  <path d=\"M0 96 L44 52 L76 84 L104 60 L160 108 L160 108 C160 115 155 120 148 120 L12 120 C5 120 0 115 0 108 Z\" fill=\"#241a2e\"/>\n</svg>",
+        svg_problem_line_template: "Línea {line}: algo no está cerrado o no está en su lugar.",
+        svg_problem_size: "Di de qué tamaño es, con viewBox=\"0 0 100 100\".",
+        svg_problem_empty: "Todavía no hay nada que ver.",
+        svg_problem_much: "Tiene demasiadas piezas para moverlas una por una.",
+        svg_colors: "Colores propios",
+        svg_inside: "Por dentro",
+        svg_nothing: "Nada",
+        svg_one_color: "Un color",
+        svg_fade: "De uno a otro",
+        svg_color: "Color",
+        svg_from: "Desde",
+        svg_to: "Hasta",
+        svg_way: "Dirección, en grados",
+        svg_line: "Línea",
+        svg_line_color: "Color de la línea",
+        svg_line_width: "Grosor de la línea",
+        svg_hue: "Tono",
+        svg_saturation: "Intensidad",
+        svg_light: "Luz",
+        svg_solid: "Opacidad",
+        svg_code: "Código",
+        svg_turn: "Voltear",
+        svg_across: "Espejo de lado",
+        svg_down: "Espejo hacia abajo",
+        svg_right: "Un cuarto a la derecha",
         tales_kind_http: "Petición web",
         tales_http_step0: "Un navegador y un servidor, cada uno en su computadora.",
         tales_http_step1: "El navegador prepara una petición: quiere una página.",
@@ -6984,6 +7128,18 @@ impl YuragiTexts {
     #[must_use]
     pub fn stories_line_no_pair(&self, a: &str) -> String {
         self.stories_line_no_pair_template.replace("{a}", a)
+    }
+
+    /// How many pieces a drawing has.
+    #[must_use]
+    pub fn svg_count(&self, count: &str) -> String {
+        self.svg_count_template.replace("{count}", count)
+    }
+
+    /// A problem of the code of a drawing.
+    #[must_use]
+    pub fn svg_problem_line(&self, line: &str) -> String {
+        self.svg_problem_line_template.replace("{line}", line)
     }
 
     /// After a pack of logos was read

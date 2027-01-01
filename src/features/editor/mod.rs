@@ -6,7 +6,7 @@ mod ui;
 pub use data::models::{
     Animation, Background, Block, BlockKind, Check, Chip, ChipKind, CircuitGroup, CircuitKind,
     Clip, Condition, Connector, ConnectorLook, Contour, Cube, CubeKind, DevicePlaces, Diagram,
-    Drawing, Effect, End, Event, Expression, Film, FilmGrip, FilmLine, FilmPiece, FilmPoint,
+    Drawing, Effect, End, Event, Expression, Fade, Film, FilmGrip, FilmLine, FilmPiece, FilmPoint,
     FilmProperty, Flow, Formula, FormulaTarget, GestureKind, GestureMove, Gestures, Knot, Label,
     Lesson, LessonStep, Library, LineStyle, LineWay, Looks, Noise, NoiseId, ObjectId, OwnAnimation,
     OwnId, Paint, Pattern, Picture, Pin, PinId, Pose, Reach, Reading, ReadyNoise, Recipe, Rule,
@@ -26,10 +26,10 @@ pub use data::services::{
     Line, LinePath, Logic, Logo, LogoPack, Mood, MotionProblem, MotionProblemKind, MotionText,
     NoiseMaker, Outline, PackFile, PackReader, PictureReader, PictureSource, Player, Processor,
     Prop, PropKind, STORY_SIZE, Scene, Sections, Shot, SkinMaker, Snapping, SoundMixer,
-    SoundReader, SvgReader, TECHS, TechPlaces, Telling, TextKind, TextProblem, TextProblemKind,
-    Token, Tone, ToneMixer, Toward, Trace, Traces, TruthTable, UnfoldWords, World, cell_at,
-    circuit, copy_of, corner_of, cut, demo, particles, picture_of, piece, scenes, story_place,
-    story_steps, techs, unfold,
+    SoundReader, SvgProblem, SvgReader, SvgWriter, TECHS, TechPlaces, Telling, TextKind,
+    TextProblem, TextProblemKind, Token, Tone, ToneMixer, Toward, Trace, Traces, TruthTable,
+    UnfoldWords, World, cell_at, circuit, copy_of, corner_of, cut, demo, particles, picture_of,
+    piece, scenes, story_place, story_steps, techs, unfold,
 };
 pub use ui::screens::{EditorAction, EditorScreen, LearnAction, LearnScreen};
 pub use ui::state::{
@@ -37,6 +37,7 @@ pub use ui::state::{
     CurveTarget, DocumentAction, DocumentState, EditorState, FromText, Gesture, Grip, Held, KnotId,
     KnotPart, Learning, LibraryAction, LibraryNotice, LibraryPage, LibraryState, LogoDesk, Moment,
     NewObject, Notice, Order, PackShelf, PanelGroup, Parade, Piece, Reel, Show, SoundRoom, Stage,
-    Studio, StudioTab, VideoDesk, VideoProgress, VideoWork, Voice, Wanted, Workshop,
+    Studio, StudioTab, SvgEditing, Turning, VideoDesk, VideoProgress, VideoWork, Voice, Wanted,
+    Workshop,
 };
 pub use ui::widgets::{DemoPainter, EditorCommand, FilmCamera, FilmOrder, PhotoCache, about};

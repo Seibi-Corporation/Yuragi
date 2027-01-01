@@ -3,12 +3,13 @@ use std::sync::Arc;
 use egui::text::LayoutJob;
 use egui::{
     Align, Align2, Color32, Context, FontId, Frame, Galley, Id, Key, Margin, Modifiers, Painter,
-    Rect, TextEdit, Ui, pos2, vec2,
+    Rect, TextEdit, Ui, Vec2, pos2, vec2,
 };
 
 use super::super::super::data::models::{Shape, ShapeKind};
 use super::super::super::data::services::Sections;
 use super::super::state::EditorState;
+use super::drawing_painter::solid;
 use super::sections_painter;
 use super::texture_painter::TexturePainter;
 use crate::core::constants::YuragiShortcuts;
@@ -148,7 +149,14 @@ fn color(ctx: &Context, shape: &Shape) -> Color32 {
     if shape.has_words_below() {
         return YuragiColors::of(ctx).text;
     }
-    shape.swatch.colors(YuragiTheme::current(ctx)).text
+    let colors = shape.swatch.colors(YuragiTheme::current(ctx));
+    let paint = shape.drawing.as_ref().and_then(|drawing| drawing.paint());
+    let own = paint.filter(|paint| !paint.follows_palette).and_then(|paint| {
+        let fill = paint.fill?;
+        Some(paint.fade.map_or(fill, |fade| fade.at(fill, Vec2::splat(0.5))))
+    });
+    // Over a color of its own, the one of these two that is read best.
+    own.map_or(colors.text, |fill| YuragiColors::over(solid(fill)))
 }
 
 /// How wide a text can be, at 100 %.

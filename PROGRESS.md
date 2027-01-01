@@ -394,6 +394,19 @@ A system apart, in its own group of the library, in blocks and pixels.
 - It works without a mouse: the arrows move what is larger than its place.
 - The jobs and requests of the animations are balls, without a number.
 
+**Batch 13o, an editor of SVG**
+
+- The code of a drawing at one side and how it looks at the other, at once. What
+  is wrong says its line. A new one, or the code of any figure of the diagram: it
+  goes back to the same figure, with its words, lines and blocks.
+- Any color for the inside and the line of a figure, from one color to another,
+  how solid it is, and how thick its line is. A color changes by sliders, with the
+  arrows, or by its code. The words over it take the color that is read best.
+- Figures turn and go to the other side of a mirror.
+- An SVG that is brought keeps its words, as figures, and its straight gradients.
+  Of a round one, only its middle color comes.
+- Escape closes only the menu that is open.
+
 **Batch 14, order and exports**
 
 - Pages, layers, groups and locks.

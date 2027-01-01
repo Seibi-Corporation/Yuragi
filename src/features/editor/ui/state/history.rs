@@ -23,6 +23,7 @@ pub enum Change {
     Look(ObjectId),
     Film,
     Texture,
+    Paint,
 }
 
 /// The diagrams before and after the current one.

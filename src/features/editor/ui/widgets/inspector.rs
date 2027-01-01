@@ -10,6 +10,7 @@ use super::cube_fields::CubeFields;
 use super::editor_names::{figure_name, kind_name, swatch_name};
 use super::figure_fields::FigureFields;
 use super::film_fields::FilmFields;
+use super::paint_fields::PaintFields;
 use super::pin_fields::PinFields;
 use super::state_fields::StateFields;
 use super::story_fields::StoryFields;
@@ -80,6 +81,7 @@ impl Inspector {
                 let is_photo = |shape: &Shape| shape.kind == ShapeKind::Picture;
                 if state.selected_shapes().any(|shape| has_look(shape) && !is_photo(shape)) {
                     swatches(ui, texts, state);
+                    PaintFields::show(ui, texts, state);
                 }
                 if is_plain && single.as_ref().is_none_or(|shape| shape.story.is_none()) {
                     TextureFields::show(ui, texts, state);

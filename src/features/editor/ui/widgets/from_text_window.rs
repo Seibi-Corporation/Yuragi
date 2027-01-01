@@ -4,6 +4,7 @@ use super::super::super::data::models::Diagram;
 use super::super::super::data::services::{TextKind, TextProblem, TextProblemKind};
 use super::super::state::{EditorState, FromText};
 use super::canvas_overlay::picture_with_words;
+use super::two_sides::two_sides;
 use crate::core::l10n::YuragiTexts;
 use crate::core::theme::{
     YuragiBorders, YuragiCanvas, YuragiColors, YuragiRadius, YuragiSizes, YuragiSpacing,
@@ -78,28 +79,7 @@ fn content(ui: &mut Ui, texts: &YuragiTexts, open: &mut FromText) {
     YuragiText::new(texts.reading_title, YuragiTypography::TITLE_2).show(ui);
     YuragiText::body(texts.reading_hint).color(muted).show(ui);
     ui.add_space(YuragiSpacing::GAP_8);
-    let gap = YuragiSpacing::GAP_16;
-    let width = ui.available_width();
-    let has_columns = width >= YuragiSizes::FROM_TEXT_COLUMNS;
-    let column = if has_columns { (width - gap) / 2.0 } else { width };
-    let window = ui.ctx().content_rect().height();
-    let [least, most] = YuragiSizes::FROM_TEXT_FIELD;
-    let height = (window - YuragiSizes::FROM_TEXT_AROUND).clamp(least, most);
-    if has_columns {
-        ui.horizontal_top(|ui| {
-            ui.spacing_mut().item_spacing.x = gap;
-            for part in [writing, drawing] {
-                ui.vertical(|ui| {
-                    ui.set_width(column);
-                    part(ui, texts, open, height);
-                });
-            }
-        });
-    } else {
-        writing(ui, texts, open, height);
-        ui.add_space(YuragiSpacing::GAP_8);
-        drawing(ui, texts, open, height);
-    }
+    two_sides(ui, texts, open, [writing, drawing]);
 }
 
 fn writing(ui: &mut Ui, texts: &YuragiTexts, open: &mut FromText, height: f32) {

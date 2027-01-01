@@ -121,3 +121,10 @@ fn editor_compiler() {
     every_scene("editor_compiler_wrong", Scene::open_wrong_compiler);
     every_scene("editor_easy_processor", Scene::open_easy_processor);
 }
+
+#[test]
+fn editor_svg() {
+    every_scene("editor_svg", Scene::open_svg);
+    every_scene("editor_svg_wrong", Scene::open_wrong_svg);
+    every_scene("editor_paints", Scene::open_paints);
+}

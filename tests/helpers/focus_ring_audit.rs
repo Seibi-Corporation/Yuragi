@@ -83,6 +83,7 @@ fn check(harness: &mut AppHarness, title: &str, rect: Rect) {
             || harness.state().editor().curve_editing().is_some()
             || harness.state().editor().from_text().is_some()
             || harness.state().editor().compiling().is_some()
+            || harness.state().editor().svg().is_some()
             || harness.state().editor().video.is_open
             || harness.state().editor().animation_editing().is_some()
             || harness.state().settings().shortcuts().is_some()

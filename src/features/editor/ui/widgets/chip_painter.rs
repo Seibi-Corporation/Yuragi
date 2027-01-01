@@ -25,9 +25,15 @@ impl ChipPainter {
         // The body and what goes over it, as two drawings in the same place.
         let mut part = Shape::sample(ShapeKind::Drawing, body, shape.swatch);
         part.drawing = Some(symbol.body.clone());
-        DrawingPainter::paint_with(painter, &part, body, Look { fill: colors.fill, line }, |at| at);
+        DrawingPainter::paint_with(
+            painter,
+            &part,
+            body,
+            Look { fill: colors.fill, line, fade: None },
+            |at| at,
+        );
         part.drawing = Some(symbol.lines.clone());
-        let look = Look { fill: Color32::TRANSPARENT, line };
+        let look = Look { fill: Color32::TRANSPARENT, line, fade: None };
         DrawingPainter::paint_with(painter, &part, body, look, |at| at);
         if chip.kind.negates() {
             let radius = YuragiCanvas::CHIP_BUBBLE * zoom;

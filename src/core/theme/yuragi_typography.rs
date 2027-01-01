@@ -31,23 +31,19 @@ impl YuragiTypography {
     pub const LABEL: YuragiTextStyle = style(13.0, 16.0, YuragiWeight::Medium);
     pub const CAPTION: YuragiTextStyle = style(12.0, 16.0, YuragiWeight::Regular);
 
+    /// The name that its files have.
+    pub const FAMILY: &'static str = "Outfit";
+    /// One for each weight.
+    pub const FILES: [&'static [u8]; 3] = [
+        include_bytes!("../../../assets/fonts/outfit/Outfit-Light.ttf"),
+        include_bytes!("../../../assets/fonts/outfit/Outfit-Regular.ttf"),
+        include_bytes!("../../../assets/fonts/outfit/Outfit-Medium.ttf"),
+    ];
+
     /// Loads Outfit. Called once, when the window is made.
     pub fn install(ctx: &Context) {
         let mut fonts = FontDefinitions::default();
-        for (weight, bytes) in [
-            (
-                YuragiWeight::Light,
-                &include_bytes!("../../../assets/fonts/outfit/Outfit-Light.ttf")[..],
-            ),
-            (
-                YuragiWeight::Regular,
-                include_bytes!("../../../assets/fonts/outfit/Outfit-Regular.ttf"),
-            ),
-            (
-                YuragiWeight::Medium,
-                include_bytes!("../../../assets/fonts/outfit/Outfit-Medium.ttf"),
-            ),
-        ] {
+        for (weight, bytes) in YuragiWeight::ALL.into_iter().zip(Self::FILES) {
             let name = weight.name().to_owned();
             fonts.font_data.insert(name.clone(), Arc::new(FontData::from_static(bytes)));
             let fallback =
@@ -67,6 +63,8 @@ impl YuragiTextStyle {
 }
 
 impl YuragiWeight {
+    const ALL: [Self; 3] = [Self::Light, Self::Regular, Self::Medium];
+
     const fn name(self) -> &'static str {
         match self {
             Self::Light => "outfit_light",

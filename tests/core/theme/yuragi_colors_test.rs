@@ -100,3 +100,16 @@ fn a_diagram_reads_on_every_background() {
         }
     }
 }
+
+#[test]
+fn words_are_read_over_any_color() {
+    for red in (0..=255).step_by(15) {
+        for green in (0..=255).step_by(15) {
+            for blue in (0..=255).step_by(15) {
+                let fill = Color32::from_rgb(red, green, blue);
+                let found = contrast(YuragiColors::over(fill), fill);
+                assert!(found >= 4.0, "{fill:?}: {found}");
+            }
+        }
+    }
+}

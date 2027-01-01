@@ -68,7 +68,7 @@ pub use connector_look::{ConnectorLook, LineStyle, LineWay, Tip};
 pub use cube::{Cube, CubeKind, Way};
 pub use device_places::DevicePlaces;
 pub use diagram::Diagram;
-pub use drawing::{Contour, Drawing, FlatDrawing, Knot, Paint};
+pub use drawing::{Contour, Drawing, Fade, FlatDrawing, Knot, Paint};
 pub use film::{Clip, Film, Track};
 pub use film_lines::{FilmLine, FilmPoint, FilmProperty, Tint};
 pub use film_moves::{FilmGrip, FilmPiece};

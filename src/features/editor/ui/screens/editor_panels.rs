@@ -4,7 +4,7 @@ use super::super::state::{EditorState, Habits, LibraryState};
 use super::super::widgets::{
     AnimationEditor, BackgroundPanel, BlocksPanel, Canvas, CompilerWindow, CurveEditor, DropHint,
     FilmPanel, FromTextWindow, Inspector, PartsPanel, PlayBar, PlayCanvas, ShapesPanel, Shortcuts,
-    SoundFields, TimesPanel, TruthWindow, VideoWindow,
+    SoundFields, SvgWindow, TimesPanel, TruthWindow, VideoWindow,
 };
 use super::studio_panels::StudioPanels;
 use crate::core::l10n::YuragiTexts;
@@ -117,6 +117,7 @@ impl EditorPanels {
         }
         FromTextWindow::show(ui.ctx(), texts, state);
         CompilerWindow::show(ui.ctx(), texts, state);
+        SvgWindow::show(ui.ctx(), texts, state);
         let place = state.camera.view();
         let seconds =
             (!state.diagram().shapes().is_empty()).then(|| state.diagram().film().seconds);

@@ -16,7 +16,7 @@ fn the_window_of_a_text_shows_its_ring() {
 
 #[test]
 fn what_goes_in_order_shows_its_ring() {
-    walk(Scene::open_arranged, 74);
+    walk(Scene::open_arranged, 75);
 }
 
 #[test]
@@ -118,7 +118,7 @@ fn every_electric_part_shows_its_ring() {
 #[test]
 fn a_circuit_that_is_selected_shows_its_ring() {
     // The same without the part, connect, and the 19 of several at once.
-    walk(Scene::open_circuit_selected, 64);
+    walk(Scene::open_circuit_selected, 65);
 }
 
 #[test]
@@ -138,5 +138,17 @@ fn the_compiler_shows_its_ring() {
 
 #[test]
 fn a_processor_in_the_easy_language_shows_its_ring() {
-    walk(Scene::open_easy_processor, 63);
+    walk(Scene::open_easy_processor, 64);
+}
+
+#[test]
+fn the_code_of_a_drawing_shows_its_ring() {
+    walk(Scene::open_svg, 5);
+    // Without the two that use it.
+    walk(Scene::open_wrong_svg, 3);
+}
+
+#[test]
+fn the_own_colors_show_their_ring() {
+    walk(Scene::open_paints, 74);
 }

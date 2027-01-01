@@ -65,7 +65,7 @@ mod sound_file;
 mod sound_mixer;
 mod sound_reader;
 mod stories;
-mod svg_reader;
+mod svg;
 mod tales;
 mod tech_places;
 mod techs;
@@ -122,7 +122,7 @@ pub use sound_reader::SoundReader;
 pub use stories::{
     Figure, Line, Link, Mood, STORY_SIZE, Scene, Token, scenes, story_place, story_steps,
 };
-pub use svg_reader::SvgReader;
+pub use svg::{SvgProblem, SvgReader, SvgWriter, seen_paint};
 pub use tech_places::TechPlaces;
 pub use techs::{ImageTracer, Logo, LogoPack, TECHS, techs};
 pub use tone_mixer::{Tone, ToneMixer};

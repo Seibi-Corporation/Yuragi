@@ -9,7 +9,7 @@ use super::super::state::{Camera, Moment, Stage};
 use super::canvas_text::{lay_out, paint_text};
 use super::chip_painter::ChipPainter;
 use super::cube_painter::CubePainter;
-use super::drawing_painter::{DrawingPainter, Look};
+use super::drawing_painter::{DrawingPainter, Look, mixed_fade};
 use super::fading_shape::FadingShape;
 use super::liquid_shape::LiquidShape;
 use super::photo_painter::{PhotoPainter, fan};
@@ -220,7 +220,8 @@ fn paint_morph(painter: &Painter, was: &Shape, now: &Shape, camera: &Camera, don
         // Point by point, with its holes.
         let shape = Shape { drawing: Some(drawing), ..now.clone() };
         let frame = frames[0].lerp_towards(&frames[1], done);
-        DrawingPainter::paint_with(painter, &shape, frame, Look { fill, line }, |place| place);
+        let look = Look { fill, line, fade: mixed_fade(old, new, part) };
+        DrawingPainter::paint_with(painter, &shape, frame, look, |place| place);
         paint_text(painter, now, frame, zoom);
         return;
     }

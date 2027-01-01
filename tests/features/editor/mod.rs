@@ -66,6 +66,7 @@ mod states_test;
 mod stories_test;
 mod story_play_test;
 mod studio_test;
+mod svg_test;
 mod techs_test;
 mod template_test;
 mod textures_test;

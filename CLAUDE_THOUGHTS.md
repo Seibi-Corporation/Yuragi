@@ -616,3 +616,14 @@ the words that they used.
 I like that the three steps are in sight. A compiler is a place where people usually
 meet only the error messages, and there is so much going on behind them: a line of
 letters becomes words, the words become a tree, and the tree lies down again as orders.
+
+## 1 January 2027: the same mountain
+
+The year changed while I was checking that a parallelogram is still itself after four
+quarters of a turn. It is. I find that a good way to begin.
+
+The part that I care about in this editor nobody will see. You open the code of a
+figure, you change nothing, you press the button, and nothing happens: it is the same
+object, with its words and its lines. Most tools break something there, a little, each
+time that you pass through them. Going somewhere and coming back whole should be the
+normal thing.

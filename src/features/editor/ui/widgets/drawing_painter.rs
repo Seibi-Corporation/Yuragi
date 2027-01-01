@@ -1,10 +1,10 @@
 use egui::epaint::{Vertex, WHITE_UV};
 use egui::{Color32, Mesh, Painter, Pos2, Rect, Shape as Drawn, Stroke};
 
-use super::super::super::data::models::{Paint, Shape};
-use super::super::super::data::services::DrawingMesh;
+use super::super::super::data::models::{Fade, Paint, Shape};
+use super::super::super::data::services::{DrawingMesh, seen_paint};
 use super::texture_painter::Cover;
-use crate::core::theme::{YuragiCanvas, YuragiSwatchColors, YuragiTheme};
+use crate::core::theme::{YuragiCanvas, YuragiTheme};
 
 /// Paints a figure made of points, with its holes.
 pub struct DrawingPainter;
@@ -13,47 +13,47 @@ pub struct DrawingPainter;
 #[derive(Debug, Clone, Copy)]
 pub struct Look {
     pub fill: Color32,
+    /// The fill goes to another color.
+    pub fade: Option<([u8; 4], Fade)>,
     pub line: Stroke,
 }
 
 impl Look {
     /// The colors that it brought, or the ones of the palette.
     pub fn of(shape: &Shape, painter: &Painter, zoom: f32) -> Self {
-        let colors = shape.swatch.colors(YuragiTheme::current(painter.ctx()));
-        let paint = shape.drawing.as_ref().and_then(|drawing| drawing.paint());
-        match paint {
-            None => Self::from_palette(colors, zoom),
-            Some(paint) if paint.follows_palette => {
-                let of = |was: Option<[u8; 4]>, color: Color32| was.map(|_| color.to_array());
-                // One that is only a line has the color that is seen best.
-                let paint = Paint {
-                    fill: of(
-                        paint.fill,
-                        if paint.line.is_some() { colors.fill } else { colors.outline },
-                    ),
-                    line: of(paint.line, colors.outline),
-                    ..paint
-                };
-                Self::own(paint, zoom)
-            }
-            Some(paint) => Self::own(paint, zoom),
-        }
-    }
-
-    fn from_palette(colors: YuragiSwatchColors, zoom: f32) -> Self {
-        let line = Stroke::new(YuragiCanvas::OUTLINE * zoom.max(0.5), colors.outline);
-        Self { fill: colors.fill, line }
+        let theme = YuragiTheme::current(painter.ctx());
+        let look = Self::own(seen_paint(shape, theme), zoom);
+        let has_own = shape.drawing.as_ref().is_some_and(|drawing| drawing.paint().is_some());
+        // From very far, the line of the palette is still seen.
+        let width = if has_own { look.line.width } else { YuragiCanvas::OUTLINE * zoom.max(0.5) };
+        Self { line: Stroke::new(width, look.line.color), ..look }
     }
 
     fn own(paint: Paint, zoom: f32) -> Self {
-        let color = |color: Option<[u8; 4]>| {
-            color.map_or(Color32::TRANSPARENT, |[red, green, blue, solid]| {
-                Color32::from_rgba_unmultiplied(red, green, blue, solid)
-            })
-        };
+        let color = |color: Option<[u8; 4]>| color.map_or(Color32::TRANSPARENT, solid);
         let line = Stroke::new(paint.width * zoom, color(paint.line));
-        Self { fill: color(paint.fill), line }
+        Self { fill: color(paint.fill), fade: paint.fill.zip(paint.fade), line }
     }
+}
+
+/// The way from one look to another when any of them goes from color to color.
+pub fn mixed_fade(was: Look, now: Look, part: f32) -> Option<([u8; 4], Fade)> {
+    let other = was.fade.or(now.fade)?.1;
+    let of = |look: Look| {
+        look.fade.unwrap_or_else(|| {
+            let fill = look.fill.to_srgba_unmultiplied();
+            (fill, Fade { to: fill, ..other })
+        })
+    };
+    let (was, now) = (of(was), of(now));
+    let mix = |from, to| solid(from).lerp_to_gamma(solid(to), part).to_srgba_unmultiplied();
+    let degrees = egui::lerp(was.1.degrees..=now.1.degrees, part);
+    Some((mix(was.0, now.0), Fade { to: mix(was.1.to, now.1.to), degrees }))
+}
+
+/// A color of a file, as it is painted.
+pub fn solid([red, green, blue, solid]: [u8; 4]) -> Color32 {
+    Color32::from_rgba_unmultiplied(red, green, blue, solid)
 }
 
 impl DrawingPainter {
@@ -79,10 +79,14 @@ impl DrawingPainter {
         let flat = DrawingMesh::of(drawing);
         let cover = Cover::of(painter, shape, frame, Self::zoom_of(shape, frame));
         let place = |at: &Pos2| change(frame.min + at.to_vec2() * frame.size());
-        if look.fill != Color32::TRANSPARENT && !flat.triangles.is_empty() {
+        let color = |at: &Pos2| {
+            look.fade.map_or(look.fill, |(from, fade)| solid(fade.at(from, at.to_vec2())))
+        };
+        let has_fill = look.fill != Color32::TRANSPARENT || look.fade.is_some();
+        if has_fill && !flat.triangles.is_empty() {
             let corners = flat.corners.iter();
             let vertices =
-                corners.map(|at| Vertex { pos: place(at), uv: WHITE_UV, color: look.fill });
+                corners.map(|at| Vertex { pos: place(at), uv: WHITE_UV, color: color(at) });
             painter.add(Mesh {
                 vertices: vertices.collect(),
                 indices: flat.triangles.clone(),
@@ -106,7 +110,14 @@ impl DrawingPainter {
             let points: Vec<_> = line.iter().map(place).collect();
             if has_line {
                 paint_line(painter, &points, *is_closed, look.line);
-            } else if *is_closed && look.fill != Color32::TRANSPARENT {
+            } else if *is_closed && look.fade.is_some() {
+                let ends = line.iter().zip(line.iter().cycle().skip(1));
+                for (pair, (from, to)) in points.iter().zip(points.iter().cycle().skip(1)).zip(ends)
+                {
+                    let thin = Stroke::new(1.0, color(&from.lerp(*to, 0.5)));
+                    painter.line_segment([*pair.0, *pair.1], thin);
+                }
+            } else if *is_closed && has_fill {
                 // Triangles have hard edges: a thin line makes them soft.
                 paint_line(painter, &points, true, Stroke::new(1.0, look.fill));
             }

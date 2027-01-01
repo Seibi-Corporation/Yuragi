@@ -15,7 +15,10 @@ pub use brand::{YuragiIconView, YuragiLivingDrops, YuragiLogo};
 pub use buttons::{YuragiButton, YuragiButtonVariant, YuragiIconButton};
 pub use dialogs::{YuragiDialog, YuragiDialogAnswer, YuragiModal};
 pub use feedback::{YuragiNotice, YuragiProgress, YuragiToast, YuragiToastEnd, YuragiTone};
-pub use fields::{YuragiCodeField, YuragiNumberField, YuragiTextField};
+pub use fields::{
+    YuragiCodeField, YuragiColorField, YuragiColorWords, YuragiNumberField, YuragiSlider,
+    YuragiTextField,
+};
 pub use interaction::{YuragiAbout, YuragiFade, YuragiFocusRing, YuragiSpot, YuragiTooltip};
 pub use layout::{YuragiFold, YuragiPage, YuragiSection, YuragiView};
 pub use menus::YuragiMenu;

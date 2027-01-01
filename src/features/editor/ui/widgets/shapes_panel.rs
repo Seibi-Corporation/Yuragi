@@ -12,7 +12,7 @@ use super::state_fields::template;
 use super::story_names::story_name;
 use super::{circuits_panel, techs_panel};
 use crate::core::l10n::YuragiTexts;
-use crate::core::theme::{YuragiColors, YuragiIcons, YuragiSpacing, YuragiTypography};
+use crate::core::theme::{YuragiColors, YuragiIcons, YuragiSpacing, YuragiTheme, YuragiTypography};
 use crate::core::widgets::{YuragiChoice, YuragiSelect, YuragiText};
 
 /// What can be added, with a click or dragged to a place: the widgets of the
@@ -83,6 +83,10 @@ impl ShapesPanel {
             shapes(ui, texts, state, texts.editor_shapes, &ShapeKind::FIGURES);
             if PanelTile::icon(ui, YuragiIcons::PEN, texts.editor_drawing).clicked() {
                 state.start_pen();
+            }
+            if PanelTile::icon(ui, YuragiIcons::SVG, texts.svg_new).clicked() {
+                state.select([]);
+                state.open_svg(YuragiTheme::current(ui.ctx()), texts.svg_example);
             }
             if PanelTile::icon(ui, YuragiIcons::PICTURE, texts.editor_picture).clicked() {
                 state.arrivals.want();
