@@ -15,6 +15,8 @@ pub enum LibraryAction {
     Use(usize),
     /// The number of one to draw again.
     Edit(usize),
+    /// The number of one that goes out of the app.
+    Export(usize),
     /// A new one, from nothing.
     New,
 }

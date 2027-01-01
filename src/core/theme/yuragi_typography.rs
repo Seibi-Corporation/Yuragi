@@ -12,7 +12,7 @@ pub struct YuragiTextStyle {
     pub weight: YuragiWeight,
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
 pub enum YuragiWeight {
     Light,
     Regular,
@@ -53,6 +53,16 @@ impl YuragiTypography {
         }
         ctx.set_fonts(fonts);
     }
+
+    /// The fonts for the letters that Outfit does not have.
+    #[must_use]
+    pub fn others() -> Vec<Vec<u8>> {
+        let fonts = FontDefinitions::default();
+        let names = fonts.families.get(&FontFamily::Proportional).into_iter().flatten();
+        names
+            .filter_map(|name| Some(fonts.font_data.get(name)?.font.as_ref().as_ref().to_vec()))
+            .collect()
+    }
 }
 
 impl YuragiTextStyle {
@@ -63,13 +73,39 @@ impl YuragiTextStyle {
 }
 
 impl YuragiWeight {
-    const ALL: [Self; 3] = [Self::Light, Self::Regular, Self::Medium];
+    pub const ALL: [Self; 3] = [Self::Light, Self::Regular, Self::Medium];
 
     const fn name(self) -> &'static str {
         match self {
             Self::Light => "outfit_light",
             Self::Regular => "outfit_regular",
             Self::Medium => "outfit_medium",
+        }
+    }
+
+    /// The one of a text.
+    #[must_use]
+    pub fn of(family: &FontFamily) -> Self {
+        Self::ALL.into_iter().find(|one| one.family() == *family).unwrap_or(Self::Regular)
+    }
+
+    /// As other programs call it.
+    #[must_use]
+    pub const fn number(self) -> u16 {
+        match self {
+            Self::Light => 300,
+            Self::Regular => 400,
+            Self::Medium => 500,
+        }
+    }
+
+    #[must_use]
+    pub const fn file(self) -> &'static [u8] {
+        let [light, regular, medium] = YuragiTypography::FILES;
+        match self {
+            Self::Light => light,
+            Self::Regular => regular,
+            Self::Medium => medium,
         }
     }
 

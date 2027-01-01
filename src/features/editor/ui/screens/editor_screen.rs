@@ -9,8 +9,8 @@ use super::super::state::{
     Workshop,
 };
 use super::super::widgets::{
-    CubePainter, DocumentKeys, DocumentToast, EditorToolbar, FilmCamera, FilmOrder, LessonGuide,
-    SaveQuestion, ShowCanvas, StatusBar, TechPainter, page_tabs,
+    CubePainter, DocumentKeys, DocumentToast, EditorToolbar, ExportLooks, FilmCamera, FilmOrder,
+    LessonGuide, SaveQuestion, ShowCanvas, StatusBar, StillCamera, TechPainter, page_tabs,
 };
 use super::editor_panels::{EditorPanels, Side};
 use crate::core::l10n::YuragiTexts;
@@ -145,6 +145,13 @@ impl EditorScreen {
                 let order = FilmOrder::of(ctx, state, texts);
                 state.video.start(FilmCamera::start(ctx, order, path));
             }
+            Some((Wanted::Export(_), path)) => {
+                let state = self.canvas();
+                if let Some(order) = state.exporting.take_order() {
+                    let looks = ExportLooks::of(ctx, texts);
+                    state.video.start(StillCamera::start(ctx, order, looks, path));
+                }
+            }
             Some((Wanted::BringWidgets, path)) => self.library.bring(&path),
             Some((Wanted::Logos, path)) => self.library.bring_logos(&path),
             Some((Wanted::Logo, path)) => self.library.bring_logo(&path),
@@ -168,6 +175,14 @@ impl EditorScreen {
             let name = self.document.name();
             let name = name.as_deref().unwrap_or(texts.video_save_name);
             self.document.ask(ctx, Wanted::Video, name);
+        }
+        self.canvas().exporting.name = self.document.name();
+        if let Some((kind, name)) = self.canvas().exporting.take_wish() {
+            self.document.ask(ctx, Wanted::Export(kind), &name);
+        }
+        if let Some(order) = self.canvas().exporting.take_copy() {
+            let looks = ExportLooks::of(ctx, texts);
+            self.canvas().exporting.copy(ctx, move || StillCamera::copy(&order, &looks));
         }
         if let Some(wanted) = self.library.go_on() {
             self.document.ask(ctx, wanted, "");

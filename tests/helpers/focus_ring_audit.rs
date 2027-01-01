@@ -93,6 +93,7 @@ fn check(harness: &mut AppHarness, title: &str, rect: Rect) {
             || harness.state().editor().compiling().is_some()
             || harness.state().editor().svg().is_some()
             || harness.state().editor().video.is_open
+            || harness.state().editor().exporting.is_open
             || harness.state().editor().animation_editing().is_some()
             || harness.state().settings().shortcuts().is_some()
             || egui::Popup::is_any_open(&harness.ctx);

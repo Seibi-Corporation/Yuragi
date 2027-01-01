@@ -1,6 +1,7 @@
 use egui::Ui;
 
 use super::super::state::{LibraryAction, Workshop};
+use super::super::widgets::{ExportWindow, VideoWindow};
 use super::EditorScreen;
 use super::library_screen::LibraryScreen;
 use super::workshop_screen::WorkshopScreen;
@@ -19,6 +20,9 @@ impl EditorScreen {
     ) -> Option<LibraryAction> {
         let Self { state, document, library, page, .. } = self;
         let action = LibraryScreen::show(ui, texts, page, library, document, settings);
+        let view = ui.max_rect();
+        ExportWindow::show(ui.ctx(), texts, state, view);
+        VideoWindow::show(ui.ctx(), texts, &mut state.video, None, view);
         if let Some(LibraryAction::Use(index)) = action
             && let Some(widget) = library.widgets().get(index)
         {
@@ -28,6 +32,14 @@ impl EditorScreen {
             Some(LibraryAction::Edit(index)) => {
                 if let Some(workshop) = Workshop::open(library, index) {
                     self.enter(workshop);
+                }
+            }
+            Some(LibraryAction::Export(index)) => {
+                if let Some(widget) = library.widgets().get(index)
+                    && state.video.work.is_none()
+                {
+                    let (name, content) = (widget.name.clone(), widget.content.clone());
+                    state.exporting.open_template(name, content);
                 }
             }
             Some(LibraryAction::New) => self.enter(Workshop::new(texts.library_new)),

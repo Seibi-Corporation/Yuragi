@@ -437,9 +437,33 @@ A system apart, in its own group of the library, in blocks and pixels.
 
 **Batch 14d, exports**
 
-- Export to PNG, SVG, PDF, an animated GIF, and a video of the timeline.
+- A window that exports, with its button and Ctrl+Shift+E: PNG, SVG, PDF and an
+  animated GIF. What is selected, the page, or all the pages in a PDF, with its
+  background or without it, and the image also goes to the clipboard. What is seen
+  before is what goes out.
+- An SVG and a PDF have real curves and real words, that are selected and searched.
+  The fonts go inside. What only the screen can paint goes as a photo.
+- A GIF keeps only what changes in each picture. Without a timeline, its stories
+  tell themselves.
+- Templates are exported from the library. Nothing that goes out has buttons.
+- It is made away from the window, and a file with its name is always whole.
+
+**Batch 14e, recording**
+
 - Record Yuragi in a video while it is used, with sound: which microphone, or
   none, what part of the window, and the quality. A mark shows while it records.
+
+**Batch 14f, pages that answer**
+
+- A block that goes to another page, and figures that are links.
+
+**Batch 14g, colors of an SVG**
+
+- Round gradients, and the lid of a cylinder with its own colors.
+
+**Batch 14h, a whole computer**
+
+- A stack for the calls, and a disk.
 
 ## Not in the first version
 

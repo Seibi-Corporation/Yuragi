@@ -19,6 +19,7 @@ pub enum EditorCommand {
 }
 
 impl EditorCommand {
+    pub const ORDER: [Self; 2] = [Self::Front, Self::SendBack];
     pub const EDIT: [Self; 7] = [
         Self::Undo,
         Self::Redo,

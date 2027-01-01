@@ -50,6 +50,9 @@ symphonia = { version = "0.6", default-features = false, features = ["aac", "adp
 zip = { version = "9.10.1", default-features = false, features = ["deflate"] }
 vtracer = "1.1.0"
 ureq = { version = "3.6.1", features = ["platform-verifier"] }
+krilla = { version = "0.8.2", default-features = false, features = ["raster-images"] }
+skrifa = { version = "0.50", default-features = false, features = ["std"] }
+gif = "0.14"
 
 [dev-dependencies]
 egui_kittest = { version = "0.38", features = ["eframe", "wgpu"] }

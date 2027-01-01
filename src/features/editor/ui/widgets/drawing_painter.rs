@@ -1,9 +1,11 @@
 use egui::epaint::{Vertex, WHITE_UV};
 use egui::{Color32, Mesh, Painter, Pos2, Rect, Shape as Drawn, Stroke};
+use kurbo::BezPath;
 
 use super::super::super::data::models::{Fade, Paint, Shape};
-use super::super::super::data::services::{DrawingMesh, seen_paint};
+use super::super::super::data::services::{DrawingMesh, seen_paint, to_path};
 use super::texture_painter::Cover;
+use crate::core::sheet::{Ink, Way};
 use crate::core::theme::{YuragiCanvas, YuragiTheme};
 
 /// Paints a figure made of points, with its holes.
@@ -76,8 +78,11 @@ impl DrawingPainter {
         change: impl Fn(Pos2) -> Pos2,
     ) {
         let Some(drawing) = &shape.drawing else { return };
+        if Way::is_used(painter.ctx()) {
+            paint_way(painter, shape, frame, look);
+            return;
+        }
         let flat = DrawingMesh::of(drawing);
-        let cover = Cover::of(painter, shape, frame, Self::zoom_of(shape, frame));
         let place = |at: &Pos2| change(frame.min + at.to_vec2() * frame.size());
         let color = |at: &Pos2| {
             look.fade.map_or(look.fill, |(from, fade)| solid(fade.at(from, at.to_vec2())))
@@ -93,18 +98,7 @@ impl DrawingPainter {
                 ..Mesh::default()
             });
         }
-        if let Some(cover) = &cover {
-            let vertices = flat.corners.iter().map(|at| Vertex {
-                pos: place(at),
-                uv: cover.at(frame.min + at.to_vec2() * frame.size()),
-                color: cover.color,
-            });
-            painter.add(Mesh {
-                vertices: vertices.collect(),
-                indices: flat.triangles.clone(),
-                texture_id: cover.id,
-            });
-        }
+        cover_mesh(painter, shape, frame, &change);
         let has_line = look.line.width > 0.0 && look.line.color != Color32::TRANSPARENT;
         for (line, is_closed) in &flat.lines {
             let points: Vec<_> = line.iter().map(place).collect();
@@ -123,6 +117,54 @@ impl DrawingPainter {
             }
         }
     }
+}
+
+/// The same with its real curves, for who writes it in a file.
+fn paint_way(painter: &Painter, shape: &Shape, frame: Rect, look: Look) {
+    let Some(drawing) = &shape.drawing else { return };
+    let mut path = BezPath::new();
+    let mut lines = BezPath::new();
+    for contour in drawing.placed(frame) {
+        let to = if contour.is_closed { &mut path } else { &mut lines };
+        to.extend(to_path(&contour));
+    }
+    let fill = match look.fade {
+        Some((from, fade)) => Some(Ink::Fade {
+            ends: fade.ends().map(|end| frame.min + end * frame.size()),
+            colors: [solid(from), solid(fade.to)],
+        }),
+        None => (look.fill != Color32::TRANSPARENT).then_some(Ink::Flat(look.fill)),
+    };
+    let has_line = look.line.width > 0.0 && look.line.color != Color32::TRANSPARENT;
+    let line = has_line.then_some(look.line);
+    let way = |path, fill, line| Way { path, fill, line, is_round: true };
+    // What covers it goes between the two.
+    let cover = Cover::of(painter, shape, frame, DrawingPainter::zoom_of(shape, frame));
+    if cover.is_some() {
+        way(path.clone(), fill, None).paint(painter);
+        cover_mesh(painter, shape, frame, |place| place);
+        way(path, None, line).paint(painter);
+    } else {
+        way(path, fill, line).paint(painter);
+    }
+    way(lines, None, line).paint(painter);
+}
+
+/// The photo or the material that it is made of.
+fn cover_mesh(painter: &Painter, shape: &Shape, frame: Rect, place: impl Fn(Pos2) -> Pos2) {
+    let Some(drawing) = &shape.drawing else { return };
+    let cover = Cover::of(painter, shape, frame, DrawingPainter::zoom_of(shape, frame));
+    let Some(cover) = cover else { return };
+    let flat = DrawingMesh::of(drawing);
+    let vertices = flat.corners.iter().map(|at| {
+        let at = frame.min + at.to_vec2() * frame.size();
+        Vertex { pos: place(at), uv: cover.at(at), color: cover.color }
+    });
+    painter.add(Mesh {
+        vertices: vertices.collect(),
+        indices: flat.triangles.clone(),
+        texture_id: cover.id,
+    });
 }
 
 /// A line whose sharp corners are round. Joined as the others, their points

@@ -32,6 +32,13 @@ pub(super) fn demo(action: YuragiAction, time: f32) -> Option<Vec<Prop>> {
             let side = |a: usize| Prop::line(PropKind::Line, tray[a], tray[a + 1]);
             vec![blue(pos2(100.0, 38.0) + down), side(0), side(1), side(2)]
         }
+        // The same way, but out of its tray.
+        YuragiAction::Export => {
+            let up = vec2(0.0, -26.0) * during(0.25, 0.7);
+            let tray = [pos2(66.0, 66.0), pos2(66.0, 90.0), pos2(134.0, 90.0), pos2(134.0, 66.0)];
+            let side = |a: usize| Prop::line(PropKind::Line, tray[a], tray[a + 1]);
+            vec![side(0), side(1), side(2), blue(pos2(100.0, 62.0) + up)]
+        }
         YuragiAction::Test => {
             let is_on = time > 0.55;
             let button = Prop::figure(pos2(52.0, 52.0), YuragiSwatch::Vermilion);

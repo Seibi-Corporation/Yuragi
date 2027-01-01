@@ -20,6 +20,8 @@ pub enum Failure {
     NoMicrophone,
     /// The video could not be made.
     VideoFailed,
+    /// The drawing could not be written.
+    ExportFailed,
     /// The file has no texture of the ones that the blocks use.
     NoTextures,
     /// The file has no drawing that can be a logo.
@@ -41,6 +43,7 @@ impl Failure {
             Self::NoSpeaker => texts.error_no_speaker,
             Self::NoMicrophone => texts.error_no_microphone,
             Self::VideoFailed => texts.error_video_failed,
+            Self::ExportFailed => texts.error_export_failed,
             Self::NoTextures => texts.cubes_no_textures,
             Self::NoLogos => texts.techs_no_logos,
             Self::NoInternet => texts.techs_no_internet,

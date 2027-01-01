@@ -1179,6 +1179,62 @@ pub struct YuragiTexts {
     pub error_no_microphone: &'static str,
     /// A video could not be exported
     pub error_video_failed: &'static str,
+    /// When a picture, a PDF or a GIF could not be made
+    pub error_export_failed: &'static str,
+    /// Title of the window that exports the drawing, and name of its button
+    pub export_title: &'static str,
+    /// Name of the choice of the format of a file
+    pub export_kind: &'static str,
+    /// A format
+    pub export_png: &'static str,
+    /// A format
+    pub export_svg: &'static str,
+    /// A format
+    pub export_pdf: &'static str,
+    /// A format
+    pub export_gif: &'static str,
+    /// What a PNG is good for
+    pub export_png_hint: &'static str,
+    /// What an SVG is good for
+    pub export_svg_hint: &'static str,
+    /// What a PDF is good for
+    pub export_pdf_hint: &'static str,
+    /// What a GIF is good for
+    pub export_gif_hint: &'static str,
+    /// Name of the choice of how much is exported
+    pub export_part: &'static str,
+    /// Only the page that is open is exported
+    pub export_page: &'static str,
+    /// Only what is selected is exported
+    pub export_selection: &'static str,
+    /// Every page is exported
+    pub export_book: &'static str,
+    /// Name of the choice of how large the picture is
+    pub export_size: &'static str,
+    /// A size
+    pub export_small: &'static str,
+    /// A size
+    pub export_middle: &'static str,
+    /// A size
+    pub export_large: &'static str,
+    /// How large the picture will be
+    export_pixels_template: &'static str,
+    /// Check: what has nothing drawn is transparent
+    pub export_clear: &'static str,
+    /// Name of the small picture of what is exported
+    export_preview_template: &'static str,
+    /// Button that puts the picture in the clipboard
+    pub export_copy: &'static str,
+    /// After the picture is in the clipboard
+    pub export_copied: &'static str,
+    /// The window that exports, when there is nothing drawn
+    pub export_empty: &'static str,
+    /// Name of the file when the document has none
+    pub export_name: &'static str,
+    /// What the button that exports does
+    pub export_about: &'static str,
+    /// The code of the language, for the programs that read a file aloud. It is never shown
+    pub export_language: &'static str,
     /// DEV ONLY: title of the gallery
     pub gallery_title: &'static str,
     /// DEV ONLY: line under the title
@@ -3809,6 +3865,34 @@ impl YuragiTexts {
         error_no_speaker: "There are no speakers to play the sound. The timeline goes on without it.",
         error_no_microphone: "Yuragi cannot hear the microphone. Check that it is plugged in, and that your system lets apps use it.",
         error_video_failed: "The video could not be made. Try again, or with another quality.",
+        error_export_failed: "The drawing could not be exported. Try again, or with a smaller size.",
+        export_title: "Export",
+        export_kind: "Format",
+        export_png: "PNG",
+        export_svg: "SVG",
+        export_pdf: "PDF",
+        export_gif: "GIF",
+        export_png_hint: "To paste it anywhere: messages, documents and slides.",
+        export_svg_hint: "Lines and words that stay sharp at any size, for the web or to edit it in another program.",
+        export_pdf_hint: "To print it or hand it in. Its words can be selected and searched.",
+        export_gif_hint: "It moves by itself in chats and web pages, without sound. With sound, use the video.",
+        export_part: "What goes out",
+        export_page: "This page",
+        export_selection: "The selection",
+        export_book: "All the pages",
+        export_size: "Size",
+        export_small: "Small",
+        export_middle: "Medium",
+        export_large: "Large",
+        export_pixels_template: "About {wide} × {tall} pixels",
+        export_clear: "Without background",
+        export_preview_template: "How {name} will look",
+        export_copy: "Copy image",
+        export_copied: "Image copied. Paste it wherever you want.",
+        export_empty: "Draw something first, and it can be exported.",
+        export_name: "Yuragi diagram",
+        export_about: "Takes the drawing out as an image, an SVG, a PDF or an animated GIF.",
+        export_language: "en",
         gallery_title: "Gallery",
         gallery_intro: "Every piece of the interface, to try it by hand.",
         gallery_brand: "Logo",
@@ -4816,13 +4900,13 @@ impl YuragiTexts {
         video_lasts_template: "It lasts {time}",
         video_start: "Choose where to save it",
         video_empty: "Draw something first, and it can be a video.",
-        video_working: "Making the video",
+        video_working: "Exporting",
         video_percent_template: "{percent} %",
         video_left_template: "About {time} left",
         video_go_on: "You can go on drawing.",
-        video_done_template: "The video is ready: {name}",
+        video_done_template: "{name} is ready",
         video_save_name: "Yuragi video",
-        video_told_template: "Making the video, {percent}",
+        video_told_template: "Exporting, {percent}",
         welcome_title: "Diagrams that move and answer",
         welcome_message: "Draw shapes, join them and make them move.",
         welcome_start: "Start drawing",
@@ -5419,6 +5503,34 @@ impl YuragiTexts {
         error_no_speaker: "No hay bocinas para tocar el sonido. La línea de tiempo sigue sin él.",
         error_no_microphone: "Yuragi no puede oír el micrófono. Revisa que esté conectado y que tu sistema deje usarlo a las aplicaciones.",
         error_video_failed: "No se pudo hacer el video. Inténtalo otra vez o con otra calidad.",
+        error_export_failed: "No se pudo exportar el dibujo. Inténtalo otra vez o con un tamaño menor.",
+        export_title: "Exportar",
+        export_kind: "Formato",
+        export_png: "PNG",
+        export_svg: "SVG",
+        export_pdf: "PDF",
+        export_gif: "GIF",
+        export_png_hint: "Para pegarla donde sea: mensajes, documentos y presentaciones.",
+        export_svg_hint: "Líneas y palabras nítidas a cualquier tamaño, para la web o para editarlo en otro programa.",
+        export_pdf_hint: "Para imprimirlo o entregarlo. Sus palabras se pueden seleccionar y buscar.",
+        export_gif_hint: "Se mueve solo en chats y páginas web, sin sonido. Con sonido, usa el video.",
+        export_part: "Qué sale",
+        export_page: "Esta página",
+        export_selection: "Lo seleccionado",
+        export_book: "Todas las páginas",
+        export_size: "Tamaño",
+        export_small: "Pequeño",
+        export_middle: "Mediano",
+        export_large: "Grande",
+        export_pixels_template: "Unos {wide} × {tall} píxeles",
+        export_clear: "Sin fondo",
+        export_preview_template: "Así se verá {name}",
+        export_copy: "Copiar imagen",
+        export_copied: "Imagen copiada. Pégala donde quieras.",
+        export_empty: "Primero dibuja algo y podrás exportarlo.",
+        export_name: "Diagrama de Yuragi",
+        export_about: "Saca el dibujo como imagen, SVG, PDF o GIF animado.",
+        export_language: "es",
         gallery_title: "Galería",
         gallery_intro: "Todas las piezas de la interfaz, para probarlas a mano.",
         gallery_brand: "Logo",
@@ -6426,13 +6538,13 @@ impl YuragiTexts {
         video_lasts_template: "Dura {time}",
         video_start: "Elegir dónde guardarlo",
         video_empty: "Primero dibuja algo y podrás hacerlo video.",
-        video_working: "Haciendo el video",
+        video_working: "Exportando",
         video_percent_template: "{percent} %",
         video_left_template: "Faltan unos {time}",
         video_go_on: "Puedes seguir dibujando.",
-        video_done_template: "El video está listo: {name}",
+        video_done_template: "{name} está listo",
         video_save_name: "Video de Yuragi",
-        video_told_template: "Haciendo el video, {percent}",
+        video_told_template: "Exportando, {percent}",
         welcome_title: "Diagramas que se mueven y responden",
         welcome_message: "Dibuja figuras, únelas y dales movimiento.",
         welcome_start: "Empezar a dibujar",
@@ -6738,6 +6850,18 @@ impl YuragiTexts {
     #[must_use]
     pub fn editor_away_named(&self, name: &str) -> String {
         self.editor_away_named_template.replace("{name}", name)
+    }
+
+    /// How large the picture will be
+    #[must_use]
+    pub fn export_pixels(&self, wide: &str, tall: &str) -> String {
+        self.export_pixels_template.replace("{wide}", wide).replace("{tall}", tall)
+    }
+
+    /// Name of the small picture of what is exported
+    #[must_use]
+    pub fn export_preview(&self, name: &str) -> String {
+        self.export_preview_template.replace("{name}", name)
     }
 
     /// DEV ONLY: names the button that was pressed

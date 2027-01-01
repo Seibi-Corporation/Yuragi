@@ -1,8 +1,11 @@
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 use std::sync::Arc;
 use std::sync::atomic::{AtomicBool, AtomicU32, Ordering};
-use std::sync::mpsc::{Receiver, TryRecvError};
+use std::sync::mpsc::{Receiver, TryRecvError, channel};
 
+use egui::Context;
+
+use crate::core::constants::FileNames;
 use crate::core::errors::Failure;
 use crate::core::video::VideoQuality;
 
@@ -38,7 +41,7 @@ impl VideoProgress {
     }
 }
 
-/// A video on its way.
+/// A video on its way, or another file that the drawing goes to.
 #[derive(Debug)]
 pub struct VideoWork {
     pub path: PathBuf,
@@ -46,6 +49,47 @@ pub struct VideoWork {
     /// The moment when it started.
     pub started: f64,
     pub answer: Receiver<Result<(), Failure>>,
+}
+
+impl VideoWork {
+    /// Makes a file in another thread, so the person goes on.
+    #[must_use]
+    pub fn begin(
+        ctx: &Context,
+        path: PathBuf,
+        make: impl FnOnce(&Path, &VideoProgress, &dyn Fn()) -> Result<(), Failure> + Send + 'static,
+    ) -> Self {
+        let (sender, answer) = channel();
+        let progress = Arc::new(VideoProgress::default());
+        let started = ctx.input(|input| input.time);
+        let work = Self { path: path.clone(), progress: Arc::clone(&progress), started, answer };
+        let ctx = ctx.clone();
+        std::thread::spawn(move || {
+            let tell = || ctx.request_repaint();
+            let made = Self::write(&path, &progress, |path| make(path, &progress, &tell));
+            // It only fails when the app has closed: there is nobody to tell.
+            let _ = sender.send(made);
+            ctx.request_repaint();
+        });
+        work
+    }
+
+    /// The file has another name until it is complete, so one with its own name
+    /// is always whole.
+    pub fn write(
+        path: &Path,
+        progress: &VideoProgress,
+        make: impl FnOnce(&Path) -> Result<(), Failure>,
+    ) -> Result<(), Failure> {
+        let undone = path.with_extension(FileNames::UNDONE);
+        let made = make(&undone);
+        if made.is_err() || progress.is_left() {
+            // There is nothing to erase when it could not even start.
+            let _ = std::fs::remove_file(&undone);
+            return made;
+        }
+        std::fs::rename(&undone, path).map_err(|_| Failure::Storage)
+    }
 }
 
 /// The video that is asked for, the one that is made, and how it went.

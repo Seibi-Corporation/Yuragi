@@ -18,6 +18,7 @@ pub enum YuragiAction {
     Studio,
     Present,
     Video,
+    Export,
     FromText,
     Arrange,
     Blocks,
@@ -50,7 +51,7 @@ pub enum YuragiAction {
 }
 
 impl YuragiAction {
-    pub const ALL: [Self; 40] = [
+    pub const ALL: [Self; 41] = [
         Self::New,
         Self::Open,
         Self::Save,
@@ -62,6 +63,7 @@ impl YuragiAction {
         Self::Studio,
         Self::Present,
         Self::Video,
+        Self::Export,
         Self::FromText,
         Self::Arrange,
         Self::Blocks,
@@ -109,6 +111,7 @@ impl YuragiAction {
             Self::Studio => command_shift(Key::T),
             Self::Present => KeyboardShortcut::new(Modifiers::SHIFT, Key::F5),
             Self::Video => command(Key::E),
+            Self::Export => command_shift(Key::E),
             Self::FromText => command_shift(Key::D),
             Self::Arrange => command_shift(Key::A),
             Self::Blocks => command(Key::B),
@@ -167,6 +170,7 @@ impl YuragiAction {
             Self::Studio => texts.studio_title,
             Self::Present => texts.studio_present,
             Self::Video => texts.video_title,
+            Self::Export => texts.export_title,
             Self::FromText => texts.reading_title,
             Self::Arrange => texts.reading_arrange,
             Self::Blocks => texts.blocks_title,

@@ -19,6 +19,10 @@ impl FileNames {
     pub const LOGOS: &'static str = "zip";
     pub const LOGOS_KEPT: &'static str = "logos.json";
     pub const VIDEO: &'static str = "mp4";
+    pub const PNG: &'static str = "png";
+    pub const SVG: &'static str = "svg";
+    pub const PDF: &'static str = "pdf";
+    pub const GIF: &'static str = "gif";
     /// The one of a file that is not complete yet.
     pub const UNDONE: &'static str = "part";
     /// The first tag in the code of a drawing.

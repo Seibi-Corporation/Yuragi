@@ -21,6 +21,7 @@ enum Answer {
     Use,
     Edit,
     Replay,
+    Export,
     Remove,
     Close,
 }
@@ -48,6 +49,7 @@ impl LibraryDetail {
                     open.preview.start_test();
                 }
             }
+            Answer::Export => return page.close(library).map(LibraryAction::Export),
             Answer::Remove => {
                 if let Some(index) = page.close(library) {
                     library.remove(index);
@@ -104,6 +106,7 @@ fn answers(ui: &mut Ui, texts: &YuragiTexts, is_alive: bool) -> Option<Answer> {
         (texts.library_use, YuragiButtonVariant::Primary, Answer::Use),
         (texts.library_edit, YuragiButtonVariant::Secondary, Answer::Edit),
         (texts.library_replay, YuragiButtonVariant::Text, Answer::Replay),
+        (texts.export_title, YuragiButtonVariant::Text, Answer::Export),
         (texts.library_remove, YuragiButtonVariant::Text, Answer::Remove),
         (texts.common_close, YuragiButtonVariant::Text, Answer::Close),
     ] {

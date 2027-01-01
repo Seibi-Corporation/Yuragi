@@ -2,8 +2,8 @@ use egui::{CentralPanel, Context, Frame, Panel, Stroke, Ui};
 
 use super::super::state::{DeskState, EditorState, Habits, LibraryState};
 use super::super::widgets::{
-    AnimationEditor, Canvas, CompilerWindow, CurveEditor, DropHint, FromTextWindow, PlayBar,
-    PlayCanvas, SeekBar, Shortcuts, SvgWindow, TimesPanel, TruthWindow, VideoWindow,
+    AnimationEditor, Canvas, CompilerWindow, CurveEditor, DropHint, ExportWindow, FromTextWindow,
+    PlayBar, PlayCanvas, SeekBar, Shortcuts, SvgWindow, TimesPanel, TruthWindow, VideoWindow,
 };
 use super::desk_panels::DeskPanels;
 use super::studio_panels::StudioPanels;
@@ -120,6 +120,7 @@ impl EditorPanels {
         let seconds =
             (!state.diagram().shapes().is_empty()).then(|| state.diagram().film().seconds);
         VideoWindow::show(ui.ctx(), texts, &mut state.video, seconds, place);
+        ExportWindow::show(ui.ctx(), texts, state, place);
         SeekBar::show(ui.ctx(), texts, state, place);
         CurveEditor::show(ui.ctx(), texts, state, library);
         AnimationEditor::show(ui.ctx(), texts, state, library);
@@ -142,6 +143,9 @@ impl EditorPanels {
         }
         if YuragiKeys::pressed(ui, YuragiAction::Video) {
             state.video.open();
+        }
+        if YuragiKeys::pressed(ui, YuragiAction::Export) {
+            state.open_export();
         }
         if YuragiKeys::pressed(ui, YuragiAction::FromText) {
             state.open_text(None);

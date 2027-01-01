@@ -37,9 +37,12 @@ pub use ui::screens::{EditorAction, EditorScreen, LearnAction, LearnScreen};
 pub use ui::state::{
     AnimationEditing, BlocksTable, Camera, CompileStep, Compiling, CopiedLook, CubeBrush,
     CurveEditing, CurveTarget, DeskState, DocumentAction, DocumentState, DraggedPanel, EditorState,
-    FromText, Gesture, Grip, Held, KnotId, KnotPart, Learning, LibraryAction, LibraryNotice,
-    LibraryPage, LibraryState, LogoDesk, Moment, NewObject, Notice, Order, PackShelf, PanelGroup,
-    Parade, Piece, Reel, Seeker, Show, SoundRoom, Stage, Studio, StudioTab, SvgEditing, Turning,
-    VideoDesk, VideoProgress, VideoWork, Voice, Wanted, Workshop,
+    ExportDesk, ExportKind, ExportOrder, ExportPart, FromText, Gesture, Grip, Held, KnotId,
+    KnotPart, Learning, LibraryAction, LibraryNotice, LibraryPage, LibraryState, LogoDesk, Moment,
+    NewObject, Notice, Order, PackShelf, PanelGroup, Parade, Piece, Reel, Seeker, Show, SoundRoom,
+    Stage, Studio, StudioTab, SvgEditing, Turning, VideoDesk, VideoProgress, VideoWork, Voice,
+    Wanted, Workshop,
 };
-pub use ui::widgets::{DemoPainter, EditorCommand, FilmCamera, FilmOrder, PhotoCache, about};
+pub use ui::widgets::{
+    DemoPainter, EditorCommand, ExportLooks, FilmCamera, FilmOrder, PhotoCache, StillCamera, about,
+};

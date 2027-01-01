@@ -27,6 +27,8 @@ mod editor_command_test;
 mod editor_state_test;
 mod electric_test;
 mod examples_test;
+mod export_test;
+mod export_window_test;
 mod file_diagram_repository_test;
 mod file_widget_repository_test;
 mod files_test;

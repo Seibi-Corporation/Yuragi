@@ -4,6 +4,7 @@ mod compiler_film_test;
 mod cubes_film_test;
 mod desk_film_test;
 mod draw_film_test;
+mod export_film_test;
 mod film_focus_ring_test;
 mod film_test;
 mod focus_ring_test;

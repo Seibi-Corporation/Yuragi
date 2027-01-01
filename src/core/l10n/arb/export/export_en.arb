@@ -1,0 +1,124 @@
+{
+  "@@locale": "en",
+  "exportTitle": "Export",
+  "@exportTitle": {
+    "description": "Title of the window that exports the drawing, and name of its button"
+  },
+  "exportKind": "Format",
+  "@exportKind": {
+    "description": "Name of the choice of the format of a file"
+  },
+  "exportPng": "PNG",
+  "@exportPng": {
+    "description": "A format"
+  },
+  "exportSvg": "SVG",
+  "@exportSvg": {
+    "description": "A format"
+  },
+  "exportPdf": "PDF",
+  "@exportPdf": {
+    "description": "A format"
+  },
+  "exportGif": "GIF",
+  "@exportGif": {
+    "description": "A format"
+  },
+  "exportPngHint": "To paste it anywhere: messages, documents and slides.",
+  "@exportPngHint": {
+    "description": "What a PNG is good for"
+  },
+  "exportSvgHint": "Lines and words that stay sharp at any size, for the web or to edit it in another program.",
+  "@exportSvgHint": {
+    "description": "What an SVG is good for"
+  },
+  "exportPdfHint": "To print it or hand it in. Its words can be selected and searched.",
+  "@exportPdfHint": {
+    "description": "What a PDF is good for"
+  },
+  "exportGifHint": "It moves by itself in chats and web pages, without sound. With sound, use the video.",
+  "@exportGifHint": {
+    "description": "What a GIF is good for"
+  },
+  "exportPart": "What goes out",
+  "@exportPart": {
+    "description": "Name of the choice of how much is exported"
+  },
+  "exportPage": "This page",
+  "@exportPage": {
+    "description": "Only the page that is open is exported"
+  },
+  "exportSelection": "The selection",
+  "@exportSelection": {
+    "description": "Only what is selected is exported"
+  },
+  "exportBook": "All the pages",
+  "@exportBook": {
+    "description": "Every page is exported"
+  },
+  "exportSize": "Size",
+  "@exportSize": {
+    "description": "Name of the choice of how large the picture is"
+  },
+  "exportSmall": "Small",
+  "@exportSmall": {
+    "description": "A size"
+  },
+  "exportMiddle": "Medium",
+  "@exportMiddle": {
+    "description": "A size"
+  },
+  "exportLarge": "Large",
+  "@exportLarge": {
+    "description": "A size"
+  },
+  "exportPixels": "About {wide} × {tall} pixels",
+  "@exportPixels": {
+    "description": "How large the picture will be",
+    "placeholders": {
+      "wide": {
+        "type": "String"
+      },
+      "tall": {
+        "type": "String"
+      }
+    }
+  },
+  "exportClear": "Without background",
+  "@exportClear": {
+    "description": "Check: what has nothing drawn is transparent"
+  },
+  "exportPreview": "How {name} will look",
+  "@exportPreview": {
+    "description": "Name of the small picture of what is exported",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "exportCopy": "Copy image",
+  "@exportCopy": {
+    "description": "Button that puts the picture in the clipboard"
+  },
+  "exportCopied": "Image copied. Paste it wherever you want.",
+  "@exportCopied": {
+    "description": "After the picture is in the clipboard"
+  },
+  "exportEmpty": "Draw something first, and it can be exported.",
+  "@exportEmpty": {
+    "description": "The window that exports, when there is nothing drawn"
+  },
+  "exportName": "Yuragi diagram",
+  "@exportName": {
+    "description": "Name of the file when the document has none"
+  },
+  "exportAbout": "Takes the drawing out as an image, an SVG, a PDF or an animated GIF.",
+  "@exportAbout": {
+    "description": "What the button that exports does"
+  },
+  "exportLanguage": "en",
+  "@exportLanguage": {
+    "description": "The code of the language, for the programs that read a file aloud. It is never shown"
+  }
+}

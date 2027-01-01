@@ -192,4 +192,23 @@ impl YuragiSizes {
     pub const PAGE_MAX: f32 = 960.0;
     pub const WINDOW: [f32; 2] = [1280.0, 800.0];
     pub const WINDOW_MIN: [f32; 2] = [640.0, 480.0];
+
+    /// The photo of what cannot be drawn with lines: pixels for each point, and
+    /// the longest side that it can have.
+    pub const PATCH_SCALE: f32 = 4.0;
+    pub const PATCH_MOST: f32 = 4096.0;
+    /// What there is around a drawing when it goes out of the app.
+    pub const EXPORT_MARGIN: f32 = 24.0;
+    /// The longest side of a picture, in pixels.
+    pub const EXPORT_MOST: f32 = 16384.0;
+    /// A point of a PDF is larger than one of the screen.
+    pub const PAPER_POINT: f32 = 0.75;
+    /// A small drawing is not made larger than this in an animation.
+    pub const GIF_SCALE_MOST: f32 = 2.0;
+    /// The longest side of an animation, in pixels: small, middle and large.
+    pub const GIF_SIDES: [f32; 3] = [480.0, 720.0, 1080.0];
+    /// How many pixels each point of a picture has.
+    pub const PICTURE_SCALES: [f32; 3] = [1.0, 2.0, 4.0];
+    /// How tall the drawing is in the window that exports it.
+    pub const EXPORT_PREVIEW: f32 = 168.0;
 }

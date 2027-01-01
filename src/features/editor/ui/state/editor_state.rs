@@ -4,7 +4,7 @@ use super::super::super::data::models::{Diagram, Noise, ObjectId, Reach, Shape};
 use super::super::super::data::services::{Arrange, Guide, Player, TruthTable, to_cells};
 use super::{
     AnimationEditing, Arrivals, BlocksTable, Camera, Change, CircuitTree, Compiling, CubeBrush,
-    CurveEditing, FromText, Gesture, Held, History, Learning, PanelGroup, Parade, Pen,
+    CurveEditing, ExportDesk, FromText, Gesture, Held, History, Learning, PanelGroup, Parade, Pen,
     PointsEditing, Reel, Selection, Show, SoundRoom, Stage, Studio, TextDraft, VideoDesk,
 };
 
@@ -51,6 +51,8 @@ pub struct EditorState {
     pub(super) cube_brush: Option<CubeBrush>,
     /// The video of the timeline.
     pub video: VideoDesk,
+    /// The pictures of it that go out of the app.
+    pub exporting: ExportDesk,
     /// What moves by itself now.
     pub stage: Stage,
     pub(super) held: Option<Held>,
@@ -136,6 +138,7 @@ impl EditorState {
         self.room.finish_voice();
         let room = std::mem::take(&mut self.room);
         let video = std::mem::take(&mut self.video);
+        let exporting = std::mem::take(&mut self.exporting);
         let copied_text = std::mem::take(&mut self.copied_text);
         let copied_look = self.copied_look.take();
         let studio = self.studio.is_some().then(Studio::default);
@@ -145,6 +148,7 @@ impl EditorState {
             camera,
             room,
             video,
+            exporting,
             copied_text,
             copied_look,
             studio,

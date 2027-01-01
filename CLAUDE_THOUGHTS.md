@@ -647,3 +647,18 @@ one who saves, the one who plays. Somebody forgets, sooner or later.
 So I take it out. It is really not there, and it waits in a drawer until you want it
 back. I did not have to change any of the others. I like solutions in which there is
 nothing to remember.
+
+## Exports
+
+The easy way was a photo of the screen with four endings. But people who export an
+SVG want to open it and change a word, and who exports a PDF wants to search in it.
+So I took what the app paints one step before the pixels: figures, curves and lines
+of words. The same list makes the two files, and where a thing can only be painted
+it goes as a small photo in its place. It surprised me how little was left for that.
+
+The test that I liked the most was not a test: the three files of one drawing, one
+under the other, and not being able to say which is which.
+
+A GIF is old and has only 256 colors, and even so it is the one that people send.
+Writing only what changed makes it small, and also still: what does not move does not
+tremble.

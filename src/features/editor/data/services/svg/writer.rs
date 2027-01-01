@@ -5,6 +5,7 @@ use egui::{Pos2, Rect, Vec2};
 use super::super::super::models::{Contour, Fade, Paint, Shape};
 use super::super::DrawingMaker;
 use super::paints::seen_paint;
+use crate::core::sheet::{attribute, color, escaped, number};
 use crate::core::theme::YuragiTheme;
 
 /// The code of some figures, as a person would read it.
@@ -98,18 +99,6 @@ fn gradient(code: &mut String, index: usize, from: [u8; 4], fade: Fade) {
     code.push_str("  </linearGradient>\n");
 }
 
-fn attribute(code: &mut String, name: &str, value: &str) {
-    let _ = write!(code, r#" {name}="{value}""#);
-}
-
-fn color(code: &mut String, name: &str, opacity: &str, [red, green, blue, solid]: [u8; 4]) {
-    attribute(code, name, &format!("#{red:02x}{green:02x}{blue:02x}"));
-    if solid < u8::MAX {
-        // Three decimals are enough to tell each of them.
-        attribute(code, opacity, &format!("{:.3}", f32::from(solid) / f32::from(u8::MAX)));
-    }
-}
-
 /// The line of a figure, from one point to the next.
 fn way(contours: &[Contour], corner: Pos2) -> String {
     let mut way = String::new();
@@ -140,15 +129,4 @@ fn way(contours: &[Contour], corner: Pos2) -> String {
         }
     }
     way
-}
-
-/// With two decimals at most, and none when they say nothing.
-fn number(value: f32) -> String {
-    let text = format!("{value:.2}");
-    let text = text.trim_end_matches('0').trim_end_matches('.');
-    if text == "-0" { "0".to_owned() } else { text.to_owned() }
-}
-
-fn escaped(text: &str) -> String {
-    text.replace('&', "&amp;").replace('<', "&lt;").replace('"', "&quot;")
 }

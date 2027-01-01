@@ -4,6 +4,7 @@ use egui::{Align2, Color32, FontId, Id, Painter, Rect, Shape as Drawing, Stroke,
 
 use super::super::super::data::models::{Shape, Story};
 use super::super::super::data::services::{Scene, scenes, story_place};
+use super::darkroom::Darkroom;
 use super::scene_painter::ScenePainter;
 use super::story_names::{line_words, story_name};
 use super::story_places::StoryPlaces;
@@ -33,18 +34,26 @@ impl StoryPainter {
             return;
         }
         let texts = YuragiTexts::of(painter.ctx());
-        let name = places.name.left_center();
-        let style = font(YuragiTypography::LABEL.font());
-        painter.text(name, Align2::LEFT_CENTER, story_name(story.kind, texts), style, colors.text);
-        let count = texts.stories_count(&index.to_string(), &steps.to_string());
-        let style = font(YuragiTypography::CAPTION.font());
-        let end = places.name.right_center();
-        painter.text(end, Align2::RIGHT_CENTER, count, style, colors.text);
+        // Outside of the app there is nothing to press, and only the story goes.
+        let is_used = !Darkroom::is_here(painter.ctx());
+        if is_used {
+            let name = places.name.left_center();
+            let style = font(YuragiTypography::LABEL.font());
+            let words = story_name(story.kind, texts);
+            painter.text(name, Align2::LEFT_CENTER, words, style, colors.text);
+            let count = texts.stories_count(&index.to_string(), &steps.to_string());
+            let style = font(YuragiTypography::CAPTION.font());
+            let end = places.name.right_center();
+            painter.text(end, Align2::RIGHT_CENTER, count, style, colors.text);
+        }
         // While it moves, it says what is coming.
         let now = if part > 0.0 { index + 1 } else { index };
         if let Some(scene) = told.1.get(now) {
             let words = line_words(&scene.line, story.kind, texts);
             line(painter, places.line, &words, font(YuragiTypography::BODY.font()), colors.text);
+        }
+        if !is_used {
+            return;
         }
         let icons = [YuragiIcons::STEP_BACK, YuragiIcons::PLAY, YuragiIcons::STEP];
         let line = Stroke::new(places.zoom, colors.outline);

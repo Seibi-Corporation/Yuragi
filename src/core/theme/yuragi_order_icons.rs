@@ -3,6 +3,16 @@ use super::{YuragiIcon, YuragiIcons};
 
 /// The icons to put several things in line.
 impl YuragiIcons {
+    /// Something that goes out of its box.
+    pub const EXPORT: YuragiIcon = icon(
+        "export",
+        &[
+            &[(12.0, 15.0), (12.0, 3.0)],
+            &[(7.0, 8.0), (12.0, 3.0), (17.0, 8.0)],
+            &[(4.0, 13.0), (4.0, 20.0), (20.0, 20.0), (20.0, 13.0)],
+        ],
+        &[],
+    );
     pub const ALIGN_LEFT: YuragiIcon = icon(
         "align_left",
         &[

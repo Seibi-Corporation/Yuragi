@@ -1,3 +1,4 @@
+use super::ExportKind;
 use crate::core::platform::FileKind;
 
 /// A file that is for another part of the editor.
@@ -10,6 +11,8 @@ pub enum Wanted {
     ShareWidgets,
     /// Where the video goes.
     Video,
+    /// Where a picture of the drawing goes.
+    Export(ExportKind),
     /// For the blocks.
     Textures,
     /// For the cards of technologies.
@@ -29,6 +32,7 @@ impl Wanted {
             Self::BringWidgets => (FileKind::Library, false),
             Self::ShareWidgets => (FileKind::Library, true),
             Self::Video => (FileKind::Video, true),
+            Self::Export(kind) => (kind.file(), true),
         }
     }
 }

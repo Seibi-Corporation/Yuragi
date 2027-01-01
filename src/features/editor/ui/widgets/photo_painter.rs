@@ -14,7 +14,7 @@ impl PhotoPainter {
     /// Where the shape rests. Does nothing when it has no photo.
     pub fn paint(painter: &Painter, shape: &Shape, frame: Rect, zoom: f32) {
         if shape.picture.is_some() {
-            let outline = Outline::of(shape.kind, frame, zoom);
+            let outline = Outline::fine(shape.kind, frame, zoom);
             Self::paint_in(painter, shape, frame, &outline, &outline, 1.0);
         }
     }

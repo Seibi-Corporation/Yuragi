@@ -98,7 +98,7 @@ pub use devices::{BACK, Devices, NEW_LINE};
 pub use diagram_file::DiagramFile;
 pub use digit_shape::DigitShape;
 pub use drawing_maker::DrawingMaker;
-pub use drawing_mesh::DrawingMesh;
+pub use drawing_mesh::{DrawingMesh, to_path};
 pub use examples::Example;
 pub use film_text::FilmText;
 pub use fork::Fork;

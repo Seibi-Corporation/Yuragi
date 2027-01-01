@@ -3,6 +3,8 @@
 use egui::Key;
 use egui_kittest::kittest::Queryable as _;
 
+use yuragi::features::editor::{ExportKind, ExportPart};
+
 use super::{AppHarness, Scene};
 
 impl Scene {
@@ -71,6 +73,31 @@ impl Scene {
         let seeker = editor.seeker_mut().unwrap();
         (seeker.words, seeker.with) = ("lamp".to_owned(), "Light".to_owned());
         editor.seek_next(false);
+        harness.run();
+        harness
+    }
+}
+
+impl Scene {
+    /// The window that exports: every page of a document, in a PDF.
+    pub fn open_export(self) -> AppHarness {
+        let mut harness = self.open_pages();
+        let editor = harness.state_mut().editor_mut();
+        let id = editor.diagram().shapes()[0].id;
+        editor.select([id]);
+        editor.open_export();
+        editor.exporting.kind = ExportKind::Pdf;
+        editor.exporting.part = ExportPart::Book;
+        harness.run();
+        harness
+    }
+
+    /// The one of an image without its background.
+    pub fn open_export_image(self) -> AppHarness {
+        let mut harness = self.open_sample();
+        let editor = harness.state_mut().editor_mut();
+        editor.open_export();
+        editor.exporting.is_clear = true;
         harness.run();
         harness
     }

@@ -14,13 +14,42 @@ pub struct Raster {
     textures: HashMap<TextureId, RasterTexture>,
     pixels: Vec<Color32>,
     width: usize,
+    paper: Color32,
 }
 
 impl Raster {
     #[must_use]
     pub fn new([width, height]: [usize; 2]) -> Self {
         let pixels = vec![Color32::BLACK; width * height];
-        Self { textures: HashMap::new(), pixels, width }
+        Self { textures: HashMap::new(), pixels, width, paper: Color32::BLACK }
+    }
+
+    /// The same, where what nobody paints stays transparent.
+    #[must_use]
+    pub fn clear(size: [usize; 2]) -> Self {
+        Self { paper: Color32::TRANSPARENT, ..Self::new(size) }
+    }
+
+    /// Keeps the textures, with another size.
+    pub fn resize(&mut self, [width, height]: [usize; 2]) {
+        self.pixels = vec![self.paper; width * height];
+        self.width = width;
+    }
+
+    /// A small picture of some figures, with the textures that it knows.
+    #[must_use]
+    pub fn patch(
+        &self,
+        meshes: &[ClippedPrimitive],
+        [width, height]: [usize; 2],
+        scale: f32,
+    ) -> Vec<Color32> {
+        let mut pixels = vec![Color32::TRANSPARENT; width * height];
+        let mut band = Band { pixels: &mut pixels, width: width.max(1), top: 0 };
+        for one in meshes {
+            paint_mesh(&mut band, one, scale, &self.textures);
+        }
+        pixels
     }
 
     /// One after another, by rows.
@@ -41,7 +70,7 @@ impl Raster {
                 }
             }
         }
-        self.pixels.fill(Color32::BLACK);
+        self.pixels.fill(self.paper);
         let threads = std::thread::available_parallelism().map_or(1, usize::from);
         let height = self.pixels.len() / self.width.max(1);
         let rows = height.div_ceil(threads).max(1);

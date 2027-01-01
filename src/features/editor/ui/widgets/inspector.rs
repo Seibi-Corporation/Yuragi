@@ -1,4 +1,4 @@
-use egui::{Frame, Key, Rect, ScrollArea, Ui, vec2};
+use egui::{Frame, Key, ScrollArea, Ui};
 
 use super::super::super::data::models::{Shape, ShapeKind};
 use super::super::state::{EditorState, LibraryState};
@@ -8,11 +8,14 @@ use super::arrange_fields::ArrangeFields;
 use super::chip_fields::ChipFields;
 use super::connector_fields::ConnectorFields;
 use super::cube_fields::CubeFields;
-use super::editor_names::{figure_name, kind_name, swatch_name};
+use super::editor_command::EditorCommand;
+use super::editor_names::{figure_name, swatch_name};
+use super::editor_toolbar::command_button;
 use super::figure_fields::FigureFields;
 use super::film_fields::FilmFields;
 use super::paint_fields::PaintFields;
 use super::pin_fields::PinFields;
+use super::place_fields::PlaceFields;
 use super::state_fields::StateFields;
 use super::story_fields::StoryFields;
 use super::tech_fields::TechFields;
@@ -20,12 +23,11 @@ use super::texture_fields::TextureFields;
 use super::widget_fields::WidgetFields;
 use crate::core::l10n::YuragiTexts;
 use crate::core::theme::{
-    YuragiCanvas, YuragiColors, YuragiIcons, YuragiSpacing, YuragiSwatch, YuragiTheme,
-    YuragiTypography,
+    YuragiColors, YuragiIcons, YuragiSpacing, YuragiSwatch, YuragiTheme, YuragiTypography,
 };
 use crate::core::widgets::{
-    YuragiButton, YuragiButtonVariant, YuragiChoice, YuragiNumberField, YuragiSelect,
-    YuragiSwatchChoice, YuragiSwatchPicker, YuragiText, YuragiTextField,
+    YuragiButton, YuragiButtonVariant, YuragiSwatchChoice, YuragiSwatchPicker, YuragiText,
+    YuragiTextField,
 };
 
 /// What can be changed in the selection.
@@ -67,10 +69,10 @@ impl Inspector {
             if let Some(shape) = &single {
                 // The blocks are in their cell, always with the same size.
                 if shape.cube.is_none() {
-                    frame(ui, texts, state, shape);
+                    PlaceFields::frame(ui, texts, state, shape);
                 }
-                level(ui, texts, state, shape);
-                cut(ui, texts, state, shape);
+                PlaceFields::level(ui, texts, state, shape);
+                PlaceFields::cut(ui, texts, state, shape);
                 FigureFields::points(ui, texts, state, shape);
                 ChipFields::show(ui, texts, state, shape);
                 CubeFields::show(ui, texts, state, shape);
@@ -145,9 +147,16 @@ fn lock(ui: &mut Ui, texts: &YuragiTexts, state: &mut EditorState) -> bool {
         (YuragiIcons::LOCK_OPEN, texts.layers_lock_it)
     };
     let button = YuragiButton::new(label, YuragiButtonVariant::Secondary).icon(icon);
-    if button.show(ui).clicked() {
-        state.turn_lock();
-    }
+    ui.horizontal_wrapped(|ui| {
+        if button.show(ui).clicked() {
+            state.turn_lock();
+        }
+        if !is_locked {
+            for command in EditorCommand::ORDER {
+                command_button(ui, texts, state, command);
+            }
+        }
+    });
     let is_all = state.selected_shapes().all(|shape| shape.is_locked);
     if is_all {
         let muted = YuragiColors::of(ui.ctx()).muted;
@@ -169,74 +178,6 @@ fn actions(ui: &mut Ui, texts: &YuragiTexts, state: &mut EditorState, shape: &Sh
     let open = YuragiButton::new(&label, YuragiButtonVariant::Secondary);
     if open.show(ui).clicked() {
         state.toggle_blocks();
-    }
-}
-
-fn frame(ui: &mut Ui, texts: &YuragiTexts, state: &mut EditorState, shape: &Shape) {
-    let width = (ui.available_width() - YuragiSpacing::GAP_8) / 2.0;
-    let mut corner = shape.frame.min;
-    let mut size = shape.frame.size();
-    let least = YuragiCanvas::SHAPE_MIN;
-    let mut is_done = false;
-    let mut row =
-        |ui: &mut Ui, first: YuragiNumberField<'_>, a, second: YuragiNumberField<'_>, b| {
-            ui.horizontal(|ui| {
-                for response in [first.show(ui, a), second.show(ui, b)] {
-                    is_done |= response.drag_stopped() || response.lost_focus();
-                }
-            });
-        };
-    let field = |label| YuragiNumberField::new(label, width);
-    row(
-        ui,
-        field(texts.editor_position_x),
-        &mut corner.x,
-        field(texts.editor_position_y),
-        &mut corner.y,
-    );
-    row(
-        ui,
-        field(texts.editor_width).least(least),
-        &mut size.x,
-        field(texts.editor_height).least(least),
-        &mut size.y,
-    );
-    let changed = Rect::from_min_size(corner, vec2(size.x, size.y));
-    if changed != shape.frame {
-        state.set_frame(shape.id, changed);
-    }
-    if is_done {
-        state.close_step();
-    }
-}
-
-fn level(ui: &mut Ui, texts: &YuragiTexts, state: &mut EditorState, shape: &Shape) {
-    if !shape.kind.is_part() || shape.kind == ShapeKind::Button {
-        return;
-    }
-    let mut level = shape.level;
-    let width = ui.available_width();
-    let field = YuragiNumberField::new(texts.editor_level, width);
-    let field = field.least(0.0).most(Shape::FULL).show(ui, &mut level);
-    if (level - shape.level).abs() > f32::EPSILON {
-        state.set_level(shape.id, level);
-    }
-    if field.drag_stopped() || field.lost_focus() {
-        state.close_step();
-    }
-}
-
-/// The figure that cuts a photo.
-fn cut(ui: &mut Ui, texts: &YuragiTexts, state: &mut EditorState, shape: &Shape) {
-    if shape.picture.is_none() {
-        return;
-    }
-    let name = |kind| {
-        if kind == ShapeKind::Picture { texts.editor_rounded } else { kind_name(kind, texts) }
-    };
-    let choices = ShapeKind::CUTS.map(|kind| YuragiChoice { value: kind, label: name(kind) });
-    if let Some(kind) = YuragiSelect::new(texts.editor_cut, &choices).show(ui, shape.kind) {
-        state.set_cut(shape.id, kind);
     }
 }
 

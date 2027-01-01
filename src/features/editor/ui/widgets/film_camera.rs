@@ -1,64 +1,102 @@
 use std::path::{Path, PathBuf};
-use std::sync::mpsc::channel;
 use std::sync::{Arc, Mutex};
-use std::time::Duration;
 
-use egui::{Color32, Context, Pos2, RawInput, Rect, Vec2, ViewportId};
+use egui::{Color32, Context, Ui, Vec2};
 
-use super::super::super::data::models::{Diagram, Picture, Skin};
-use super::super::super::data::services::{CubePack, LogoPack};
+use super::super::super::data::models::{Diagram, Film};
+use super::super::super::data::services::story_steps;
 use super::super::state::{EditorState, SoundRoom, VideoProgress, VideoWork};
-use super::cube_painter::CubePainter;
-use super::photo_cache::PhotoCache;
+use super::darkroom::{Darkroom, ExportLooks};
 use super::play_canvas::PlayCanvas;
-use super::tech_painter::TechPainter;
-use crate::core::constants::FileNames;
 use crate::core::errors::Failure;
 use crate::core::l10n::YuragiTexts;
 use crate::core::platform::{SoundFormat, SoundSource, Speaker};
-use crate::core::theme::{YuragiSizes, YuragiTheme, YuragiTypography};
-use crate::core::video::{Raster, VideoQuality, VideoSize, VideoWriter};
+use crate::core::theme::{YuragiCanvas, YuragiMotion, YuragiSizes};
+use crate::core::video::{GifWriter, Raster, VideoQuality, VideoSize, VideoWriter};
 
 /// What a video is made of.
 #[derive(Clone)]
 pub struct FilmOrder {
     pub diagram: Diagram,
-    pub theme: YuragiTheme,
-    pub texts: &'static YuragiTexts,
+    pub looks: ExportLooks,
     pub size: VideoSize,
+    /// How many pixels each point has.
+    pub scale: f32,
     pub quality: VideoQuality,
-    /// The textures of the blocks, when they are not the ones of the app.
-    pub pack: Option<Arc<CubePack>>,
-    /// The logos of the cards, of who makes the video.
-    pub logos: Option<Arc<LogoPack>>,
+    /// Without sound, and it plays by itself in any chat.
+    pub is_gif: bool,
 }
 
 impl FilmOrder {
     /// What is open now, as it is seen in the window.
     #[must_use]
     pub fn of(ctx: &Context, state: &EditorState, texts: &'static YuragiTexts) -> Self {
+        let size = VideoSize::FULL;
         Self {
             diagram: state.diagram().clone(),
-            theme: YuragiTheme::current(ctx),
-            texts,
-            size: VideoSize::FULL,
+            looks: ExportLooks::of(ctx, texts),
+            size,
+            scale: f32::from(size.height) / YuragiSizes::VIDEO_HEIGHT,
             quality: state.video.quality,
-            pack: CubePainter::pack(ctx),
-            logos: TechPainter::pack(ctx),
+            is_gif: false,
         }
+    }
+
+    /// An animation as large as what it shows. `side` is its longest one, in
+    /// pixels.
+    #[must_use]
+    pub fn gif(diagram: Diagram, looks: ExportLooks, side: f32) -> Self {
+        let bounds = diagram.bounds().map_or(Vec2::splat(1.0), |bounds| bounds.size());
+        let (size, scale) = Self::gif_size(bounds, side);
+        let diagram = Self::alive(diagram);
+        Self { diagram, looks, size, scale, quality: VideoQuality::default(), is_gif: true }
+    }
+
+    /// Without a timeline, its stories are told by themselves, all of them.
+    #[must_use]
+    pub fn alive(mut diagram: Diagram) -> Diagram {
+        let has_film = !diagram.film().tracks.is_empty() || !diagram.film().sounds.is_empty();
+        if has_film {
+            return diagram;
+        }
+        let mut longest: f32 = 0.0;
+        let ids: Vec<_> = diagram.shapes().iter().map(|shape| shape.id).collect();
+        for id in ids {
+            if let Some(story) = diagram.shape_mut(id).and_then(|shape| shape.story.as_mut()) {
+                story.repeats = true;
+                let seconds = story_steps(story) as f32 / story.pace.max(f32::EPSILON);
+                longest = longest.max(seconds + YuragiMotion::STORY_RESTS as f32);
+            }
+        }
+        if longest > 0.0 {
+            let film = Film { seconds: longest, ..diagram.film().clone() };
+            diagram.set_film(film);
+        }
+        diagram
+    }
+
+    /// Also how many pixels each point has.
+    #[must_use]
+    pub fn gif_size(bounds: Vec2, side: f32) -> (VideoSize, f32) {
+        let view = bounds + Vec2::splat(2.0 * YuragiCanvas::FIT_MARGIN);
+        // What is small is not made so large that it looks like another thing.
+        let scale = (side / view.max_elem()).min(YuragiSizes::GIF_SCALE_MOST);
+        let [width, height] = [view.x, view.y].map(|one| (one * scale).round() as u16);
+        let size = VideoSize { width, height, rate: GifWriter::RATE };
+        (size, scale)
     }
 }
 
 /// Plays the timeline apart, as when it is presented, and looks at it picture
 /// by picture. It does not hurry: each one has all the time that it needs.
 pub struct FilmCamera {
-    ctx: Context,
+    room: Darkroom,
     state: EditorState,
     texts: &'static YuragiTexts,
     tape: Tape,
     raster: Raster,
     size: VideoSize,
-    photos: Vec<(Picture, bool)>,
+    scale: f32,
     time: f64,
 }
 
@@ -82,24 +120,14 @@ impl Speaker for Tape {
 impl FilmCamera {
     #[must_use]
     pub fn new(order: &FilmOrder) -> Self {
-        let ctx = Context::default();
-        YuragiTypography::install(&ctx);
-        order.theme.apply(&ctx);
-        order.texts.use_in(&ctx);
-        CubePainter::use_pack(&ctx, order.pack.clone());
-        TechPainter::use_pack(&ctx, order.logos.clone());
-        let photos = order.diagram.shapes().iter().filter_map(|shape| {
-            let repeats = shape.texture.is_some_and(|texture| texture.skin == Skin::Photo);
-            Some((shape.picture.clone()?, repeats))
-        });
-        let photos = photos.collect();
+        let room = Darkroom::new(&order.looks, [&order.diagram]);
         let tape = Tape::default();
         let mut state = EditorState::default();
         state.replace(order.diagram.clone());
         state.room = SoundRoom::silent_of_voice(Box::new(tape.clone()));
-        let (texts, size) = (order.texts, order.size);
+        let (texts, size, scale) = (order.looks.texts, order.size, order.scale);
         let raster = Raster::new(size.pixels());
-        let mut camera = Self { ctx, state, texts, tape, raster, size, photos, time: 0.0 };
+        let mut camera = Self { room, state, texts, tape, raster, size, scale, time: 0.0 };
         camera.warm_up();
         camera.state.start_show(false);
         camera
@@ -129,94 +157,51 @@ impl FilmCamera {
     fn warm_up(&mut self) {
         loop {
             self.turn();
-            let is_ready = self.photos.iter().all(|one| self.look_at(one));
-            if is_ready || PhotoCache::rests(&self.ctx) {
+            if self.room.is_ready() {
                 break;
             }
-            std::thread::sleep(Duration::from_millis(u64::from(self.size.rate)));
         }
-    }
-
-    fn look_at(&self, (picture, repeats): &(Picture, bool)) -> bool {
-        let found = if *repeats {
-            PhotoCache::repeated(&self.ctx, picture)
-        } else {
-            PhotoCache::texture(&self.ctx, picture)
-        };
-        found.is_some()
     }
 
     fn turn(&mut self) {
         let one = f64::from(self.size.rate).recip();
         self.time += one;
-        let size = self.size.pixels().map(|side| side as f32);
-        let scale = size[1] / YuragiSizes::VIDEO_HEIGHT;
-        let screen = Rect::from_min_size(Pos2::ZERO, Vec2::from(size) / scale);
-        let mut input = RawInput {
-            screen_rect: Some(screen),
-            time: Some(self.time),
-            predicted_dt: one as f32,
-            ..RawInput::default()
-        };
-        if let Some(view) = input.viewports.get_mut(&ViewportId::ROOT) {
-            view.native_pixels_per_point = Some(scale);
-        }
-        // A photo that is not seen for a while is not forgotten.
-        for photo in &self.photos {
-            self.look_at(photo);
-        }
+        let size = Vec2::from(self.size.pixels().map(|side| side as f32)) / self.scale;
         let (state, texts) = (&mut self.state, self.texts);
-        let mut made = self.ctx.run_ui(input, |ui| PlayCanvas::show(ui, texts, state));
-        let meshes = self.ctx.tessellate(made.shapes, made.pixels_per_point);
+        let paint = |ui: &mut Ui| PlayCanvas::show(ui, texts, state);
+        let mut made = self.room.run(size, self.scale, [self.time, one], paint);
+        let meshes = self.room.ctx.tessellate(made.shapes, made.pixels_per_point);
         self.raster.paint(&mut made.textures_delta, &meshes, made.pixels_per_point);
     }
 
     /// Makes the video in another thread, so the person goes on.
     #[must_use]
     pub fn start(ctx: &Context, order: FilmOrder, path: PathBuf) -> VideoWork {
-        let (sender, answer) = channel();
-        let progress = Arc::new(VideoProgress::default());
-        let work = VideoWork {
-            path: path.clone(),
-            progress: Arc::clone(&progress),
-            started: ctx.input(|input| input.time),
-            answer,
-        };
-        let ctx = ctx.clone();
-        std::thread::spawn(move || {
-            let made = Self::write(&order, &path, &progress, || ctx.request_repaint());
-            // It only fails when the app has closed: there is nobody to tell.
-            let _ = sender.send(made);
-            ctx.request_repaint();
-        });
-        work
+        VideoWork::begin(ctx, path, move |path, progress, tell| {
+            Self::film(&order, path, progress, tell)
+        })
     }
 
-    /// It has another name until it is complete, so a file with its own name is
-    /// always a whole video.
     pub fn write(
         order: &FilmOrder,
         path: &Path,
         progress: &VideoProgress,
         tell: impl Fn(),
     ) -> Result<(), Failure> {
-        let undone = path.with_extension(FileNames::UNDONE);
-        let made = Self::film(order, &undone, progress, tell);
-        if made.is_err() || progress.is_left() {
-            // There is nothing to erase when it could not even start.
-            let _ = std::fs::remove_file(&undone);
-            return made;
-        }
-        std::fs::rename(&undone, path).map_err(|_| Failure::Storage)
+        VideoWork::write(path, progress, |path| Self::film(order, path, progress, &tell))
     }
 
     fn film(
         order: &FilmOrder,
         path: &Path,
         progress: &VideoProgress,
-        tell: impl Fn(),
+        tell: &dyn Fn(),
     ) -> Result<(), Failure> {
-        let mut writer = VideoWriter::new(path, order.size, order.quality)?;
+        let mut writer = if order.is_gif {
+            FilmWriter::Gif(GifWriter::new(path, order.size)?)
+        } else {
+            FilmWriter::Video(Box::new(VideoWriter::new(path, order.size, order.quality)?))
+        };
         let mut camera = Self::new(order);
         let all = Self::pictures(order).max(1);
         for done in 0..all {
@@ -224,10 +209,22 @@ impl FilmCamera {
                 return Ok(());
             }
             let (pixels, sound) = camera.next_picture();
-            writer.add(pixels, &sound)?;
+            match &mut writer {
+                FilmWriter::Gif(writer) => writer.add(pixels)?,
+                FilmWriter::Video(writer) => writer.add(pixels, &sound)?,
+            }
             progress.tell(done + 1, all);
             tell();
         }
-        writer.finish()
+        match writer {
+            FilmWriter::Gif(writer) => writer.finish(),
+            FilmWriter::Video(writer) => writer.finish(),
+        }
     }
+}
+
+/// What each picture goes to.
+enum FilmWriter {
+    Gif(GifWriter),
+    Video(Box<VideoWriter>),
 }

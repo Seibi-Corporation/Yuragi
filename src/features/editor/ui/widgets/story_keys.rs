@@ -5,6 +5,7 @@ use egui::{CursorIcon, Rect, Response, Role, Sense, Stroke, Ui, WidgetInfo};
 use super::super::super::data::models::Shape;
 use super::super::super::data::services::Player;
 use super::canvas::object_id;
+use super::darkroom::Darkroom;
 use super::editor_names::shape_name;
 use super::story_painter::StoryPainter;
 use super::story_places::StoryPlaces;
@@ -22,6 +23,9 @@ pub fn show(
     frame: Rect,
 ) -> (Option<Used>, Option<Response>) {
     let Some(telling) = player.telling(shape.id) else { return (None, None) };
+    if Darkroom::is_here(ui.ctx()) {
+        return (None, None);
+    }
     let places = StoryPlaces::of(frame);
     let name = shape_name(shape, texts);
     let play = if telling.is_going() {

@@ -148,3 +148,9 @@ fn editor_order() {
     every_scene("editor_order", Scene::open_order);
     every_scene("editor_seeking", Scene::open_seeking);
 }
+
+#[test]
+fn editor_export() {
+    every_scene("editor_export", Scene::open_export);
+    every_scene("editor_export_image", Scene::open_export_image);
+}

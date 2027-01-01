@@ -12,11 +12,11 @@
   "videoLasts": "Dura {time}",
   "videoStart": "Elegir dónde guardarlo",
   "videoEmpty": "Primero dibuja algo y podrás hacerlo video.",
-  "videoWorking": "Haciendo el video",
+  "videoWorking": "Exportando",
   "videoPercent": "{percent} %",
   "videoLeft": "Faltan unos {time}",
   "videoGoOn": "Puedes seguir dibujando.",
-  "videoDone": "El video está listo: {name}",
+  "videoDone": "{name} está listo",
   "videoSaveName": "Video de Yuragi",
-  "videoTold": "Haciendo el video, {percent}"
+  "videoTold": "Exportando, {percent}"
 }

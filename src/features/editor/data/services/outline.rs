@@ -7,6 +7,7 @@ use crate::core::theme::{YuragiCanvas, YuragiRadius};
 /// How many points make an outline. A multiple of 4 has the middle of every
 /// side, and of 8 also the corners of a square.
 const POINTS: u16 = 96;
+const FINE: u16 = 768;
 
 /// The edge of a figure as points that go around it, always from the right and
 /// always the same number, so one can turn into another.
@@ -16,9 +17,19 @@ pub struct Outline(Vec<Pos2>);
 impl Outline {
     #[must_use]
     pub fn of(kind: ShapeKind, frame: Rect, zoom: f32) -> Self {
+        Self::with_points(kind, frame, zoom, POINTS)
+    }
+
+    /// With round corners also from very near, for what rests.
+    #[must_use]
+    pub fn fine(kind: ShapeKind, frame: Rect, zoom: f32) -> Self {
+        Self::with_points(kind, frame, zoom, FINE)
+    }
+
+    fn with_points(kind: ShapeKind, frame: Rect, zoom: f32, count: u16) -> Self {
         let half = frame.size() / 2.0;
-        let points = (0..POINTS).map(|index| {
-            let along = f32::from(index) / f32::from(POINTS);
+        let points = (0..count).map(|index| {
+            let along = f32::from(index) / f32::from(count);
             // Around the corners of the frame, so long sides get their points.
             let way = around_square(along);
             let place = reach(kind, way) * half;

@@ -53,7 +53,7 @@
   "@videoEmpty": {
     "description": "There is nothing to export"
   },
-  "videoWorking": "Making the video",
+  "videoWorking": "Exporting",
   "@videoWorking": {
     "description": "Name of the progress of a video"
   },
@@ -79,7 +79,7 @@
   "@videoGoOn": {
     "description": "The video is made apart"
   },
-  "videoDone": "The video is ready: {name}",
+  "videoDone": "{name} is ready",
   "@videoDone": {
     "description": "The video was saved",
     "placeholders": {
@@ -92,7 +92,7 @@
   "@videoSaveName": {
     "description": "Proposed name of a video of a diagram without a name"
   },
-  "videoTold": "Making the video, {percent}",
+  "videoTold": "Exporting, {percent}",
   "@videoTold": {
     "description": "What a screen reader says of the progress of a video",
     "placeholders": {

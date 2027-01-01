@@ -64,6 +64,8 @@ impl YuragiMotion {
     /// Less than five seconds in all (WCAG 2.2.2).
     pub const DEMO: f32 = 1.8;
     pub const DEMO_TIMES: f64 = 2.0;
+    /// Between one look and the next at the photos that are not open yet.
+    pub const DARKROOM: f32 = 0.03;
     /// How long a video is made before it says how much is left.
     pub const VIDEO_GUESS: f32 = 1.0;
     /// How long the bar of a presentation stays after the pointer rests.

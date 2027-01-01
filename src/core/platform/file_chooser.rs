@@ -25,6 +25,11 @@ pub enum FileKind {
     Sound,
     /// Only to save.
     Video,
+    /// What a drawing is exported to.
+    Png,
+    Svg,
+    Pdf,
+    Gif,
     /// A pack of textures for the blocks.
     Textures,
     /// A pack of logos, in SVG.
@@ -41,6 +46,10 @@ impl FileKind {
             Self::Picture => &FileNames::PICTURES,
             Self::Sound => &FileNames::SOUNDS,
             Self::Video => &[FileNames::VIDEO],
+            Self::Png => &[FileNames::PNG],
+            Self::Svg => &[FileNames::SVG],
+            Self::Pdf => &[FileNames::PDF],
+            Self::Gif => &[FileNames::GIF],
             Self::Textures => &FileNames::TEXTURES,
             Self::Logos => &[FileNames::LOGOS],
         }

@@ -28,7 +28,9 @@ impl EditorToolbar {
             ui.add_space(YuragiSpacing::GAP_4);
             file(ui, texts, state, document);
             ui.add_space(YuragiSpacing::GAP_4);
-            for command in EditorCommand::EDIT {
+            // What goes over or under is in the panel of the selection.
+            let is_order = |one: &EditorCommand| EditorCommand::ORDER.contains(one);
+            for command in EditorCommand::EDIT.into_iter().filter(|one| !is_order(one)) {
                 command_button(ui, texts, state, command);
             }
             ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
@@ -82,6 +84,10 @@ fn file(ui: &mut Ui, texts: &YuragiTexts, state: &mut EditorState, document: &mu
         ToolButton::new(YuragiIcons::SAVE, texts.editor_save, YuragiAction::Save).show(ui, texts);
     if save.clicked() {
         document.save(&ctx, state);
+    }
+    let export = ToolButton::new(YuragiIcons::EXPORT, texts.export_title, YuragiAction::Export);
+    if export.show(ui, texts).clicked() {
+        state.open_export();
     }
 }
 

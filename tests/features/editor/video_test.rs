@@ -12,8 +12,8 @@ use yuragi::core::l10n::AppLanguage;
 use yuragi::core::theme::{YuragiSwatch, YuragiTheme};
 use yuragi::core::video::{Raster, VideoQuality, VideoSize};
 use yuragi::features::editor::{
-    Diagram, EditorState, Example, FilmCamera, FilmOrder, Recipe, ShapeKind, Skin, SoundReader,
-    Texture, TrickKind, VideoProgress,
+    Diagram, EditorState, Example, ExportLooks, FilmCamera, FilmOrder, Recipe, ShapeKind, Skin,
+    SoundReader, Texture, TrickKind, VideoProgress,
 };
 
 use crate::helpers::Scene;
@@ -45,14 +45,14 @@ fn film(seconds: f32) -> Diagram {
 }
 
 fn order(size: VideoSize, seconds: f32) -> FilmOrder {
+    let texts = AppLanguage::Spanish.texts();
     FilmOrder {
         diagram: film(seconds),
-        theme: YuragiTheme::Light,
-        texts: AppLanguage::Spanish.texts(),
+        looks: ExportLooks { theme: YuragiTheme::Light, texts, pack: None, logos: None },
         size,
+        scale: f32::from(size.height) / 720.0,
         quality: VideoQuality::Good,
-        pack: None,
-        logos: None,
+        is_gif: false,
     }
 }
 

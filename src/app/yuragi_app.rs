@@ -233,7 +233,7 @@ impl YuragiApp {
                 Some(LibraryAction::Edit(_) | LibraryAction::New) => {
                     self.screen = AppScreen::Workshop;
                 }
-                None => {}
+                Some(LibraryAction::Export(_)) | None => {}
             },
             AppScreen::Workshop => {
                 if self.editor.show_workshop(ui, texts) {

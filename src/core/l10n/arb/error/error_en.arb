@@ -35,5 +35,9 @@
   "errorVideoFailed": "The video could not be made. Try again, or with another quality.",
   "@errorVideoFailed": {
     "description": "A video could not be exported"
+  },
+  "errorExportFailed": "The drawing could not be exported. Try again, or with a smaller size.",
+  "@errorExportFailed": {
+    "description": "When a picture, a PDF or a GIF could not be made"
   }
 }
