@@ -1,5 +1,4 @@
-use super::super::super::data::models::TaleKind;
-use super::super::super::data::services::Label;
+use super::super::super::data::models::{Label, TaleKind};
 use crate::core::l10n::YuragiTexts;
 
 pub const fn tale_name(kind: TaleKind, texts: &YuragiTexts) -> &'static str {
@@ -88,5 +87,18 @@ pub const fn label_words(label: Label, texts: &YuragiTexts) -> &'static str {
         Label::Object => texts.tales_label_object,
         Label::Mapper => texts.tales_label_mapper,
         Label::Table => texts.tales_label_table,
+        Label::Cloud => texts.tales_label_cloud,
+        Label::Firewall => texts.tales_label_firewall,
+        Label::Modem => texts.tales_label_modem,
+        Label::Switch => texts.tales_label_switch,
+        Label::Desktop => texts.tales_label_desktop,
+        Label::Tablet => texts.tales_label_tablet,
+        Label::Robot => texts.tales_label_robot,
+        Label::Brain => texts.tales_label_brain,
+        Label::Folder => texts.tales_label_folder,
+        Label::Key => texts.tales_label_key,
+        Label::Shield => texts.tales_label_shield,
+        Label::Chart => texts.tales_label_chart,
+        Label::Terminal => texts.tales_label_terminal,
     }
 }

@@ -32,5 +32,6 @@
   "techsNoInternet": "No llegó nada de internet. Revisa tu conexión e inténtalo de nuevo.",
   "techsLogo": "Elegir su logo",
   "techsLogoHint": "Una imagen o un SVG. La imagen se vuelve SVG sola.",
-  "techsLogoReady": "{name} ya tiene su logo."
+  "techsLogoReady": "{name} ya tiene su logo.",
+  "techsThings": "Piezas de un sistema"
 }

@@ -15,7 +15,6 @@ mod yuragi_shapes;
 mod yuragi_sizes;
 mod yuragi_spacing;
 mod yuragi_swatch;
-mod yuragi_tech_icons;
 mod yuragi_theme;
 mod yuragi_typography;
 

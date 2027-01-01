@@ -141,5 +141,9 @@
         "type": "String"
       }
     }
+  },
+  "techsThings": "Pieces of a system",
+  "@techsThings": {
+    "description": "A group of cards with drawings: servers, phones, databases"
   }
 }

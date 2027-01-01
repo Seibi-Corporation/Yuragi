@@ -1,7 +1,8 @@
 //! Frameworks.
 
+use super::super::super::models::Label;
 use super::super::stories::Mood::{Done, Faint, Look, Move, Pick, Rest};
-use super::{Act, Label, Tale};
+use super::{Act, Tale};
 
 pub static MVC: Tale = Tale {
     places: &[

@@ -1,7 +1,8 @@
 //! Web and APIs.
 
+use super::super::super::models::Label;
 use super::super::stories::Mood::{Done, Faint, Look, Move, Pick};
-use super::{Act, Label, Tale};
+use super::{Act, Tale};
 
 pub static HTTP: Tale = Tale {
     places: &[(Label::Browser, [14.0, 24.0]), (Label::Server, [86.0, 24.0])],

@@ -28,6 +28,7 @@
 | 13f | Blocks with energy: a system apart, with its own textures, or the ones of a person | Done |
 | 13c | Movements that explain computing, and examples ready to use | Done |
 | 13h | More algorithms, servers, APIs, databases and frameworks, and cards of technologies | Done |
+| 13i | A drawing for each thing of a system: servers, databases, phones | Done |
 | 13d | A computer from scratch: many more parts, in a tree of the library | Next |
 | 14 | Pages, layers, exports and recording | |
 
@@ -313,6 +314,14 @@ A system apart, in its own group of the library, in blocks and pixels.
   companies. A button brings them from Simple Icons, an open library, only when it
   is pressed. They also come from a `.zip`, or one by one from any picture, which
   becomes an SVG by itself. All of them stay in the computer of the person.
+
+**Batch 13i, a drawing for each thing**
+
+- 68 drawings of the app in `assets/pictures`, in the colors of each theme: a
+  server looks like a server, and a database like a database.
+- The animations of servers, databases and frameworks use them, with the name
+  under each one. What happens changes their color little by little.
+- 40 of them are in the panel, as cards for any diagram.
 
 **Batch 13d, a computer from scratch**
 

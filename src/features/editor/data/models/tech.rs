@@ -1,5 +1,7 @@
 use serde::{Deserialize, Serialize};
 
+use super::Label;
+
 /// What a technology is for.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
@@ -69,6 +71,10 @@ pub struct Tech {
     pub name: String,
     pub kind: TechKind,
     pub movement: TechMove,
+    /// The drawing of the app that it has, when it is a thing and not a
+    /// technology.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub thing: Option<Label>,
 }
 
 impl Tech {
@@ -77,7 +83,13 @@ impl Tech {
 
     #[must_use]
     pub fn new(name: &str, kind: TechKind) -> Self {
-        Self { name: name.to_owned(), kind, movement: TechMove::of(kind) }
+        Self { name: name.to_owned(), kind, movement: TechMove::of(kind), thing: None }
+    }
+
+    /// A server, a phone: something that has its own drawing.
+    #[must_use]
+    pub fn thing(name: &str, thing: Label) -> Self {
+        Self { thing: Some(thing), movement: TechMove::Float, ..Self::new(name, TechKind::Server) }
     }
 
     /// It can come from a file that somebody changed.

@@ -915,5 +915,57 @@
   "talesGroupFrameworks": "Frameworks",
   "@talesGroupFrameworks": {
     "description": "A group of animations"
+  },
+  "talesLabelCloud": "Cloud",
+  "@talesLabelCloud": {
+    "description": "A part of a system. It has to be short"
+  },
+  "talesLabelFirewall": "Firewall",
+  "@talesLabelFirewall": {
+    "description": "A part of a system. It has to be short"
+  },
+  "talesLabelModem": "Router",
+  "@talesLabelModem": {
+    "description": "A part of a system. It has to be short"
+  },
+  "talesLabelSwitch": "Switch",
+  "@talesLabelSwitch": {
+    "description": "A part of a system. It has to be short"
+  },
+  "talesLabelDesktop": "Computer",
+  "@talesLabelDesktop": {
+    "description": "A part of a system. It has to be short"
+  },
+  "talesLabelTablet": "Tablet",
+  "@talesLabelTablet": {
+    "description": "A part of a system. It has to be short"
+  },
+  "talesLabelRobot": "Robot",
+  "@talesLabelRobot": {
+    "description": "A part of a system. It has to be short"
+  },
+  "talesLabelBrain": "AI model",
+  "@talesLabelBrain": {
+    "description": "A part of a system. It has to be short"
+  },
+  "talesLabelFolder": "Folder",
+  "@talesLabelFolder": {
+    "description": "A part of a system. It has to be short"
+  },
+  "talesLabelKey": "Key",
+  "@talesLabelKey": {
+    "description": "A part of a system. It has to be short"
+  },
+  "talesLabelShield": "Protection",
+  "@talesLabelShield": {
+    "description": "A part of a system. It has to be short"
+  },
+  "talesLabelChart": "Chart",
+  "@talesLabelChart": {
+    "description": "A part of a system. It has to be short"
+  },
+  "talesLabelTerminal": "Terminal",
+  "@talesLabelTerminal": {
+    "description": "A part of a system. It has to be short"
   }
 }

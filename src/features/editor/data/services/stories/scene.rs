@@ -1,5 +1,4 @@
-use super::super::super::models::TaleKind;
-use super::super::tales::Label;
+use super::super::super::models::{Label, TaleKind};
 
 /// How something stands out. The line of the scene always says it too.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
@@ -27,6 +26,8 @@ pub enum Figure {
     Frame,
     /// What goes from one place to another.
     Pill,
+    /// The drawing of its label, and its name under it.
+    Picture,
 }
 
 /// Something that is seen in a scene. In the next one, the same key is the same

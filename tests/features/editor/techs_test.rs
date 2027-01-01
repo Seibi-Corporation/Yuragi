@@ -5,9 +5,9 @@ use egui_kittest::kittest::Queryable as _;
 use yuragi::core::errors::Failure;
 use yuragi::core::platform::Downloader;
 use yuragi::features::editor::{
-    DiagramRepository, EditorState, FileDiagramRepository, FileLogoRepository, ImageTracer,
+    DiagramRepository, EditorState, FileDiagramRepository, FileLogoRepository, ImageTracer, Label,
     LibraryNotice, LogoDesk, PackRepository, PackShelf, PanelGroup, SvgReader, TECHS, Tech,
-    TechKind, TechMove, techs,
+    TechKind, TechMove, picture_of, techs,
 };
 
 use crate::helpers::Scene;
@@ -203,5 +203,22 @@ fn the_logos_only_come_from_the_internet_when_they_are_asked_for() {
         harness.get_by_label("Get real logos").click();
         harness.run();
         assert_eq!(harness.state().library().notice(), Some(&notice));
+    }
+}
+
+#[test]
+fn every_thing_of_a_system_has_its_own_drawing() {
+    let ink = Color32::from_rgb(1, 2, 200);
+    let theme = yuragi::core::theme::YuragiTheme::Light;
+    let mut seen = Vec::new();
+    for label in Label::THINGS {
+        let file = picture_of(label);
+        let parts = file.draw(ink, file.swatch.colors(theme), Color32::WHITE);
+        assert!(parts.shapes().len() >= 2, "{label:?}");
+        let fills: Vec<_> = parts.shapes().iter().map(|shape| shape.drawing.clone()).collect();
+        assert!(!seen.contains(&fills), "{label:?} looks as another one");
+        seen.push(fills);
+        let bounds = parts.bounds().unwrap();
+        assert!(bounds.width() > 15.0 && bounds.height() > 15.0, "{label:?}: {bounds:?}");
     }
 }

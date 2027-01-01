@@ -1,9 +1,10 @@
 //! Servers, databases and frameworks, and the cards of technologies:
 //! `cargo test --test yuragi_tests film_of_techs -- --ignored`.
 
-use egui::{Pos2, pos2};
+use egui::pos2;
 use yuragi::features::editor::{
-    Diagram, FileLogoRepository, PackShelf, Story, StoryKind, TECHS, TaleKind, Tech, TechKind,
+    Diagram, FileLogoRepository, Label, PackShelf, Story, StoryKind, TECHS, TaleKind, Tech,
+    TechKind,
 };
 use yuragi::features::settings::Appearance;
 
@@ -30,26 +31,28 @@ fn play(film: &mut Film, pictures: u32) {
     film.wait(pictures);
 }
 
-/// A small system, with cards that are joined.
+/// A small system: things with their drawing, and technologies with their logo.
 fn system(film: &mut Film) {
     let editor = film.harness.state_mut().editor_mut();
     editor.stop_test();
     editor.replace(Diagram::default());
-    let card = |name: &str, place: Pos2| {
+    let card = |name: &str| {
         let (_, kind, _) = TECHS.iter().find(|(one, ..)| *one == name).unwrap();
-        (Tech::new(name, *kind), place)
+        Tech::new(name, *kind)
     };
     let cards = [
-        card("React", pos2(0.0, 190.0)),
-        card("Nginx", pos2(260.0, 190.0)),
-        card("Node.js", pos2(520.0, 0.0)),
-        card("FastAPI", pos2(520.0, 380.0)),
-        card("RabbitMQ", pos2(780.0, 190.0)),
-        card("PostgreSQL", pos2(1040.0, 0.0)),
-        card("Redis", pos2(1040.0, 380.0)),
+        (Tech::thing("Usuarios", Label::Users), pos2(0.0, 190.0)),
+        (Tech::thing("Firewall", Label::Firewall), pos2(250.0, 190.0)),
+        (Tech::thing("Balanceador", Label::Balancer), pos2(500.0, 190.0)),
+        (Tech::thing("Servidor 1", Label::Server), pos2(750.0, 0.0)),
+        (Tech::thing("Servidor 2", Label::Server), pos2(750.0, 380.0)),
+        (card("Node.js"), pos2(1000.0, 0.0)),
+        (card("FastAPI"), pos2(1000.0, 380.0)),
+        (Tech::thing("Base de datos", Label::Database), pos2(1250.0, 190.0)),
+        (card("SQLite"), pos2(1500.0, 190.0)),
     ];
     let ids = cards.map(|(tech, place)| editor.add_tech(tech, place));
-    for (from, to) in [(0, 1), (1, 2), (1, 3), (2, 4), (3, 4), (2, 5), (3, 6)] {
+    for (from, to) in [(0, 1), (1, 2), (2, 3), (2, 4), (3, 5), (4, 6), (5, 7), (6, 7), (7, 8)] {
         editor.select([ids[from], ids[to]]);
         editor.connect_selection();
     }

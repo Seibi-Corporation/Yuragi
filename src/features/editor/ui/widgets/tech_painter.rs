@@ -4,13 +4,13 @@ use std::sync::Arc;
 use egui::{Context, FontId, Id, Painter, Rect, Stroke, Vec2, pos2};
 
 use super::super::super::data::models::{Diagram, Shape, Tech, TechMove};
-use super::super::super::data::services::LogoPack;
+use super::super::super::data::services::{LogoPack, picture_of};
 use super::canvas_overlay::picture;
 use super::tech_names::tech_sign;
+use super::thing_painter::{ThingLook, ThingPainter};
 use crate::core::theme::{
     YuragiCanvas, YuragiMotion, YuragiSpacing, YuragiSwatchColors, YuragiTheme, YuragiTypography,
 };
-use crate::core::widgets::YuragiIconView;
 
 /// The logos of the person.
 #[derive(Clone, Default)]
@@ -63,8 +63,8 @@ impl TechPainter {
     pub fn logo(painter: &Painter, tech: &Tech, place: Rect, colors: YuragiSwatchColors) {
         let ctx = painter.ctx();
         let theme = YuragiTheme::current(ctx);
-        let (sign, swatch) = tech_sign(tech.kind);
-        let ink = swatch.colors(theme).outline;
+        let sign = tech.thing.unwrap_or(tech_sign(tech.kind));
+        let ink = picture_of(sign).swatch.colors(theme).outline;
         let is_alive = ctx.data(|data| {
             data.get_temp::<bool>(Id::unique("yuragi_tech_alive")).unwrap_or_default()
         });
@@ -86,12 +86,13 @@ impl TechPainter {
         }
         match Self::drawn(ctx, tech, colors) {
             Some(logo) => picture(painter, &logo, now, theme),
-            None => YuragiIconView::paint(painter, sign, now, ink),
+            None => ThingPainter::paint(painter, sign, now, ThingLook::Own),
         }
     }
 
     fn drawn(ctx: &Context, tech: &Tech, colors: YuragiSwatchColors) -> Kept {
-        let pack = Self::pack(ctx)?;
+        // What has a drawing of the app is not a technology.
+        let pack = Self::pack(ctx).filter(|_| tech.thing.is_none())?;
         let ink = colors.text.to_array();
         let id = Id::unique(("yuragi_logo", &tech.name, ink, Arc::as_ptr(&pack) as usize));
         if let Some(kept) = ctx.data(|data| data.get_temp::<Kept>(id)) {

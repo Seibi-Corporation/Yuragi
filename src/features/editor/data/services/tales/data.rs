@@ -1,7 +1,8 @@
 //! Databases.
 
+use super::super::super::models::Label;
 use super::super::stories::Mood::{Done, Faint, Look, Move, Pick, Rest};
-use super::{Act, Label, Tale};
+use super::{Act, Tale};
 
 pub static TRANSACTION: Tale = Tale {
     places: &[(Label::AccountOne, [14.0, 24.0]), (Label::AccountTwo, [86.0, 24.0])],

@@ -148,7 +148,10 @@ fn everything_has_its_room() {
                     }
                 }
                 let solid = |token: &&Token| {
-                    matches!(token.figure, Figure::Box | Figure::Round | Figure::Pill)
+                    matches!(
+                        token.figure,
+                        Figure::Box | Figure::Round | Figure::Pill | Figure::Picture
+                    )
                 };
                 let boxes: Vec<_> = scene.tokens.iter().filter(solid).collect();
                 for (first, one) in boxes.iter().enumerate() {

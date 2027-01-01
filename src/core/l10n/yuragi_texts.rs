@@ -2589,6 +2589,32 @@ pub struct YuragiTexts {
     pub tales_group_data: &'static str,
     /// A group of animations
     pub tales_group_frameworks: &'static str,
+    /// A part of a system. It has to be short
+    pub tales_label_cloud: &'static str,
+    /// A part of a system. It has to be short
+    pub tales_label_firewall: &'static str,
+    /// A part of a system. It has to be short
+    pub tales_label_modem: &'static str,
+    /// A part of a system. It has to be short
+    pub tales_label_switch: &'static str,
+    /// A part of a system. It has to be short
+    pub tales_label_desktop: &'static str,
+    /// A part of a system. It has to be short
+    pub tales_label_tablet: &'static str,
+    /// A part of a system. It has to be short
+    pub tales_label_robot: &'static str,
+    /// A part of a system. It has to be short
+    pub tales_label_brain: &'static str,
+    /// A part of a system. It has to be short
+    pub tales_label_folder: &'static str,
+    /// A part of a system. It has to be short
+    pub tales_label_key: &'static str,
+    /// A part of a system. It has to be short
+    pub tales_label_shield: &'static str,
+    /// A part of a system. It has to be short
+    pub tales_label_chart: &'static str,
+    /// A part of a system. It has to be short
+    pub tales_label_terminal: &'static str,
     /// A group of the panel
     pub techs_panel: &'static str,
     /// What the card is
@@ -2655,6 +2681,8 @@ pub struct YuragiTexts {
     pub techs_logo_hint: &'static str,
     /// After a logo was chosen
     techs_logo_ready_template: &'static str,
+    /// A group of cards with drawings: servers, phones, databases
+    pub techs_things: &'static str,
     /// The group of figures of UML
     pub uml_panel: &'static str,
     /// A figure of UML
@@ -4090,6 +4118,19 @@ impl YuragiTexts {
         tales_group_servers: "Servers",
         tales_group_data: "Databases",
         tales_group_frameworks: "Frameworks",
+        tales_label_cloud: "Cloud",
+        tales_label_firewall: "Firewall",
+        tales_label_modem: "Router",
+        tales_label_switch: "Switch",
+        tales_label_desktop: "Computer",
+        tales_label_tablet: "Tablet",
+        tales_label_robot: "Robot",
+        tales_label_brain: "AI model",
+        tales_label_folder: "Folder",
+        tales_label_key: "Key",
+        tales_label_shield: "Protection",
+        tales_label_chart: "Chart",
+        tales_label_terminal: "Terminal",
         techs_panel: "Technologies",
         techs_one: "Technology",
         techs_search: "Search",
@@ -4123,6 +4164,7 @@ impl YuragiTexts {
         techs_logo: "Choose its logo",
         techs_logo_hint: "A picture or an SVG. A picture becomes an SVG by itself.",
         techs_logo_ready_template: "{name} has its logo.",
+        techs_things: "Pieces of a system",
         uml_panel: "UML and data",
         uml_class: "Class",
         uml_interface: "Interface",
@@ -5488,6 +5530,19 @@ impl YuragiTexts {
         tales_group_servers: "Servidores",
         tales_group_data: "Bases de datos",
         tales_group_frameworks: "Frameworks",
+        tales_label_cloud: "Nube",
+        tales_label_firewall: "Firewall",
+        tales_label_modem: "Módem",
+        tales_label_switch: "Switch",
+        tales_label_desktop: "Computadora",
+        tales_label_tablet: "Tableta",
+        tales_label_robot: "Robot",
+        tales_label_brain: "Modelo de IA",
+        tales_label_folder: "Carpeta",
+        tales_label_key: "Llave",
+        tales_label_shield: "Protección",
+        tales_label_chart: "Gráfica",
+        tales_label_terminal: "Terminal",
         techs_panel: "Tecnologías",
         techs_one: "Tecnología",
         techs_search: "Buscar",
@@ -5521,6 +5576,7 @@ impl YuragiTexts {
         techs_logo: "Elegir su logo",
         techs_logo_hint: "Una imagen o un SVG. La imagen se vuelve SVG sola.",
         techs_logo_ready_template: "{name} ya tiene su logo.",
+        techs_things: "Piezas de un sistema",
         uml_panel: "UML y datos",
         uml_class: "Clase",
         uml_interface: "Interfaz",

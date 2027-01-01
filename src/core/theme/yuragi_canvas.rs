@@ -142,6 +142,10 @@ impl YuragiCanvas {
     pub const CUBE: f32 = 48.0;
     /// Two points of a line that are seen as one, in the screen.
     pub const SAME_PLACE: f32 = 0.05;
+    /// How much of a place of a story is for its drawing. Under it is its name.
+    pub const THING_TALL: f32 = 0.7;
+    /// How wide a drawing is for the lines that arrive, in parts of its height.
+    pub const THING_WIDE: f32 = 1.3;
     /// The card of a technology, and the part of it for its logo.
     pub const TECH: [f32; 2] = [136.0, 136.0];
     pub const TECH_LOGO: f32 = 0.46;

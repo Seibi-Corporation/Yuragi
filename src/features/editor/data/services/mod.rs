@@ -41,6 +41,7 @@ mod motion_words;
 mod noise_maker;
 mod outline;
 mod picture_reader;
+mod pictures;
 mod player;
 mod player_circuit;
 mod player_cubes;
@@ -95,6 +96,7 @@ pub use motion_text::{MotionProblem, MotionProblemKind, MotionText};
 pub use noise_maker::NoiseMaker;
 pub use outline::Outline;
 pub use picture_reader::{Brought, PictureReader, PictureSource};
+pub use pictures::{DrawnPicture, picture_of};
 pub use player::{Cue, Player};
 pub use player_stories::Telling;
 pub use reading::{TextKind, TextProblem, TextProblemKind};
@@ -109,7 +111,6 @@ pub use stories::{
     Figure, Line, Link, Mood, STORY_SIZE, Scene, Token, scenes, story_place, story_steps,
 };
 pub use svg_reader::SvgReader;
-pub use tales::Label;
 pub use techs::{ImageTracer, Logo, LogoPack, TECHS, techs};
 pub use tone_mixer::{Tone, ToneMixer};
 pub use traces::{Trace, Traces};

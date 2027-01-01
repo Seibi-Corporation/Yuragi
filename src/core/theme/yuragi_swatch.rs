@@ -7,7 +7,7 @@ use serde::{Deserialize, Serialize};
 use super::{YuragiPalette as P, YuragiTheme};
 
 /// A color by its name, so a diagram also reads well in another theme.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Default, Serialize, Deserialize)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
 pub enum YuragiSwatch {
     #[default]

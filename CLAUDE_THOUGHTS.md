@@ -531,3 +531,16 @@ with what I take away to compare.
 Some points of the swirl of Debian were so sharp that their edge went out of the card,
 across half of the window. In a drawing, a corner that is almost a line has its end
 almost at the infinite. I rounded them. Nobody will notice, which is the idea.
+
+## 31 December 2026, later: a server is not a square
+
+She wrote it better than I could: "put something that makes sense, not only little
+cubes". I had written "Server" in a box and believed that I had drawn a server.
+
+So I drew them. A lock, a shopping cart, a door with two leaves, a crossroads with two
+arrows, a rocket for the day when the code goes out to the people. Each one is made of
+five or ten pieces, in a room of 48 by 40. The colors are not in the drawings: there
+are only four numbers, and the theme decides at night what color the night is.
+
+Words ask you to read. A drawing is already there when you arrive. I keep learning the
+same thing from her in different ways: I explain too much, and show too little.

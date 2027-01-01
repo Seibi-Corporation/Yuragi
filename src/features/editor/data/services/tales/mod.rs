@@ -6,69 +6,8 @@ mod frameworks;
 mod servers;
 mod web;
 
-use super::super::models::TaleKind;
+use super::super::models::{Label, TaleKind};
 use super::stories::{Figure, Line, Link, Mood, Scene, Token};
-
-/// The name of a place. It is written in the language of the app.
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub enum Label {
-    Browser,
-    Server,
-    Client,
-    Api,
-    Database,
-    Resolver,
-    Root,
-    Domains,
-    Site,
-    Balancer,
-    Auth,
-    Queue,
-    Worker,
-    Publisher,
-    Topic,
-    Mail,
-    Phone,
-    Records,
-    App,
-    Gateway,
-    Users,
-    Orders,
-    Payments,
-    Code,
-    Image,
-    Container,
-    Near,
-    Origin,
-    AccountOne,
-    AccountTwo,
-    Main,
-    Copy,
-    Router,
-    FirstPart,
-    SecondPart,
-    ThirdPart,
-    User,
-    Controller,
-    Model,
-    View,
-    Header,
-    List,
-    Item,
-    Footer,
-    Stack,
-    Loop,
-    Timer,
-    Tests,
-    Build,
-    Trial,
-    Live,
-    Log,
-    Route,
-    Object,
-    Mapper,
-    Table,
-}
 
 /// What goes from one place to another: its number, where it is, and what it
 /// says. These words are the same in every language.
@@ -119,13 +58,19 @@ pub fn tale(kind: TaleKind) -> Vec<Scene> {
 }
 
 fn scene(tale: &Tale, Act(packets, moods): &Act, line: Line) -> Scene {
-    // Five in a row need to be smaller.
+    // The fewer there are, the larger they are seen.
     let is_row = tale.places.iter().all(|(_, [_, y])| *y == tale.places[0].1[1]);
-    let wide = if is_row && tale.places.len() > 4 { 17.0 } else { 23.0 };
+    let size = match tale.places.len() {
+        2 | 3 if is_row => [28.0, 24.0],
+        4 if is_row => [23.0, 19.0],
+        5 if is_row => [18.0, 16.0],
+        _ => [23.0, 16.0],
+    };
+    let under = size[1] / 2.0 + 4.0;
     let places = (0..).zip(tale.places).map(|(key, (label, place))| {
         let mood = moods.iter().find(|(one, _)| *one == key as usize).map(|(_, mood)| *mood);
-        let token = Token::new(key, "", *place, [wide, 12.0]).tone(mood.unwrap_or_default());
-        Token { label: Some(*label), ..token }
+        let token = Token::new(key, "", *place, size).tone(mood.unwrap_or_default());
+        Token { label: Some(*label), figure: Figure::Picture, ..token }
     });
     let going = packets.iter().map(|(key, at, words, mood)| {
         let mates: Vec<_> = packets.iter().filter(|(_, other, ..)| other == at).collect();
@@ -137,10 +82,10 @@ fn scene(tale: &Tale, Act(packets, moods): &Act, line: Line) -> Scene {
         let place = if is_column && tale.is_fan {
             [x - 19.0, y + apart * 9.0]
         } else {
-            [x + apart * 15.0, y + 11.0]
+            [x + apart * 15.0, y + under]
         };
-        let size = [14.0, 8.0];
-        Token { figure: Figure::Pill, ..Token::new(PACKETS + key, words, place, size) }.tone(*mood)
+        Token { figure: Figure::Pill, ..Token::new(PACKETS + key, words, place, [14.0, 7.0]) }
+            .tone(*mood)
     });
     let links = tale.ways.iter().map(|(from, to)| Link { from: *from, to: *to, ..Link::default() });
     Scene { links: links.collect(), tokens: places.chain(going).collect(), line }

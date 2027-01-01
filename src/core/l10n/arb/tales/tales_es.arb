@@ -228,5 +228,18 @@
   "talesGroupWeb": "Web y APIs",
   "talesGroupServers": "Servidores",
   "talesGroupData": "Bases de datos",
-  "talesGroupFrameworks": "Frameworks"
+  "talesGroupFrameworks": "Frameworks",
+  "talesLabelCloud": "Nube",
+  "talesLabelFirewall": "Firewall",
+  "talesLabelModem": "Módem",
+  "talesLabelSwitch": "Switch",
+  "talesLabelDesktop": "Computadora",
+  "talesLabelTablet": "Tableta",
+  "talesLabelRobot": "Robot",
+  "talesLabelBrain": "Modelo de IA",
+  "talesLabelFolder": "Carpeta",
+  "talesLabelKey": "Llave",
+  "talesLabelShield": "Protección",
+  "talesLabelChart": "Gráfica",
+  "talesLabelTerminal": "Terminal"
 }

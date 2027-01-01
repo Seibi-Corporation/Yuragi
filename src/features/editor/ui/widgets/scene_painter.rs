@@ -1,15 +1,12 @@
-use egui::{
-    Align2, Color32, FontId, Galley, Painter, Pos2, Rect, Shape as Drawing, Stroke, StrokeKind,
-    Vec2,
-};
+use egui::{Align2, Color32, FontId, Painter, Pos2, Rect, Shape as Drawing, Stroke, Vec2};
 
 use super::super::super::data::services::{Figure, Link, Mood, STORY_SIZE, Scene, Token};
 use super::tale_names::label_words;
+use super::token_painter::{Seen, swatch};
 use crate::core::l10n::YuragiTexts;
 use crate::core::motion::YuragiCurve;
 use crate::core::theme::{
-    YuragiCanvas, YuragiColors, YuragiMotion, YuragiRadius, YuragiSwatch, YuragiSwatchColors,
-    YuragiTheme, YuragiTypography,
+    YuragiCanvas, YuragiColors, YuragiMotion, YuragiSwatchColors, YuragiTheme, YuragiTypography,
 };
 
 /// Paints one scene, or what is between it and the next one: each token goes
@@ -19,16 +16,6 @@ pub struct ScenePainter<'a> {
     pub room: Rect,
     /// What is behind, for what is written over a line.
     pub background: Color32,
-}
-
-/// A token at a moment.
-struct Seen {
-    key: u32,
-    frame: Rect,
-    figure: Figure,
-    words: String,
-    colors: YuragiSwatchColors,
-    opacity: f32,
 }
 
 impl ScenePainter<'_> {
@@ -59,7 +46,7 @@ impl ScenePainter<'_> {
         )
     }
 
-    fn scale(&self) -> f32 {
+    pub(super) fn scale(&self) -> f32 {
         self.room.width() / STORY_SIZE[0]
     }
 
@@ -69,14 +56,7 @@ impl ScenePainter<'_> {
     }
 
     fn colors(&self, tone: Mood) -> YuragiSwatchColors {
-        let swatch = match tone {
-            Mood::Rest | Mood::Faint => YuragiSwatch::Paper,
-            Mood::Look => YuragiSwatch::Amber,
-            Mood::Move => YuragiSwatch::Vermilion,
-            Mood::Done => YuragiSwatch::Green,
-            Mood::Pick => YuragiSwatch::Blue,
-        };
-        let colors = swatch.colors(YuragiTheme::current(self.painter.ctx()));
+        let colors = swatch(tone).colors(YuragiTheme::current(self.painter.ctx()));
         if tone != Mood::Faint {
             return colors;
         }
@@ -106,6 +86,7 @@ impl ScenePainter<'_> {
                 ..will
             },
             opacity: 1.0,
+            drawn: next.label.map(|label| (label, [now.tone, next.tone], done)),
         }
     }
 
@@ -119,68 +100,8 @@ impl ScenePainter<'_> {
             words: self.said(token),
             colors: self.colors(token.tone),
             opacity: done,
+            drawn: token.label.map(|label| (label, [token.tone; 2], 1.0)),
         }
-    }
-
-    fn token(&self, one: &Seen) {
-        let mut painter = self.painter.clone();
-        painter.multiply_opacity(one.opacity);
-        let scale = self.scale();
-        let line = Stroke::new((scale / 2.0).clamp(1.0, 2.0), one.colors.outline);
-        let radius = YuragiRadius::CONTROL.min(scale * 2.0);
-        match one.figure {
-            Figure::Box => {
-                painter.rect(one.frame, radius, one.colors.fill, line, StrokeKind::Inside);
-            }
-            Figure::Round => {
-                let radius = one.frame.size().min_elem() / 2.0;
-                painter.circle(one.frame.center(), radius, one.colors.fill, line);
-            }
-            Figure::Frame => {
-                painter.rect_stroke(one.frame, radius, line, StrokeKind::Inside);
-            }
-            Figure::Pill => {
-                let radius = one.frame.height() / 2.0;
-                painter.rect(one.frame, radius, one.colors.fill, line, StrokeKind::Inside);
-            }
-            Figure::Words => {}
-        }
-        self.words(&painter, one);
-    }
-
-    fn words(&self, painter: &Painter, one: &Seen) {
-        if one.words.is_empty() {
-            return;
-        }
-        let scale = self.scale();
-        let [wide, tall] = YuragiCanvas::TOKEN_WORDS;
-        let room = one.frame.size() * Vec2::new(wide, tall);
-        let most = room.y.min(YuragiCanvas::TOKEN_TALL * scale).round();
-        let lay_out = |words: &str, size: f32| {
-            let font = FontId { size, ..YuragiTypography::LABEL.font() };
-            painter.layout_no_wrap(words.to_owned(), font, one.colors.text)
-        };
-        let fit = |words: &str| {
-            let galley = lay_out(words, most);
-            let part = (room / galley.size()).min_elem().min(1.0);
-            if part < 1.0 { lay_out(words, (most * part).floor().max(1.0)) } else { galley }
-        };
-        if most < YuragiCanvas::TEXT_VISIBLE {
-            return;
-        }
-        let mut galley = fit(&one.words);
-        // Two lines, when that makes the words larger.
-        if let Some((first, rest)) = one.words.rsplit_once(' ') {
-            let two = fit(&[first, rest].join("\n"));
-            let size = |galley: &Galley| {
-                galley.job.sections.first().map_or(0.0, |one| one.format.font_id.size)
-            };
-            if size(&two) > size(&galley) {
-                galley = two;
-            }
-        }
-        let corner = Align2::CENTER_CENTER.anchor_size(one.frame.center(), galley.size()).min;
-        painter.galley(corner, galley, one.colors.text);
     }
 
     fn links(&self, now: &Scene, next: &Scene, done: f32, seen: &[Seen]) {
@@ -211,7 +132,12 @@ impl ScenePainter<'_> {
 
     /// `turns` is where its end goes, and how far it is.
     fn link(&self, link: &Link, opacity: f32, seen: &[Seen], turns: Option<(u32, f32)>) {
-        let frame = |key: u32| seen.iter().find(|one| one.key == key).map(|one| one.frame);
+        let find = |key: u32| seen.iter().find(|one| one.key == key);
+        let way = find(link.from).zip(find(link.to));
+        let way = way.map(|(from, to)| to.frame.center() - from.frame.center());
+        let is_steep = way.is_some_and(|way| way.y.abs() > way.x.abs());
+        let frame =
+            |key: u32| find(key).map(|one| if is_steep { one.column() } else { one.body() });
         let (Some(from), Some(to)) = (frame(link.from), frame(link.to)) else { return };
         let to = match turns.and_then(|(to, done)| Some((frame(to)?, done))) {
             Some((will, done)) => to.lerp_towards(&will, done),

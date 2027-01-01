@@ -1,6 +1,5 @@
-use super::super::super::data::models::{TechKind, TechMove};
+use super::super::super::data::models::{Label, TechKind, TechMove};
 use crate::core::l10n::YuragiTexts;
-use crate::core::theme::{YuragiIcon, YuragiIcons, YuragiSwatch};
 
 pub const fn tech_kind_name(kind: TechKind, texts: &YuragiTexts) -> &'static str {
     match kind {
@@ -29,19 +28,19 @@ pub const fn tech_move_name(movement: TechMove, texts: &YuragiTexts) -> &'static
     }
 }
 
-/// The sign of each kind, and its color.
-pub const fn tech_sign(kind: TechKind) -> (YuragiIcon, YuragiSwatch) {
+/// The drawing of each kind, for the ones that have no logo.
+pub const fn tech_sign(kind: TechKind) -> Label {
     match kind {
-        TechKind::Language => (YuragiIcons::TECH_LANGUAGE, YuragiSwatch::Amber),
-        TechKind::Framework => (YuragiIcons::TECH_FRAMEWORK, YuragiSwatch::Vermilion),
-        TechKind::Database => (YuragiIcons::TECH_DATABASE, YuragiSwatch::Green),
-        TechKind::Server => (YuragiIcons::TECH_SERVER, YuragiSwatch::Blue),
-        TechKind::Cloud => (YuragiIcons::TECH_CLOUD, YuragiSwatch::Blue),
-        TechKind::Container => (YuragiIcons::TECH_CONTAINER, YuragiSwatch::Blue),
-        TechKind::Message => (YuragiIcons::TECH_MESSAGE, YuragiSwatch::Crimson),
-        TechKind::Mobile => (YuragiIcons::TECH_MOBILE, YuragiSwatch::Green),
-        TechKind::Ai => (YuragiIcons::TECH_AI, YuragiSwatch::Crimson),
-        TechKind::Tool => (YuragiIcons::TECH_TOOL, YuragiSwatch::Amber),
-        TechKind::System => (YuragiIcons::TECH_SYSTEM, YuragiSwatch::Ink),
+        TechKind::Language => Label::Code,
+        TechKind::Framework => Label::Site,
+        TechKind::Database => Label::Database,
+        TechKind::Server => Label::Server,
+        TechKind::Cloud => Label::Cloud,
+        TechKind::Container => Label::Container,
+        TechKind::Message => Label::Api,
+        TechKind::Mobile => Label::Phone,
+        TechKind::Ai => Label::Brain,
+        TechKind::Tool => Label::Worker,
+        TechKind::System => Label::Terminal,
     }
 }

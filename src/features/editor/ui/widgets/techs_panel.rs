@@ -1,12 +1,13 @@
 use egui::Ui;
 
-use super::super::super::data::models::{Tech, TechKind};
+use super::super::super::data::models::{Label, Tech, TechKind};
 use super::super::super::data::services::techs;
 use super::super::state::{EditorState, LibraryState, NewObject};
 use super::panel_tile::PanelTile;
 use super::shapes_panel::answer;
+use super::tale_names::label_words;
 use super::tech_names::tech_kind_name;
-use crate::core::l10n::YuragiTexts;
+use crate::core::l10n::{YuragiSearch, YuragiTexts};
 use crate::core::theme::{YuragiColors, YuragiIcons, YuragiSpacing, YuragiTypography};
 use crate::core::widgets::{YuragiText, YuragiTextField};
 
@@ -32,6 +33,17 @@ pub fn show(ui: &mut Ui, texts: &YuragiTexts, state: &mut EditorState, library: 
     ui.add_space(YuragiSpacing::GAP_12);
     let search = state.tech_search.trim().to_owned();
     let found: Vec<_> = techs(&search).collect();
+    let things = Label::THINGS.map(|one| Tech::thing(label_words(one, texts), one));
+    let things: Vec<_> =
+        things.into_iter().filter(|one| YuragiSearch::finds(&one.name, &search)).collect();
+    if !things.is_empty() {
+        YuragiText::new(texts.techs_things, YuragiTypography::LABEL).show(ui);
+        for tech in &things {
+            let response = PanelTile::tech(ui, tech);
+            answer(ui, &response, state, || NewObject::Tech(tech.clone()));
+        }
+        ui.add_space(YuragiSpacing::GAP_12);
+    }
     for kind in TechKind::ALL {
         let mut cards = found.iter().filter(|(_, one, _)| *one == kind).peekable();
         if cards.peek().is_none() {
@@ -46,7 +58,7 @@ pub fn show(ui: &mut Ui, texts: &YuragiTexts, state: &mut EditorState, library: 
         ui.add_space(YuragiSpacing::GAP_12);
     }
     // One that is not in the list can be added too, with its name.
-    if found.is_empty() {
+    if found.is_empty() && things.is_empty() {
         let tech = Tech::new(&search, TechKind::Tool);
         let response = PanelTile::tech(ui, &tech);
         answer(ui, &response, state, || NewObject::Tech(tech.clone()));

@@ -7,7 +7,7 @@ pub use data::models::{
     Animation, Background, Block, BlockKind, Check, Chip, ChipKind, Clip, Condition, Connector,
     ConnectorLook, Contour, Cube, CubeKind, DevicePlaces, Diagram, Drawing, Effect, End, Event,
     Expression, Film, FilmGrip, FilmLine, FilmPiece, FilmPoint, FilmProperty, Flow, Formula,
-    FormulaTarget, GestureKind, GestureMove, Gestures, Knot, Lesson, LessonStep, Library,
+    FormulaTarget, GestureKind, GestureMove, Gestures, Knot, Label, Lesson, LessonStep, Library,
     LineStyle, LineWay, Looks, Noise, NoiseId, ObjectId, OwnAnimation, OwnId, Paint, Pattern,
     Picture, Pin, PinId, Pose, Reading, ReadyNoise, Recipe, Rule, SavedCurve, Script, Shape,
     ShapeKind, ShiftWay, Side, Signal, Skin, Slot, Sound, SoundClip, StateTag, Step, Story,
@@ -21,13 +21,14 @@ pub use data::repositories::{
 pub use data::services::{
     Arrange, Assembler, Brought, Cells, CellsText, ChipSymbol, Circuit, CodeProblem,
     CodeProblemKind, Combining, ConnectorRoute, CubeLook, CubeNews, CubePack, Cue, DEMO_SIZE,
-    Devices, DiagramFile, DigitShape, DrawingMaker, DrawingMesh, Example, Figure, FilmText, Fork,
-    Graph, Guide, ImageTracer, Lanes, Line, LinePath, Logic, Logo, LogoPack, Mood, MotionProblem,
-    MotionProblemKind, MotionText, NoiseMaker, Outline, PackFile, PackReader, PictureReader,
-    PictureSource, Player, Prop, PropKind, STORY_SIZE, Scene, Sections, Shot, SkinMaker, Snapping,
-    SoundMixer, SoundReader, SvgReader, TECHS, Telling, TextKind, TextProblem, TextProblemKind,
-    Token, Tone, ToneMixer, Toward, Trace, Traces, TruthTable, World, cell_at, copy_of, corner_of,
-    cut, demo, particles, piece, scenes, story_place, story_steps, techs,
+    Devices, DiagramFile, DigitShape, DrawingMaker, DrawingMesh, DrawnPicture, Example, Figure,
+    FilmText, Fork, Graph, Guide, ImageTracer, Lanes, Line, LinePath, Logic, Logo, LogoPack, Mood,
+    MotionProblem, MotionProblemKind, MotionText, NoiseMaker, Outline, PackFile, PackReader,
+    PictureReader, PictureSource, Player, Prop, PropKind, STORY_SIZE, Scene, Sections, Shot,
+    SkinMaker, Snapping, SoundMixer, SoundReader, SvgReader, TECHS, Telling, TextKind, TextProblem,
+    TextProblemKind, Token, Tone, ToneMixer, Toward, Trace, Traces, TruthTable, World, cell_at,
+    copy_of, corner_of, cut, demo, particles, picture_of, piece, scenes, story_place, story_steps,
+    techs,
 };
 pub use ui::screens::{EditorAction, EditorScreen, LearnAction, LearnScreen};
 pub use ui::state::{

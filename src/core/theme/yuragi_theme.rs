@@ -8,7 +8,7 @@ use super::{
 };
 
 /// The themes of the app. Only colors and outlines change between them.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum YuragiTheme {
     #[default]
     Light,
