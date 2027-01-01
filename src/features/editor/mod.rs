@@ -25,10 +25,10 @@ pub use data::services::{
     FilmText, Fork, Graph, Guide, ImageTracer, Lanes, Line, LinePath, Logic, Logo, LogoPack, Mood,
     MotionProblem, MotionProblemKind, MotionText, NoiseMaker, Outline, PackFile, PackReader,
     PictureReader, PictureSource, Player, Prop, PropKind, STORY_SIZE, Scene, Sections, Shot,
-    SkinMaker, Snapping, SoundMixer, SoundReader, SvgReader, TECHS, Telling, TextKind, TextProblem,
-    TextProblemKind, Token, Tone, ToneMixer, Toward, Trace, Traces, TruthTable, UnfoldWords, World,
-    cell_at, copy_of, corner_of, cut, demo, particles, picture_of, piece, scenes, story_place,
-    story_steps, techs, unfold,
+    SkinMaker, Snapping, SoundMixer, SoundReader, SvgReader, TECHS, TechPlaces, Telling, TextKind,
+    TextProblem, TextProblemKind, Token, Tone, ToneMixer, Toward, Trace, Traces, TruthTable,
+    UnfoldWords, World, cell_at, copy_of, corner_of, cut, demo, particles, picture_of, piece,
+    scenes, story_place, story_steps, techs, unfold,
 };
 pub use ui::screens::{EditorAction, EditorScreen, LearnAction, LearnScreen};
 pub use ui::state::{

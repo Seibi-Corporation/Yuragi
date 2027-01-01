@@ -88,7 +88,8 @@ fn drawing(node: &usvg::Path) -> Option<Shape> {
             ..one
         })
         .collect();
-    let (drawing, frame) = DrawingMaker::fit(&contours, Some(Paint { fill, line, width }))?;
+    let (drawing, frame) =
+        DrawingMaker::fit(&contours, Some(Paint { fill, line, width, follows_palette: false }))?;
     let mut shape = Shape::sample(ShapeKind::Drawing, frame, YuragiSwatch::default());
     shape.drawing = Some(drawing);
     Some(shape)

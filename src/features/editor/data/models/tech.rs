@@ -75,6 +75,9 @@ pub struct Tech {
     /// technology.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub thing: Option<Label>,
+    /// It is in a box. Without it, only its drawing and its name are seen.
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub has_card: bool,
 }
 
 impl Tech {
@@ -83,7 +86,13 @@ impl Tech {
 
     #[must_use]
     pub fn new(name: &str, kind: TechKind) -> Self {
-        Self { name: name.to_owned(), kind, movement: TechMove::of(kind), thing: None }
+        Self {
+            name: name.to_owned(),
+            kind,
+            movement: TechMove::of(kind),
+            thing: None,
+            has_card: false,
+        }
     }
 
     /// A server, a phone: something that has its own drawing.

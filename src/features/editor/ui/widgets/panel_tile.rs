@@ -15,6 +15,7 @@ use super::moving_shape::paint_in;
 use super::shape_painter::ShapePainter;
 use super::story_painter::StoryPainter;
 use super::tech_painter::TechPainter;
+use super::thing_painter::ThingLook;
 use crate::core::theme::{
     YuragiBorders, YuragiCanvas, YuragiColors, YuragiIcon, YuragiIcons, YuragiRadius, YuragiSizes,
     YuragiSpacing, YuragiSwatch, YuragiTheme, YuragiTypography,
@@ -122,7 +123,7 @@ impl PanelTile {
         let side = room.height().min(room.width()) - 2.0 * YuragiSpacing::GAP_12;
         let place = Rect::from_center_size(room.center(), Vec2::splat(side));
         let colors = YuragiSwatch::Paper.colors(YuragiTheme::current(ui.ctx()));
-        TechPainter::logo(ui.painter(), tech, place, colors);
+        TechPainter::logo(ui.painter(), tech, place, colors, ThingLook::Own);
         response
     }
 

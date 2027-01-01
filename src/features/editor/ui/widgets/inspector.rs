@@ -217,7 +217,10 @@ fn swatches(ui: &mut Ui, texts: &YuragiTexts, state: &mut EditorState) {
         colors: value.colors(theme),
     });
     // The colors that an SVG brought are not one of these.
-    let own = |shape: &Shape| shape.drawing.as_ref().is_some_and(|one| one.paint().is_some());
+    let own = |shape: &Shape| {
+        let paint = shape.drawing.as_ref().and_then(|one| one.paint());
+        paint.is_some_and(|paint| !paint.follows_palette)
+    };
     let used: Vec<_> =
         state.selected_shapes().map(|shape| (!own(shape)).then_some(shape.swatch)).collect();
     let first = used.first().copied();

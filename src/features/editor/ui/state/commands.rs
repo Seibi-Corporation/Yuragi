@@ -3,7 +3,7 @@
 use egui::{Pos2, Rect, Vec2};
 
 use super::super::super::data::models::{
-    Background, End, Flow, ObjectId, ShapeKind, Side, Texture,
+    Background, End, Flow, ObjectId, Paint, ShapeKind, Side, Texture,
 };
 use super::super::super::data::services::Snapping;
 use super::{Camera, Change, EditorState, TextDraft};
@@ -138,9 +138,10 @@ impl EditorState {
                     shape.swatch = swatch;
                     // The palette goes over the colors that it brought.
                     if let Some(drawing) = &shape.drawing
-                        && drawing.paint().is_some()
+                        && let Some(paint) = drawing.paint()
                     {
-                        shape.drawing = Some(drawing.painted(None));
+                        let paint = Paint { follows_palette: true, ..paint };
+                        shape.drawing = Some(drawing.painted(Some(paint)));
                     }
                 }
             }

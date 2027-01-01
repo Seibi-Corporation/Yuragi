@@ -90,6 +90,17 @@ fn film_of_template() {
         film.harness.state_mut().editor_mut().show_state(state);
         film.wait(32);
     }
+    // Its drawing opens: one of its gears is larger, and of another color.
+    press(&mut film, texts.techs_open);
+    film.wait(20);
+    let parts = film.harness.state().editor().selection().ids().to_vec();
+    let editor = film.harness.state_mut().editor_mut();
+    editor.reach = Reach::All;
+    let gear = parts[0];
+    editor.select([gear]);
+    film.wait(20);
+    film.harness.state_mut().editor_mut().set_swatch(YuragiSwatch::Blue);
+    film.wait(30);
     let editor = film.harness.state_mut().editor_mut();
     editor.select([]);
     editor.start_test();

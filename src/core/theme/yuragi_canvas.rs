@@ -146,9 +146,9 @@ impl YuragiCanvas {
     pub const THING_TALL: f32 = 0.7;
     /// How wide a drawing is for the lines that arrive, in parts of its height.
     pub const THING_WIDE: f32 = 1.3;
-    /// The card of a technology, and the part of it for its logo.
+    /// A technology, and the room around it when it has a box.
     pub const TECH: [f32; 2] = [136.0, 136.0];
-    pub const TECH_LOGO: f32 = 0.46;
+    pub const TECH_MARGIN: f32 = 0.14;
     /// How far what goes around a logo is, in parts of it.
     pub const TECH_ORBIT: f32 = 0.64;
     pub const TECH_LINE: f32 = 0.04;

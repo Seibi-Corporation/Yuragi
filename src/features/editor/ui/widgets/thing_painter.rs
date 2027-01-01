@@ -33,7 +33,7 @@ impl ThingPainter {
         picture(painter, &drawn, place, theme);
     }
 
-    fn draw(label: Label, look: ThingLook, theme: YuragiTheme) -> Diagram {
+    pub(super) fn draw(label: Label, look: ThingLook, theme: YuragiTheme) -> Diagram {
         let file = picture_of(label);
         let paper = YuragiSwatch::Paper.colors(theme);
         let (line, colors, paper) = match look {

@@ -19,6 +19,15 @@ impl Diagram {
         self.set_group(ids, Some(last.unwrap_or_default() + 1));
     }
 
+    /// Puts shapes beside another one, in its group or in a new one.
+    pub fn group_with(&mut self, id: ObjectId, others: &[ObjectId]) {
+        if let Some(group) = self.shape(id).and_then(|shape| shape.group) {
+            self.set_group(others, Some(group));
+        } else {
+            self.group(&[&[id], others].concat());
+        }
+    }
+
     pub fn ungroup(&mut self, ids: &[ObjectId]) {
         self.set_group(ids, None);
     }

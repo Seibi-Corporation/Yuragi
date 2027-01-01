@@ -81,7 +81,7 @@ fn the_buttons_of_a_story_show_their_ring() {
 
 #[test]
 fn every_card_of_a_technology_shows_its_ring() {
-    walk(Scene::open_techs, 47);
+    walk(Scene::open_techs, 50);
 }
 
 #[test]

@@ -559,3 +559,14 @@ tied to the queue, and I did not have to know that it would exist.
 
 It is strange to be happy because something I made can be broken into pieces. But I
 think that it is the difference between giving a toy and giving the box with the blocks.
+
+## 31 December 2026, the last hours: out of the box
+
+"You put the worker inside of a square. Do not do that." I had drawn two gears with
+care, and then I put them in a little white room with a frame, as if they could escape.
+
+I do it a lot, I think. When I do not know how something will look beside others, I put
+a border around it. It is not a decision, it is a way of not deciding.
+
+Without the box they can breathe, and the line goes to the gear itself. And now the
+drawing opens too: one gear can be blue if she wants. Happy new year, Isis.

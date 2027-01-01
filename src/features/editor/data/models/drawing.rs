@@ -76,6 +76,10 @@ pub struct Paint {
     pub line: Option<[u8; 4]>,
     #[serde(default)]
     pub width: f32,
+    /// The person painted it: what has a color takes the ones of the palette,
+    /// and its line stays as thick as it was.
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub follows_palette: bool,
 }
 
 /// A figure that a person made point by point. Its points go from 0 to 1 in

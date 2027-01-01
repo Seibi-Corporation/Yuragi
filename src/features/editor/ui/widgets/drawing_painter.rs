@@ -21,7 +21,23 @@ impl Look {
     pub fn of(shape: &Shape, painter: &Painter, zoom: f32) -> Self {
         let colors = shape.swatch.colors(YuragiTheme::current(painter.ctx()));
         let paint = shape.drawing.as_ref().and_then(|drawing| drawing.paint());
-        paint.map_or_else(|| Self::from_palette(colors, zoom), |paint| Self::own(paint, zoom))
+        match paint {
+            None => Self::from_palette(colors, zoom),
+            Some(paint) if paint.follows_palette => {
+                let of = |was: Option<[u8; 4]>, color: Color32| was.map(|_| color.to_array());
+                // One that is only a line has the color that is seen best.
+                let paint = Paint {
+                    fill: of(
+                        paint.fill,
+                        if paint.line.is_some() { colors.fill } else { colors.outline },
+                    ),
+                    line: of(paint.line, colors.outline),
+                    ..paint
+                };
+                Self::own(paint, zoom)
+            }
+            Some(paint) => Self::own(paint, zoom),
+        }
     }
 
     fn from_palette(colors: YuragiSwatchColors, zoom: f32) -> Self {

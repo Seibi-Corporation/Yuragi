@@ -43,6 +43,7 @@ mod memory_test;
 mod morph_test;
 mod motion_text_test;
 mod movement_test;
+mod opening_test;
 mod outline_test;
 mod own_part_test;
 mod pictures_test;

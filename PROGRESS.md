@@ -30,6 +30,7 @@
 | 13h | More algorithms, servers, APIs, databases and frameworks, and cards of technologies | Done |
 | 13i | A drawing for each thing of a system: servers, databases, phones | Done |
 | 13j | The ready-made animations become pieces that a person changes and keeps | Done |
+| 13k | Things without a box, and their drawing opens in parts | Done |
 | 13d | A computer from scratch: many more parts, in a tree of the library | Next |
 | 14 | Pages, layers, exports and recording | |
 
@@ -335,6 +336,14 @@ A system apart, in its own group of the library, in blocks and pixels.
 - A new state goes after the one that is seen. Two new pieces: the previous
   state, and going through all of them.
 - It is kept in the library, and shared in a file, as any other widget.
+
+**Batch 13k, without a box**
+
+- A server, a worker or a logo is only its drawing with its name. Who wants a box
+  can put it. The lines arrive at the drawing.
+- A color paints the drawing itself.
+- "Change its drawing" opens it: each part is a figure with its own points and
+  color, in every state, and it keeps its lines and its blocks.
 
 **Batch 13d, a computer from scratch**
 

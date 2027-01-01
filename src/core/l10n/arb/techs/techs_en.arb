@@ -145,5 +145,25 @@
   "techsThings": "Pieces of a system",
   "@techsThings": {
     "description": "A group of cards with drawings: servers, phones, databases"
+  },
+  "techsAround": "Around it",
+  "@techsAround": {
+    "description": "If a technology or a thing is inside of a box."
+  },
+  "techsBare": "Nothing",
+  "@techsBare": {
+    "description": "Choice: only the drawing and the name, without a box."
+  },
+  "techsBoxed": "A box",
+  "@techsBoxed": {
+    "description": "Choice: the drawing is inside of a box."
+  },
+  "techsOpen": "Change its drawing",
+  "@techsOpen": {
+    "description": "Button: the drawing becomes figures that can be changed one by one."
+  },
+  "techsOpenHint": "Each part becomes a figure: pull its points, paint it, move it or take it out.",
+  "@techsOpenHint": {
+    "description": "Under the button that opens a drawing."
   }
 }

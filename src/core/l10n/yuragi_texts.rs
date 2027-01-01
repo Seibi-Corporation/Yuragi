@@ -2723,6 +2723,16 @@ pub struct YuragiTexts {
     techs_logo_ready_template: &'static str,
     /// A group of cards with drawings: servers, phones, databases
     pub techs_things: &'static str,
+    /// If a technology or a thing is inside of a box.
+    pub techs_around: &'static str,
+    /// Choice: only the drawing and the name, without a box.
+    pub techs_bare: &'static str,
+    /// Choice: the drawing is inside of a box.
+    pub techs_boxed: &'static str,
+    /// Button: the drawing becomes figures that can be changed one by one.
+    pub techs_open: &'static str,
+    /// Under the button that opens a drawing.
+    pub techs_open_hint: &'static str,
     /// The group of figures of UML
     pub uml_panel: &'static str,
     /// A figure of UML
@@ -4225,6 +4235,11 @@ impl YuragiTexts {
         techs_logo_hint: "A picture or an SVG. A picture becomes an SVG by itself.",
         techs_logo_ready_template: "{name} has its logo.",
         techs_things: "Pieces of a system",
+        techs_around: "Around it",
+        techs_bare: "Nothing",
+        techs_boxed: "A box",
+        techs_open: "Change its drawing",
+        techs_open_hint: "Each part becomes a figure: pull its points, paint it, move it or take it out.",
         uml_panel: "UML and data",
         uml_class: "Class",
         uml_interface: "Interface",
@@ -5657,6 +5672,11 @@ impl YuragiTexts {
         techs_logo_hint: "Una imagen o un SVG. La imagen se vuelve SVG sola.",
         techs_logo_ready_template: "{name} ya tiene su logo.",
         techs_things: "Piezas de un sistema",
+        techs_around: "Alrededor",
+        techs_bare: "Nada",
+        techs_boxed: "Una caja",
+        techs_open: "Modificar su dibujo",
+        techs_open_hint: "Cada parte se vuelve una figura: jala sus puntos, píntala, muévela o quítala.",
         uml_panel: "UML y datos",
         uml_class: "Clase",
         uml_interface: "Interfaz",

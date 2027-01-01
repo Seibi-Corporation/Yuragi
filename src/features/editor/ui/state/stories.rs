@@ -3,10 +3,11 @@
 use egui::{Pos2, pos2};
 
 use super::super::super::data::models::{
-    ObjectId, Reach, Shape, ShapeKind, Story, StoryKind, Tech,
+    Diagram, ObjectId, Reach, Shape, ShapeKind, Story, StoryKind, Tech,
 };
-use super::super::super::data::services::{Snapping, UnfoldWords, unfold};
+use super::super::super::data::services::{Snapping, UnfoldWords, open_drawing, unfold};
 use super::{Change, EditorState};
+use crate::core::theme::YuragiSwatch;
 
 impl EditorState {
     pub fn add_story(&mut self, kind: StoryKind, center: Pos2) -> ObjectId {
@@ -57,6 +58,14 @@ impl EditorState {
         let id = self.add_shape(ShapeKind::Tech, center);
         self.set_tech(id, tech);
         id
+    }
+
+    /// Its drawing becomes figures, that can be pulled and painted one by one.
+    pub fn open_drawing(&mut self, id: ObjectId, parts: impl Fn(YuragiSwatch) -> Diagram) {
+        let ids = self.change(None, |diagram| open_drawing(diagram, id, parts));
+        if !ids.is_empty() {
+            self.select(ids);
+        }
     }
 
     pub fn set_tech(&mut self, id: ObjectId, tech: Tech) {

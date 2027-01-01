@@ -185,8 +185,9 @@ pub fn uncovered(shape: &Shape, colors: YuragiSwatchColors) -> YuragiSwatchColor
 
 /// The colors under a photo: nothing fills it, and only a figure has a line.
 pub fn look(shape: &Shape, colors: YuragiSwatchColors) -> YuragiSwatchColors {
-    if shape.cube.is_some() {
-        // Its texture is all there is.
+    let is_bare = shape.tech.as_ref().is_some_and(|tech| !tech.has_card);
+    if shape.cube.is_some() || is_bare {
+        // Its texture, or its own drawing, is all there is.
         let nothing = Color32::TRANSPARENT;
         return YuragiSwatchColors { fill: nothing, outline: nothing, ..colors };
     }

@@ -4,12 +4,13 @@ use std::sync::Arc;
 use egui::{Context, FontId, Id, Painter, Rect, Stroke, Vec2, pos2};
 
 use super::super::super::data::models::{Diagram, Shape, Tech, TechMove};
-use super::super::super::data::services::{LogoPack, picture_of};
+use super::super::super::data::services::{LogoPack, TechPlaces, picture_of};
 use super::canvas_overlay::picture;
 use super::tech_names::tech_sign;
 use super::thing_painter::{ThingLook, ThingPainter};
 use crate::core::theme::{
-    YuragiCanvas, YuragiMotion, YuragiSpacing, YuragiSwatchColors, YuragiTheme, YuragiTypography,
+    YuragiCanvas, YuragiColors, YuragiMotion, YuragiSwatch, YuragiSwatchColors, YuragiTheme,
+    YuragiTypography,
 };
 
 /// The logos of the person.
@@ -39,28 +40,38 @@ impl TechPainter {
     pub fn paint(painter: &Painter, shape: &Shape, frame: Rect) {
         let Some(tech) = &shape.tech else { return };
         let colors = shape.swatch.colors(YuragiTheme::current(painter.ctx()));
-        let size = YuragiCanvas::TECH[0];
-        let zoom = frame.size().min_elem() / size;
-        let side = frame.size().min_elem() * YuragiCanvas::TECH_LOGO;
-        let gap = YuragiSpacing::GAP_16 * zoom;
+        let zoom = frame.size().min_elem() / YuragiCanvas::TECH[0];
+        let places = TechPlaces::of(tech, frame);
+        let is_tinted = !tech.has_card && shape.swatch != YuragiSwatch::Paper;
+        let look = if is_tinted { ThingLook::Tinted(shape.swatch) } else { ThingLook::Own };
+        Self::logo(painter, tech, places.drawing, colors, look);
+        // Without its box, the words are on the canvas.
+        let ink = if tech.has_card { colors.text } else { YuragiColors::of(painter.ctx()).text };
         let font = YuragiTypography::LABEL.font();
         let font = FontId { size: font.size * zoom, ..font };
-        let words = painter.layout(tech.name.clone(), font, colors.text, frame.width() - 2.0 * gap);
-        let tall = side + gap + words.size().y;
-        let top = frame.center().y - tall / 2.0;
-        let middle = pos2(frame.center().x, top + side / 2.0);
-        let place = Rect::from_center_size(middle, Vec2::splat(side));
-        Self::logo(painter, tech, place, colors);
-        if words.size().y > 0.0
-            && YuragiTypography::LABEL.font().size * zoom >= YuragiCanvas::TEXT_VISIBLE
-        {
-            let corner = pos2(frame.center().x - words.size().x / 2.0, top + side + gap);
-            painter.galley(corner, words, colors.text);
+        if font.size < YuragiCanvas::TEXT_VISIBLE {
+            return;
         }
+        let words = painter.layout(tech.name.clone(), font, ink, places.name.width());
+        let top = places.name.center().y - words.size().y / 2.0;
+        let corner = pos2(frame.center().x - words.size().x / 2.0, top);
+        if is_tinted && tech.thing.is_none() {
+            // A logo keeps its colors: the one of the person goes under its name.
+            let line = pos2(corner.x, corner.y + words.size().y);
+            let size = Vec2::new(words.size().x, YuragiCanvas::OUTLINE * 2.0 * zoom);
+            painter.rect_filled(Rect::from_min_size(line, size), 0.0, colors.outline);
+        }
+        painter.galley(corner, words, ink);
     }
 
     /// Only its logo, as it is now.
-    pub fn logo(painter: &Painter, tech: &Tech, place: Rect, colors: YuragiSwatchColors) {
+    pub fn logo(
+        painter: &Painter,
+        tech: &Tech,
+        place: Rect,
+        colors: YuragiSwatchColors,
+        look: ThingLook,
+    ) {
         let ctx = painter.ctx();
         let theme = YuragiTheme::current(ctx);
         let sign = tech.thing.unwrap_or(tech_sign(tech.kind));
@@ -86,8 +97,20 @@ impl TechPainter {
         }
         match Self::drawn(ctx, tech, colors) {
             Some(logo) => picture(painter, &logo, now, theme),
-            None => ThingPainter::paint(painter, sign, now, ThingLook::Own),
+            None => ThingPainter::paint(painter, sign, now, look),
         }
+    }
+
+    /// The parts of its drawing, as they are seen with a color.
+    pub fn parts(ctx: &Context, tech: &Tech, swatch: YuragiSwatch) -> Arc<Diagram> {
+        let theme = YuragiTheme::current(ctx);
+        let paper = YuragiSwatch::Paper.colors(theme);
+        Self::drawn(ctx, tech, paper).unwrap_or_else(|| {
+            let is_own = tech.has_card || swatch == YuragiSwatch::Paper;
+            let look = if is_own { ThingLook::Own } else { ThingLook::Tinted(swatch) };
+            let sign = tech.thing.unwrap_or(tech_sign(tech.kind));
+            Arc::new(ThingPainter::draw(sign, look, theme))
+        })
     }
 
     fn drawn(ctx: &Context, tech: &Tech, colors: YuragiSwatchColors) -> Kept {

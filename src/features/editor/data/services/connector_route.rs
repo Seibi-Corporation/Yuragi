@@ -1,7 +1,7 @@
 use egui::{Pos2, Rect, Vec2, pos2, vec2};
 
 use super::super::models::{Connector, LineWay, Shape, ShapeKind, Side};
-use super::LinePath;
+use super::{LinePath, TechPlaces};
 use crate::core::theme::YuragiCanvas;
 
 /// Finds the way of a connector: straight lines with square turns.
@@ -23,7 +23,13 @@ impl ConnectorRoute {
         to: (&Shape, Rect),
         shift: f32,
     ) -> Vec<Pos2> {
-        let [from, to] = [from, to].map(|(shape, frame)| (shape, joined_at(shape, frame)));
+        let way = to.1.center() - from.1.center();
+        let is_steep = way.y.abs() > way.x.abs();
+        let joined = |(shape, frame): (&Shape, Rect)| {
+            let bare = shape.tech.as_ref().map(|tech| TechPlaces::joined(tech, frame, is_steep));
+            bare.unwrap_or_else(|| joined_at(shape, frame))
+        };
+        let [from, to] = [from, to].map(|(shape, frame)| (shape, joined((shape, frame))));
         if one.from == one.to && one.from_pin.is_none() {
             return LinePath::around(from.1, shift);
         }
