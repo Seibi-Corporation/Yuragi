@@ -1,0 +1,20 @@
+{
+  "@@locale": "de",
+  "galleryTitle": "Galerie",
+  "galleryIntro": "Alle Teile der Oberfläche, zum Ausprobieren.",
+  "galleryButtons": "Knöpfe",
+  "galleryIcons": "Symbole",
+  "galleryTypography": "Textstile",
+  "galleryNotices": "Hinweise",
+  "gallerySave": "Speichern",
+  "galleryAnimate": "Animieren",
+  "galleryCancel": "Abbrechen",
+  "galleryLearn": "Mehr erfahren",
+  "galleryDelete": "Löschen",
+  "galleryUnavailable": "Nicht verfügbar",
+  "galleryLastPressed": "Zuletzt gedrückt: {name}",
+  "galleryNoticeInfo": "Halte Strg + A und zieh, um ein Objekt zu dehnen.",
+  "galleryNoticeSuccess": "Dein Widget wurde gespeichert.",
+  "galleryNoticeWarning": "Dieser Text ist schwer zu lesen. Nimm eine dunklere Farbe.",
+  "galleryNoticeError": "Die Datei wurde nicht geöffnet."
+}

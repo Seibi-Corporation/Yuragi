@@ -1,0 +1,21 @@
+{
+  "@@locale": "de",
+  "videoTitle": "Video exportieren",
+  "videoHint": "Ein MP4 der Zeitleiste von Anfang bis Ende, mit ihrem Ton, in 1080p und mit 30 Bildern pro Sekunde.",
+  "videoQuality": "Qualität",
+  "videoLight": "Leicht",
+  "videoGood": "Gut",
+  "videoBest": "Beste",
+  "videoLightHint": "Die kleinste Datei, zum Verschicken per Nachricht.",
+  "videoGoodHint": "Klar und nicht schwer. Passt für fast alles.",
+  "videoBestHint": "Die größte Datei, um sie später zu bearbeiten oder zu veröffentlichen.",
+  "videoLasts": "Es dauert {time}",
+  "videoStart": "Speicherort wählen",
+  "videoEmpty": "Zeichne zuerst etwas, dann kann es ein Video werden.",
+  "videoWorking": "Wird exportiert",
+  "videoLeft": "Noch etwa {time}",
+  "videoGoOn": "Du kannst weiterzeichnen.",
+  "videoDone": "{name} ist fertig",
+  "videoSaveName": "Yuragi-Video",
+  "videoTold": "Wird exportiert, {percent}"
+}

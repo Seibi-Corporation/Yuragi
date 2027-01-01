@@ -1,0 +1,20 @@
+{
+  "@@locale": "de",
+  "deskTitle": "Felder",
+  "deskShapes": "Figuren",
+  "deskSelection": "Auswahl",
+  "deskBlocks": "Blöcke",
+  "deskFilm": "Zeitleiste",
+  "deskMove": "„{panel}“ bewegen",
+  "deskPlace": "Wo",
+  "deskLeft": "Links",
+  "deskRight": "Rechts",
+  "deskBottom": "Unten",
+  "deskLoose": "Frei",
+  "deskHide": "Ausblenden",
+  "deskReset": "Wie am Anfang",
+  "deskPartPlace": "Platz und Ordnung",
+  "deskPartLook": "Aussehen",
+  "deskPartLife": "Gib ihm Leben",
+  "deskPartReuse": "Wieder benutzen"
+}

@@ -1,0 +1,22 @@
+{
+  "@@locale": "de",
+  "recordTitle": "Bildschirm aufnehmen",
+  "recordHint": "Ein Video von Yuragi, während du es benutzt, um etwas Schritt für Schritt zu erklären.",
+  "recordVoice": "Mikrofon",
+  "recordVoiceNone": "Keins",
+  "recordVoiceUsual": "Das des Computers",
+  "recordSound": "Auch die Töne von Yuragi",
+  "recordPart": "Was aufgenommen wird",
+  "recordWindow": "Das ganze Fenster",
+  "recordCanvas": "Nur die Zeichnung",
+  "recordPause": "Pause",
+  "recordGoOn": "Weiter",
+  "recordStop": "Beenden",
+  "recordNow": "Aufnahme",
+  "recordResting": "Pausiert",
+  "recordSaving": "Das Video wird gespeichert",
+  "recordLevel": "Wie laut man dich hört",
+  "recordSoon": "Aufnahme in {seconds}",
+  "recordName": "Aufnahme von Yuragi",
+  "recordAbout": "Nimmt Yuragi in einem Video auf, während du es benutzt, mit deiner Stimme, wenn du willst."
+}

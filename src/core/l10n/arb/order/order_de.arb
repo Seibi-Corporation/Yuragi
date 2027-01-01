@@ -1,0 +1,17 @@
+{
+  "@@locale": "de",
+  "orderAlign": "In einer Linie",
+  "orderGaps": "Mit gleichem Abstand",
+  "orderLeft": "An ihrer linken Seite",
+  "orderCenter": "An ihrer Mitte, untereinander",
+  "orderRight": "An ihrer rechten Seite",
+  "orderTop": "An ihrer Oberkante",
+  "orderMiddle": "An ihrer Mitte, nebeneinander",
+  "orderBottom": "An ihrer Unterkante",
+  "orderAcross": "Gleicher Abstand von Seite zu Seite",
+  "orderDown": "Gleicher Abstand von oben nach unten",
+  "orderSameSize": "Die Größe der ersten",
+  "orderLook": "Stil",
+  "orderLookCopy": "Stil kopieren",
+  "orderLookPaste": "Stil einfügen"
+}

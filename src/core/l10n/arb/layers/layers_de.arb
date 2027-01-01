@@ -1,0 +1,21 @@
+{
+  "@@locale": "de",
+  "layersTitle": "Ebenen",
+  "layersHint": "Neues kommt auf die, die gewählt ist.",
+  "layersNumber": "Ebene {number}",
+  "layersShow": "„{name}“ zeigen",
+  "layersHide": "„{name}“ verstecken",
+  "layersLock": "„{name}“ sperren",
+  "layersLetGo": "„{name}“ entsperren",
+  "layersName": "Name der Ebene",
+  "layersNew": "Neue Ebene",
+  "layersTake": "Auswahl hierher bringen",
+  "layersRename": "Ihren Namen ändern",
+  "layersUp": "Nach oben",
+  "layersDown": "Nach unten",
+  "layersRemove": "Ebene entfernen",
+  "layersLockIt": "Sperren",
+  "layersLetGoIt": "Entsperren",
+  "layersTurnLock": "Sperren oder entsperren",
+  "layersLockedHint": "Es bleibt, wie es ist: Es bewegt sich nicht, ändert sich nicht und verschwindet nicht."
+}

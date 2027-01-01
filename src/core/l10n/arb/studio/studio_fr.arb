@@ -1,0 +1,20 @@
+{
+  "@@locale": "fr",
+  "studioTitle": "Studio",
+  "studioClose": "Quitter le studio",
+  "studioTabs": "Éditeurs",
+  "studioModel": "Modèle",
+  "studioAssets": "Pistes",
+  "studioCode": "Code",
+  "studioBlocks": "Blocs",
+  "studioRigShows": "Comment l’écrire",
+  "studioWay": "Présenter",
+  "studioLive": "En direct",
+  "studioVideo": "En vidéo",
+  "studioStop": "Attendre à ce moment",
+  "studioStopRemove": "Ne pas attendre à ce moment",
+  "studioPresent": "Présenter en plein écran",
+  "studioNext": "Continuer",
+  "studioBack": "Revenir d’une étape",
+  "studioLeave": "Arrêter de présenter"
+}

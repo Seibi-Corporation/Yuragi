@@ -1,0 +1,21 @@
+{
+  "@@locale": "it",
+  "layersTitle": "Livelli",
+  "layersHint": "Ciò che è nuovo va su quello scelto.",
+  "layersNumber": "Livello {number}",
+  "layersShow": "Mostra “{name}”",
+  "layersHide": "Nascondi “{name}”",
+  "layersLock": "Blocca “{name}”",
+  "layersLetGo": "Sblocca “{name}”",
+  "layersName": "Nome del livello",
+  "layersNew": "Nuovo livello",
+  "layersTake": "Porta qui la selezione",
+  "layersRename": "Cambia il suo nome",
+  "layersUp": "Spostalo su",
+  "layersDown": "Spostalo giù",
+  "layersRemove": "Togli il livello",
+  "layersLockIt": "Blocca",
+  "layersLetGoIt": "Sblocca",
+  "layersTurnLock": "Blocca o sblocca",
+  "layersLockedHint": "Resta com’è: non si muove, non cambia e non sparisce."
+}

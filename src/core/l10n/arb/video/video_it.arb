@@ -1,0 +1,21 @@
+{
+  "@@locale": "it",
+  "videoTitle": "Esporta video",
+  "videoHint": "Un MP4 della linea del tempo dall’inizio alla fine, con il suo suono, in 1080p e a 30 immagini al secondo.",
+  "videoQuality": "Qualità",
+  "videoLight": "Leggera",
+  "videoGood": "Buona",
+  "videoBest": "La migliore",
+  "videoLightHint": "Il file più piccolo, da mandare per messaggio.",
+  "videoGoodHint": "Nitido e non pesante. Va bene quasi per tutto.",
+  "videoBestHint": "Il file più grande, per montarlo dopo o pubblicarlo.",
+  "videoLasts": "Dura {time}",
+  "videoStart": "Scegli dove salvarlo",
+  "videoEmpty": "Disegna prima qualcosa, e potrà essere un video.",
+  "videoWorking": "Esportazione",
+  "videoLeft": "Mancano circa {time}",
+  "videoGoOn": "Puoi continuare a disegnare.",
+  "videoDone": "{name} è pronto",
+  "videoSaveName": "Video di Yuragi",
+  "videoTold": "Esportazione, {percent}"
+}

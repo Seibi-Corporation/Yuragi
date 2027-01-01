@@ -1,0 +1,20 @@
+{
+  "@@locale": "it",
+  "deskTitle": "Pannelli",
+  "deskShapes": "Figure",
+  "deskSelection": "Selezione",
+  "deskBlocks": "Blocchi",
+  "deskFilm": "Linea del tempo",
+  "deskMove": "Sposta “{panel}”",
+  "deskPlace": "Dove",
+  "deskLeft": "Sinistra",
+  "deskRight": "Destra",
+  "deskBottom": "Sotto",
+  "deskLoose": "Libero",
+  "deskHide": "Nascondilo",
+  "deskReset": "Com’erano",
+  "deskPartPlace": "Posto e ordine",
+  "deskPartLook": "Aspetto",
+  "deskPartLife": "Dagli vita",
+  "deskPartReuse": "Usalo ancora"
+}

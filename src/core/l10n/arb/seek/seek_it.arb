@@ -1,0 +1,13 @@
+{
+  "@@locale": "it",
+  "seekTitle": "Trova e sostituisci",
+  "seekWords": "Trova",
+  "seekWith": "Sostituisci con",
+  "seekNone": "Non è da nessuna parte",
+  "seekCount": "Posti: {count}",
+  "seekPlace": "{number} di {count}",
+  "seekBefore": "Il precedente",
+  "seekNext": "Il successivo",
+  "seekReplace": "Sostituisci",
+  "seekReplaceAll": "Sostituisci tutto"
+}

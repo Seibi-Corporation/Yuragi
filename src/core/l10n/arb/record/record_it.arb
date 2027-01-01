@@ -1,0 +1,22 @@
+{
+  "@@locale": "it",
+  "recordTitle": "Registra lo schermo",
+  "recordHint": "Un video di Yuragi mentre lo usi, per spiegare qualcosa passo dopo passo.",
+  "recordVoice": "Microfono",
+  "recordVoiceNone": "Nessuno",
+  "recordVoiceUsual": "Quello del computer",
+  "recordSound": "Anche i suoni di Yuragi",
+  "recordPart": "Che cosa si registra",
+  "recordWindow": "Tutta la finestra",
+  "recordCanvas": "Solo il disegno",
+  "recordPause": "Pausa",
+  "recordGoOn": "Continua",
+  "recordStop": "Finisci",
+  "recordNow": "Registrazione",
+  "recordResting": "In pausa",
+  "recordSaving": "Salvataggio del video",
+  "recordLevel": "Quanto forte ti si sente",
+  "recordSoon": "Si registra tra {seconds}",
+  "recordName": "Registrazione di Yuragi",
+  "recordAbout": "Registra Yuragi in un video mentre lo usi, con la tua voce se vuoi."
+}

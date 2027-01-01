@@ -1,0 +1,20 @@
+{
+  "@@locale": "it",
+  "galleryTitle": "Galleria",
+  "galleryIntro": "Tutti i pezzi dell’interfaccia, da provare con mano.",
+  "galleryButtons": "Pulsanti",
+  "galleryIcons": "Icone",
+  "galleryTypography": "Stili di testo",
+  "galleryNotices": "Avvisi",
+  "gallerySave": "Salva",
+  "galleryAnimate": "Anima",
+  "galleryCancel": "Annulla",
+  "galleryLearn": "Scopri di più",
+  "galleryDelete": "Elimina",
+  "galleryUnavailable": "Non disponibile",
+  "galleryLastPressed": "Ultimo premuto: {name}",
+  "galleryNoticeInfo": "Tieni premuto Ctrl + A e trascina per allungare un oggetto.",
+  "galleryNoticeSuccess": "Il tuo widget è stato salvato.",
+  "galleryNoticeWarning": "Questo testo si legge male. Usa un colore più scuro.",
+  "galleryNoticeError": "Il file non è stato aperto."
+}

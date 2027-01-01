@@ -1,0 +1,13 @@
+{
+  "@@locale": "it",
+  "errorStorage": "Non si è potuto salvare su questo computer. Ciò che vedi resta qui finché non chiudi Yuragi.",
+  "errorUnreadable": "Questo file non è di Yuragi, o è danneggiato.",
+  "errorTooNew": "Questo file è di uno Yuragi più nuovo. Aggiorna l’app per aprirlo.",
+  "errorNotPicture": "Non si è potuta leggere questa immagine. Yuragi capisce PNG, JPG, WebP, GIF, BMP e SVG.",
+  "errorNotSound": "Quel file non è un suono che Yuragi conosce. Prova con mp3, wav, ogg, flac o m4a.",
+  "errorSoundTooLong": "Quel suono è troppo lungo. Il più lungo è di 15 minuti.",
+  "errorNoSpeaker": "Non ci sono altoparlanti per il suono. La linea del tempo va avanti senza.",
+  "errorNoMicrophone": "Yuragi non sente il microfono. Controlla che sia collegato e che il sistema lo lasci usare alle app.",
+  "errorVideoFailed": "Non si è potuto fare il video. Riprova, o con un’altra qualità.",
+  "errorExportFailed": "Non si è potuto esportare il disegno. Riprova, o con una dimensione più piccola."
+}

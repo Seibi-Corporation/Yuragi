@@ -1,0 +1,17 @@
+{
+  "@@locale": "it",
+  "finderTitle": "Cerca tutto",
+  "finderWords": "Di che cosa hai bisogno?",
+  "finderNone": "Niente si chiama così. Prova con meno parole.",
+  "finderDo": "Azioni",
+  "finderAdd": "Aggiungi al disegno",
+  "finderGo": "Vai a",
+  "finderLast": "Le ultime cose che hai usato",
+  "finderAbout": "Trova qualsiasi azione, figura, circuito, tecnologia o pagina dal suo nome.",
+  "finderEmpty": "Fai clic su una forma o trascinala qui. Per cercare qualsiasi cosa, {keys}.",
+  "finderCut": "Taglia",
+  "finderCopy": "Copia",
+  "finderPaste": "Incolla",
+  "finderMenu": "Che cosa si può fare qui",
+  "finderMenuAbout": "Apre, accanto a ciò che è selezionato, che cosa se ne può fare. Con il mouse, il tasto destro."
+}

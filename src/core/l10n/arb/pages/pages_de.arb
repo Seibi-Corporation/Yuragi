@@ -1,0 +1,20 @@
+{
+  "@@locale": "de",
+  "pagesTitle": "Seiten",
+  "pagesTitleNow": "Seiten: {name}, {count} insgesamt",
+  "pagesNumber": "Seite {number}",
+  "pagesNew": "Neue Seite",
+  "pagesName": "Name der Seite",
+  "pagesRename": "Ihren Namen ändern",
+  "pagesCopy": "Noch eine gleiche",
+  "pagesCopyOf": "{name}, Kopie",
+  "pagesEarlier": "Davor",
+  "pagesLater": "Danach",
+  "pagesRemove": "Seite entfernen",
+  "pagesNext": "die nächste",
+  "pagesBefore": "die vorige",
+  "pagesGo": "geh zur Seite",
+  "pagesLink": "Beim Drücken gehe zu",
+  "pagesNoLink": "Nirgendwohin",
+  "pagesLost": "Eine Seite, die es nicht mehr gibt"
+}

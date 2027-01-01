@@ -1,0 +1,22 @@
+{
+  "@@locale": "fr",
+  "recordTitle": "Enregistrer l’écran",
+  "recordHint": "Une vidéo de Yuragi pendant que vous l’utilisez, pour expliquer pas à pas.",
+  "recordVoice": "Micro",
+  "recordVoiceNone": "Aucun",
+  "recordVoiceUsual": "Celui de l’ordinateur",
+  "recordSound": "Les sons de Yuragi aussi",
+  "recordPart": "Ce qui est enregistré",
+  "recordWindow": "Toute la fenêtre",
+  "recordCanvas": "Seulement le dessin",
+  "recordPause": "Pause",
+  "recordGoOn": "Continuer",
+  "recordStop": "Terminer",
+  "recordNow": "Enregistrement",
+  "recordResting": "En pause",
+  "recordSaving": "La vidéo s’enregistre",
+  "recordLevel": "À quel volume on vous entend",
+  "recordSoon": "Enregistrement dans {seconds}",
+  "recordName": "Enregistrement de Yuragi",
+  "recordAbout": "Enregistre Yuragi en vidéo pendant que vous l’utilisez, avec votre voix si vous voulez."
+}

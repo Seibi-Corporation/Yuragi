@@ -1,0 +1,21 @@
+{
+  "@@locale": "fr",
+  "layersTitle": "Calques",
+  "layersHint": "Ce qui est nouveau va sur celui qui est choisi.",
+  "layersNumber": "Calque {number}",
+  "layersShow": "Afficher « {name} »",
+  "layersHide": "Masquer « {name} »",
+  "layersLock": "Verrouiller « {name} »",
+  "layersLetGo": "Déverrouiller « {name} »",
+  "layersName": "Nom du calque",
+  "layersNew": "Nouveau calque",
+  "layersTake": "Amener la sélection ici",
+  "layersRename": "Changer son nom",
+  "layersUp": "Le monter",
+  "layersDown": "Le descendre",
+  "layersRemove": "Retirer le calque",
+  "layersLockIt": "Verrouiller",
+  "layersLetGoIt": "Déverrouiller",
+  "layersTurnLock": "Verrouiller ou déverrouiller",
+  "layersLockedHint": "Il reste tel quel : il ne bouge pas, ne change pas et ne disparaît pas."
+}

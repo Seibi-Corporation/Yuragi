@@ -46,7 +46,8 @@ pub enum AppLanguage {
 impl AppLanguage {
     /// The ones that are whole. Another one comes here when its last text is
     /// translated, and a test looks at it.
-    pub const ALL: [Self; 3] = [Self::Spanish, Self::English, Self::Portuguese];
+    pub const ALL: [Self; 6] =
+        [Self::Spanish, Self::English, Self::Portuguese, Self::French, Self::Italian, Self::German];
 
     /// The one of the computer, or English when it is not ours.
     #[must_use]

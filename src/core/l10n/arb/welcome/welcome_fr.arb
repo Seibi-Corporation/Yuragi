@@ -1,0 +1,15 @@
+{
+  "@@locale": "fr",
+  "welcomeTitle": "Des diagrammes qui bougent et répondent",
+  "welcomeMessage": "Dessinez des formes, reliez-les et faites-les bouger.",
+  "welcomeStart": "Commencer à dessiner",
+  "welcomeOpenGallery": "Ouvrir la galerie",
+  "welcomeOpen": "Ouvrir un diagramme",
+  "welcomeRecents": "Continuer avec",
+  "welcomeForget": "Oublier cette liste",
+  "welcomeStarts": "Ou partez d’un déjà fait",
+  "welcomeStartFlow": "Un processus",
+  "welcomeStartData": "Une base de données",
+  "welcomeStartTalk": "Qui dit quoi à qui",
+  "welcomeStartCircuit": "Un circuit qui additionne"
+}

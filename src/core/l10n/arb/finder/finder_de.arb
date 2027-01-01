@@ -1,0 +1,17 @@
+{
+  "@@locale": "de",
+  "finderTitle": "Alles finden",
+  "finderWords": "Was brauchst du?",
+  "finderNone": "Nichts heißt so. Versuch es mit weniger Wörtern.",
+  "finderDo": "Aktionen",
+  "finderAdd": "Zur Zeichnung hinzufügen",
+  "finderGo": "Gehe zu",
+  "finderLast": "Zuletzt benutzt",
+  "finderAbout": "Findet jede Aktion, Figur, Schaltung, Technologie oder Seite nach ihrem Namen.",
+  "finderEmpty": "Klick auf eine Form oder zieh sie hierher. Um irgendetwas zu finden, {keys}.",
+  "finderCut": "Ausschneiden",
+  "finderCopy": "Kopieren",
+  "finderPaste": "Einfügen",
+  "finderMenu": "Was man hier tun kann",
+  "finderMenuAbout": "Öffnet neben der Auswahl, was man damit tun kann. Mit der Maus: die rechte Taste."
+}
