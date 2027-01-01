@@ -45,6 +45,7 @@ impl YuragiIcons {
         Self::SOUND,
         Self::STUDIO,
         Self::FROM_TEXT,
+        Self::FORMULA,
         Self::WAIT,
         Self::PRESENT,
         Self::MICROPHONE,

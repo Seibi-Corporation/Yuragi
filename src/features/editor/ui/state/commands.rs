@@ -3,7 +3,7 @@
 use egui::{Pos2, Rect, Vec2};
 
 use super::super::super::data::models::{
-    Background, Diagram, End, Flow, ObjectId, Paint, ShapeKind, Side, Texture,
+    Background, Diagram, End, Flow, ObjectId, Paint, Shape, ShapeKind, Side, Texture,
 };
 use super::super::super::data::services::Snapping;
 use super::{Camera, Change, EditorState, TextDraft};
@@ -197,6 +197,11 @@ impl EditorState {
 
     /// Opens the text of a shape. `typed` replaces the one it had.
     pub fn start_text(&mut self, id: ObjectId, typed: Option<String>) {
+        if self.diagram.shape(id).is_some_and(Shape::is_math) {
+            self.select([id]);
+            self.open_math();
+            return;
+        }
         if let Some(shape) = self.diagram.shape(id).filter(|_| !self.diagram.is_locked(id)) {
             let text = typed.unwrap_or_else(|| shape.text.clone());
             self.select([id]);

@@ -9,6 +9,8 @@ pub mod finder_window;
 pub mod from_text_window;
 pub mod lesson_card;
 pub mod lesson_guide;
+pub mod math_signs;
+pub mod math_window;
 pub mod record_strip;
 pub mod record_window;
 pub mod save_question;

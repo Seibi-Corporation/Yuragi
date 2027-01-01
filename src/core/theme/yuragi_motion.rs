@@ -136,6 +136,14 @@ impl YuragiMotion {
     /// When the line of a figure that draws itself is done, and when its color
     /// begins.
     pub const DRAWN: [f32; 2] = [0.7, 0.55];
+    /// How late a sign of a formula starts to be written after the one before,
+    /// as a part of the time of one, and how many are written at once.
+    pub const WRITTEN: [f32; 2] = [0.2, 4.0];
+    /// How long a formula takes to turn into another one.
+    pub const FORMULA_TURNS: f32 = 1.0;
+    /// How long a new formula takes to be written: with no signs, for each one,
+    /// and at most. It goes at the same pace, as a hand does.
+    pub const WRITING: [f32; 3] = [0.9, 0.05, 3.0];
     /// When a mark by hand is done, and when it begins to go away.
     pub const MARKED: [f32; 2] = [0.4, 0.82];
     /// How late the second ring comes.

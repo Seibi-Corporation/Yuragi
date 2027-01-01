@@ -18,4 +18,18 @@ impl YuragiCanvas {
     /// How many are read at once, and the seconds one is kept out of view.
     pub const PICTURES_AT_ONCE: usize = 4;
     pub const PICTURE_REST: f64 = 60.0;
+    /// How large the letters of a new formula are, and how near to their real
+    /// curves its lines are, for letters of size 1.
+    pub const MATH_LETTER: f32 = 40.0;
+    pub const MATH_FLAT: f64 = 0.002;
+    /// How much of the height of its window the field of a formula takes,
+    /// and its least one.
+    pub const MATH_FIELD: f32 = 0.5;
+    pub const MATH_FIELD_LEAST: f32 = 112.0;
+    /// The pen that writes them, for letters of size 1, their edge, how small
+    /// a sign is when it is not there, and how much it goes around the others.
+    pub const MATH_PEN: f32 = 0.035;
+    pub const MATH_EDGE: f32 = 0.6;
+    pub const MATH_AWAY: f32 = 0.6;
+    pub const MATH_ARC: f32 = 0.18;
 }

@@ -92,6 +92,7 @@ fn rows(state: &EditorState, menu: ContextMenu) -> Vec<Row> {
         return vec![
             Row::Do(Do::Find),
             Row::Do(Do::FromText),
+            Row::Do(Do::Formula),
             Row::Paste,
             Row::Apart,
             Row::Do(Do::SelectAll),

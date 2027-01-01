@@ -13,6 +13,14 @@ pub struct FigureFields;
 impl FigureFields {
     /// The button that shows the points, and how they are used.
     pub fn points(ui: &mut Ui, texts: &YuragiTexts, state: &mut EditorState, shape: &Shape) {
+        if shape.is_math() {
+            ui.add_space(YuragiSpacing::GAP_4);
+            let button = YuragiButton::new(texts.math_edit, YuragiButtonVariant::Secondary);
+            if button.icon(YuragiIcons::FORMULA).show(ui).clicked() {
+                state.open_math();
+            }
+            return;
+        }
         if !shape.kind.has_points() || shape.picture.is_some() {
             return;
         }

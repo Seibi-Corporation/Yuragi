@@ -12,6 +12,7 @@ use super::cube_painter::CubePainter;
 use super::drawing_painter::{DrawingPainter, Look, mixed_fade};
 use super::fading_shape::FadingShape;
 use super::liquid_shape::LiquidShape;
+use super::math_painter::MathPainter;
 use super::photo_painter::{PhotoPainter, fan};
 use super::pin_painter::PinPainter;
 use super::shape_painter::ShapePainter;
@@ -215,6 +216,13 @@ fn paint_morph(painter: &Painter, was: &Shape, now: &Shape, camera: &Camera, don
     );
     let zoom = camera.zoom();
     let frames = [was.frame, now.frame].map(|frame| camera.rect_to_screen(frame));
+    let [one, two] = [(was, old, frames[0]), (now, new, frames[1])].map(|(shape, look, frame)| {
+        shape.drawing.as_ref().and_then(|one| MathPainter::of(painter, one, frame, look))
+    });
+    if let (Some(was), Some(now)) = (one, two) {
+        was.become_other(&now, done);
+        return;
+    }
     let like = was.drawing.as_ref().zip(now.drawing.as_ref());
     if let Some(drawing) = like.and_then(|(was, now)| was.toward(now, done)) {
         // Point by point, with its holes.

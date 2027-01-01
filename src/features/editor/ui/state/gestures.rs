@@ -4,7 +4,7 @@
 use egui::{Pos2, Rect, Vec2, vec2};
 
 use super::super::super::data::models::{
-    Chip, Contour, Cube, Diagram, End, ObjectId, ShapeKind, StoryKind, Tech,
+    Chip, Contour, Cube, Diagram, End, ObjectId, Shape, ShapeKind, StoryKind, Tech,
 };
 use super::super::super::data::services::{Snapping, to_cells};
 use super::{EditorState, KnotId, KnotPart};
@@ -135,9 +135,10 @@ impl EditorState {
                 }
             }
             Some(Gesture::Resize { id, grip, start, frame }) => {
-                // A photo keeps its proportion unless it is asked not to.
-                let is_photo = self.diagram.shape(id).is_some_and(|shape| shape.picture.is_some());
-                let even = even != is_photo;
+                // A photo and a formula keep their proportion unless they are
+                // asked not to.
+                let keeps = |shape: &Shape| shape.picture.is_some() || shape.is_math();
+                let even = even != self.diagram.shape(id).is_some_and(keeps);
                 let resized = resize(frame, grip, pointer - start, free, even);
                 if let Some(shape) = self.diagram.shape_mut(id) {
                     shape.frame = resized;

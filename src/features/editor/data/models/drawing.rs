@@ -3,6 +3,7 @@ use std::sync::{Arc, OnceLock};
 use egui::{Pos2, Rect, Vec2, pos2, vec2};
 use serde::{Deserialize, Serialize};
 
+use super::{Math, Paint};
 use crate::core::theme::YuragiCanvas;
 
 /// A point of a line, and the two handles that bend it on each side. The
@@ -66,80 +67,6 @@ impl Contour {
     }
 }
 
-/// The colors that a drawing brings, as the parts of an SVG. Without them it
-/// has the ones of the palette.
-#[derive(Debug, Clone, Copy, PartialEq, Default, Serialize, Deserialize)]
-pub struct Paint {
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub fill: Option<[u8; 4]>,
-    /// The fill goes little by little to another color.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub fade: Option<Fade>,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub line: Option<[u8; 4]>,
-    #[serde(default)]
-    pub width: f32,
-    /// The person painted it: what has a color takes the ones of the palette,
-    /// and its line stays as thick as it was.
-    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
-    pub follows_palette: bool,
-}
-
-/// The color at the other side, and the way to it: 0 is to the right, and 90
-/// down. Both colors are at the corners of the frame. A round one goes from a
-/// place of the frame to all the sides.
-#[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize)]
-pub struct Fade {
-    pub to: [u8; 4],
-    pub degrees: f32,
-    /// Where the middle of a round one is, from 0 to 1.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub round: Option<[f32; 2]>,
-}
-
-impl Fade {
-    /// Where the first color is and where the last one, in a frame that goes
-    /// from 0 to 1.
-    #[must_use]
-    pub fn ends(&self) -> [Vec2; 2] {
-        let way = Vec2::angled(self.degrees.to_radians());
-        let reach = way * (way.x.abs() + way.y.abs()) / 2.0;
-        [Vec2::splat(0.5) - reach, Vec2::splat(0.5) + reach]
-    }
-
-    /// The middle of a round one is inside of its frame.
-    fn is_right(&self) -> bool {
-        let is_inside = |at: &f32| (0.0..=1.0).contains(at);
-        self.degrees.is_finite() && self.round.is_none_or(|middle| middle.iter().all(is_inside))
-    }
-
-    /// How far the last color of a round one is: at the corner that is farthest.
-    #[must_use]
-    pub fn reach(middle: [f32; 2]) -> f32 {
-        let side = |at: f32| at.abs().max((1.0 - at).abs());
-        Vec2::from(middle.map(side)).length()
-    }
-
-    /// How much of the last color a place of that frame has.
-    #[must_use]
-    pub fn part(&self, place: Vec2) -> f32 {
-        if let Some(middle) = self.round {
-            return ((place - Vec2::from(middle)).length() / Self::reach(middle)).min(1.0);
-        }
-        let [start, end] = self.ends();
-        let way = end - start;
-        ((place - start).dot(way) / way.length_sq()).clamp(0.0, 1.0)
-    }
-
-    /// The color of a place of that frame.
-    #[must_use]
-    pub fn at(&self, from: [u8; 4], place: Vec2) -> [u8; 4] {
-        let done = self.part(place);
-        let mix = |one: usize| egui::lerp(f32::from(from[one])..=f32::from(self.to[one]), done);
-        [0, 1, 2, 3].map(|one| mix(one).round() as u8)
-    }
-}
-
 /// A figure that a person made point by point. Its points go from 0 to 1 in
 /// the frame of the shape, so it grows with it. Its copies share it.
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -150,6 +77,8 @@ pub struct Drawing(Arc<Content>);
 struct Content {
     contours: Vec<Contour>,
     paint: Option<Paint>,
+    /// What is written, when it is a formula.
+    math: Option<Math>,
     flat: OnceLock<FlatDrawing>,
 }
 
@@ -159,6 +88,8 @@ struct DrawingEntry {
     contours: Vec<Contour>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     paint: Option<Paint>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    math: Option<Math>,
 }
 
 /// The same drawing in short straight lines and triangles, ready to paint.
@@ -169,24 +100,32 @@ pub struct FlatDrawing {
     pub corners: Vec<Pos2>,
     /// Three places of `corners` for each triangle.
     pub triangles: Vec<u32>,
+    /// Where each sign of a formula ends, in the three lists.
+    pub signs: Vec<[usize; 3]>,
 }
 
 impl From<DrawingEntry> for Drawing {
     fn from(entry: DrawingEntry) -> Self {
-        Self::new(entry.contours, entry.paint)
+        Self::made(entry.contours, entry.paint, entry.math)
     }
 }
 
 impl From<Drawing> for DrawingEntry {
     fn from(drawing: Drawing) -> Self {
-        Self { contours: drawing.contours().to_vec(), paint: drawing.paint() }
+        Self {
+            contours: drawing.contours().to_vec(),
+            paint: drawing.paint(),
+            math: drawing.math().cloned(),
+        }
     }
 }
 
 impl PartialEq for Drawing {
     fn eq(&self, other: &Self) -> bool {
         Arc::ptr_eq(&self.0, &other.0)
-            || (self.0.paint == other.0.paint && self.0.contours == other.0.contours)
+            || (self.0.paint == other.0.paint
+                && self.0.math == other.0.math
+                && self.0.contours == other.0.contours)
     }
 }
 
@@ -198,7 +137,23 @@ impl Drawing {
 
     #[must_use]
     pub fn new(contours: Vec<Contour>, paint: Option<Paint>) -> Self {
-        Self(Arc::new(Content { contours, paint, flat: OnceLock::new() }))
+        Self::made(contours, paint, None)
+    }
+
+    fn made(contours: Vec<Contour>, paint: Option<Paint>, math: Option<Math>) -> Self {
+        Self(Arc::new(Content { contours, paint, math, flat: OnceLock::new() }))
+    }
+
+    /// A formula: its contours are the signs of `math`, one after another.
+    #[must_use]
+    pub fn written(contours: Vec<Contour>, math: Math) -> Self {
+        Self::made(contours, Some(Paint::INK), Some(math))
+    }
+
+    /// What is written, when it is a formula. Its points changed, it is not one.
+    #[must_use]
+    pub fn math(&self) -> Option<&Math> {
+        self.0.math.as_ref()
     }
 
     #[must_use]
@@ -213,7 +168,7 @@ impl Drawing {
 
     #[must_use]
     pub fn painted(&self, paint: Option<Paint>) -> Self {
-        Self::new(self.0.contours.clone(), paint)
+        Self::made(self.0.contours.clone(), paint, self.0.math.clone())
     }
 
     /// Made once with `flatten`, and kept.
@@ -243,6 +198,7 @@ impl Drawing {
         knots().count() <= Self::MOST
             && self.0.contours.iter().all(|contour| contour.knots.len() > 1)
             && !self.0.contours.is_empty()
+            && self.math().is_none_or(|math| math.is_right(self.0.contours.len()))
             && knots()
                 .all(|knot| knot.at.iter().chain(&knot.before).chain(&knot.after).all(is_near))
             && self.0.paint.is_none_or(|paint| {

@@ -1,4 +1,8 @@
-use egui::{Margin, Rect, ScrollArea, Sense, Stroke, StrokeKind, TextEdit, Ui, UiBuilder, vec2};
+use egui::text::{CCursor, CCursorRange};
+use egui::text_edit::TextEditState;
+use egui::{
+    Context, Id, Margin, Rect, ScrollArea, Sense, Stroke, StrokeKind, TextEdit, Ui, UiBuilder, vec2,
+};
 
 use crate::core::theme::{
     YuragiBorders, YuragiColors, YuragiRadius, YuragiSizes, YuragiSpacing, YuragiTypography,
@@ -43,6 +47,7 @@ impl<'a> YuragiCodeField<'a> {
             let margin = Margin::from(vec2(YuragiSpacing::GAP_8, YuragiSpacing::GAP_4));
             let rows = (inside.height() / YuragiTypography::BODY.line).floor();
             let field = TextEdit::multiline(text)
+                .id(field_id(self.label))
                 .frame(egui::Frame::NONE.inner_margin(margin))
                 .text_color(colors.text)
                 .desired_rows((rows as usize).saturating_sub(1))
@@ -64,6 +69,50 @@ impl<'a> YuragiCodeField<'a> {
         YuragiFocusRing::show(ui, &response, YuragiRadius::CONTROL);
         changed
     }
+}
+
+impl YuragiCodeField<'_> {
+    /// Writes `piece` where the cursor of the field called `label` is, which
+    /// gets the keyboard. What was selected goes in the first braces of the
+    /// piece, and the next ones are selected, to write over them.
+    pub fn insert(ctx: &Context, label: &str, text: &mut String, piece: &str) {
+        let id = field_id(label);
+        let mut state = TextEditState::load(ctx, id).unwrap_or_default();
+        let count = text.chars().count();
+        let range = state.cursor.char_range().map(|range| range.as_sorted_char_range());
+        let range = range.map_or(count..count, |range| {
+            usize::from(range.start).min(count)..usize::from(range.end).min(count)
+        });
+        let byte = |index: usize| text.char_indices().nth(index).map_or(text.len(), |(at, _)| at);
+        let bytes = byte(range.start)..byte(range.end);
+        let chosen = text[bytes.clone()].to_owned();
+        let piece = match hole(piece, 0) {
+            Some(first) if !chosen.is_empty() => {
+                [&piece[..first.start], &chosen, &piece[first.end..]].concat()
+            }
+            _ => piece.to_owned(),
+        };
+        let from = hole(&piece, 0)
+            .map_or(0, |first| if chosen.is_empty() { first.start } else { first.end });
+        let next = hole(&piece, from.saturating_sub(1)).filter(|_| piece.contains('{'));
+        let chosen = next.unwrap_or(piece.len()..piece.len());
+        let place = |at: usize| CCursor::new(range.start + piece[..at].chars().count());
+        let chosen = CCursorRange::two(place(chosen.start), place(chosen.end));
+        text.replace_range(bytes, &piece);
+        state.cursor.set_char_range(Some(chosen));
+        state.store(ctx, id);
+        ctx.memory_mut(|memory| memory.request_focus(id));
+    }
+}
+
+/// What is inside of the first braces that open after a place.
+fn hole(piece: &str, after: usize) -> Option<std::ops::Range<usize>> {
+    let start = after + piece.get(after..)?.find('{')? + 1;
+    Some(start..start + piece.get(start..)?.find('}')?)
+}
+
+fn field_id(label: &str) -> Id {
+    Id::unique(("yuragi_code_field", label))
 }
 
 /// Where it is for who hears the screen.

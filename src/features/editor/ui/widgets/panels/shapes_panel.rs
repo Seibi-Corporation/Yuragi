@@ -94,6 +94,10 @@ impl ShapesPanel {
                 if PanelTile::icon(ui, YuragiIcons::PEN, texts.editor_drawing).clicked() {
                     state.start_pen();
                 }
+                if PanelTile::icon(ui, YuragiIcons::FORMULA, texts.math_title).clicked() {
+                    state.select([]);
+                    state.open_math();
+                }
                 if PanelTile::icon(ui, YuragiIcons::SVG, texts.svg_new).clicked() {
                     state.select([]);
                     state.open_svg(YuragiTheme::current(ui.ctx()), texts.svg_example);

@@ -4,10 +4,11 @@
 use serde_json::{Value, to_string, to_value};
 use yuragi::features::editor::{
     Assembler, Compiled, Diagram, DiagramFile, EditorState, LibraryFile, MotionText, Player,
-    SoundReader, SvgReader, TruthTable,
+    SoundReader, SvgReader, TruthTable, Typesetter,
 };
 
 use crate::helpers::hostile::{Chance, spoil, spoil_bytes, spoil_values, survive, tries};
+use crate::helpers::math_scenes::{SQUARES, add_formula};
 use crate::helpers::sample_sound::draw_sounds;
 use crate::helpers::{
     Scene, sample_circuit, sample_cubes, sample_diagram, sample_drawing, sample_film, sample_lever,
@@ -44,6 +45,7 @@ fn samples() -> Vec<Value> {
             state.add_page();
             sample_diagram::draw_sample(state);
         }),
+        draw(&|state| _ = add_formula(state, SQUARES)),
         sample_cubes::world(&CUBES),
     ];
     all.iter().map(|one| to_value(DiagramFile::from_diagram(one)).unwrap()).collect()
@@ -76,6 +78,22 @@ fn the_code_that_a_person_writes() {
         survive("some assembly", seed, &|| text.clone(), || _ = Assembler::read(&text));
         let text = spoil(MOTION, &mut chance);
         survive("an animation", seed, &|| text.clone(), || _ = MotionText::read(&text));
+    }
+}
+
+#[test]
+fn the_formulas() {
+    const FORMULAS: [&str; 5] = [
+        SQUARES,
+        r"\left( \begin{bmatrix} a & b \\ c & d \end{bmatrix} \right)^{-1}_{i,j} \overbrace{x}^{n}",
+        r"\sum_{n=1}^{\infty} \text{opción } \frac{1}{n^2} \color{#ff0000} \boxed{\hat{x}} \rule{2em}{1em}",
+        r"\begin{array}{c|c:c} 1 & 2 & 3 \\ \hdashline 4 & 5 & 6 \end{array} \hspace{3em} \Huge \tag{1}",
+        r"\def\f#1{\sqrt{#1 + #1}} \f{\f{x}} \ce{2H2 + O2 -> 2H2O} \xrightarrow[abc]{def}",
+    ];
+    for seed in tries(4000) {
+        let mut chance = Chance::new(seed);
+        let text = spoil(chance.one(&FORMULAS), &mut chance);
+        survive("a formula", seed, &|| text.clone(), || _ = Typesetter::set(&text));
     }
 }
 

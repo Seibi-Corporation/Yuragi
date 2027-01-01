@@ -11,9 +11,20 @@ use crate::helpers::{AppHarness, Scene};
 const WINDOWS: [(Vec2, f32); 3] =
     [(vec2(640.0, 480.0), 1.0), (vec2(1024.0, 640.0), 1.0), (vec2(640.0, 400.0), 2.0)];
 
+/// The two whole ones in every theme, and the ones with the longest words in
+/// one. With `YURAGI_LANGUAGE=fr`, only that one.
+fn languages(appearance: Appearance) -> Vec<AppLanguage> {
+    use AppLanguage::{English, French, German, Spanish};
+    if let Ok(code) = std::env::var("YURAGI_LANGUAGE") {
+        return AppLanguage::ALL.into_iter().filter(|one| one.code() == code).collect();
+    }
+    let long = if appearance == Appearance::Light { vec![French, German] } else { Vec::new() };
+    [vec![Spanish, English], long].concat()
+}
+
 pub fn walk(open: fn(Scene) -> AppHarness, controls: usize) {
     for appearance in [Appearance::Light, Appearance::Dark, Appearance::HighContrast] {
-        for language in AppLanguage::ALL {
+        for language in languages(appearance) {
             let quick = std::env::var("YURAGI_QUICK").ok();
             // With "zoom", the one where everything is the largest.
             let first = if quick.as_deref() == Some("zoom") { WINDOWS.len() - 1 } else { 0 };

@@ -1,0 +1,157 @@
+{
+  "@@locale": "en",
+  "mathTitle": "Formula",
+  "@mathTitle": {
+    "description": "Name of a LaTeX formula, and title of its window"
+  },
+  "mathEdit": "Edit the formula",
+  "@mathEdit": {
+    "description": "Button that opens the window of a formula"
+  },
+  "mathHint": "Write it in LaTeX, or build it with the buttons. It is drawn sign by sign, as by hand.",
+  "@mathHint": {
+    "description": "Help of the window of a formula"
+  },
+  "mathAbout": "Write a formula in LaTeX and watch it draw itself.",
+  "@mathAbout": {
+    "description": "What the tool of the formulas does, in a line"
+  },
+  "mathText": "LaTeX",
+  "@mathText": {
+    "description": "Name of the field where the formula is written"
+  },
+  "mathSeen": "How it looks",
+  "@mathSeen": {
+    "description": "Name of the picture of the formula"
+  },
+  "mathNothing": "Write something, or choose an example.",
+  "@mathNothing": {
+    "description": "In place of the picture when there is no formula"
+  },
+  "mathInsert": "Insert",
+  "@mathInsert": {
+    "description": "Button that adds the formula"
+  },
+  "mathChange": "Change it",
+  "@mathChange": {
+    "description": "Button that changes a formula of the diagram"
+  },
+  "mathSigns": "Signs",
+  "@mathSigns": {
+    "description": "Title of the buttons that add a sign to the formula"
+  },
+  "mathExamples": "Examples",
+  "@mathExamples": {
+    "description": "Title of the buttons with whole formulas"
+  },
+  "mathFraction": "Fraction",
+  "@mathFraction": {
+    "description": "Button that adds a fraction"
+  },
+  "mathPower": "Power",
+  "@mathPower": {
+    "description": "Button that adds a power"
+  },
+  "mathIndex": "Subscript",
+  "@mathIndex": {
+    "description": "Button that adds a subscript"
+  },
+  "mathRoot": "Root",
+  "@mathRoot": {
+    "description": "Button that adds a square root"
+  },
+  "mathSum": "Sum",
+  "@mathSum": {
+    "description": "Button that adds the sign of a sum"
+  },
+  "mathIntegral": "Integral",
+  "@mathIntegral": {
+    "description": "Button that adds an integral"
+  },
+  "mathLimit": "Limit",
+  "@mathLimit": {
+    "description": "Button that adds a limit"
+  },
+  "mathPartial": "Partial derivative",
+  "@mathPartial": {
+    "description": "Button that adds a partial derivative"
+  },
+  "mathMatrix": "Matrix",
+  "@mathMatrix": {
+    "description": "Button that adds a matrix"
+  },
+  "mathVector": "Vector",
+  "@mathVector": {
+    "description": "Button that adds a letter with an arrow"
+  },
+  "mathGreek": "Greek letter",
+  "@mathGreek": {
+    "description": "Button that adds a Greek letter"
+  },
+  "mathColor": "Color of a part",
+  "@mathColor": {
+    "description": "Button that gives a color to a part of the formula"
+  },
+  "mathWords": "Words",
+  "@mathWords": {
+    "description": "Button that adds words inside the formula"
+  },
+  "mathSquares": "Quadratic",
+  "@mathSquares": {
+    "description": "Name of an example: the quadratic formula"
+  },
+  "mathEuler": "Euler",
+  "@mathEuler": {
+    "description": "Name of an example: the identity of Euler"
+  },
+  "mathGauss": "Gauss",
+  "@mathGauss": {
+    "description": "Name of an example: the integral of Gauss"
+  },
+  "mathHeat": "Heat",
+  "@mathHeat": {
+    "description": "Name of an example: the equation of heat"
+  },
+  "mathTurn": "Rotation",
+  "@mathTurn": {
+    "description": "Name of an example: a matrix that turns"
+  },
+  "mathFluids": "Fluids",
+  "@mathFluids": {
+    "description": "Name of an example: the equation of fluids"
+  },
+  "mathUnknown": "{name} is not a command of LaTeX. Is it well written?",
+  "@mathUnknown": {
+    "description": "Problem of a formula with a command that does not exist",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "mathOpen": "Something is not closed yet: look for a missing }.",
+  "@mathOpen": {
+    "description": "Problem of a formula where a brace was not closed"
+  },
+  "mathNear": "I do not understand what is near “{words}”.",
+  "@mathNear": {
+    "description": "Problem of a formula, with what is near of it",
+    "placeholders": {
+      "words": {
+        "type": "String"
+      }
+    }
+  },
+  "mathWrong": "This formula is not complete yet.",
+  "@mathWrong": {
+    "description": "Problem of a formula that cannot be read"
+  },
+  "mathMuch": "This formula is too long. Split it in two.",
+  "@mathMuch": {
+    "description": "Problem of a formula that is too long"
+  },
+  "mathInfinity": "Infinity",
+  "@mathInfinity": {
+    "description": "Button that adds the sign of the infinite"
+  }
+}

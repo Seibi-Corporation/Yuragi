@@ -123,3 +123,10 @@ fn the_code_of_a_drawing_shows_its_ring() {
     // Without the two that use it.
     walk(Scene::open_wrong_svg, 3);
 }
+
+#[test]
+fn a_formula_shows_its_ring() {
+    // The text, the 14 signs, how it is seen, the six examples, and two buttons.
+    walk(Scene::open_math, 24);
+    walk(Scene::open_wrong_math, 23);
+}

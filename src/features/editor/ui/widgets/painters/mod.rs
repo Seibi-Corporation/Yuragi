@@ -10,6 +10,7 @@ pub mod fading_shape;
 pub mod fork_painter;
 pub mod liquid_shape;
 pub mod mark_painter;
+pub mod math_painter;
 pub mod moving_shape;
 pub mod part_painter;
 pub mod particle_painter;

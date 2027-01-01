@@ -78,6 +78,7 @@ pub struct EditorState {
     pub circuit_tree: CircuitTree,
     pub(super) compiling: Option<Compiling>,
     pub(super) svg: Option<super::SvgEditing>,
+    pub(super) math: Option<super::MathEditing>,
     pub(super) copied_look: Option<super::CopiedLook>,
     pub(super) seeker: Option<super::Seeker>,
     /// The layer that takes what is new.

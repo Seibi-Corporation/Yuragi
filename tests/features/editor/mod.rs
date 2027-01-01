@@ -51,6 +51,7 @@ mod library_state_test;
 mod library_test;
 mod links_test;
 mod logic_test;
+mod math_test;
 mod memory_test;
 mod morph_test;
 mod motion_text_test;

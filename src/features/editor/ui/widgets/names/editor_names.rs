@@ -62,12 +62,15 @@ pub const fn backdrop_name(backdrop: YuragiBackdrop, texts: &YuragiTexts) -> &'s
 }
 
 /// What a shape is. A photo is one with any cut.
-pub const fn figure_name(shape: &Shape, texts: &YuragiTexts) -> &'static str {
+pub fn figure_name(shape: &Shape, texts: &YuragiTexts) -> &'static str {
     if let Some(cube) = &shape.cube {
         return cube_name(cube.kind, texts);
     }
     if let Some(story) = &shape.story {
         return story_name(story.kind, texts);
+    }
+    if shape.is_math() {
+        return texts.math_title;
     }
     if let Some(chip) = &shape.chip {
         return chip_name(chip.kind, texts);
@@ -77,12 +80,17 @@ pub const fn figure_name(shape: &Shape, texts: &YuragiTexts) -> &'static str {
 
 pub fn shape_name(shape: &Shape, texts: &YuragiTexts) -> String {
     let kind = figure_name(shape, texts);
-    match [shape.name.as_str(), shape.called()].into_iter().find(|words| !words.is_empty()) {
+    match [shape.name.as_str(), words(shape)].into_iter().find(|words| !words.is_empty()) {
         Some(words) => texts.editor_named(kind, words),
         // A circuit has many of the same.
         None if shape.chip.is_some() => short_name(shape, texts),
         None => kind.to_owned(),
     }
+}
+
+/// What it says: its words, or its formula.
+fn words(shape: &Shape) -> &str {
+    shape.math().map_or_else(|| shape.called(), |math| &math.text)
 }
 
 /// The states of a widget, with the name of the first one.
@@ -96,10 +104,10 @@ pub fn state_names(diagram: &Diagram, ids: &[ObjectId], texts: &YuragiTexts) -> 
 pub fn short_name(shape: &Shape, texts: &YuragiTexts) -> String {
     if !shape.name.is_empty() {
         shape.name.clone()
-    } else if shape.text.is_empty() {
+    } else if words(shape).is_empty() {
         texts.editor_numbered(figure_name(shape, texts), &shape.id.0.to_string())
     } else {
-        shape.called().to_owned()
+        words(shape).to_owned()
     }
 }
 

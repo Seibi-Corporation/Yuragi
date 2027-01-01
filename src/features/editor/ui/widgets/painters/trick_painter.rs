@@ -4,7 +4,9 @@ use egui::{LayerId, Mesh, Order, Painter, Rect, Stroke};
 use super::super::super::super::data::models::{Shape, ShapeKind, Trick, TrickWay};
 use super::super::super::super::data::services::{Cells, LinePath, Outline, cut, piece};
 use super::super::drawing::canvas_text::paint_text;
+use super::drawing_painter::Look;
 use super::mark_painter::MarkPainter;
+use super::math_painter::MathPainter;
 use super::moving_shape::{look, paint_in};
 use super::particle_painter::ParticlePainter;
 use crate::core::theme::{YuragiCanvas, YuragiMotion, YuragiTheme};
@@ -21,6 +23,7 @@ pub struct TrickPainter<'a> {
 impl TrickPainter<'_> {
     pub fn paint(&self, trick: Trick) {
         match trick.kind.way() {
+            TrickWay::Draw | TrickWay::Write if self.formula(trick.done) => {}
             TrickWay::Draw => self.draw(trick.done),
             TrickWay::Write => self.write(trick.done),
             TrickWay::Pieces => self.pieces(trick),
@@ -85,6 +88,14 @@ impl TrickPainter<'_> {
         if let Some(pen) = pen.filter(|_| left > 0.0) {
             self.painter.circle_filled(pen, wide * YuragiCanvas::PEN_TIP, color);
         }
+    }
+
+    /// Written sign by sign. Says if it is a formula.
+    fn formula(&self, done: f32) -> bool {
+        let look = Look::of(self.shape, self.painter, self.zoom);
+        let drawing = self.shape.drawing.as_ref();
+        let formula = drawing.and_then(|one| MathPainter::of(self.painter, one, self.frame, look));
+        formula.map(|formula| formula.write(done)).is_some()
     }
 
     /// Its words, one letter after another.

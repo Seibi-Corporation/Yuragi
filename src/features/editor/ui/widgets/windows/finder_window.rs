@@ -92,6 +92,8 @@ fn content(
             for group in groups.iter().filter(|group| !group.all.is_empty()) {
                 let title = YuragiText::new(group.title, YuragiTypography::CAPTION);
                 title.color(muted).show(ui);
+                // A letter like j goes down to where the ring is.
+                ui.add_space(YuragiSpacing::GAP_4);
                 for one in &group.all {
                     let is_first = is_left && one.is_ready;
                     let row = ui.push_id(format!("{:?}", one.what), |ui| {

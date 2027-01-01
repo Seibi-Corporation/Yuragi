@@ -1,12 +1,12 @@
-use egui::{Pos2, pos2};
-use kurbo::{BezPath, PathEl, Point};
+use egui::{Pos2, Vec2, pos2};
+use kurbo::{Affine, BezPath, PathEl, Point};
 use lyon_tessellation::math::point;
 use lyon_tessellation::path::Path;
 use lyon_tessellation::{
     BuffersBuilder, FillOptions, FillRule, FillTessellator, FillVertex, VertexBuffers,
 };
 
-use super::super::models::{Contour, Drawing, FlatDrawing};
+use super::super::models::{Contour, Drawing, FlatDrawing, Math};
 use crate::core::theme::YuragiCanvas;
 
 /// Turns the curves of a drawing into lines and triangles.
@@ -14,14 +14,37 @@ pub struct DrawingMesh;
 
 impl DrawingMesh {
     pub fn of(drawing: &Drawing) -> &FlatDrawing {
-        drawing.flat(Self::flatten)
+        drawing.flat(|contours| match drawing.math() {
+            Some(math) => Self::signs(contours, math),
+            None => Self::flatten(contours, None),
+        })
     }
 
-    fn flatten(contours: &[Contour]) -> FlatDrawing {
-        let lines: Vec<_> = contours
-            .iter()
-            .map(|contour| (flat_line(contour, YuragiCanvas::DRAWING_FLAT), contour.is_closed))
-            .collect();
+    /// The signs of a formula, each one by itself: two that touch are not a hole.
+    fn signs(contours: &[Contour], math: &Math) -> FlatDrawing {
+        let mut all = FlatDrawing::default();
+        let mut rest = contours;
+        for sign in &math.signs {
+            let (own, others) = rest.split_at(sign.contours.min(rest.len()));
+            rest = others;
+            let one = Self::flatten(own, Some(math.size.into()));
+            let first = u32::try_from(all.corners.len()).unwrap_or_default();
+            all.triangles.extend(one.triangles.iter().map(|corner| corner + first));
+            all.corners.extend(one.corners);
+            all.lines.extend(one.lines);
+            all.signs.push([all.lines.len(), all.corners.len(), all.triangles.len()]);
+        }
+        all
+    }
+
+    /// `size` is how large it is for its letters, when it is a formula.
+    fn flatten(contours: &[Contour], size: Option<Vec2>) -> FlatDrawing {
+        let flat = |contour: &Contour| match size {
+            None => flat_line(contour, YuragiCanvas::DRAWING_FLAT),
+            Some(size) => flat_sign(contour, size),
+        };
+        let lines: Vec<_> =
+            contours.iter().map(|contour| (flat(contour), contour.is_closed)).collect();
         let mut path = Path::builder();
         for (line, _) in lines.iter().filter(|(line, is_closed)| *is_closed && line.len() > 2) {
             let mut points = line.iter().map(|place| {
@@ -47,7 +70,7 @@ impl DrawingMesh {
             // Points on top of each other fill nothing: its line is still seen.
             mesh = VertexBuffers::new();
         }
-        FlatDrawing { lines, corners: mesh.vertices, triangles: mesh.indices }
+        FlatDrawing { lines, corners: mesh.vertices, triangles: mesh.indices, signs: Vec::new() }
     }
 }
 
@@ -74,8 +97,19 @@ pub fn to_path(contour: &Contour) -> BezPath {
 
 /// The points along it, without the last one when it is the first again.
 pub fn flat_line(contour: &Contour, tolerance: f64) -> Vec<Pos2> {
+    flat_path(contour, &to_path(contour), tolerance)
+}
+
+/// A formula is much wider than tall, and its letters are not.
+fn flat_sign(contour: &Contour, size: Vec2) -> Vec<Pos2> {
+    let scale = Affine::scale_non_uniform(size.x.into(), size.y.into());
+    let line = flat_path(contour, &(scale * to_path(contour)), YuragiCanvas::MATH_FLAT);
+    line.into_iter().map(|place| (place.to_vec2() / size).to_pos2()).collect()
+}
+
+fn flat_path(contour: &Contour, path: &BezPath, tolerance: f64) -> Vec<Pos2> {
     let mut points: Vec<Pos2> = Vec::new();
-    kurbo::flatten(to_path(contour), tolerance, |element| {
+    kurbo::flatten(path, tolerance, |element| {
         if let PathEl::MoveTo(place) | PathEl::LineTo(place) = element {
             points.push(to_pos(place));
         }

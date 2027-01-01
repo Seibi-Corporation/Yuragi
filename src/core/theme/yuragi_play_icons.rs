@@ -115,7 +115,20 @@ impl YuragiIcons {
         ],
         &[],
     );
-    /// The editors on one side, and the canvas on the other.
+    /// The sign of a sum.
+    pub const FORMULA: YuragiIcon = icon(
+        "formula",
+        &[&[
+            (18.0, 7.0),
+            (18.0, 4.0),
+            (6.0, 4.0),
+            (13.0, 12.0),
+            (6.0, 20.0),
+            (18.0, 20.0),
+            (18.0, 17.0),
+        ]],
+        &[],
+    );
     /// Lines of words that end in a shape.
     pub const FROM_TEXT: YuragiIcon = icon(
         "from_text",
@@ -128,6 +141,7 @@ impl YuragiIcons {
         ],
         &[],
     );
+    /// The editors on one side, and the canvas on the other.
     pub const STUDIO: YuragiIcon = icon(
         "studio",
         &[

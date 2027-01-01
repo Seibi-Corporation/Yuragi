@@ -161,6 +161,9 @@ fn paste(texts: &YuragiTexts, state: &mut EditorState, text: &str) {
         state.paste();
         return;
     }
+    if state.bring_math(text) {
+        return;
+    }
     if FilmText::is_film(text) {
         state.open_tab(StudioTab::Rig);
         let shapes = state.diagram().shapes().iter();

@@ -15,6 +15,7 @@ pub mod film;
 pub mod focus_ring_audit;
 pub mod hostile;
 pub mod logic_scenes;
+pub mod math_scenes;
 mod page_scenes;
 pub mod sample_circuit;
 pub mod sample_cubes;

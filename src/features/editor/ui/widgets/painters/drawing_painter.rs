@@ -4,6 +4,7 @@ use kurbo::BezPath;
 
 use super::super::super::super::data::models::{Fade, Paint, Shape};
 use super::super::super::super::data::services::{DrawingMesh, seen_paint, to_path};
+use super::math_painter::MathPainter;
 use super::round_fade::RoundFade;
 use super::texture_painter::Cover;
 use crate::core::sheet::{Ink, Way};
@@ -79,6 +80,11 @@ impl DrawingPainter {
         change: impl Fn(Pos2) -> Pos2,
     ) {
         let Some(drawing) = &shape.drawing else { return };
+        if let Some(formula) = MathPainter::of(painter, drawing, frame, look) {
+            formula.paint(&change);
+            cover_mesh(painter, shape, frame, change);
+            return;
+        }
         if Way::is_used(painter.ctx()) {
             paint_way(painter, shape, frame, look);
             return;

@@ -57,6 +57,7 @@ pub use windows::finder_window::FinderWindow;
 pub use windows::from_text_window::FromTextWindow;
 pub use windows::lesson_card::LessonCard;
 pub use windows::lesson_guide::LessonGuide;
+pub use windows::math_window::MathWindow;
 pub use windows::record_strip::RecordStrip;
 pub use windows::record_window::RecordWindow;
 pub use windows::save_question::SaveQuestion;

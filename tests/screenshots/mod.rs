@@ -15,6 +15,8 @@ mod lever_film_test;
 mod library_film_test;
 mod links_film_test;
 mod logic_film_test;
+mod math_film_test;
+mod math_screens_test;
 mod movement_film_test;
 mod order_film_test;
 mod page_focus_ring_test;

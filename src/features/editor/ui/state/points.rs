@@ -35,6 +35,10 @@ impl EditorState {
         let Some(shape) = self.diagram.shape(id).filter(|_| !self.diagram.is_locked(id)) else {
             return;
         };
+        if shape.is_math() {
+            // Its points say what its text says.
+            return;
+        }
         if shape.kind != ShapeKind::Drawing {
             let Some(contours) = DrawingMaker::contours(shape) else { return };
             let before = self.diagram.clone();
