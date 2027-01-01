@@ -4,7 +4,7 @@
 use egui_kittest::kittest::Queryable as _;
 use yuragi::core::l10n::AppLanguage;
 use yuragi::core::theme::YuragiSwatch;
-use yuragi::features::editor::{ObjectId, PanelGroup, Reach, Shape};
+use yuragi::features::editor::{ObjectId, PanelGroup, Reach, Shape, ShapeKind};
 use yuragi::features::settings::Appearance;
 
 use crate::helpers::film::Film;
@@ -34,9 +34,16 @@ fn find(film: &Film, is_it: impl Fn(&Shape) -> bool) -> ObjectId {
     shapes.iter().find(|shape| is_it(shape)).unwrap().id
 }
 
+/// The jobs that go from one place to another.
+fn balls(film: &Film) -> Vec<ObjectId> {
+    let shapes = film.harness.state().editor().diagram().shapes();
+    let balls = shapes.iter().filter(|shape| shape.kind == ShapeKind::Ellipse);
+    balls.map(|shape| shape.id).collect()
+}
+
 /// The second worker takes the second job, at the same time as the first one.
 fn share_the_work(film: &mut Film, second: ObjectId, job: ObjectId) {
-    let first = find(film, |shape| shape.text == "1");
+    let first = balls(film)[0];
     let editor = film.harness.state_mut().editor_mut();
     editor.reach = Reach::This;
     for (state, color) in [(3, YuragiSwatch::Amber), (4, YuragiSwatch::Green)] {
@@ -112,7 +119,7 @@ fn film_of_template() {
     press(&mut film, texts.editor_like);
     film.wait(30);
     let second = film.harness.state().editor().selection().single().unwrap();
-    let job = find(&film, |shape| shape.text == "2");
+    let job = balls(&film)[1];
     share_the_work(&mut film, second, job);
     film.wait(30);
     film.harness.state_mut().editor_mut().select([second]);

@@ -392,6 +392,7 @@ A system apart, in its own group of the library, in blocks and pixels.
   pieces. A processor is written in the easy language or order by order, and
   nothing is lost between them.
 - It works without a mouse: the arrows move what is larger than its place.
+- The jobs and requests of the animations are balls, without a number.
 
 **Batch 14, order and exports**
 

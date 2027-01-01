@@ -70,11 +70,11 @@ pub static TCP: Tale = Tale {
         Act(&[(0, 1, "SYN", Move)], &[]),
         Act(&[(0, 0, "SYN ACK", Move)], &[]),
         Act(&[(0, 1, "ACK", Done)], &[(0, Done), (1, Done)]),
-        Act(&[(1, 1, "1", Move)], &[]),
-        Act(&[(1, 0, "ACK 1", Done)], &[]),
-        Act(&[(2, 0, "2", Faint)], &[]),
-        Act(&[(2, 1, "2", Move)], &[]),
-        Act(&[(2, 0, "ACK 2", Done)], &[(0, Done), (1, Done)]),
+        Act(&[(1, 1, "DATA", Move)], &[]),
+        Act(&[(1, 0, "ACK", Done)], &[]),
+        Act(&[(2, 0, "DATA", Faint)], &[]),
+        Act(&[(2, 1, "DATA", Move)], &[]),
+        Act(&[(2, 0, "ACK", Done)], &[(0, Done), (1, Done)]),
     ],
 };
 

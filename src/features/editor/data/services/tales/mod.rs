@@ -10,7 +10,7 @@ use super::super::models::{Label, TaleKind};
 use super::stories::{Figure, Line, Link, Mood, Scene, Token};
 
 /// What goes from one place to another: its number, where it is, and what it
-/// says. These words are the same in every language.
+/// says. These words are the same in every language. What says nothing is a ball.
 type Packet = (u32, usize, &'static str, Mood);
 
 /// A moment: what is on its way, and which places stand out.
@@ -84,8 +84,9 @@ fn scene(tale: &Tale, Act(packets, moods): &Act, line: Line) -> Scene {
         } else {
             [x + apart * 15.0, y + under]
         };
-        Token { figure: Figure::Pill, ..Token::new(PACKETS + key, words, place, [14.0, 7.0]) }
-            .tone(*mood)
+        let (figure, size) =
+            if words.is_empty() { (Figure::Round, [6.0; 2]) } else { (Figure::Pill, [14.0, 7.0]) };
+        Token { figure, ..Token::new(PACKETS + key, words, place, size) }.tone(*mood)
     });
     let links = tale.ways.iter().map(|(from, to)| Link { from: *from, to: *to, ..Link::default() });
     Scene { links: links.collect(), tokens: places.chain(going).collect(), line }

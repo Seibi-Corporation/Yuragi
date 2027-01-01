@@ -122,7 +122,8 @@ fn the_pieces_of_a_script_go_from_a_state_to_another() {
 fn what_is_not_there_comes_little_by_little() {
     let diagram = pieces(StoryKind::Tale(TaleKind::Jobs));
     let mut player = Player::start(&diagram);
-    let job = player.diagram().shapes().iter().find(|shape| shape.text == "1").unwrap().id;
+    let job =
+        player.diagram().shapes().iter().find(|shape| shape.kind == ShapeKind::Ellipse).unwrap().id;
     assert!(player.is_hidden(job) && !player.is_gone(job));
     player.go_on(0.0);
     player.go_on(1.0);

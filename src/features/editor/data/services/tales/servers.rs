@@ -16,13 +16,13 @@ pub static BALANCER: Tale = Tale {
     is_fan: true,
     acts: &[
         Act(&[], &[]),
-        Act(&[(0, 1, "1", Move)], &[(1, Look)]),
-        Act(&[(0, 2, "1", Move), (1, 1, "2", Move)], &[]),
-        Act(&[(0, 2, "1", Done), (1, 3, "2", Move), (2, 1, "3", Move)], &[]),
-        Act(&[(0, 2, "1", Done), (1, 3, "2", Done), (2, 4, "3", Move)], &[]),
-        Act(&[(3, 1, "4", Move)], &[(3, Faint)]),
-        Act(&[(3, 2, "4", Done), (4, 1, "5", Move)], &[(3, Faint)]),
-        Act(&[(3, 2, "4", Done), (4, 4, "5", Done)], &[(3, Faint)]),
+        Act(&[(0, 1, "", Move)], &[(1, Look)]),
+        Act(&[(0, 2, "", Move), (1, 1, "", Move)], &[]),
+        Act(&[(0, 2, "", Done), (1, 3, "", Move), (2, 1, "", Move)], &[]),
+        Act(&[(0, 2, "", Done), (1, 3, "", Done), (2, 4, "", Move)], &[]),
+        Act(&[(3, 1, "", Move)], &[(3, Faint)]),
+        Act(&[(3, 2, "", Done), (4, 1, "", Move)], &[(3, Faint)]),
+        Act(&[(3, 2, "", Done), (4, 4, "", Done)], &[(3, Faint)]),
     ],
 };
 
@@ -36,13 +36,13 @@ pub static JOBS: Tale = Tale {
     is_fan: false,
     acts: &[
         Act(&[], &[]),
-        Act(&[(0, 1, "1", Move)], &[]),
-        Act(&[(0, 1, "1", Rest), (1, 1, "2", Move)], &[(0, Done)]),
-        Act(&[(0, 2, "1", Move), (1, 1, "2", Rest)], &[(2, Look)]),
-        Act(&[(0, 2, "1", Done), (1, 1, "2", Rest)], &[(2, Done)]),
-        Act(&[(1, 2, "2", Move)], &[(2, Faint)]),
-        Act(&[(1, 1, "2", Pick)], &[(2, Faint)]),
-        Act(&[(1, 2, "2", Done)], &[(2, Done)]),
+        Act(&[(0, 1, "", Move)], &[]),
+        Act(&[(0, 1, "", Rest), (1, 1, "", Move)], &[(0, Done)]),
+        Act(&[(0, 2, "", Move), (1, 1, "", Rest)], &[(2, Look)]),
+        Act(&[(0, 2, "", Done), (1, 1, "", Rest)], &[(2, Done)]),
+        Act(&[(1, 2, "", Move)], &[(2, Faint)]),
+        Act(&[(1, 1, "", Pick)], &[(2, Faint)]),
+        Act(&[(1, 2, "", Done)], &[(2, Done)]),
     ],
 };
 
