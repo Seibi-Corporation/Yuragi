@@ -62,6 +62,21 @@ write animations.
 
 ## How fast it is
 
+From the order to open until the first picture is in the window:
+
+| What | How much |
+|---|---:|
+| Opens the first time, with nothing saved yet | 0.33 s |
+| Opens the next times | 0.10 s |
+| The slowest of 30 tries | 0.16 s |
+| Memory, with the start screen | 141 MB |
+| Processor while nothing moves | 0 % |
+| The installer for Windows | 12 MB |
+
+It was measured on Linux, in a cloud computer with two processors and no graphics card.
+Yours will give other numbers: `python3 tools/measure_opening.py` measures it on Linux, and
+`installer/measure.ps1` with the path of `yuragi.exe` on Windows.
+
 With large diagrams, where each figure has its text and is joined to the one before it:
 
 | Figures | Open the file | Save it | Prepare a frame, all in view | Export to SVG |
@@ -70,8 +85,7 @@ With large diagrams, where each figure has its text and is joined to the one bef
 | 1,000 | 1.0 ms | 0.8 ms | 4.2 ms | 30 ms |
 | 5,000 | 5.5 ms | 3.8 ms | 12.2 ms | 149 ms |
 
-Each number is the middle one of seven tries, on a cloud computer with two processors and
-Linux. What the graphics card then takes to paint is not in them. To measure it on yours:
+Each number is the middle one of seven tries, on the same computer. What the graphics card then takes to paint is not in them. To measure it on yours:
 `cargo test --release --test yuragi_tests speed_of_the_readme -- --ignored --nocapture`.
 
 ## Get it for Windows
