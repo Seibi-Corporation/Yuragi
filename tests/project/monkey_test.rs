@@ -84,7 +84,7 @@ type Opens = fn(Scene) -> AppHarness;
 
 fn play(seed: u64, open: Opens, times: u32) {
     let mut luck = Luck(seed.wrapping_mul(0x9E37_79B9_7F4A_7C15) | 1);
-    let motion = if seed % 2 == 0 { Motion::Full } else { Motion::Reduced };
+    let motion = if seed.is_multiple_of(2) { Motion::Full } else { Motion::Reduced };
     let mut harness = open(Scene { size: SIZE, motion, ..Scene::default() });
     let mut last = Vec::new();
     for number in 0..times {
