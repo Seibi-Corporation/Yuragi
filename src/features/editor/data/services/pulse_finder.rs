@@ -41,7 +41,7 @@ impl PulseFinder {
         let (few, more) = (steps.len() / 4, steps.len() - steps.len() / 4);
         let middle = steps.get(few..more).filter(|middle| !middle.is_empty())?;
         let usual = middle.iter().sum::<f32>() / middle.len() as f32;
-        (usual > 0.0).then(|| 60.0 / usual)
+        Some(usual).filter(|usual| *usual > 0.0).map(|usual| 60.0 / usual)
     }
 }
 

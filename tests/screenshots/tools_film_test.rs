@@ -45,7 +45,7 @@ fn film_of_tools() {
     let open =
         |size| Scene { size, language, motion: Motion::Full, ..Scene::default() }.open_editor();
     let mut film = Film::with("tools", open);
-    film.go(pos2(1240.0, 690.0), 2);
+    film.go(pos2(1150.0, 96.0), 2);
 
     other(&mut film, draw_wrong);
     shortcut(&mut film, Modifiers::NONE, Key::F7);
@@ -53,7 +53,9 @@ fn film_of_tools() {
     shortcut(&mut film, Modifiers::NONE, Key::F7);
     film.wait(8);
 
-    other(&mut film, |state| drop(draw_machines(state)));
+    other(&mut film, |state| {
+        draw_machines(state);
+    });
     let state = editor(&mut film);
     state.bring_table(&workbook());
     let path = workbook().to_string_lossy().into_owned();
@@ -67,7 +69,9 @@ fn film_of_tools() {
     });
     film.wait(56);
 
-    other(&mut film, |state| drop(draw_plan(state)));
+    other(&mut film, |state| {
+        draw_plan(state);
+    });
     film.wait(30);
     shortcut(&mut film, Modifiers::NONE, Key::F5);
     film.wait(10);
@@ -76,7 +80,7 @@ fn film_of_tools() {
     film.button(true);
     film.wait(2);
     film.button(false);
-    film.go(pos2(1240.0, 690.0), 10);
+    film.go(pos2(1150.0, 96.0), 10);
     film.wait(165);
     shortcut(&mut film, Modifiers::NONE, Key::Escape);
     film.wait(10);
@@ -120,9 +124,11 @@ fn film_of_tools() {
     film.button(false);
     film.wait(30);
     shortcut(&mut film, Modifiers::NONE, Key::Escape);
-    film.go(pos2(1240.0, 690.0), 8);
+    film.go(pos2(1150.0, 96.0), 8);
 
-    other(&mut film, |state| drop(draw_lanes(state)));
+    other(&mut film, |state| {
+        draw_lanes(state);
+    });
     film.wait(16);
     for dress in [YuragiDress::Yuragi, YuragiDress::Chalkboard, YuragiDress::Pastel] {
         editor(&mut film).set_background(Background {
