@@ -53,12 +53,13 @@ pub enum YuragiAction {
     Map,
     Lock,
     Seek,
+    Review,
     CopyLook,
     PasteLook,
 }
 
 impl YuragiAction {
-    pub const ALL: [Self; 48] = [
+    pub const ALL: [Self; 49] = [
         Self::Find,
         Self::Menu,
         Self::New,
@@ -105,6 +106,7 @@ impl YuragiAction {
         Self::Map,
         Self::Lock,
         Self::Seek,
+        Self::Review,
         Self::CopyLook,
         Self::PasteLook,
     ];
@@ -160,6 +162,7 @@ impl YuragiAction {
             Self::Map => command_shift(Key::N),
             Self::Lock => command_shift(Key::K),
             Self::Seek => command(Key::F),
+            Self::Review => plain(Key::F7),
             Self::CopyLook => alt(Key::C),
             Self::PasteLook => alt(Key::V),
         }
@@ -226,6 +229,7 @@ impl YuragiAction {
             Self::Map => texts.editor_map,
             Self::Lock => texts.layers_turn_lock,
             Self::Seek => texts.seek_title,
+            Self::Review => texts.review_title,
             Self::CopyLook => texts.order_look_copy,
             Self::PasteLook => texts.order_look_paste,
         }

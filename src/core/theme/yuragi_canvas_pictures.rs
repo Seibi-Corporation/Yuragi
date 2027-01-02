@@ -4,6 +4,12 @@ use super::YuragiCanvas;
 impl YuragiCanvas {
     /// How far the keys take the view from the map, in points of the screen.
     pub const MAP_STEP: f32 = 96.0;
+    /// Words nearer than this to an edge look cut.
+    pub const TEXT_LEAST_ROOM: f32 = 2.0;
+    /// The least contrast of words, as WCAG 2.2 asks, and how much of a figure
+    /// has to be under another one to say it.
+    pub const READABLE: f32 = 4.5;
+    pub const OVERLAP: f32 = 0.08;
     /// A lane of each kind, and the room of its name.
     pub const LANE_ROW: [f32; 2] = [720.0, 144.0];
     pub const LANE_COLUMN: [f32; 2] = [240.0, 480.0];

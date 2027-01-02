@@ -60,15 +60,17 @@ impl YuragiColors {
         }
     }
 
+    /// How much two colors are told apart, from 1 to 21, as WCAG 2.2 says.
+    #[must_use]
+    pub fn contrast(one: Color32, other: Color32) -> f32 {
+        let (one, other) = (light(one), light(other));
+        one.max(other) / one.min(other)
+    }
+
     /// The color for words over any fill: of the dark one and the light one,
     /// the one with more contrast.
     #[must_use]
     pub fn over(fill: Color32) -> Color32 {
-        let light = |color: Color32| {
-            let [red, green, blue, _] = Rgba::from(color).to_array();
-            let [r, g, b] = P::LUMINANCE;
-            red * r + green * g + blue * b + P::LUMINANCE_LEAST
-        };
         let (dark, white) = (Self::for_theme(YuragiTheme::Light).text, P::WHITE);
         let is_light = light(fill) / light(dark) > light(white) / light(fill);
         if is_light { dark } else { white }
@@ -87,6 +89,12 @@ impl YuragiColors {
             YuragiTheme::Neon => on(DARK, P::INK_900, P::INK_800, P::VERMILION_500),
         }
     }
+}
+
+fn light(color: Color32) -> f32 {
+    let [red, green, blue, _] = Rgba::from(color).to_array();
+    let [r, g, b] = P::LUMINANCE;
+    red * r + green * g + blue * b + P::LUMINANCE_LEAST
 }
 
 /// The colors of a theme over another background.

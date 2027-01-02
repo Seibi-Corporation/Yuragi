@@ -2293,6 +2293,34 @@ pub struct YuragiTexts {
     pub record_name: &'static str,
     /// What the button that records does
     pub record_about: &'static str,
+    /// Title of the list of what could be better in a diagram, and the action that opens it
+    pub review_title: &'static str,
+    /// What the checker does, in one line
+    pub review_about: &'static str,
+    /// When the checker finds nothing
+    pub review_fine: &'static str,
+    /// How many things the checker found
+    review_count_template: &'static str,
+    /// Button that selects what is wrong and shows it
+    pub review_go: &'static str,
+    /// Button that puts one thing right
+    pub review_fix: &'static str,
+    /// Button that puts right everything that needs no answer
+    pub review_fix_all: &'static str,
+    /// A figure is too small for its words
+    review_cut_template: &'static str,
+    /// A figure cannot be seen
+    review_hidden_template: &'static str,
+    /// Two figures are one over the other
+    review_overlap_template: &'static str,
+    /// Words with little contrast
+    review_faint_template: &'static str,
+    /// A figure without lines, when the rest have them
+    review_loose_template: &'static str,
+    /// A figure without words, when the rest have them
+    review_empty_template: &'static str,
+    /// A link that cannot be opened
+    review_lost_template: &'static str,
     /// An action with keys.
     pub seek_title: &'static str,
     /// Field.
@@ -4740,6 +4768,20 @@ impl YuragiTexts {
         record_soon_template: "Recording in {seconds}",
         record_name: "Recording of Yuragi",
         record_about: "Records Yuragi in a video while you use it, with your voice if you want.",
+        review_title: "Check the diagram",
+        review_about: "Finds words that do not fit, figures that cover others, and links that go nowhere.",
+        review_fine: "Everything is fine.",
+        review_count_template: "To look at: {count}",
+        review_go: "Go there",
+        review_fix: "Fix it",
+        review_fix_all: "Fix what can be fixed",
+        review_cut_template: "The words do not fit: {name}",
+        review_hidden_template: "{other} covers all of {name}",
+        review_overlap_template: "{name} is over a part of {other}",
+        review_faint_template: "Hard to read over its background: {name}",
+        review_loose_template: "Not joined to anything: {name}",
+        review_empty_template: "It says nothing: {name}",
+        review_lost_template: "Its link goes nowhere: {name}",
         seek_title: "Find and replace",
         seek_words: "Find",
         seek_with: "Replace with",
@@ -6537,6 +6579,20 @@ impl YuragiTexts {
         record_soon_template: "Se graba en {seconds}",
         record_name: "Grabación de Yuragi",
         record_about: "Graba Yuragi en un video mientras lo usas, con tu voz si quieres.",
+        review_title: "Revisar el diagrama",
+        review_about: "Busca palabras que no caben, figuras que tapan a otras y enlaces que no llevan a nada.",
+        review_fine: "Todo está bien.",
+        review_count_template: "Por ver: {count}",
+        review_go: "Ir ahí",
+        review_fix: "Arreglarlo",
+        review_fix_all: "Arreglar lo que se pueda",
+        review_cut_template: "Las palabras no caben: {name}",
+        review_hidden_template: "{other} tapa por completo a {name}",
+        review_overlap_template: "{name} está encima de una parte de {other}",
+        review_faint_template: "Cuesta leerlo sobre su fondo: {name}",
+        review_loose_template: "No está unida a nada: {name}",
+        review_empty_template: "No dice nada: {name}",
+        review_lost_template: "Su enlace no lleva a nada: {name}",
         seek_title: "Buscar y cambiar",
         seek_words: "Buscar",
         seek_with: "Cambiar por",
@@ -8334,6 +8390,20 @@ impl YuragiTexts {
         record_soon_template: "Gravando em {seconds}",
         record_name: "Gravação do Yuragi",
         record_about: "Grava o Yuragi em vídeo enquanto você o usa, com sua voz se quiser.",
+        review_title: "Revisar o diagrama",
+        review_about: "Procura palavras que não cabem, figuras que cobrem outras e links que não levam a nada.",
+        review_fine: "Está tudo bem.",
+        review_count_template: "Para ver: {count}",
+        review_go: "Ir lá",
+        review_fix: "Corrigir",
+        review_fix_all: "Corrigir o que for possível",
+        review_cut_template: "As palavras não cabem: {name}",
+        review_hidden_template: "{other} cobre por completo {name}",
+        review_overlap_template: "{name} está em cima de uma parte de {other}",
+        review_faint_template: "Difícil de ler sobre o fundo: {name}",
+        review_loose_template: "Não está unida a nada: {name}",
+        review_empty_template: "Não diz nada: {name}",
+        review_lost_template: "O link não leva a nada: {name}",
         seek_title: "Buscar e substituir",
         seek_words: "Buscar",
         seek_with: "Substituir por",
@@ -10131,6 +10201,20 @@ impl YuragiTexts {
         record_soon_template: "Enregistrement dans {seconds}",
         record_name: "Enregistrement de Yuragi",
         record_about: "Enregistre Yuragi en vidéo pendant que vous l’utilisez, avec votre voix si vous voulez.",
+        review_title: "Vérifier le diagramme",
+        review_about: "Cherche les mots qui débordent, les figures qui en cachent d’autres et les liens perdus.",
+        review_fine: "Tout va bien.",
+        review_count_template: "À voir : {count}",
+        review_go: "Y aller",
+        review_fix: "Corriger",
+        review_fix_all: "Corriger ce qui peut l’être",
+        review_cut_template: "Les mots débordent : {name}",
+        review_hidden_template: "{other} cache entièrement {name}",
+        review_overlap_template: "{name} est sur une partie de {other}",
+        review_faint_template: "Difficile à lire sur son fond : {name}",
+        review_loose_template: "Relié à rien : {name}",
+        review_empty_template: "Ne dit rien : {name}",
+        review_lost_template: "Son lien ne mène nulle part : {name}",
         seek_title: "Chercher et remplacer",
         seek_words: "Chercher",
         seek_with: "Remplacer par",
@@ -11928,6 +12012,20 @@ impl YuragiTexts {
         record_soon_template: "Si registra tra {seconds}",
         record_name: "Registrazione di Yuragi",
         record_about: "Registra Yuragi in un video mentre lo usi, con la tua voce se vuoi.",
+        review_title: "Controlla il diagramma",
+        review_about: "Cerca parole che non ci stanno, figure che ne coprono altre e link che non portano a nulla.",
+        review_fine: "Va tutto bene.",
+        review_count_template: "Da vedere: {count}",
+        review_go: "Vai lì",
+        review_fix: "Correggi",
+        review_fix_all: "Correggi il possibile",
+        review_cut_template: "Le parole non ci stanno: {name}",
+        review_hidden_template: "{other} copre del tutto {name}",
+        review_overlap_template: "{name} è sopra una parte di {other}",
+        review_faint_template: "Difficile da leggere sullo sfondo: {name}",
+        review_loose_template: "Non è unito a nulla: {name}",
+        review_empty_template: "Non dice nulla: {name}",
+        review_lost_template: "Il suo link non porta a nulla: {name}",
         seek_title: "Trova e sostituisci",
         seek_words: "Trova",
         seek_with: "Sostituisci con",
@@ -13725,6 +13823,20 @@ impl YuragiTexts {
         record_soon_template: "Aufnahme in {seconds}",
         record_name: "Aufnahme von Yuragi",
         record_about: "Nimmt Yuragi in einem Video auf, während du es benutzt, mit deiner Stimme, wenn du willst.",
+        review_title: "Diagramm prüfen",
+        review_about: "Findet Worte ohne Platz, verdeckte Figuren und Links ins Leere.",
+        review_fine: "Alles in Ordnung.",
+        review_count_template: "Zu prüfen: {count}",
+        review_go: "Hingehen",
+        review_fix: "Beheben",
+        review_fix_all: "Alles Mögliche beheben",
+        review_cut_template: "Die Worte passen nicht: {name}",
+        review_hidden_template: "{other} verdeckt {name} ganz",
+        review_overlap_template: "{name} liegt auf einem Teil von {other}",
+        review_faint_template: "Schwer zu lesen auf dem Grund: {name}",
+        review_loose_template: "Mit nichts verbunden: {name}",
+        review_empty_template: "Sagt nichts: {name}",
+        review_lost_template: "Der Link führt ins Leere: {name}",
         seek_title: "Suchen und ersetzen",
         seek_words: "Suchen",
         seek_with: "Ersetzen durch",
@@ -15522,6 +15634,20 @@ impl YuragiTexts {
         record_soon_template: "Recording in {seconds}",
         record_name: "Recording of Yuragi",
         record_about: "Records Yuragi in a video while you use it, with your voice if you want.",
+        review_title: "Check the diagram",
+        review_about: "Finds words that do not fit, figures that cover others, and links that go nowhere.",
+        review_fine: "Everything is fine.",
+        review_count_template: "To look at: {count}",
+        review_go: "Go there",
+        review_fix: "Fix it",
+        review_fix_all: "Fix what can be fixed",
+        review_cut_template: "The words do not fit: {name}",
+        review_hidden_template: "{other} covers all of {name}",
+        review_overlap_template: "{name} is over a part of {other}",
+        review_faint_template: "Hard to read over its background: {name}",
+        review_loose_template: "Not joined to anything: {name}",
+        review_empty_template: "It says nothing: {name}",
+        review_lost_template: "Its link goes nowhere: {name}",
         seek_title: "Find and replace",
         seek_words: "Find",
         seek_with: "Replace with",
@@ -17319,6 +17445,20 @@ impl YuragiTexts {
         record_soon_template: "Recording in {seconds}",
         record_name: "Recording of Yuragi",
         record_about: "Records Yuragi in a video while you use it, with your voice if you want.",
+        review_title: "Check the diagram",
+        review_about: "Finds words that do not fit, figures that cover others, and links that go nowhere.",
+        review_fine: "Everything is fine.",
+        review_count_template: "To look at: {count}",
+        review_go: "Go there",
+        review_fix: "Fix it",
+        review_fix_all: "Fix what can be fixed",
+        review_cut_template: "The words do not fit: {name}",
+        review_hidden_template: "{other} covers all of {name}",
+        review_overlap_template: "{name} is over a part of {other}",
+        review_faint_template: "Hard to read over its background: {name}",
+        review_loose_template: "Not joined to anything: {name}",
+        review_empty_template: "It says nothing: {name}",
+        review_lost_template: "Its link goes nowhere: {name}",
         seek_title: "Find and replace",
         seek_words: "Find",
         seek_with: "Replace with",
@@ -19116,6 +19256,20 @@ impl YuragiTexts {
         record_soon_template: "Recording in {seconds}",
         record_name: "Recording of Yuragi",
         record_about: "Records Yuragi in a video while you use it, with your voice if you want.",
+        review_title: "Check the diagram",
+        review_about: "Finds words that do not fit, figures that cover others, and links that go nowhere.",
+        review_fine: "Everything is fine.",
+        review_count_template: "To look at: {count}",
+        review_go: "Go there",
+        review_fix: "Fix it",
+        review_fix_all: "Fix what can be fixed",
+        review_cut_template: "The words do not fit: {name}",
+        review_hidden_template: "{other} covers all of {name}",
+        review_overlap_template: "{name} is over a part of {other}",
+        review_faint_template: "Hard to read over its background: {name}",
+        review_loose_template: "Not joined to anything: {name}",
+        review_empty_template: "It says nothing: {name}",
+        review_lost_template: "Its link goes nowhere: {name}",
         seek_title: "Find and replace",
         seek_words: "Find",
         seek_with: "Replace with",
@@ -20913,6 +21067,20 @@ impl YuragiTexts {
         record_soon_template: "Recording in {seconds}",
         record_name: "Recording of Yuragi",
         record_about: "Records Yuragi in a video while you use it, with your voice if you want.",
+        review_title: "Check the diagram",
+        review_about: "Finds words that do not fit, figures that cover others, and links that go nowhere.",
+        review_fine: "Everything is fine.",
+        review_count_template: "To look at: {count}",
+        review_go: "Go there",
+        review_fix: "Fix it",
+        review_fix_all: "Fix what can be fixed",
+        review_cut_template: "The words do not fit: {name}",
+        review_hidden_template: "{other} covers all of {name}",
+        review_overlap_template: "{name} is over a part of {other}",
+        review_faint_template: "Hard to read over its background: {name}",
+        review_loose_template: "Not joined to anything: {name}",
+        review_empty_template: "It says nothing: {name}",
+        review_lost_template: "Its link goes nowhere: {name}",
         seek_title: "Find and replace",
         seek_words: "Find",
         seek_with: "Replace with",
@@ -22710,6 +22878,20 @@ impl YuragiTexts {
         record_soon_template: "Recording in {seconds}",
         record_name: "Recording of Yuragi",
         record_about: "Records Yuragi in a video while you use it, with your voice if you want.",
+        review_title: "Check the diagram",
+        review_about: "Finds words that do not fit, figures that cover others, and links that go nowhere.",
+        review_fine: "Everything is fine.",
+        review_count_template: "To look at: {count}",
+        review_go: "Go there",
+        review_fix: "Fix it",
+        review_fix_all: "Fix what can be fixed",
+        review_cut_template: "The words do not fit: {name}",
+        review_hidden_template: "{other} covers all of {name}",
+        review_overlap_template: "{name} is over a part of {other}",
+        review_faint_template: "Hard to read over its background: {name}",
+        review_loose_template: "Not joined to anything: {name}",
+        review_empty_template: "It says nothing: {name}",
+        review_lost_template: "Its link goes nowhere: {name}",
         seek_title: "Find and replace",
         seek_words: "Find",
         seek_with: "Replace with",
@@ -24507,6 +24689,20 @@ impl YuragiTexts {
         record_soon_template: "Recording in {seconds}",
         record_name: "Recording of Yuragi",
         record_about: "Records Yuragi in a video while you use it, with your voice if you want.",
+        review_title: "Check the diagram",
+        review_about: "Finds words that do not fit, figures that cover others, and links that go nowhere.",
+        review_fine: "Everything is fine.",
+        review_count_template: "To look at: {count}",
+        review_go: "Go there",
+        review_fix: "Fix it",
+        review_fix_all: "Fix what can be fixed",
+        review_cut_template: "The words do not fit: {name}",
+        review_hidden_template: "{other} covers all of {name}",
+        review_overlap_template: "{name} is over a part of {other}",
+        review_faint_template: "Hard to read over its background: {name}",
+        review_loose_template: "Not joined to anything: {name}",
+        review_empty_template: "It says nothing: {name}",
+        review_lost_template: "Its link goes nowhere: {name}",
         seek_title: "Find and replace",
         seek_words: "Find",
         seek_with: "Replace with",
@@ -26304,6 +26500,20 @@ impl YuragiTexts {
         record_soon_template: "Recording in {seconds}",
         record_name: "Recording of Yuragi",
         record_about: "Records Yuragi in a video while you use it, with your voice if you want.",
+        review_title: "Check the diagram",
+        review_about: "Finds words that do not fit, figures that cover others, and links that go nowhere.",
+        review_fine: "Everything is fine.",
+        review_count_template: "To look at: {count}",
+        review_go: "Go there",
+        review_fix: "Fix it",
+        review_fix_all: "Fix what can be fixed",
+        review_cut_template: "The words do not fit: {name}",
+        review_hidden_template: "{other} covers all of {name}",
+        review_overlap_template: "{name} is over a part of {other}",
+        review_faint_template: "Hard to read over its background: {name}",
+        review_loose_template: "Not joined to anything: {name}",
+        review_empty_template: "It says nothing: {name}",
+        review_lost_template: "Its link goes nowhere: {name}",
         seek_title: "Find and replace",
         seek_words: "Find",
         seek_with: "Replace with",
@@ -28101,6 +28311,20 @@ impl YuragiTexts {
         record_soon_template: "Recording in {seconds}",
         record_name: "Recording of Yuragi",
         record_about: "Records Yuragi in a video while you use it, with your voice if you want.",
+        review_title: "Check the diagram",
+        review_about: "Finds words that do not fit, figures that cover others, and links that go nowhere.",
+        review_fine: "Everything is fine.",
+        review_count_template: "To look at: {count}",
+        review_go: "Go there",
+        review_fix: "Fix it",
+        review_fix_all: "Fix what can be fixed",
+        review_cut_template: "The words do not fit: {name}",
+        review_hidden_template: "{other} covers all of {name}",
+        review_overlap_template: "{name} is over a part of {other}",
+        review_faint_template: "Hard to read over its background: {name}",
+        review_loose_template: "Not joined to anything: {name}",
+        review_empty_template: "It says nothing: {name}",
+        review_lost_template: "Its link goes nowhere: {name}",
         seek_title: "Find and replace",
         seek_words: "Find",
         seek_with: "Replace with",
@@ -29898,6 +30122,20 @@ impl YuragiTexts {
         record_soon_template: "Recording in {seconds}",
         record_name: "Recording of Yuragi",
         record_about: "Records Yuragi in a video while you use it, with your voice if you want.",
+        review_title: "Check the diagram",
+        review_about: "Finds words that do not fit, figures that cover others, and links that go nowhere.",
+        review_fine: "Everything is fine.",
+        review_count_template: "To look at: {count}",
+        review_go: "Go there",
+        review_fix: "Fix it",
+        review_fix_all: "Fix what can be fixed",
+        review_cut_template: "The words do not fit: {name}",
+        review_hidden_template: "{other} covers all of {name}",
+        review_overlap_template: "{name} is over a part of {other}",
+        review_faint_template: "Hard to read over its background: {name}",
+        review_loose_template: "Not joined to anything: {name}",
+        review_empty_template: "It says nothing: {name}",
+        review_lost_template: "Its link goes nowhere: {name}",
         seek_title: "Find and replace",
         seek_words: "Find",
         seek_with: "Replace with",
@@ -31213,6 +31451,54 @@ impl YuragiTexts {
     #[must_use]
     pub fn record_soon(&self, seconds: &str) -> String {
         self.record_soon_template.replace("{seconds}", seconds)
+    }
+
+    /// How many things the checker found
+    #[must_use]
+    pub fn review_count(&self, count: &str) -> String {
+        self.review_count_template.replace("{count}", count)
+    }
+
+    /// A figure is too small for its words
+    #[must_use]
+    pub fn review_cut(&self, name: &str) -> String {
+        self.review_cut_template.replace("{name}", name)
+    }
+
+    /// A figure cannot be seen
+    #[must_use]
+    pub fn review_hidden(&self, name: &str, other: &str) -> String {
+        self.review_hidden_template.replace("{name}", name).replace("{other}", other)
+    }
+
+    /// Two figures are one over the other
+    #[must_use]
+    pub fn review_overlap(&self, name: &str, other: &str) -> String {
+        self.review_overlap_template.replace("{name}", name).replace("{other}", other)
+    }
+
+    /// Words with little contrast
+    #[must_use]
+    pub fn review_faint(&self, name: &str) -> String {
+        self.review_faint_template.replace("{name}", name)
+    }
+
+    /// A figure without lines, when the rest have them
+    #[must_use]
+    pub fn review_loose(&self, name: &str) -> String {
+        self.review_loose_template.replace("{name}", name)
+    }
+
+    /// A figure without words, when the rest have them
+    #[must_use]
+    pub fn review_empty(&self, name: &str) -> String {
+        self.review_empty_template.replace("{name}", name)
+    }
+
+    /// A link that cannot be opened
+    #[must_use]
+    pub fn review_lost(&self, name: &str) -> String {
+        self.review_lost_template.replace("{name}", name)
     }
 
     /// How many things have the words.

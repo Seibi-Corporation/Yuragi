@@ -9,7 +9,7 @@ use super::reel_acting::Actor;
 use super::{
     AnimationEditing, Arrivals, BlocksTable, Camera, Change, CircuitTree, Compiling, CubeBrush,
     CurveEditing, ExportDesk, FromText, Gesture, Held, History, Learning, PageTurn, PanelGroup,
-    Parade, Pen, PointsEditing, Reel, Selection, Show, ShowInk, SoundRoom, Stage, Studio,
+    Parade, Pen, PointsEditing, Reel, Reviewer, Selection, Show, ShowInk, SoundRoom, Stage, Studio,
     TextDraft, VideoDesk,
 };
 use crate::core::theme::YuragiMotion;
@@ -95,6 +95,7 @@ pub struct EditorState {
     /// The panel of the layers is open.
     pub shows_layers: bool,
     pub shows_map: bool,
+    pub reviewer: Option<Reviewer>,
     /// What was seen of each page.
     pub(super) page_views: std::collections::HashMap<u32, Camera>,
     pub page_draft: Option<super::PageDraft>,
@@ -227,47 +228,12 @@ impl EditorState {
         self.selection.set(ids);
     }
 
-    /// Selects a shape and those of its group. Choosing again one of a group
-    /// that is selected leaves only that one.
-    pub fn choose(&mut self, id: ObjectId) {
-        // The parts of a template are there to be changed, one by one.
-        if self.diagram.is_open(id) {
-            self.select([id]);
-            return;
-        }
-        let group = self.diagram.group_of(id);
-        let is_chosen = group.len() > 1
-            && group.len() == self.selection.ids().len()
-            && group.iter().all(|one| self.selection.contains(*one));
-        if is_chosen { self.select([id]) } else { self.select(group) }
-    }
-
-    /// Adds a shape and its group to the selection, or takes them out.
-    pub fn toggle_selected(&mut self, id: ObjectId) {
-        self.history.close_step();
-        let is_in = self.selection.contains(id);
-        let is_open = self.diagram.is_open(id);
-        let all = if is_open { vec![id] } else { self.diagram.group_of(id) };
-        for one in all {
-            if self.selection.contains(one) == is_in {
-                self.selection.toggle(one);
-            }
-        }
-    }
-
-    pub fn select_all(&mut self) {
-        let diagram = &self.diagram;
-        let all = diagram.shapes().iter().filter(|shape| !diagram.is_out_of_reach(shape));
-        let ids: Vec<_> = all.map(|shape| shape.id).collect();
-        self.select(ids);
-    }
-
     /// What changes next is undone apart from what changed before.
     pub fn close_step(&mut self) {
         self.history.close_step();
     }
 
-    /// Changes the diagram and keeps the step, unless nothing changed.
+    /// Keeps the step, unless nothing changed.
     pub(super) fn change<R>(
         &mut self,
         change: Option<Change>,

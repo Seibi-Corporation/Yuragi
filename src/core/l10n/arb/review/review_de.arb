@@ -1,0 +1,17 @@
+{
+  "@@locale": "de",
+  "reviewTitle": "Diagramm prüfen",
+  "reviewAbout": "Findet Worte ohne Platz, verdeckte Figuren und Links ins Leere.",
+  "reviewFine": "Alles in Ordnung.",
+  "reviewCount": "Zu prüfen: {count}",
+  "reviewGo": "Hingehen",
+  "reviewFix": "Beheben",
+  "reviewFixAll": "Alles Mögliche beheben",
+  "reviewCut": "Die Worte passen nicht: {name}",
+  "reviewHidden": "{other} verdeckt {name} ganz",
+  "reviewOverlap": "{name} liegt auf einem Teil von {other}",
+  "reviewFaint": "Schwer zu lesen auf dem Grund: {name}",
+  "reviewLoose": "Mit nichts verbunden: {name}",
+  "reviewEmpty": "Sagt nichts: {name}",
+  "reviewLost": "Der Link führt ins Leere: {name}"
+}

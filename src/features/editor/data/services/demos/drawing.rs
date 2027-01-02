@@ -145,6 +145,14 @@ pub(super) fn demo(action: YuragiAction, time: f32) -> Option<Vec<Prop>> {
             all.push(amber(MIDDLE));
             all
         }
+        YuragiAction::Review => {
+            // Two that are one over the other come apart.
+            let apart = vec2(34.0, 0.0) * during(0.45, 0.8);
+            let near = [MIDDLE - vec2(12.0, 0.0) - apart, MIDDLE + vec2(12.0, 0.0) + apart];
+            let marks = 1.0 - during(0.5, 0.7);
+            let marked = [blue(near[0]), amber(near[1])].map(|one| one.chosen().seen(marks));
+            [vec![blue(near[0]), amber(near[1])], marked.to_vec()].concat()
+        }
         YuragiAction::Map => {
             // What is in view goes over a diagram that is very small.
             let all = [pos2(50.0, 30.0), pos2(100.0, 52.0), pos2(150.0, 74.0)];

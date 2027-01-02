@@ -79,3 +79,8 @@ fn the_lanes_show_their_ring() {
 fn a_figure_that_opens_a_page_shows_its_ring() {
     walk(Scene::open_links, 90);
 }
+
+#[test]
+fn the_list_of_the_checker_shows_its_ring() {
+    walk(Scene::open_review, 90);
+}

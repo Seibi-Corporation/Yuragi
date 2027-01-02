@@ -11,9 +11,7 @@ use super::panel_tile::PanelTile;
 use super::stories_panel;
 use super::techs_panel;
 use crate::core::l10n::YuragiTexts;
-use crate::core::theme::{
-    YuragiIcons, YuragiSizes, YuragiSpacing, YuragiTheme, YuragiTypography,
-};
+use crate::core::theme::{YuragiIcons, YuragiSizes, YuragiSpacing, YuragiTheme, YuragiTypography};
 use crate::core::widgets::{YuragiChoice, YuragiSelect, YuragiText};
 
 /// What can be added, with a click or dragged to a place: the widgets of the

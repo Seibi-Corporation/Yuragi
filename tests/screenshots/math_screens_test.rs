@@ -104,3 +104,8 @@ fn editor_links() {
     every_scene("editor_links", Scene::open_links);
     every_scene("editor_note", Scene::open_note);
 }
+
+#[test]
+fn editor_review() {
+    every_scene("editor_review", Scene::open_review);
+}

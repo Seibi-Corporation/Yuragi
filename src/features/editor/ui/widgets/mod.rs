@@ -63,6 +63,7 @@ pub use windows::lesson_guide::LessonGuide;
 pub use windows::math_window::MathWindow;
 pub use windows::record_strip::RecordStrip;
 pub use windows::record_window::RecordWindow;
+pub use windows::review_window::ReviewWindow;
 pub use windows::save_question::SaveQuestion;
 pub use windows::svg_window::SvgWindow;
 pub use windows::truth_window::TruthWindow;

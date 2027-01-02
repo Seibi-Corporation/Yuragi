@@ -1,0 +1,105 @@
+{
+  "@@locale": "en",
+  "reviewTitle": "Check the diagram",
+  "@reviewTitle": {
+    "description": "Title of the list of what could be better in a diagram, and the action that opens it"
+  },
+  "reviewAbout": "Finds words that do not fit, figures that cover others, and links that go nowhere.",
+  "@reviewAbout": {
+    "description": "What the checker does, in one line"
+  },
+  "reviewFine": "Everything is fine.",
+  "@reviewFine": {
+    "description": "When the checker finds nothing"
+  },
+  "reviewCount": "To look at: {count}",
+  "@reviewCount": {
+    "description": "How many things the checker found",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "reviewGo": "Go there",
+  "@reviewGo": {
+    "description": "Button that selects what is wrong and shows it"
+  },
+  "reviewFix": "Fix it",
+  "@reviewFix": {
+    "description": "Button that puts one thing right"
+  },
+  "reviewFixAll": "Fix what can be fixed",
+  "@reviewFixAll": {
+    "description": "Button that puts right everything that needs no answer"
+  },
+  "reviewCut": "The words do not fit: {name}",
+  "@reviewCut": {
+    "description": "A figure is too small for its words",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "reviewHidden": "{other} covers all of {name}",
+  "@reviewHidden": {
+    "description": "A figure cannot be seen",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "other": {
+        "type": "String"
+      }
+    }
+  },
+  "reviewOverlap": "{name} is over a part of {other}",
+  "@reviewOverlap": {
+    "description": "Two figures are one over the other",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "other": {
+        "type": "String"
+      }
+    }
+  },
+  "reviewFaint": "Hard to read over its background: {name}",
+  "@reviewFaint": {
+    "description": "Words with little contrast",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "reviewLoose": "Not joined to anything: {name}",
+  "@reviewLoose": {
+    "description": "A figure without lines, when the rest have them",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "reviewEmpty": "It says nothing: {name}",
+  "@reviewEmpty": {
+    "description": "A figure without words, when the rest have them",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "reviewLost": "Its link goes nowhere: {name}",
+  "@reviewLost": {
+    "description": "A link that cannot be opened",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  }
+}

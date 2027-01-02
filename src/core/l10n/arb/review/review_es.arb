@@ -1,0 +1,17 @@
+{
+  "@@locale": "es",
+  "reviewTitle": "Revisar el diagrama",
+  "reviewAbout": "Busca palabras que no caben, figuras que tapan a otras y enlaces que no llevan a nada.",
+  "reviewFine": "Todo está bien.",
+  "reviewCount": "Por ver: {count}",
+  "reviewGo": "Ir ahí",
+  "reviewFix": "Arreglarlo",
+  "reviewFixAll": "Arreglar lo que se pueda",
+  "reviewCut": "Las palabras no caben: {name}",
+  "reviewHidden": "{other} tapa por completo a {name}",
+  "reviewOverlap": "{name} está encima de una parte de {other}",
+  "reviewFaint": "Cuesta leerlo sobre su fondo: {name}",
+  "reviewLoose": "No está unida a nada: {name}",
+  "reviewEmpty": "No dice nada: {name}",
+  "reviewLost": "Su enlace no lleva a nada: {name}"
+}

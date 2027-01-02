@@ -3,8 +3,8 @@ use egui::{CentralPanel, Context, Frame, Panel, Stroke, Ui};
 use super::super::state::{DeskState, EditorState, Habits, LibraryState};
 use super::super::widgets::{
     AnimationEditor, Canvas, CompilerWindow, ContextMenuView, CurveEditor, DropHint, ExportWindow,
-    FinderWindow, FromTextWindow, MathWindow, MiniMap, PlayBar, PlayCanvas, SeekBar, Shortcuts,
-    SvgWindow, TimesPanel, TruthWindow, VideoWindow, start_map,
+    FinderWindow, FromTextWindow, MathWindow, MiniMap, PlayBar, PlayCanvas, ReviewWindow, SeekBar,
+    Shortcuts, SvgWindow, TimesPanel, TruthWindow, VideoWindow, start_map,
 };
 use super::desk_panels::DeskPanels;
 use super::studio_panels::StudioPanels;
@@ -135,6 +135,7 @@ impl EditorPanels {
         ExportWindow::show(ui.ctx(), texts, state, place);
         SeekBar::show(ui.ctx(), texts, state, place);
         MiniMap::show(ui, texts, state);
+        ReviewWindow::show(ui.ctx(), texts, state, place);
         CurveEditor::show(ui.ctx(), texts, state, library);
         AnimationEditor::show(ui.ctx(), texts, state, library);
     }
@@ -180,6 +181,9 @@ impl EditorPanels {
         }
         if YuragiKeys::pressed(ui, YuragiAction::Arrange) && state.can_arrange() {
             state.arrange();
+        }
+        if YuragiKeys::pressed(ui, YuragiAction::Review) {
+            state.toggle_review();
         }
         if YuragiKeys::pressed(ui, YuragiAction::Seek) {
             state.start_seeking();

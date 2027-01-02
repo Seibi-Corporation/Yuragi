@@ -14,6 +14,7 @@ pub mod math_window;
 pub mod notes_window;
 pub mod record_strip;
 pub mod record_window;
+pub mod review_window;
 pub mod save_question;
 pub mod svg_window;
 pub mod truth_window;

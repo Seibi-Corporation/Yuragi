@@ -1,0 +1,17 @@
+{
+  "@@locale": "fr",
+  "reviewTitle": "Vérifier le diagramme",
+  "reviewAbout": "Cherche les mots qui débordent, les figures qui en cachent d’autres et les liens perdus.",
+  "reviewFine": "Tout va bien.",
+  "reviewCount": "À voir : {count}",
+  "reviewGo": "Y aller",
+  "reviewFix": "Corriger",
+  "reviewFixAll": "Corriger ce qui peut l’être",
+  "reviewCut": "Les mots débordent : {name}",
+  "reviewHidden": "{other} cache entièrement {name}",
+  "reviewOverlap": "{name} est sur une partie de {other}",
+  "reviewFaint": "Difficile à lire sur son fond : {name}",
+  "reviewLoose": "Relié à rien : {name}",
+  "reviewEmpty": "Ne dit rien : {name}",
+  "reviewLost": "Son lien ne mène nulle part : {name}"
+}

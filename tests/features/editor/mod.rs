@@ -74,6 +74,7 @@ mod reading_test;
 mod recents_test;
 mod recipes_test;
 mod recording_test;
+mod review_test;
 mod rules_test;
 mod script_test;
 mod snapping_test;
