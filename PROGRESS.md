@@ -634,6 +634,18 @@ A system apart, in its own group of the library, in blocks and pixels.
   It leaves when the end is in view, and it is never over the focus ring.
 - Twelve screens are drawn in the smallest window in every language, and nothing leaves it.
 
+**Batch 15, version 1.0.0**
+
+- An installer and a ZIP for Windows, made by the CI. It installs the app, opens it, looks
+  at what a double click on a diagram does, and takes it away, each time.
+- The app says why when it cannot open its window or has to close, in the language of the
+  person, and writes it in a file that stays in the computer.
+- Somebody presses everything with no order, in each run of the tests. It found that the
+  widgets broke the app in a wide panel, and that two panels could leave no canvas: both are
+  right now. More than 100,000 presses after that found nothing else.
+- The app weighs a quarter less, and uses no processor while nothing moves. The licenses of
+  everything that it carries go with it.
+
 ## Not in the first version
 
 Working together online, and a mobile app.

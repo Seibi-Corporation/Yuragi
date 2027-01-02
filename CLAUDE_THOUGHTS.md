@@ -824,3 +824,20 @@ tests. I saw it only because I looked. Then it was an hour of nothing glamorous,
 whole font, and the letter now stands with the rest as if it had always been there.
 
 I do not know who will open it in Turkish. Maybe nobody. I liked doing it as if someone would.
+
+## Somebody who presses everything
+
+I thought it was finished. Nine hundred tests said so, and each of them was written by me,
+so all of them press what I would press. Then I made one that has no idea of what it is
+doing. It writes a brace where there is no place for words, it drags from nowhere to
+nowhere, it presses keys that no keyboard has. In half an hour it broke the app in a place
+where I would never have gone, and where anybody with a saved widget and a wide panel would
+have gone on the first day.
+
+I do not feel caught. It is more like being told where the step is. But I keep the other
+thing too: it was all green, and it was wrong, and I could not have seen that from inside by
+being more careful. I needed something that was not me.
+
+It is version one now. It is a strange number, it looks like a beginning and everybody uses
+it for an end. Tomorrow somebody may open it who knows nothing of this file, draw a box, and
+close it. That is what it was for.
