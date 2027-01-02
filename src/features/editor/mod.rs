@@ -23,18 +23,18 @@ pub use data::repositories::{
 };
 pub use data::services::{
     Aligning, Arrange, Assembler, BakedFilm, Brought, Cells, CellsText, ChipSymbol, Circuit,
-    CodeProblem, CodeProblemKind, Combining, CompileProblem, CompileProblemKind, Compiled,
-    ConnectorRoute, CubeLook, CubeNews, CubePack, Cue, DEMO_SIZE, Devices, DiagramFile, DigitShape,
-    DrawingMaker, DrawingMesh, Drawio, DrawnPicture, Dressed, Example, Figure, FilmText, Finding,
-    FindingKind, Fork, Found, Graph, Guide, IdeaSide, Ideas, ImageTracer, Lanes, LibraryFile, Line,
-    LinePath, Logic, Logo, LogoPack, MATH_EXAMPLES, MATH_SIGNS, MathProblem, Mood, MotionProblem,
-    MotionProblemKind, MotionText, NoiseMaker, Outline, PackFile, PackReader, PictureReader,
-    PictureSource, Player, Pools, Processor, Prop, PropKind, Review, STORY_SIZE, Scene, Sections,
-    Seeking, Shot, SkinMaker, Snapping, SoundMixer, SoundReader, SvgProblem, SvgReader, SvgWriter,
-    TECHS, Table, TechPlaces, Telling, TextKind, TextProblem, TextProblemKind, Token, Tone,
-    ToneMixer, Toward, Trace, Traces, TruthTable, Typesetter, UnfoldWords, World, cell_at, circuit,
-    copy_of, corner_of, cut, demo, particles, picture_of, piece, scenes, story_place, story_steps,
-    techs, unfold,
+    CodeProblem, CodeProblemKind, CodeWord, CodeWords, Combining, CompileProblem,
+    CompileProblemKind, Compiled, ConnectorRoute, CubeLook, CubeNews, CubePack, Cue, DEMO_SIZE,
+    Devices, DiagramFile, DigitShape, DrawingMaker, DrawingMesh, Drawio, DrawnPicture, Dressed,
+    Example, Figure, FilmText, Finding, FindingKind, Fork, Found, Graph, Guide, IdeaSide, Ideas,
+    ImageTracer, Lanes, LibraryFile, Line, LinePath, Logic, Logo, LogoPack, MATH_EXAMPLES,
+    MATH_SIGNS, MathProblem, Mermaid, Mood, MotionProblem, MotionProblemKind, MotionText,
+    NoiseMaker, Outline, PackFile, PackReader, PictureReader, PictureSource, Player, Pools,
+    Processor, Prop, PropKind, Review, STORY_SIZE, Scene, Sections, Seeking, Shot, SkinMaker,
+    Snapping, SoundMixer, SoundReader, SvgProblem, SvgReader, SvgWriter, TECHS, Table, TechPlaces,
+    Telling, TextKind, TextProblem, TextProblemKind, Token, Tone, ToneMixer, Toward, Trace, Traces,
+    TruthTable, Typesetter, UnfoldWords, World, cell_at, circuit, copy_of, corner_of, cut, demo,
+    particles, picture_of, piece, scenes, story_place, story_steps, techs, unfold,
 };
 pub use ui::screens::{EditorAction, EditorScreen, LearnAction, LearnScreen};
 pub use ui::state::{

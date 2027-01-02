@@ -1,0 +1,6 @@
+{
+  "@@locale": "it",
+  "codeOne": "Codice",
+  "codeFirst": "// Scrivi qui\nfn main() {\n    let times = 3;\n    print(\"Ciao\");\n}",
+  "codeHint": "Invio inizia una riga. Esc, o Ctrl e Invio, finiscono."
+}

@@ -48,8 +48,13 @@ const HAS_NUMBERS: [&str; 24] = [
 ];
 
 /// The texts of other tools, that bring their own words and signs.
-const OTHER_TOOLS: [&str; 2] =
-    ["src/features/editor/data/services/reading/", "src/features/editor/data/services/tables/"];
+const OTHER_TOOLS: [&str; 3] = [
+    "src/features/editor/data/services/mermaid.rs",
+    "src/features/editor/data/services/reading/",
+    "src/features/editor/data/services/tables/",
+];
+/// The only ones of Mermaid that have large letters.
+const MERMAID: [&str; 3] = ["classDiagram\\n", "LR", "TD"];
 
 fn drawn_code() -> Vec<SourceFile> {
     source_files("src")
@@ -105,7 +110,7 @@ fn words_come_from_the_texts() {
                 let is_a_sign = !text.contains(|c: char| c.is_alphabetic())
                     && text.contains(|c: char| c.is_ascii_punctuation());
                 let is_of_others = OTHER_TOOLS.iter().any(|tools| file.path.starts_with(tools))
-                    && !text.contains(|c: char| c.is_uppercase());
+                    && (MERMAID.contains(&text) || !text.contains(|c: char| c.is_uppercase()));
                 assert!(
                     is_a_name || is_a_sign || is_of_others || text == "\\n"
                         // An address, cut where a comment would begin.

@@ -6,7 +6,7 @@ use kurbo::BezPath;
 
 use super::super::super::super::data::models::{Drawing, FlatDrawing, Math};
 use super::super::super::super::data::services::{DrawingMesh, to_path};
-use super::drawing_painter::{Look, solid};
+use super::super::painters::drawing_painter::{Look, solid};
 use crate::core::sheet::{Ink, Way};
 use crate::core::theme::{YuragiCanvas, YuragiMotion};
 

@@ -44,7 +44,13 @@ pub(super) fn words(text: &str) -> String {
         }
     }
     words.push_str(rest);
+    // The signs that Mermaid cannot have inside of quotes.
     words
+        .replace("#quot;", "\"")
+        .replace("#lt;", "<")
+        .replace("#gt;", ">")
+        .replace("#amp;", "&")
+        .replace("#35;", "#")
 }
 
 /// The first word in lower case, and what is after it. Where a letter gets

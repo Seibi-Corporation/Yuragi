@@ -12,7 +12,7 @@ use kurbo::{BezPath, PathEl, Point};
 use super::mark::{Ink, LinkGoal, Mark, Patch, Sheet, Way, Words};
 use super::svg_code::{attribute, color, escaped, number};
 use crate::core::errors::Failure;
-use crate::core::theme::{YuragiTypography, YuragiWeight};
+use crate::core::theme::YuragiWeight;
 
 /// A sheet as an SVG: any browser opens it, and its words can be copied.
 pub struct SvgSheet;
@@ -72,7 +72,7 @@ impl SvgSheet {
     pub fn fonts(weights: impl IntoIterator<Item = YuragiWeight>) -> String {
         let mut code = String::new();
         for weight in weights {
-            let (family, number) = (YuragiTypography::FAMILY, weight.number());
+            let (family, number) = (weight.family_name(), weight.number());
             let file = STANDARD.encode(weight.file());
             let _ = writeln!(
                 code,
@@ -196,7 +196,7 @@ impl Page {
         let each = [
             ("x", number(words.start.x)),
             ("y", number(words.start.y)),
-            ("font-family", format!("{}, sans-serif", YuragiTypography::FAMILY)),
+            ("font-family", format!("{}, sans-serif", words.weight.family_name())),
             ("font-size", number(words.size)),
             ("font-weight", words.weight.number().to_string()),
             // Another font would take the same room.

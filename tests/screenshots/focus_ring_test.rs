@@ -121,7 +121,7 @@ fn every_control_of_the_animations_shows_its_ring() {
 #[test]
 fn every_shortcut_shows_its_ring() {
     // The search, 29 actions and done.
-    walk(Scene::open_shortcuts, 51);
+    walk(Scene::open_shortcuts, 52);
 }
 
 #[test]

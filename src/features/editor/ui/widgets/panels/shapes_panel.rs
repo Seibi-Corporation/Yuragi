@@ -141,7 +141,7 @@ fn shapes(
 }
 
 /// The figures of UML, with their names and words to start from.
-pub fn uml_figures(texts: &YuragiTexts) -> [(ShapeKind, &'static str, &'static str); 14] {
+pub fn uml_figures(texts: &YuragiTexts) -> [(ShapeKind, &'static str, &'static str); 15] {
     [
         (ShapeKind::Class, texts.uml_class, texts.uml_class_words),
         (ShapeKind::Class, texts.uml_interface, texts.uml_interface_words),
@@ -155,6 +155,7 @@ pub fn uml_figures(texts: &YuragiTexts) -> [(ShapeKind, &'static str, &'static s
         (ShapeKind::Rounded, texts.uml_state, texts.uml_state),
         (ShapeKind::Finish, texts.uml_finish, ""),
         (ShapeKind::Hexagon, texts.uml_hexagon, ""),
+        (ShapeKind::Code, texts.code_one, texts.code_first),
         (ShapeKind::Lane, texts.lanes_one, texts.lanes_one),
         (ShapeKind::LaneDown, texts.lanes_down, texts.lanes_down),
     ]

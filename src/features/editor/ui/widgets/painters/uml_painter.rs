@@ -2,7 +2,7 @@ use egui::{Painter, Pos2, Rect, Shape as Drawing, Stroke, StrokeKind, pos2, vec2
 
 use super::super::super::super::data::models::ShapeKind;
 use super::super::super::super::data::services::Pools;
-use crate::core::theme::{YuragiCanvas, YuragiSwatchColors};
+use crate::core::theme::{YuragiCanvas, YuragiRadius, YuragiSwatchColors};
 
 /// The figures of UML. The lines between the parts of a class go with its
 /// words.
@@ -19,6 +19,10 @@ pub fn figure(
     };
     let at = |x: f32, y: f32| frame.min + vec2(x, y) * frame.size();
     match kind {
+        ShapeKind::Code => {
+            let round = YuragiRadius::CONTROL * zoom;
+            painter.rect(frame, round, colors.fill, stroke, StrokeKind::Middle);
+        }
         ShapeKind::Class | ShapeKind::Table => {
             painter.rect(frame, 0.0, colors.fill, stroke, StrokeKind::Middle);
         }

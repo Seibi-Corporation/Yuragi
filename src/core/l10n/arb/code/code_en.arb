@@ -1,0 +1,15 @@
+{
+  "@@locale": "en",
+  "codeOne": "Code",
+  "@codeOne": {
+    "description": "Name of a figure with code, where each kind of word has its color"
+  },
+  "codeFirst": "// Write here\nfn main() {\n    let times = 3;\n    print(\"Hello\");\n}",
+  "@codeFirst": {
+    "description": "The code of a new figure, to write over it"
+  },
+  "codeHint": "Enter starts a line. Escape, or Ctrl and Enter, end.",
+  "@codeHint": {
+    "description": "The keys while code is written"
+  }
+}

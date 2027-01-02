@@ -225,5 +225,21 @@
   "readingGrid": "In rows",
   "@readingGrid": {
     "description": "A way to put in order."
+  },
+  "readingAsText": "Copy as Mermaid text",
+  "@readingAsText": {
+    "description": "Action that copies the diagram as a text that other programs draw"
+  },
+  "readingAsTextAbout": "The diagram as a text that GitHub, Notion and others draw again.",
+  "@readingAsTextAbout": {
+    "description": "What copying as Mermaid is for"
+  },
+  "readingCopied": "The text of the diagram is in the clipboard.",
+  "@readingCopied": {
+    "description": "After copying the diagram as a text"
+  },
+  "readingNothing": "There is nothing to copy as text yet.",
+  "@readingNothing": {
+    "description": "When an empty diagram is copied as a text"
   }
 }

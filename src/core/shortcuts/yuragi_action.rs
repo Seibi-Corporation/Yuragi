@@ -55,12 +55,13 @@ pub enum YuragiAction {
     Seek,
     Review,
     Table,
+    AsText,
     CopyLook,
     PasteLook,
 }
 
 impl YuragiAction {
-    pub const ALL: [Self; 50] = [
+    pub const ALL: [Self; 51] = [
         Self::Find,
         Self::Menu,
         Self::New,
@@ -109,6 +110,7 @@ impl YuragiAction {
         Self::Seek,
         Self::Review,
         Self::Table,
+        Self::AsText,
         Self::CopyLook,
         Self::PasteLook,
     ];
@@ -166,6 +168,7 @@ impl YuragiAction {
             Self::Seek => command(Key::F),
             Self::Review => plain(Key::F7),
             Self::Table => command_shift(Key::B),
+            Self::AsText => alt(Key::M),
             Self::CopyLook => alt(Key::C),
             Self::PasteLook => alt(Key::V),
         }
@@ -234,6 +237,7 @@ impl YuragiAction {
             Self::Seek => texts.seek_title,
             Self::Review => texts.review_title,
             Self::Table => texts.live_title,
+            Self::AsText => texts.reading_as_text,
             Self::CopyLook => texts.order_look_copy,
             Self::PasteLook => texts.order_look_paste,
         }

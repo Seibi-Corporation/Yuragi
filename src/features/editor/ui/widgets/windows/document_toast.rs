@@ -51,6 +51,8 @@ fn widgets(ctx: &Context, texts: &YuragiTexts, library: &mut LibraryState, place
         LibraryNotice::Logos(count) => {
             (texts.techs_logos_ready(&count.to_string()), YuragiTone::Success)
         }
+        LibraryNotice::CopiedText(true) => (texts.reading_copied.to_owned(), YuragiTone::Success),
+        LibraryNotice::CopiedText(false) => (texts.reading_nothing.to_owned(), YuragiTone::Info),
         LibraryNotice::Failed(failure) => (failure.message(texts).to_owned(), YuragiTone::Error),
     };
     let mut toast = YuragiToast::new(&message, tone, texts.common_close);

@@ -47,5 +47,9 @@
   "readingRadial": "Del centro hacia afuera",
   "readingOrganic": "Libre, cerca de lo que se une",
   "readingCircle": "En círculo",
-  "readingGrid": "En filas"
+  "readingGrid": "En filas",
+  "readingAsText": "Copiar como texto de Mermaid",
+  "readingAsTextAbout": "El diagrama como un texto que GitHub, Notion y otros vuelven a dibujar.",
+  "readingCopied": "El texto del diagrama ya está copiado.",
+  "readingNothing": "Todavía no hay nada que copiar como texto."
 }

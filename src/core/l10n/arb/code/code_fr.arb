@@ -1,0 +1,6 @@
+{
+  "@@locale": "fr",
+  "codeOne": "Code",
+  "codeFirst": "// Écris ici\nfn main() {\n    let times = 3;\n    print(\"Bonjour\");\n}",
+  "codeHint": "Entrée commence une ligne. Échap, ou Ctrl et Entrée, terminent."
+}

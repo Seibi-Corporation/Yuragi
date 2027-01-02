@@ -24,6 +24,8 @@ pub enum LibraryNotice {
     /// A technology has its own logo now.
     Logo(String),
     Failed(Failure),
+    /// The diagram went to the clipboard as a text, or there was nothing.
+    CopiedText(bool),
 }
 
 /// The name that is being written for a new widget.

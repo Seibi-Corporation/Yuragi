@@ -130,6 +130,9 @@ impl Shape {
     /// How a person would call it by its words. Of a class, only its name.
     #[must_use]
     pub fn called(&self) -> &str {
+        if self.kind == ShapeKind::Code {
+            return self.text.lines().find(|line| !line.trim().is_empty()).unwrap_or_default();
+        }
         if !self.kind.has_sections() {
             return &self.text;
         }

@@ -42,6 +42,8 @@ pub enum ShapeKind {
     /// column with its name above.
     Lane,
     LaneDown,
+    /// Code, with a color for each kind of word.
+    Code,
     /// A block with energy.
     Cube,
     /// Something of computing that is told with movement.
@@ -82,6 +84,12 @@ impl ShapeKind {
         Self::Text,
     ];
 
+    /// Its words begin at the left, one line under another.
+    #[must_use]
+    pub const fn has_lines(self) -> bool {
+        matches!(self, Self::Class | Self::Table | Self::Code)
+    }
+
     /// It holds what is over it.
     #[must_use]
     pub const fn is_lane(self) -> bool {
@@ -104,6 +112,7 @@ impl ShapeKind {
             Self::Cube => [YuragiCanvas::CUBE; 2],
             Self::Story => YuragiCanvas::STORY,
             Self::Tech => YuragiCanvas::TECH,
+            Self::Code => YuragiCanvas::CODE,
             Self::Lane => YuragiCanvas::LANE_ROW,
             Self::LaneDown => YuragiCanvas::LANE_COLUMN,
             _ => YuragiCanvas::SHAPE,

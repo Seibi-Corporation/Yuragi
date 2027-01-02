@@ -29,7 +29,11 @@ impl WebSheet<'_> {
     pub fn write(&self) -> String {
         let Self { name, language, colors, book } = self;
         let name = name.replace('&', "&amp;").replace('<', "&lt;").replace('>', "&gt;");
-        let fonts = SvgSheet::fonts(YuragiWeight::ALL);
+        // The one of the code only goes when there is some.
+        let is_used = |one: &YuragiWeight| {
+            *one != YuragiWeight::Code || book.contains(YuragiWeight::Code.family_name())
+        };
+        let fonts = SvgSheet::fonts(YuragiWeight::ALL.into_iter().filter(is_used));
         let mut page = String::new();
         let _ = write!(
             page,

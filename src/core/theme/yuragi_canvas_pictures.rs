@@ -10,6 +10,9 @@ impl YuragiCanvas {
     /// has to be under another one to say it.
     pub const READABLE: f32 = 4.5;
     pub const OVERLAP: f32 = 0.08;
+    /// A new figure of code, and how wide a letter of it is.
+    pub const CODE: [f32; 2] = [320.0, 136.0];
+    pub const CODE_LETTER: f32 = 7.83;
     /// A lane of each kind, and the room of its name.
     pub const LANE_ROW: [f32; 2] = [720.0, 144.0];
     pub const LANE_COLUMN: [f32; 2] = [240.0, 480.0];

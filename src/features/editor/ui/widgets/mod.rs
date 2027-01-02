@@ -8,6 +8,7 @@ mod painters;
 mod panels;
 mod shelf;
 mod windows;
+mod written;
 
 pub use blocks::blocks_panel::BlocksPanel;
 pub use cameras::darkroom::ExportLooks;

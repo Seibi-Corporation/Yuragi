@@ -1,5 +1,6 @@
 use egui::{CentralPanel, Context, Frame, Panel, Rect, Stroke, Ui};
 
+use super::super::super::data::services::Mermaid;
 use super::super::state::{DeskState, EditorState, Habits, LibraryState};
 use super::super::widgets::{
     AnimationEditor, Canvas, CompilerWindow, ContextMenuView, CurveEditor, DropHint, ExportWindow,
@@ -147,7 +148,7 @@ impl EditorPanels {
     }
 
     /// The keys of the canvas and of its panels.
-    pub fn keys(ui: &Ui, texts: &YuragiTexts, state: &mut EditorState) {
+    pub fn keys(ui: &Ui, texts: &YuragiTexts, state: &mut EditorState, library: &mut LibraryState) {
         if YuragiKeys::pressed(ui, YuragiAction::Animations) {
             state.edit_animation(None, texts);
         }
@@ -183,6 +184,13 @@ impl EditorPanels {
         }
         if YuragiKeys::pressed(ui, YuragiAction::Arrange) && state.can_arrange() {
             state.arrange();
+        }
+        if YuragiKeys::pressed(ui, YuragiAction::AsText) {
+            let code = Mermaid::write(state.diagram());
+            library.tell_copied(code.is_some());
+            if let Some(code) = code {
+                ui.ctx().copy_text(code);
+            }
         }
         if YuragiKeys::pressed(ui, YuragiAction::Table) {
             // One card at a time: they go in the same place.

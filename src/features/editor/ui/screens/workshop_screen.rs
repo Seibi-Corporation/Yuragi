@@ -32,7 +32,7 @@ impl WorkshopScreen {
         DocumentToast::show(ui.ctx(), texts, document, library, state.camera.view());
         if ui.memory(egui::Memory::top_modal_layer).is_none() {
             WorkshopBar::keys(ui, state);
-            EditorPanels::keys(ui, texts, state);
+            EditorPanels::keys(ui, texts, state, library);
         }
         if answer == Some(WorkshopAnswer::Save) {
             return Some(workshop.save(library));

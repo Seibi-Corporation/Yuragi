@@ -3,9 +3,9 @@
 use crate::helpers::source_files::source_files;
 
 const LONGEST_FILE: usize = 300;
-const WIDGET_FOLDERS: [&str; 10] = [
+const WIDGET_FOLDERS: [&str; 11] = [
     "blocks", "cameras", "drawing", "fields", "motion", "names", "painters", "panels", "shelf",
-    "windows",
+    "windows", "written",
 ];
 /// More files than these in a folder, and nobody finds anything.
 const MOST_WIDGETS: usize = 32;

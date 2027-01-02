@@ -239,6 +239,19 @@ impl EditorState {
         });
     }
 
+    /// Keeps some code, with its room at the left. The figure grows if it has to.
+    pub fn finish_code(&mut self, size: Vec2) {
+        let Some(draft) = self.draft.take() else { return };
+        self.change(None, |diagram| {
+            if let Some(shape) = diagram.shape_mut(draft.id) {
+                draft.text.trim_end().clone_into(&mut shape.text);
+                let on_grid = |one: f32| (one / YuragiCanvas::SNAP).ceil() * YuragiCanvas::SNAP;
+                let size = Vec2::new(on_grid(size.x), on_grid(size.y)).max(shape.frame.size());
+                shape.frame = Rect::from_min_size(shape.frame.min, size);
+            }
+        });
+    }
+
     /// Leaves the text as it was.
     pub fn cancel_text(&mut self) {
         self.draft = None;

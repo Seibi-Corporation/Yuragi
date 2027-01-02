@@ -153,6 +153,16 @@ pub(super) fn demo(action: YuragiAction, time: f32) -> Option<Vec<Prop>> {
             let marked = [blue(near[0]), amber(near[1])].map(|one| one.chosen().seen(marks));
             [vec![blue(near[0]), amber(near[1])], marked.to_vec()].concat()
         }
+        YuragiAction::AsText => {
+            // Two figures become lines of a text.
+            let done = during(0.3, 0.75);
+            let figures = [blue(LEFT).seen(1.0 - done), amber(RIGHT).seen(1.0 - done)];
+            let lines = [34.0, 52.0, 70.0].map(|y| {
+                let long = if y > 60.0 { 90.0 } else { 130.0 };
+                Prop::line(PropKind::Line, pos2(60.0, y), pos2(long, y)).seen(done)
+            });
+            [figures.to_vec(), lines.to_vec()].concat()
+        }
         YuragiAction::Map => {
             // What is in view goes over a diagram that is very small.
             let all = [pos2(50.0, 30.0), pos2(100.0, 52.0), pos2(150.0, 74.0)];

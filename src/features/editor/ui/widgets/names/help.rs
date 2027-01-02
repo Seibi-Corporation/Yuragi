@@ -79,6 +79,7 @@ pub const fn about(action: YuragiAction, texts: &YuragiTexts) -> Option<&'static
         YuragiAction::Map => texts.editor_map_about,
         YuragiAction::Review => texts.review_about,
         YuragiAction::Table => texts.live_about,
+        YuragiAction::AsText => texts.reading_as_text_about,
         YuragiAction::ZoomIn => texts.learn_about_zoom_in,
         YuragiAction::ZoomOut => texts.learn_about_zoom_out,
         YuragiAction::Fit => texts.learn_about_fit,

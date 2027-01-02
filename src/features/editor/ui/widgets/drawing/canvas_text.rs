@@ -2,16 +2,17 @@ use std::sync::Arc;
 
 use egui::text::LayoutJob;
 use egui::{
-    Align, Align2, Color32, Context, FontId, Frame, Galley, Id, Key, Margin, Modifiers, Painter,
-    Rect, TextEdit, Ui, Vec2, pos2, vec2,
+    Align, Align2, Color32, Context, FontId, Frame, Galley, Id, Key, KeyboardShortcut, Margin,
+    Modifiers, Painter, Rect, TextBuffer, TextEdit, Ui, Vec2, pos2, vec2,
 };
 
 use super::super::super::super::data::models::{Shape, ShapeKind};
 use super::super::super::super::data::services::{Pools, Sections};
 use super::super::super::state::EditorState;
 use super::super::painters::drawing_painter::solid;
-use super::super::painters::sections_painter;
 use super::super::painters::texture_painter::TexturePainter;
+use super::super::written::code_painter;
+use super::super::written::sections_painter;
 use super::idea_keys;
 use crate::core::constants::YuragiShortcuts;
 use crate::core::l10n::YuragiTexts;
@@ -22,6 +23,10 @@ use crate::core::theme::{
 /// The words of a shape, in its middle.
 pub fn paint_text(painter: &Painter, shape: &Shape, frame: Rect, zoom: f32) {
     if shape.text.is_empty() || font(zoom).size < YuragiCanvas::TEXT_VISIBLE {
+        return;
+    }
+    if shape.kind == ShapeKind::Code {
+        code_painter::paint(painter, shape, frame, zoom);
         return;
     }
     if shape.kind.has_sections() {
@@ -52,37 +57,53 @@ pub fn paint_text(painter: &Painter, shape: &Shape, frame: Rect, zoom: f32) {
 pub fn show(ui: &mut Ui, texts: &YuragiTexts, state: &mut EditorState) {
     let Some(draft) = state.draft().cloned() else { return };
     let Some(shape) = state.diagram().shape(draft.id).cloned() else { return };
+    let is_code = shape.kind == ShapeKind::Code;
     // Before the field sees them: Enter ends, Shift and Enter starts a line.
     let (branch, done, cancel) = ui.input_mut(|input| {
         let new_line = input.modifiers.shift;
         (
             shape.is_idea && input.consume_key(Modifiers::NONE, Key::Tab),
-            !new_line && input.consume_key(Modifiers::NONE, Key::Enter),
+            // In code, Enter starts a line, and with Ctrl it ends.
+            if is_code {
+                input.consume_key(Modifiers::COMMAND, Key::Enter)
+            } else {
+                !new_line && input.consume_key(Modifiers::NONE, Key::Enter)
+            },
             input.consume_shortcut(&YuragiShortcuts::CANCEL),
         )
     });
-    if cancel {
+    // To leave some code does not lose it.
+    if cancel && !is_code {
         state.cancel_text();
         return;
     }
 
-    let done = done || branch;
+    let done = done || branch || cancel;
     let zoom = state.camera.zoom();
     let frame = state.camera.rect_to_screen(shape.frame);
     let color = color(ui.ctx(), &shape);
     let width = text_width(&shape) * zoom;
     let height = lay_out(ui.painter(), &shape, &draft.text, zoom).size().y.max(font(zoom).size);
     let has_sections = shape.kind.has_sections();
-    let place = if has_sections {
+    let place = if is_code {
+        frame.shrink(YuragiCanvas::TEXT_MARGIN * zoom)
+    } else if has_sections {
         frame.shrink2(vec2(YuragiCanvas::TEXT_MARGIN, YuragiCanvas::SECTION) * zoom)
     } else {
         place(&shape, frame, height, zoom)
     };
-    let align = if has_sections { Align2::LEFT_TOP } else { Align2::CENTER_CENTER };
+    let align = if shape.kind.has_lines() { Align2::LEFT_TOP } else { Align2::CENTER_CENTER };
     let mut text = draft.text;
     let id = field_id();
     ui.visuals_mut().text_cursor.stroke.color = color;
-    let field = TextEdit::multiline(&mut text)
+    if draft.is_new {
+        // Nobody writes under a panel.
+        state.camera.glide(|camera| camera.reveal(shape.frame));
+    }
+    let mut colored = |ui: &Ui, text: &dyn TextBuffer, _: f32| {
+        code_painter::lay_out(ui, &shape, text.as_str(), zoom)
+    };
+    let mut field = TextEdit::multiline(&mut text)
         .id(id)
         .font(font(zoom))
         .text_color(color)
@@ -90,10 +111,13 @@ pub fn show(ui: &mut Ui, texts: &YuragiTexts, state: &mut EditorState) {
         .margin(Margin::ZERO)
         .desired_rows(1)
         // In a mind map, this key adds a branch.
-        .lock_focus(shape.is_idea)
+        .lock_focus(shape.is_idea || is_code)
         .desired_width(width)
         .align(align)
-        .return_key(YuragiShortcuts::NEW_LINE);
+        .return_key(if is_code { PLAIN_ENTER } else { YuragiShortcuts::NEW_LINE });
+    if is_code {
+        field = field.layouter(&mut colored);
+    }
     // Only as tall as its words: with the height of a button they would be lower
     // than when nobody writes.
     let usual = std::mem::take(&mut ui.spacing_mut().interact_size.y);
@@ -114,6 +138,13 @@ pub fn show(ui: &mut Ui, texts: &YuragiTexts, state: &mut EditorState) {
     } else if done || response.lost_focus() {
         if shape.is_idea {
             idea_keys::finish(ui, state, &shape, &text, [done, branch]);
+            return;
+        }
+        if is_code {
+            state.finish_code(code_painter::size(&text));
+            if done {
+                ui.memory_mut(|memory| memory.surrender_focus(id));
+            }
             return;
         }
         let margin = 2.0 * YuragiCanvas::TEXT_MARGIN;
@@ -196,3 +227,6 @@ pub fn lay_out(painter: &Painter, shape: &Shape, text: &str, zoom: f32) -> Arc<G
     job.halign = Align::Center;
     painter.layout_job(job)
 }
+
+/// The one that starts a line of code.
+const PLAIN_ENTER: KeyboardShortcut = KeyboardShortcut::new(Modifiers::NONE, Key::Enter);

@@ -8,6 +8,10 @@ use super::{LibraryNotice, LibraryState};
 use crate::core::l10n::YuragiSearch;
 
 impl LibraryState {
+    pub fn tell_copied(&mut self, is_some: bool) {
+        self.notice = Some(LibraryNotice::CopiedText(is_some));
+    }
+
     /// The numbers of the widgets with those words in their name or group.
     #[must_use]
     pub fn found(&self, search: &str, group: Option<&str>) -> Vec<usize> {

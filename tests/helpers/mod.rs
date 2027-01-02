@@ -4,6 +4,7 @@ pub mod app_harness;
 pub mod beat_scenes;
 pub mod bench;
 pub mod circuit_scenes;
+pub mod code_scenes;
 mod compiler_scenes;
 pub mod contrast;
 pub mod cube_scenes;

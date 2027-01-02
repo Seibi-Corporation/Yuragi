@@ -5457,6 +5457,7 @@ dependencies = [
  "cpal",
  "directories",
  "egui",
+ "epaint_default_fonts",
  "gif",
  "image",
  "krilla",

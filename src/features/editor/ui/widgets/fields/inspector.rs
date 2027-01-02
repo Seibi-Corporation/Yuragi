@@ -1,5 +1,6 @@
 use egui::{Frame, ScrollArea, Ui};
 
+use super::super::super::super::data::models::ShapeKind;
 use super::super::super::state::{DeskState, EditorState, LibraryState};
 use super::super::motion::film_fields::FilmFields;
 use super::super::names::editor_names::figure_name;
@@ -83,7 +84,9 @@ impl Inspector {
             if let Some(shape) = single {
                 ui.add_space(YuragiSpacing::GAP_8);
                 let muted = YuragiColors::of(ui.ctx()).muted;
+                let code = (shape.kind == ShapeKind::Code).then_some(texts.code_hint);
                 let sections = shape.kind.has_sections().then_some(texts.uml_sections_hint);
+                let sections = sections.or(code);
                 let hints = [texts.editor_write_hint, texts.editor_connect_hint];
                 for hint in sections.into_iter().chain(hints) {
                     YuragiText::new(hint, YuragiTypography::CAPTION).color(muted).show(ui);

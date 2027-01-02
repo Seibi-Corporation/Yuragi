@@ -7,7 +7,7 @@ use egui::{Color32, Rect, Stroke, Ui, Vec2};
 use super::super::super::super::data::models::Drawing;
 use super::super::super::super::data::services::{MATH_EXAMPLES, MATH_SIGNS, Typesetter};
 use super::super::painters::drawing_painter::Look;
-use super::super::painters::math_painter::MathPainter;
+use super::super::written::math_painter::MathPainter;
 use crate::core::l10n::YuragiTexts;
 use crate::core::theme::{YuragiColors, YuragiIcons, YuragiSizes, YuragiSpacing, YuragiTypography};
 use crate::core::widgets::{YuragiButton, YuragiButtonVariant, YuragiIconButton, YuragiText};

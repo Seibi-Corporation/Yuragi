@@ -114,3 +114,9 @@ fn editor_review() {
 fn editor_live() {
     every_scene("editor_live", Scene::open_live_table);
 }
+
+#[test]
+fn editor_code() {
+    every_scene("editor_code", Scene::open_code);
+    every_scene("editor_code_writing", Scene::open_code_writing);
+}

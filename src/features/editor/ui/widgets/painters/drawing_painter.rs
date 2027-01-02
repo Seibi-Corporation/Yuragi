@@ -4,7 +4,7 @@ use kurbo::BezPath;
 
 use super::super::super::super::data::models::{Fade, Paint, Shape};
 use super::super::super::super::data::services::{DrawingMesh, seen_paint, to_path};
-use super::math_painter::MathPainter;
+use super::super::written::math_painter::MathPainter;
 use super::round_fade::RoundFade;
 use super::texture_painter::Cover;
 use crate::core::sheet::{Ink, Way};

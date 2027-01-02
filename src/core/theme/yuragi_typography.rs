@@ -1,4 +1,5 @@
-//! The text styles, all in Outfit.
+//! The text styles, in Outfit, and the one of the code, where every letter takes
+//! the same room.
 
 use std::sync::Arc;
 
@@ -17,6 +18,8 @@ pub enum YuragiWeight {
     Light,
     Regular,
     Medium,
+    /// Another family, only for code.
+    Code,
 }
 
 /// The type scale. Nothing in the interface is under 12 px.
@@ -30,14 +33,17 @@ impl YuragiTypography {
     pub const BODY: YuragiTextStyle = style(14.0, 20.0, YuragiWeight::Regular);
     pub const LABEL: YuragiTextStyle = style(13.0, 16.0, YuragiWeight::Medium);
     pub const CAPTION: YuragiTextStyle = style(12.0, 16.0, YuragiWeight::Regular);
+    pub const CODE: YuragiTextStyle = style(13.0, 20.0, YuragiWeight::Code);
 
     /// The name that its files have.
     pub const FAMILY: &'static str = "Outfit";
+    pub const CODE_FAMILY: &'static str = "Hack";
     /// One for each weight.
-    pub const FILES: [&'static [u8]; 3] = [
+    pub const FILES: [&'static [u8]; 4] = [
         include_bytes!("../../../assets/fonts/outfit/Outfit-Light.ttf"),
         include_bytes!("../../../assets/fonts/outfit/Outfit-Regular.ttf"),
         include_bytes!("../../../assets/fonts/outfit/Outfit-Medium.ttf"),
+        epaint_default_fonts::HACK_REGULAR,
     ];
 
     /// Loads Outfit. Called once, when the window is made.
@@ -73,13 +79,14 @@ impl YuragiTextStyle {
 }
 
 impl YuragiWeight {
-    pub const ALL: [Self; 3] = [Self::Light, Self::Regular, Self::Medium];
+    pub const ALL: [Self; 4] = [Self::Light, Self::Regular, Self::Medium, Self::Code];
 
     const fn name(self) -> &'static str {
         match self {
             Self::Light => "outfit_light",
             Self::Regular => "outfit_regular",
             Self::Medium => "outfit_medium",
+            Self::Code => "hack_regular",
         }
     }
 
@@ -89,23 +96,33 @@ impl YuragiWeight {
         Self::ALL.into_iter().find(|one| one.family() == *family).unwrap_or(Self::Regular)
     }
 
+    /// The name that its files have.
+    #[must_use]
+    pub const fn family_name(self) -> &'static str {
+        match self {
+            Self::Code => YuragiTypography::CODE_FAMILY,
+            _ => YuragiTypography::FAMILY,
+        }
+    }
+
     /// As other programs call it.
     #[must_use]
     pub const fn number(self) -> u16 {
         match self {
             Self::Light => 300,
-            Self::Regular => 400,
+            Self::Regular | Self::Code => 400,
             Self::Medium => 500,
         }
     }
 
     #[must_use]
     pub const fn file(self) -> &'static [u8] {
-        let [light, regular, medium] = YuragiTypography::FILES;
+        let [light, regular, medium, code] = YuragiTypography::FILES;
         match self {
             Self::Light => light,
             Self::Regular => regular,
             Self::Medium => medium,
+            Self::Code => code,
         }
     }
 

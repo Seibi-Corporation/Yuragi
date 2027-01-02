@@ -267,7 +267,7 @@ impl EditorScreen {
                 return Some(EditorAction::Learn);
             }
             DocumentKeys::answer(ui, state, document);
-            EditorPanels::keys(ui, texts, state);
+            EditorPanels::keys(ui, texts, state, library);
         }
         let opens = wants_library.then_some(EditorAction::OpenLibrary);
         leaves.then_some(EditorAction::Leave).or(opens)

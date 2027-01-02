@@ -46,5 +46,9 @@
   "readingRadial": "Von der Mitte nach außen",
   "readingOrganic": "Lose, nah bei den Verbundenen",
   "readingCircle": "Im Kreis",
-  "readingGrid": "In Reihen"
+  "readingGrid": "In Reihen",
+  "readingAsText": "Als Mermaid-Text kopieren",
+  "readingAsTextAbout": "Das Diagramm als Text, den GitHub, Notion und andere wieder zeichnen.",
+  "readingCopied": "Der Text des Diagramms ist kopiert.",
+  "readingNothing": "Es gibt noch nichts als Text zu kopieren."
 }
