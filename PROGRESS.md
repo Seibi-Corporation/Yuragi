@@ -584,6 +584,42 @@ A system apart, in its own group of the library, in blocks and pixels.
   one, and the ones that tell the least leave first. `Ctrl+Shift+H` shows them, and
   going back is one more change that can be undone.
 
+**Batch 17d, presenting**
+
+- Moments in the timeline: where the camera looks, what the subtitle says and the note of
+  who speaks. The camera pulls back a little in a long trip.
+- While it is presented there are a light and a pencil, and the notes go in another
+  window that is never exported.
+
+**Batch 17e, maps, lanes and themes**
+
+- A mind map keeps itself in order and is written with the keyboard: `Tab` adds a branch
+  and `Enter` a neighbor. `Ctrl+Shift+I` starts one.
+- Lanes hold the steps of a process, and stay together when one moves or grows.
+- Six themes for the whole diagram. Their words can be read in all of them.
+
+**Batch 17f, links, a checker and live data**
+
+- A figure opens a page of the internet, also from the PDF and the SVG. A note can be only
+  for who draws. A small map shows where the view is.
+- `F7` looks for what could be better, as words that are cut or a figure that nobody
+  joined, and fixes what it can.
+- The figures follow a workbook or a table, by their name. A file is never read until the
+  person says yes, because who opens a diagram may not be who made it.
+
+**Batch 17g, tools**
+
+- Code in a figure, with a color for each kind of word, in any language.
+- The diagram is copied as a text of Mermaid with `Alt+M`, and it comes back the same.
+- A plan with tasks that wait for others. What cannot be late is marked, and it is drawn
+  day by day when it is used.
+- The rhythm of a song is found and shown, what is dragged stops on it, and the movements
+  can go one to each beat.
+- The lines of a circuit have a ruler of time. At any instant they say what they were and
+  how often they repeat.
+- Any diagram can be drawn by hand, with written letters. The same line always trembles in
+  the same way.
+
 ## Not in the first version
 
 Working together online, and a mobile app.

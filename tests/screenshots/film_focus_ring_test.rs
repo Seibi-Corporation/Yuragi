@@ -50,7 +50,7 @@ fn an_empty_timeline_shows_its_ring() {
 fn every_sound_of_the_timeline_shows_its_ring() {
     // The timeline has 10 of its own, 3 bars, 7 movements and 3 sounds. The
     // fields of the one that is selected are 10.
-    walk(Scene::open_sounds, 86);
+    walk(Scene::open_sounds, 87);
 }
 
 #[test]

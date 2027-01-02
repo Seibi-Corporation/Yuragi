@@ -76,7 +76,7 @@ fn every_control_of_the_inspector_shows_its_ring() {
 #[test]
 fn every_control_of_the_background_shows_its_ring() {
     // The ones of the drawn diagram, 8 colors and 3 patterns.
-    walk(Scene::open_background, 71);
+    walk(Scene::open_background, 72);
 }
 
 #[test]
@@ -121,7 +121,7 @@ fn every_control_of_the_animations_shows_its_ring() {
 #[test]
 fn every_shortcut_shows_its_ring() {
     // The search, 29 actions and done.
-    walk(Scene::open_shortcuts, 52);
+    walk(Scene::open_shortcuts, 53);
 }
 
 #[test]
