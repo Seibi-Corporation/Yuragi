@@ -990,5 +990,30 @@
   "motionUseMove": "use",
   "@motionUseMove": {
     "description": "A piece of the timeline: at that moment the object does what it does when it is pressed. In the code of the timeline it is written the same."
+  },
+  "motionRhythm": "Show the rhythm",
+  "@motionRhythm": {
+    "description": "Marks where a song is tapped with the foot"
+  },
+  "motionRhythmPace": "{pace} beats per minute. What is dragged stops on them.",
+  "@motionRhythmPace": {
+    "description": "How fast a song goes",
+    "placeholders": {
+      "pace": {
+        "type": "String"
+      }
+    }
+  },
+  "motionRhythmNone": "No clear rhythm is heard here.",
+  "@motionRhythmNone": {
+    "description": "A sound without rhythm, as a voice"
+  },
+  "motionRhythmNear": "Movements to the nearest beat",
+  "@motionRhythmNear": {
+    "description": "Moves the animations of the timeline to the rhythm"
+  },
+  "motionRhythmEach": "One movement on each beat",
+  "@motionRhythmEach": {
+    "description": "Puts the animations one on each beat, in their order"
   }
 }

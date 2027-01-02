@@ -157,5 +157,11 @@
   "chipsTakeOut": "Sacar el circuito",
   "chipsBuzzer": "Zumbador",
   "chipsTone": "Tono (Hz)",
-  "chipsBuzzerHint": "Suena mientras su línea está encendida. La que se llama note recibe un número: 69 es un la, y cada uno más es medio tono más agudo."
+  "chipsBuzzerHint": "Suena mientras su línea está encendida. La que se llama note recibe un número: 69 es un la, y cada uno más es medio tono más agudo.",
+  "chipsTimesMore": "Ver más tiempo",
+  "chipsTimesLess": "Ver menos tiempo, más grande",
+  "chipsTimesLive": "Seguir el reloj",
+  "chipsTimesInstant": "Instante que se mira: {seconds} segundos",
+  "chipsSeconds": "{seconds} s",
+  "chipsPeriod": "{seconds} s, {often} Hz"
 }

@@ -87,3 +87,8 @@ fn the_moments_show_their_ring() {
 fn the_presentation_of_a_moment_shows_its_ring() {
     walk(Scene::open_beat_show, 8);
 }
+
+#[test]
+fn the_rhythm_shows_its_ring() {
+    walk(Scene::open_rhythm, 86);
+}

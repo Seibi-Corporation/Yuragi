@@ -140,5 +140,11 @@
   "chipsTakeOut": "Estrarre il circuito",
   "chipsBuzzer": "Cicalino",
   "chipsTone": "Tono (Hz)",
-  "chipsBuzzerHint": "Suona finché la sua linea è accesa. Quella chiamata nota prende un numero: 69 è un la, e ognuno in più è mezzo tono più alto."
+  "chipsBuzzerHint": "Suona finché la sua linea è accesa. Quella chiamata nota prende un numero: 69 è un la, e ognuno in più è mezzo tono più alto.",
+  "chipsTimesMore": "Mostra più tempo",
+  "chipsTimesLess": "Mostra meno tempo, più grande",
+  "chipsTimesLive": "Segui l’orologio",
+  "chipsTimesInstant": "Istante osservato: {seconds} secondi",
+  "chipsSeconds": "{seconds} s",
+  "chipsPeriod": "{seconds} s, {often} Hz"
 }

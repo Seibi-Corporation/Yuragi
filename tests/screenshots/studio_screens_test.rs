@@ -161,3 +161,8 @@ fn editor_recording() {
     every_scene("editor_record_strip", Scene::open_record_strip);
     every_scene("library_record", Scene::open_record_float);
 }
+
+#[test]
+fn editor_rhythm() {
+    every_scene("editor_rhythm", Scene::open_rhythm);
+}

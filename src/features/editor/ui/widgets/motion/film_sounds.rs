@@ -94,6 +94,10 @@ impl FilmSounds<'_> {
             let loud = if clip.is_muted { clip.volume / YuragiMotion::HUNDRED } else { loud };
             clip.sound.peak(time(from), time(to)).map(|end| end * loud)
         });
+        for tap in clip.taps() {
+            let line = Stroke::new(YuragiCanvas::CONNECTOR, colors.selection);
+            inside.vline(ruler.x(tap), wave.y_range(), line);
+        }
         // It is read also when its start is out of view.
         let left = place.left().max(ruler.area.left()) + YuragiSpacing::GAP_8;
         let words = pos2(left, place.top() + title.line / 2.0 + thick);

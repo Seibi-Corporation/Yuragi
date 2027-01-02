@@ -112,7 +112,9 @@ impl YuragiSizes {
     pub const FILM_TICK: f32 = 56.0;
     /// The rows of a diagram of times, their names, and how much of the window
     /// they can take.
-    pub const TIMES_ROW: f32 = 32.0;
+    pub const TIMES_ROW: f32 = 40.0;
+    /// The least room between two times of the ruler.
+    pub const TIMES_TICK: f32 = 64.0;
     pub const TIMES_NAMES: f32 = 112.0;
     pub const TIMES_MOST: f32 = 0.4;
     /// The list of the speeds.

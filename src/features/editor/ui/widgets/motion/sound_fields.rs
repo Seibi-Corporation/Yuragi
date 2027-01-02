@@ -1,11 +1,12 @@
 use egui::{Frame, ScrollArea, Ui};
 
 use super::super::super::super::data::models::{Film, FilmGrip, FilmPiece, SoundClip};
+use super::super::super::super::data::services::PulseFinder;
 use super::super::super::state::EditorState;
 use crate::core::l10n::YuragiTexts;
-use crate::core::theme::{YuragiSpacing, YuragiTypography};
+use crate::core::theme::{YuragiColors, YuragiSpacing, YuragiTypography};
 use crate::core::widgets::{
-    YuragiButton, YuragiButtonVariant, YuragiNumberField, YuragiText, YuragiTextField,
+    YuragiButton, YuragiButtonVariant, YuragiCheck, YuragiNumberField, YuragiText, YuragiTextField,
 };
 
 /// What can be set in the selected sound.
@@ -65,6 +66,7 @@ fn fields(ui: &mut Ui, texts: &YuragiTexts, state: &mut EditorState, clip: &Soun
             state.nudge_piece(piece, grip, by);
         }
     }
+    rhythm(ui, texts, state, clip);
     if press(ui, texts.motion_sound_cut, YuragiButtonVariant::Secondary) {
         state.cut_sound();
     }
@@ -74,4 +76,27 @@ fn fields(ui: &mut Ui, texts: &YuragiTexts, state: &mut EditorState, clip: &Soun
     if press(ui, texts.motion_film_remove, YuragiButtonVariant::Text) {
         state.remove_piece(piece);
     }
+}
+
+/// Where the song is tapped with the foot, and who goes with it.
+fn rhythm(ui: &mut Ui, texts: &YuragiTexts, state: &mut EditorState, clip: &SoundClip) {
+    if YuragiCheck::new(texts.motion_rhythm, clip.pulses.is_some()).show(ui).clicked() {
+        state.turn_rhythm();
+    }
+    let Some(pulses) = &clip.pulses else { return };
+    let words = PulseFinder::pace(pulses).map_or_else(
+        || texts.motion_rhythm_none.to_owned(),
+        |pace| texts.motion_rhythm_pace(&pace.round().to_string()),
+    );
+    let muted = YuragiColors::of(ui.ctx()).muted;
+    YuragiText::new(&words, YuragiTypography::CAPTION).color(muted).show(ui);
+    if pulses.is_empty() {
+        return;
+    }
+    for (words, is_each) in [(texts.motion_rhythm_near, false), (texts.motion_rhythm_each, true)] {
+        if YuragiButton::new(words, YuragiButtonVariant::Secondary).show(ui).clicked() {
+            state.follow_rhythm(is_each);
+        }
+    }
+    ui.add_space(YuragiSpacing::GAP_4);
 }

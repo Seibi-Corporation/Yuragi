@@ -113,7 +113,10 @@ impl YuragiMotion {
     /// The speeds of a test.
     pub const PACES: [f32; 5] = [0.1, 0.25, 0.5, 1.0, 4.0];
     /// How many seconds a diagram of times shows.
-    pub const TIMES_SPAN: f64 = 8.0;
+    pub const TIMES_SPANS: [f64; 7] = [0.5, 1.0, 2.0, 4.0, 8.0, 20.0, 60.0];
+    /// The one of them that is seen first, and each how much a time is written.
+    pub const TIMES_FIRST: usize = 4;
+    pub const TIMES_TICKS: [f64; 8] = [0.05, 0.1, 0.25, 0.5, 1.0, 2.0, 5.0, 10.0];
     /// How many times a second a clock can go.
     pub const CLOCK_FASTEST: f32 = 1000.0;
     pub const CLOCK_SLOWEST: f32 = 0.05;

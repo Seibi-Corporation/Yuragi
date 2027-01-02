@@ -1,4 +1,6 @@
-use super::{Film, FilmGrip, Sound};
+use std::sync::Arc;
+
+use super::{Film, FilmGrip, FilmPiece, Sound};
 use crate::core::theme::YuragiMotion;
 
 /// A sound in its place of the timeline: all of it, or a stretch.
@@ -18,6 +20,9 @@ pub struct SoundClip {
     pub comes: f32,
     pub goes: f32,
     pub is_muted: bool,
+    /// The seconds of the sound where it is tapped with the foot, when they
+    /// are in view.
+    pub pulses: Option<Arc<[f32]>>,
 }
 
 impl SoundClip {
@@ -27,6 +32,13 @@ impl SoundClip {
     #[must_use]
     pub const fn end(&self) -> f32 {
         self.start + self.seconds
+    }
+
+    /// The moments of the timeline where its pulses are heard.
+    pub fn taps(&self) -> impl Iterator<Item = f32> + '_ {
+        let all = self.pulses.iter().flat_map(|pulses| pulses.iter());
+        let within = self.from..self.from + self.seconds;
+        all.filter(move |pulse| within.contains(pulse)).map(|pulse| pulse - self.from + self.start)
     }
 
     /// How loud it is at a moment, where one is as it came.
@@ -89,6 +101,7 @@ impl Film {
             comes: 0.0,
             goes: 0.0,
             is_muted: false,
+            pulses: None,
         });
         self.make_room(start + seconds);
         Some(id)
@@ -187,6 +200,33 @@ impl Film {
         let end = self.sounds.last().map_or(0.0, SoundClip::end);
         self.make_room(end);
         Some(id)
+    }
+
+    /// Each movement that comes while a sound is heard goes to its rhythm: to
+    /// the pulse that is nearest, or one to each pulse, in their order.
+    pub fn follow_taps(&mut self, id: u32, is_each: bool) {
+        let taps: Vec<_> = self.sound(id).map(|clip| clip.taps().collect()).unwrap_or_default();
+        let (Some(first), Some(last)) = (taps.first().copied(), taps.last().copied()) else {
+            return;
+        };
+        let mut moves: Vec<_> = self
+            .tracks
+            .iter()
+            .flat_map(|track| track.clips.iter().map(|clip| (clip.start, track.object, clip.id)))
+            .filter(|(start, ..)| *start <= last)
+            .collect();
+        moves.sort_by(|one, other| one.0.total_cmp(&other.0));
+        let nearest = |time: f32| {
+            let near = taps.iter().enumerate();
+            let near = near.min_by(|a, b| (a.1 - time).abs().total_cmp(&(b.1 - time).abs()));
+            near.map_or(0, |(index, _)| index)
+        };
+        let begins = moves.first().map_or(0, |(start, ..)| nearest(start.max(first)));
+        for (index, (start, object, clip)) in moves.into_iter().enumerate() {
+            let place = if is_each { begins + index } else { nearest(start) };
+            let Some(tap) = taps.get(place) else { break };
+            self.carry(FilmPiece::Clip(object, clip), FilmGrip::Whole, tap - start);
+        }
     }
 
     pub(super) fn has_right_sounds(&self) -> bool {

@@ -171,7 +171,8 @@ impl FilmReader<'_> {
             return Err(Kind::NoObject(word.to_owned()));
         };
         let has = self.diagram.film().sounds.iter().find(|clip| clip.name == name);
-        let sound = has.ok_or_else(|| Kind::NoObject(name.clone()))?.sound.clone();
+        let has = has.ok_or_else(|| Kind::NoObject(name.clone()))?;
+        let (sound, pulses) = (has.sound.clone(), has.pulses.clone());
         let long = sound.seconds();
         let mut clip = SoundClip {
             id: u32::try_from(self.film.sounds.len()).unwrap_or_default(),
@@ -184,6 +185,7 @@ impl FilmReader<'_> {
             comes: 0.0,
             goes: 0.0,
             is_muted: false,
+            pulses,
         };
         while let Some((word, meaning)) = line.word()? {
             match meaning {

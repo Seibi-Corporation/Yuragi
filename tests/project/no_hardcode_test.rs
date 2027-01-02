@@ -20,7 +20,7 @@ const FORBIDDEN: [&str; 10] = [
 /// Where the numbers live: the theme, and the shape of each movement or figure, which is
 /// made of nothing else. The standards of a video, a formula, an
 /// SVG and a PDF are numbers and names too.
-const HAS_NUMBERS: [&str; 24] = [
+const HAS_NUMBERS: [&str; 25] = [
     "src/core/theme/",
     "src/core/motion/",
     "src/core/video/",
@@ -44,6 +44,7 @@ const HAS_NUMBERS: [&str; 24] = [
     "src/features/editor/data/services/electric_figures.rs",
     "src/features/editor/data/services/noise_maker.rs",
     "src/features/editor/data/services/outline.rs",
+    "src/features/editor/data/services/pulse_finder.rs",
     "src/features/editor/data/services/skin_maker.rs",
 ];
 

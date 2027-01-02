@@ -5,7 +5,7 @@ use base64::prelude::BASE64_STANDARD;
 use serde::{Deserialize, Serialize};
 
 use super::super::models::{Diagram, KeptNoise, NoiseId, Sound, SoundClip};
-use super::SoundReader;
+use super::{PulseFinder, SoundReader};
 
 /// The sounds of a diagram as they are written in a file.
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -48,6 +48,9 @@ struct ClipEntry {
     goes: f32,
     #[serde(default)]
     muted: bool,
+    /// Its rhythm is in view: it is found again when it is opened.
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    rhythm: bool,
 }
 
 impl SoundsFile {
@@ -79,6 +82,7 @@ impl SoundsFile {
                 comes: clip.comes,
                 goes: clip.goes,
                 muted: clip.is_muted,
+                rhythm: clip.pulses.is_some(),
             }
         });
         let clips: Vec<_> = clips.collect();
@@ -101,10 +105,12 @@ impl SoundsFile {
             all.collect::<Option<Vec<_>>>()
         })?;
         let clips = self.clips.into_iter().map(|clip| {
+            let sound = sounds.get(clip.sound)?;
             Some(SoundClip {
+                pulses: clip.rhythm.then(|| PulseFinder::find(sound.wave())),
                 id: clip.id,
                 name: clip.name,
-                sound: sounds.get(clip.sound)?.clone(),
+                sound: sound.clone(),
                 start: clip.start,
                 from: clip.from,
                 seconds: clip.seconds,

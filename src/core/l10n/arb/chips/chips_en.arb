@@ -724,5 +724,47 @@
   "chipsBuzzerHint": "It sounds while its line is on. The one called note takes a number: 69 is an A, and each one more is half a tone higher.",
   "@chipsBuzzerHint": {
     "description": "How a buzzer works"
+  },
+  "chipsTimesMore": "See more time",
+  "@chipsTimesMore": {
+    "description": "Shows more seconds of the lines of a circuit"
+  },
+  "chipsTimesLess": "See less time, larger",
+  "@chipsTimesLess": {
+    "description": "Shows fewer seconds of the lines of a circuit"
+  },
+  "chipsTimesLive": "Follow the clock",
+  "@chipsTimesLive": {
+    "description": "Goes back to what happens now"
+  },
+  "chipsTimesInstant": "Instant that is looked at: {seconds} seconds",
+  "@chipsTimesInstant": {
+    "description": "The ruler of time of a circuit, for who hears it",
+    "placeholders": {
+      "seconds": {
+        "type": "String"
+      }
+    }
+  },
+  "chipsSeconds": "{seconds} s",
+  "@chipsSeconds": {
+    "description": "A time in seconds, short",
+    "placeholders": {
+      "seconds": {
+        "type": "String"
+      }
+    }
+  },
+  "chipsPeriod": "{seconds} s, {often} Hz",
+  "@chipsPeriod": {
+    "description": "How long a signal takes to repeat itself, and how many times in a second",
+    "placeholders": {
+      "seconds": {
+        "type": "String"
+      },
+      "often": {
+        "type": "String"
+      }
+    }
   }
 }

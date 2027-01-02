@@ -140,5 +140,11 @@
   "chipsTakeOut": "Schaltung herausholen",
   "chipsBuzzer": "Summer",
   "chipsTone": "Ton (Hz)",
-  "chipsBuzzerHint": "Er klingt, solange seine Leitung an ist. Der namens Note nimmt eine Zahl: 69 ist ein A, und jede weitere ist einen Halbton höher."
+  "chipsBuzzerHint": "Er klingt, solange seine Leitung an ist. Der namens Note nimmt eine Zahl: 69 ist ein A, und jede weitere ist einen Halbton höher.",
+  "chipsTimesMore": "Mehr Zeit zeigen",
+  "chipsTimesLess": "Weniger Zeit, größer",
+  "chipsTimesLive": "Der Uhr folgen",
+  "chipsTimesInstant": "Betrachteter Zeitpunkt: {seconds} Sekunden",
+  "chipsSeconds": "{seconds} s",
+  "chipsPeriod": "{seconds} s, {often} Hz"
 }

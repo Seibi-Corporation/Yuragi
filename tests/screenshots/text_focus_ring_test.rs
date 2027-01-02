@@ -54,7 +54,7 @@ fn every_key_of_a_device_shows_its_ring() {
 #[test]
 fn the_time_of_a_circuit_shows_its_ring() {
     // Stop, go on, one beat, the speed and the times.
-    walk(Scene::open_times, 5);
+    walk(Scene::open_times, 8);
 }
 
 #[test]

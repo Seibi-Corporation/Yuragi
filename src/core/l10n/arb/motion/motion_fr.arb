@@ -165,5 +165,10 @@
   "motionNoiseFile": "un fichier à moi…",
   "motionNoiseHear": "L’écouter",
   "motionNoiseList": "Son",
-  "motionUseMove": "utiliser"
+  "motionUseMove": "utiliser",
+  "motionRhythm": "Montrer le rythme",
+  "motionRhythmPace": "{pace} battements par minute. Ce que tu fais glisser s’y arrête.",
+  "motionRhythmNone": "On n’entend pas de rythme clair ici.",
+  "motionRhythmNear": "Mouvements au battement le plus proche",
+  "motionRhythmEach": "Un mouvement à chaque battement"
 }

@@ -83,7 +83,7 @@ fn piece(rest: &str, open: &mut Open) -> (CodeWord, usize) {
             mark.len() > 1 || after.chars().next().is_none_or(char::is_whitespace)
         })
     };
-    if NOTES.iter().any(|mark| is_note(mark)) {
+    if NOTES.iter().any(is_note) {
         return (CodeWord::Note, rest.len());
     }
     let Some(first) = rest.chars().next() else { return (CodeWord::Plain, 0) };

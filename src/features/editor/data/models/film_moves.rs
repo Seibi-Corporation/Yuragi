@@ -1,6 +1,6 @@
 //! Taking the pieces of a timeline from one place to another.
 
-use super::{Animation, Film, FilmProperty, ObjectId};
+use super::{Animation, Film, FilmProperty, ObjectId, SoundClip};
 
 /// Something of a timeline that can be taken.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
@@ -165,6 +165,13 @@ impl Film {
         }
         let others = self.sounds.iter().filter(|clip| piece != FilmPiece::Sound(clip.id));
         places.extend(others.flat_map(|clip| [clip.start, clip.end()]));
+        // And on the rhythm of a song.
+        places.extend(
+            self.sounds
+                .iter()
+                .filter(|clip| piece != FilmPiece::Sound(clip.id))
+                .flat_map(SoundClip::taps),
+        );
         let others = self.beats.iter().filter(|beat| piece != FilmPiece::Beat(beat.id));
         places.extend(others.flat_map(|beat| [beat.start, beat.end()]));
         let edges: &[f32] = match grip {

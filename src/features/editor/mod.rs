@@ -30,11 +30,12 @@ pub use data::services::{
     ImageTracer, Lanes, LibraryFile, Line, LinePath, Logic, Logo, LogoPack, MATH_EXAMPLES,
     MATH_SIGNS, MathProblem, Mermaid, Mood, MotionProblem, MotionProblemKind, MotionText,
     NoiseMaker, Outline, PackFile, PackReader, PictureReader, PictureSource, Player, Pools,
-    Processor, Prop, PropKind, Review, STORY_SIZE, Scene, Sections, Seeking, Shot, SkinMaker,
-    Snapping, SoundMixer, SoundReader, SvgProblem, SvgReader, SvgWriter, TECHS, Table, TechPlaces,
-    Telling, TextKind, TextProblem, TextProblemKind, Token, Tone, ToneMixer, Toward, Trace, Traces,
-    TruthTable, Typesetter, UnfoldWords, World, cell_at, circuit, copy_of, corner_of, cut, demo,
-    particles, picture_of, piece, scenes, story_place, story_steps, techs, unfold,
+    Processor, Prop, PropKind, PulseFinder, Review, STORY_SIZE, Scene, Sections, Seeking, Shot,
+    SkinMaker, Snapping, SoundMixer, SoundReader, SvgProblem, SvgReader, SvgWriter, TECHS, Table,
+    TechPlaces, Telling, TextKind, TextProblem, TextProblemKind, Token, Tone, ToneMixer, Toward,
+    Trace, Traces, TruthTable, Typesetter, UnfoldWords, World, cell_at, circuit, copy_of,
+    corner_of, cut, demo, particles, picture_of, piece, scenes, story_place, story_steps, techs,
+    unfold,
 };
 pub use ui::screens::{EditorAction, EditorScreen, LearnAction, LearnScreen};
 pub use ui::state::{

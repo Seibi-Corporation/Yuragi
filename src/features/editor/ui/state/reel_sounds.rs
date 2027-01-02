@@ -5,7 +5,7 @@ use egui::Context;
 use super::super::super::data::models::{
     BlockKind, Effect, Film, FilmPiece, Noise, ObjectId, Sound, SoundClip,
 };
-use super::super::super::data::services::{Player, SoundReader, Tone};
+use super::super::super::data::services::{Player, PulseFinder, SoundReader, Tone};
 use super::{Change, EditorState};
 use crate::core::errors::Failure;
 use crate::core::theme::YuragiMotion;
@@ -78,6 +78,23 @@ impl EditorState {
                 edit(clip);
             }
         });
+    }
+
+    /// Looks for the rhythm of the selected sound, or leaves it.
+    pub fn turn_rhythm(&mut self) {
+        self.change_sound(|clip| {
+            clip.pulses = match clip.pulses {
+                Some(_) => None,
+                None => Some(PulseFinder::find(clip.sound.wave())),
+            };
+        });
+        self.close_step();
+    }
+
+    /// Takes the movements to the rhythm of the selected sound.
+    pub fn follow_rhythm(&mut self, is_each: bool) {
+        let Some(FilmPiece::Sound(id)) = self.reel.selected else { return };
+        self.edit_film(None, |film| film.follow_taps(id, is_each));
     }
 
     /// Cuts the selected sound in two at this moment.

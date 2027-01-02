@@ -17,3 +17,4 @@ pub mod status_bar;
 pub mod stories_panel;
 pub mod techs_panel;
 pub mod times_panel;
+pub mod times_ruler;

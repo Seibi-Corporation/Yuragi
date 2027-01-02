@@ -73,6 +73,7 @@ mod pins_test;
 mod plan_test;
 mod play_test;
 mod player_test;
+mod pulses_test;
 mod reading_test;
 mod recents_test;
 mod recipes_test;

@@ -1,11 +1,14 @@
 //! The time of a circuit, how its lines went, and its truth table.
 
-use egui::pos2;
+use egui::{Key, pos2};
+use egui_kittest::kittest::{NodeT as _, Queryable as _};
+use yuragi::core::l10n::AppLanguage;
 use yuragi::features::editor::{
     Chip, ChipKind, EditorState, ObjectId, PinId as Id, Player, Reading, ShapeKind, TruthTable,
 };
 
 use crate::helpers::sample_logic::{draw_adder, draw_lights, gate, wire, wire_from};
+use crate::helpers::{AppHarness, Scene};
 
 /// A clock that goes this fast, and what counts it.
 fn counted(hertz: f32) -> (EditorState, ObjectId, ObjectId) {
@@ -118,4 +121,42 @@ fn a_table_that_does_not_fit_says_so() {
 
     let (state, ..) = counted(1.0);
     assert!(TruthTable::of(state.diagram()).unwrap().remembers);
+}
+
+#[test]
+fn a_line_is_measured_at_any_instant() {
+    let mut state = EditorState::default();
+    draw_lights(&mut state);
+    let mut player = Player::start(state.diagram());
+    for _ in 0..9 {
+        player.step();
+    }
+    let clock = &player.traces().all[0];
+    let now = player.now();
+    let period = clock.period(now).expect("it went up more than twice");
+    assert!((period - 1.0 / 3.0).abs() < 0.001, "{period}");
+    assert_eq!(clock.period(0.1), None);
+    assert_eq!(clock.at(-1.0), None);
+    assert_eq!(clock.at(0.0), Some(Reading::Value(0)));
+    assert_eq!(clock.at(0.2), Some(Reading::Value(1)));
+}
+
+#[test]
+fn the_ruler_stays_still_with_the_arrows() {
+    let texts = AppLanguage::English.texts();
+    let mut harness = Scene::default().open_times();
+    let ruler = |harness: &AppHarness| {
+        let all = harness.query_all_by_role(egui::accesskit::Role::Slider);
+        let names = all.filter_map(|one| one.accesskit_node().label());
+        names.into_iter().find(|name| name.starts_with("Instant")).expect("the ruler")
+    };
+    let first = ruler(&harness);
+    harness.get_by_label(&first).focus();
+    harness.run();
+    harness.key_press(Key::ArrowLeft);
+    harness.run();
+    assert_ne!(ruler(&harness), first);
+    harness.get_by_label(texts.chips_times_live).click();
+    harness.run();
+    assert_eq!(ruler(&harness), first);
 }

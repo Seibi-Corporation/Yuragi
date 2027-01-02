@@ -165,5 +165,10 @@
   "motionNoiseFile": "eine eigene Datei…",
   "motionNoiseHear": "Anhören",
   "motionNoiseList": "Ton",
-  "motionUseMove": "benutzen"
+  "motionUseMove": "benutzen",
+  "motionRhythm": "Rhythmus zeigen",
+  "motionRhythmPace": "{pace} Schläge pro Minute. Gezogenes rastet dort ein.",
+  "motionRhythmNone": "Hier ist kein klarer Rhythmus zu hören.",
+  "motionRhythmNear": "Bewegungen auf den nächsten Schlag",
+  "motionRhythmEach": "Eine Bewegung pro Schlag"
 }

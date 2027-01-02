@@ -20,6 +20,30 @@ pub struct Traces {
     pub all: Vec<Trace>,
 }
 
+impl Trace {
+    /// What it was at an instant.
+    #[must_use]
+    pub fn at(&self, time: f64) -> Option<Reading> {
+        let after = self.changes.partition_point(|(when, _)| *when <= time);
+        self.changes.get(after.checked_sub(1)?).map(|(_, reading)| *reading)
+    }
+
+    /// The seconds between the last two times that it went up, until an instant.
+    #[must_use]
+    pub fn period(&self, time: f64) -> Option<f64> {
+        if self.bits != 1 {
+            return None;
+        }
+        let rises = self.changes.iter().zip(self.changes.iter().skip(1));
+        let rises = rises.filter(|((_, was), (when, reading))| {
+            *when <= time && *reading == Reading::Value(1) && *was == Reading::Value(0)
+        });
+        let mut rises = rises.map(|(_, (when, _))| *when).rev();
+        let last = rises.next()?;
+        rises.next().map(|before| last - before).filter(|period| *period > 0.0)
+    }
+}
+
 const MOST_CHANGES: usize = 1024;
 
 impl Traces {

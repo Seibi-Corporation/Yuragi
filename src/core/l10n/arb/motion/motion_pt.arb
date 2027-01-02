@@ -165,5 +165,10 @@
   "motionNoiseFile": "um arquivo meu…",
   "motionNoiseHear": "Ouvir",
   "motionNoiseList": "Som",
-  "motionUseMove": "usar"
+  "motionUseMove": "usar",
+  "motionRhythm": "Mostrar o ritmo",
+  "motionRhythmPace": "{pace} batidas por minuto. O que você arrasta para nelas.",
+  "motionRhythmNone": "Aqui não se ouve um ritmo claro.",
+  "motionRhythmNear": "Movimentos à batida mais próxima",
+  "motionRhythmEach": "Um movimento em cada batida"
 }

@@ -51,7 +51,7 @@ impl FilmRuler {
             let time = f32::from(index) * step;
             let x = self.x(time);
             let line = Stroke::new(YuragiBorders::THIN, colors.divider);
-            painter.vline(x, self.area.center().y..=self.area.bottom(), line);
+            painter.vline(x, self.area.center().y..=self.area.bottom() - RING_ROOM, line);
             let place = pos2(x + YuragiCanvas::LIGHT_GAP * 2.0, self.area.center().y);
             let font = YuragiTypography::CAPTION.font();
             if x + YuragiSizes::FILM_TICK / 2.0 <= self.area.right() {
