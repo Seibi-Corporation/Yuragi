@@ -91,7 +91,7 @@ impl Pools {
         }
         let frame = if is_before { frame } else { frame.translate(step) };
         let new = diagram.add(kind, frame, swatch);
-        diagram.send_to_back(&[new]);
+        in_order(diagram, &Self::stack(diagram, new));
         Some(new)
     }
 
@@ -107,6 +107,7 @@ impl Pools {
         if let Some(top) = first {
             lay(&before, diagram, &stack, top, None);
         }
+        in_order(diagram, &stack);
     }
 
     /// After a step: the lanes that were together still are, and what they hold
@@ -126,6 +127,13 @@ impl Pools {
             done.extend(&stack);
             settle_stack(before, diagram, &stack);
         }
+    }
+}
+
+/// Behind everything, and the keyboard goes over them as they are read.
+fn in_order(diagram: &mut Diagram, stack: &[ObjectId]) {
+    for id in stack.iter().rev() {
+        diagram.send_to_back(&[*id]);
     }
 }
 

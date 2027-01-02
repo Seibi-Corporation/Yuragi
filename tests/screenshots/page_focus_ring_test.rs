@@ -19,53 +19,53 @@ fn a_circuit_with_a_processor_shows_its_ring() {
 #[test]
 fn a_circuit_that_is_selected_shows_its_ring() {
     // The same without the part, connect, and the 19 of several at once.
-    walk(Scene::open_circuit_selected, 88);
+    walk(Scene::open_circuit_selected, 89);
 }
 
 #[test]
 fn a_processor_in_the_easy_language_shows_its_ring() {
-    walk(Scene::open_easy_processor, 78);
+    walk(Scene::open_easy_processor, 79);
 }
 
 #[test]
 fn the_own_colors_show_their_ring() {
-    walk(Scene::open_paints, 88);
+    walk(Scene::open_paints, 89);
 }
 
 #[test]
 fn panels_in_other_places_show_their_ring() {
-    walk(Scene::open_desk, 84);
+    walk(Scene::open_desk, 85);
 }
 
 #[test]
 fn panels_in_tabs_show_their_ring() {
-    walk(Scene::open_tabs, 68);
+    walk(Scene::open_tabs, 69);
 }
 
 #[test]
 fn a_panel_under_the_canvas_shows_its_ring() {
-    walk(Scene::open_low, 48);
+    walk(Scene::open_low, 49);
 }
 
 #[test]
 fn the_pages_show_their_ring() {
-    walk(Scene::open_pages, 51);
+    walk(Scene::open_pages, 52);
     walk(Scene::open_pages_menu, 8);
 }
 
 #[test]
 fn the_layers_show_their_ring() {
-    walk(Scene::open_layers, 63);
+    walk(Scene::open_layers, 64);
 }
 
 #[test]
 fn what_goes_in_line_shows_its_ring() {
-    walk(Scene::open_order, 95);
+    walk(Scene::open_order, 96);
 }
 
 #[test]
 fn the_bar_that_looks_for_words_shows_its_ring() {
-    walk(Scene::open_seeking, 91);
+    walk(Scene::open_seeking, 92);
 }
 
 #[test]
@@ -77,13 +77,13 @@ fn the_window_that_exports_shows_its_ring() {
 #[test]
 fn what_records_shows_its_ring() {
     walk(Scene::open_record, 9);
-    walk(Scene::open_record_strip, 41);
+    walk(Scene::open_record_strip, 42);
     walk(Scene::open_record_float, 10);
 }
 
 #[test]
 fn a_link_shows_its_ring() {
-    walk(Scene::open_link, 88);
+    walk(Scene::open_link, 89);
 }
 
 /// The field, and what has those letters.
@@ -99,7 +99,7 @@ fn the_menu_of_the_right_button_shows_its_ring() {
 
 #[test]
 fn the_folded_sections_show_their_ring() {
-    walk(Scene::open_folded, 73);
+    walk(Scene::open_folded, 74);
 }
 
 #[test]

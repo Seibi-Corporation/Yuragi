@@ -9,6 +9,7 @@ use super::canvas::{follow, object_id, open_menu, press};
 use super::idea_keys;
 use super::in_view::InView;
 use crate::core::l10n::YuragiTexts;
+use crate::core::theme::YuragiSpacing;
 
 /// Draws the shapes and lets them be chosen, moved and written on. Returns the
 /// one with the keyboard.
@@ -34,7 +35,8 @@ pub fn show(
         // Of a lane, only its name: what is over it is chosen with a box.
         let area = if shape.kind.is_lane() {
             let name = Pools::name_of(shape.kind, shape.frame).size();
-            Rect::from_min_size(frame.min, name * state.camera.zoom())
+            // Apart from the one beside it, or its ring would go over it.
+            Rect::from_min_size(frame.min, name * state.camera.zoom()).shrink(YuragiSpacing::GAP_4)
         } else {
             frame
         };

@@ -117,6 +117,10 @@ impl EditorState {
             join(diagram, from, id, swatch, is_main);
             id
         });
+        if let Some(shape) = self.diagram.shape(id) {
+            let frame = shape.frame;
+            self.camera.glide(|camera| camera.reveal(frame));
+        }
         // Without a step between: it is born with its words.
         self.selection.set([id]);
         self.draft = Some(TextDraft { id, text: String::new(), is_new: true });

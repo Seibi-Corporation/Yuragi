@@ -94,7 +94,11 @@ pub fn show(ui: &mut Ui, texts: &YuragiTexts, state: &mut EditorState) {
         .desired_width(width)
         .align(align)
         .return_key(YuragiShortcuts::NEW_LINE);
+    // Only as tall as its words: with the height of a button they would be lower
+    // than when nobody writes.
+    let usual = std::mem::take(&mut ui.spacing_mut().interact_size.y);
     let response = ui.put(place, field);
+    ui.spacing_mut().interact_size.y = usual;
     ui.ctx().accesskit_node_builder(id, |node| node.set_label(texts.editor_text));
 
     if let Some(open) = state.draft_mut() {

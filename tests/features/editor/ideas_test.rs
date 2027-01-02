@@ -1,6 +1,9 @@
 //! Mind maps: how they put themselves in order, and their keys.
 
+use egui::accesskit::Role;
 use egui::{Key, Modifiers, Pos2, Rect, vec2};
+use egui_kittest::kittest::Queryable as _;
+use yuragi::core::l10n::AppLanguage;
 use yuragi::features::editor::{
     Diagram, DiagramFile, EditorState, IdeaSide, Ideas, ObjectId, Side,
 };
@@ -188,6 +191,21 @@ fn a_map_is_made_with_the_keyboard_alone() {
     press(&mut harness, Modifiers::NONE, Key::Tab);
     press(&mut harness, Modifiers::NONE, Key::Tab);
     assert_eq!(harness.state().editor().diagram().shapes().len(), count);
+}
+
+#[test]
+fn what_is_written_does_not_jump() {
+    let mut harness = Scene::default().open_editor();
+    press(&mut harness, Modifiers::COMMAND | Modifiers::SHIFT, Key::I);
+    press(&mut harness, Modifiers::NONE, Key::Tab);
+    type_words(&mut harness, "Comida");
+    let editor = harness.state().editor();
+    let id = editor.draft().unwrap().id;
+    let middle = editor.diagram().shape(id).unwrap().frame.center();
+    let middle = editor.camera.to_screen(middle);
+    let words = AppLanguage::English.texts().editor_text;
+    let field = harness.get_by_role_and_label(Role::MultilineTextInput, words).rect();
+    assert!((field.center().y - middle.y).abs() < 1.0, "{field} {middle}");
 }
 
 #[test]

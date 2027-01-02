@@ -47,6 +47,10 @@ pub fn answer(ui: &Ui, state: &mut EditorState, id: ObjectId) -> bool {
 /// Says if they were for the map.
 pub fn arrows(ui: &Ui, state: &mut EditorState) -> bool {
     let Some(id) = state.single_idea() else { return false };
+    // The one that is selected has the keyboard, whoever selected it.
+    if !ui.memory(|memory| memory.has_focus(object_id(id))) {
+        ui.memory_mut(|memory| memory.request_focus(object_id(id)));
+    }
     let sides = [
         (Key::ArrowUp, Side::Top),
         (Key::ArrowRight, Side::Right),

@@ -5,7 +5,7 @@ use crate::helpers::Scene;
 
 #[test]
 fn what_goes_in_order_shows_its_ring() {
-    walk(Scene::open_arranged, 98);
+    walk(Scene::open_arranged, 99);
 }
 
 #[test]
@@ -32,7 +32,7 @@ fn every_sum_shows_its_ring() {
 
 #[test]
 fn every_figure_of_uml_shows_its_ring() {
-    walk(Scene::open_uml, 70);
+    walk(Scene::open_uml, 79);
 }
 
 #[test]
@@ -67,10 +67,10 @@ fn a_formula_shows_its_ring() {
 #[test]
 fn a_mind_map_shows_its_ring() {
     // Without one selected: there, the key that walks adds a branch.
-    walk(Scene::open_ideas, 60);
+    walk(Scene::open_ideas, 63);
 }
 
 #[test]
 fn the_lanes_show_their_ring() {
-    walk(Scene::open_lane, 60);
+    walk(Scene::open_lane, 90);
 }

@@ -31,16 +31,6 @@ fn content(ui: &mut Ui, texts: &YuragiTexts, state: &mut EditorState) {
     YuragiText::new(texts.editor_background, YuragiTypography::TITLE_3).show(ui);
     ui.add_space(YuragiSpacing::GAP_8);
     let app = YuragiTheme::current(ui.ctx());
-    YuragiText::new(texts.editor_dress, YuragiTypography::LABEL).show(ui);
-    PanelTile::grid(ui, |ui| {
-        for value in YuragiDress::ALL {
-            let name = dress_name(value, texts);
-            if PanelTile::dress(ui, value, color, name, value == dress).clicked() {
-                state.set_background(Background { dress: value, ..background });
-            }
-        }
-    });
-    ui.add_space(YuragiSpacing::GAP_12);
     let colors = YuragiBackdrop::ALL.map(|value| {
         let on_it = YuragiColors::for_theme(value.theme(app));
         let outline = YuragiColors::for_theme(app).border;
@@ -65,6 +55,16 @@ fn content(ui: &mut Ui, texts: &YuragiTexts, state: &mut EditorState) {
     if let Some(pattern) = group.show(ui, pattern) {
         state.set_background(Background { pattern, ..background });
     }
+    ui.add_space(YuragiSpacing::GAP_12);
+    YuragiText::new(texts.editor_dress, YuragiTypography::LABEL).show(ui);
+    PanelTile::grid(ui, |ui| {
+        for value in YuragiDress::ALL {
+            let name = dress_name(value, texts);
+            if PanelTile::dress(ui, value, color, name, value == dress).clicked() {
+                state.set_background(Background { dress: value, ..background });
+            }
+        }
+    });
     if state.can_arrange() {
         ui.add_space(YuragiSpacing::GAP_16);
         ArrangeFields::show(ui, texts, state);
