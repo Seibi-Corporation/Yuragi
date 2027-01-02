@@ -227,7 +227,7 @@ fn frame(ui: &mut Ui, name: &str) -> (Response, Rect) {
     let wide = if is_row {
         // As many as fit, and all of them fill the row.
         let all = ui.max_rect().width();
-        let count = columns(all);
+        let count = columns(all).max(1.0);
         ((all - YuragiSpacing::GAP_4 * (count - 1.0)) / count).floor() - 0.5
     } else {
         ui.available_width()

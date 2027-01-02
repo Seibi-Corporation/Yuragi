@@ -27,7 +27,7 @@ impl SeekBar {
             .corner_radius(YuragiRadius::PANEL)
             .inner_margin(YuragiSpacing::GAP_12);
         let gap = YuragiSpacing::GAP_12;
-        let width = YuragiSizes::SEEK.min(view.width() - 2.0 * (gap + gap));
+        let width = YuragiSizes::SEEK.min(view.width() - 2.0 * (gap + gap)).max(0.0);
         let area = Area::new(Id::unique("yuragi_seek")).order(Order::Middle).constrain_to(view);
         let corner = view.right_top() + vec2(-gap, gap);
         area.pivot(Align2::RIGHT_TOP).fixed_pos(corner).show(ctx, |ui| {

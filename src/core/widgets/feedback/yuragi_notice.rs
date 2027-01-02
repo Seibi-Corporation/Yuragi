@@ -98,7 +98,7 @@ impl<'a> YuragiNotice<'a> {
                     ui.vertical(|ui| {
                         // In line with the word of the button.
                         ui.add_space(YuragiSpacing::GAP_8);
-                        ui.set_max_width(ui.available_width() - room);
+                        ui.set_max_width((ui.available_width() - room).max(YuragiSizes::CONTROL));
                         ui.horizontal_top(row);
                     });
                     let acted = action.is_some_and(|action| secondary(action).show(ui).clicked());

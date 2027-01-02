@@ -148,6 +148,16 @@ impl DeskState {
         self.size_within(kind, self.spot(kind).size.unwrap_or(usual))
     }
 
+    /// How wide it can be at a side: the canvas and the one of the other side
+    /// need their part of what is left.
+    #[must_use]
+    pub fn beside(&self, place: DeskPlace, kind: PanelKind, size: f32, left: f32) -> f32 {
+        let other = if place == DeskPlace::Left { self.front(DeskPlace::Right) } else { None };
+        let other = other.map_or(0.0, Self::least);
+        let most = left - other - YuragiSizes::CANVAS_LEAST;
+        if place == DeskPlace::Bottom { size } else { size.min(most.max(Self::least(kind))) }
+    }
+
     /// Neither so small that it is not used, nor so large that the canvas goes.
     fn size_within(&self, kind: PanelKind, size: f32) -> f32 {
         let room = self.room.map_or(vec2(size, size) * 2.0, |room| room.size());

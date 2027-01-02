@@ -26,6 +26,8 @@ pub struct DeskPanels<'a> {
     pub library: &'a mut LibraryState,
     pub desk: &'a mut DeskState,
     pub side: Side,
+    /// The ones over the canvas in this picture.
+    pub over: Vec<PanelKind>,
     /// The person wants the library.
     pub wants_library: bool,
 }
@@ -36,14 +38,22 @@ impl DeskPanels<'_> {
         self.desk.room = Some(ui.available_rect_before_wrap());
         let open: Vec<_> = PanelKind::ALL.into_iter().filter(|kind| self.is_open(*kind)).collect();
         self.desk.update(&open);
-        for place in [DeskPlace::Bottom, DeskPlace::Left, DeskPlace::Right] {
-            self.dock(ui, place);
+        // One that is moved goes to its new place in the next picture, or it
+        // would be twice in this one.
+        self.over = self.desk.at(DeskPlace::Loose);
+        let places = [DeskPlace::Bottom, DeskPlace::Left, DeskPlace::Right];
+        for (place, kinds, front) in
+            places.map(|place| (place, self.desk.at(place), self.desk.front(place)))
+        {
+            if let Some(front) = front {
+                self.dock(ui, place, &kinds, front);
+            }
         }
     }
 
     /// The ones over the canvas, and the one that goes with the pointer.
     pub fn loose(&mut self, ctx: &Context) {
-        for kind in self.desk.at(DeskPlace::Loose) {
+        for kind in std::mem::take(&mut self.over) {
             self.window(ctx, kind);
         }
         self.ghost(ctx);
@@ -66,10 +76,9 @@ impl DeskPanels<'_> {
         }
     }
 
-    fn dock(&mut self, ui: &mut Ui, place: DeskPlace) {
-        let kinds = self.desk.at(place);
-        let Some(front) = self.desk.front(place) else { return };
+    fn dock(&mut self, ui: &mut Ui, place: DeskPlace, kinds: &[PanelKind], front: PanelKind) {
         let size = self.desk.size(front, self.usual(front, place, ui.ctx()));
+        let size = self.desk.beside(place, front, size, ui.available_width());
         let panel = match place {
             DeskPlace::Left => Panel::left("editor_left"),
             DeskPlace::Bottom => Panel::bottom("editor_low"),
@@ -78,7 +87,7 @@ impl DeskPanels<'_> {
         let panel = panel.exact_size(size).resizable(false).show_separator_line(false);
         panel.frame(self.frame(front)).show(ui, |ui| {
             if kinds.len() > 1 {
-                self.tabs(ui, &kinds, front);
+                self.tabs(ui, kinds, front);
             }
             self.content(ui, front, size);
             let margin = self.frame(front).inner_margin;

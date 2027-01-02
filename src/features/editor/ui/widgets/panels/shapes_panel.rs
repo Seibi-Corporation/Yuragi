@@ -215,9 +215,7 @@ fn widgets(ui: &mut Ui, texts: &YuragiTexts, state: &mut EditorState, library: &
     PanelTile::grid(ui, |ui| {
         for (index, widget) in library.widgets().iter().enumerate() {
             let remove = texts.editor_widget_remove(&widget.name);
-            // The number, because two widgets can have the same name.
-            let tile = |ui: &mut Ui| PanelTile::widget(ui, widget, &remove);
-            let (response, is_removed) = ui.push_id(index, tile).inner;
+            let (response, is_removed) = PanelTile::widget(ui, widget, &remove);
             answer(ui, &response, state, || NewObject::Widget(widget.content.clone()));
             if is_removed {
                 removed = Some(index);

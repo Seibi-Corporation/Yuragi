@@ -100,7 +100,8 @@ impl EditorPanels {
             return StudioPanels::show(self, ui, texts, state, library, desk);
         }
         let (panels, mut wants_library) = (self, false);
-        let mut all = DeskPanels { panels, texts, state, library, desk, side, wants_library };
+        let over = Vec::new();
+        let mut all = DeskPanels { panels, texts, state, library, desk, side, over, wants_library };
         all.docks(ui);
         let background = YuragiColors::of(ui.ctx()).background;
         CentralPanel::default()

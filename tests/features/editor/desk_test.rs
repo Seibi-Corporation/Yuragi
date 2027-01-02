@@ -5,6 +5,7 @@ use std::rc::Rc;
 
 use egui::{Key, Modifiers, Pos2, Rect, pos2, vec2};
 use egui_kittest::kittest::Queryable as _;
+use yuragi::core::theme::YuragiSizes;
 use yuragi::features::editor::{
     Desk, DeskPlace, DeskRepository, DeskState, FileDeskRepository, PanelKind,
 };
@@ -168,4 +169,18 @@ fn a_file_that_says_nothing_is_as_it_came() {
     desk.change(PanelKind::Blocks, |spot| spot.place = DeskPlace::Left);
     file.save(&desk);
     assert_eq!(file.load(), desk);
+}
+
+#[test]
+fn the_panels_of_both_sides_leave_room_to_draw() {
+    for width in [640.0, 1000.0, 1600.0] {
+        let scene = Scene { size: egui::vec2(width, 700.0), ..Scene::default() };
+        let mut harness = scene.open_selected();
+        let desk = harness.state_mut().desk_mut();
+        desk.resize(PanelKind::Shapes, width);
+        desk.resize(PanelKind::Selection, width);
+        harness.run();
+        let canvas = view(&harness);
+        assert!(canvas.width() >= YuragiSizes::CANVAS_LEAST, "{width}: {canvas:?}");
+    }
 }

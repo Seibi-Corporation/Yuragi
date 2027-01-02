@@ -202,6 +202,8 @@ impl YuragiSizes {
     pub const DESK_LOWEST: f32 = 168.0;
     /// The most of the room that a side takes.
     pub const DESK_MOST: f32 = 0.6;
+    /// What the panels of both sides always leave for the canvas.
+    pub const CANVAS_LEAST: f32 = 160.0;
     /// How solid the place is where a panel would be left.
     pub const GHOST: f32 = 0.75;
     /// What an arrow moves something that is larger than its place.

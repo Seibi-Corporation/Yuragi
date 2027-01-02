@@ -3,7 +3,7 @@
 use egui::{Key, Modifiers};
 use egui_kittest::kittest::Queryable as _;
 use yuragi::core::l10n::AppLanguage;
-use yuragi::features::editor::EditorState;
+use yuragi::features::editor::{DeskPlace, EditorState, PanelKind};
 
 use crate::helpers::{AppHarness, Scene};
 
@@ -57,4 +57,27 @@ fn the_keys_group_and_ungroup() {
     harness.key_press_modifiers(Modifiers::COMMAND | Modifiers::SHIFT, Key::G);
     harness.run();
     assert!(!editor(&harness).can_ungroup());
+}
+
+#[test]
+fn the_widgets_fit_in_a_wide_panel() {
+    let texts = AppLanguage::English.texts();
+    let mut harness = Scene::default().open_sample();
+    for _ in 0..4 {
+        harness.key_press_modifiers(Modifiers::COMMAND, Key::A);
+        harness.run();
+        press_label(&mut harness, texts.editor_widget_save);
+    }
+    let desk = harness.state_mut().desk_mut();
+    desk.put(PanelKind::Shapes, DeskPlace::Left);
+    for width in [120.0, 260.0, 420.0, 600.0] {
+        harness.state_mut().desk_mut().resize(PanelKind::Shapes, width);
+        harness.run();
+        let count = harness.state().library().widgets().len();
+        let remove = texts.editor_widget_remove("Switch");
+        let removes = harness.get_all_by_label(&remove);
+        let places: Vec<_> = removes.map(|node| node.rect()).collect();
+        assert_eq!(places.len(), count);
+        assert!(places.iter().all(|place| place.right() <= width), "{width}: {places:?}");
+    }
 }
