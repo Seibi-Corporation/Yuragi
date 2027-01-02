@@ -79,10 +79,10 @@ fn an_installer_that_is_not_the_one_of_the_news_is_never_kept() {
     let folder = tempfile::tempdir().unwrap();
     let ctx = Context::default();
     let page = Page::default();
-    page.files.borrow_mut().insert("yuragi_instalador.exe", b"abc".to_vec());
+    page.files.borrow_mut().insert("yuragi_installer.exe", b"abc".to_vec());
     let place = folder.path().join("updates");
     let mut repository = FileUpdateRepository::new(Box::new(page), Some(place.clone()));
-    let kept = place.join("yuragi_instalador.exe");
+    let kept = place.join("yuragi_installer.exe");
     for (sha256, is_right) in [("00".repeat(32), false), (String::new(), false), (ABC.into(), true)]
     {
         repository.bring(&ctx);

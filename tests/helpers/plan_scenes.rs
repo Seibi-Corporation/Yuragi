@@ -9,12 +9,12 @@ pub fn tasks() -> Plan {
     let task = |name: &str, days, after, done| Task { name: name.to_owned(), days, after, done };
     Plan {
         tasks: vec![
-            task("Hablar con quien lo usa", 4, None, 100),
-            task("Dibujar las pantallas", 5, Some(0), 60),
-            task("Elegir los colores", 2, Some(0), 100),
-            task("Programar", 9, Some(1), 0),
-            task("Probar", 4, Some(3), 0),
-            task("Entregar", 0, Some(4), 0),
+            task("Talk with who uses it", 4, None, 100),
+            task("Draw the screens", 5, Some(0), 60),
+            task("Choose the colors", 2, Some(0), 100),
+            task("Write the code", 9, Some(1), 0),
+            task("Test it", 4, Some(3), 0),
+            task("Deliver it", 0, Some(4), 0),
         ],
         is_marked: true,
         repeats: false,

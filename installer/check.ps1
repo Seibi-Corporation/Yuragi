@@ -3,7 +3,7 @@
 $ErrorActionPreference = 'Stop'
 function Assert($is_right, $words) { if (-not $is_right) { throw "wrong: $words" } else { "right: $words" } }
 
-$setup = Get-Item build/installer/*_Instalador.exe
+$setup = Get-Item build/installer/*_Installer.exe
 $place = Join-Path $env:TEMP 'yuragi_here'
 $quiet = '/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART', '/CURRENTUSER'
 $run = Start-Process $setup ($quiet + "/DIR=$place" + '/TASKS=desktopicon') -Wait -PassThru

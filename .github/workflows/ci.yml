@@ -69,7 +69,7 @@ jobs:
         shell: pwsh
       - name: What a release would say
         run: |
-          $setup = Get-Item build/installer/*_Instalador.exe
+          $setup = Get-Item build/installer/*_Installer.exe
           installer/news.ps1 $setup.Name.Split('_')[1]
         shell: pwsh
       - uses: actions/upload-artifact@v7

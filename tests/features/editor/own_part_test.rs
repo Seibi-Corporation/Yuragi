@@ -33,7 +33,7 @@ fn an_adder_is_one_part_with_its_names() {
     let (state, part) = adder_part();
     let shape = state.diagram().shape(part).unwrap();
     let pins: Vec<_> = shape.pins.iter().map(|pin| (pin.name.as_str(), pin.flow)).collect();
-    let expected = [("A", Flow::In), ("Suma", Flow::Out), ("B", Flow::In), ("Acarreo", Flow::Out)];
+    let expected = [("A", Flow::In), ("Sum", Flow::Out), ("B", Flow::In), ("Carry", Flow::Out)];
     for pin in expected {
         assert!(pins.contains(&pin), "{pins:?}");
     }
@@ -50,7 +50,7 @@ fn full_adder() -> EditorState {
     let inputs = [0.0, 100.0, 200.0].map(|y| state.add_shape(ShapeKind::Switch, pos2(-300.0, y)));
     let lamps = [0.0, 100.0].map(|y| state.add_shape(ShapeKind::Lamp, pos2(1200.0, y)));
     let [a, b, sum, carry] =
-        ["A", "B", "Suma", "Acarreo"].map(|name| (pin(&state, first, name), name));
+        ["A", "B", "Sum", "Carry"].map(|name| (pin(&state, first, name), name));
     let of = |state: &EditorState, (_, name): (u32, &str)| pin(state, second, name);
     let [a2, b2, sum2, carry2] = [a, b, sum, carry].map(|one| of(&state, one));
     wire(&mut state, inputs[0], first, a.0);

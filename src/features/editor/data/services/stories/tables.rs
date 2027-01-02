@@ -73,8 +73,8 @@ pub fn index(values: &[u8], target: u8) -> Vec<Scene> {
 }
 
 /// Who, and what each one asked for.
-const PEOPLE: [(u8, &str); 3] = [(1, "Ana"), (2, "Beto"), (3, "Caro")];
-const ORDERS: [(u8, &str); 4] = [(1, "té"), (3, "pan"), (1, "miel"), (4, "sal")];
+const PEOPLE: [(u8, &str); 3] = [(1, "Ana"), (2, "Ben"), (3, "Caro")];
+const ORDERS: [(u8, &str); 4] = [(1, "tea"), (3, "bread"), (1, "honey"), (4, "salt")];
 
 /// Each order looks for its person. The ones that find it make a new row.
 pub fn join() -> Vec<Scene> {

@@ -38,7 +38,7 @@ fn the_order_and_who_goes_change_nothing_else() {
     assert_eq!(plan.tasks[3].after, Some(2));
     plan.remove(3);
     // To test waits now for the drawing of the screens.
-    assert_eq!((plan.tasks[3].name.as_str(), plan.tasks[3].after), ("Probar", Some(2)));
+    assert_eq!((plan.tasks[3].name.as_str(), plan.tasks[3].after), ("Test it", Some(2)));
     assert_eq!(plan.days(), 13);
     while plan.add("x".to_owned()).is_some() {}
     assert_eq!(plan.tasks.len(), Plan::MOST);

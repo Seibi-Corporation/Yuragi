@@ -71,7 +71,7 @@ fn film_of_parts() {
         [pos2(200.0, 0.0), pos2(480.0, 72.0)].map(|corner| diagram.add_part(inner.clone(), corner));
     editor.replace(diagram);
     let pin = |name: &str| part.pins.iter().find(|pin| pin.name == name).unwrap().id;
-    let [a, b, sum, carry] = ["A", "B", "Suma", "Acarreo"].map(pin);
+    let [a, b, sum, carry] = ["A", "B", "Sum", "Carry"].map(pin);
     let inputs = [8.0, 76.0, 152.0].map(|y| editor.add_shape(ShapeKind::Switch, pos2(60.0, y)));
     let or = gate(editor, ChipKind::Or, 760.0, 200.0);
     let lamps = [90.0, 200.0].map(|y| editor.add_shape(ShapeKind::Lamp, pos2(940.0, y)));
@@ -126,7 +126,7 @@ fn film_of_tools() {
     film.wait(16);
     press_named(&mut film, "Tabla de verdad");
     film.wait(14);
-    for row in ["A 0 B 1, da Suma 1 Acarreo 0", "A 1 B 1, da Suma 0 Acarreo 1"] {
+    for row in ["A 0 B 1, da Sum 1 Carry 0", "A 1 B 1, da Sum 0 Carry 1"] {
         press_named(&mut film, row);
         film.wait(14);
     }

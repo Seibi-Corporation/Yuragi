@@ -31,7 +31,7 @@ fn draw(harness: &mut AppHarness) {
 fn a_widget_is_drawn_again_and_the_diagram_waits() {
     let (mut harness, stored) =
         Scene::default().open_library_with(FakeFiles::default(), sample_library());
-    open_card(&mut harness, "Foco con");
+    open_card(&mut harness, "Lamp with");
     press(&mut harness, texts().library_edit);
     assert_eq!(harness.state().screen(), AppScreen::Workshop);
     draw(&mut harness);
@@ -58,7 +58,7 @@ fn leaving_with_changes_asks_first() {
     let mut harness = Scene::default().open_workshop();
     press(&mut harness, texts().common_back);
     assert_eq!(harness.state().screen(), AppScreen::Library, "nothing changed");
-    open_card(&mut harness, "Tablero");
+    open_card(&mut harness, "Board");
     press(&mut harness, texts().library_edit);
     draw(&mut harness);
     press(&mut harness, texts().common_back);

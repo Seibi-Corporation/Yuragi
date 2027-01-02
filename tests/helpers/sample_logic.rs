@@ -65,7 +65,7 @@ pub fn draw_adder(state: &mut EditorState) -> [ObjectId; 4] {
         state.set_swatch(YuragiSwatch::Amber);
         named(state, id, name)
     };
-    let (sum, carry) = (lamp(state, 72.0, "Suma"), lamp(state, 200.0, "Acarreo"));
+    let (sum, carry) = (lamp(state, 72.0, "Sum"), lamp(state, 200.0, "Carry"));
     for (index, from) in [(1, a), (2, b)] {
         wire(state, from, xor, index);
         wire(state, from, and, index);
@@ -102,9 +102,9 @@ pub fn draw_lights(state: &mut EditorState) -> [ObjectId; 3] {
 /// A processor that writes in a screen, and a number that counts the letters.
 pub const GREETING: &str = "mov b, 0
 mov [0], 'H'
-mov [1], 'o'
-mov [2], 'l'
-mov [3], 'a'
+mov [1], 'e'
+mov [2], 'y'
+mov [3], '!'
 next:
 mov a, [b]
 out a

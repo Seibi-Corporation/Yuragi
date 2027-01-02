@@ -22,7 +22,7 @@ fn drawn(draw: impl FnOnce(&mut EditorState)) -> Diagram {
 /// Three steps that come in one after another.
 fn steps(state: &mut EditorState) {
     let mut last = state.add_shape(ShapeKind::Rounded, pos2(100.0, 100.0));
-    let texts = ["Idea", "Plan", "Listo"];
+    let texts = ["Idea", "Plan", "Done"];
     let swatches = [YuragiSwatch::Amber, YuragiSwatch::Blue, YuragiSwatch::Green];
     for (index, (text, swatch)) in texts.into_iter().zip(swatches).enumerate() {
         if index > 0 {
@@ -67,12 +67,12 @@ pub fn sample_library() -> Library {
         draw_sample(state);
     });
     let widgets = vec![
-        widget("Tablero", "Circuitos", circuit),
-        widget("Foco con interruptor", "Circuitos", lamp),
-        widget("Tres pasos", "Procesos", drawn(steps)),
-        widget("Decisión", "Procesos", sample),
-        widget("Atardecer", "", photo),
-        widget("Base de datos", "", store),
+        widget("Board", "Circuits", circuit),
+        widget("Lamp with a switch", "Circuits", lamp),
+        widget("Three steps", "Processes", drawn(steps)),
+        widget("Decision", "Processes", sample),
+        widget("Sunset", "", photo),
+        widget("Database", "", store),
     ];
     Library { widgets, ..Library::default() }
 }
@@ -117,7 +117,7 @@ impl Scene {
     /// The card of the first widget, which works.
     pub fn open_detail(self) -> AppHarness {
         let mut harness = self.open_library();
-        open_card(&mut harness, "Tablero");
+        open_card(&mut harness, "Board");
         harness
     }
 }

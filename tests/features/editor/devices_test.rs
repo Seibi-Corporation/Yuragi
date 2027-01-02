@@ -140,8 +140,8 @@ fn a_processor_writes_in_a_screen() {
         player.hold(clock, true);
         player.hold(clock, false);
     }
-    assert_eq!(written(&player, screen), ["Hola"]);
-    assert_eq!(player.reading(digits, Some(1)).unwrap().0, Reading::Value(97));
+    assert_eq!(written(&player, screen), ["Hey!"]);
+    assert_eq!(player.reading(digits, Some(1)).unwrap().0, Reading::Value(33));
 }
 
 #[test]

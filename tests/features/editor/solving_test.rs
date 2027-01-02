@@ -75,7 +75,7 @@ fn an_index_reads_less_and_a_join_keeps_only_the_pairs() {
     let pairs = last(&join).tokens.iter().filter(|token| token.key >= 20);
     assert_eq!(
         pairs.map(|one| one.words.as_str()).collect::<Vec<_>>(),
-        ["Ana té", "Caro pan", "Ana miel"]
+        ["Ana tea", "Caro bread", "Ana honey"]
     );
 }
 

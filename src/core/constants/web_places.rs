@@ -8,7 +8,8 @@ impl WebPlaces {
     /// What the last version is. The CI writes it.
     pub const NEWS: &'static str =
         "https://github.com/Seibi-Corporation/Yuragi/releases/latest/download/news.json";
-    pub const INSTALLER: &'static str = "https://github.com/Seibi-Corporation/Yuragi/releases/latest/download/yuragi_instalador.exe";
+    pub const INSTALLER: &'static str =
+        "https://github.com/Seibi-Corporation/Yuragi/releases/latest/download/yuragi_installer.exe";
     /// If it is mandatory. It is a file of the main branch, to change it by hand.
     pub const RULE: &'static str =
         "https://raw.githubusercontent.com/Seibi-Corporation/Yuragi/main/updates.json";

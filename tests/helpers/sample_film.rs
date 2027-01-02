@@ -12,7 +12,7 @@ pub fn draw_film(state: &mut EditorState) -> [ObjectId; 3] {
     let things = [
         ("Idea", ShapeKind::Ellipse, YuragiSwatch::Amber, 0.0, Recipe::Pop),
         ("Plan", ShapeKind::Rounded, YuragiSwatch::Blue, 0.8, Recipe::Slide),
-        ("Listo", ShapeKind::Diamond, YuragiSwatch::Green, 1.6, Recipe::Drop),
+        ("Done", ShapeKind::Diamond, YuragiSwatch::Green, 1.6, Recipe::Drop),
     ];
     let mut x = 0.0;
     let ids = things.map(|(name, kind, swatch, time, recipe)| {

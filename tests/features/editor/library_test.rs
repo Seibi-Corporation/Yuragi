@@ -45,7 +45,7 @@ fn a_search_minds_no_accents_capitals_or_order() {
 fn the_search_and_the_groups_filter_the_cards() {
     let mut harness = Scene::default().open_library();
     assert_eq!(cards(&harness), 6);
-    press(&mut harness, "Procesos");
+    press(&mut harness, "Processes");
     assert_eq!(cards(&harness), 2);
     press(&mut harness, texts().library_all);
     field(&harness, texts().library_search).focus();
@@ -79,21 +79,21 @@ fn a_widget_works_on_the_table_and_does_not_change() {
 fn a_new_name_and_group_are_kept_when_it_closes() {
     let (mut harness, stored) =
         Scene::default().open_library_with(FakeFiles::default(), sample_library());
-    open_card(&mut harness, "Atardecer");
+    open_card(&mut harness, "Sunset");
     field(&harness, texts().library_name).focus();
     harness.run();
     harness.key_press_modifiers(egui::Modifiers::COMMAND, Key::A);
-    field(&harness, texts().library_name).type_text("Mar");
+    field(&harness, texts().library_name).type_text("Sea");
     harness.run();
     // The page behind has one too, so the last one.
-    harness.get_all_by_label("Procesos").last().unwrap().focus();
+    harness.get_all_by_label("Processes").last().unwrap().focus();
     harness.run();
     harness.key_press(Key::Enter);
     harness.run();
     harness.key_press(Key::Escape);
     harness.run();
     let widget = stored.stored.borrow().widgets[4].clone();
-    assert_eq!((widget.name.as_str(), widget.group.as_str()), ("Mar", "Procesos"));
+    assert_eq!((widget.name.as_str(), widget.group.as_str()), ("Sea", "Processes"));
 }
 
 #[test]
@@ -135,7 +135,7 @@ fn what_is_in_view_is_shared_and_somebody_else_brings_it() {
     let files = FakeFiles::default();
     files.will_choose_file("a.yuragilib");
     let (mut harness, mine) = Scene::default().open_library_with(files.clone(), sample_library());
-    press(&mut harness, "Circuitos");
+    press(&mut harness, "Circuits");
     press(&mut harness, &texts().library_share("2"));
     harness.run();
     assert_eq!(files.proposed.borrow().as_slice(), [texts().library_share_name]);

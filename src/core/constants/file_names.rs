@@ -41,7 +41,7 @@ impl FileNames {
     pub const UPDATES: &'static str = "updates";
     /// When to speak of a new version again.
     pub const REMINDER: &'static str = "reminder.json";
-    pub const INSTALLER: &'static str = "yuragi_instalador.exe";
+    pub const INSTALLER: &'static str = "yuragi_installer.exe";
     /// What the installer leaves beside the app.
     pub const UNINSTALLER: &'static str = "unins000.exe";
     /// It asks nothing, and opens the app at the end. Each goes after a `/`.

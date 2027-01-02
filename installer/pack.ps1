@@ -5,7 +5,7 @@ $version = (cargo metadata --no-deps --format-version 1 --locked | ConvertFrom-J
 $out = 'build/installer'
 $folder = "$out/Yuragi"
 New-Item -ItemType Directory -Force "$folder/licenses" | Out-Null
-Copy-Item target/release/yuragi.exe, installer/LEEME.txt $folder
+Copy-Item target/release/yuragi.exe, installer/README.txt $folder
 Copy-Item LICENSE "$folder/licenses/yuragi.txt"
 Copy-Item installer/third_party_licenses.txt "$folder/licenses"
 Copy-Item assets/fonts/outfit/OFL.txt "$folder/licenses/outfit.txt"

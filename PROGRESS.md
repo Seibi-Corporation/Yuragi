@@ -657,6 +657,13 @@ A system apart, in its own group of the library, in blocks and pixels.
 - A new number of version in the main branch is published by itself, after the installer is
   tried.
 
+**Batch 17, all in English: version 1.1.1**
+
+- The installer is now `yuragi_installer.exe`, and the ZIP carries its notes in English. A
+  copy keeps the old name, so that the version 1.1.0 can update itself.
+- The README shows the app with seven pictures, which a test makes again when it changes.
+- The story of two tables that join has its words in English.
+
 ## Not in the first version
 
 Working together online, and a mobile app.
