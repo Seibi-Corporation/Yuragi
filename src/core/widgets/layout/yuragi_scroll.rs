@@ -55,7 +55,8 @@ impl YuragiScroll {
             ui.add_space(below);
             inside.inner
         });
-        let seen = output.inner_rect;
+        // What it took, that is less when there is little inside.
+        let seen = inner.min_rect();
         let taken = Rect::from_min_max(start, pos2(seen.right(), seen.bottom() - below));
         ui.allocate_rect(taken, Sense::hover());
         shades(ui, &output, [above > 0.0, true]);

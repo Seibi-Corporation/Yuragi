@@ -1,6 +1,6 @@
 use egui::{Color32, Rect, ScrollArea, pos2, vec2};
 use egui_kittest::Harness;
-use yuragi::core::theme::YuragiTypography;
+use yuragi::core::theme::{YuragiColors, YuragiTheme, YuragiTypography};
 use yuragi::core::widgets::YuragiScroll;
 
 const TALL: f32 = 200.0;
@@ -41,4 +41,14 @@ fn an_edge_with_something_behind_it_has_a_shadow() {
 #[test]
 fn what_fits_has_no_shadow() {
     assert_eq!(edges(0.0, TALL / 2.0), [255; 3]);
+}
+
+#[test]
+fn the_shadow_is_light_over_a_dark_panel_and_dark_over_a_light_one() {
+    for theme in [YuragiTheme::Light, YuragiTheme::Dark, YuragiTheme::HighContrast] {
+        let colors = YuragiColors::for_theme(theme);
+        let edge = colors.surface.blend(colors.shade);
+        assert!(YuragiColors::contrast(edge, colors.surface) > 1.2, "{theme:?}");
+        assert!(YuragiColors::contrast(edge, colors.text) > 4.5, "{theme:?}");
+    }
 }

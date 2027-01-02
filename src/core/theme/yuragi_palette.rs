@@ -13,7 +13,7 @@ impl YuragiPalette {
     pub const WHITE: Color32 = Color32::WHITE;
     pub const BLACK: Color32 = Color32::BLACK;
     pub const SHADE: Color32 = Color32::from_black_alpha(52);
-    pub const SHADE_DARK: Color32 = Color32::from_black_alpha(170);
+    pub const SHADE_DARK: Color32 = Color32::from_rgba_premultiplied(64, 64, 64, 64);
     pub const SHADE_STRONG: Color32 = Color32::from_black_alpha(96);
 
     pub const INK_50: Color32 = Color32::from_rgb(0xF2, 0xF1, 0xF3);

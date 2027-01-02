@@ -44,3 +44,19 @@ fn its_edge_fades_only_when_there_is_more_below() {
     assert_eq!(bottom_edge(100.0), FILL, "everything is in view");
     assert_ne!(bottom_edge(900.0), FILL, "there is more");
 }
+
+#[test]
+fn a_menu_with_little_is_small() {
+    let mut harness =
+        Harness::builder().with_context_setup(YuragiTypography::install).build_ui(|ui| {
+            let button = YuragiIconButton::new(YuragiIcons::SETTINGS, "Menu").show(ui);
+            YuragiMenu::show(&button, |ui| {
+                ui.allocate_exact_size(vec2(200.0, 80.0), Sense::hover());
+                let menu = ui.ctx().memory(|memory| memory.area_rect(ui.layer_id().id));
+                assert!(menu.is_none_or(|menu| menu.height() < 130.0), "{menu:?}");
+            });
+        });
+    harness.get_by_label("Menu").click();
+    harness.run();
+    harness.run();
+}
