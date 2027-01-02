@@ -49,3 +49,12 @@ fn it_says_when_there_is_none() {
     harness.run();
     assert_eq!(harness.state().settings().language(), AppLanguage::English);
 }
+
+#[test]
+fn the_one_in_use_is_the_first() {
+    let harness = open();
+    let top = |one: AppLanguage| harness.get_by_label(one.own_name()).rect().top();
+    for other in AppLanguage::ALL.into_iter().filter(|one| *one != AppLanguage::English) {
+        assert!(top(AppLanguage::English) < top(other), "{other:?}");
+    }
+}

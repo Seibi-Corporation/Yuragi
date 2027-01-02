@@ -1,7 +1,7 @@
 use egui::{Id, Key, Rect, Ui};
 
 use super::super::state::SettingsState;
-use crate::core::l10n::{AppLanguage, YuragiSearch, YuragiTexts};
+use crate::core::l10n::{AppLanguage, YuragiSearch};
 use crate::core::theme::{YuragiColors, YuragiIcons, YuragiSizes, YuragiSpacing, YuragiTypography};
 use crate::core::widgets::{
     YuragiFlagView, YuragiIconButton, YuragiMenu, YuragiMenuRow, YuragiText, YuragiTextField,
@@ -64,7 +64,7 @@ impl LanguageList {
             field.request_focus();
             ui.ctx().request_repaint();
         }
-        let found = found(texts, &words);
+        let found = found(state.language(), &words);
         ui.data_mut(|data| data.insert_temp(id, (words, waits)));
         ui.add_space(YuragiSpacing::GAP_4);
         ui.spacing_mut().item_spacing.y = YuragiSpacing::GAP_4;
@@ -94,8 +94,9 @@ impl LanguageList {
 }
 
 /// By its own name, by the one in the language in use, or by its short name.
-/// Without words, all of them, in their order.
-fn found(texts: &YuragiTexts, words: &str) -> Vec<AppLanguage> {
+/// Without words, all of them, with the one in use first.
+fn found(now: AppLanguage, words: &str) -> Vec<AppLanguage> {
+    let texts = now.texts();
     let words = words.trim();
     let names = |one: &AppLanguage| {
         [one.own_name(), one.name_in(texts), one.name_in(AppLanguage::English.texts()), one.code()]
@@ -104,7 +105,7 @@ fn found(texts: &YuragiTexts, words: &str) -> Vec<AppLanguage> {
         .into_iter()
         .filter_map(|one| {
             let ranks = names(&one).into_iter().filter_map(|name| YuragiSearch::rank(name, words));
-            Some((if words.is_empty() { 0 } else { ranks.min()? }, one))
+            Some((if words.is_empty() { usize::from(one != now) } else { ranks.min()? }, one))
         })
         .collect();
     ranked.sort_by_key(|(rank, _)| *rank);

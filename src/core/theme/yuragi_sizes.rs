@@ -27,7 +27,8 @@ impl YuragiSizes {
     pub const SWIPE: f32 = 96.0;
     /// A menu that opens from a button. A taller one scrolls.
     pub const MENU: f32 = 280.0;
-    pub const MENU_TALL: f32 = 360.0;
+    /// It ends in the middle of a row, so a list that goes on is seen to go on.
+    pub const MENU_TALL: f32 = 380.0;
     pub const SELECT_MENU: f32 = 200.0;
     /// The editor of curves, and the square where the curve is.
     pub const CURVE_EDITOR: f32 = 480.0;
