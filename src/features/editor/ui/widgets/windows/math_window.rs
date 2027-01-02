@@ -62,7 +62,7 @@ impl MathWindow {
 fn writing(ui: &mut Ui, texts: &YuragiTexts, open: &mut MathEditing, height: f32) {
     let height = room(height);
     let field = YuragiCodeField::new(texts.math_text, height);
-    let field = if std::mem::take(&mut open.is_new) { field.with_focus() } else { field };
+    let field = field.focus_while(ui.ctx(), &mut open.is_new);
     let mut is_changed = field.show(ui, &mut open.text);
     if let Some(problem) = open.problem() {
         ui.add_space(YuragiSpacing::GAP_4);

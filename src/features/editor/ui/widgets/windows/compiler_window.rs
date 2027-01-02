@@ -63,7 +63,7 @@ fn content(ui: &mut Ui, texts: &YuragiTexts, open: &mut Compiling) {
 
 fn writing(ui: &mut Ui, texts: &YuragiTexts, open: &mut Compiling, height: f32) {
     let field = YuragiCodeField::new(texts.compiler_program, height);
-    let field = if std::mem::take(&mut open.is_new) { field.with_focus() } else { field };
+    let field = field.focus_while(ui.ctx(), &mut open.is_new);
     if field.show(ui, &mut open.text) {
         ui.ctx().request_repaint();
     }

@@ -97,7 +97,7 @@ fn writing(ui: &mut Ui, texts: &YuragiTexts, open: &mut FromText, height: f32) {
     }
     ui.add_space(YuragiSpacing::GAP_4);
     let field = YuragiCodeField::new(texts.reading_text, height);
-    let field = if std::mem::take(&mut open.is_new) { field.with_focus() } else { field };
+    let field = field.focus_while(ui.ctx(), &mut open.is_new);
     if field.show(ui, &mut open.text) {
         ui.ctx().request_repaint();
     }

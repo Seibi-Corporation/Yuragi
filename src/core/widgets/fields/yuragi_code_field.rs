@@ -25,9 +25,11 @@ impl<'a> YuragiCodeField<'a> {
         Self { label, height, takes_focus: false }
     }
 
-    /// The keyboard goes to it.
-    pub const fn with_focus(mut self) -> Self {
-        self.takes_focus = true;
+    /// The keyboard goes to it while it `is_new`, which ends when it is there:
+    /// the first picture of a window only measures it, and would lose the focus.
+    pub fn focus_while(mut self, ctx: &Context, is_new: &mut bool) -> Self {
+        *is_new &= !ctx.memory(|memory| memory.has_focus(field_id(self.label)));
+        self.takes_focus = *is_new;
         self
     }
 
