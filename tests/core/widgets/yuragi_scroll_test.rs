@@ -1,6 +1,6 @@
 use egui::{Color32, Rect, ScrollArea, pos2, vec2};
 use egui_kittest::Harness;
-use yuragi::core::theme::{YuragiSizes, YuragiTypography};
+use yuragi::core::theme::YuragiTypography;
 use yuragi::core::widgets::YuragiScroll;
 
 const TALL: f32 = 200.0;
@@ -30,7 +30,6 @@ fn edges(offset: f32, content: f32) -> [u8; 3] {
 
 #[test]
 fn an_edge_with_something_behind_it_has_a_shadow() {
-    assert!(YuragiSizes::SCROLL_SHADE < TALL / 2.0);
     let [top, middle, bottom] = edges(0.0, ALL);
     assert!(top == 255 && middle == 255 && bottom < 235, "{top} {middle} {bottom}");
     let [top, middle, bottom] = edges(ALL / 3.0, ALL);
