@@ -1,7 +1,7 @@
 //! The list of languages, with its flags and its field.
 
 use egui::{Event, Key};
-use egui_kittest::kittest::Queryable as _;
+use egui_kittest::kittest::{NodeT as _, Queryable as _};
 use yuragi::core::l10n::AppLanguage;
 
 use crate::helpers::{AppHarness, Scene, open_menu};
@@ -56,5 +56,19 @@ fn the_one_in_use_is_the_first() {
     let top = |one: AppLanguage| harness.get_by_label(one.own_name()).rect().top();
     for other in AppLanguage::ALL.into_iter().filter(|one| *one != AppLanguage::English) {
         assert!(top(AppLanguage::English) < top(other), "{other:?}");
+    }
+}
+
+#[test]
+fn each_one_says_its_name_in_the_language_in_use() {
+    for now in [AppLanguage::Spanish, AppLanguage::English] {
+        let texts = now.texts();
+        let mut harness = Scene { language: now, ..Scene::default() }.open();
+        open_menu(&mut harness, &texts.settings_language_now(now.own_name()));
+        for language in AppLanguage::ALL {
+            let row = harness.get_by_label(language.own_name());
+            let said = row.accesskit_node().description().unwrap_or_default();
+            assert_eq!(said, language.name_in(texts), "{language:?}");
+        }
     }
 }

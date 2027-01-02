@@ -72,10 +72,8 @@ impl LanguageList {
         let mut chosen = found.first().filter(|_| by_enter).copied();
         for language in &found {
             let paint = |ui: &Ui, place: Rect| flag(ui, place, *language);
-            let name = language.name_in(texts);
-            // Said twice, the same name only confuses.
-            let note =
-                if name.to_lowercase() == language.own_name().to_lowercase() { "" } else { name };
+            // Also when both are written the same, or it looks as if one were missing.
+            let note = language.name_in(texts);
             let row = YuragiMenuRow::new(language.own_name()).note(note).picture(&paint);
             let row = row.selected(*language == state.language());
             if ui.push_id(language.code(), |ui| row.show(ui)).inner.clicked() {

@@ -99,6 +99,9 @@ impl<'a> YuragiMenuRow<'a> {
         if let Some(is_open) = self.open {
             ui.ctx().accesskit_node_builder(response.id, |node| node.set_expanded(is_open));
         }
+        if !self.note.is_empty() {
+            ui.ctx().accesskit_node_builder(response.id, |node| node.set_description(self.note));
+        }
         let rest = if self.is_first { colors.hover } else { colors.surface };
         let fill = if self.is_enabled {
             YuragiFade::color(&response, rest, colors.hover, colors.pressed)
