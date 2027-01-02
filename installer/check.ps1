@@ -30,7 +30,10 @@ if ($errors) { Get-Content $errors.FullName; throw 'wrong: it wrote an error' }
 Stop-Process $open
 
 # As the app does when it updates itself: it is put over the other one, and opens.
-$again = Start-Process $setup '/silent', '/norestart', '/closeapplications', '/opens' -Wait -PassThru
+# It waits only for the installer: with -Wait it would also wait for the app.
+$again = Start-Process $setup '/silent', '/norestart', '/closeapplications', '/opens' -PassThru
+$null = $again.Handle
+Assert ($again.WaitForExit(120000)) 'the update ends'
 Assert ($again.ExitCode -eq 0) 'it is updated over the other one'
 Start-Sleep 5
 $opened = Get-Process yuragi -ErrorAction SilentlyContinue
