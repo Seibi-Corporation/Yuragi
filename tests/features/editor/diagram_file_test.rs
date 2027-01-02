@@ -17,6 +17,7 @@ fn everything_that_is_drawn_comes_back() {
         color: YuragiBackdrop::Blue,
         pattern: Pattern::Lines,
         dress: YuragiDress::Neon,
+        is_hand: true,
     });
     let text = serde_json::to_string(&DiagramFile::from_diagram(state.diagram())).unwrap();
     assert_eq!(&read(&text).unwrap(), state.diagram());

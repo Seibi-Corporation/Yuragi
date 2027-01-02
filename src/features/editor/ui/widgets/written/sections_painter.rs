@@ -3,14 +3,14 @@ use egui::{Painter, Rect, Stroke, pos2, vec2};
 
 use super::super::super::super::data::models::{Shape, ShapeKind};
 use super::super::super::super::data::services::Sections;
-use crate::core::theme::{YuragiCanvas, YuragiTheme, YuragiTypography};
+use crate::core::theme::{YuragiCanvas, YuragiHand, YuragiTheme, YuragiTypography};
 
 /// The words of a class or a table: its name in the middle, and its parts one
 /// under another, with a line between them.
 pub fn paint(painter: &Painter, shape: &Shape, frame: Rect, zoom: f32) {
     let colors = shape.swatch.colors(YuragiTheme::current(painter.ctx()));
     let painter = painter.with_clip_rect(frame.intersect(painter.clip_rect()));
-    let mut font = YuragiTypography::BODY.font();
+    let mut font = YuragiHand::font(painter.ctx(), YuragiTypography::BODY.font());
     font.size *= zoom;
     let line = YuragiTypography::BODY.line * zoom;
     let edge = YuragiCanvas::SECTION * zoom;

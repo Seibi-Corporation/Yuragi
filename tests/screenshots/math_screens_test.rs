@@ -126,3 +126,9 @@ fn editor_plan() {
     every_scene("editor_plan", Scene::open_plan);
     every_scene("editor_plan_alone", Scene::open_plan_alone);
 }
+
+#[test]
+fn editor_hand() {
+    every_scene("editor_hand", Scene::open_hand);
+    every_scene("editor_hand_figures", Scene::open_hand_figures);
+}

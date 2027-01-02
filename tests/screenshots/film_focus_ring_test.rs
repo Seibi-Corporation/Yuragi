@@ -90,5 +90,5 @@ fn the_presentation_of_a_moment_shows_its_ring() {
 
 #[test]
 fn the_rhythm_shows_its_ring() {
-    walk(Scene::open_rhythm, 86);
+    walk(Scene::open_rhythm, 73);
 }

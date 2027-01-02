@@ -20,6 +20,8 @@ pub enum YuragiWeight {
     Medium,
     /// Another family, only for code.
     Code,
+    /// And one for what is drawn by hand.
+    Hand,
 }
 
 /// The type scale. Nothing in the interface is under 12 px.
@@ -38,12 +40,14 @@ impl YuragiTypography {
     /// The name that its files have.
     pub const FAMILY: &'static str = "Outfit";
     pub const CODE_FAMILY: &'static str = "Hack";
+    pub const HAND_FAMILY: &'static str = "Patrick Hand";
     /// One for each weight.
-    pub const FILES: [&'static [u8]; 4] = [
+    pub const FILES: [&'static [u8]; 5] = [
         include_bytes!("../../../assets/fonts/outfit/Outfit-Light.ttf"),
         include_bytes!("../../../assets/fonts/outfit/Outfit-Regular.ttf"),
         include_bytes!("../../../assets/fonts/outfit/Outfit-Medium.ttf"),
         epaint_default_fonts::HACK_REGULAR,
+        include_bytes!("../../../assets/fonts/patrick_hand/PatrickHand-Regular.ttf"),
     ];
 
     /// Loads Outfit. Called once, when the window is made.
@@ -79,7 +83,7 @@ impl YuragiTextStyle {
 }
 
 impl YuragiWeight {
-    pub const ALL: [Self; 4] = [Self::Light, Self::Regular, Self::Medium, Self::Code];
+    pub const ALL: [Self; 5] = [Self::Light, Self::Regular, Self::Medium, Self::Code, Self::Hand];
 
     const fn name(self) -> &'static str {
         match self {
@@ -87,6 +91,7 @@ impl YuragiWeight {
             Self::Regular => "outfit_regular",
             Self::Medium => "outfit_medium",
             Self::Code => "hack_regular",
+            Self::Hand => "patrick_hand",
         }
     }
 
@@ -101,6 +106,7 @@ impl YuragiWeight {
     pub const fn family_name(self) -> &'static str {
         match self {
             Self::Code => YuragiTypography::CODE_FAMILY,
+            Self::Hand => YuragiTypography::HAND_FAMILY,
             _ => YuragiTypography::FAMILY,
         }
     }
@@ -110,23 +116,24 @@ impl YuragiWeight {
     pub const fn number(self) -> u16 {
         match self {
             Self::Light => 300,
-            Self::Regular | Self::Code => 400,
+            Self::Regular | Self::Code | Self::Hand => 400,
             Self::Medium => 500,
         }
     }
 
     #[must_use]
     pub const fn file(self) -> &'static [u8] {
-        let [light, regular, medium, code] = YuragiTypography::FILES;
+        let [light, regular, medium, code, hand] = YuragiTypography::FILES;
         match self {
             Self::Light => light,
             Self::Regular => regular,
             Self::Medium => medium,
             Self::Code => code,
+            Self::Hand => hand,
         }
     }
 
-    fn family(self) -> FontFamily {
+    pub(super) fn family(self) -> FontFamily {
         FontFamily::Name(self.name().into())
     }
 }

@@ -230,5 +230,6 @@
   "editorDressChalkboard": "Tableau noir",
   "editorDressNeon": "Néon",
   "editorMap": "Mini-plan",
-  "editorMapAbout": "Montre tout le diagramme en petit, pour aller n’importe où."
+  "editorMapAbout": "Montre tout le diagramme en petit, pour aller n’importe où.",
+  "editorHand": "Dessiné à la main"
 }

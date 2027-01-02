@@ -47,6 +47,12 @@ impl Outline {
         Self(points.collect())
     }
 
+    /// With corners as round as they are asked.
+    #[must_use]
+    pub fn round(frame: Rect, radius: f32) -> Self {
+        Self::of(ShapeKind::Rounded, frame, radius / YuragiRadius::PANEL)
+    }
+
     /// The one of any shape. A drawing gives its longest line.
     #[must_use]
     pub fn of_shape(shape: &Shape, frame: Rect, zoom: f32) -> Self {

@@ -1069,5 +1069,9 @@
   "editorMapAbout": "Shows all the diagram very small, to go to any part of it.",
   "@editorMapAbout": {
     "description": "What the mini map does"
+  },
+  "editorHand": "Drawn by hand",
+  "@editorHand": {
+    "description": "The lines of the diagram tremble as the ones of a person"
   }
 }

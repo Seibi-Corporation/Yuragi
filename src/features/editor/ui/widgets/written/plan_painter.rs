@@ -5,7 +5,9 @@ use egui::{
 
 use super::super::super::super::data::models::{Plan, Shape, Task};
 use crate::core::l10n::YuragiTexts;
-use crate::core::theme::{YuragiCanvas, YuragiColors, YuragiSwatch, YuragiTheme, YuragiTypography};
+use crate::core::theme::{
+    YuragiCanvas, YuragiColors, YuragiHand, YuragiSwatch, YuragiTheme, YuragiTypography,
+};
 
 /// Paints a plan up to the day of its level: the names at the left, and the
 /// days of each task at the right.
@@ -83,7 +85,7 @@ impl PlanPainter<'_> {
 
     /// As large as the row lets it be.
     fn font(&self, part: f32) -> FontId {
-        let mut font = YuragiTypography::LABEL.font();
+        let mut font = YuragiHand::font(self.painter.ctx(), YuragiTypography::LABEL.font());
         font.size = (font.size * self.zoom).min(self.row * YuragiCanvas::PLAN_BAR) * part;
         font
     }

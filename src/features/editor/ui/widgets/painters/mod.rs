@@ -8,6 +8,7 @@ pub mod device_painter;
 pub mod drawing_painter;
 pub mod fading_shape;
 pub mod fork_painter;
+pub mod hand_painter;
 pub mod liquid_shape;
 pub mod mark_painter;
 pub mod moving_shape;

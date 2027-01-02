@@ -11,7 +11,8 @@ use crate::core::theme::{
     YuragiTypography,
 };
 use crate::core::widgets::{
-    YuragiChoice, YuragiChoiceGroup, YuragiSwatchChoice, YuragiSwatchPicker, YuragiText,
+    YuragiCheck, YuragiChoice, YuragiChoiceGroup, YuragiSwatchChoice, YuragiSwatchPicker,
+    YuragiText,
 };
 
 /// The color and the pattern behind the diagram.
@@ -27,7 +28,7 @@ impl BackgroundPanel {
 
 fn content(ui: &mut Ui, texts: &YuragiTexts, state: &mut EditorState) {
     let background = state.diagram().background;
-    let Background { color, pattern, dress } = background;
+    let Background { color, pattern, dress, is_hand } = background;
     YuragiText::new(texts.editor_background, YuragiTypography::TITLE_3).show(ui);
     ui.add_space(YuragiSpacing::GAP_8);
     let app = YuragiTheme::current(ui.ctx());
@@ -55,7 +56,11 @@ fn content(ui: &mut Ui, texts: &YuragiTexts, state: &mut EditorState) {
     if let Some(pattern) = group.show(ui, pattern) {
         state.set_background(Background { pattern, ..background });
     }
-    ui.add_space(YuragiSpacing::GAP_12);
+    ui.add_space(YuragiSpacing::GAP_8);
+    if YuragiCheck::new(texts.editor_hand, is_hand).show(ui).clicked() {
+        state.set_background(Background { is_hand: !is_hand, ..background });
+    }
+    ui.add_space(YuragiSpacing::GAP_8);
     YuragiText::new(texts.editor_dress, YuragiTypography::LABEL).show(ui);
     PanelTile::grid(ui, |ui| {
         for value in YuragiDress::ALL {

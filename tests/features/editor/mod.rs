@@ -46,6 +46,7 @@ mod from_text_test;
 mod gestures_test;
 mod groups_test;
 mod habits_test;
+mod hand_test;
 mod ideas_test;
 mod inspector_parts_test;
 mod lanes_test;

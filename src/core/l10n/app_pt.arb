@@ -604,6 +604,7 @@
   "editorDressNeon": "Neon",
   "editorMap": "Minimapa",
   "editorMapAbout": "Mostra o diagrama inteiro em miniatura, para ir a qualquer parte.",
+  "editorHand": "Desenhado à mão",
   "errorStorage": "Não foi possível salvar neste computador. O que você vê fica aqui até fechar o Yuragi.",
   "errorUnreadable": "Este arquivo não é do Yuragi, ou está danificado.",
   "errorTooNew": "Este arquivo foi feito com um Yuragi mais novo. Atualize o app para abri-lo.",

@@ -604,6 +604,7 @@
   "editorDressNeon": "Neon",
   "editorMap": "Mini map",
   "editorMapAbout": "Shows all the diagram very small, to go to any part of it.",
+  "editorHand": "Drawn by hand",
   "errorStorage": "It could not be saved on this computer. What you see stays here until you close Yuragi.",
   "errorUnreadable": "This file is not from Yuragi, or it is damaged.",
   "errorTooNew": "This file was made with a newer Yuragi. Update the app to open it.",

@@ -5,8 +5,9 @@ use egui::{
 use super::super::super::super::data::models::{Connector, LineStyle, Tip};
 use super::super::super::super::data::services::{ConnectorRoute, LinePath};
 use super::super::super::state::Camera;
+use super::hand_painter::HandPainter;
 use crate::core::theme::{
-    YuragiCanvas, YuragiColors, YuragiSpacing, YuragiTheme, YuragiTypography,
+    YuragiCanvas, YuragiColors, YuragiHand, YuragiSpacing, YuragiTheme, YuragiTypography,
 };
 
 /// Draws connectors: their line, what their ends have, and their words.
@@ -43,7 +44,7 @@ pub fn paint_line(
 
 impl ConnectorPainter<'_> {
     pub fn show(&self, one: &Connector, route: &[Pos2]) {
-        self.line(route, one.tips(), one.look.line, 1.0);
+        self.seeded(one.id.0, route, one.tips(), one.look.line, 1.0);
         self.words(one, route);
     }
 
@@ -57,10 +58,20 @@ impl ConnectorPainter<'_> {
         let backwards: Vec<_> = route.iter().rev().copied().collect();
         let mut path = LinePath::cut(&backwards, long * (1.0 - done));
         path.reverse();
-        self.line(&path, one.tips(), one.look.line, 1.0);
+        self.seeded(one.id.0, &path, one.tips(), one.look.line, 1.0);
     }
 
     fn line(&self, route: &[Pos2], tips: [Tip; 2], style: LineStyle, thick: f32) {
+        self.seeded(0, route, tips, style, thick);
+    }
+
+    /// `seed` is its own number, so that two of them do not tremble together.
+    fn seeded(&self, seed: u32, route: &[Pos2], tips: [Tip; 2], style: LineStyle, thick: f32) {
+        let hand = HandPainter { seed, zoom: self.camera.zoom() };
+        hand.over(self.painter, || self.straight(route, tips, style, thick));
+    }
+
+    fn straight(&self, route: &[Pos2], tips: [Tip; 2], style: LineStyle, thick: f32) {
         let zoom = self.camera.zoom();
         let thick = if style == LineStyle::Thick { YuragiCanvas::LINE_THICK } else { thick };
         let stroke = Stroke::new(YuragiCanvas::CONNECTOR * zoom.max(0.5) * thick, self.color);
@@ -163,7 +174,7 @@ impl ConnectorPainter<'_> {
 
     fn words(&self, one: &Connector, route: &[Pos2]) {
         let zoom = self.camera.zoom();
-        let mut font = YuragiTypography::CAPTION.font();
+        let mut font = YuragiHand::font(self.painter.ctx(), YuragiTypography::CAPTION.font());
         font.size *= zoom;
         let look = &one.look;
         let has_words = [&look.words, &look.start_words, &look.end_words];

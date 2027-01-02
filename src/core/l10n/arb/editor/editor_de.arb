@@ -230,5 +230,6 @@
   "editorDressChalkboard": "Tafel",
   "editorDressNeon": "Neon",
   "editorMap": "Übersicht",
-  "editorMapAbout": "Zeigt das ganze Diagramm ganz klein, um überallhin zu gehen."
+  "editorMapAbout": "Zeigt das ganze Diagramm ganz klein, um überallhin zu gehen.",
+  "editorHand": "Von Hand gezeichnet"
 }

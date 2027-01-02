@@ -230,5 +230,6 @@
   "editorDressChalkboard": "Lavagna",
   "editorDressNeon": "Neon",
   "editorMap": "Minimappa",
-  "editorMapAbout": "Mostra tutto il diagramma in piccolo, per andare in ogni parte."
+  "editorMapAbout": "Mostra tutto il diagramma in piccolo, per andare in ogni parte.",
+  "editorHand": "Disegnato a mano"
 }

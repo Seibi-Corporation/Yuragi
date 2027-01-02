@@ -236,5 +236,6 @@
   "editorDressChalkboard": "Pizarrón",
   "editorDressNeon": "Neón",
   "editorMap": "Minimapa",
-  "editorMapAbout": "Muestra todo el diagrama en chiquito, para ir a cualquier parte."
+  "editorMapAbout": "Muestra todo el diagrama en chiquito, para ir a cualquier parte.",
+  "editorHand": "Dibujado a mano"
 }

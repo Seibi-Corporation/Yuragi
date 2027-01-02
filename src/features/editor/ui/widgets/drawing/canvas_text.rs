@@ -17,12 +17,13 @@ use super::idea_keys;
 use crate::core::constants::YuragiShortcuts;
 use crate::core::l10n::YuragiTexts;
 use crate::core::theme::{
-    YuragiCanvas, YuragiColors, YuragiRadius, YuragiSpacing, YuragiTheme, YuragiTypography,
+    YuragiCanvas, YuragiColors, YuragiHand, YuragiRadius, YuragiSpacing, YuragiTheme,
+    YuragiTypography,
 };
 
 /// The words of a shape, in its middle.
 pub fn paint_text(painter: &Painter, shape: &Shape, frame: Rect, zoom: f32) {
-    if shape.text.is_empty() || font(zoom).size < YuragiCanvas::TEXT_VISIBLE {
+    if shape.text.is_empty() || font(painter.ctx(), zoom).size < YuragiCanvas::TEXT_VISIBLE {
         return;
     }
     if shape.kind == ShapeKind::Code {
@@ -83,7 +84,8 @@ pub fn show(ui: &mut Ui, texts: &YuragiTexts, state: &mut EditorState) {
     let frame = state.camera.rect_to_screen(shape.frame);
     let color = color(ui.ctx(), &shape);
     let width = text_width(&shape) * zoom;
-    let height = lay_out(ui.painter(), &shape, &draft.text, zoom).size().y.max(font(zoom).size);
+    let height =
+        lay_out(ui.painter(), &shape, &draft.text, zoom).size().y.max(font(ui.ctx(), zoom).size);
     let has_sections = shape.kind.has_sections();
     let place = if is_code {
         frame.shrink(YuragiCanvas::TEXT_MARGIN * zoom)
@@ -105,7 +107,7 @@ pub fn show(ui: &mut Ui, texts: &YuragiTexts, state: &mut EditorState) {
     };
     let mut field = TextEdit::multiline(&mut text)
         .id(id)
-        .font(font(zoom))
+        .font(font(ui.ctx(), zoom))
         .text_color(color)
         .frame(Frame::NONE)
         .margin(Margin::ZERO)
@@ -166,8 +168,8 @@ pub fn field_id() -> Id {
     Id::unique("yuragi_text_draft")
 }
 
-fn font(zoom: f32) -> FontId {
-    let mut font = YuragiTypography::BODY.font();
+fn font(ctx: &Context, zoom: f32) -> FontId {
+    let mut font = YuragiHand::font(ctx, YuragiTypography::BODY.font());
     font.size *= zoom;
     font
 }
@@ -223,7 +225,7 @@ fn text_width(shape: &Shape) -> f32 {
 pub fn lay_out(painter: &Painter, shape: &Shape, text: &str, zoom: f32) -> Arc<Galley> {
     let color = color(painter.ctx(), shape);
     let width = text_width(shape) * zoom;
-    let mut job = LayoutJob::simple(text.to_owned(), font(zoom), color, width);
+    let mut job = LayoutJob::simple(text.to_owned(), font(painter.ctx(), zoom), color, width);
     job.halign = Align::Center;
     painter.layout_job(job)
 }

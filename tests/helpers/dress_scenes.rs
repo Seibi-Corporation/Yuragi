@@ -4,6 +4,7 @@ use yuragi::core::theme::YuragiDress;
 use yuragi::features::editor::Background;
 
 use super::lane_scenes::draw_lanes;
+use super::sample_uml::draw_uml;
 use super::{AppHarness, Scene};
 
 impl Scene {
@@ -35,5 +36,26 @@ impl Scene {
 
     pub fn open_neon(self) -> AppHarness {
         self.open_dressed(YuragiDress::Neon)
+    }
+
+    /// Drawn by hand, on a board.
+    pub fn open_hand(self) -> AppHarness {
+        let mut harness = self.open_dressed(YuragiDress::Yuragi);
+        let editor = harness.state_mut().editor_mut();
+        let was = editor.diagram().background;
+        editor.set_background(Background { is_hand: true, ..was });
+        harness.run();
+        harness
+    }
+
+    pub fn open_hand_figures(self) -> AppHarness {
+        let mut harness = self.open_editor();
+        let editor = harness.state_mut().editor_mut();
+        draw_uml(editor);
+        let dress = YuragiDress::Chalkboard;
+        editor.set_background(Background { is_hand: true, dress, ..Background::default() });
+        editor.fit_all();
+        harness.run();
+        harness
     }
 }

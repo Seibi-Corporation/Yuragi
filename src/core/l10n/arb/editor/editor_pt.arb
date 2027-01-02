@@ -230,5 +230,6 @@
   "editorDressChalkboard": "Lousa",
   "editorDressNeon": "Neon",
   "editorMap": "Minimapa",
-  "editorMapAbout": "Mostra o diagrama inteiro em miniatura, para ir a qualquer parte."
+  "editorMapAbout": "Mostra o diagrama inteiro em miniatura, para ir a qualquer parte.",
+  "editorHand": "Desenhado à mão"
 }

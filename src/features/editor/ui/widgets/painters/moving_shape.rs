@@ -13,6 +13,7 @@ use super::chip_painter::ChipPainter;
 use super::cube_painter::CubePainter;
 use super::drawing_painter::{DrawingPainter, Look, mixed_fade};
 use super::fading_shape::FadingShape;
+use super::hand_painter::HandPainter;
 use super::liquid_shape::LiquidShape;
 use super::photo_painter::{PhotoPainter, fan};
 use super::pin_painter::PinPainter;
@@ -88,12 +89,14 @@ pub fn paint_in(painter: &Painter, shape: &Shape, frame: Rect, zoom: f32, has_wo
         CubePainter::arm(painter, shape, frame);
     }
     let colors = uncovered(shape, colors);
-    ShapePainter::paint(painter, shape.kind, frame, colors, outline, zoom, shape.level);
+    HandPainter { seed: shape.id.0, zoom }.over(painter, || {
+        ShapePainter::paint(painter, shape.kind, frame, colors, outline, zoom, shape.level);
+        PlanPainter::paint(painter, shape, frame, zoom);
+    });
     ChipPainter::paint(painter, shape, frame, zoom);
     PinPainter::paint(painter, shape, frame, zoom);
     StoryPainter::paint(painter, shape, frame);
     TechPainter::paint(painter, shape, frame);
-    PlanPainter::paint(painter, shape, frame, zoom);
     if has_words {
         paint_text(painter, shape, frame, zoom);
     }

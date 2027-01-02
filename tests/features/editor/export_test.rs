@@ -6,12 +6,13 @@ use image::{AnimationDecoder as _, GenericImageView as _};
 use yuragi::core::l10n::AppLanguage;
 use yuragi::core::theme::YuragiTheme;
 use yuragi::features::editor::{
-    Beat, Cube, CubeKind, Diagram, EditorState, Example, ExportKind, ExportLooks, ExportOrder,
-    Fade, FilmCamera, FilmOrder, FilmPiece, Recipe, ShapeKind, StillCamera, StoryKind, Tech,
-    TechKind, TrickKind, VideoProgress,
+    Background, Beat, Cube, CubeKind, Diagram, EditorState, Example, ExportKind, ExportLooks,
+    ExportOrder, Fade, FilmCamera, FilmOrder, FilmPiece, Recipe, ShapeKind, StillCamera, StoryKind,
+    Tech, TechKind, TrickKind, VideoProgress,
 };
 
 use crate::helpers::beat_scenes::draw_beats;
+use crate::helpers::code_scenes::draw_code;
 use crate::helpers::sample_drawing::draw_bitten;
 use crate::helpers::sample_picture::sample_picture;
 use crate::helpers::sample_uml::draw_uml;
@@ -251,4 +252,24 @@ fn a_story_goes_out_alone_and_tells_itself() {
         camera.next_picture();
     }
     assert_ne!(camera.next_picture().0, first);
+}
+
+#[test]
+fn a_hand_and_some_code_take_their_letters_with_them() {
+    let mut state = EditorState::default();
+    draw_code(&mut state);
+    let draw = |state: &EditorState, kind, ending| {
+        written(&order(kind, vec![state.diagram().clone()]), ending)
+    };
+    let svg = |state: &EditorState| {
+        String::from_utf8(draw(state, ExportKind::Svg, "svg")).expect("a text")
+    };
+    let usual = svg(&state);
+    assert!(usual.contains("Hack") && !usual.contains("Patrick Hand"));
+    state.set_background(Background { is_hand: true, ..Background::default() });
+    let by_hand = svg(&state);
+    assert!(by_hand.contains("Hack") && by_hand.contains("Patrick Hand"));
+    usvg::Tree::from_str(&by_hand, &usvg::Options::default(), &usvg::Resolvers::default())
+        .expect("it is right");
+    assert!(draw(&state, ExportKind::Pdf, "pdf").starts_with(b"%PDF"));
 }
