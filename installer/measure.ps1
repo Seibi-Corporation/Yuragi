@@ -8,15 +8,27 @@ using System; using System.Runtime.InteropServices;
 public static class Look {
     [StructLayout(LayoutKind.Sequential)] public struct Box { public int Left, Top, Right, Bottom; }
     [DllImport("user32.dll")] public static extern bool GetWindowRect(IntPtr window, out Box box);
+    [DllImport("user32.dll")] public static extern bool IsWindowVisible(IntPtr window);
 }
 '@
+# Before its window, the app has a very small one that nobody sees. And without a
+# graphics card, a message opens in place of the app: it is small too.
+function Test-Window($run) {
+    $run.Refresh()
+    $window = $run.MainWindowHandle
+    if ($window -eq 0 -or -not [Look]::IsWindowVisible($window)) { return $false }
+    $box = New-Object Look+Box
+    $null = [Look]::GetWindowRect($window, [ref] $box)
+    $script:wide = $box.Right - $box.Left
+    $script:wide -ge 700
+}
+
 function Open-App {
     $clock = [Diagnostics.Stopwatch]::StartNew()
     $run = Start-Process $app -PassThru
-    while ($run.MainWindowHandle -eq 0) {
-        if ($clock.Elapsed.TotalSeconds -gt 60) { throw 'it shows no window' }
+    while (-not (Test-Window $run)) {
+        if ($clock.Elapsed.TotalSeconds -gt 30) { throw "it shows no window of the app: $script:wide wide" }
         Start-Sleep -Milliseconds 2
-        $run.Refresh()
     }
     $clock.Stop()
     [pscustomobject]@{ Run = $run; Time = $clock.Elapsed.TotalMilliseconds }
@@ -24,11 +36,6 @@ function Open-App {
 
 $all = foreach ($number in 1..$times) {
     $one = Open-App
-    $box = New-Object Look+Box
-    $null = [Look]::GetWindowRect($one.Run.MainWindowHandle, [ref] $box)
-    $wide = $box.Right - $box.Left
-    # Without a graphics card, a small message opens in place of the app.
-    if ($wide -lt 700) { throw "it is not the window of the app: $wide wide" }
     Start-Sleep -Milliseconds 800
     Stop-Process $one.Run
     $one.Run.WaitForExit()

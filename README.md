@@ -56,7 +56,7 @@ write animations.
 </tr>
 <tr>
 <td><img src="docs/images/library.png" alt="The library, with six widgets in two groups"><br>Your widgets, for any diagram</td>
-<td><img src="docs/images/welcome.png" alt="The start screen, with buttons to draw or open, and diagrams to start from"><br>Examples to start from</td>
+<td><img src="docs/images/learn.png" alt="Six short lessons, each one with its drawing, and below them what each tool does"><br>Lessons where you do it yourself</td>
 </tr>
 </table>
 
