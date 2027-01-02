@@ -1,0 +1,20 @@
+{
+  "@@locale": "ko",
+  "studioTitle": "스튜디오",
+  "studioClose": "스튜디오 나가기",
+  "studioTabs": "편집기",
+  "studioModel": "모델",
+  "studioAssets": "트랙",
+  "studioCode": "코드",
+  "studioBlocks": "블록",
+  "studioRigShows": "쓰는 방법",
+  "studioWay": "발표",
+  "studioLive": "실시간",
+  "studioVideo": "동영상으로",
+  "studioStop": "이 순간에 기다리기",
+  "studioStopRemove": "이 순간에 기다리지 않기",
+  "studioPresent": "전체 화면으로 발표",
+  "studioNext": "계속",
+  "studioBack": "한 단계 뒤로",
+  "studioLeave": "발표 끝내기"
+}

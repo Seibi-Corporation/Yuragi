@@ -1,0 +1,9 @@
+{
+  "@@locale": "ca",
+  "lanesOne": "Carril",
+  "lanesDown": "Columna",
+  "lanesAdd": "Afegeix un carril",
+  "lanesBefore": "Mou-lo enrere",
+  "lanesAfter": "Mou-lo endavant",
+  "lanesHint": "El que hi ha sobre un carril va amb ell. Els carrils que es toquen es mouen junts i tenen la mateixa amplada."
+}

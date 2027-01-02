@@ -1,0 +1,22 @@
+{
+  "@@locale": "ca",
+  "recordTitle": "Grava la pantalla",
+  "recordHint": "Un vídeo de Yuragi mentre el fas servir, per explicar alguna cosa pas a pas.",
+  "recordVoice": "Micròfon",
+  "recordVoiceNone": "Cap",
+  "recordVoiceUsual": "El de l’ordinador",
+  "recordSound": "També els sons de Yuragi",
+  "recordPart": "Què es grava",
+  "recordWindow": "Tota la finestra",
+  "recordCanvas": "Només el dibuix",
+  "recordPause": "Pausa",
+  "recordGoOn": "Continua",
+  "recordStop": "Acaba",
+  "recordNow": "Gravant",
+  "recordResting": "En pausa",
+  "recordSaving": "Desant el vídeo",
+  "recordLevel": "Com de fort se’t sent",
+  "recordSoon": "Es grava d’aquí a {seconds}",
+  "recordName": "Gravació de Yuragi",
+  "recordAbout": "Grava Yuragi en un vídeo mentre el fas servir, amb la teva veu si vols."
+}

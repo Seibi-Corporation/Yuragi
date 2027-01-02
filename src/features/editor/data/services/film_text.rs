@@ -27,6 +27,8 @@ impl FilmText {
     #[must_use]
     pub fn write(diagram: &Diagram, names: &[(ObjectId, String)], texts: &YuragiTexts) -> String {
         let film = diagram.film();
+        // In the others, a word could be two things.
+        let texts = texts.in_code();
         let writer = Writer { diagram, names, texts };
         let mut lines = vec![writer.pair(FilmWord::Film, film.seconds)];
         if !film.stops.is_empty() {

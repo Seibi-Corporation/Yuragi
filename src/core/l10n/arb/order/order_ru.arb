@@ -1,0 +1,17 @@
+{
+  "@@locale": "ru",
+  "orderAlign": "В линию",
+  "orderGaps": "С равным промежутком",
+  "orderLeft": "По левому краю",
+  "orderCenter": "По середине, друг под другом",
+  "orderRight": "По правому краю",
+  "orderTop": "По верхнему краю",
+  "orderMiddle": "По середине, друг рядом с другом",
+  "orderBottom": "По нижнему краю",
+  "orderAcross": "Равный промежуток по горизонтали",
+  "orderDown": "Равный промежуток по вертикали",
+  "orderSameSize": "Размер первой",
+  "orderLook": "Стиль",
+  "orderLookCopy": "Копировать стиль",
+  "orderLookPaste": "Вставить стиль"
+}

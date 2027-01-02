@@ -1,0 +1,17 @@
+{
+  "@@locale": "ko",
+  "orderAlign": "줄 맞춤",
+  "orderGaps": "같은 간격으로",
+  "orderLeft": "왼쪽 변에 맞춤",
+  "orderCenter": "가운데에 맞춤, 위아래로",
+  "orderRight": "오른쪽 변에 맞춤",
+  "orderTop": "윗변에 맞춤",
+  "orderMiddle": "가운데에 맞춤, 나란히",
+  "orderBottom": "아랫변에 맞춤",
+  "orderAcross": "좌우 간격 같게",
+  "orderDown": "위아래 간격 같게",
+  "orderSameSize": "첫 번째와 같은 크기",
+  "orderLook": "스타일",
+  "orderLookCopy": "스타일 복사",
+  "orderLookPaste": "스타일 붙여 넣기"
+}

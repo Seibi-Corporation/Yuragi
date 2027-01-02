@@ -1,0 +1,21 @@
+{
+  "@@locale": "ca",
+  "layersTitle": "Capes",
+  "layersHint": "El que és nou va a la que està triada.",
+  "layersNumber": "Capa {number}",
+  "layersShow": "Mostra «{name}»",
+  "layersHide": "Amaga «{name}»",
+  "layersLock": "Bloca «{name}»",
+  "layersLetGo": "Desbloca «{name}»",
+  "layersName": "Nom de la capa",
+  "layersNew": "Capa nova",
+  "layersTake": "Porta la selecció aquí",
+  "layersRename": "Canvia’n el nom",
+  "layersUp": "Puja-la",
+  "layersDown": "Baixa-la",
+  "layersRemove": "Treu la capa",
+  "layersLockIt": "Bloca",
+  "layersLetGoIt": "Desbloca",
+  "layersTurnLock": "Bloca o desbloca",
+  "layersLockedHint": "Es queda com està: no es mou, no canvia ni desapareix."
+}

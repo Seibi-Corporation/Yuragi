@@ -1,0 +1,20 @@
+{
+  "@@locale": "ko",
+  "deskTitle": "패널",
+  "deskShapes": "도형",
+  "deskSelection": "선택",
+  "deskBlocks": "블록",
+  "deskFilm": "타임라인",
+  "deskMove": "“{panel}” 옮기기",
+  "deskPlace": "위치",
+  "deskLeft": "왼쪽",
+  "deskRight": "오른쪽",
+  "deskBottom": "아래",
+  "deskLoose": "떠 있게",
+  "deskHide": "숨기기",
+  "deskReset": "처음 배치로",
+  "deskPartPlace": "위치와 순서",
+  "deskPartLook": "모양",
+  "deskPartLife": "생기 넣기",
+  "deskPartReuse": "다시 사용"
+}

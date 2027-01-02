@@ -1,0 +1,13 @@
+{
+  "@@locale": "ko",
+  "seekTitle": "찾아 바꾸기",
+  "seekWords": "찾기",
+  "seekWith": "바꿀 말",
+  "seekNone": "어디에도 없습니다",
+  "seekCount": "찾은 곳: {count}",
+  "seekPlace": "{count}개 중 {number}번째",
+  "seekBefore": "이전",
+  "seekNext": "다음",
+  "seekReplace": "바꾸기",
+  "seekReplaceAll": "모두 바꾸기"
+}

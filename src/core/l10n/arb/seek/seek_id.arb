@@ -1,0 +1,13 @@
+{
+  "@@locale": "id",
+  "seekTitle": "Cari dan ganti",
+  "seekWords": "Cari",
+  "seekWith": "Ganti dengan",
+  "seekNone": "Tidak ada di mana pun",
+  "seekCount": "Tempat: {count}",
+  "seekPlace": "{number} dari {count}",
+  "seekBefore": "Yang sebelumnya",
+  "seekNext": "Yang berikutnya",
+  "seekReplace": "Ganti",
+  "seekReplaceAll": "Ganti semua"
+}

@@ -1,0 +1,17 @@
+{
+  "@@locale": "ru",
+  "reviewTitle": "Проверить диаграмму",
+  "reviewAbout": "Находит слова, которые не помещаются, фигуры, закрывающие другие, и ссылки в никуда.",
+  "reviewFine": "Всё хорошо.",
+  "reviewCount": "Посмотреть: {count}",
+  "reviewGo": "Перейти",
+  "reviewFix": "Исправить",
+  "reviewFixAll": "Исправить, что можно",
+  "reviewCut": "Слова не помещаются: {name}",
+  "reviewHidden": "{other} закрывает целиком: {name}",
+  "reviewOverlap": "{name} лежит на части {other}",
+  "reviewFaint": "Трудно читать на этом фоне: {name}",
+  "reviewLoose": "Ни с чем не соединено: {name}",
+  "reviewEmpty": "Ничего не говорит: {name}",
+  "reviewLost": "Ссылка ведёт в никуда: {name}"
+}

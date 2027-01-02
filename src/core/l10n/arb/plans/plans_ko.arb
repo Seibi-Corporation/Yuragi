@@ -1,0 +1,22 @@
+{
+  "@@locale": "ko",
+  "plansOne": "작업 계획",
+  "plansWords": "조사\n설계\n제작\n시험",
+  "plansTask": "할 일",
+  "plansNamed": "{number}. {name}",
+  "plansNumbered": "할 일 {number}",
+  "plansName": "무엇을 하나",
+  "plansLong": "일수",
+  "plansDone": "완료, %",
+  "plansAfter": "먼저 끝낼 일",
+  "plansFirst": "없음, 첫날부터",
+  "plansDays": "{days}일",
+  "plansWhen": "{start}일째부터 {end}일째까지.",
+  "plansMoment": "{end}일째가 끝나는 순간.",
+  "plansNoWait": "늦어지면 전체가 늦게 끝납니다.",
+  "plansUp": "할 일 위로",
+  "plansDown": "할 일 아래로",
+  "plansRemove": "할 일 빼기",
+  "plansAdd": "할 일 더하기",
+  "plansUrgent": "늦어지면 안 되는 일 표시"
+}

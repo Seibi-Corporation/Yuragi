@@ -1,0 +1,13 @@
+{
+  "@@locale": "ca",
+  "errorStorage": "No s’ha pogut desar en aquest ordinador. El que veus es queda aquí fins que tanquis Yuragi.",
+  "errorUnreadable": "Aquest fitxer no és de Yuragi, o està malmès.",
+  "errorTooNew": "Aquest fitxer es va fer amb un Yuragi més nou. Actualitza l’aplicació per obrir-lo.",
+  "errorNotPicture": "No s’ha pogut llegir aquesta imatge. Yuragi entén PNG, JPG, WebP, GIF, BMP i SVG.",
+  "errorNotSound": "Aquest fitxer no és un so que Yuragi conegui. Prova amb mp3, wav, ogg, flac o m4a.",
+  "errorSoundTooLong": "Aquest so és massa llarg. El més llarg és de 15 minuts.",
+  "errorNoSpeaker": "No hi ha altaveus per reproduir el so. La línia de temps continua sense.",
+  "errorNoMicrophone": "Yuragi no sent el micròfon. Comprova que estigui connectat i que el teu sistema deixi que les aplicacions el facin servir.",
+  "errorVideoFailed": "No s’ha pogut fer el vídeo. Torna-ho a provar, o amb una altra qualitat.",
+  "errorExportFailed": "No s’ha pogut exportar el dibuix. Torna-ho a provar, o amb una mida més petita."
+}

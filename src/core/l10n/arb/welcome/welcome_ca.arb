@@ -1,0 +1,15 @@
+{
+  "@@locale": "ca",
+  "welcomeTitle": "Diagrames que es mouen i responen",
+  "welcomeMessage": "Dibuixa figures, uneix-les i fes que es moguin.",
+  "welcomeStart": "Comença a dibuixar",
+  "welcomeOpenGallery": "Obre la galeria",
+  "welcomeOpen": "Obre un diagrama",
+  "welcomeRecents": "Continua amb",
+  "welcomeForget": "Oblida aquesta llista",
+  "welcomeStarts": "O comença des d’un de fet",
+  "welcomeStartFlow": "Un procés",
+  "welcomeStartData": "Una base de dades",
+  "welcomeStartTalk": "Qui ho diu a qui",
+  "welcomeStartCircuit": "Un circuit que suma"
+}

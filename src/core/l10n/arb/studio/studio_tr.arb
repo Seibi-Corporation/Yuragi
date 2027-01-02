@@ -1,0 +1,20 @@
+{
+  "@@locale": "tr",
+  "studioTitle": "Stüdyo",
+  "studioClose": "Stüdyodan çık",
+  "studioTabs": "Düzenleyiciler",
+  "studioModel": "Model",
+  "studioAssets": "İzler",
+  "studioCode": "Kod",
+  "studioBlocks": "Bloklar",
+  "studioRigShows": "Nasıl yazılır",
+  "studioWay": "Sun",
+  "studioLive": "Canlı",
+  "studioVideo": "Video olarak",
+  "studioStop": "Bu anda bekle",
+  "studioStopRemove": "Bu anda bekleme",
+  "studioPresent": "Tam ekranda sun",
+  "studioNext": "Sürdür",
+  "studioBack": "Bir adım geri",
+  "studioLeave": "Sunumu bitir"
+}

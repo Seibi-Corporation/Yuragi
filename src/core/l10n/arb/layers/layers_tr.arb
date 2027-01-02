@@ -1,0 +1,21 @@
+{
+  "@@locale": "tr",
+  "layersTitle": "Katmanlar",
+  "layersHint": "Yeni olan, seçili katmana gider.",
+  "layersNumber": "Katman {number}",
+  "layersShow": "Göster: “{name}”",
+  "layersHide": "Gizle: “{name}”",
+  "layersLock": "Kilitle: “{name}”",
+  "layersLetGo": "Kilidi aç: “{name}”",
+  "layersName": "Katmanın adı",
+  "layersNew": "Yeni katman",
+  "layersTake": "Seçimi buraya getir",
+  "layersRename": "Adını değiştir",
+  "layersUp": "Yukarı taşı",
+  "layersDown": "Aşağı taşı",
+  "layersRemove": "Katmanı çıkar",
+  "layersLockIt": "Kilitle",
+  "layersLetGoIt": "Kilidi aç",
+  "layersTurnLock": "Kilitle ya da kilidi aç",
+  "layersLockedHint": "Olduğu gibi kalır: yerinden oynamaz, değişmez, kaybolmaz."
+}

@@ -1,0 +1,21 @@
+{
+  "@@locale": "nl",
+  "layersTitle": "Lagen",
+  "layersHint": "Wat nieuw is gaat naar de gekozen laag.",
+  "layersNumber": "Laag {number}",
+  "layersShow": "Toon “{name}”",
+  "layersHide": "Verberg “{name}”",
+  "layersLock": "Vergrendel “{name}”",
+  "layersLetGo": "Ontgrendel “{name}”",
+  "layersName": "Naam van de laag",
+  "layersNew": "Nieuwe laag",
+  "layersTake": "Breng de selectie hierheen",
+  "layersRename": "Wijzig de naam",
+  "layersUp": "Omhoog",
+  "layersDown": "Omlaag",
+  "layersRemove": "Haal de laag weg",
+  "layersLockIt": "Vergrendel",
+  "layersLetGoIt": "Ontgrendel",
+  "layersTurnLock": "Vergrendel of ontgrendel",
+  "layersLockedHint": "Het blijft zoals het is: het beweegt, verandert of verdwijnt niet."
+}

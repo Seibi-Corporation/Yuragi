@@ -56,6 +56,8 @@ fn bar(
         // From the right first, so a long name is cut before it pushes.
         ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
             command_button(ui, texts, state, EditorCommand::Fit);
+            // Apart, or its fill would touch the ring of the one beside it.
+            ui.add_space(YuragiSpacing::GAP_4);
             let map = ToolButton::new(YuragiIcons::MINI_MAP, texts.editor_map, YuragiAction::Map);
             if map.selected(state.shows_map).show(ui, texts).clicked() {
                 state.shows_map = !state.shows_map;
@@ -69,7 +71,6 @@ fn bar(
             if button.show(ui, texts).clicked() {
                 state.edit_animation(None, texts);
             }
-            // Apart, or its fill would touch the ring of the one beside it.
             ui.add_space(YuragiSpacing::GAP_4);
             let label = texts.motion_film;
             let film = ToolButton::new(YuragiIcons::FILM, label, YuragiAction::Film);

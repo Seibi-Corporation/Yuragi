@@ -27,7 +27,7 @@ pub struct PdfSheet;
 impl PdfSheet {
     /// `language` is the code of the one that its words have.
     pub fn write(sheets: &[Sheet], title: &str, language: &str) -> Result<Vec<u8>, Failure> {
-        let fonts = PdfFonts::new();
+        let mut fonts = PdfFonts::new(language);
         let mut file = Document::new();
         let mut tree = TagTree::new();
         for sheet in sheets {
@@ -45,7 +45,7 @@ impl PdfSheet {
                 });
                 match mark {
                     Mark::Way(way) => figure(&mut surface, way),
-                    Mark::Words(line) => words(&mut surface, line, &fonts),
+                    Mark::Words(line) => words(&mut surface, line, &mut fonts),
                     Mark::Patch(one) => patch(&mut surface, one),
                 }
                 if is_cut.is_some() {
@@ -184,7 +184,7 @@ fn solid(color: Color32) -> NormalizedF32 {
     NormalizedF32::new(f32::from(color.a()) / f32::from(u8::MAX)).unwrap_or(NormalizedF32::ONE)
 }
 
-fn words(surface: &mut Surface<'_>, line: &Words, fonts: &PdfFonts) {
+fn words(surface: &mut Surface<'_>, line: &Words, fonts: &mut PdfFonts) {
     let (angle, around): (f32, Pos2) = line.turn;
     surface.push_transform(&Transform::from_rotate_at(angle.to_degrees(), around.x, around.y));
     surface.set_stroke(None);

@@ -1,0 +1,21 @@
+{
+  "@@locale": "pl",
+  "videoTitle": "Eksportuj wideo",
+  "videoHint": "Plik MP4 z osi czasu od początku do końca, z dźwiękiem, w 1080p i 30 klatkach na sekundę.",
+  "videoQuality": "Jakość",
+  "videoLight": "Lekka",
+  "videoGood": "Dobra",
+  "videoBest": "Najlepsza",
+  "videoLightHint": "Najmniejszy plik, do wysłania w wiadomości.",
+  "videoGoodHint": "Wyraźny i nieduży. Pasuje prawie do wszystkiego.",
+  "videoBestHint": "Największy plik, do późniejszej edycji albo publikacji.",
+  "videoLasts": "Trwa {time}",
+  "videoStart": "Wybierz, gdzie zapisać",
+  "videoEmpty": "Najpierw coś narysuj, a będzie mogło być wideo.",
+  "videoWorking": "Eksportowanie",
+  "videoLeft": "Zostało około {time}",
+  "videoGoOn": "Możesz dalej rysować.",
+  "videoDone": "{name} jest gotowe",
+  "videoSaveName": "Wideo Yuragi",
+  "videoTold": "Eksportowanie, {percent}"
+}

@@ -1,0 +1,13 @@
+{
+  "@@locale": "ja",
+  "errorStorage": "このコンピューターに保存できませんでした。見えているものは、Yuragi を閉じるまでここに残ります。",
+  "errorUnreadable": "このファイルは Yuragi のものではないか、壊れています。",
+  "errorTooNew": "このファイルは新しい Yuragi で作られました。開くにはアプリを更新してください。",
+  "errorNotPicture": "この画像を読み込めませんでした。Yuragi は PNG、JPG、WebP、GIF、BMP、SVG に対応しています。",
+  "errorNotSound": "Yuragi の知らない音のファイルです。mp3、wav、ogg、flac、m4a をお試しください。",
+  "errorSoundTooLong": "音が長すぎます。いちばん長くて 15 分です。",
+  "errorNoSpeaker": "音を鳴らすスピーカーがありません。タイムラインは音なしで進みます。",
+  "errorNoMicrophone": "Yuragi にマイクの音が届きません。つながっているか、アプリの使用が許可されているかを確かめてください。",
+  "errorVideoFailed": "動画を作れませんでした。もう一度試すか、別の画質を選んでください。",
+  "errorExportFailed": "絵を書き出せませんでした。もう一度試すか、小さいサイズを選んでください。"
+}

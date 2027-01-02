@@ -1,0 +1,17 @@
+{
+  "@@locale": "zh",
+  "finderTitle": "查找任何东西",
+  "finderWords": "你需要什么？",
+  "finderNone": "没有这个名字的东西。试试少写几个字。",
+  "finderDo": "操作",
+  "finderAdd": "添加到画面",
+  "finderGo": "前往",
+  "finderLast": "最近使用",
+  "finderAbout": "按名字查找任何操作、图形、电路、技术或页面。",
+  "finderEmpty": "点击一个图形，或拖到这里。查找任何东西，按 {keys}。",
+  "finderCut": "剪切",
+  "finderCopy": "复制",
+  "finderPaste": "粘贴",
+  "finderMenu": "这里能做什么",
+  "finderMenuAbout": "在所选内容旁边打开可以对它做的事。用鼠标时按右键。"
+}

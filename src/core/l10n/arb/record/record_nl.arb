@@ -1,0 +1,22 @@
+{
+  "@@locale": "nl",
+  "recordTitle": "Neem het scherm op",
+  "recordHint": "Een video van Yuragi terwijl je het gebruikt, om iets stap voor stap uit te leggen.",
+  "recordVoice": "Microfoon",
+  "recordVoiceNone": "Geen",
+  "recordVoiceUsual": "Die van de computer",
+  "recordSound": "Ook de geluiden van Yuragi",
+  "recordPart": "Wat wordt opgenomen",
+  "recordWindow": "Het hele venster",
+  "recordCanvas": "Alleen de tekening",
+  "recordPause": "Pauzeer",
+  "recordGoOn": "Ga verder",
+  "recordStop": "Klaar",
+  "recordNow": "Bezig met opnemen",
+  "recordResting": "Gepauzeerd",
+  "recordSaving": "De video wordt bewaard",
+  "recordLevel": "Hoe hard je te horen bent",
+  "recordSoon": "Opname over {seconds}",
+  "recordName": "Opname van Yuragi",
+  "recordAbout": "Neemt Yuragi op in een video terwijl je het gebruikt, met je stem als je wilt."
+}

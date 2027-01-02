@@ -6,6 +6,7 @@ use crate::core::theme::{
 };
 use crate::core::widgets::brand::YuragiIconView;
 use crate::core::widgets::interaction::{YuragiFade, YuragiFocusRing};
+use crate::core::widgets::text::YuragiLabelRows;
 
 /// Something that is on or off, with its name beside.
 #[must_use]
@@ -21,13 +22,22 @@ impl<'a> YuragiCheck<'a> {
 
     pub fn show(self, ui: &mut Ui) -> Response {
         let colors = YuragiColors::of(ui.ctx());
-        let size = vec2(ui.available_width(), YuragiSizes::CONTROL);
+        let side = Vec2::splat(YuragiSizes::ICON);
+        let width = ui.available_width();
+        // Long words go on below: they never leave the control.
+        let room = width - side.x - YuragiSpacing::GAP_24;
+        let words = ui.painter().layout(
+            self.label.to_owned(),
+            YuragiTypography::BODY.font(),
+            colors.text,
+            room,
+        );
+        let size = vec2(width, YuragiLabelRows::height(&words));
         let (place, response) = ui.allocate_exact_size(size, Sense::click());
         response.widget_info(|| WidgetInfo::selected(Role::CheckBox, true, self.is_on, self.label));
         let fill = YuragiFade::color(&response, colors.surface, colors.hover, colors.pressed);
         let radius = YuragiRadius::CONTROL;
         ui.painter().rect_filled(place, radius, fill);
-        let side = Vec2::splat(YuragiSizes::ICON);
         let start = place.left_center() + vec2(YuragiSpacing::GAP_8, 0.0);
         let mark = Align2::LEFT_CENTER.anchor_size(start, side);
         let line = Stroke::new(YuragiBorders::THIN, colors.border);
@@ -37,13 +47,9 @@ impl<'a> YuragiCheck<'a> {
             let check = mark.shrink(YuragiBorders::THICK);
             YuragiIconView::paint(ui.painter(), YuragiIcons::CHECK, check, colors.primary.text);
         }
-        ui.painter().text(
-            mark.right_center() + vec2(YuragiSpacing::GAP_8, 0.0),
-            Align2::LEFT_CENTER,
-            self.label,
-            YuragiTypography::BODY.font(),
-            colors.text,
-        );
+        let start = mark.right_center() + vec2(YuragiSpacing::GAP_8, 0.0);
+        let words_at = Align2::LEFT_CENTER.anchor_size(start, words.size()).min;
+        ui.painter().galley(words_at, words, colors.text);
         YuragiFocusRing::show(ui, &response, radius);
         response
     }

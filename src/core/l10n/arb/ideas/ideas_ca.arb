@@ -1,0 +1,12 @@
+{
+  "@@locale": "ca",
+  "ideasTitle": "Mapa mental",
+  "ideasAbout": "Idees que es ramifiquen i s’ordenen soles.",
+  "ideasFirst": "Idea principal",
+  "ideasBranch": "Afegeix una branca",
+  "ideasBeside": "Afegeix-ne una al costat",
+  "ideasUp": "Puja-la",
+  "ideasDown": "Baixa-la",
+  "ideasHint": "Tab afegeix una branca i Retorn una al costat. Les fletxes van d’una a l’altra, i amb Maj canvien el seu ordre. Esc surt del mapa.",
+  "ideasOne": "Idea"
+}

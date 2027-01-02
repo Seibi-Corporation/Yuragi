@@ -1,0 +1,22 @@
+{
+  "@@locale": "ja",
+  "recordTitle": "画面を録画",
+  "recordHint": "使っている様子の動画を作り、何かを順に説明できます。",
+  "recordVoice": "マイク",
+  "recordVoiceNone": "なし",
+  "recordVoiceUsual": "コンピューターのマイク",
+  "recordSound": "Yuragi の音も",
+  "recordPart": "録画するもの",
+  "recordWindow": "ウィンドウ全体",
+  "recordCanvas": "絵だけ",
+  "recordPause": "一時停止",
+  "recordGoOn": "続ける",
+  "recordStop": "終了",
+  "recordNow": "録画中",
+  "recordResting": "一時停止中",
+  "recordSaving": "動画を保存しています",
+  "recordLevel": "声の大きさ",
+  "recordSoon": "{seconds} 秒後に録画開始",
+  "recordName": "Yuragi の録画",
+  "recordAbout": "使っている Yuragi を動画に録ります。声も入れられます。"
+}

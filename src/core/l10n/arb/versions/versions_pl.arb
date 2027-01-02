@@ -1,0 +1,14 @@
+{
+  "@@locale": "pl",
+  "versionsTitle": "Wersje",
+  "versionsHint": "Przy każdym zapisie powstaje jedna. Powrót można cofnąć.",
+  "versionsAbout": "Zobacz, jaki był plik przy każdym zapisie, i wróć.",
+  "versionsNone": "Nie ma jeszcze wersji. Zapisz diagram, a pierwsza pojawi się tutaj.",
+  "versionsBack": "Wróć do tej",
+  "versionsSeen": "Jak było: {when}",
+  "versionsNow": "Przed chwilą",
+  "versionsMinutes": "{count} min temu",
+  "versionsHours": "{count} godz. temu",
+  "versionsDays": "{count} dni temu",
+  "versionsCount": "Figury: {count}"
+}

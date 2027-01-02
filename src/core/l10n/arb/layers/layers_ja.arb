@@ -1,0 +1,21 @@
+{
+  "@@locale": "ja",
+  "layersTitle": "レイヤー",
+  "layersHint": "新しいものは、選んだレイヤーに入ります。",
+  "layersNumber": "レイヤー {number}",
+  "layersShow": "「{name}」を表示",
+  "layersHide": "「{name}」を隠す",
+  "layersLock": "「{name}」をロック",
+  "layersLetGo": "「{name}」のロックを解除",
+  "layersName": "レイヤーの名前",
+  "layersNew": "新しいレイヤー",
+  "layersTake": "選択したものをここへ",
+  "layersRename": "名前を変える",
+  "layersUp": "上へ",
+  "layersDown": "下へ",
+  "layersRemove": "レイヤーを取り除く",
+  "layersLockIt": "ロック",
+  "layersLetGoIt": "ロックを解除",
+  "layersTurnLock": "ロックまたは解除",
+  "layersLockedHint": "そのままになります。動かず、変わらず、消えません。"
+}

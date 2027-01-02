@@ -1,0 +1,22 @@
+{
+  "@@locale": "ru",
+  "recordTitle": "Записать экран",
+  "recordHint": "Видео Yuragi во время работы, чтобы объяснить что-то шаг за шагом.",
+  "recordVoice": "Микрофон",
+  "recordVoiceNone": "Нет",
+  "recordVoiceUsual": "Микрофон компьютера",
+  "recordSound": "И звуки Yuragi тоже",
+  "recordPart": "Что записывается",
+  "recordWindow": "Всё окно",
+  "recordCanvas": "Только рисунок",
+  "recordPause": "Пауза",
+  "recordGoOn": "Дальше",
+  "recordStop": "Закончить",
+  "recordNow": "Идёт запись",
+  "recordResting": "На паузе",
+  "recordSaving": "Видео сохраняется",
+  "recordLevel": "Как громко тебя слышно",
+  "recordSoon": "Запись через {seconds}",
+  "recordName": "Запись Yuragi",
+  "recordAbout": "Записывает Yuragi на видео во время работы, с твоим голосом, если хочешь."
+}

@@ -1,4 +1,3 @@
-use egui::text::{LayoutJob, TextWrapping};
 use egui::{Response, Role, Sense, Stroke, StrokeKind, Ui, WidgetInfo, vec2};
 
 use crate::core::theme::{
@@ -7,7 +6,7 @@ use crate::core::theme::{
 };
 use crate::core::widgets::brand::YuragiIconView;
 use crate::core::widgets::interaction::{YuragiFade, YuragiFocusRing};
-use crate::core::widgets::text::YuragiText;
+use crate::core::widgets::text::{YuragiLabelRows, YuragiText};
 
 /// One option of a [`YuragiChoiceGroup`].
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -62,13 +61,13 @@ fn option(ui: &mut Ui, label: &str, chosen: bool) -> Response {
     let font = YuragiTypography::LABEL.font();
     // The room of the mark is always there, so choosing moves nothing.
     let mark = YuragiSizes::ICON + YuragiSpacing::GAP_4;
-    let mut words = LayoutJob::simple_singleline(label.to_owned(), font, text_color);
     let room = ui.available_width() - mark - 2.0 * YuragiSpacing::GAP_12;
-    words.wrap = TextWrapping::truncate_at_width(room.max(YuragiSizes::CONTROL));
+    let room = room.max(YuragiSizes::CONTROL);
+    let words = YuragiLabelRows::within(label, font, text_color, room, YuragiLabelRows::MOST);
     let galley = ui.painter().layout_job(words);
     let width = mark + galley.size().x + 2.0 * YuragiSpacing::GAP_12;
     let (rect, response) =
-        ui.allocate_exact_size(vec2(width, YuragiSizes::CONTROL), Sense::click());
+        ui.allocate_exact_size(vec2(width, YuragiLabelRows::height(&galley)), Sense::click());
     response
         .widget_info(|| WidgetInfo::selected(Role::RadioButton, ui.is_enabled(), chosen, label));
 

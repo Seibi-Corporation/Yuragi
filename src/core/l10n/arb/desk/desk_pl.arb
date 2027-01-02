@@ -1,0 +1,20 @@
+{
+  "@@locale": "pl",
+  "deskTitle": "Panele",
+  "deskShapes": "Figury",
+  "deskSelection": "Zaznaczenie",
+  "deskBlocks": "Bloki",
+  "deskFilm": "Oś czasu",
+  "deskMove": "Przenieś „{panel}”",
+  "deskPlace": "Gdzie",
+  "deskLeft": "Po lewej",
+  "deskRight": "Po prawej",
+  "deskBottom": "Na dole",
+  "deskLoose": "Luźno",
+  "deskHide": "Ukryj",
+  "deskReset": "Tak jak były",
+  "deskPartPlace": "Miejsce i kolejność",
+  "deskPartLook": "Wygląd",
+  "deskPartLife": "Ożyw to",
+  "deskPartReuse": "Użyj ponownie"
+}

@@ -1,0 +1,17 @@
+{
+  "@@locale": "ca",
+  "orderAlign": "En línia",
+  "orderGaps": "Amb la mateixa separació",
+  "orderLeft": "Pel costat esquerre",
+  "orderCenter": "Pel mig, un sota l’altre",
+  "orderRight": "Pel costat dret",
+  "orderTop": "Per dalt",
+  "orderMiddle": "Pel mig, un al costat de l’altre",
+  "orderBottom": "Per baix",
+  "orderAcross": "La mateixa separació de costat a costat",
+  "orderDown": "La mateixa separació de dalt a baix",
+  "orderSameSize": "La mida del primer",
+  "orderLook": "Estil",
+  "orderLookCopy": "Copia l’estil",
+  "orderLookPaste": "Enganxa l’estil"
+}

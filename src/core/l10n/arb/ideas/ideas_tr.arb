@@ -1,0 +1,12 @@
+{
+  "@@locale": "tr",
+  "ideasTitle": "Zihin haritası",
+  "ideasAbout": "Dallanan ve kendini düzenleyen fikirler.",
+  "ideasFirst": "Ana fikir",
+  "ideasBranch": "Dal ekle",
+  "ideasBeside": "Yanına ekle",
+  "ideasUp": "Yukarı taşı",
+  "ideasDown": "Aşağı taşı",
+  "ideasHint": "Tab bir dal, Enter yanına bir fikir ekler. Oklar birinden diğerine gider, Shift ile sıralarını değiştirir. Escape haritadan çıkar.",
+  "ideasOne": "Fikir"
+}

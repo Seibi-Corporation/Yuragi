@@ -1,0 +1,13 @@
+{
+  "@@locale": "nl",
+  "seekTitle": "Zoek en vervang",
+  "seekWords": "Zoek",
+  "seekWith": "Vervang door",
+  "seekNone": "Het staat nergens",
+  "seekCount": "Plaatsen: {count}",
+  "seekPlace": "{number} van {count}",
+  "seekBefore": "De vorige",
+  "seekNext": "De volgende",
+  "seekReplace": "Vervang",
+  "seekReplaceAll": "Vervang alles"
+}

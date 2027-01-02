@@ -1,0 +1,15 @@
+{
+  "@@locale": "id",
+  "welcomeTitle": "Diagram yang bergerak dan menjawab",
+  "welcomeMessage": "Gambar bentuk, hubungkan, dan buat bergerak.",
+  "welcomeStart": "Mulai menggambar",
+  "welcomeOpenGallery": "Buka galeri",
+  "welcomeOpen": "Buka diagram",
+  "welcomeRecents": "Lanjutkan dengan",
+  "welcomeForget": "Lupakan daftar ini",
+  "welcomeStarts": "Atau mulai dari yang sudah jadi",
+  "welcomeStartFlow": "Sebuah proses",
+  "welcomeStartData": "Sebuah basis data",
+  "welcomeStartTalk": "Siapa memberi tahu siapa",
+  "welcomeStartCircuit": "Rangkaian yang menjumlah"
+}

@@ -1,0 +1,21 @@
+{
+  "@@locale": "ko",
+  "videoTitle": "동영상 내보내기",
+  "videoHint": "타임라인의 처음부터 끝까지, 소리와 함께 1080p, 초당 30장의 MP4로 만듭니다.",
+  "videoQuality": "화질",
+  "videoLight": "가볍게",
+  "videoGood": "좋게",
+  "videoBest": "최고",
+  "videoLightHint": "가장 작은 파일. 메시지로 보낼 때.",
+  "videoGoodHint": "또렷하고 무겁지 않습니다. 거의 어디에나 맞습니다.",
+  "videoBestHint": "가장 큰 파일. 나중에 편집하거나 공개할 때.",
+  "videoLasts": "길이 {time}",
+  "videoStart": "저장할 곳 고르기",
+  "videoEmpty": "먼저 무언가 그리면 동영상으로 만들 수 있습니다.",
+  "videoWorking": "내보내는 중",
+  "videoLeft": "약 {time} 남음",
+  "videoGoOn": "계속 그려도 됩니다.",
+  "videoDone": "{name}이(가) 준비되었습니다",
+  "videoSaveName": "Yuragi 동영상",
+  "videoTold": "내보내는 중, {percent}"
+}

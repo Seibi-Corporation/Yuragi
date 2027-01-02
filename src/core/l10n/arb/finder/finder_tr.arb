@@ -1,0 +1,17 @@
+{
+  "@@locale": "tr",
+  "finderTitle": "Her şeyi bul",
+  "finderWords": "Neye ihtiyacın var?",
+  "finderNone": "Bu adda bir şey yok. Daha az sözcükle dene.",
+  "finderDo": "Eylemler",
+  "finderAdd": "Çizime ekle",
+  "finderGo": "Git",
+  "finderLast": "Son kullandıkların",
+  "finderAbout": "Her eylemi, şekli, devreyi, teknolojiyi ya da sayfayı adıyla bulur.",
+  "finderEmpty": "Bir şekle tıkla ya da buraya sürükle. Her şeyi bulmak için {keys}.",
+  "finderCut": "Kes",
+  "finderCopy": "Kopyala",
+  "finderPaste": "Yapıştır",
+  "finderMenu": "Burada neler yapılabilir",
+  "finderMenuAbout": "Seçili olanın yanında onunla yapılabilecekleri açar. Farede sağ düğme."
+}

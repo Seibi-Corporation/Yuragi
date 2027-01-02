@@ -1,0 +1,15 @@
+{
+  "@@locale": "nl",
+  "welcomeTitle": "Diagrammen die bewegen en antwoorden",
+  "welcomeMessage": "Teken vormen, verbind ze en laat ze bewegen.",
+  "welcomeStart": "Begin met tekenen",
+  "welcomeOpenGallery": "Open de galerij",
+  "welcomeOpen": "Open een diagram",
+  "welcomeRecents": "Ga verder met",
+  "welcomeForget": "Vergeet deze lijst",
+  "welcomeStarts": "Of begin met een die al klaar is",
+  "welcomeStartFlow": "Een proces",
+  "welcomeStartData": "Een database",
+  "welcomeStartTalk": "Wie wat tegen wie zegt",
+  "welcomeStartCircuit": "Een schakeling die optelt"
+}

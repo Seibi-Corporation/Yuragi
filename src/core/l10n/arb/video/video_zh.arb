@@ -1,0 +1,21 @@
+{
+  "@@locale": "zh",
+  "videoTitle": "导出视频",
+  "videoHint": "时间轴从头到尾的 MP4，带声音，1080p，每秒 30 帧。",
+  "videoQuality": "画质",
+  "videoLight": "轻巧",
+  "videoGood": "良好",
+  "videoBest": "最佳",
+  "videoLightHint": "最小的文件，适合用消息发送。",
+  "videoGoodHint": "清晰又不大。几乎适合所有用途。",
+  "videoBestHint": "最大的文件，适合以后编辑或发布。",
+  "videoLasts": "时长 {time}",
+  "videoStart": "选择保存位置",
+  "videoEmpty": "先画点东西，就可以做成视频。",
+  "videoWorking": "正在导出",
+  "videoLeft": "大约还需 {time}",
+  "videoGoOn": "你可以继续画。",
+  "videoDone": "{name} 已完成",
+  "videoSaveName": "Yuragi 视频",
+  "videoTold": "正在导出，{percent}"
+}

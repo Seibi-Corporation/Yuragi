@@ -545,12 +545,12 @@ A system apart, in its own group of the library, in blocks and pixels.
 - Letters that our font does not have come from the fonts of the computer.
 - Texts and functions that nobody used are gone. 10,000 figures in view: 23 ms.
 
-**Batch 16b, more languages (going on)**
+**Batch 16b, more languages**
 
 - A list with the flag of each language, its own name and its name in the one in use,
   and a field that finds them by any of them. The button shows the flag in use.
-- Whole: Spanish, English, Portuguese, French, Italian and German. Next: Catalan,
-  Dutch, Polish, Russian, Turkish, Indonesian, Japanese, Chinese and Korean.
+- Whole: Spanish, English, Portuguese, French, Italian and German. The other
+  nine came in the batch 17h.
 - A language is only offered when its last text is translated, and a test looks at it.
 
 **Batch 17a, formulas**
@@ -619,6 +619,18 @@ A system apart, in its own group of the library, in blocks and pixels.
   how often they repeat.
 - Any diagram can be drawn by hand, with written letters. The same line always trembles in
   the same way.
+
+**Batch 17h, nine languages more**
+
+- Catalan, Dutch, Polish, Russian, Turkish, Indonesian, Japanese, Chinese and Korean, all of
+  the app. They are fifteen now. Somebody who speaks each one should read them once.
+- The letters that Yuragi does not bring, as the ones of Japanese, come from the fonts of the
+  computer, in the window and inside the PDF. Outfit is whole now, with the letters of Polish
+  and Turkish.
+- The text of the timeline is written in English in these nine, because their words look too
+  much like the ones of others. It reads the six of before.
+- A button, a choice or a check with long words goes on in a second row, and it is not cut.
+- Twelve screens are drawn in the smallest window in every language, and nothing leaves it.
 
 ## Not in the first version
 

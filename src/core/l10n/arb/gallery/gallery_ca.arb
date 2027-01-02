@@ -1,0 +1,20 @@
+{
+  "@@locale": "ca",
+  "galleryTitle": "Galeria",
+  "galleryIntro": "Totes les peces de la interfície, per provar-les a mà.",
+  "galleryButtons": "Botons",
+  "galleryIcons": "Icones",
+  "galleryTypography": "Estils de text",
+  "galleryNotices": "Avisos",
+  "gallerySave": "Desa",
+  "galleryAnimate": "Anima",
+  "galleryCancel": "Cancel·la",
+  "galleryLearn": "Més informació",
+  "galleryDelete": "Suprimeix",
+  "galleryUnavailable": "No disponible",
+  "galleryLastPressed": "Últim premut: {name}",
+  "galleryNoticeInfo": "Mantén Ctrl + A i arrossega per estirar un objecte.",
+  "galleryNoticeSuccess": "S’ha desat el teu giny.",
+  "galleryNoticeWarning": "Aquest text costa de llegir. Fes servir un color més fosc.",
+  "galleryNoticeError": "No s’ha obert el fitxer."
+}

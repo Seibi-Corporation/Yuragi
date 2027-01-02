@@ -1,0 +1,20 @@
+{
+  "@@locale": "nl",
+  "galleryTitle": "Galerij",
+  "galleryIntro": "Elk stuk van de interface, om zelf te proberen.",
+  "galleryButtons": "Knoppen",
+  "galleryIcons": "Pictogrammen",
+  "galleryTypography": "Tekststijlen",
+  "galleryNotices": "Meldingen",
+  "gallerySave": "Bewaar",
+  "galleryAnimate": "Animeer",
+  "galleryCancel": "Annuleer",
+  "galleryLearn": "Meer informatie",
+  "galleryDelete": "Verwijder",
+  "galleryUnavailable": "Niet beschikbaar",
+  "galleryLastPressed": "Laatst ingedrukt: {name}",
+  "galleryNoticeInfo": "Houd Ctrl + A ingedrukt en sleep om een object uit te rekken.",
+  "galleryNoticeSuccess": "Je widget is bewaard.",
+  "galleryNoticeWarning": "Deze tekst is moeilijk te lezen. Gebruik een donkerdere kleur.",
+  "galleryNoticeError": "Het bestand is niet geopend."
+}

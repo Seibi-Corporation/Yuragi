@@ -1,0 +1,6 @@
+{
+  "@@locale": "ko",
+  "codeOne": "코드",
+  "codeFirst": "// 여기에 쓰세요\nfn main() {\n    let times = 3;\n    print(\"안녕하세요\");\n}",
+  "codeHint": "Enter는 줄을 바꿉니다. Escape, 또는 Ctrl과 Enter로 끝냅니다."
+}

@@ -1,0 +1,20 @@
+{
+  "@@locale": "id",
+  "studioTitle": "Studio",
+  "studioClose": "Keluar dari studio",
+  "studioTabs": "Penyunting",
+  "studioModel": "Model",
+  "studioAssets": "Trek",
+  "studioCode": "Kode",
+  "studioBlocks": "Blok",
+  "studioRigShows": "Cara menulisnya",
+  "studioWay": "Presentasikan",
+  "studioLive": "Langsung",
+  "studioVideo": "Sebagai video",
+  "studioStop": "Tunggu di momen ini",
+  "studioStopRemove": "Jangan tunggu di momen ini",
+  "studioPresent": "Presentasikan di layar penuh",
+  "studioNext": "Lanjutkan",
+  "studioBack": "Mundur selangkah",
+  "studioLeave": "Berhenti presentasi"
+}

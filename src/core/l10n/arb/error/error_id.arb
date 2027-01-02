@@ -1,0 +1,13 @@
+{
+  "@@locale": "id",
+  "errorStorage": "Tidak bisa disimpan di komputer ini. Yang kamu lihat tetap di sini sampai Yuragi ditutup.",
+  "errorUnreadable": "Berkas ini bukan dari Yuragi, atau rusak.",
+  "errorTooNew": "Berkas ini dibuat dengan Yuragi yang lebih baru. Perbarui aplikasi untuk membukanya.",
+  "errorNotPicture": "Gambar ini tidak bisa dibaca. Yuragi mengerti PNG, JPG, WebP, GIF, BMP, dan SVG.",
+  "errorNotSound": "Berkas itu bukan suara yang dikenal Yuragi. Coba mp3, wav, ogg, flac, atau m4a.",
+  "errorSoundTooLong": "Suara itu terlalu panjang. Paling lama 15 menit.",
+  "errorNoSpeaker": "Tidak ada pengeras suara untuk memutar suara. Lini masa berjalan tanpanya.",
+  "errorNoMicrophone": "Yuragi tidak bisa mendengar mikrofon. Pastikan sudah terpasang dan sistemmu mengizinkan aplikasi memakainya.",
+  "errorVideoFailed": "Video tidak bisa dibuat. Coba lagi, atau dengan kualitas lain.",
+  "errorExportFailed": "Gambar tidak bisa diekspor. Coba lagi, atau dengan ukuran lebih kecil."
+}

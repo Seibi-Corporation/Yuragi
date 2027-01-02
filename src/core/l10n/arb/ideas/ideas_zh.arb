@@ -1,0 +1,12 @@
+{
+  "@@locale": "zh",
+  "ideasTitle": "思维导图",
+  "ideasAbout": "想法会分支，并自己排好。",
+  "ideasFirst": "中心想法",
+  "ideasBranch": "添加分支",
+  "ideasBeside": "在旁边添加",
+  "ideasUp": "上移",
+  "ideasDown": "下移",
+  "ideasHint": "Tab 添加分支，Enter 在旁边添加。方向键在想法之间移动，加上 Shift 则改变顺序。Escape 离开导图。",
+  "ideasOne": "想法"
+}

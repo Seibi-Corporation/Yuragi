@@ -102,7 +102,7 @@ impl FilmWord {
     #[must_use]
     pub fn color(word: &str) -> Option<f32> {
         let word = plain(word);
-        let places = AppLanguage::ALL.into_iter().find_map(|language| {
+        let places = AppLanguage::IN_CODE.into_iter().find_map(|language| {
             let texts = language.texts();
             YuragiSwatch::ALL.iter().position(|swatch| plain(swatch.name(texts)) == word)
         });
@@ -111,7 +111,7 @@ impl FilmWord {
 }
 
 fn every_word() -> impl Iterator<Item = (FilmWord, &'static str)> {
-    AppLanguage::ALL
+    AppLanguage::IN_CODE
         .into_iter()
         .flat_map(|language| FilmWord::all().map(move |word| (word, word.name(language.texts()))))
 }

@@ -1,0 +1,13 @@
+{
+  "@@locale": "tr",
+  "seekTitle": "Bul ve değiştir",
+  "seekWords": "Bul",
+  "seekWith": "Yerine koy",
+  "seekNone": "Hiçbir yerde yok",
+  "seekCount": "Yer: {count}",
+  "seekPlace": "{number} / {count}",
+  "seekBefore": "Önceki",
+  "seekNext": "Sonraki",
+  "seekReplace": "Değiştir",
+  "seekReplaceAll": "Hepsini değiştir"
+}

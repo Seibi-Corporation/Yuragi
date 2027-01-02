@@ -1,0 +1,13 @@
+{
+  "@@locale": "zh",
+  "seekTitle": "查找和替换",
+  "seekWords": "查找",
+  "seekWith": "替换为",
+  "seekNone": "哪里都没有",
+  "seekCount": "位置：{count}",
+  "seekPlace": "{number} / {count}",
+  "seekBefore": "上一个",
+  "seekNext": "下一个",
+  "seekReplace": "替换",
+  "seekReplaceAll": "全部替换"
+}

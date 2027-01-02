@@ -1,0 +1,22 @@
+{
+  "@@locale": "nl",
+  "plansOne": "Planning",
+  "plansWords": "Onderzoeken\nOntwerpen\nBouwen\nTesten",
+  "plansTask": "Taak",
+  "plansNamed": "{number}. {name}",
+  "plansNumbered": "Taak {number}",
+  "plansName": "Wat er gebeurt",
+  "plansLong": "Dagen",
+  "plansDone": "Klaar, %",
+  "plansAfter": "Na",
+  "plansFirst": "Geen, vanaf de eerste dag",
+  "plansDays": "{days} dagen",
+  "plansWhen": "Van dag {start} tot dag {end}.",
+  "plansMoment": "Een moment, aan het eind van dag {end}.",
+  "plansNoWait": "Als dit te laat is, eindigt alles later.",
+  "plansUp": "Taak omhoog",
+  "plansDown": "Taak omlaag",
+  "plansRemove": "Verwijder taak",
+  "plansAdd": "Voeg taak toe",
+  "plansUrgent": "Markeer wat niet te laat mag zijn"
+}

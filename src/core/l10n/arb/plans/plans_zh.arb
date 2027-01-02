@@ -1,0 +1,22 @@
+{
+  "@@locale": "zh",
+  "plansOne": "工作计划",
+  "plansWords": "调研\n设计\n制作\n测试",
+  "plansTask": "任务",
+  "plansNamed": "{number}. {name}",
+  "plansNumbered": "任务 {number}",
+  "plansName": "做什么",
+  "plansLong": "天数",
+  "plansDone": "已完成，%",
+  "plansAfter": "在此之后",
+  "plansFirst": "无，从第一天开始",
+  "plansDays": "{days} 天",
+  "plansWhen": "从第 {start} 天到第 {end} 天。",
+  "plansMoment": "一个时间点，在第 {end} 天结束时。",
+  "plansNoWait": "如果它延迟，整体都会推迟结束。",
+  "plansUp": "任务上移",
+  "plansDown": "任务下移",
+  "plansRemove": "移除任务",
+  "plansAdd": "添加任务",
+  "plansUrgent": "标出不能延迟的任务"
+}

@@ -1,0 +1,21 @@
+{
+  "@@locale": "id",
+  "beatsTitle": "Momen",
+  "beatsHint": "Mulai dari sini, kamera menuju ke yang kamu pilih dan kata-katanya dibaca di bawah.",
+  "beatsAdd": "Simpan yang saya lihat sebagai momen",
+  "beatsOne": "Momen {number}, dari {start} sampai {end}",
+  "beatsWords": "Takarir",
+  "beatsNote": "Catatan hanya untukmu",
+  "beatsCamera": "Kamera",
+  "beatsLook": "Pakai tampilan ini",
+  "beatsGo": "Pergi dan lihat",
+  "beatsStill": "Biarkan kamera diam",
+  "beatsTravel": "Detik untuk sampai",
+  "beatsRemove": "Hapus momen",
+  "beatsNotes": "Catatan",
+  "beatsNoNote": "Tidak ada catatan untuk momen ini.",
+  "beatsNext": "Berikutnya: {words}",
+  "beatsLight": "Penunjuk laser (L)",
+  "beatsPencil": "Gambar di atasnya (P)",
+  "beatsErase": "Hapus garis terakhir (Z)"
+}

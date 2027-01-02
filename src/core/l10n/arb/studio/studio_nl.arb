@@ -1,0 +1,20 @@
+{
+  "@@locale": "nl",
+  "studioTitle": "Studio",
+  "studioClose": "Verlaat de studio",
+  "studioTabs": "Bewerkers",
+  "studioModel": "Model",
+  "studioAssets": "Sporen",
+  "studioCode": "Code",
+  "studioBlocks": "Blokken",
+  "studioRigShows": "Hoe je het schrijft",
+  "studioWay": "Presenteer",
+  "studioLive": "Live",
+  "studioVideo": "Als video",
+  "studioStop": "Wacht op dit moment",
+  "studioStopRemove": "Wacht niet op dit moment",
+  "studioPresent": "Presenteer op volledig scherm",
+  "studioNext": "Ga verder",
+  "studioBack": "Stap terug",
+  "studioLeave": "Stop met presenteren"
+}

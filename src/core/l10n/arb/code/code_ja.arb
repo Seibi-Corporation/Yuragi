@@ -1,0 +1,6 @@
+{
+  "@@locale": "ja",
+  "codeOne": "コード",
+  "codeFirst": "// ここに書きます\nfn main() {\n    let times = 3;\n    print(\"こんにちは\");\n}",
+  "codeHint": "Enter で改行します。Escape、または Ctrl と Enter で終わります。"
+}

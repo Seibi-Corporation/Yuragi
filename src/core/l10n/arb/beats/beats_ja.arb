@@ -1,0 +1,21 @@
+{
+  "@@locale": "ja",
+  "beatsTitle": "場面",
+  "beatsHint": "ここから先、カメラは選んだ場所へ向かい、言葉は下に表示されます。",
+  "beatsAdd": "見えているものを場面として保存",
+  "beatsOne": "場面 {number}、{start} から {end} まで",
+  "beatsWords": "字幕",
+  "beatsNote": "自分だけのメモ",
+  "beatsCamera": "カメラ",
+  "beatsLook": "この見え方を使う",
+  "beatsGo": "行って見る",
+  "beatsStill": "カメラを動かさない",
+  "beatsTravel": "着くまでの秒数",
+  "beatsRemove": "場面を取り除く",
+  "beatsNotes": "メモ",
+  "beatsNoNote": "この場面のメモはありません。",
+  "beatsNext": "次: {words}",
+  "beatsLight": "レーザーポインター (L)",
+  "beatsPencil": "上に描く (P)",
+  "beatsErase": "最後の線を消す (Z)"
+}

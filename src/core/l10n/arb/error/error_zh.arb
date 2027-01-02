@@ -1,0 +1,13 @@
+{
+  "@@locale": "zh",
+  "errorStorage": "无法保存到这台电脑。在关闭 Yuragi 之前，你看到的都还在。",
+  "errorUnreadable": "这个文件不是 Yuragi 的，或者已损坏。",
+  "errorTooNew": "这个文件由更新版的 Yuragi 创建。请更新应用再打开。",
+  "errorNotPicture": "无法读取这张图片。Yuragi 支持 PNG、JPG、WebP、GIF、BMP 和 SVG。",
+  "errorNotSound": "Yuragi 不认识这个声音文件。请试试 mp3、wav、ogg、flac 或 m4a。",
+  "errorSoundTooLong": "声音太长了。最长 15 分钟。",
+  "errorNoSpeaker": "没有扬声器播放声音。时间轴会静音继续。",
+  "errorNoMicrophone": "Yuragi 听不到麦克风。请检查它是否接好，以及系统是否允许应用使用它。",
+  "errorVideoFailed": "无法制作视频。请再试一次，或换一种画质。",
+  "errorExportFailed": "无法导出画面。请再试一次，或选小一点的尺寸。"
+}

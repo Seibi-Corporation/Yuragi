@@ -1,0 +1,19 @@
+{
+  "@@locale": "ja",
+  "liveTitle": "ライブデータ",
+  "liveAbout": "図形のレベル、言葉、色を Excel や CSV の表から取り、表が変わるとついていきます。",
+  "liveChoose": "表を選ぶ",
+  "liveOther": "別の表を選ぶ",
+  "liveLeave": "ついていくのをやめる",
+  "liveAsk": "この図はあなたのコンピューターの表とつながっています。許可したときだけ読み込まれます。",
+  "liveAllow": "読み込む",
+  "liveFound": "図形のある行: {found} / {rows}",
+  "liveSheet": "シート",
+  "liveName": "図形の名前",
+  "liveLevel": "レベル",
+  "liveWords": "言葉",
+  "liveColor": "色",
+  "liveNone": "なし",
+  "liveHint": "各行は同じ名前の図形に入ります。色は「緑」のような言葉か数です。小さい数は赤、大きい数は緑になります。",
+  "liveNoTable": "そのファイルに表はありません。"
+}

@@ -1,0 +1,6 @@
+{
+  "@@locale": "nl",
+  "codeOne": "Code",
+  "codeFirst": "// Schrijf hier\nfn main() {\n    let times = 3;\n    print(\"Hallo\");\n}",
+  "codeHint": "Enter begint een regel. Escape, of Ctrl en Enter, sluit af."
+}

@@ -1,0 +1,20 @@
+{
+  "@@locale": "id",
+  "deskTitle": "Panel",
+  "deskShapes": "Figur",
+  "deskSelection": "Pilihan",
+  "deskBlocks": "Blok",
+  "deskFilm": "Lini masa",
+  "deskMove": "Pindahkan “{panel}”",
+  "deskPlace": "Di mana",
+  "deskLeft": "Kiri",
+  "deskRight": "Kanan",
+  "deskBottom": "Bawah",
+  "deskLoose": "Lepas",
+  "deskHide": "Sembunyikan",
+  "deskReset": "Seperti semula",
+  "deskPartPlace": "Tempat dan urutan",
+  "deskPartLook": "Tampilan",
+  "deskPartLife": "Beri kehidupan",
+  "deskPartReuse": "Pakai lagi"
+}

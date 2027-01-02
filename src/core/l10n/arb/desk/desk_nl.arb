@@ -1,0 +1,20 @@
+{
+  "@@locale": "nl",
+  "deskTitle": "Panelen",
+  "deskShapes": "Figuren",
+  "deskSelection": "Selectie",
+  "deskBlocks": "Blokken",
+  "deskFilm": "Tijdlijn",
+  "deskMove": "Verplaats “{panel}”",
+  "deskPlace": "Waar",
+  "deskLeft": "Links",
+  "deskRight": "Rechts",
+  "deskBottom": "Onder",
+  "deskLoose": "Los",
+  "deskHide": "Verberg het",
+  "deskReset": "Zoals ze waren",
+  "deskPartPlace": "Plaats en volgorde",
+  "deskPartLook": "Uiterlijk",
+  "deskPartLife": "Breng het tot leven",
+  "deskPartReuse": "Gebruik het opnieuw"
+}

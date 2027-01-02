@@ -1,0 +1,17 @@
+{
+  "@@locale": "tr",
+  "orderAlign": "Hizada",
+  "orderGaps": "Aynı aralıkla",
+  "orderLeft": "Sol kenarlarından",
+  "orderCenter": "Ortalarından, alt alta",
+  "orderRight": "Sağ kenarlarından",
+  "orderTop": "Üstlerinden",
+  "orderMiddle": "Ortalarından, yan yana",
+  "orderBottom": "Altlarından",
+  "orderAcross": "Yatayda aynı aralık",
+  "orderDown": "Dikeyde aynı aralık",
+  "orderSameSize": "İlkinin boyutu",
+  "orderLook": "Biçem",
+  "orderLookCopy": "Biçemi kopyala",
+  "orderLookPaste": "Biçemi yapıştır"
+}

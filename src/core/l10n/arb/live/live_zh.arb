@@ -1,0 +1,19 @@
+{
+  "@@locale": "zh",
+  "liveTitle": "实时数据",
+  "liveAbout": "图形从 Excel 或 CSV 表格取得级别、文字和颜色，表格变化时也跟着变。",
+  "liveChoose": "选择表格",
+  "liveOther": "换一个表格",
+  "liveLeave": "不再跟随",
+  "liveAsk": "这张图关联着你电脑上的一个表格。只有你同意才会读取。",
+  "liveAllow": "读取",
+  "liveFound": "有对应图形的行：{found} / {rows}",
+  "liveSheet": "工作表",
+  "liveName": "图形的名字",
+  "liveLevel": "级别",
+  "liveWords": "文字",
+  "liveColor": "颜色",
+  "liveNone": "无",
+  "liveHint": "每一行对应同名的图形。颜色可以是一个词，比如绿色，也可以是数字：小的是红色，大的是绿色。",
+  "liveNoTable": "那个文件里没有表格。"
+}

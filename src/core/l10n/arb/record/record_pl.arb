@@ -1,0 +1,22 @@
+{
+  "@@locale": "pl",
+  "recordTitle": "Nagraj ekran",
+  "recordHint": "Wideo z Yuragi podczas pracy, aby wyjaśnić coś krok po kroku.",
+  "recordVoice": "Mikrofon",
+  "recordVoiceNone": "Brak",
+  "recordVoiceUsual": "Ten z komputera",
+  "recordSound": "Także dźwięki Yuragi",
+  "recordPart": "Co się nagrywa",
+  "recordWindow": "Całe okno",
+  "recordCanvas": "Tylko rysunek",
+  "recordPause": "Wstrzymaj",
+  "recordGoOn": "Dalej",
+  "recordStop": "Zakończ",
+  "recordNow": "Nagrywanie",
+  "recordResting": "Wstrzymano",
+  "recordSaving": "Zapisywanie wideo",
+  "recordLevel": "Jak głośno cię słychać",
+  "recordSoon": "Nagrywanie za {seconds}",
+  "recordName": "Nagranie Yuragi",
+  "recordAbout": "Nagrywa Yuragi na wideo podczas pracy, z twoim głosem, jeśli chcesz."
+}

@@ -1,0 +1,22 @@
+{
+  "@@locale": "ja",
+  "plansOne": "作業計画",
+  "plansWords": "調査\n設計\n制作\nテスト",
+  "plansTask": "作業",
+  "plansNamed": "{number}. {name}",
+  "plansNumbered": "作業 {number}",
+  "plansName": "すること",
+  "plansLong": "日数",
+  "plansDone": "完了, %",
+  "plansAfter": "先に終えるもの",
+  "plansFirst": "なし、初日から",
+  "plansDays": "{days} 日間",
+  "plansWhen": "{start} 日目から {end} 日目まで。",
+  "plansMoment": "{end} 日目の終わりの一点。",
+  "plansNoWait": "遅れると、全体の終わりも遅れます。",
+  "plansUp": "作業を上へ",
+  "plansDown": "作業を下へ",
+  "plansRemove": "作業を取り除く",
+  "plansAdd": "作業を加える",
+  "plansUrgent": "遅れてはいけないものに印をつける"
+}

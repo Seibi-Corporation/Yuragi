@@ -1,0 +1,22 @@
+{
+  "@@locale": "tr",
+  "plansOne": "İş planı",
+  "plansWords": "Araştırma\nTasarım\nYapım\nDeneme",
+  "plansTask": "Görev",
+  "plansNamed": "{number}. {name}",
+  "plansNumbered": "Görev {number}",
+  "plansName": "Ne yapılıyor",
+  "plansLong": "Gün",
+  "plansDone": "Biten, %",
+  "plansAfter": "Şundan sonra",
+  "plansFirst": "Hiçbiri, ilk günden",
+  "plansDays": "{days} gün",
+  "plansWhen": "{start}. günden {end}. güne.",
+  "plansMoment": "Bir an, {end}. günün sonunda.",
+  "plansNoWait": "Gecikirse her şey daha geç biter.",
+  "plansUp": "Görevi yukarı taşı",
+  "plansDown": "Görevi aşağı taşı",
+  "plansRemove": "Görevi kaldır",
+  "plansAdd": "Görev ekle",
+  "plansUrgent": "Gecikemeyecek olanı işaretle"
+}

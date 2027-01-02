@@ -1,0 +1,17 @@
+{
+  "@@locale": "nl",
+  "finderTitle": "Vind alles",
+  "finderWords": "Wat heb je nodig?",
+  "finderNone": "Niets heet zo. Probeer het met minder woorden.",
+  "finderDo": "Acties",
+  "finderAdd": "Voeg toe aan de tekening",
+  "finderGo": "Ga naar",
+  "finderLast": "Wat je het laatst gebruikte",
+  "finderAbout": "Vindt elke actie, figuur, schakeling, technologie of pagina op naam.",
+  "finderEmpty": "Klik op een vorm of sleep haar hierheen. Om alles te vinden, {keys}.",
+  "finderCut": "Knip",
+  "finderCopy": "Kopieer",
+  "finderPaste": "Plak",
+  "finderMenu": "Wat hier kan",
+  "finderMenuAbout": "Opent naast de selectie wat ermee kan. Met de muis is het de rechterknop."
+}

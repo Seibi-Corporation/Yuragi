@@ -1,0 +1,17 @@
+{
+  "@@locale": "nl",
+  "orderAlign": "Op één lijn",
+  "orderGaps": "Met dezelfde tussenruimte",
+  "orderLeft": "Op hun linkerkant",
+  "orderCenter": "Op hun midden, onder elkaar",
+  "orderRight": "Op hun rechterkant",
+  "orderTop": "Op hun bovenkant",
+  "orderMiddle": "Op hun midden, naast elkaar",
+  "orderBottom": "Op hun onderkant",
+  "orderAcross": "Dezelfde ruimte van links naar rechts",
+  "orderDown": "Dezelfde ruimte van boven naar onder",
+  "orderSameSize": "De grootte van de eerste",
+  "orderLook": "Stijl",
+  "orderLookCopy": "Kopieer de stijl",
+  "orderLookPaste": "Plak de stijl"
+}

@@ -3,7 +3,7 @@ use serde::{Deserialize, Serialize};
 use egui::{Context, Id};
 
 use super::YuragiTexts;
-use crate::core::theme::YuragiFlag;
+use crate::core::theme::{YuragiFlag, YuragiFonts};
 
 /// The ones of a window, for what is painted without anybody to hand them.
 #[derive(Clone, Copy)]
@@ -12,6 +12,15 @@ struct Current(&'static YuragiTexts);
 impl YuragiTexts {
     pub fn use_in(&'static self, ctx: &Context) {
         ctx.data_mut(|data| data.insert_temp(Id::unique("yuragi_texts"), Current(self)));
+        YuragiFonts::use_in(ctx, self.export_language);
+    }
+
+    /// The ones that go in code for who reads these.
+    #[must_use]
+    pub fn in_code(&self) -> &'static Self {
+        let mut all = AppLanguage::IN_CODE.into_iter();
+        let own = all.find(|language| language.code() == self.export_language);
+        own.map_or(&Self::EN, AppLanguage::texts)
     }
 
     #[must_use]
@@ -44,9 +53,28 @@ pub enum AppLanguage {
 }
 
 impl AppLanguage {
-    /// The ones that are whole. Another one comes here when its last text is
-    /// translated, and a test looks at it.
-    pub const ALL: [Self; 6] =
+    /// All of them are whole, and a test looks at it.
+    pub const ALL: [Self; 15] = [
+        Self::Spanish,
+        Self::English,
+        Self::Portuguese,
+        Self::French,
+        Self::Italian,
+        Self::German,
+        Self::Catalan,
+        Self::Dutch,
+        Self::Polish,
+        Self::Russian,
+        Self::Turkish,
+        Self::Indonesian,
+        Self::Japanese,
+        Self::Chinese,
+        Self::Korean,
+    ];
+
+    /// The ones whose words can be written in the code of a timeline. In the
+    /// others it is written in English: there, the same word can be two things.
+    pub const IN_CODE: [Self; 6] =
         [Self::Spanish, Self::English, Self::Portuguese, Self::French, Self::Italian, Self::German];
 
     /// The one of the computer, or English when it is not ours.

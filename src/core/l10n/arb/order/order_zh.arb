@@ -1,0 +1,17 @@
+{
+  "@@locale": "zh",
+  "orderAlign": "对齐",
+  "orderGaps": "间隔相同",
+  "orderLeft": "按左边",
+  "orderCenter": "按中间，上下排列",
+  "orderRight": "按右边",
+  "orderTop": "按上边",
+  "orderMiddle": "按中间，左右排列",
+  "orderBottom": "按下边",
+  "orderAcross": "左右间隔相同",
+  "orderDown": "上下间隔相同",
+  "orderSameSize": "与第一个一样大",
+  "orderLook": "样式",
+  "orderLookCopy": "复制样式",
+  "orderLookPaste": "粘贴样式"
+}

@@ -1,0 +1,17 @@
+{
+  "@@locale": "nl",
+  "reviewTitle": "Controleer het diagram",
+  "reviewAbout": "Vindt woorden die niet passen, figuren die andere bedekken en links die nergens heen gaan.",
+  "reviewFine": "Alles is in orde.",
+  "reviewCount": "Om te bekijken: {count}",
+  "reviewGo": "Ga erheen",
+  "reviewFix": "Herstel het",
+  "reviewFixAll": "Herstel wat kan",
+  "reviewCut": "De woorden passen niet: {name}",
+  "reviewHidden": "{other} bedekt {name} helemaal",
+  "reviewOverlap": "{name} ligt over een deel van {other}",
+  "reviewFaint": "Moeilijk te lezen op zijn achtergrond: {name}",
+  "reviewLoose": "Nergens mee verbonden: {name}",
+  "reviewEmpty": "Het zegt niets: {name}",
+  "reviewLost": "Zijn link gaat nergens heen: {name}"
+}

@@ -1,0 +1,21 @@
+{
+  "@@locale": "ru",
+  "beatsTitle": "Моменты",
+  "beatsHint": "С этого места камера идёт к тому, что выбрано, а слова читаются внизу.",
+  "beatsAdd": "Сохранить то, что я вижу, как момент",
+  "beatsOne": "Момент {number}, с {start} до {end}",
+  "beatsWords": "Субтитр",
+  "beatsNote": "Заметки только для тебя",
+  "beatsCamera": "Камера",
+  "beatsLook": "Взять этот вид",
+  "beatsGo": "Перейти и посмотреть",
+  "beatsStill": "Оставить камеру на месте",
+  "beatsTravel": "Секунд в пути",
+  "beatsRemove": "Убрать момент",
+  "beatsNotes": "Заметки",
+  "beatsNoNote": "К этому моменту нет заметок.",
+  "beatsNext": "Дальше: {words}",
+  "beatsLight": "Лазерная указка (L)",
+  "beatsPencil": "Рисовать поверх (P)",
+  "beatsErase": "Стереть последнюю линию (Z)"
+}

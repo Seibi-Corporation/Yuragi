@@ -1,0 +1,17 @@
+{
+  "@@locale": "ja",
+  "reviewTitle": "図を確認",
+  "reviewAbout": "入りきらない言葉、ほかを覆う図形、行き先のないリンクを見つけます。",
+  "reviewFine": "すべて問題ありません。",
+  "reviewCount": "確認するもの: {count}",
+  "reviewGo": "そこへ行く",
+  "reviewFix": "直す",
+  "reviewFixAll": "直せるものを直す",
+  "reviewCut": "言葉が入りきりません: {name}",
+  "reviewHidden": "{other} が {name} をすっかり覆っています",
+  "reviewOverlap": "{name} が {other} の一部に重なっています",
+  "reviewFaint": "背景の上で読みにくいです: {name}",
+  "reviewLoose": "何ともつながっていません: {name}",
+  "reviewEmpty": "何も書かれていません: {name}",
+  "reviewLost": "リンクの行き先がありません: {name}"
+}

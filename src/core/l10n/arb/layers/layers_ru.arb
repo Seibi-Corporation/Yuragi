@@ -1,0 +1,21 @@
+{
+  "@@locale": "ru",
+  "layersTitle": "Слои",
+  "layersHint": "Новое попадает в выбранный слой.",
+  "layersNumber": "Слой {number}",
+  "layersShow": "Показать «{name}»",
+  "layersHide": "Скрыть «{name}»",
+  "layersLock": "Закрепить «{name}»",
+  "layersLetGo": "Открепить «{name}»",
+  "layersName": "Имя слоя",
+  "layersNew": "Новый слой",
+  "layersTake": "Перенести выделенное сюда",
+  "layersRename": "Изменить имя",
+  "layersUp": "Поднять",
+  "layersDown": "Опустить",
+  "layersRemove": "Убрать слой",
+  "layersLockIt": "Закрепить",
+  "layersLetGoIt": "Открепить",
+  "layersTurnLock": "Закрепить или открепить",
+  "layersLockedHint": "Остаётся как есть: не движется, не меняется и не пропадает."
+}

@@ -1,0 +1,9 @@
+{
+  "@@locale": "pl",
+  "lanesOne": "Tor",
+  "lanesDown": "Kolumna",
+  "lanesAdd": "Dodaj tor",
+  "lanesBefore": "Przenieś wstecz",
+  "lanesAfter": "Przenieś dalej",
+  "lanesHint": "To, co leży na torze, idzie razem z nim. Tory, które się stykają, przesuwają się razem i mają tę samą szerokość."
+}

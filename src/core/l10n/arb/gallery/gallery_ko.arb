@@ -1,0 +1,20 @@
+{
+  "@@locale": "ko",
+  "galleryTitle": "갤러리",
+  "galleryIntro": "화면의 모든 부분을 직접 써 볼 수 있습니다.",
+  "galleryButtons": "버튼",
+  "galleryIcons": "아이콘",
+  "galleryTypography": "글자 스타일",
+  "galleryNotices": "알림",
+  "gallerySave": "저장",
+  "galleryAnimate": "움직이기",
+  "galleryCancel": "취소",
+  "galleryLearn": "더 알아보기",
+  "galleryDelete": "삭제",
+  "galleryUnavailable": "사용할 수 없음",
+  "galleryLastPressed": "마지막에 누른 것: {name}",
+  "galleryNoticeInfo": "Ctrl + A를 누른 채 끌면 대상이 늘어납니다.",
+  "galleryNoticeSuccess": "위젯을 저장했습니다.",
+  "galleryNoticeWarning": "이 글은 읽기 어렵습니다. 더 진한 색을 쓰세요.",
+  "galleryNoticeError": "파일이 열리지 않았습니다."
+}

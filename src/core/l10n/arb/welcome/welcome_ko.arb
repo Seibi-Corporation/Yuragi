@@ -1,0 +1,15 @@
+{
+  "@@locale": "ko",
+  "welcomeTitle": "움직이고 대답하는 그림",
+  "welcomeMessage": "도형을 그리고, 잇고, 움직이게 하세요.",
+  "welcomeStart": "그리기 시작",
+  "welcomeOpenGallery": "갤러리 열기",
+  "welcomeOpen": "그림 열기",
+  "welcomeRecents": "이어서 하기",
+  "welcomeForget": "이 목록 지우기",
+  "welcomeStarts": "또는 만들어진 것으로 시작하기",
+  "welcomeStartFlow": "일의 흐름",
+  "welcomeStartData": "데이터베이스",
+  "welcomeStartTalk": "누가 누구에게 말하나",
+  "welcomeStartCircuit": "더하기를 하는 회로"
+}

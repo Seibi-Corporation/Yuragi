@@ -1,0 +1,15 @@
+{
+  "@@locale": "zh",
+  "welcomeTitle": "会动、会回应的图",
+  "welcomeMessage": "画出图形，连接它们，让它们动起来。",
+  "welcomeStart": "开始画",
+  "welcomeOpenGallery": "打开展示",
+  "welcomeOpen": "打开一张图",
+  "welcomeRecents": "继续",
+  "welcomeForget": "清除这个列表",
+  "welcomeStarts": "或从现成的开始",
+  "welcomeStartFlow": "一个流程",
+  "welcomeStartData": "一个数据库",
+  "welcomeStartTalk": "谁告诉谁",
+  "welcomeStartCircuit": "一个做加法的电路"
+}

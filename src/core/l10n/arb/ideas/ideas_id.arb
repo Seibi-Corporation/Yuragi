@@ -1,0 +1,12 @@
+{
+  "@@locale": "id",
+  "ideasTitle": "Peta pikiran",
+  "ideasAbout": "Ide yang bercabang dan tertata sendiri.",
+  "ideasFirst": "Ide utama",
+  "ideasBranch": "Tambah cabang",
+  "ideasBeside": "Tambah satu di samping",
+  "ideasUp": "Naikkan",
+  "ideasDown": "Turunkan",
+  "ideasHint": "Tab menambah cabang dan Enter menambah satu di samping. Tanda panah berpindah antara ide, dan dengan Shift mengubah urutannya. Escape keluar dari peta.",
+  "ideasOne": "Ide"
+}

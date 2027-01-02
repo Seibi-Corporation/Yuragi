@@ -1,0 +1,12 @@
+{
+  "@@locale": "ja",
+  "ideasTitle": "マインドマップ",
+  "ideasAbout": "枝分かれして、ひとりでに並ぶアイデア。",
+  "ideasFirst": "中心のアイデア",
+  "ideasBranch": "枝を加える",
+  "ideasBeside": "となりに加える",
+  "ideasUp": "上へ",
+  "ideasDown": "下へ",
+  "ideasHint": "Tab で枝、Enter でとなりに加えます。矢印キーで行き来し、Shift と一緒なら順番が変わります。Escape でマップを離れます。",
+  "ideasOne": "アイデア"
+}

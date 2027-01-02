@@ -1,0 +1,22 @@
+{
+  "@@locale": "id",
+  "plansOne": "Rencana kerja",
+  "plansWords": "Riset\nRancang\nBangun\nUji",
+  "plansTask": "Tugas",
+  "plansNamed": "{number}. {name}",
+  "plansNumbered": "Tugas {number}",
+  "plansName": "Yang dikerjakan",
+  "plansLong": "Hari",
+  "plansDone": "Selesai, %",
+  "plansAfter": "Setelah",
+  "plansFirst": "Tidak ada, sejak hari pertama",
+  "plansDays": "{days} hari",
+  "plansWhen": "Dari hari {start} sampai hari {end}.",
+  "plansMoment": "Satu momen, di akhir hari {end}.",
+  "plansNoWait": "Jika terlambat, semuanya selesai lebih lama.",
+  "plansUp": "Naikkan tugas",
+  "plansDown": "Turunkan tugas",
+  "plansRemove": "Hapus tugas",
+  "plansAdd": "Tambah tugas",
+  "plansUrgent": "Tandai yang tidak boleh terlambat"
+}

@@ -1,0 +1,21 @@
+{
+  "@@locale": "ca",
+  "beatsTitle": "Moments",
+  "beatsHint": "A partir d’aquí, la càmera va al que has triat i les seves paraules es llegeixen a sota.",
+  "beatsAdd": "Desa el que veig com a moment",
+  "beatsOne": "Moment {number}, de {start} a {end}",
+  "beatsWords": "Subtítol",
+  "beatsNote": "Notes només per a tu",
+  "beatsCamera": "Càmera",
+  "beatsLook": "Fes servir aquesta vista",
+  "beatsGo": "Ves-hi i mira-ho",
+  "beatsStill": "Deixa la càmera quieta",
+  "beatsTravel": "Segons per arribar-hi",
+  "beatsRemove": "Treu el moment",
+  "beatsNotes": "Notes",
+  "beatsNoNote": "No hi ha notes per a aquest moment.",
+  "beatsNext": "Següent: {words}",
+  "beatsLight": "Punter làser (L)",
+  "beatsPencil": "Dibuixa a sobre (P)",
+  "beatsErase": "Esborra l’última línia (Z)"
+}

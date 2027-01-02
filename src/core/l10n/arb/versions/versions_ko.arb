@@ -1,0 +1,14 @@
+{
+  "@@locale": "ko",
+  "versionsTitle": "버전",
+  "versionsHint": "저장할 때마다 하나씩 남습니다. 되돌린 것도 취소할 수 있습니다.",
+  "versionsAbout": "저장할 때마다 파일이 어땠는지 보고 되돌아가세요.",
+  "versionsNone": "아직 버전이 없습니다. 그림을 저장하면 첫 버전이 여기 생깁니다.",
+  "versionsBack": "이것으로 되돌리기",
+  "versionsSeen": "그때의 모습: {when}",
+  "versionsNow": "방금",
+  "versionsMinutes": "{count}분 전",
+  "versionsHours": "{count}시간 전",
+  "versionsDays": "{count}일 전",
+  "versionsCount": "도형: {count}"
+}

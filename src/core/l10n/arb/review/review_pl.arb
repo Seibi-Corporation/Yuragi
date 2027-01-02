@@ -1,0 +1,17 @@
+{
+  "@@locale": "pl",
+  "reviewTitle": "Sprawdź diagram",
+  "reviewAbout": "Znajduje słowa, które się nie mieszczą, figury zasłaniające inne i odnośniki donikąd.",
+  "reviewFine": "Wszystko jest w porządku.",
+  "reviewCount": "Do obejrzenia: {count}",
+  "reviewGo": "Przejdź tam",
+  "reviewFix": "Popraw",
+  "reviewFixAll": "Popraw, co się da",
+  "reviewCut": "Słowa się nie mieszczą: {name}",
+  "reviewHidden": "{other} zasłania całkiem {name}",
+  "reviewOverlap": "{name} leży na części {other}",
+  "reviewFaint": "Trudno przeczytać na tym tle: {name}",
+  "reviewLoose": "Z niczym nie połączone: {name}",
+  "reviewEmpty": "Nic nie mówi: {name}",
+  "reviewLost": "Odnośnik prowadzi donikąd: {name}"
+}

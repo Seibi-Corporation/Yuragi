@@ -1,0 +1,21 @@
+{
+  "@@locale": "tr",
+  "videoTitle": "Videoyu dışa aktar",
+  "videoHint": "Zaman çizgisinin baştan sona MP4’ü; sesiyle, 1080p ve saniyede 30 kare.",
+  "videoQuality": "Kalite",
+  "videoLight": "Hafif",
+  "videoGood": "İyi",
+  "videoBest": "En iyi",
+  "videoLightHint": "En küçük dosya, iletiyle göndermek için.",
+  "videoGoodHint": "Net ve ağır değil. Neredeyse her şeye uyar.",
+  "videoBestHint": "En büyük dosya, sonra düzenlemek ya da yayımlamak için.",
+  "videoLasts": "Süresi {time}",
+  "videoStart": "Nereye kaydedileceğini seç",
+  "videoEmpty": "Önce bir şey çiz, sonra video olabilir.",
+  "videoWorking": "Dışa aktarılıyor",
+  "videoLeft": "Yaklaşık {time} kaldı",
+  "videoGoOn": "Çizmeyi sürdürebilirsin.",
+  "videoDone": "{name} hazır",
+  "videoSaveName": "Yuragi videosu",
+  "videoTold": "Dışa aktarılıyor, {percent}"
+}

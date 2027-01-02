@@ -1,0 +1,19 @@
+{
+  "@@locale": "ko",
+  "liveTitle": "실시간 데이터",
+  "liveAbout": "도형이 Excel이나 CSV 표에서 레벨, 글, 색을 가져오고, 표가 바뀌면 따라갑니다.",
+  "liveChoose": "표 고르기",
+  "liveOther": "다른 표 고르기",
+  "liveLeave": "그만 따라가기",
+  "liveAsk": "이 그림은 내 컴퓨터의 표와 이어져 있습니다. 허락할 때만 읽습니다.",
+  "liveAllow": "읽기",
+  "liveFound": "도형이 있는 행: {rows}개 중 {found}개",
+  "liveSheet": "시트",
+  "liveName": "도형의 이름",
+  "liveLevel": "레벨",
+  "liveWords": "글",
+  "liveColor": "색",
+  "liveNone": "없음",
+  "liveHint": "행마다 같은 이름의 도형으로 갑니다. 색은 초록 같은 낱말이거나 수일 수 있습니다. 작은 수는 빨강, 큰 수는 초록입니다.",
+  "liveNoTable": "그 파일에는 표가 없습니다."
+}

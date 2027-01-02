@@ -1,0 +1,14 @@
+{
+  "@@locale": "zh",
+  "versionsTitle": "版本",
+  "versionsHint": "每次保存都会留下一个。恢复后也能撤销。",
+  "versionsAbout": "查看每次保存时文件的样子，并可以恢复。",
+  "versionsNone": "还没有版本。保存这张图，第一个就会出现在这里。",
+  "versionsBack": "恢复到这个",
+  "versionsSeen": "当时的样子：{when}",
+  "versionsNow": "刚刚",
+  "versionsMinutes": "{count} 分钟前",
+  "versionsHours": "{count} 小时前",
+  "versionsDays": "{count} 天前",
+  "versionsCount": "图形：{count}"
+}

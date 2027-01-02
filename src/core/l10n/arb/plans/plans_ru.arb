@@ -1,0 +1,22 @@
+{
+  "@@locale": "ru",
+  "plansOne": "План работ",
+  "plansWords": "Исследование\nДизайн\nСборка\nПроверка",
+  "plansTask": "Задача",
+  "plansNamed": "{number}. {name}",
+  "plansNumbered": "Задача {number}",
+  "plansName": "Что делается",
+  "plansLong": "Дней",
+  "plansDone": "Готово, %",
+  "plansAfter": "После",
+  "plansFirst": "Ни за кем, с первого дня",
+  "plansDays": "Дней: {days}",
+  "plansWhen": "С дня {start} по день {end}.",
+  "plansMoment": "Миг, в конце дня {end}.",
+  "plansNoWait": "Если опоздает, всё закончится позже.",
+  "plansUp": "Задачу выше",
+  "plansDown": "Задачу ниже",
+  "plansRemove": "Убрать задачу",
+  "plansAdd": "Добавить задачу",
+  "plansUrgent": "Отметить то, что не может опоздать"
+}

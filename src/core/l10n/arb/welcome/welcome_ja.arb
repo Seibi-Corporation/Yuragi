@@ -1,0 +1,15 @@
+{
+  "@@locale": "ja",
+  "welcomeTitle": "動いて応える図",
+  "welcomeMessage": "図形を描いて、つないで、動かしましょう。",
+  "welcomeStart": "描きはじめる",
+  "welcomeOpenGallery": "ギャラリーを開く",
+  "welcomeOpen": "図を開く",
+  "welcomeRecents": "続きから",
+  "welcomeForget": "このリストを消す",
+  "welcomeStarts": "または、できているものから始める",
+  "welcomeStartFlow": "手順の流れ",
+  "welcomeStartData": "データベース",
+  "welcomeStartTalk": "誰が誰に伝えるか",
+  "welcomeStartCircuit": "足し算をする回路"
+}

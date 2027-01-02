@@ -1,0 +1,20 @@
+{
+  "@@locale": "tr",
+  "deskTitle": "Paneller",
+  "deskShapes": "Şekiller",
+  "deskSelection": "Seçim",
+  "deskBlocks": "Bloklar",
+  "deskFilm": "Zaman çizgisi",
+  "deskMove": "“{panel}” panelini taşı",
+  "deskPlace": "Nerede",
+  "deskLeft": "Sol",
+  "deskRight": "Sağ",
+  "deskBottom": "Alt",
+  "deskLoose": "Serbest",
+  "deskHide": "Gizle",
+  "deskReset": "İlk hâline döndür",
+  "deskPartPlace": "Yer ve sıra",
+  "deskPartLook": "Görünüm",
+  "deskPartLife": "Ona hayat ver",
+  "deskPartReuse": "Yeniden kullan"
+}

@@ -4,7 +4,7 @@ use egui::{Pos2, Rect, pos2, vec2};
 use image::codecs::gif::GifDecoder;
 use image::{AnimationDecoder as _, GenericImageView as _};
 use yuragi::core::l10n::AppLanguage;
-use yuragi::core::theme::YuragiTheme;
+use yuragi::core::theme::{YuragiFonts, YuragiTheme};
 use yuragi::features::editor::{
     Background, Beat, Cube, CubeKind, Diagram, EditorState, Example, ExportKind, ExportLooks,
     ExportOrder, Fade, FilmCamera, FilmOrder, FilmPiece, Recipe, ShapeKind, StillCamera, StoryKind,
@@ -272,4 +272,25 @@ fn a_hand_and_some_code_take_their_letters_with_them() {
     usvg::Tree::from_str(&by_hand, &usvg::Options::default(), &usvg::Resolvers::default())
         .expect("it is right");
     assert!(draw(&state, ExportKind::Pdf, "pdf").starts_with(b"%PDF"));
+}
+
+#[test]
+fn the_letters_of_every_language_are_in_the_pdf() {
+    for (words, language) in [("図を描く", "ja"), ("画图", "zh"), ("그림", "ko"), ("Схема", "ru")]
+    {
+        let sign = words.chars().next().unwrap();
+        // A computer can have no font for them.
+        if YuragiFonts::find(sign, language).is_none() {
+            continue;
+        }
+        let size = |words: &str| {
+            let mut state = EditorState::default();
+            let id = state.add_shape(ShapeKind::Rectangle, pos2(0.0, 0.0));
+            state.start_text(id, Some(words.to_owned()));
+            state.finish_text(0.0);
+            written(&order(ExportKind::Pdf, vec![state.diagram().clone()]), "pdf").len()
+        };
+        // Each letter takes its room in the file: lost ones take nothing.
+        assert!(size(words) > size("") + 1000, "{language}");
+    }
 }

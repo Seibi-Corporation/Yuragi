@@ -1,0 +1,21 @@
+{
+  "@@locale": "ca",
+  "videoTitle": "Exporta el vídeo",
+  "videoHint": "Un MP4 de la línia de temps d’inici a final, amb el seu so, a 1080p i 30 imatges per segon.",
+  "videoQuality": "Qualitat",
+  "videoLight": "Lleugera",
+  "videoGood": "Bona",
+  "videoBest": "La millor",
+  "videoLightHint": "El fitxer més petit, per enviar-lo per missatge.",
+  "videoGoodHint": "Clar i no pesa gaire. Serveix per a gairebé tot.",
+  "videoBestHint": "El fitxer més gran, per editar-lo després o publicar-lo.",
+  "videoLasts": "Dura {time}",
+  "videoStart": "Tria on desar-lo",
+  "videoEmpty": "Dibuixa alguna cosa primer, i podrà ser un vídeo.",
+  "videoWorking": "Exportant",
+  "videoLeft": "Queden uns {time}",
+  "videoGoOn": "Pots continuar dibuixant.",
+  "videoDone": "{name} és a punt",
+  "videoSaveName": "Vídeo de Yuragi",
+  "videoTold": "Exportant, {percent}"
+}

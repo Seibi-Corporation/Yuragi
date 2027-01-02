@@ -1,0 +1,9 @@
+{
+  "@@locale": "tr",
+  "lanesOne": "Şerit",
+  "lanesDown": "Sütun",
+  "lanesAdd": "Şerit ekle",
+  "lanesBefore": "Geri taşı",
+  "lanesAfter": "İleri taşı",
+  "lanesHint": "Bir şeridin üstündekiler onunla gider. Birbirine değen şeritler birlikte hareket eder ve aynı genişlikte kalır."
+}

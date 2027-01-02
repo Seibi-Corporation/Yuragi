@@ -1,0 +1,19 @@
+{
+  "@@locale": "ca",
+  "liveTitle": "Dades vives",
+  "liveAbout": "Les figures prenen el nivell, les paraules i el color d’una taula d’Excel o CSV, i la segueixen quan canvia.",
+  "liveChoose": "Tria una taula",
+  "liveOther": "Tria’n una altra",
+  "liveLeave": "Deixa de seguir-la",
+  "liveAsk": "Aquest diagrama ve amb una taula del teu ordinador. Només es llegeix si tu ho dius.",
+  "liveAllow": "Llegeix-la",
+  "liveFound": "Files amb figura: {found} de {rows}",
+  "liveSheet": "Full",
+  "liveName": "Nom de la figura",
+  "liveLevel": "Nivell",
+  "liveWords": "Paraules",
+  "liveColor": "Color",
+  "liveNone": "cap",
+  "liveHint": "Cada fila va a la figura amb el seu nom. El color pot ser una paraula, com verd, o un nombre: els baixos són vermells i els alts, verds.",
+  "liveNoTable": "No hi ha cap taula en aquest fitxer."
+}

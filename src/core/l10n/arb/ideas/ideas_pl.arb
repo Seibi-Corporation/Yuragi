@@ -1,0 +1,12 @@
+{
+  "@@locale": "pl",
+  "ideasTitle": "Mapa myśli",
+  "ideasAbout": "Pomysły, które się rozgałęziają i same układają.",
+  "ideasFirst": "Główna myśl",
+  "ideasBranch": "Dodaj gałąź",
+  "ideasBeside": "Dodaj obok",
+  "ideasUp": "Przenieś wyżej",
+  "ideasDown": "Przenieś niżej",
+  "ideasHint": "Tab dodaje gałąź, a Enter pomysł obok. Strzałki przechodzą między nimi, a z Shift zmieniają ich kolejność. Escape wychodzi z mapy.",
+  "ideasOne": "Pomysł"
+}

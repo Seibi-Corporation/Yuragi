@@ -1,0 +1,9 @@
+{
+  "@@locale": "nl",
+  "lanesOne": "Baan",
+  "lanesDown": "Kolom",
+  "lanesAdd": "Voeg een baan toe",
+  "lanesBefore": "Verplaats terug",
+  "lanesAfter": "Verplaats vooruit",
+  "lanesHint": "Wat op een baan ligt gaat mee. Banen die elkaar raken bewegen samen en houden dezelfde breedte."
+}

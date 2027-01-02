@@ -1,0 +1,22 @@
+{
+  "@@locale": "id",
+  "recordTitle": "Rekam layar",
+  "recordHint": "Video Yuragi selagi kamu memakainya, untuk menjelaskan sesuatu langkah demi langkah.",
+  "recordVoice": "Mikrofon",
+  "recordVoiceNone": "Tidak ada",
+  "recordVoiceUsual": "Milik komputer",
+  "recordSound": "Juga suara Yuragi",
+  "recordPart": "Yang direkam",
+  "recordWindow": "Seluruh jendela",
+  "recordCanvas": "Hanya gambarnya",
+  "recordPause": "Jeda",
+  "recordGoOn": "Lanjutkan",
+  "recordStop": "Selesai",
+  "recordNow": "Merekam",
+  "recordResting": "Dijeda",
+  "recordSaving": "Menyimpan video",
+  "recordLevel": "Seberapa keras suaramu terdengar",
+  "recordSoon": "Merekam dalam {seconds}",
+  "recordName": "Rekaman Yuragi",
+  "recordAbout": "Merekam Yuragi dalam video selagi kamu memakainya, dengan suaramu jika mau."
+}

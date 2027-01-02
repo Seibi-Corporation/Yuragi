@@ -1,0 +1,13 @@
+{
+  "@@locale": "ru",
+  "seekTitle": "Найти и заменить",
+  "seekWords": "Найти",
+  "seekWith": "Заменить на",
+  "seekNone": "Нигде нет",
+  "seekCount": "Мест: {count}",
+  "seekPlace": "{number} из {count}",
+  "seekBefore": "Предыдущее",
+  "seekNext": "Следующее",
+  "seekReplace": "Заменить",
+  "seekReplaceAll": "Заменить всё"
+}

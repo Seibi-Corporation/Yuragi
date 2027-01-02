@@ -1,0 +1,17 @@
+{
+  "@@locale": "id",
+  "finderTitle": "Temukan apa saja",
+  "finderWords": "Kamu butuh apa?",
+  "finderNone": "Tidak ada yang bernama itu. Coba dengan lebih sedikit kata.",
+  "finderDo": "Tindakan",
+  "finderAdd": "Tambahkan ke gambar",
+  "finderGo": "Pergi ke",
+  "finderLast": "Yang terakhir kamu pakai",
+  "finderAbout": "Menemukan tindakan, figur, rangkaian, teknologi, atau halaman apa pun dari namanya.",
+  "finderEmpty": "Klik bentuk atau seret ke sini. Untuk menemukan apa saja, {keys}.",
+  "finderCut": "Potong",
+  "finderCopy": "Salin",
+  "finderPaste": "Tempel",
+  "finderMenu": "Yang bisa dilakukan di sini",
+  "finderMenuAbout": "Membuka di samping pilihan apa saja yang bisa dilakukan dengannya. Dengan tetikus, tombol kanan."
+}

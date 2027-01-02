@@ -1,0 +1,17 @@
+{
+  "@@locale": "ca",
+  "finderTitle": "Troba qualsevol cosa",
+  "finderWords": "Què necessites?",
+  "finderNone": "Res no es diu així. Prova amb menys paraules.",
+  "finderDo": "Accions",
+  "finderAdd": "Afegeix al dibuix",
+  "finderGo": "Ves a",
+  "finderLast": "L’últim que has fet servir",
+  "finderAbout": "Troba qualsevol acció, figura, circuit, tecnologia o pàgina pel seu nom.",
+  "finderEmpty": "Fes clic en una figura o arrossega-la aquí. Per trobar qualsevol cosa, {keys}.",
+  "finderCut": "Retalla",
+  "finderCopy": "Copia",
+  "finderPaste": "Enganxa",
+  "finderMenu": "Què s’hi pot fer",
+  "finderMenuAbout": "Obre al costat de la selecció el que s’hi pot fer. Amb el ratolí, el botó dret."
+}

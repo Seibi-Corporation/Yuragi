@@ -1,0 +1,20 @@
+{
+  "@@locale": "tr",
+  "galleryTitle": "Galeri",
+  "galleryIntro": "Arayüzün her parçası, elle denemek için.",
+  "galleryButtons": "Düğmeler",
+  "galleryIcons": "Simgeler",
+  "galleryTypography": "Metin biçemleri",
+  "galleryNotices": "Bildirimler",
+  "gallerySave": "Kaydet",
+  "galleryAnimate": "Canlandır",
+  "galleryCancel": "Vazgeç",
+  "galleryLearn": "Daha fazlası",
+  "galleryDelete": "Sil",
+  "galleryUnavailable": "Kullanılamaz",
+  "galleryLastPressed": "Son basılan: {name}",
+  "galleryNoticeInfo": "Bir nesneyi esnetmek için Ctrl + A tuşlarını basılı tutup sürükle.",
+  "galleryNoticeSuccess": "Aracın kaydedildi.",
+  "galleryNoticeWarning": "Bu metni okumak zor. Daha koyu bir renk kullan.",
+  "galleryNoticeError": "Dosya açılmadı."
+}

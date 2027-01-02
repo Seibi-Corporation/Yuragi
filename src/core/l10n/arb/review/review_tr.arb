@@ -1,0 +1,17 @@
+{
+  "@@locale": "tr",
+  "reviewTitle": "Diyagramı denetle",
+  "reviewAbout": "Sığmayan sözleri, başkalarını örten şekilleri ve hiçbir yere gitmeyen bağlantıları bulur.",
+  "reviewFine": "Her şey yolunda.",
+  "reviewCount": "Bakılacak: {count}",
+  "reviewGo": "Oraya git",
+  "reviewFix": "Düzelt",
+  "reviewFixAll": "Düzeltilebileni düzelt",
+  "reviewCut": "Sözler sığmıyor: {name}",
+  "reviewHidden": "{other} bütünüyle örtüyor: {name}",
+  "reviewOverlap": "{name}, {other} şeklinin bir kısmının üstünde",
+  "reviewFaint": "Arka planında okuması zor: {name}",
+  "reviewLoose": "Hiçbir şeye bağlı değil: {name}",
+  "reviewEmpty": "Bir şey söylemiyor: {name}",
+  "reviewLost": "Bağlantısı hiçbir yere gitmiyor: {name}"
+}

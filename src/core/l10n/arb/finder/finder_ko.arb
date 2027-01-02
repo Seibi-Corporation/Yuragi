@@ -1,0 +1,17 @@
+{
+  "@@locale": "ko",
+  "finderTitle": "무엇이든 찾기",
+  "finderWords": "무엇이 필요하세요?",
+  "finderNone": "그 이름을 가진 것이 없습니다. 낱말을 줄여 보세요.",
+  "finderDo": "동작",
+  "finderAdd": "그림에 더하기",
+  "finderGo": "이동",
+  "finderLast": "최근에 쓴 것",
+  "finderAbout": "동작, 도형, 회로, 기술, 페이지를 이름으로 찾습니다.",
+  "finderEmpty": "도형을 클릭하거나 여기로 끌어 오세요. 무엇이든 찾으려면 {keys}.",
+  "finderCut": "잘라내기",
+  "finderCopy": "복사",
+  "finderPaste": "붙여 넣기",
+  "finderMenu": "여기서 할 수 있는 일",
+  "finderMenuAbout": "선택한 것 옆에 할 수 있는 일을 엽니다. 마우스로는 오른쪽 버튼입니다."
+}

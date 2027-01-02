@@ -1,0 +1,9 @@
+{
+  "@@locale": "ja",
+  "lanesOne": "レーン",
+  "lanesDown": "列",
+  "lanesAdd": "レーンを加える",
+  "lanesBefore": "前へ移す",
+  "lanesAfter": "後ろへ移す",
+  "lanesHint": "レーンの上にあるものは一緒に動きます。接しているレーンは一緒に動き、同じ幅になります。"
+}

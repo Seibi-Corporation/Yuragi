@@ -1,0 +1,21 @@
+{
+  "@@locale": "id",
+  "layersTitle": "Lapisan",
+  "layersHint": "Yang baru masuk ke lapisan yang dipilih.",
+  "layersNumber": "Lapisan {number}",
+  "layersShow": "Tampilkan “{name}”",
+  "layersHide": "Sembunyikan “{name}”",
+  "layersLock": "Kunci “{name}”",
+  "layersLetGo": "Buka kunci “{name}”",
+  "layersName": "Nama lapisan",
+  "layersNew": "Lapisan baru",
+  "layersTake": "Bawa pilihan ke sini",
+  "layersRename": "Ubah namanya",
+  "layersUp": "Naikkan",
+  "layersDown": "Turunkan",
+  "layersRemove": "Hapus lapisan",
+  "layersLockIt": "Kunci",
+  "layersLetGoIt": "Buka kunci",
+  "layersTurnLock": "Kunci atau buka kunci",
+  "layersLockedHint": "Tetap seperti adanya: tidak bergerak, berubah, atau hilang."
+}

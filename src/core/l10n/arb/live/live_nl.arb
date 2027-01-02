@@ -1,0 +1,19 @@
+{
+  "@@locale": "nl",
+  "liveTitle": "Levende gegevens",
+  "liveAbout": "De figuren halen hun niveau, woorden en kleur uit een Excel- of CSV-tabel, en volgen die als ze verandert.",
+  "liveChoose": "Kies een tabel",
+  "liveOther": "Kies een andere",
+  "liveLeave": "Stop met volgen",
+  "liveAsk": "Dit diagram hoort bij een tabel op je computer. Die wordt alleen gelezen als jij het zegt.",
+  "liveAllow": "Lees haar",
+  "liveFound": "Rijen met een figuur: {found} van {rows}",
+  "liveSheet": "Blad",
+  "liveName": "Naam van de figuur",
+  "liveLevel": "Niveau",
+  "liveWords": "Woorden",
+  "liveColor": "Kleur",
+  "liveNone": "geen",
+  "liveHint": "Elke rij gaat naar de figuur met haar naam. De kleur kan een woord zijn, zoals groen, of een getal: lage zijn rood en hoge groen.",
+  "liveNoTable": "Er staat geen tabel in dat bestand."
+}

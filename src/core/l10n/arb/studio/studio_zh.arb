@@ -1,0 +1,20 @@
+{
+  "@@locale": "zh",
+  "studioTitle": "工作室",
+  "studioClose": "离开工作室",
+  "studioTabs": "编辑器",
+  "studioModel": "模型",
+  "studioAssets": "轨道",
+  "studioCode": "代码",
+  "studioBlocks": "积木",
+  "studioRigShows": "怎么写",
+  "studioWay": "演示",
+  "studioLive": "现场",
+  "studioVideo": "作为视频",
+  "studioStop": "在这个时刻等待",
+  "studioStopRemove": "不在这个时刻等待",
+  "studioPresent": "全屏演示",
+  "studioNext": "继续",
+  "studioBack": "退一步",
+  "studioLeave": "结束演示"
+}

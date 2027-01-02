@@ -1,0 +1,12 @@
+{
+  "@@locale": "nl",
+  "ideasTitle": "Mindmap",
+  "ideasAbout": "Ideeën die vertakken en zichzelf ordenen.",
+  "ideasFirst": "Hoofdidee",
+  "ideasBranch": "Voeg een tak toe",
+  "ideasBeside": "Voeg er een naast toe",
+  "ideasUp": "Omhoog",
+  "ideasDown": "Omlaag",
+  "ideasHint": "Tab voegt een tak toe en Enter een ernaast. De pijlen gaan van de ene naar de andere, en met Shift veranderen ze hun volgorde. Escape verlaat de map.",
+  "ideasOne": "Idee"
+}

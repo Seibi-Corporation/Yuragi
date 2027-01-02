@@ -1,0 +1,13 @@
+{
+  "@@locale": "ja",
+  "seekTitle": "検索と置換",
+  "seekWords": "検索",
+  "seekWith": "置き換える言葉",
+  "seekNone": "どこにもありません",
+  "seekCount": "見つかった場所: {count}",
+  "seekPlace": "{number} / {count}",
+  "seekBefore": "前へ",
+  "seekNext": "次へ",
+  "seekReplace": "置換",
+  "seekReplaceAll": "すべて置換"
+}

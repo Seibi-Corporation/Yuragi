@@ -1,0 +1,20 @@
+{
+  "@@locale": "ca",
+  "studioTitle": "Estudi",
+  "studioClose": "Surt de l’estudi",
+  "studioTabs": "Editors",
+  "studioModel": "Model",
+  "studioAssets": "Pistes",
+  "studioCode": "Codi",
+  "studioBlocks": "Blocs",
+  "studioRigShows": "Com s’escriu",
+  "studioWay": "Presenta",
+  "studioLive": "En viu",
+  "studioVideo": "Com a vídeo",
+  "studioStop": "Espera en aquest moment",
+  "studioStopRemove": "No esperis en aquest moment",
+  "studioPresent": "Presenta a pantalla completa",
+  "studioNext": "Continua",
+  "studioBack": "Pas enrere",
+  "studioLeave": "Deixa de presentar"
+}

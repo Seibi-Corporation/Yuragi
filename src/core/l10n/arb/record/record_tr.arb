@@ -1,0 +1,22 @@
+{
+  "@@locale": "tr",
+  "recordTitle": "Ekranı kaydet",
+  "recordHint": "Bir şeyi adım adım anlatmak için, sen kullanırken Yuragi’nin videosu.",
+  "recordVoice": "Mikrofon",
+  "recordVoiceNone": "Yok",
+  "recordVoiceUsual": "Bilgisayarınki",
+  "recordSound": "Yuragi’nin sesleri de",
+  "recordPart": "Ne kaydedilecek",
+  "recordWindow": "Bütün pencere",
+  "recordCanvas": "Yalnızca çizim",
+  "recordPause": "Duraklat",
+  "recordGoOn": "Sürdür",
+  "recordStop": "Bitir",
+  "recordNow": "Kaydediliyor",
+  "recordResting": "Duraklatıldı",
+  "recordSaving": "Video kaydediliyor",
+  "recordLevel": "Ne kadar yüksek duyuluyorsun",
+  "recordSoon": "{seconds} saniye sonra kayıt",
+  "recordName": "Yuragi kaydı",
+  "recordAbout": "Sen kullanırken Yuragi’yi videoya kaydeder, istersen sesinle."
+}

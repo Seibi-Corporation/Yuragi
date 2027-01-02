@@ -1,0 +1,20 @@
+{
+  "@@locale": "ru",
+  "deskTitle": "Панели",
+  "deskShapes": "Фигуры",
+  "deskSelection": "Выделение",
+  "deskBlocks": "Блоки",
+  "deskFilm": "Шкала времени",
+  "deskMove": "Переместить «{panel}»",
+  "deskPlace": "Где",
+  "deskLeft": "Слева",
+  "deskRight": "Справа",
+  "deskBottom": "Внизу",
+  "deskLoose": "Отдельно",
+  "deskHide": "Скрыть",
+  "deskReset": "Как было",
+  "deskPartPlace": "Место и порядок",
+  "deskPartLook": "Вид",
+  "deskPartLife": "Оживить",
+  "deskPartReuse": "Взять ещё раз"
+}

@@ -1,0 +1,14 @@
+{
+  "@@locale": "tr",
+  "versionsTitle": "Sürümler",
+  "versionsHint": "Her kaydedişinde bir tane saklanır. Geri dönüş de geri alınabilir.",
+  "versionsAbout": "Dosyanın her kaydedişinde nasıl olduğunu gör ve geri dön.",
+  "versionsNone": "Henüz sürüm yok. Diyagramı kaydet, ilki burada olacak.",
+  "versionsBack": "Buna geri dön",
+  "versionsSeen": "Nasıldı: {when}",
+  "versionsNow": "Az önce",
+  "versionsMinutes": "{count} dk önce",
+  "versionsHours": "{count} sa önce",
+  "versionsDays": "{count} gün önce",
+  "versionsCount": "Şekiller: {count}"
+}

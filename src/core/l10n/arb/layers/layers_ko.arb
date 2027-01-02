@@ -1,0 +1,21 @@
+{
+  "@@locale": "ko",
+  "layersTitle": "레이어",
+  "layersHint": "새로 만든 것은 고른 레이어로 갑니다.",
+  "layersNumber": "레이어 {number}",
+  "layersShow": "“{name}” 보이기",
+  "layersHide": "“{name}” 숨기기",
+  "layersLock": "“{name}” 잠그기",
+  "layersLetGo": "“{name}” 잠금 풀기",
+  "layersName": "레이어의 이름",
+  "layersNew": "새 레이어",
+  "layersTake": "선택한 것을 여기로",
+  "layersRename": "이름 바꾸기",
+  "layersUp": "위로 옮기기",
+  "layersDown": "아래로 옮기기",
+  "layersRemove": "레이어 빼기",
+  "layersLockIt": "잠그기",
+  "layersLetGoIt": "잠금 풀기",
+  "layersTurnLock": "잠그거나 잠금 풀기",
+  "layersLockedHint": "그대로 있습니다. 움직이거나 바뀌거나 사라지지 않습니다."
+}

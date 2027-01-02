@@ -1,0 +1,17 @@
+{
+  "@@locale": "ja",
+  "orderAlign": "整列",
+  "orderGaps": "同じ間隔で",
+  "orderLeft": "左の辺で",
+  "orderCenter": "中央で、縦に",
+  "orderRight": "右の辺で",
+  "orderTop": "上の辺で",
+  "orderMiddle": "中央で、横に",
+  "orderBottom": "下の辺で",
+  "orderAcross": "左右の間隔を同じに",
+  "orderDown": "上下の間隔を同じに",
+  "orderSameSize": "最初の大きさに",
+  "orderLook": "スタイル",
+  "orderLookCopy": "スタイルをコピー",
+  "orderLookPaste": "スタイルを貼り付け"
+}

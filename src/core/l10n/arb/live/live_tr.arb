@@ -1,0 +1,19 @@
+{
+  "@@locale": "tr",
+  "liveTitle": "Canlı veri",
+  "liveAbout": "Şekiller düzeylerini, sözlerini ve renklerini bir Excel ya da CSV tablosundan alır ve tablo değişince onu izler.",
+  "liveChoose": "Bir tablo seç",
+  "liveOther": "Başka bir tane seç",
+  "liveLeave": "İzlemeyi bırak",
+  "liveAsk": "Bu diyagram bilgisayarındaki bir tabloyla geliyor. Yalnızca sen istersen okunur.",
+  "liveAllow": "Oku",
+  "liveFound": "Şekli olan satırlar: {found} / {rows}",
+  "liveSheet": "Sayfa",
+  "liveName": "Şeklin adı",
+  "liveLevel": "Düzey",
+  "liveWords": "Sözler",
+  "liveColor": "Renk",
+  "liveNone": "yok",
+  "liveHint": "Her satır kendi adındaki şekle gider. Renk yeşil gibi bir sözcük ya da bir sayı olabilir: düşükler kırmızı, yüksekler yeşildir.",
+  "liveNoTable": "O dosyada tablo yok."
+}

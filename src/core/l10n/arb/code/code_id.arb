@@ -1,0 +1,6 @@
+{
+  "@@locale": "id",
+  "codeOne": "Kode",
+  "codeFirst": "// Tulis di sini\nfn main() {\n    let times = 3;\n    print(\"Halo\");\n}",
+  "codeHint": "Enter memulai baris. Escape, atau Ctrl dan Enter, mengakhiri."
+}

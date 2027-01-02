@@ -1,0 +1,20 @@
+{
+  "@@locale": "zh",
+  "galleryTitle": "展示",
+  "galleryIntro": "界面的每个部件，都可以亲手试试。",
+  "galleryButtons": "按钮",
+  "galleryIcons": "图标",
+  "galleryTypography": "文字样式",
+  "galleryNotices": "通知",
+  "gallerySave": "保存",
+  "galleryAnimate": "播放动画",
+  "galleryCancel": "取消",
+  "galleryLearn": "了解更多",
+  "galleryDelete": "删除",
+  "galleryUnavailable": "不可用",
+  "galleryLastPressed": "最后按下：{name}",
+  "galleryNoticeInfo": "按住 Ctrl + A 并拖动，可以拉伸对象。",
+  "galleryNoticeSuccess": "你的组件已保存。",
+  "galleryNoticeWarning": "这段文字很难看清。请用更深的颜色。",
+  "galleryNoticeError": "文件没有打开。"
+}

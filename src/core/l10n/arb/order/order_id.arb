@@ -1,0 +1,17 @@
+{
+  "@@locale": "id",
+  "orderAlign": "Sejajar",
+  "orderGaps": "Dengan jarak yang sama",
+  "orderLeft": "Menurut sisi kiri",
+  "orderCenter": "Menurut tengah, satu di bawah yang lain",
+  "orderRight": "Menurut sisi kanan",
+  "orderTop": "Menurut sisi atas",
+  "orderMiddle": "Menurut tengah, satu di samping yang lain",
+  "orderBottom": "Menurut sisi bawah",
+  "orderAcross": "Jarak sama dari sisi ke sisi",
+  "orderDown": "Jarak sama dari atas ke bawah",
+  "orderSameSize": "Ukuran yang pertama",
+  "orderLook": "Gaya",
+  "orderLookCopy": "Salin gaya",
+  "orderLookPaste": "Tempel gaya"
+}

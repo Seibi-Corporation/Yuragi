@@ -1,0 +1,21 @@
+{
+  "@@locale": "pl",
+  "layersTitle": "Warstwy",
+  "layersHint": "Nowe rzeczy trafiają na wybraną warstwę.",
+  "layersNumber": "Warstwa {number}",
+  "layersShow": "Pokaż „{name}”",
+  "layersHide": "Ukryj „{name}”",
+  "layersLock": "Zablokuj „{name}”",
+  "layersLetGo": "Odblokuj „{name}”",
+  "layersName": "Nazwa warstwy",
+  "layersNew": "Nowa warstwa",
+  "layersTake": "Przenieś tu zaznaczenie",
+  "layersRename": "Zmień nazwę",
+  "layersUp": "Przenieś wyżej",
+  "layersDown": "Przenieś niżej",
+  "layersRemove": "Usuń warstwę",
+  "layersLockIt": "Zablokuj",
+  "layersLetGoIt": "Odblokuj",
+  "layersTurnLock": "Zablokuj albo odblokuj",
+  "layersLockedHint": "Zostaje, jak jest: nie rusza się, nie zmienia i nie znika."
+}

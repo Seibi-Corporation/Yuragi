@@ -39,7 +39,7 @@ pub fn every_scene(name: &str, open: fn(Scene) -> AppHarness) {
     }
 }
 
-fn nothing_leaves_the_window(harness: &AppHarness, size: Vec2, title: &str) {
+pub fn nothing_leaves_the_window(harness: &AppHarness, size: Vec2, title: &str) {
     for node in harness.query_all_by(|node| node.label().is_some()) {
         let rect = node.rect();
         let inside = rect.left() >= 0.0 && rect.right() <= size.x;
@@ -47,7 +47,7 @@ fn nothing_leaves_the_window(harness: &AppHarness, size: Vec2, title: &str) {
     }
 }
 
-fn save(harness: &mut AppHarness, title: &str) {
+pub fn save(harness: &mut AppHarness, title: &str) {
     let folder = PathBuf::from("build/screenshots");
     fs::create_dir_all(&folder).unwrap();
     harness.render().unwrap().save(folder.join(format!("{title}.png"))).unwrap();

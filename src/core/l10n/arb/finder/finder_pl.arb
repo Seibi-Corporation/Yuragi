@@ -1,0 +1,17 @@
+{
+  "@@locale": "pl",
+  "finderTitle": "Znajdź cokolwiek",
+  "finderWords": "Czego potrzebujesz?",
+  "finderNone": "Nic się tak nie nazywa. Spróbuj krócej.",
+  "finderDo": "Działania",
+  "finderAdd": "Dodaj do rysunku",
+  "finderGo": "Przejdź do",
+  "finderLast": "Ostatnio używane",
+  "finderAbout": "Znajduje po nazwie każde działanie, figurę, układ, technologię albo stronę.",
+  "finderEmpty": "Kliknij kształt albo przeciągnij go tutaj. Aby znaleźć cokolwiek, {keys}.",
+  "finderCut": "Wytnij",
+  "finderCopy": "Kopiuj",
+  "finderPaste": "Wklej",
+  "finderMenu": "Co można tu zrobić",
+  "finderMenuAbout": "Otwiera obok zaznaczenia to, co można z nim zrobić. Myszą: prawy przycisk."
+}

@@ -1,0 +1,21 @@
+{
+  "@@locale": "id",
+  "videoTitle": "Ekspor video",
+  "videoHint": "MP4 lini masa dari awal sampai akhir, dengan suaranya, dalam 1080p dan 30 gambar per detik.",
+  "videoQuality": "Kualitas",
+  "videoLight": "Ringan",
+  "videoGood": "Bagus",
+  "videoBest": "Terbaik",
+  "videoLightHint": "Berkas terkecil, untuk dikirim lewat pesan.",
+  "videoGoodHint": "Jelas dan tidak berat. Cocok untuk hampir semuanya.",
+  "videoBestHint": "Berkas terbesar, untuk disunting nanti atau diterbitkan.",
+  "videoLasts": "Lamanya {time}",
+  "videoStart": "Pilih tempat menyimpannya",
+  "videoEmpty": "Gambarlah sesuatu dulu, lalu bisa menjadi video.",
+  "videoWorking": "Mengekspor",
+  "videoLeft": "Sekitar {time} lagi",
+  "videoGoOn": "Kamu bisa terus menggambar.",
+  "videoDone": "{name} sudah siap",
+  "videoSaveName": "Video Yuragi",
+  "videoTold": "Mengekspor, {percent}"
+}

@@ -1,0 +1,21 @@
+{
+  "@@locale": "nl",
+  "beatsTitle": "Momenten",
+  "beatsHint": "Vanaf hier gaat de camera naar wat je koos en staan de woorden onderaan.",
+  "beatsAdd": "Bewaar wat ik zie als moment",
+  "beatsOne": "Moment {number}, van {start} tot {end}",
+  "beatsWords": "Ondertitel",
+  "beatsNote": "Notities alleen voor jou",
+  "beatsCamera": "Camera",
+  "beatsLook": "Gebruik dit beeld",
+  "beatsGo": "Ga erheen en kijk",
+  "beatsStill": "Laat de camera stilstaan",
+  "beatsTravel": "Seconden om aan te komen",
+  "beatsRemove": "Verwijder het moment",
+  "beatsNotes": "Notities",
+  "beatsNoNote": "Geen notities bij dit moment.",
+  "beatsNext": "Hierna: {words}",
+  "beatsLight": "Laserpointer (L)",
+  "beatsPencil": "Teken eroverheen (P)",
+  "beatsErase": "Wis de laatste lijn (Z)"
+}

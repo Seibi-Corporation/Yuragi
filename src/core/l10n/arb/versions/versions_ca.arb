@@ -1,0 +1,14 @@
+{
+  "@@locale": "ca",
+  "versionsTitle": "Versions",
+  "versionsHint": "Se’n guarda una cada vegada que deses. Tornar enrere es pot desfer.",
+  "versionsAbout": "Mira com era el fitxer cada vegada que el vas desar, i torna-hi.",
+  "versionsNone": "Encara no hi ha versions. Desa el diagrama i la primera serà aquí.",
+  "versionsBack": "Torna a aquesta",
+  "versionsSeen": "Com era: {when}",
+  "versionsNow": "Ara mateix",
+  "versionsMinutes": "fa {count} min",
+  "versionsHours": "fa {count} h",
+  "versionsDays": "fa {count} d",
+  "versionsCount": "Figures: {count}"
+}

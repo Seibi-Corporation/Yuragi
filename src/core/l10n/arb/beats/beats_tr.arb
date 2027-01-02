@@ -1,0 +1,21 @@
+{
+  "@@locale": "tr",
+  "beatsTitle": "Anlar",
+  "beatsHint": "Buradan sonra kamera seçtiğin yere gider ve sözleri altta okunur.",
+  "beatsAdd": "Gördüğümü bir an olarak kaydet",
+  "beatsOne": "An {number}, {start} ile {end} arası",
+  "beatsWords": "Altyazı",
+  "beatsNote": "Yalnızca sana notlar",
+  "beatsCamera": "Kamera",
+  "beatsLook": "Bu görünümü kullan",
+  "beatsGo": "Git ve gör",
+  "beatsStill": "Kamerayı sabit bırak",
+  "beatsTravel": "Varış için saniye",
+  "beatsRemove": "Anı kaldır",
+  "beatsNotes": "Notlar",
+  "beatsNoNote": "Bu an için not yok.",
+  "beatsNext": "Sıradaki: {words}",
+  "beatsLight": "Lazer işaretçi (L)",
+  "beatsPencil": "Üzerine çiz (P)",
+  "beatsErase": "Son çizgiyi sil (Z)"
+}

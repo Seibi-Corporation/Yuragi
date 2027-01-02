@@ -1,0 +1,14 @@
+{
+  "@@locale": "ja",
+  "versionsTitle": "バージョン",
+  "versionsHint": "保存するたびに 1 つ残ります。戻したことも元に戻せます。",
+  "versionsAbout": "保存するたびのファイルの姿を見て、戻れます。",
+  "versionsNone": "まだバージョンがありません。図を保存すると、最初のものがここに出ます。",
+  "versionsBack": "これに戻す",
+  "versionsSeen": "このときの様子: {when}",
+  "versionsNow": "たった今",
+  "versionsMinutes": "{count} 分前",
+  "versionsHours": "{count} 時間前",
+  "versionsDays": "{count} 日前",
+  "versionsCount": "図形: {count}"
+}

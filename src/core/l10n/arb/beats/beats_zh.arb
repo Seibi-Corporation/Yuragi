@@ -1,0 +1,21 @@
+{
+  "@@locale": "zh",
+  "beatsTitle": "时刻",
+  "beatsHint": "从这里开始，镜头移到你选的地方，文字显示在下方。",
+  "beatsAdd": "把我看到的存为时刻",
+  "beatsOne": "时刻 {number}，从 {start} 到 {end}",
+  "beatsWords": "字幕",
+  "beatsNote": "只给你看的备注",
+  "beatsCamera": "镜头",
+  "beatsLook": "使用这个视角",
+  "beatsGo": "过去看看",
+  "beatsStill": "让镜头不动",
+  "beatsTravel": "到达所需秒数",
+  "beatsRemove": "移除时刻",
+  "beatsNotes": "备注",
+  "beatsNoNote": "这个时刻没有备注。",
+  "beatsNext": "接下来：{words}",
+  "beatsLight": "激光笔 (L)",
+  "beatsPencil": "在上面画 (P)",
+  "beatsErase": "擦掉最后一笔 (Z)"
+}

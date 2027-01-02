@@ -1,0 +1,13 @@
+{
+  "@@locale": "tr",
+  "errorStorage": "Bu bilgisayara kaydedilemedi. Gördüklerin Yuragi’yi kapatana kadar burada kalır.",
+  "errorUnreadable": "Bu dosya Yuragi’nin değil ya da bozuk.",
+  "errorTooNew": "Bu dosya daha yeni bir Yuragi ile yapılmış. Açmak için uygulamayı güncelle.",
+  "errorNotPicture": "Bu resim okunamadı. Yuragi PNG, JPG, WebP, GIF, BMP ve SVG anlar.",
+  "errorNotSound": "O dosya Yuragi’nin bildiği bir ses değil. mp3, wav, ogg, flac ya da m4a dene.",
+  "errorSoundTooLong": "O ses çok uzun. En uzunu 15 dakikadır.",
+  "errorNoSpeaker": "Sesi çalacak hoparlör yok. Zaman çizgisi onsuz sürer.",
+  "errorNoMicrophone": "Yuragi mikrofonu duyamıyor. Takılı olduğuna ve sisteminin uygulamalara izin verdiğine bak.",
+  "errorVideoFailed": "Video yapılamadı. Yeniden dene ya da başka bir kalite seç.",
+  "errorExportFailed": "Çizim dışa aktarılamadı. Yeniden dene ya da daha küçük bir boyut seç."
+}

@@ -1,0 +1,22 @@
+{
+  "@@locale": "ca",
+  "plansOne": "Pla de treball",
+  "plansWords": "Investigar\nDissenyar\nConstruir\nProvar",
+  "plansTask": "Tasca",
+  "plansNamed": "{number}. {name}",
+  "plansNumbered": "Tasca {number}",
+  "plansName": "Què es fa",
+  "plansLong": "Dies",
+  "plansDone": "Fet, %",
+  "plansAfter": "Després de",
+  "plansFirst": "Cap, des del primer dia",
+  "plansDays": "{days} dies",
+  "plansWhen": "Del dia {start} al dia {end}.",
+  "plansMoment": "Un moment, al final del dia {end}.",
+  "plansNoWait": "Si s’endarrereix, tot acaba més tard.",
+  "plansUp": "Puja la tasca",
+  "plansDown": "Baixa la tasca",
+  "plansRemove": "Treu la tasca",
+  "plansAdd": "Afegeix una tasca",
+  "plansUrgent": "Marca el que no es pot endarrerir"
+}

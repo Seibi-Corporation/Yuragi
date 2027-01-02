@@ -1,6 +1,5 @@
 use std::sync::Arc;
 
-use egui::text::{LayoutJob, TextWrapping};
 use egui::{Galley, Response, Role, Sense, StrokeKind, Ui, WidgetInfo, vec2};
 
 use super::yuragi_button_look::{YuragiButtonLook, YuragiButtonVariant};
@@ -9,6 +8,7 @@ use crate::core::theme::{
 };
 use crate::core::widgets::brand::YuragiIconView;
 use crate::core::widgets::interaction::{YuragiFocusRing, YuragiSpot, YuragiTooltip};
+use crate::core::widgets::text::YuragiLabelRows;
 
 /// A button with a word and, if it helps, an icon.
 #[must_use]
@@ -68,12 +68,12 @@ impl<'a> YuragiButton<'a> {
     fn lay_out(&self, ui: &Ui) -> Arc<Galley> {
         let color = YuragiColors::of(ui.ctx()).text;
         let font = YuragiTypography::LABEL.font();
-        let mut words = LayoutJob::simple_singleline(self.label.to_owned(), font, color);
         // In some languages a name is longer than its panel, and it would push
-        // everything out.
+        // everything out. In a column there is room to go on below.
+        let rows = if ui.layout().is_vertical() { YuragiLabelRows::MOST } else { 1 };
         let room = ui.available_width() - self.icon_width() - 2.0 * self.margin;
-        words.wrap = TextWrapping::truncate_at_width(room.max(YuragiSizes::CONTROL));
-        ui.painter().layout_job(words)
+        let room = room.max(YuragiSizes::CONTROL);
+        ui.painter().layout_job(YuragiLabelRows::within(self.label, font, color, room, rows))
     }
 
     pub fn show(self, ui: &mut Ui) -> Response {
@@ -81,7 +81,7 @@ impl<'a> YuragiButton<'a> {
         let colors = YuragiColors::of(ui.ctx());
         let galley = self.lay_out(ui);
         let icon_width = self.icon_width();
-        let size = vec2(self.width(ui), YuragiSizes::CONTROL);
+        let size = vec2(self.width(ui), YuragiLabelRows::height(&galley));
         let (rect, response) =
             ui.allocate_exact_size(size, if enabled { Sense::click() } else { Sense::hover() });
         response.widget_info(|| WidgetInfo {

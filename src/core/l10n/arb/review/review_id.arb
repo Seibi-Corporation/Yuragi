@@ -1,0 +1,17 @@
+{
+  "@@locale": "id",
+  "reviewTitle": "Periksa diagram",
+  "reviewAbout": "Menemukan kata yang tidak muat, figur yang menutupi yang lain, dan tautan yang tidak ke mana-mana.",
+  "reviewFine": "Semuanya baik.",
+  "reviewCount": "Perlu dilihat: {count}",
+  "reviewGo": "Pergi ke sana",
+  "reviewFix": "Perbaiki",
+  "reviewFixAll": "Perbaiki yang bisa diperbaiki",
+  "reviewCut": "Kata-katanya tidak muat: {name}",
+  "reviewHidden": "{other} menutupi seluruh {name}",
+  "reviewOverlap": "{name} berada di atas sebagian {other}",
+  "reviewFaint": "Sulit dibaca di atas latarnya: {name}",
+  "reviewLoose": "Tidak terhubung ke apa pun: {name}",
+  "reviewEmpty": "Tidak mengatakan apa pun: {name}",
+  "reviewLost": "Tautannya tidak ke mana-mana: {name}"
+}

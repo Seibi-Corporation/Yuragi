@@ -1,0 +1,9 @@
+{
+  "@@locale": "id",
+  "lanesOne": "Lajur",
+  "lanesDown": "Kolom",
+  "lanesAdd": "Tambah lajur",
+  "lanesBefore": "Pindahkan mundur",
+  "lanesAfter": "Pindahkan maju",
+  "lanesHint": "Yang ada di atas lajur ikut dengannya. Lajur yang bersentuhan bergerak bersama dan lebarnya sama."
+}

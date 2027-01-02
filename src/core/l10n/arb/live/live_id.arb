@@ -1,0 +1,19 @@
+{
+  "@@locale": "id",
+  "liveTitle": "Data langsung",
+  "liveAbout": "Figur mengambil tingkat, kata, dan warna dari tabel Excel atau CSV, dan mengikutinya saat berubah.",
+  "liveChoose": "Pilih tabel",
+  "liveOther": "Pilih yang lain",
+  "liveLeave": "Berhenti mengikutinya",
+  "liveAsk": "Diagram ini memakai tabel di komputermu. Hanya dibaca jika kamu mengizinkan.",
+  "liveAllow": "Baca",
+  "liveFound": "Baris dengan figur: {found} dari {rows}",
+  "liveSheet": "Lembar",
+  "liveName": "Nama figur",
+  "liveLevel": "Tingkat",
+  "liveWords": "Kata",
+  "liveColor": "Warna",
+  "liveNone": "tidak ada",
+  "liveHint": "Tiap baris masuk ke figur yang bernama sama. Warnanya bisa berupa kata, seperti hijau, atau angka: yang rendah merah dan yang tinggi hijau.",
+  "liveNoTable": "Tidak ada tabel di berkas itu."
+}

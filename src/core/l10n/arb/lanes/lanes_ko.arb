@@ -1,0 +1,9 @@
+{
+  "@@locale": "ko",
+  "lanesOne": "레인",
+  "lanesDown": "열",
+  "lanesAdd": "레인 더하기",
+  "lanesBefore": "앞으로 옮기기",
+  "lanesAfter": "뒤로 옮기기",
+  "lanesHint": "레인 위에 있는 것은 함께 갑니다. 맞닿은 레인은 같이 움직이고 너비도 같습니다."
+}

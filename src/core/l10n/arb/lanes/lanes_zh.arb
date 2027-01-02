@@ -1,0 +1,9 @@
+{
+  "@@locale": "zh",
+  "lanesOne": "泳道",
+  "lanesDown": "列",
+  "lanesAdd": "添加泳道",
+  "lanesBefore": "往前移",
+  "lanesAfter": "往后移",
+  "lanesHint": "泳道上的东西会跟着它走。相接的泳道一起移动，宽度相同。"
+}

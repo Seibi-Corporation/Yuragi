@@ -1,0 +1,21 @@
+{
+  "@@locale": "zh",
+  "layersTitle": "图层",
+  "layersHint": "新的东西放到选中的图层。",
+  "layersNumber": "图层 {number}",
+  "layersShow": "显示“{name}”",
+  "layersHide": "隐藏“{name}”",
+  "layersLock": "锁定“{name}”",
+  "layersLetGo": "解锁“{name}”",
+  "layersName": "图层的名字",
+  "layersNew": "新建图层",
+  "layersTake": "把所选内容移到这里",
+  "layersRename": "修改名字",
+  "layersUp": "上移",
+  "layersDown": "下移",
+  "layersRemove": "移除图层",
+  "layersLockIt": "锁定",
+  "layersLetGoIt": "解锁",
+  "layersTurnLock": "锁定或解锁",
+  "layersLockedHint": "保持原样：不移动、不改变、不消失。"
+}

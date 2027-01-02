@@ -1,0 +1,17 @@
+{
+  "@@locale": "ja",
+  "finderTitle": "なんでも探す",
+  "finderWords": "何が必要ですか?",
+  "finderNone": "その名前のものはありません。言葉を減らしてみてください。",
+  "finderDo": "アクション",
+  "finderAdd": "絵に加える",
+  "finderGo": "移動",
+  "finderLast": "最近使ったもの",
+  "finderAbout": "アクション、図形、回路、技術、ページを名前で探します。",
+  "finderEmpty": "図形をクリックするか、ここへドラッグします。なんでも探すには {keys}。",
+  "finderCut": "切り取り",
+  "finderCopy": "コピー",
+  "finderPaste": "貼り付け",
+  "finderMenu": "ここでできること",
+  "finderMenuAbout": "選んだもののそばに、できることを開きます。マウスなら右ボタンです。"
+}

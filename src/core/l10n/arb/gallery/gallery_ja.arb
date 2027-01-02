@@ -1,0 +1,20 @@
+{
+  "@@locale": "ja",
+  "galleryTitle": "ギャラリー",
+  "galleryIntro": "画面のすべての部品を、手で試せます。",
+  "galleryButtons": "ボタン",
+  "galleryIcons": "アイコン",
+  "galleryTypography": "文字のスタイル",
+  "galleryNotices": "お知らせ",
+  "gallerySave": "保存",
+  "galleryAnimate": "動かす",
+  "galleryCancel": "キャンセル",
+  "galleryLearn": "詳しく",
+  "galleryDelete": "削除",
+  "galleryUnavailable": "使えません",
+  "galleryLastPressed": "最後に押したもの: {name}",
+  "galleryNoticeInfo": "Ctrl + A を押したままドラッグすると、対象が伸びます。",
+  "galleryNoticeSuccess": "ウィジェットを保存しました。",
+  "galleryNoticeWarning": "この文字は読みにくいです。もっと濃い色を使ってください。",
+  "galleryNoticeError": "ファイルは開かれませんでした。"
+}

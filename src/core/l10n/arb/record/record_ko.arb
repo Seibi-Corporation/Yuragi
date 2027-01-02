@@ -1,0 +1,22 @@
+{
+  "@@locale": "ko",
+  "recordTitle": "화면 녹화",
+  "recordHint": "Yuragi를 쓰는 모습을 동영상으로 담아 한 단계씩 설명하세요.",
+  "recordVoice": "마이크",
+  "recordVoiceNone": "없음",
+  "recordVoiceUsual": "컴퓨터의 마이크",
+  "recordSound": "Yuragi의 소리도",
+  "recordPart": "녹화할 것",
+  "recordWindow": "창 전체",
+  "recordCanvas": "그림만",
+  "recordPause": "일시 정지",
+  "recordGoOn": "계속",
+  "recordStop": "끝내기",
+  "recordNow": "녹화 중",
+  "recordResting": "일시 정지됨",
+  "recordSaving": "동영상을 저장하는 중",
+  "recordLevel": "목소리 크기",
+  "recordSoon": "{seconds}초 뒤 녹화",
+  "recordName": "Yuragi 녹화",
+  "recordAbout": "Yuragi를 쓰는 모습을 동영상으로 녹화합니다. 원하면 목소리도 담습니다."
+}

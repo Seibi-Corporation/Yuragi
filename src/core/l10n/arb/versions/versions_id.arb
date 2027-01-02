@@ -1,0 +1,14 @@
+{
+  "@@locale": "id",
+  "versionsTitle": "Versi",
+  "versionsHint": "Satu disimpan setiap kali kamu menyimpan. Kembali pun bisa diurungkan.",
+  "versionsAbout": "Lihat seperti apa berkas itu setiap kali disimpan, lalu kembali.",
+  "versionsNone": "Belum ada versi. Simpan diagram dan yang pertama akan ada di sini.",
+  "versionsBack": "Kembali ke yang ini",
+  "versionsSeen": "Seperti semula: {when}",
+  "versionsNow": "Baru saja",
+  "versionsMinutes": "{count} mnt lalu",
+  "versionsHours": "{count} jam lalu",
+  "versionsDays": "{count} hari lalu",
+  "versionsCount": "Figur: {count}"
+}

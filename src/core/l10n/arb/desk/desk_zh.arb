@@ -1,0 +1,20 @@
+{
+  "@@locale": "zh",
+  "deskTitle": "面板",
+  "deskShapes": "图形",
+  "deskSelection": "所选内容",
+  "deskBlocks": "积木",
+  "deskFilm": "时间轴",
+  "deskMove": "移动“{panel}”",
+  "deskPlace": "位置",
+  "deskLeft": "左",
+  "deskRight": "右",
+  "deskBottom": "下",
+  "deskLoose": "浮动",
+  "deskHide": "隐藏",
+  "deskReset": "恢复原来的布局",
+  "deskPartPlace": "位置和顺序",
+  "deskPartLook": "外观",
+  "deskPartLife": "让它动起来",
+  "deskPartReuse": "再次使用"
+}

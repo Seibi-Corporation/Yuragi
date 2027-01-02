@@ -1,0 +1,17 @@
+{
+  "@@locale": "ca",
+  "reviewTitle": "Revisa el diagrama",
+  "reviewAbout": "Troba paraules que no hi caben, figures que en tapen d’altres i enllaços que no van enlloc.",
+  "reviewFine": "Tot està bé.",
+  "reviewCount": "Per mirar: {count}",
+  "reviewGo": "Ves-hi",
+  "reviewFix": "Arregla-ho",
+  "reviewFixAll": "Arregla el que es pugui",
+  "reviewCut": "Les paraules no hi caben: {name}",
+  "reviewHidden": "{other} tapa del tot {name}",
+  "reviewOverlap": "{name} és a sobre d’una part de {other}",
+  "reviewFaint": "Costa de llegir sobre el seu fons: {name}",
+  "reviewLoose": "No està unit a res: {name}",
+  "reviewEmpty": "No diu res: {name}",
+  "reviewLost": "El seu enllaç no va enlloc: {name}"
+}

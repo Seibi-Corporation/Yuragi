@@ -1,0 +1,20 @@
+{
+  "@@locale": "id",
+  "galleryTitle": "Galeri",
+  "galleryIntro": "Setiap bagian antarmuka, untuk dicoba sendiri.",
+  "galleryButtons": "Tombol",
+  "galleryIcons": "Ikon",
+  "galleryTypography": "Gaya teks",
+  "galleryNotices": "Pemberitahuan",
+  "gallerySave": "Simpan",
+  "galleryAnimate": "Animasikan",
+  "galleryCancel": "Batal",
+  "galleryLearn": "Pelajari lagi",
+  "galleryDelete": "Hapus",
+  "galleryUnavailable": "Tidak tersedia",
+  "galleryLastPressed": "Terakhir ditekan: {name}",
+  "galleryNoticeInfo": "Tahan Ctrl + A dan seret untuk meregangkan objek.",
+  "galleryNoticeSuccess": "Widgetmu sudah disimpan.",
+  "galleryNoticeWarning": "Teks ini sulit dibaca. Pakai warna yang lebih gelap.",
+  "galleryNoticeError": "Berkas tidak dibuka."
+}

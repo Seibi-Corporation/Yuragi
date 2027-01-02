@@ -1,0 +1,15 @@
+{
+  "@@locale": "tr",
+  "welcomeTitle": "Hareket eden ve yanıt veren diyagramlar",
+  "welcomeMessage": "Şekiller çiz, bağla ve hareket ettir.",
+  "welcomeStart": "Çizmeye başla",
+  "welcomeOpenGallery": "Galeriyi aç",
+  "welcomeOpen": "Bir diyagram aç",
+  "welcomeRecents": "Şununla sürdür",
+  "welcomeForget": "Bu listeyi unut",
+  "welcomeStarts": "Ya da hazır birinden başla",
+  "welcomeStartFlow": "Bir süreç",
+  "welcomeStartData": "Bir veritabanı",
+  "welcomeStartTalk": "Kim kime söylüyor",
+  "welcomeStartCircuit": "Toplayan bir devre"
+}

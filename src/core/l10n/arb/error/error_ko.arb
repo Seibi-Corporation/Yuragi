@@ -1,0 +1,13 @@
+{
+  "@@locale": "ko",
+  "errorStorage": "이 컴퓨터에 저장하지 못했습니다. 지금 보이는 것은 Yuragi를 닫을 때까지 남아 있습니다.",
+  "errorUnreadable": "이 파일은 Yuragi 파일이 아니거나 손상되었습니다.",
+  "errorTooNew": "이 파일은 더 새로운 Yuragi로 만들었습니다. 열려면 앱을 업데이트하세요.",
+  "errorNotPicture": "이 사진을 읽지 못했습니다. Yuragi는 PNG, JPG, WebP, GIF, BMP, SVG를 읽습니다.",
+  "errorNotSound": "Yuragi가 모르는 소리 파일입니다. mp3, wav, ogg, flac, m4a로 해 보세요.",
+  "errorSoundTooLong": "소리가 너무 깁니다. 가장 긴 것은 15분입니다.",
+  "errorNoSpeaker": "소리를 낼 스피커가 없습니다. 타임라인은 소리 없이 이어집니다.",
+  "errorNoMicrophone": "Yuragi에 마이크 소리가 들리지 않습니다. 꽂혀 있는지, 시스템이 앱에 사용을 허락하는지 확인하세요.",
+  "errorVideoFailed": "동영상을 만들지 못했습니다. 다시 해 보거나 다른 화질을 고르세요.",
+  "errorExportFailed": "그림을 내보내지 못했습니다. 다시 해 보거나 더 작은 크기를 고르세요."
+}

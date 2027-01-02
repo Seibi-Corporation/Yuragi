@@ -1,0 +1,14 @@
+{
+  "@@locale": "ru",
+  "versionsTitle": "Версии",
+  "versionsHint": "Одна хранится при каждом сохранении. Возврат можно отменить.",
+  "versionsAbout": "Посмотри, каким был файл при каждом сохранении, и вернись.",
+  "versionsNone": "Версий пока нет. Сохрани диаграмму, и первая появится здесь.",
+  "versionsBack": "Вернуться к этой",
+  "versionsSeen": "Как было: {when}",
+  "versionsNow": "Только что",
+  "versionsMinutes": "{count} мин назад",
+  "versionsHours": "{count} ч назад",
+  "versionsDays": "{count} дн назад",
+  "versionsCount": "Фигур: {count}"
+}

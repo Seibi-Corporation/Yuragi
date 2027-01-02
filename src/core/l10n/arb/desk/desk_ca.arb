@@ -1,0 +1,20 @@
+{
+  "@@locale": "ca",
+  "deskTitle": "Panells",
+  "deskShapes": "Figures",
+  "deskSelection": "Selecció",
+  "deskBlocks": "Blocs",
+  "deskFilm": "Línia de temps",
+  "deskMove": "Mou «{panel}»",
+  "deskPlace": "On",
+  "deskLeft": "Esquerra",
+  "deskRight": "Dreta",
+  "deskBottom": "A sota",
+  "deskLoose": "Solt",
+  "deskHide": "Amaga’l",
+  "deskReset": "Com venien",
+  "deskPartPlace": "Lloc i ordre",
+  "deskPartLook": "Aspecte",
+  "deskPartLife": "Dona-li vida",
+  "deskPartReuse": "Torna-ho a fer servir"
+}

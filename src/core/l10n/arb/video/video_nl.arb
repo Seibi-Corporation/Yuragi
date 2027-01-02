@@ -1,0 +1,21 @@
+{
+  "@@locale": "nl",
+  "videoTitle": "Exporteer video",
+  "videoHint": "Een MP4 van de tijdlijn van begin tot eind, met geluid, in 1080p en 30 beelden per seconde.",
+  "videoQuality": "Kwaliteit",
+  "videoLight": "Licht",
+  "videoGood": "Goed",
+  "videoBest": "Beste",
+  "videoLightHint": "Het kleinste bestand, om in een bericht te sturen.",
+  "videoGoodHint": "Helder en niet zwaar. Goed voor bijna alles.",
+  "videoBestHint": "Het grootste bestand, om later te bewerken of te publiceren.",
+  "videoLasts": "Duurt {time}",
+  "videoStart": "Kies waar je het bewaart",
+  "videoEmpty": "Teken eerst iets, dan kan het een video zijn.",
+  "videoWorking": "Bezig met exporteren",
+  "videoLeft": "Nog ongeveer {time}",
+  "videoGoOn": "Je kunt blijven tekenen.",
+  "videoDone": "{name} is klaar",
+  "videoSaveName": "Yuragi-video",
+  "videoTold": "Bezig met exporteren, {percent}"
+}

@@ -1,0 +1,20 @@
+{
+  "@@locale": "ru",
+  "studioTitle": "Студия",
+  "studioClose": "Выйти из студии",
+  "studioTabs": "Редакторы",
+  "studioModel": "Модель",
+  "studioAssets": "Дорожки",
+  "studioCode": "Код",
+  "studioBlocks": "Блоки",
+  "studioRigShows": "Как это пишется",
+  "studioWay": "Показ",
+  "studioLive": "Вживую",
+  "studioVideo": "Как видео",
+  "studioStop": "Ждать в этот момент",
+  "studioStopRemove": "Не ждать в этот момент",
+  "studioPresent": "Показать на весь экран",
+  "studioNext": "Дальше",
+  "studioBack": "Шаг назад",
+  "studioLeave": "Закончить показ"
+}

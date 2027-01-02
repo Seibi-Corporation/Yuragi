@@ -2,7 +2,7 @@ use egui::Key;
 use egui_kittest::Harness;
 use egui_kittest::kittest::{NodeT as _, Queryable as _};
 use yuragi::core::theme::{YuragiSizes, YuragiTypography};
-use yuragi::core::widgets::{YuragiButton, YuragiButtonVariant};
+use yuragi::core::widgets::{YuragiButton, YuragiButtonVariant, YuragiCheck};
 
 fn counter(enabled: bool) -> Harness<'static, u32> {
     let mut harness =
@@ -48,4 +48,23 @@ fn is_big_enough_to_hit() {
     let harness = counter(true);
     let rect = harness.get_by_label("Save").rect();
     assert!(rect.height() >= YuragiSizes::CONTROL && rect.width() >= YuragiSizes::CONTROL);
+}
+
+#[test]
+fn long_words_go_on_below_and_stay_inside() {
+    const LONG: &str = "Move every one of them to the nearest beat";
+    const COLUMN: f32 = 180.0;
+    let harness = Harness::builder().with_context_setup(YuragiTypography::install).build_ui(|ui| {
+        ui.set_width(COLUMN);
+        YuragiButton::new(LONG, YuragiButtonVariant::Secondary).show(ui);
+        YuragiCheck::new("Mark all that cannot be late today", false).show(ui);
+        ui.horizontal(|ui| YuragiButton::new("Save", YuragiButtonVariant::Secondary).show(ui));
+    });
+    for (words, is_tall) in
+        [(LONG, true), ("Mark all that cannot be late today", true), ("Save", false)]
+    {
+        let size = harness.get_by_label(words).rect().size();
+        assert!(size.x <= COLUMN, "{words}: {size:?}");
+        assert_eq!(size.y > YuragiSizes::CONTROL, is_tall, "{words}: {size:?}");
+    }
 }

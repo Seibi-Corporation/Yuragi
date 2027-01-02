@@ -1,0 +1,22 @@
+{
+  "@@locale": "pl",
+  "plansOne": "Plan pracy",
+  "plansWords": "Badanie\nProjekt\nBudowa\nTesty",
+  "plansTask": "Zadanie",
+  "plansNamed": "{number}. {name}",
+  "plansNumbered": "Zadanie {number}",
+  "plansName": "Co się robi",
+  "plansLong": "Dni",
+  "plansDone": "Zrobione, %",
+  "plansAfter": "Po",
+  "plansFirst": "Żadnym, od pierwszego dnia",
+  "plansDays": "Dni: {days}",
+  "plansWhen": "Od dnia {start} do dnia {end}.",
+  "plansMoment": "Chwila, na koniec dnia {end}.",
+  "plansNoWait": "Jeśli się spóźni, wszystko skończy się później.",
+  "plansUp": "Zadanie wyżej",
+  "plansDown": "Zadanie niżej",
+  "plansRemove": "Usuń zadanie",
+  "plansAdd": "Dodaj zadanie",
+  "plansUrgent": "Zaznacz to, co nie może się spóźnić"
+}

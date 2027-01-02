@@ -1,0 +1,6 @@
+{
+  "@@locale": "zh",
+  "codeOne": "代码",
+  "codeFirst": "// 在这里写\nfn main() {\n    let times = 3;\n    print(\"你好\");\n}",
+  "codeHint": "Enter 换行。Escape，或 Ctrl 加 Enter，结束。"
+}

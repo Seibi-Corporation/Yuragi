@@ -1,0 +1,21 @@
+{
+  "@@locale": "ja",
+  "videoTitle": "動画を書き出す",
+  "videoHint": "タイムラインの始めから終わりまでの MP4。音つきで、1080p、毎秒 30 コマです。",
+  "videoQuality": "画質",
+  "videoLight": "軽い",
+  "videoGood": "良い",
+  "videoBest": "最高",
+  "videoLightHint": "いちばん小さいファイル。メッセージで送るのに。",
+  "videoGoodHint": "きれいで重くありません。ほとんど何にでも合います。",
+  "videoBestHint": "いちばん大きいファイル。後で編集したり公開したりするのに。",
+  "videoLasts": "長さ {time}",
+  "videoStart": "保存場所を選ぶ",
+  "videoEmpty": "先に何か描くと、動画にできます。",
+  "videoWorking": "書き出し中",
+  "videoLeft": "残り約 {time}",
+  "videoGoOn": "描き続けられます。",
+  "videoDone": "{name} ができました",
+  "videoSaveName": "Yuragi の動画",
+  "videoTold": "書き出し中、{percent}"
+}

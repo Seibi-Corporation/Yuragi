@@ -1,0 +1,17 @@
+{
+  "@@locale": "zh",
+  "reviewTitle": "检查这张图",
+  "reviewAbout": "找出放不下的文字、遮住别的图形的图形，以及无处可去的链接。",
+  "reviewFine": "一切都好。",
+  "reviewCount": "需要看看：{count}",
+  "reviewGo": "前往",
+  "reviewFix": "修正",
+  "reviewFixAll": "修正能修正的",
+  "reviewCut": "文字放不下：{name}",
+  "reviewHidden": "{other} 完全遮住了 {name}",
+  "reviewOverlap": "{name} 盖住了 {other} 的一部分",
+  "reviewFaint": "在背景上很难看清：{name}",
+  "reviewLoose": "没有与任何东西相连：{name}",
+  "reviewEmpty": "什么也没写：{name}",
+  "reviewLost": "链接无处可去：{name}"
+}

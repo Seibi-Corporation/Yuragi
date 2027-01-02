@@ -1,0 +1,13 @@
+{
+  "@@locale": "ca",
+  "seekTitle": "Cerca i substitueix",
+  "seekWords": "Cerca",
+  "seekWith": "Substitueix per",
+  "seekNone": "No és enlloc",
+  "seekCount": "Llocs: {count}",
+  "seekPlace": "{number} de {count}",
+  "seekBefore": "L’anterior",
+  "seekNext": "El següent",
+  "seekReplace": "Substitueix",
+  "seekReplaceAll": "Substitueix-ho tot"
+}

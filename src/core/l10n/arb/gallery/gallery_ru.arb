@@ -1,0 +1,20 @@
+{
+  "@@locale": "ru",
+  "galleryTitle": "Галерея",
+  "galleryIntro": "Каждая деталь интерфейса, чтобы попробовать самому.",
+  "galleryButtons": "Кнопки",
+  "galleryIcons": "Значки",
+  "galleryTypography": "Стили текста",
+  "galleryNotices": "Сообщения",
+  "gallerySave": "Сохранить",
+  "galleryAnimate": "Оживить",
+  "galleryCancel": "Отмена",
+  "galleryLearn": "Узнать больше",
+  "galleryDelete": "Удалить",
+  "galleryUnavailable": "Недоступно",
+  "galleryLastPressed": "Последняя нажатая: {name}",
+  "galleryNoticeInfo": "Держи Ctrl + A и тяни, чтобы растянуть объект.",
+  "galleryNoticeSuccess": "Виджет сохранён.",
+  "galleryNoticeWarning": "Этот текст трудно читать. Возьми цвет потемнее.",
+  "galleryNoticeError": "Файл не открыт."
+}

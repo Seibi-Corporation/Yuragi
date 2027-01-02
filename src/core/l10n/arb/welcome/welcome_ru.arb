@@ -1,0 +1,15 @@
+{
+  "@@locale": "ru",
+  "welcomeTitle": "Диаграммы, которые движутся и отвечают",
+  "welcomeMessage": "Рисуй фигуры, соединяй их и приводи в движение.",
+  "welcomeStart": "Начать рисовать",
+  "welcomeOpenGallery": "Открыть галерею",
+  "welcomeOpen": "Открыть диаграмму",
+  "welcomeRecents": "Продолжить",
+  "welcomeForget": "Забыть этот список",
+  "welcomeStarts": "Или начни с готовой",
+  "welcomeStartFlow": "Процесс",
+  "welcomeStartData": "База данных",
+  "welcomeStartTalk": "Кто кому говорит",
+  "welcomeStartCircuit": "Схема, которая складывает"
+}

@@ -1,0 +1,20 @@
+{
+  "@@locale": "pl",
+  "galleryTitle": "Galeria",
+  "galleryIntro": "Każdy element interfejsu, do samodzielnego wypróbowania.",
+  "galleryButtons": "Przyciski",
+  "galleryIcons": "Ikony",
+  "galleryTypography": "Style tekstu",
+  "galleryNotices": "Powiadomienia",
+  "gallerySave": "Zapisz",
+  "galleryAnimate": "Animuj",
+  "galleryCancel": "Anuluj",
+  "galleryLearn": "Dowiedz się więcej",
+  "galleryDelete": "Usuń",
+  "galleryUnavailable": "Niedostępne",
+  "galleryLastPressed": "Ostatnio naciśnięty: {name}",
+  "galleryNoticeInfo": "Przytrzymaj Ctrl + A i przeciągnij, aby rozciągnąć obiekt.",
+  "galleryNoticeSuccess": "Twój widżet został zapisany.",
+  "galleryNoticeWarning": "Ten tekst trudno przeczytać. Użyj ciemniejszego koloru.",
+  "galleryNoticeError": "Plik nie został otwarty."
+}

@@ -1,0 +1,14 @@
+{
+  "@@locale": "nl",
+  "versionsTitle": "Versies",
+  "versionsHint": "Er wordt er een bewaard elke keer dat je opslaat. Teruggaan kan ongedaan worden gemaakt.",
+  "versionsAbout": "Zie hoe het bestand was elke keer dat je het bewaarde, en ga terug.",
+  "versionsNone": "Er zijn nog geen versies. Bewaar het diagram en de eerste staat hier.",
+  "versionsBack": "Ga terug naar deze",
+  "versionsSeen": "Hoe het was: {when}",
+  "versionsNow": "Zojuist",
+  "versionsMinutes": "{count} min geleden",
+  "versionsHours": "{count} u geleden",
+  "versionsDays": "{count} d geleden",
+  "versionsCount": "Figuren: {count}"
+}

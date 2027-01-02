@@ -1,0 +1,22 @@
+{
+  "@@locale": "zh",
+  "recordTitle": "录制屏幕",
+  "recordHint": "录下你使用 Yuragi 的过程，一步一步讲解。",
+  "recordVoice": "麦克风",
+  "recordVoiceNone": "无",
+  "recordVoiceUsual": "电脑自带的",
+  "recordSound": "也录 Yuragi 的声音",
+  "recordPart": "录制内容",
+  "recordWindow": "整个窗口",
+  "recordCanvas": "只录画面",
+  "recordPause": "暂停",
+  "recordGoOn": "继续",
+  "recordStop": "完成",
+  "recordNow": "正在录制",
+  "recordResting": "已暂停",
+  "recordSaving": "正在保存视频",
+  "recordLevel": "你的声音有多大",
+  "recordSoon": "{seconds} 秒后开始录制",
+  "recordName": "Yuragi 录像",
+  "recordAbout": "把你使用 Yuragi 的过程录成视频，愿意的话也录下你的声音。"
+}

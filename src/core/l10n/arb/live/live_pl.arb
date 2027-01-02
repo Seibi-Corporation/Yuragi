@@ -1,0 +1,19 @@
+{
+  "@@locale": "pl",
+  "liveTitle": "Żywe dane",
+  "liveAbout": "Figury biorą poziom, słowa i kolor z tabeli Excel albo CSV i podążają za nią, gdy się zmienia.",
+  "liveChoose": "Wybierz tabelę",
+  "liveOther": "Wybierz inną",
+  "liveLeave": "Przestań za nią podążać",
+  "liveAsk": "Ten diagram korzysta z tabeli na twoim komputerze. Zostanie odczytana tylko za twoją zgodą.",
+  "liveAllow": "Odczytaj",
+  "liveFound": "Wiersze z figurą: {found} z {rows}",
+  "liveSheet": "Arkusz",
+  "liveName": "Nazwa figury",
+  "liveLevel": "Poziom",
+  "liveWords": "Słowa",
+  "liveColor": "Kolor",
+  "liveNone": "brak",
+  "liveHint": "Każdy wiersz trafia do figury o jego nazwie. Kolor może być słowem, jak zielony, albo liczbą: niskie są czerwone, a wysokie zielone.",
+  "liveNoTable": "W tym pliku nie ma tabeli."
+}

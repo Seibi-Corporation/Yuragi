@@ -1,0 +1,6 @@
+{
+  "@@locale": "ca",
+  "codeOne": "Codi",
+  "codeFirst": "// Escriu aquí\nfn main() {\n    let times = 3;\n    print(\"Hola\");\n}",
+  "codeHint": "Retorn comença una línia. Esc, o Ctrl i Retorn, acaben."
+}

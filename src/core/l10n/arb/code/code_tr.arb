@@ -1,0 +1,6 @@
+{
+  "@@locale": "tr",
+  "codeOne": "Kod",
+  "codeFirst": "// Buraya yaz\nfn main() {\n    let times = 3;\n    print(\"Merhaba\");\n}",
+  "codeHint": "Enter yeni satır açar. Escape ya da Ctrl ve Enter bitirir."
+}
