@@ -85,9 +85,10 @@ impl WelcomeScreen {
             ui.add_space(YuragiSpacing::GAP_48);
             below(ui);
             ui.add_space(YuragiSpacing::GAP_32);
-            let name = [YuragiBrand::NAME, YuragiBrand::VERSION].join(" ");
             let muted = YuragiColors::of(ui.ctx()).muted;
-            YuragiText::new(&name, YuragiTypography::CAPTION).color(muted).show(ui);
+            YuragiText::new(YuragiBrand::FULL_NAME, YuragiTypography::CAPTION)
+                .color(muted)
+                .show(ui);
             action
         })
     }

@@ -15,12 +15,12 @@ impl CrashReport {
 
     /// From now on, each error is also written in a file, with its place in the
     /// code. The file stays in the computer: only the person can send it.
-    pub fn watch(file: Option<PathBuf>, version: &'static str) {
+    pub fn watch(file: Option<PathBuf>, name: &'static str) {
         let Some(file) = file else { return };
         let before = panic::take_hook();
         panic::set_hook(Box::new(move |error| {
             // There is nobody to tell if this fails too.
-            let _ = write(&file, &[version, &error.to_string()].join(" "));
+            let _ = write(&file, name, &error.to_string());
             before(error);
         }));
     }
@@ -32,12 +32,14 @@ impl CrashReport {
     }
 }
 
-fn write(file: &Path, words: &str) -> std::io::Result<()> {
+fn write(file: &Path, name: &str, words: &str) -> std::io::Result<()> {
     if let Some(folder) = file.parent() {
         fs::create_dir_all(folder)?;
     }
     let is_long = fs::metadata(file).is_ok_and(|about| about.len() > CrashReport::MOST);
     let mut options = OpenOptions::new();
     options.create(true).write(true).append(!is_long).truncate(is_long);
-    writeln!(options.open(file)?, "{words}\n")
+    let mut file = options.open(file)?;
+    writeln!(file, "{name}")?;
+    writeln!(file, "{words}\n")
 }

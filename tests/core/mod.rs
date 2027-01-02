@@ -1,4 +1,5 @@
 mod codec_test;
+mod crash_report_test;
 mod errors;
 mod files_test;
 mod l10n;

@@ -20,7 +20,7 @@ use yuragi::features::editor::{
 use yuragi::features::settings::{FileSettingsRepository, SettingsState};
 
 fn main() -> ExitCode {
-    CrashReport::watch(AppPaths::crashes_file(), YuragiBrand::VERSION);
+    CrashReport::watch(AppPaths::crashes_file(), YuragiBrand::FULL_NAME);
     let settings = FileSettingsRepository::new(AppPaths::settings_file());
     let settings = SettingsState::load(Box::new(settings));
     let language = settings.language();
