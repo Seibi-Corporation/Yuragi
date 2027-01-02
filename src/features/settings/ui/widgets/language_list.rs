@@ -73,7 +73,8 @@ impl LanguageList {
         for language in &found {
             let paint = |ui: &Ui, place: Rect| flag(ui, place, *language);
             // Also when both are written the same, or it looks as if one were missing.
-            let note = language.name_in(texts);
+            // Some have two names, to find them by any: the first is enough here.
+            let note = language.name_in(texts).split(',').next().unwrap_or_default();
             let row = YuragiMenuRow::new(language.own_name()).note(note).picture(&paint);
             let row = row.selected(*language == state.language());
             if ui.push_id(language.code(), |ui| row.show(ui)).inner.clicked() {

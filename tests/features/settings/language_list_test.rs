@@ -68,7 +68,8 @@ fn each_one_says_its_name_in_the_language_in_use() {
         for language in AppLanguage::ALL {
             let row = harness.get_by_label(language.own_name());
             let said = row.accesskit_node().description().unwrap_or_default();
-            assert_eq!(said, language.name_in(texts), "{language:?}");
+            assert!(language.name_in(texts).starts_with(&said), "{language:?}");
+            assert!(!said.is_empty() && !said.contains(','), "{said}");
         }
     }
 }

@@ -12,7 +12,7 @@ use crate::core::theme::{
     YuragiBorders, YuragiColors, YuragiIcons, YuragiRadius, YuragiSizes, YuragiSpacing,
 };
 use crate::core::widgets::YuragiMenuRow;
-use crate::core::widgets::YuragiScroll;
+use crate::core::widgets::{YuragiScroll, YuragiScrollEdge};
 
 /// What can be done with what is under the pointer, beside it.
 pub struct ContextMenuView;
@@ -60,8 +60,10 @@ impl ContextMenuView {
             .width(YuragiSizes::CONTEXT_MENU)
             .frame(frame)
             .show(|ui| {
-                YuragiScroll::show(
-                    ScrollArea::vertical().max_height(room).min_scrolled_height(room),
+                YuragiScroll::show_to(
+                    YuragiScrollEdge::Both,
+                    ScrollArea::vertical(),
+                    room,
                     ui,
                     |ui| {
                         // Room for the focus ring, which the edge would cut.

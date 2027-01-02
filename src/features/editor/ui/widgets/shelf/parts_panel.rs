@@ -9,8 +9,8 @@ use crate::core::l10n::YuragiTexts;
 use crate::core::theme::{
     YuragiColors, YuragiRadius, YuragiSizes, YuragiSpacing, YuragiTheme, YuragiTypography,
 };
-use crate::core::widgets::YuragiScroll;
 use crate::core::widgets::{YuragiFade, YuragiFocusRing, YuragiText};
+use crate::core::widgets::{YuragiScroll, YuragiScrollEdge};
 
 /// The parts of the widget that is on the table, to choose them by their name.
 pub struct PartsPanel;
@@ -19,7 +19,9 @@ impl PartsPanel {
     pub fn show(ui: &mut Ui, texts: &YuragiTexts, state: &mut EditorState) {
         let inset = Frame::new().inner_margin(YuragiSpacing::GAP_4);
         let scroll = ScrollArea::vertical().id_salt("parts").auto_shrink(false);
-        YuragiScroll::show(scroll, ui, |ui| inset.show(ui, |ui| content(ui, texts, state)));
+        YuragiScroll::show_to(YuragiScrollEdge::Bottom, scroll, ui.available_height(), ui, |ui| {
+            inset.show(ui, |ui| content(ui, texts, state))
+        });
     }
 }
 

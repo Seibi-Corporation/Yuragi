@@ -12,8 +12,8 @@ use super::stories_panel;
 use super::techs_panel;
 use crate::core::l10n::YuragiTexts;
 use crate::core::theme::{YuragiIcons, YuragiSizes, YuragiSpacing, YuragiTheme, YuragiTypography};
-use crate::core::widgets::YuragiScroll;
 use crate::core::widgets::{YuragiChoice, YuragiSelect, YuragiText};
+use crate::core::widgets::{YuragiScroll, YuragiScrollEdge};
 
 /// What can be added, with a click or dragged to a place: the widgets of the
 /// person first, and then the shapes.
@@ -117,7 +117,14 @@ impl ShapesPanel {
             ui.add_space(YuragiSpacing::GAP_4);
             opens
         };
-        YuragiScroll::show(ScrollArea::vertical().auto_shrink(false), ui, content).inner
+        YuragiScroll::show_to(
+            YuragiScrollEdge::Bottom,
+            ScrollArea::vertical().auto_shrink(false),
+            ui.available_height(),
+            ui,
+            content,
+        )
+        .inner
     }
 }
 

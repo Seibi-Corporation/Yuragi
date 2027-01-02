@@ -4,10 +4,10 @@ use super::super::super::super::data::models::Layer;
 use super::super::super::state::{EditorState, LayerDraft};
 use crate::core::l10n::YuragiTexts;
 use crate::core::theme::{YuragiColors, YuragiIcons, YuragiSpacing, YuragiTypography};
-use crate::core::widgets::YuragiScroll;
 use crate::core::widgets::{
     YuragiButton, YuragiButtonVariant, YuragiIconButton, YuragiText, YuragiTextField,
 };
+use crate::core::widgets::{YuragiScroll, YuragiScrollEdge};
 
 /// The sheets of the page, the one on top first: which are seen, which are
 /// locked, and the one that takes what is new.
@@ -28,7 +28,7 @@ impl LayersPanel {
         let layers = state.diagram().layers();
         let used = state.layer();
         let scroll = ScrollArea::vertical().auto_shrink(false);
-        YuragiScroll::show(scroll, ui, |ui| {
+        YuragiScroll::show_to(YuragiScrollEdge::Bottom, scroll, ui.available_height(), ui, |ui| {
             // Room for the focus ring, which the edge would cut.
             ui.add_space(YuragiSpacing::GAP_4);
             YuragiText::new(texts.layers_title, YuragiTypography::TITLE_3).show(ui);

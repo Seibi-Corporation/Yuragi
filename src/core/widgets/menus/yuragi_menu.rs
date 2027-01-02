@@ -4,7 +4,7 @@ use egui::{
 };
 
 use crate::core::theme::{YuragiBorders, YuragiColors, YuragiRadius, YuragiSizes, YuragiSpacing};
-use crate::core::widgets::layout::YuragiScroll;
+use crate::core::widgets::layout::{YuragiScroll, YuragiScrollEdge};
 
 /// A panel that opens under a button and closes with a click outside or with
 /// Escape. When it has more than what fits, its edge fades to say so.
@@ -41,8 +41,9 @@ impl YuragiMenu {
             .width(width)
             .frame(frame)
             .show(|ui| {
-                let scroll = ScrollArea::vertical().max_height(room.min(YuragiSizes::MENU_TALL));
-                YuragiScroll::show(scroll, ui, |ui| {
+                let tall = room.min(YuragiSizes::MENU_TALL);
+                let (edge, scroll) = (YuragiScrollEdge::Both, ScrollArea::vertical());
+                YuragiScroll::show_to(edge, scroll, tall, ui, |ui| {
                     // Room for the focus ring, which the edge would cut.
                     Frame::new().inner_margin(YuragiSpacing::GAP_4).show(ui, content);
                 });

@@ -6,8 +6,8 @@ use crate::core::theme::{
     YuragiBorders, YuragiColors, YuragiIcons, YuragiRadius, YuragiSizes, YuragiSpacing,
     YuragiTypography,
 };
-use crate::core::widgets::YuragiScroll;
 use crate::core::widgets::{YuragiIconButton, YuragiText};
+use crate::core::widgets::{YuragiScroll, YuragiScrollEdge};
 
 /// A card over the canvas, at its side. In a narrow one it goes above, and it
 /// leaves half of the canvas for the drawing. Says if it is still open.
@@ -36,7 +36,9 @@ pub fn show(
             ui.set_width(width);
             ui.set_max_height(tall.max(YuragiSizes::CONTROL));
             let inset = Frame::new().inner_margin(YuragiSpacing::GAP_4);
-            YuragiScroll::show(ScrollArea::vertical().auto_shrink([false, true]), ui, |ui| {
+            let area = ScrollArea::vertical().auto_shrink([false, true]);
+            let tall = tall.max(YuragiSizes::CONTROL);
+            YuragiScroll::show_to(YuragiScrollEdge::Both, area, tall, ui, |ui| {
                 inset.show(ui, |ui| {
                     is_open = head(ui, texts, title);
                     content(ui, texts, state);

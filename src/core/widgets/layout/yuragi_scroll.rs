@@ -1,11 +1,21 @@
 use egui::scroll_area::ScrollAreaOutput;
-use egui::{Color32, Mesh, Rangef, Rect, ScrollArea, Shape, Ui, Vec2, pos2, vec2};
+use egui::{
+    Color32, Margin, Mesh, Rangef, Rect, ScrollArea, Sense, Shape, Ui, UiBuilder, UiStack, Vec2,
+    pos2, vec2,
+};
 
 use crate::core::theme::{YuragiBorders, YuragiColors, YuragiSizes, YuragiSpacing};
 
 /// A scroll that says where there is more: a soft shadow on each edge with
 /// something behind it, that leaves when the end is in view.
 pub struct YuragiScroll;
+
+/// The edges of its panel where a scroll arrives: nothing else is there.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum YuragiScrollEdge {
+    Both,
+    Bottom,
+}
 
 impl YuragiScroll {
     pub fn show<R>(
@@ -14,22 +24,68 @@ impl YuragiScroll {
         content: impl FnOnce(&mut Ui) -> R,
     ) -> ScrollAreaOutput<R> {
         let output = area.show(ui, content);
-        let (seen, before) = (output.inner_rect, output.state.clamped_offset());
-        let after = output.content_size - seen.size() - before;
-        let wide = Rect::from_x_y_ranges(reach(ui, seen), seen.y_range());
-        shade(ui, wide, Vec2::DOWN, after.y);
-        shade(ui, wide, Vec2::UP, before.y);
-        shade(ui, seen, Vec2::RIGHT, after.x);
-        shade(ui, seen, Vec2::LEFT, before.x);
+        shades(ui, &output, [false; 2]);
         output
     }
+
+    /// The same, over the margins of the panel: what goes on below is cut by the
+    /// border itself, and not before. The margin goes inside, after the last one.
+    pub fn show_to<R>(
+        edge: YuragiScrollEdge,
+        area: ScrollArea,
+        tall: f32,
+        ui: &mut Ui,
+        content: impl FnOnce(&mut Ui) -> R,
+    ) -> ScrollAreaOutput<R> {
+        let margin = panel(ui).map_or(Margin::ZERO, |panel| panel.info.frame.inner_margin);
+        let above = if edge == YuragiScrollEdge::Both { f32::from(margin.top) } else { 0.0 };
+        let below = f32::from(margin.bottom);
+        let start = ui.cursor().min;
+        let room = vec2(ui.available_width(), tall + above + below);
+        let place = Rect::from_min_size(start - vec2(0.0, above), room);
+        let mut inner = ui.new_child(UiBuilder::new().max_rect(place));
+        let area = area.max_height(room.y).min_scrolled_height(room.y);
+        let output = area.show(&mut inner, |ui| {
+            let spacing = std::mem::take(&mut ui.spacing_mut().item_spacing.y);
+            ui.add_space(above);
+            let inside = ui.scope(|ui| {
+                ui.spacing_mut().item_spacing.y = spacing;
+                content(ui)
+            });
+            ui.add_space(below);
+            inside.inner
+        });
+        let seen = output.inner_rect;
+        let taken = Rect::from_min_max(start, pos2(seen.right(), seen.bottom() - below));
+        ui.allocate_rect(taken, Sense::hover());
+        shades(ui, &output, [above > 0.0, true]);
+        output
+    }
+}
+
+/// The shadows of the four edges. `borders` says if the ones above and below
+/// are the border of the panel, that can be round.
+fn shades<R>(ui: &Ui, output: &ScrollAreaOutput<R>, borders: [bool; 2]) {
+    let (seen, before) = (output.inner_rect, output.state.clamped_offset());
+    let after = output.content_size - seen.size() - before;
+    let wide = Rect::from_x_y_ranges(reach(ui, seen), seen.y_range());
+    let round = panel(ui).map_or(0.0, |panel| f32::from(panel.info.frame.corner_radius.se));
+    let round = borders.map(|is_border| if is_border { round } else { 0.0 });
+    shade(ui, wide, Vec2::DOWN, after.y, round[1]);
+    shade(ui, wide, Vec2::UP, before.y, round[0]);
+    shade(ui, seen, Vec2::RIGHT, after.x, 0.0);
+    shade(ui, seen, Vec2::LEFT, before.x, 0.0);
+}
+
+/// The one with a color where this is.
+fn panel(ui: &Ui) -> Option<&UiStack> {
+    ui.stack().iter().find(|one| one.info.frame.fill != Color32::TRANSPARENT)
 }
 
 /// From one side of its panel to the other, over the margins: a shadow that ends
 /// before looks like one more thing of the list.
 fn reach(ui: &Ui, seen: Rect) -> Rangef {
-    let panel = ui.stack().iter().find(|one| one.info.frame.fill != Color32::TRANSPARENT);
-    let Some(panel) = panel else { return seen.x_range() };
+    let Some(panel) = panel(ui) else { return seen.x_range() };
     let frame = panel.info.frame;
     let inside = panel.max_rect.x_range();
     let most = YuragiSpacing::GAP_16;
@@ -43,7 +99,7 @@ fn reach(ui: &Ui, seen: Rect) -> Rangef {
 }
 
 /// The shadow of the edge that is in a direction, with `hidden` behind it.
-fn shade(ui: &Ui, seen: Rect, toward: Vec2, hidden: f32) {
+fn shade(ui: &Ui, seen: Rect, toward: Vec2, hidden: f32, round: f32) {
     // Less than a point is only how it was rounded.
     if hidden < 1.0 || !seen.is_positive() {
         return;
@@ -59,7 +115,12 @@ fn shade(ui: &Ui, seen: Rect, toward: Vec2, hidden: f32) {
     let mut mesh = Mesh::default();
     for row in 0..=YuragiSizes::SCROLL_SHADE_ROWS {
         let part = f32::from(row) / f32::from(YuragiSizes::SCROLL_SHADE_ROWS);
-        let middle = edge - toward * deep * (1.0 - part);
+        let inward = deep * (1.0 - part);
+        let middle = edge - toward * inward;
+        // It follows the round corners of the panel.
+        let missing = (round - inward).max(0.0);
+        let cut = round - (round * round - missing * missing).max(0.0).sqrt();
+        let side = side - vec2(toward.y, toward.x).abs() * cut;
         // Slow at first, so it has no line where it begins.
         let color = color.gamma_multiply(strength * part * part);
         let first = u32::from(row) * 2;

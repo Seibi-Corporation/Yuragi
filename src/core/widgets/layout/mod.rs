@@ -6,6 +6,6 @@ mod yuragi_view;
 
 pub use yuragi_fold::YuragiFold;
 pub use yuragi_page::YuragiPage;
-pub use yuragi_scroll::YuragiScroll;
+pub use yuragi_scroll::{YuragiScroll, YuragiScrollEdge};
 pub use yuragi_section::YuragiSection;
 pub use yuragi_view::YuragiView;

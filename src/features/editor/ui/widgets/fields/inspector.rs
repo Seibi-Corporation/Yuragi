@@ -23,8 +23,8 @@ use super::widget_fields::WidgetFields;
 use crate::core::l10n::YuragiTexts;
 use crate::core::shortcuts::YuragiAction;
 use crate::core::theme::{YuragiColors, YuragiIcons, YuragiSpacing, YuragiTypography};
-use crate::core::widgets::YuragiScroll;
 use crate::core::widgets::{YuragiButton, YuragiButtonVariant, YuragiIconButton, YuragiText};
+use crate::core::widgets::{YuragiScroll, YuragiScrollEdge};
 
 /// What can be changed in the selection.
 pub struct Inspector;
@@ -98,7 +98,9 @@ impl Inspector {
             ui.add_space(YuragiSpacing::GAP_8);
         };
         let scroll = ScrollArea::vertical().auto_shrink(false);
-        YuragiScroll::show(scroll, ui, |ui| inset.show(ui, content));
+        YuragiScroll::show_to(YuragiScrollEdge::Bottom, scroll, ui.available_height(), ui, |ui| {
+            inset.show(ui, content)
+        });
     }
 }
 
