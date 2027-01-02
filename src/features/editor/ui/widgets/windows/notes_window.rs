@@ -6,6 +6,7 @@ use crate::core::l10n::YuragiTexts;
 use crate::core::theme::{
     YuragiBrand, YuragiColors, YuragiIcons, YuragiSizes, YuragiSpacing, YuragiTypography,
 };
+use crate::core::widgets::YuragiScroll;
 use crate::core::widgets::{YuragiButton, YuragiButtonVariant, YuragiText};
 
 /// What who presents reads, in a window of its own: it goes to another screen,
@@ -55,7 +56,7 @@ fn content(ui: &mut Ui, texts: &YuragiTexts, state: &mut EditorState) {
         words.trim().to_owned()
     });
     let room = ui.available_height() - YuragiSizes::CONTROL * 2.0 - YuragiSpacing::GAP_32;
-    ScrollArea::vertical().max_height(room).auto_shrink(false).show(ui, |ui| {
+    YuragiScroll::show(ScrollArea::vertical().max_height(room).auto_shrink(false), ui, |ui| {
         if note.is_empty() {
             YuragiText::body(texts.beats_no_note).color(muted).show(ui);
         } else {

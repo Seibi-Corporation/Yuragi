@@ -10,6 +10,7 @@ use crate::core::theme::{
     YuragiBackdrop, YuragiColors, YuragiDress, YuragiSpacing, YuragiSwatchColors, YuragiTheme,
     YuragiTypography,
 };
+use crate::core::widgets::YuragiScroll;
 use crate::core::widgets::{
     YuragiCheck, YuragiChoice, YuragiChoiceGroup, YuragiSwatchChoice, YuragiSwatchPicker,
     YuragiText,
@@ -22,7 +23,7 @@ impl BackgroundPanel {
     pub fn show(ui: &mut Ui, texts: &YuragiTexts, state: &mut EditorState) {
         let inset = Frame::new().inner_margin(YuragiSpacing::GAP_4);
         let scroll = ScrollArea::vertical().id_salt("background").auto_shrink(false);
-        scroll.show(ui, |ui| inset.show(ui, |ui| content(ui, texts, state)));
+        YuragiScroll::show(scroll, ui, |ui| inset.show(ui, |ui| content(ui, texts, state)));
     }
 }
 

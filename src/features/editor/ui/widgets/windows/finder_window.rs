@@ -15,6 +15,7 @@ use crate::core::theme::{
     YuragiBorders, YuragiColors, YuragiIcons, YuragiRadius, YuragiSizes, YuragiSpacing,
     YuragiTheme, YuragiTypography,
 };
+use crate::core::widgets::YuragiScroll;
 use crate::core::widgets::{YuragiMenuRow, YuragiText, YuragiTextField};
 
 /// Finds any action, figure or page by its name, without leaving the keyboard.
@@ -84,33 +85,37 @@ fn content(
     let below = ui.ctx().content_rect().bottom() - ui.cursor().top() - 2.0 * YuragiSpacing::GAP_32;
     let tall = YuragiSizes::FINDER_TALL.min(below);
     // The window keeps its size of before, which can be short for these ones.
-    ScrollArea::vertical().max_height(tall).min_scrolled_height(tall).show(ui, |ui| {
-        // Room for the focus ring, which the edge would cut.
-        Frame::new().inner_margin(YuragiSpacing::GAP_4).show(ui, |ui| {
-            ui.spacing_mut().item_spacing.y = YuragiSpacing::GAP_4;
-            let mut is_left = true;
-            for group in groups.iter().filter(|group| !group.all.is_empty()) {
-                let title = YuragiText::new(group.title, YuragiTypography::CAPTION);
-                title.color(muted).show(ui);
-                // A letter like j goes down to where the ring is.
-                ui.add_space(YuragiSpacing::GAP_4);
-                for one in &group.all {
-                    let is_first = is_left && one.is_ready;
-                    let row = ui.push_id(format!("{:?}", one.what), |ui| {
-                        row(ui, texts, library, one, is_first)
-                    });
-                    if is_first && goes_down {
-                        row.inner.request_focus();
+    YuragiScroll::show(
+        ScrollArea::vertical().max_height(tall).min_scrolled_height(tall),
+        ui,
+        |ui| {
+            // Room for the focus ring, which the edge would cut.
+            Frame::new().inner_margin(YuragiSpacing::GAP_4).show(ui, |ui| {
+                ui.spacing_mut().item_spacing.y = YuragiSpacing::GAP_4;
+                let mut is_left = true;
+                for group in groups.iter().filter(|group| !group.all.is_empty()) {
+                    let title = YuragiText::new(group.title, YuragiTypography::CAPTION);
+                    title.color(muted).show(ui);
+                    // A letter like j goes down to where the ring is.
+                    ui.add_space(YuragiSpacing::GAP_4);
+                    for one in &group.all {
+                        let is_first = is_left && one.is_ready;
+                        let row = ui.push_id(format!("{:?}", one.what), |ui| {
+                            row(ui, texts, library, one, is_first)
+                        });
+                        if is_first && goes_down {
+                            row.inner.request_focus();
+                        }
+                        if row.inner.clicked() {
+                            chosen = Some(one.what);
+                        }
+                        is_left &= !is_first;
                     }
-                    if row.inner.clicked() {
-                        chosen = Some(one.what);
-                    }
-                    is_left &= !is_first;
+                    ui.add_space(YuragiSpacing::GAP_4);
                 }
-                ui.add_space(YuragiSpacing::GAP_4);
-            }
-        });
-    });
+            });
+        },
+    );
     chosen
 }
 

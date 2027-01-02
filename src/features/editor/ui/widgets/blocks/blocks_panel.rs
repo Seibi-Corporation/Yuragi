@@ -13,6 +13,7 @@ use super::block_pieces::{BlockAsk, BlockPieces};
 use super::block_shape::BlockShape;
 use crate::core::l10n::YuragiTexts;
 use crate::core::theme::{YuragiColors, YuragiIcons, YuragiSizes, YuragiSpacing, YuragiTypography};
+use crate::core::widgets::YuragiScroll;
 use crate::core::widgets::{YuragiChoice, YuragiIconButton, YuragiText};
 
 /// The table where the pieces are put together. It takes the place of the
@@ -95,7 +96,7 @@ fn palette(ui: &mut Ui, lists: &BlockLists<'_>, source: ObjectId) -> Option<Take
         ui.spacing_mut().item_spacing.y = YuragiSpacing::GAP_8;
         BlockPalette::show(ui, lists, source)
     };
-    scroll.show(ui, |ui| inset.show(ui, content).inner).inner
+    YuragiScroll::show(scroll, ui, |ui| inset.show(ui, content).inner).inner
 }
 
 /// The scripts of the object, and the piece that is over them.
@@ -132,7 +133,7 @@ fn table(
             YuragiText::body(lists.texts.blocks_empty).color(muted).show(ui);
         }
     };
-    scroll.show(ui, |ui| inset.show(ui, content));
+    YuragiScroll::show(scroll, ui, |ui| inset.show(ui, content));
     let BlockPieces { asked, slots, .. } = pieces;
 
     state.blocks_mut().is_new = false;

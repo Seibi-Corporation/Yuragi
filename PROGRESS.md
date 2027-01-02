@@ -630,6 +630,8 @@ A system apart, in its own group of the library, in blocks and pixels.
 - The text of the timeline is written in English in these nine, because their words look too
   much like the ones of others. It reads the six of before.
 - A button, a choice or a check with long words goes on in a second row, and it is not cut.
+- A soft shadow on the edge of every list, panel and window says that there is more behind it.
+  It leaves when the end is in view, and it is never over the focus ring.
 - Twelve screens are drawn in the smallest window in every language, and nothing leaves it.
 
 ## Not in the first version

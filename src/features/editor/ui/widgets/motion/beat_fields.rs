@@ -4,6 +4,7 @@ use super::super::super::super::data::models::{Beat, Film, FilmGrip, FilmPiece};
 use super::super::super::state::EditorState;
 use crate::core::l10n::YuragiTexts;
 use crate::core::theme::{YuragiColors, YuragiIcons, YuragiSizes, YuragiSpacing, YuragiTypography};
+use crate::core::widgets::YuragiScroll;
 use crate::core::widgets::{
     YuragiButton, YuragiButtonVariant, YuragiNumberField, YuragiText, YuragiTextField,
 };
@@ -22,7 +23,7 @@ impl BeatFields {
         // In a very low window, a field of several lines would never be whole.
         let is_low = ui.available_height() < YuragiSizes::SEVERAL_LINES;
         let rows = if is_low { [1, 1] } else { ROWS };
-        ScrollArea::vertical().auto_shrink(false).show(ui, |ui| {
+        YuragiScroll::show(ScrollArea::vertical().auto_shrink(false), ui, |ui| {
             inset.show(ui, |ui| fields(ui, texts, state, &beat, rows));
         });
     }

@@ -1,5 +1,6 @@
 use egui::{CentralPanel, Frame, ScrollArea, Ui};
 
+use super::YuragiScroll;
 use crate::core::theme::{YuragiColors, YuragiSizes, YuragiSpacing};
 
 /// The frame of a screen: its background, its margins and one scroll, so
@@ -31,7 +32,12 @@ impl YuragiPage {
                     ui.add_space(margin.y);
                     inner.inner
                 };
-                ScrollArea::vertical().id_salt(name).auto_shrink(false).show(ui, page).inner
+                YuragiScroll::show(
+                    ScrollArea::vertical().id_salt(name).auto_shrink(false),
+                    ui,
+                    page,
+                )
+                .inner
             })
             .inner
     }

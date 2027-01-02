@@ -13,6 +13,7 @@ use crate::core::shortcuts::YuragiAction;
 use crate::core::theme::{
     YuragiColors, YuragiIcons, YuragiMotion, YuragiSizes, YuragiSpacing, YuragiTypography,
 };
+use crate::core::widgets::YuragiScroll;
 use crate::core::widgets::{YuragiChoice, YuragiIconButton, YuragiSelect, YuragiText};
 
 /// The timeline of the diagram: a track for each object, with its movements.
@@ -68,7 +69,7 @@ impl FilmPanel {
         let (bottom, room) = if is_short { (bottom + below, room + below) } else { (bottom, room) };
         let wide = ruler.area.x_range();
         let scroll = ScrollArea::vertical().auto_shrink(false).min_scrolled_height(0.0);
-        scroll.max_height(room).show(ui, |ui| {
+        YuragiScroll::show(scroll.max_height(room), ui, |ui| {
             // Room for the focus ring between the numbers and the first bar.
             ui.add_space(YuragiSpacing::GAP_4);
             FilmTracks { ruler }.show(ui, texts, state);

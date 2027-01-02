@@ -5,6 +5,7 @@ use super::super::super::super::data::services::PulseFinder;
 use super::super::super::state::EditorState;
 use crate::core::l10n::YuragiTexts;
 use crate::core::theme::{YuragiColors, YuragiSpacing, YuragiTypography};
+use crate::core::widgets::YuragiScroll;
 use crate::core::widgets::{
     YuragiButton, YuragiButtonVariant, YuragiCheck, YuragiNumberField, YuragiText, YuragiTextField,
 };
@@ -17,7 +18,7 @@ impl SoundFields {
         let Some(clip) = state.selected_sound().cloned() else { return };
         // Room for the focus ring, which the edge of the scroll would cut.
         let inset = Frame::new().inner_margin(YuragiSpacing::GAP_4);
-        ScrollArea::vertical().auto_shrink(false).show(ui, |ui| {
+        YuragiScroll::show(ScrollArea::vertical().auto_shrink(false), ui, |ui| {
             inset.show(ui, |ui| fields(ui, texts, state, &clip));
         });
     }

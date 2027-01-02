@@ -4,6 +4,7 @@ use super::super::super::super::data::models::Layer;
 use super::super::super::state::{EditorState, LayerDraft};
 use crate::core::l10n::YuragiTexts;
 use crate::core::theme::{YuragiColors, YuragiIcons, YuragiSpacing, YuragiTypography};
+use crate::core::widgets::YuragiScroll;
 use crate::core::widgets::{
     YuragiButton, YuragiButtonVariant, YuragiIconButton, YuragiText, YuragiTextField,
 };
@@ -27,7 +28,7 @@ impl LayersPanel {
         let layers = state.diagram().layers();
         let used = state.layer();
         let scroll = ScrollArea::vertical().auto_shrink(false);
-        scroll.show(ui, |ui| {
+        YuragiScroll::show(scroll, ui, |ui| {
             // Room for the focus ring, which the edge would cut.
             ui.add_space(YuragiSpacing::GAP_4);
             YuragiText::new(texts.layers_title, YuragiTypography::TITLE_3).show(ui);

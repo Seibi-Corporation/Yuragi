@@ -9,6 +9,7 @@ use crate::core::l10n::YuragiTexts;
 use crate::core::theme::{
     YuragiColors, YuragiIcons, YuragiSizes, YuragiSpacing, YuragiTheme, YuragiTypography,
 };
+use crate::core::widgets::YuragiScroll;
 use crate::core::widgets::{
     YuragiButton, YuragiButtonVariant, YuragiMenuRow, YuragiModal, YuragiText, YuragiView,
 };
@@ -72,20 +73,25 @@ fn said(when: SystemTime, texts: &YuragiTexts) -> String {
 }
 
 fn list(ui: &mut Ui, texts: &YuragiTexts, looking: &mut Looking, height: f32) {
-    ScrollArea::vertical().max_height(height).min_scrolled_height(height).show(ui, |ui| {
-        // Room for the focus ring, which the edge would cut.
-        egui::Frame::new().inner_margin(YuragiSpacing::GAP_4).show(ui, |ui| {
-            ui.spacing_mut().item_spacing.y = YuragiSpacing::GAP_8;
-            for (index, when) in looking.versions.all.iter().enumerate() {
-                let is_chosen = looking.versions.chosen() == Some(*when);
-                let words = said(*when, texts);
-                let row = YuragiMenuRow::new(&words).icon(YuragiIcons::UNDO).selected(is_chosen);
-                if ui.push_id(index, |ui| row.show(ui)).inner.clicked() && !is_chosen {
-                    looking.wanted = Some(*when);
+    YuragiScroll::show(
+        ScrollArea::vertical().max_height(height).min_scrolled_height(height),
+        ui,
+        |ui| {
+            // Room for the focus ring, which the edge would cut.
+            egui::Frame::new().inner_margin(YuragiSpacing::GAP_4).show(ui, |ui| {
+                ui.spacing_mut().item_spacing.y = YuragiSpacing::GAP_8;
+                for (index, when) in looking.versions.all.iter().enumerate() {
+                    let is_chosen = looking.versions.chosen() == Some(*when);
+                    let words = said(*when, texts);
+                    let row =
+                        YuragiMenuRow::new(&words).icon(YuragiIcons::UNDO).selected(is_chosen);
+                    if ui.push_id(index, |ui| row.show(ui)).inner.clicked() && !is_chosen {
+                        looking.wanted = Some(*when);
+                    }
                 }
-            }
-        });
-    });
+            });
+        },
+    );
 }
 
 fn seeing(ui: &mut Ui, texts: &YuragiTexts, looking: &mut Looking, height: f32) {

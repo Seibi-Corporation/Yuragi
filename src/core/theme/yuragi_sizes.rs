@@ -27,6 +27,11 @@ impl YuragiSizes {
     pub const SWIPE: f32 = 96.0;
     /// A menu that opens from a button. A taller one scrolls.
     pub const MENU: f32 = 280.0;
+    /// The shadow of an edge that hides something, and how much of a small
+    /// scroll it can take.
+    pub const SCROLL_SHADE: f32 = 28.0;
+    pub const SCROLL_SHADE_PART: f32 = 0.15;
+    pub const SCROLL_SHADE_ROWS: u8 = 6;
     /// It ends in the middle of a row, so a list that goes on is seen to go on.
     pub const MENU_TALL: f32 = 380.0;
     pub const SELECT_MENU: f32 = 200.0;

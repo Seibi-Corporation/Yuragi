@@ -12,6 +12,7 @@ use super::stories_panel;
 use super::techs_panel;
 use crate::core::l10n::YuragiTexts;
 use crate::core::theme::{YuragiIcons, YuragiSizes, YuragiSpacing, YuragiTheme, YuragiTypography};
+use crate::core::widgets::YuragiScroll;
 use crate::core::widgets::{YuragiChoice, YuragiSelect, YuragiText};
 
 /// What can be added, with a click or dragged to a place: the widgets of the
@@ -116,11 +117,7 @@ impl ShapesPanel {
             ui.add_space(YuragiSpacing::GAP_4);
             opens
         };
-        if ui.available_height() < 2.0 * YuragiSizes::SHAPE_TILE {
-            // Only one drawing fits: the fade of the edges would cover it.
-            ui.spacing_mut().scroll.fade.strength = 0.0;
-        }
-        ScrollArea::vertical().auto_shrink(false).show(ui, content).inner
+        YuragiScroll::show(ScrollArea::vertical().auto_shrink(false), ui, content).inner
     }
 }
 

@@ -8,6 +8,7 @@ use crate::core::theme::{
     YuragiBorders, YuragiColors, YuragiRadius, YuragiSizes, YuragiSpacing, YuragiTypography,
 };
 use crate::core::widgets::interaction::YuragiFocusRing;
+use crate::core::widgets::layout::YuragiScroll;
 use crate::core::widgets::text::YuragiText;
 
 /// A long text with its name above. It never gets taller than its room: what
@@ -43,7 +44,7 @@ impl<'a> YuragiCodeField<'a> {
         let inside = place.shrink(YuragiSpacing::GAP_4);
         let mut inner = ui.new_child(UiBuilder::new().id_salt(self.label).max_rect(inside));
         let scroll = ScrollArea::vertical().auto_shrink(false).max_height(inside.height());
-        let response = scroll.show(&mut inner, |ui| {
+        let response = YuragiScroll::show(scroll, &mut inner, |ui| {
             let margin = Margin::from(vec2(YuragiSpacing::GAP_8, YuragiSpacing::GAP_4));
             let rows = (inside.height() / YuragiTypography::BODY.line).floor();
             let field = TextEdit::multiline(text)

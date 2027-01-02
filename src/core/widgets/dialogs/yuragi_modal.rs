@@ -1,6 +1,7 @@
 use egui::{Context, Frame, Id, Modal, ScrollArea, Stroke, Ui};
 
 use crate::core::theme::{YuragiBorders, YuragiColors, YuragiRadius, YuragiSizes, YuragiSpacing};
+use crate::core::widgets::layout::YuragiScroll;
 
 /// A window over everything, which has to be answered before going on. In a
 /// small window its content scrolls.
@@ -35,7 +36,7 @@ impl YuragiModal {
             // Room for the focus ring, which the edge would cut.
             let inset = Frame::new().inner_margin(YuragiSpacing::GAP_8);
             let scroll = ScrollArea::vertical().max_height(room - taken);
-            scroll.show(ui, |ui| inset.show(ui, content));
+            YuragiScroll::show(scroll, ui, |ui| inset.show(ui, content));
             let below = inset.show(ui, |ui| ui.horizontal_wrapped(answers).inner);
             let height = below.response.rect.height() + ui.spacing().item_spacing.y;
             ui.data_mut(|data| data.insert_temp(id, height));

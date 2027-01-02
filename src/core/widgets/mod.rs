@@ -20,7 +20,7 @@ pub use fields::{
     YuragiTextField,
 };
 pub use interaction::{YuragiAbout, YuragiFade, YuragiFocusRing, YuragiSpot, YuragiTooltip};
-pub use layout::{YuragiFold, YuragiPage, YuragiSection, YuragiView};
+pub use layout::{YuragiFold, YuragiPage, YuragiScroll, YuragiSection, YuragiView};
 pub use menus::{YuragiMenu, YuragiMenuRow};
 pub use selection::{
     YuragiCheck, YuragiChoice, YuragiChoiceGroup, YuragiIconSelect, YuragiSelect,

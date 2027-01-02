@@ -12,6 +12,7 @@ use crate::core::l10n::YuragiTexts;
 use crate::core::theme::{
     YuragiBorders, YuragiCanvas, YuragiColors, YuragiSizes, YuragiSpacing, YuragiTypography,
 };
+use crate::core::widgets::YuragiScroll;
 use crate::core::widgets::YuragiText;
 
 /// How each line of a circuit went, one under another.
@@ -34,7 +35,7 @@ impl TimesPanel {
         let (area, _) = ui.allocate_exact_size(size, Sense::hover());
         let [names, times] = parts(area);
         view.show(ui, texts, names, times);
-        ScrollArea::vertical().auto_shrink(false).show(ui, |ui| {
+        YuragiScroll::show(ScrollArea::vertical().auto_shrink(false), ui, |ui| {
             let top = ui.cursor().top();
             for trace in &player.traces().all {
                 row(ui, texts, player, trace, view);

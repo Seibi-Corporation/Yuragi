@@ -12,6 +12,7 @@ use crate::core::theme::{
     YuragiBorders, YuragiColors, YuragiIcons, YuragiRadius, YuragiSizes, YuragiSpacing,
 };
 use crate::core::widgets::YuragiMenuRow;
+use crate::core::widgets::YuragiScroll;
 
 /// What can be done with what is under the pointer, beside it.
 pub struct ContextMenuView;
@@ -59,14 +60,18 @@ impl ContextMenuView {
             .width(YuragiSizes::CONTEXT_MENU)
             .frame(frame)
             .show(|ui| {
-                ScrollArea::vertical().max_height(room).min_scrolled_height(room).show(ui, |ui| {
-                    // Room for the focus ring, which the edge would cut.
-                    let inset = Frame::new().inner_margin(YuragiSpacing::GAP_4);
-                    inset.show(ui, |ui| {
-                        ui.spacing_mut().item_spacing.y = YuragiSpacing::GAP_4;
-                        content(ui, texts, state, &rows, id)
-                    })
-                })
+                YuragiScroll::show(
+                    ScrollArea::vertical().max_height(room).min_scrolled_height(room),
+                    ui,
+                    |ui| {
+                        // Room for the focus ring, which the edge would cut.
+                        let inset = Frame::new().inner_margin(YuragiSpacing::GAP_4);
+                        inset.show(ui, |ui| {
+                            ui.spacing_mut().item_spacing.y = YuragiSpacing::GAP_4;
+                            content(ui, texts, state, &rows, id)
+                        })
+                    },
+                )
             });
         // The keyboard went on to something else, which the menu could cover.
         let focused = ctx.memory(egui::Memory::focused).and_then(|id| ctx.read_response(id));

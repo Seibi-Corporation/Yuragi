@@ -16,6 +16,8 @@ pub struct YuragiColors {
     pub divider: Color32,
     /// The dots of the canvas: only decoration.
     pub grid: Color32,
+    /// The shadow on the edge of a scroll with something behind it.
+    pub shade: Color32,
     pub hover: Color32,
     pub pressed: Color32,
     pub disabled_fill: Color32,
@@ -124,6 +126,7 @@ const LIGHT: YuragiColors = YuragiColors {
     border: P::INK_500,
     divider: P::INK_200,
     grid: P::INK_200,
+    shade: P::SHADE,
     hover: P::INK_100,
     pressed: P::INK_200,
     disabled_fill: P::INK_100,
@@ -148,6 +151,7 @@ const DARK: YuragiColors = YuragiColors {
     border: P::INK_400,
     divider: P::INK_700,
     grid: P::INK_700,
+    shade: P::SHADE_DARK,
     hover: P::INK_700,
     pressed: P::INK_600,
     disabled_fill: P::INK_700,
@@ -172,6 +176,7 @@ const HIGH_CONTRAST: YuragiColors = YuragiColors {
     border: P::BLACK,
     divider: P::BLACK,
     grid: P::INK_300,
+    shade: P::SHADE_STRONG,
     hover: P::INK_100,
     pressed: P::INK_200,
     disabled_fill: P::WHITE,

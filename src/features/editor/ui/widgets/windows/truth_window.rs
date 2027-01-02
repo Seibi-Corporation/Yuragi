@@ -9,6 +9,7 @@ use crate::core::l10n::YuragiTexts;
 use crate::core::theme::{
     YuragiBorders, YuragiColors, YuragiRadius, YuragiSizes, YuragiSpacing, YuragiTypography,
 };
+use crate::core::widgets::YuragiScroll;
 use crate::core::widgets::{
     YuragiButton, YuragiButtonVariant, YuragiFocusRing, YuragiModal, YuragiText,
 };
@@ -59,7 +60,7 @@ fn content(ui: &mut Ui, texts: &YuragiTexts, table: &TruthTable, player: &Player
     ui.add_space(YuragiSpacing::GAP_8);
     let (mut pressed, mut reached) = (None, None);
     // The window scrolls up and down, and this only to the sides.
-    ScrollArea::horizontal().max_height(f32::INFINITY).show(ui, |ui| {
+    YuragiScroll::show(ScrollArea::horizontal().max_height(f32::INFINITY), ui, |ui| {
         // Room for the focus ring, around the table and between its rows.
         let room = egui::Frame::new().inner_margin(YuragiBorders::FOCUS_OUTSET);
         room.show(ui, |ui| {

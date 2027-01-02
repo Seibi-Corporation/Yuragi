@@ -1,10 +1,11 @@
 use egui::scroll_area::ScrollSource;
 use egui::{
-    Context, EventFilter, Frame, Key, Modifiers, Rect, Role, ScrollArea, Sense, Stroke, StrokeKind,
-    Ui, UiBuilder, UiKind, UiStackInfo, Vec2, WidgetInfo,
+    Context, EventFilter, Key, Modifiers, Rect, Role, ScrollArea, Sense, Stroke, StrokeKind, Ui,
+    UiBuilder, Vec2, WidgetInfo,
 };
 
 use super::super::YuragiFocusRing;
+use super::YuragiScroll;
 use crate::core::theme::{YuragiBorders, YuragiColors, YuragiRadius, YuragiSizes, YuragiSpacing};
 
 /// Something to look at that can be larger than its place: it moves with the
@@ -32,13 +33,11 @@ impl<'a> YuragiView<'a> {
         ui.painter().rect(place, radius, colors.background, line, StrokeKind::Inside);
         let by = if response.has_focus() { arrows(ui.ctx(), response.id) } else { Vec2::ZERO };
         let inside = place.shrink(YuragiSpacing::GAP_12);
-        // The edges that fade out are of this color.
-        let under =
-            UiStackInfo::new(UiKind::Frame).with_frame(Frame::new().fill(colors.background));
-        let builder = UiBuilder::new().id_salt(self.name).max_rect(inside).ui_stack_info(under);
+        let builder = UiBuilder::new().id_salt(self.name).max_rect(inside);
         let mut inner = ui.new_child(builder);
         let scroll = ScrollArea::both().scroll_source(ScrollSource::ALL);
-        scroll.id_salt(self.name).auto_shrink(false).show(&mut inner, |ui| {
+        let scroll = scroll.id_salt(self.name).auto_shrink(false);
+        YuragiScroll::show(scroll, &mut inner, |ui| {
             if by != Vec2::ZERO {
                 ui.scroll_with_delta(by * YuragiSizes::VIEW_STEP);
             }

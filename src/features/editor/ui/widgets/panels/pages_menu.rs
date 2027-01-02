@@ -3,6 +3,7 @@ use egui::{Frame, Key, ScrollArea, Ui};
 use super::super::super::state::{EditorState, PageDraft};
 use crate::core::l10n::YuragiTexts;
 use crate::core::theme::{YuragiIcons, YuragiSizes, YuragiSpacing, YuragiTypography};
+use crate::core::widgets::YuragiScroll;
 use crate::core::widgets::{
     YuragiButton, YuragiButtonVariant, YuragiChoice, YuragiChoiceGroup, YuragiIconButton,
     YuragiMenu, YuragiText, YuragiTextField,
@@ -47,7 +48,7 @@ fn list(ui: &mut Ui, texts: &YuragiTexts, state: &mut EditorState) {
         .map(|(value, label)| YuragiChoice { value, label: label.as_str() })
         .collect();
     let scroll = ScrollArea::vertical().max_height(YuragiSizes::PAGES_TALL);
-    scroll.show(ui, |ui| {
+    YuragiScroll::show(scroll, ui, |ui| {
         // Room for the focus ring, which the edge would cut.
         ui.add_space(YuragiSpacing::GAP_4);
         let group = YuragiChoiceGroup::new(texts.pages_title, &choices).without_title();
@@ -110,7 +111,7 @@ pub fn page_tabs(ui: &mut Ui, texts: &YuragiTexts, state: &mut EditorState) {
     let (pages, current) = (state.diagram().pages(), state.diagram().page());
     // Room for the focus ring, which the edge of the scroll would cut.
     let inset = Frame::new().inner_margin(YuragiSpacing::GAP_4);
-    ScrollArea::horizontal().id_salt("yuragi_pages").show(ui, |ui| {
+    YuragiScroll::show(ScrollArea::horizontal().id_salt("yuragi_pages"), ui, |ui| {
         let row = inset.show(ui, |ui| {
             ui.horizontal(|ui| {
                 ui.spacing_mut().item_spacing.x = YuragiSpacing::GAP_8;
