@@ -1,0 +1,22 @@
+{
+  "@@locale": "es",
+  "plansOne": "Plan de trabajo",
+  "plansWords": "Investigar\nDiseñar\nConstruir\nProbar",
+  "plansTask": "Tarea",
+  "plansNamed": "{number}. {name}",
+  "plansNumbered": "Tarea {number}",
+  "plansName": "Qué se hace",
+  "plansLong": "Días",
+  "plansDone": "Hecho, %",
+  "plansAfter": "Después de",
+  "plansFirst": "Ninguna, desde el primer día",
+  "plansDays": "{days} días",
+  "plansWhen": "Del día {start} al día {end}.",
+  "plansMoment": "Un momento, al final del día {end}.",
+  "plansNoWait": "Si se atrasa, todo termina más tarde.",
+  "plansUp": "Subir la tarea",
+  "plansDown": "Bajar la tarea",
+  "plansRemove": "Quitar la tarea",
+  "plansAdd": "Agregar tarea",
+  "plansUrgent": "Marcar lo que no se puede atrasar"
+}

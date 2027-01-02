@@ -15,6 +15,7 @@ pub mod link_fields;
 pub mod paint_fields;
 pub mod pin_fields;
 pub mod place_fields;
+pub mod plan_fields;
 pub mod state_fields;
 pub mod story_fields;
 pub mod tech_fields;

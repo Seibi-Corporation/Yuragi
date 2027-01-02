@@ -127,7 +127,7 @@ pub fn levels(shape: &Shape) -> Vec<f32> {
         ShapeKind::Switch => 1,
         ShapeKind::Lamp => 5,
         ShapeKind::Slider | ShapeKind::Meter => 20,
-        ShapeKind::Story => 50,
+        ShapeKind::Story | ShapeKind::Plan => 50,
         _ => return vec![shape.level],
     };
     (0..=steps).map(|step| Shape::FULL * f32::from(step) / f32::from(steps)).collect()

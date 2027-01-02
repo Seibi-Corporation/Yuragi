@@ -8,6 +8,7 @@ use super::super::super::super::data::services::Outline;
 use super::super::super::state::{Camera, Moment, Stage};
 use super::super::drawing::canvas_text::{lay_out, paint_text};
 use super::super::written::math_painter::MathPainter;
+use super::super::written::plan_painter::PlanPainter;
 use super::chip_painter::ChipPainter;
 use super::cube_painter::CubePainter;
 use super::drawing_painter::{DrawingPainter, Look, mixed_fade};
@@ -92,6 +93,7 @@ pub fn paint_in(painter: &Painter, shape: &Shape, frame: Rect, zoom: f32, has_wo
     PinPainter::paint(painter, shape, frame, zoom);
     StoryPainter::paint(painter, shape, frame);
     TechPainter::paint(painter, shape, frame);
+    PlanPainter::paint(painter, shape, frame, zoom);
     if has_words {
         paint_text(painter, shape, frame, zoom);
     }

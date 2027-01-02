@@ -42,6 +42,8 @@ impl YuragiMotion {
     pub const TECH_TURN: f64 = 2.4;
     pub const TECH_REACH: f32 = 0.09;
     /// The part of a step of a story that moves. The rest is to look at it.
+    /// The seconds that a plan takes to be drawn.
+    pub const PLAN_RUNS: f32 = 5.0;
     pub const STORY_MOVES: f32 = 0.7;
     /// The slowest and the fastest story, in steps in each second.
     pub const STORY_PACES: [f32; 2] = [0.1, 10.0];

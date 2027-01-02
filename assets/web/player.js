@@ -376,7 +376,7 @@
       const was = one.level;
       one.level = one.kind === "switch" && level > 0 ? FULL : clamp(level, 0, FULL);
       if (one.level === was) return [];
-      this.show(one, one.kind === "slider" || one.kind === "story" ? 0 : 120);
+      this.show(one, one.kind === "slider" || one.ms > 0 ? 0 : 120);
       const happened = [[id, "changed"]];
       if (was <= 0 && one.level > 0) happened.push([id, "turned_on"]);
       if (was > 0 && one.level <= 0) happened.push([id, "turned_off"]);
@@ -405,13 +405,13 @@
       const happened = [[id, "pressed"]];
       // Apart, without giving it this page.
       if (one.web) window.open(one.web, "_blank", "noopener,noreferrer");
-      if (one.kind === "story") this.tell(one);
+      if (one.ms > 0) this.tell(one);
       if (one.kind === "switch") happened.push(...this.toggle(id));
       if (one.kind === "button") {
         if (!still.matches) one.pose.animate([{ scale: 1 }, { scale: 0.95 }, { scale: 1 }], 160);
         for (const target of this.joined(id)) {
           const other = this.shapes.get(target);
-          if (other.kind === "story") this.tell(other); else happened.push(...this.toggle(target));
+          if (other.ms > 0) this.tell(other); else happened.push(...this.toggle(target));
         }
       }
       this.answer(happened);
@@ -449,7 +449,7 @@
           for (const target of this.joined(id)) {
             const other = this.shapes.get(target);
             const isSwitch = ["switch", "button", "lamp"].includes(one.kind);
-            if (other.kind === "story" && isSwitch) {
+            if (other.ms > 0 && isSwitch) {
               if (Boolean(other.telling) !== one.level > 0) this.tell(other);
             } else waiting.push(...this.setLevel(target, one.level));
           }

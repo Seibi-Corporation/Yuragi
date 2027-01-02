@@ -42,6 +42,7 @@ pub const fn kind_name(kind: ShapeKind, texts: &YuragiTexts) -> &'static str {
         ShapeKind::Lifeline => texts.uml_lifeline,
         ShapeKind::Hexagon => texts.uml_hexagon,
         ShapeKind::Code => texts.code_one,
+        ShapeKind::Plan => texts.plans_one,
         ShapeKind::Lane => texts.lanes_one,
         ShapeKind::LaneDown => texts.lanes_down,
     }

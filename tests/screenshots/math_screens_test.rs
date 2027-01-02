@@ -120,3 +120,9 @@ fn editor_code() {
     every_scene("editor_code", Scene::open_code);
     every_scene("editor_code_writing", Scene::open_code_writing);
 }
+
+#[test]
+fn editor_plan() {
+    every_scene("editor_plan", Scene::open_plan);
+    every_scene("editor_plan_alone", Scene::open_plan_alone);
+}

@@ -1,0 +1,110 @@
+{
+  "@@locale": "en",
+  "plansOne": "Plan",
+  "@plansOne": {
+    "description": "Figure with the tasks of a project along their days, a Gantt chart"
+  },
+  "plansWords": "Research\nDesign\nBuild\nTest",
+  "@plansWords": {
+    "description": "The four first tasks of a new plan, one in each line"
+  },
+  "plansTask": "Task",
+  "@plansTask": {
+    "description": "Chooses the task that is changed"
+  },
+  "plansNamed": "{number}. {name}",
+  "@plansNamed": {
+    "description": "A task in a list, with its number",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "plansNumbered": "Task {number}",
+  "@plansNumbered": {
+    "description": "The name of a new task",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "plansName": "What is done",
+  "@plansName": {
+    "description": "The name of a task"
+  },
+  "plansLong": "Days",
+  "@plansLong": {
+    "description": "How many days a task takes"
+  },
+  "plansDone": "Done, %",
+  "@plansDone": {
+    "description": "How much of a task is done, in percent"
+  },
+  "plansAfter": "After",
+  "@plansAfter": {
+    "description": "The task that has to be done before"
+  },
+  "plansFirst": "None, from the first day",
+  "@plansFirst": {
+    "description": "The task waits for no other one"
+  },
+  "plansDays": "{days} days",
+  "@plansDays": {
+    "description": "How long the whole plan is",
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "plansWhen": "From day {start} to day {end}.",
+  "@plansWhen": {
+    "description": "When a task begins and ends",
+    "placeholders": {
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "plansMoment": "A moment, at the end of day {end}.",
+  "@plansMoment": {
+    "description": "When something without days happens",
+    "placeholders": {
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "plansNoWait": "If it is late, everything ends later.",
+  "@plansNoWait": {
+    "description": "A task that cannot be late"
+  },
+  "plansUp": "Move task up",
+  "@plansUp": {
+    "description": "Moves a task one row up"
+  },
+  "plansDown": "Move task down",
+  "@plansDown": {
+    "description": "Moves a task one row down"
+  },
+  "plansRemove": "Remove task",
+  "@plansRemove": {
+    "description": "Removes a task"
+  },
+  "plansAdd": "Add task",
+  "@plansAdd": {
+    "description": "Adds a task at the end"
+  },
+  "plansUrgent": "Mark what cannot be late",
+  "@plansUrgent": {
+    "description": "Marks the tasks of the longest path of a plan"
+  }
+}

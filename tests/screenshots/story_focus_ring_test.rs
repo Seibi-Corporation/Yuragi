@@ -32,7 +32,7 @@ fn every_sum_shows_its_ring() {
 
 #[test]
 fn every_figure_of_uml_shows_its_ring() {
-    walk(Scene::open_uml, 80);
+    walk(Scene::open_uml, 82);
 }
 
 #[test]
@@ -88,4 +88,9 @@ fn the_list_of_the_checker_shows_its_ring() {
 #[test]
 fn the_live_data_shows_its_ring() {
     walk(Scene::open_live_table, 55);
+}
+
+#[test]
+fn the_plan_shows_its_ring() {
+    walk(Scene::open_plan, 91);
 }

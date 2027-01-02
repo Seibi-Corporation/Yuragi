@@ -50,6 +50,8 @@ pub enum ShapeKind {
     Story,
     /// A technology, with its name.
     Tech,
+    /// The tasks of a project, along their days.
+    Plan,
 }
 
 impl ShapeKind {
@@ -112,6 +114,7 @@ impl ShapeKind {
             Self::Cube => [YuragiCanvas::CUBE; 2],
             Self::Story => YuragiCanvas::STORY,
             Self::Tech => YuragiCanvas::TECH,
+            Self::Plan => YuragiCanvas::PLAN,
             Self::Code => YuragiCanvas::CODE,
             Self::Lane => YuragiCanvas::LANE_ROW,
             Self::LaneDown => YuragiCanvas::LANE_COLUMN,
@@ -156,6 +159,6 @@ impl ShapeKind {
     /// it goes.
     #[must_use]
     pub fn has_level(self) -> bool {
-        self.is_part() || self == Self::Story
+        self.is_part() || matches!(self, Self::Story | Self::Plan)
     }
 }

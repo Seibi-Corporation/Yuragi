@@ -44,6 +44,7 @@ mod pen;
 mod pictures;
 mod pins;
 mod placing;
+mod plans;
 mod points;
 mod recents;
 mod record_clock;

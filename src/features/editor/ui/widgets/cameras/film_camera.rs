@@ -62,6 +62,10 @@ impl FilmOrder {
         let mut longest: f32 = 0.0;
         let ids: Vec<_> = diagram.shapes().iter().map(|shape| shape.id).collect();
         for id in ids {
+            if let Some(plan) = diagram.shape_mut(id).and_then(|shape| shape.plan.as_mut()) {
+                plan.repeats = true;
+                longest = longest.max(YuragiMotion::PLAN_RUNS + YuragiMotion::STORY_RESTS as f32);
+            }
             if let Some(story) = diagram.shape_mut(id).and_then(|shape| shape.story.as_mut()) {
                 story.repeats = true;
                 let seconds = story_steps(story) as f32 / story.pace.max(f32::EPSILON);

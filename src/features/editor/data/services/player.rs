@@ -144,8 +144,10 @@ impl Player {
     /// A person can do something with it.
     #[must_use]
     pub fn is_usable(&self, shape: &Shape) -> bool {
-        let is_control =
-            matches!(shape.kind, ShapeKind::Switch | ShapeKind::Button | ShapeKind::Slider);
+        let is_control = matches!(
+            shape.kind,
+            ShapeKind::Switch | ShapeKind::Button | ShapeKind::Slider | ShapeKind::Plan
+        );
         let is_cube = shape.cube.is_some_and(|cube| cube.kind.is_usable());
         let is_pressed = shape.chip.is_some_and(|chip| chip.kind.is_pressed());
         is_control
@@ -163,6 +165,9 @@ impl Player {
         let mut happened = vec![(id, Event::Pressed)];
         match kind {
             ShapeKind::Cube => self.press_cube(id),
+            ShapeKind::Plan => {
+                self.start_or_rest(id);
+            }
             ShapeKind::Switch => happened.extend(self.toggle(id)),
             ShapeKind::Button if self.is_in_circuit(id) => happened.extend(self.toggle(id)),
             ShapeKind::Button => {

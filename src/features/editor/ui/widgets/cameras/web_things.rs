@@ -215,10 +215,15 @@ impl WebTeller {
             |when: &[Event]| page.scripts_of(shape.id).any(|script| when.contains(&script.when));
         let is_control = matches!(
             shape.kind,
-            ShapeKind::Switch | ShapeKind::Button | ShapeKind::Slider | ShapeKind::Story
+            ShapeKind::Switch
+                | ShapeKind::Button
+                | ShapeKind::Slider
+                | ShapeKind::Story
+                | ShapeKind::Plan
         );
         let moves = has_script(&[Event::Dragged, Event::Dropped]);
         let steps = shape.story.as_ref().map(|story| story_steps(story) as f32 / story.pace);
+        let steps = steps.or_else(|| shape.plan.as_ref().map(|_| YuragiMotion::PLAN_RUNS));
         Ok(WebShape {
             id: shape.id,
             kind: shape.kind,

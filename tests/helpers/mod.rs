@@ -23,6 +23,7 @@ pub mod link_scenes;
 pub mod logic_scenes;
 pub mod math_scenes;
 mod page_scenes;
+pub mod plan_scenes;
 pub mod review_scenes;
 pub mod sample_circuit;
 pub mod sample_cubes;

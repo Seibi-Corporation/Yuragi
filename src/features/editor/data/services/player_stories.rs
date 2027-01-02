@@ -23,6 +23,13 @@ pub struct Telling {
 impl Telling {
     pub(super) fn all(diagram: &Diagram) -> BTreeMap<ObjectId, Self> {
         let stories = diagram.shapes().iter().filter_map(|shape| {
+            if let Some(plan) = &shape.plan {
+                let steps = plan.days() as usize;
+                let goal = plan.repeats.then_some(steps);
+                let pace = steps as f64 / f64::from(YuragiMotion::PLAN_RUNS);
+                let telling = Self { steps, goal, pace, repeats: plan.repeats, since: 0.0 };
+                return Some((shape.id, telling));
+            }
             let story = shape.story.as_ref()?;
             let steps = story_steps(story);
             let goal = story.repeats.then_some(steps);

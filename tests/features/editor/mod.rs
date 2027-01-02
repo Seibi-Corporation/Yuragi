@@ -70,6 +70,7 @@ mod pages_test;
 mod pasting_into_test;
 mod pictures_test;
 mod pins_test;
+mod plan_test;
 mod play_test;
 mod player_test;
 mod reading_test;

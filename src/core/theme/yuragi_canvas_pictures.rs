@@ -13,6 +13,23 @@ impl YuragiCanvas {
     /// A new figure of code, and how wide a letter of it is.
     pub const CODE: [f32; 2] = [320.0, 136.0];
     pub const CODE_LETTER: f32 = 7.83;
+    /// A new plan, the row of its days and of each task, and its edge.
+    pub const PLAN: [f32; 2] = [560.0, 152.0];
+    pub const PLAN_HEAD: f32 = 32.0;
+    pub const PLAN_ROW: f32 = 28.0;
+    pub const PLAN_EDGE: f32 = 8.0;
+    /// How much of its width the names take, and of its row a bar.
+    pub const PLAN_NAMES: f32 = 0.3;
+    pub const PLAN_BAR: f32 = 0.6;
+    pub const PLAN_ROUND: f32 = 0.25;
+    /// How much of its line has the color of what is not done.
+    pub const PLAN_FAINT: f32 = 0.25;
+    /// The room of a number above, the tip of an arrow, and the line of what
+    /// cannot be late, with the least contrast of a drawing.
+    pub const PLAN_TICK: f32 = 32.0;
+    pub const PLAN_TIP: f32 = 8.0;
+    pub const PLAN_URGENT: f32 = 3.0;
+    pub const PLAN_SEEN: f32 = 3.0;
     /// A lane of each kind, and the room of its name.
     pub const LANE_ROW: [f32; 2] = [720.0, 144.0];
     pub const LANE_COLUMN: [f32; 2] = [240.0, 480.0];

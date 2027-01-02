@@ -10,9 +10,9 @@ pub use data::models::{
     FilmGrip, FilmLine, FilmPiece, FilmPoint, FilmProperty, Flow, Formula, FormulaTarget,
     GestureKind, GestureMove, Gestures, InspectorPart, Knot, Label, Layer, Lesson, LessonStep,
     Library, LineStyle, LineWay, Looks, Math, Noise, NoiseId, ObjectId, OwnAnimation, OwnId, Page,
-    PageWay, Paint, PanelKind, PanelSpot, Pattern, Picture, Pin, PinId, Pose, Reach, Reading,
+    PageWay, Paint, PanelKind, PanelSpot, Pattern, Picture, Pin, PinId, Plan, Pose, Reach, Reading,
     ReadyNoise, Recipe, Rule, SavedCurve, Script, Shape, ShapeKind, ShiftWay, Side, Sign, Signal,
-    Skin, Slot, Sound, SoundClip, Source, StateTag, Step, Story, StoryKind, TaleKind, Tech,
+    Skin, Slot, Sound, SoundClip, Source, StateTag, Step, Story, StoryKind, TaleKind, Task, Tech,
     TechKind, TechMove, Texture, Tip, Track, Trick, TrickKind, TrickWay, Wave, WaveForm, Way,
     Widget, WorkDraft,
 };

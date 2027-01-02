@@ -15,6 +15,7 @@ use super::figure_fields::FigureFields;
 use super::idea_fields::IdeaFields;
 use super::inspector_parts::InspectorParts;
 use super::place_fields::PlaceFields;
+use super::plan_fields::PlanFields;
 use super::state_fields::StateFields;
 use super::story_fields::StoryFields;
 use super::tech_fields::TechFields;
@@ -76,6 +77,7 @@ impl Inspector {
                 ChipFields::show(ui, texts, state, shape);
                 CubeFields::show(ui, texts, state, shape);
                 StoryFields::show(ui, texts, state, shape);
+                PlanFields::show(ui, texts, state, shape);
                 TechFields::show(ui, texts, state, library, shape);
             }
             WidgetFields::asked(ui, texts, state);

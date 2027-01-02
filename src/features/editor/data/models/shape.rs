@@ -4,7 +4,8 @@ use egui::Rect;
 use serde::{Deserialize, Serialize};
 
 use super::{
-    Animation, Chip, Cube, Diagram, Drawing, Looks, Picture, Pin, ShapeKind, Story, Tech, Texture,
+    Animation, Chip, Cube, Diagram, Drawing, Looks, Picture, Pin, Plan, ShapeKind, Story, Tech,
+    Texture,
 };
 use crate::core::theme::{YuragiCanvas, YuragiSwatch};
 
@@ -53,6 +54,8 @@ pub struct Shape {
     pub cube: Option<Cube>,
     pub story: Option<Story>,
     pub tech: Option<Tech>,
+    /// The tasks of a project, with their days.
+    pub plan: Option<Plan>,
     /// The number of its layer.
     pub layer: u32,
     pub is_locked: bool,
@@ -91,6 +94,7 @@ impl Shape {
             cube: None,
             story: None,
             tech: None,
+            plan: None,
             layer: 0,
             is_locked: false,
             is_idea: false,
@@ -122,6 +126,7 @@ impl Shape {
                 | ShapeKind::Lifeline
                 | ShapeKind::Cube
                 | ShapeKind::Story
+                | ShapeKind::Plan
                 | ShapeKind::Tech
         );
         speaks || self.picture.is_some() || self.has_chip_below()
@@ -152,6 +157,7 @@ impl Shape {
         self.cube = other.cube;
         self.story.clone_from(&other.story);
         self.tech.clone_from(&other.tech);
+        self.plan.clone_from(&other.plan);
         self.pins.clone_from(&other.pins);
         self.cells.clone_from(&other.cells);
         self.code.clone_from(&other.code);

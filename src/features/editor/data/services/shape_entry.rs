@@ -4,8 +4,8 @@ use egui::{Rect, pos2, vec2};
 use serde::{Deserialize, Serialize};
 
 use super::super::models::{
-    Animation, Chip, ChipKind, Cube, Drawing, Looks, ObjectId, Picture, Pin, Shape, ShapeKind,
-    Story, Tech, Texture,
+    Animation, Chip, ChipKind, Cube, Drawing, Looks, ObjectId, Picture, Pin, Plan, Shape,
+    ShapeKind, Story, Tech, Texture,
 };
 use super::DiagramFile;
 use crate::core::theme::{YuragiCanvas, YuragiSwatch};
@@ -59,6 +59,8 @@ pub struct ShapeEntry {
     story: Option<Story>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     tech: Option<Tech>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    plan: Option<Plan>,
     #[serde(default, skip_serializing_if = "is_first")]
     layer: u32,
     #[serde(default, skip_serializing_if = "std::ops::Not::not")]
@@ -112,6 +114,7 @@ impl ShapeEntry {
             cube: shape.cube,
             story: shape.story.clone(),
             tech: shape.tech.clone(),
+            plan: shape.plan.clone(),
             layer: shape.layer,
             is_locked: shape.is_locked,
             is_idea: shape.is_idea,
@@ -159,6 +162,8 @@ impl ShapeEntry {
             && self.story.as_ref().is_none_or(Story::is_right)
             && self.tech.is_some() == (self.kind == ShapeKind::Tech)
             && self.tech.as_ref().is_none_or(Tech::is_right)
+            && self.plan.is_some() == (self.kind == ShapeKind::Plan)
+            && self.plan.as_ref().is_none_or(Plan::is_right)
             && self.cells.len() <= Chip::MOST_CELLS
             && self.code.len() <= Chip::MOST_CELLS
             && self.group.is_none_or(|group| group < u32::MAX / 2);
@@ -183,6 +188,7 @@ impl ShapeEntry {
             cube: self.cube,
             story: self.story,
             tech: self.tech,
+            plan: self.plan,
             layer: self.layer,
             is_locked: self.is_locked,
             is_idea: self.is_idea,

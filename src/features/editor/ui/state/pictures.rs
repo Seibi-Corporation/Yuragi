@@ -5,7 +5,7 @@ use std::sync::mpsc::{Receiver, TryRecvError, channel};
 
 use egui::{Context, Pos2, Rect, Vec2};
 
-use super::super::super::data::models::{ObjectId, Picture, ShapeKind};
+use super::super::super::data::models::{ObjectId, Picture, Plan, Shape, ShapeKind};
 use super::super::super::data::services::{Brought, PictureSource, Sections, Snapping};
 use super::EditorState;
 use crate::core::errors::Failure;
@@ -94,7 +94,12 @@ impl EditorState {
             let frame = Rect::from_min_size(corner, size);
             let id = diagram.add(kind, frame, YuragiSwatch::default());
             if let Some(shape) = diagram.shape_mut(id) {
-                shape.text = words;
+                if kind == ShapeKind::Plan {
+                    shape.level = Shape::FULL;
+                    shape.plan = Some(Plan::of(&words));
+                } else {
+                    shape.text = words;
+                }
             }
             if kind.is_lane() {
                 diagram.send_to_back(&[id]);
