@@ -5,7 +5,7 @@ use egui::{Rect, Vec2};
 
 use super::{
     Background, Book, Chip, Connector, ConnectorLook, End, Film, KeptNoise, Layer, NoiseId,
-    ObjectId, OwnAnimation, OwnId, Pin, Script, Shape, ShapeKind, Shapes, Stash,
+    ObjectId, OwnAnimation, OwnId, Pin, Script, Shape, ShapeKind, Shapes, Source, Stash,
 };
 use crate::core::theme::YuragiSwatch;
 
@@ -27,6 +27,8 @@ pub struct Diagram {
     pub(super) layers: Arc<Vec<Layer>>,
     pub(super) hidden: Arc<Stash>,
     pub background: Background,
+    /// The table that says how some figures are.
+    pub source: Option<Arc<Source>>,
 }
 
 impl Diagram {

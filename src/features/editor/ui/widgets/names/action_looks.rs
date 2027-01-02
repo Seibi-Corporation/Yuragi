@@ -48,6 +48,7 @@ pub const fn action_icon(action: YuragiAction) -> YuragiIcon {
         YuragiAction::Layers => YuragiIcons::EYE,
         YuragiAction::Map => YuragiIcons::MINI_MAP,
         YuragiAction::Review => YuragiIcons::SUCCESS,
+        YuragiAction::Table => YuragiIcons::TABLE,
         YuragiAction::Lock => YuragiIcons::LOCK,
         YuragiAction::CopyLook | YuragiAction::PasteLook => YuragiIcons::BACKGROUND,
     }

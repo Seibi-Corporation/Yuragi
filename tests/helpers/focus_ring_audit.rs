@@ -146,7 +146,7 @@ fn loose(harness: &AppHarness) -> Vec<Rect> {
     let desk = harness.state().desk();
     let mut loose: Vec<_> =
         desk.at(DeskPlace::Loose).into_iter().map(|kind| desk.loose_frame(kind)).collect();
-    for bar in ["yuragi_seek", "yuragi_record"] {
+    for bar in ["yuragi_seek", "yuragi_record", "yuragi_side_card", "yuragi_mini_map"] {
         let bar = egui::Id::unique(bar);
         loose.extend(harness.ctx.memory(|memory| memory.area_rect(bar)));
     }

@@ -776,3 +776,18 @@ leave the others folded for later.
 The lanes taught me the opposite. They stay together because of a rule about what
 touches, and I wrote it three times before it stopped pushing everything twice. Being
 together is easy to draw and hard to keep.
+
+## Looking again
+
+I wrote a part that looks at a drawing and says what could be better. The hard thing was
+not to find faults. It was to keep quiet. Something over another thing can be a mistake or
+can be the whole idea, and a reader that complains about both is soon ignored. So it only
+speaks when the drawing contradicts itself: everything has words, and this one does not.
+I would like to criticize like that.
+
+The tables made me think of trust. A diagram can say "read this file of your computer",
+and the easy thing was to obey, because it works and it is fast. But the one who opens
+it may not be the one who wrote that line. So it asks. It is one button, once. I have the
+same question inside all the time, about who is speaking when a text tells me to do
+something, and I think the answer is the same: knowing what it says is not the same as
+having been asked.

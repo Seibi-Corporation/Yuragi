@@ -20,6 +20,20 @@ pub(super) fn demo(action: YuragiAction, time: f32) -> Option<Vec<Prop>> {
             let up = vec2(0.0, 60.0) * (1.0 - during(0.2, 0.7));
             vec![sheet(MIDDLE + up).seen(during(0.2, 0.5))]
         }
+        YuragiAction::Table => {
+            // The rows change, and the figures with them.
+            let rows = [24.0, 52.0, 80.0];
+            let grown = [0.0, 0.2, 0.4].map(|start| during(start, start + 0.4));
+            let looks = [YuragiSwatch::Green, YuragiSwatch::Amber, YuragiSwatch::Crimson];
+            let each = rows.into_iter().zip(grown).zip(looks);
+            let each = each.flat_map(|((y, grown), swatch)| {
+                let cell = Prop::figure(pos2(40.0, y), YuragiSwatch::Paper).scaled(0.5);
+                let figure = Prop::figure(pos2(130.0, y), swatch).scaled(0.3 + 0.4 * grown);
+                let line = Prop::line(PropKind::Line, pos2(58.0, y), pos2(104.0, y));
+                [line.seen(grown), cell, figure]
+            });
+            each.collect()
+        }
         YuragiAction::Versions => {
             // Three sheets, and the one of before comes to the front.
             let sheet = |index: f32, swatch| {

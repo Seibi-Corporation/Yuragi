@@ -35,6 +35,8 @@ pub enum FileKind {
     Textures,
     /// A pack of logos, in SVG.
     Logos,
+    /// A workbook, or a table with commas.
+    Table,
 }
 
 impl FileKind {
@@ -54,6 +56,7 @@ impl FileKind {
             Self::Web => &[FileNames::WEB],
             Self::Textures => &FileNames::TEXTURES,
             Self::Logos => &[FileNames::LOGOS],
+            Self::Table => &FileNames::TABLES,
         }
     }
 

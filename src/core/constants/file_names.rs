@@ -20,6 +20,8 @@ impl FileNames {
     /// A pack of logos, and the file where the app keeps them.
     pub const LOGOS: &'static str = "zip";
     pub const LOGOS_KEPT: &'static str = "logos.json";
+    /// What a diagram takes its values from.
+    pub const TABLES: [&'static str; 5] = ["xlsx", "xlsm", "csv", "tsv", "txt"];
     pub const VIDEO: &'static str = "mp4";
     pub const PNG: &'static str = "png";
     pub const SVG: &'static str = "svg";

@@ -37,6 +37,17 @@
 | 14 | Pages, layers, exports and recording | |
 
 ## Works today
+- Live data: some figures take their level, their words and their color from a
+  workbook or a table with commas, and follow it when it changes, also while the
+  diagram is used. The table of a diagram of somebody else waits for a yes.
+- A checker (F7): words that do not fit, figures that cover others, words that
+  are hard to read, links that go nowhere. What needs no answer is fixed in one
+  step.
+- A figure can open a page of the internet. The links also work in the PDF, in
+  the SVG and in the web page, and the ones between pages work in the PDF.
+- Sticky notes, and any figure, can be only for who draws: they are not
+  presented nor exported.
+- A small map of all the diagram, to go to any part of it.
 - Mind maps (Ctrl + Shift + I): Tab adds a branch and Enter one beside, the
   arrows walk over the ideas, and the map puts itself in order on both sides. An
   idea that is dropped over another one comes from it, with its branches.

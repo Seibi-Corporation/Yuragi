@@ -32,7 +32,7 @@ impl Diagram {
     pub fn shared(&self) -> Self {
         let own: Vec<_> =
             self.shapes().iter().filter(|shape| shape.is_private).map(|shape| shape.id).collect();
-        let mut shared = self.clone();
+        let mut shared = Self { source: None, ..self.clone() };
         if !own.is_empty() {
             shared.remove(&own);
         }

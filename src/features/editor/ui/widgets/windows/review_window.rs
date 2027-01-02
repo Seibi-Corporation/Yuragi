@@ -1,19 +1,16 @@
-use egui::{
-    Align2, Area, Context, Frame, Id, Order, Rect, Response, Role, ScrollArea, Stroke, Ui,
-    WidgetInfo, vec2,
-};
+use egui::{Context, Rect, Response, Role, Ui, WidgetInfo};
 
 use super::super::super::super::data::models::{Diagram, Shape};
 use super::super::super::super::data::services::{Finding, FindingKind, sections_height};
 use super::super::super::state::EditorState;
 use super::super::drawing::canvas_text::lay_out;
 use super::super::names::editor_names::shape_name;
+use super::side_card;
 use crate::core::l10n::YuragiTexts;
 use crate::core::theme::{
-    YuragiBorders, YuragiCanvas, YuragiColors, YuragiIcons, YuragiRadius, YuragiSizes,
-    YuragiSpacing, YuragiTheme, YuragiTypography,
+    YuragiCanvas, YuragiColors, YuragiSpacing, YuragiTheme, YuragiTypography,
 };
-use crate::core::widgets::{YuragiButton, YuragiButtonVariant, YuragiIconButton, YuragiText};
+use crate::core::widgets::{YuragiButton, YuragiButtonVariant, YuragiText};
 
 /// What could be better in the diagram, beside it: to press one goes there.
 pub struct ReviewWindow;
@@ -26,24 +23,9 @@ impl ReviewWindow {
         let theme = state.diagram().background.theme(YuragiTheme::current(ctx));
         let measure = ctx.clone();
         state.review(theme, move |shape| height(&measure, shape));
-        let colors = YuragiColors::of(ctx);
-        let frame = Frame::new()
-            .fill(colors.surface)
-            .stroke(Stroke::new(YuragiBorders::THIN, colors.border))
-            .corner_radius(YuragiRadius::PANEL)
-            .inner_margin(YuragiSpacing::GAP_12);
-        let gap = YuragiSpacing::GAP_12;
-        let width = YuragiSizes::SEEK.min(view.width() - 2.0 * (gap + gap));
-        let tall = (view.height() - 2.0 * (gap + gap)).max(YuragiSizes::CONTROL);
-        let area = Area::new(Id::unique("yuragi_review")).order(Order::Middle).constrain_to(view);
-        let corner = view.left_top() + vec2(gap, gap);
-        area.pivot(Align2::LEFT_TOP).fixed_pos(corner).show(ctx, |ui| {
-            frame.show(ui, |ui| {
-                ui.set_width(width);
-                ui.set_max_height(tall.min(YuragiSizes::REVIEW));
-                content(ui, texts, state);
-            });
-        });
+        if !side_card::show(ctx, texts, state, (texts.review_title, view), content) {
+            state.reviewer = None;
+        }
     }
 }
 
@@ -59,15 +41,6 @@ fn height(ctx: &Context, shape: &Shape) -> f32 {
 fn content(ui: &mut Ui, texts: &YuragiTexts, state: &mut EditorState) {
     let findings = state.reviewer.as_ref().map(|one| one.findings.clone()).unwrap_or_default();
     let muted = YuragiColors::of(ui.ctx()).muted;
-    ui.horizontal(|ui| {
-        YuragiText::new(texts.review_title, YuragiTypography::TITLE_3).show(ui);
-        ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
-            let close = YuragiIconButton::new(YuragiIcons::CLOSE, texts.common_close);
-            if close.show(ui).clicked() {
-                state.reviewer = None;
-            }
-        });
-    });
     if findings.is_empty() {
         YuragiText::body(texts.review_fine).color(muted).show(ui);
         return;
@@ -83,15 +56,10 @@ fn content(ui: &mut Ui, texts: &YuragiTexts, state: &mut EditorState) {
         }
     }
     ui.add_space(YuragiSpacing::GAP_4);
-    let inset = Frame::new().inner_margin(YuragiSpacing::GAP_4);
-    ScrollArea::vertical().auto_shrink([false, true]).show(ui, |ui| {
-        inset.show(ui, |ui| {
-            ui.spacing_mut().item_spacing.y = YuragiSpacing::GAP_12;
-            for finding in &findings {
-                row(ui, texts, state, finding);
-            }
-        });
-    });
+    ui.spacing_mut().item_spacing.y = YuragiSpacing::GAP_12;
+    for finding in &findings {
+        row(ui, texts, state, finding);
+    }
 }
 
 fn row(ui: &mut Ui, texts: &YuragiTexts, state: &mut EditorState, finding: &Finding) {

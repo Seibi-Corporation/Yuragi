@@ -166,6 +166,7 @@ impl EditorScreen {
                 }
             }
             Some((Wanted::BringWidgets, path)) => self.library.bring(&path),
+            Some((Wanted::Table, path)) => self.canvas().bring_table(&path),
             Some((Wanted::Logos, path)) => self.library.bring_logos(&path),
             Some((Wanted::Logo, path)) => self.library.bring_logo(&path),
             Some((Wanted::Textures, path)) => self.library.bring_textures(&path),
@@ -203,6 +204,11 @@ impl EditorScreen {
         }
         TechPainter::use_pack(ctx, self.library.logos.pack());
         CubePainter::use_pack(ctx, self.library.textures.pack());
+        let now = ctx.input(|input| input.time);
+        self.canvas().follow_table(ctx, now);
+        if self.canvas().live.take_wish() {
+            self.document.ask(ctx, Wanted::Table, "");
+        }
         if self.canvas().arrivals.take_wish() {
             self.document.ask(ctx, Wanted::Picture, "");
         }

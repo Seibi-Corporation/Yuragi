@@ -147,6 +147,8 @@ impl YuragiMotion {
     /// How long the camera takes to go to a beat, and its words to come.
     pub const BEAT_TRAVEL: f32 = 1.2;
     pub const BEAT_WORDS: f32 = 0.25;
+    /// How often a table is looked at, in seconds.
+    pub const TABLE: f64 = 2.0;
     /// How much more the camera sees in the middle of a long way.
     pub const BEAT_BACK: f32 = 0.8;
     /// How long one at the end of a timeline is, and when there is no room.

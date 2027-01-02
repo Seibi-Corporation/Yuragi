@@ -21,6 +21,8 @@ pub enum Wanted {
     Logos,
     /// Only one, from any picture.
     Logo,
+    /// What some figures take their values from.
+    Table,
 }
 
 impl Wanted {
@@ -31,6 +33,7 @@ impl Wanted {
             Self::Sound => (FileKind::Sound, false),
             Self::Textures => (FileKind::Textures, false),
             Self::Logos => (FileKind::Logos, false),
+            Self::Table => (FileKind::Table, false),
             Self::BringWidgets => (FileKind::Library, false),
             Self::ShareWidgets => (FileKind::Library, true),
             Self::Video | Self::Recording => (FileKind::Video, true),

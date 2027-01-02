@@ -1,5 +1,6 @@
 use std::collections::{BTreeMap, BTreeSet};
 use std::path::PathBuf;
+use std::sync::Arc;
 
 use base64::Engine as _;
 use base64::prelude::BASE64_STANDARD;
@@ -7,7 +8,7 @@ use serde::{Deserialize, Serialize};
 
 use super::super::models::{
     Background, BlockKind, Connector, Diagram, Film, Layer, ObjectId, OwnAnimation, OwnId, Picture,
-    Rule, Script, Shape, WorkDraft,
+    Rule, Script, Shape, Source, WorkDraft,
 };
 use super::shape_entry::ShapeEntry;
 use super::{PictureReader, SoundsFile};
@@ -30,6 +31,8 @@ pub struct DiagramFile {
     path: Option<PathBuf>,
     #[serde(default)]
     background: Background,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    source: Option<Source>,
     #[serde(default)]
     shapes: Vec<ShapeEntry>,
     #[serde(default)]
@@ -125,6 +128,7 @@ impl DiagramFile {
             version: ALONE,
             path: None,
             background: diagram.background,
+            source: diagram.source.as_deref().cloned(),
             shapes,
             connectors: diagram.connectors().to_vec(),
             rules: Vec::new(),
@@ -214,7 +218,9 @@ impl DiagramFile {
                 if !layers.is_empty() {
                     diagram.set_layers(layers);
                 }
-                fits.then_some(diagram)
+                let is_right = self.source.as_ref().is_none_or(Source::is_right);
+                diagram.source = self.source.map(Arc::new);
+                (fits && is_right).then_some(diagram)
             })
             .ok_or(Failure::Unreadable)?;
         Ok(WorkDraft { diagram, path: self.path })

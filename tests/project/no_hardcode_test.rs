@@ -48,7 +48,8 @@ const HAS_NUMBERS: [&str; 24] = [
 ];
 
 /// The texts of other tools, that bring their own words and signs.
-const OTHER_TOOLS: &str = "src/features/editor/data/services/reading/";
+const OTHER_TOOLS: [&str; 2] =
+    ["src/features/editor/data/services/reading/", "src/features/editor/data/services/tables/"];
 
 fn drawn_code() -> Vec<SourceFile> {
     source_files("src")
@@ -103,7 +104,7 @@ fn words_come_from_the_texts() {
                 // Signs like `-->` say nothing to a person, in any language.
                 let is_a_sign = !text.contains(|c: char| c.is_alphabetic())
                     && text.contains(|c: char| c.is_ascii_punctuation());
-                let is_of_others = file.path.starts_with(OTHER_TOOLS)
+                let is_of_others = OTHER_TOOLS.iter().any(|tools| file.path.starts_with(tools))
                     && !text.contains(|c: char| c.is_uppercase());
                 assert!(
                     is_a_name || is_a_sign || is_of_others || text == "\\n"

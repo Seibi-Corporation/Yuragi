@@ -42,6 +42,7 @@ pub mod sample_video;
 pub mod source_files;
 pub mod story_scenes;
 mod svg_scenes;
+pub mod table_scenes;
 pub mod tech_scenes;
 
 pub use app_harness::{AppHarness, Scene, open_menu};

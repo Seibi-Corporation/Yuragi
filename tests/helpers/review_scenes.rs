@@ -22,7 +22,8 @@ pub fn box_at(x: f32, y: f32) -> Rect {
 
 /// Four that are fine, joined one to another.
 pub fn draw_fine(state: &mut EditorState) -> [ObjectId; 4] {
-    let ids = [0.0, 240.0, 480.0, 720.0].map(|x| add(state, "Paso", box_at(x, 0.0)));
+    let steps = [("Uno", 0.0), ("Dos", 240.0), ("Tres", 480.0), ("Cuatro", 720.0)];
+    let ids = steps.map(|(name, x)| add(state, name, box_at(x, 0.0)));
     for pair in ids.windows(2) {
         state.select(pair.iter().copied());
         state.connect_selection();
@@ -61,6 +62,21 @@ impl Scene {
         let editor = harness.state_mut().editor_mut();
         draw_wrong(editor);
         editor.toggle_review();
+        editor.fit_all();
+        harness.run();
+        harness
+    }
+
+    /// Without figures one over another, where a ring would go over the next.
+    pub fn open_review_apart(self) -> AppHarness {
+        let mut harness = self.open_editor();
+        let editor = harness.state_mut().editor_mut();
+        let ids = draw_fine(editor);
+        add(editor, "", box_at(0.0, 200.0));
+        editor.set_web(ids[1], "javascript:alert(1)");
+        editor.set_frame(ids[2], Rect::from_min_size(pos2(480.0, 30.0), vec2(20.0, 20.0)));
+        editor.toggle_review();
+        editor.select([]);
         editor.fit_all();
         harness.run();
         harness

@@ -26,6 +26,8 @@ pub enum Failure {
     NoTextures,
     /// The file has no drawing that can be a logo.
     NoLogos,
+    /// A file without a table that can be read.
+    NoTable,
     /// Nothing came from the internet.
     NoInternet,
 }
@@ -46,6 +48,7 @@ impl Failure {
             Self::ExportFailed => texts.error_export_failed,
             Self::NoTextures => texts.cubes_no_textures,
             Self::NoLogos => texts.techs_no_logos,
+            Self::NoTable => texts.live_no_table,
             Self::NoInternet => texts.techs_no_internet,
         }
     }

@@ -59,6 +59,7 @@ impl Diagram {
             layers: Arc::default(),
             hidden: Arc::default(),
             background,
+            source: None,
         })?;
         let are_joined = diagram.connectors.iter().all(|one| diagram.can_join(one));
         are_joined.then_some(diagram)

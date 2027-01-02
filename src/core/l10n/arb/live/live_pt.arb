@@ -1,0 +1,19 @@
+{
+  "@@locale": "pt",
+  "liveTitle": "Dados ao vivo",
+  "liveAbout": "As figuras pegam nível, palavras e cor de uma tabela do Excel ou CSV, e a seguem quando muda.",
+  "liveChoose": "Escolher uma tabela",
+  "liveOther": "Escolher outra",
+  "liveLeave": "Parar de seguir",
+  "liveAsk": "Este diagrama vem com uma tabela do seu computador. Só é lida se você disser que sim.",
+  "liveAllow": "Ler",
+  "liveFound": "Linhas com figura: {found} de {rows}",
+  "liveSheet": "Planilha",
+  "liveName": "Nome da figura",
+  "liveLevel": "Nível",
+  "liveWords": "Palavras",
+  "liveColor": "Cor",
+  "liveNone": "nenhuma",
+  "liveHint": "Cada linha vai para a figura com o seu nome. A cor pode ser uma palavra, como verde, ou um número: os baixos ficam vermelhos e os altos verdes.",
+  "liveNoTable": "Nesse arquivo não há uma tabela."
+}

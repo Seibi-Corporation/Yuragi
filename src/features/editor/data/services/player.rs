@@ -2,11 +2,14 @@ use std::collections::{BTreeMap, BTreeSet, VecDeque};
 
 use egui::Rect;
 
-use super::super::models::{Animation, Diagram, Event, Noise, ObjectId, PageWay, Shape, ShapeKind};
+use super::super::models::{
+    Animation, Diagram, Event, Noise, ObjectId, PageWay, Shape, ShapeKind, Source,
+};
 use super::circuit::Circuit;
 use super::cubes::World;
 use super::player_stories::Telling;
 use super::script_run::Run;
+use super::tables::Table;
 use super::traces::Traces;
 use crate::core::motion::YuragiCurve;
 use crate::core::theme::YuragiMotion;
@@ -177,6 +180,21 @@ impl Player {
     }
 
     /// The person moved a slider.
+    /// The figures take what a table says, as if somebody had moved them.
+    pub fn dress(&mut self, table: &Table, source: &Source) {
+        let mut now = self.diagram.clone();
+        table.dress(&mut now, source);
+        for shape in now.shapes() {
+            let level = self.diagram.shape(shape.id).map(|one| one.level);
+            if let Some(own) = self.diagram.shape_mut(shape.id) {
+                (own.swatch, own.text) = (shape.swatch, shape.text.clone());
+            }
+            if level != Some(shape.level) {
+                self.slide(shape.id, shape.level);
+            }
+        }
+    }
+
     pub fn slide(&mut self, id: ObjectId, level: f32) {
         let happened = self.set_level(id, level);
         self.answer(happened);

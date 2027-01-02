@@ -5,12 +5,12 @@ use crate::helpers::Scene;
 
 #[test]
 fn what_goes_in_order_shows_its_ring() {
-    walk(Scene::open_arranged, 99);
+    walk(Scene::open_arranged, 102);
 }
 
 #[test]
 fn every_story_shows_its_ring() {
-    walk(Scene::open_stories, 118);
+    walk(Scene::open_stories, 121);
 }
 
 #[test]
@@ -21,18 +21,18 @@ fn the_buttons_of_a_story_show_their_ring() {
 
 #[test]
 fn every_card_of_a_technology_shows_its_ring() {
-    walk(Scene::open_techs, 67);
+    walk(Scene::open_techs, 70);
 }
 
 #[test]
 fn every_sum_shows_its_ring() {
     // 21 of the bars and the panel, 15 to add, 21 of the ALU and the 15 parts.
-    walk(Scene::open_sums, 86);
+    walk(Scene::open_sums, 89);
 }
 
 #[test]
 fn every_figure_of_uml_shows_its_ring() {
-    walk(Scene::open_uml, 79);
+    walk(Scene::open_uml, 80);
 }
 
 #[test]
@@ -48,7 +48,7 @@ fn the_compiler_shows_its_ring() {
 fn every_electric_part_shows_its_ring() {
     // 21 of the bars and the panel, 21 to add, 20 of the transistor and the 10
     // parts.
-    walk(Scene::open_electric, 86);
+    walk(Scene::open_electric, 89);
 }
 
 #[test]
@@ -67,20 +67,25 @@ fn a_formula_shows_its_ring() {
 #[test]
 fn a_mind_map_shows_its_ring() {
     // Without one selected: there, the key that walks adds a branch.
-    walk(Scene::open_ideas, 63);
+    walk(Scene::open_ideas, 65);
 }
 
 #[test]
 fn the_lanes_show_their_ring() {
-    walk(Scene::open_lane, 90);
+    walk(Scene::open_lane, 94);
 }
 
 #[test]
 fn a_figure_that_opens_a_page_shows_its_ring() {
-    walk(Scene::open_links, 90);
+    walk(Scene::open_links, 86);
 }
 
 #[test]
 fn the_list_of_the_checker_shows_its_ring() {
-    walk(Scene::open_review, 90);
+    walk(Scene::open_review_apart, 51);
+}
+
+#[test]
+fn the_live_data_shows_its_ring() {
+    walk(Scene::open_live_table, 55);
 }

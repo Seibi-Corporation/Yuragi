@@ -14,11 +14,20 @@ pub struct Camera {
     goal: Option<(Pos2, f32)>,
     /// The person asked for less movement.
     is_still: bool,
+    /// Where no card is over the canvas: what has the keyboard goes there.
+    free: Rect,
 }
 
 impl Default for Camera {
     fn default() -> Self {
-        Self { corner: Pos2::ZERO, zoom: 1.0, view: Rect::ZERO, goal: None, is_still: false }
+        Self {
+            corner: Pos2::ZERO,
+            zoom: 1.0,
+            view: Rect::ZERO,
+            goal: None,
+            is_still: false,
+            free: Rect::EVERYTHING,
+        }
     }
 }
 
@@ -176,12 +185,18 @@ impl Camera {
         self.corner = bounds.center() - self.view.size() / 2.0 / self.zoom;
     }
 
+    /// A card took the rest of the canvas, or nothing did.
+    pub const fn set_free(&mut self, free: Rect) {
+        self.free = free;
+    }
+
     /// Moves as little as possible so that `rect` is in view.
     pub fn reveal(&mut self, rect: Rect) {
         // In a narrow view the margin gives its place to the object.
-        let spare = (self.view.size() - rect.size() * self.zoom) / 2.0;
+        let view = self.view.intersect(self.free);
+        let spare = (view.size() - rect.size() * self.zoom) / 2.0;
         let margin = spare.max(Vec2::ZERO).min(Vec2::splat(YuragiCanvas::FIT_MARGIN));
-        let room = self.view.shrink2(margin);
+        let room = view.shrink2(margin);
         let rect = self.rect_to_screen(rect);
         let along = |low: f32, high: f32, start: f32, end: f32| {
             if low < start {

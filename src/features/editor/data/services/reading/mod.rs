@@ -14,6 +14,8 @@ mod sketch;
 mod sql_reader;
 mod state_reader;
 
+pub use sheet_reader::rows;
+
 use super::super::models::Diagram;
 
 /// What kind of text it is.

@@ -20,6 +20,8 @@ pub enum Change {
     Pin(ObjectId, u32),
     StateName(u32),
     Words(ObjectId),
+    /// What comes from a table, each time that it changes.
+    Table,
     Web(ObjectId),
     Look(ObjectId),
     Film,

@@ -1,0 +1,75 @@
+{
+  "@@locale": "en",
+  "liveTitle": "Live data",
+  "@liveTitle": {
+    "description": "Title of the panel where figures take their values from a table"
+  },
+  "liveAbout": "The figures take their level, words and color from an Excel or CSV table, and follow it when it changes.",
+  "@liveAbout": {
+    "description": "What the live data does, in one line"
+  },
+  "liveChoose": "Choose a table",
+  "@liveChoose": {
+    "description": "Button that opens the window of files"
+  },
+  "liveOther": "Choose another one",
+  "@liveOther": {
+    "description": "Button that changes the table"
+  },
+  "liveLeave": "Stop following it",
+  "@liveLeave": {
+    "description": "Button: the figures stay as they are"
+  },
+  "liveAsk": "This diagram comes with a table of your computer. It is only read if you say so.",
+  "@liveAsk": {
+    "description": "Before a table of a diagram that was opened is read"
+  },
+  "liveAllow": "Read it",
+  "@liveAllow": {
+    "description": "Button that says yes to read the table"
+  },
+  "liveFound": "Rows with a figure: {found} of {rows}",
+  "@liveFound": {
+    "description": "How many rows have a figure with their name",
+    "placeholders": {
+      "found": {
+        "type": "String"
+      },
+      "rows": {
+        "type": "String"
+      }
+    }
+  },
+  "liveSheet": "Sheet",
+  "@liveSheet": {
+    "description": "Which sheet of the workbook"
+  },
+  "liveName": "Name of the figure",
+  "@liveName": {
+    "description": "The column with the names of the figures"
+  },
+  "liveLevel": "Level",
+  "@liveLevel": {
+    "description": "The column that fills meters, sliders and lamps"
+  },
+  "liveWords": "Words",
+  "@liveWords": {
+    "description": "The column with what each figure says"
+  },
+  "liveColor": "Color",
+  "@liveColor": {
+    "description": "The column with the color of each figure"
+  },
+  "liveNone": "none",
+  "@liveNone": {
+    "description": "No column"
+  },
+  "liveHint": "Each row goes to the figure with its name. The color can be a word, as green, or a number: the low ones are red and the high ones green.",
+  "@liveHint": {
+    "description": "How the rows and the colors work"
+  },
+  "liveNoTable": "There is no table in that file.",
+  "@liveNoTable": {
+    "description": "A file that has no table that can be read"
+  }
+}

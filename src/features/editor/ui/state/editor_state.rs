@@ -8,9 +8,9 @@ use super::from_text::LastText;
 use super::reel_acting::Actor;
 use super::{
     AnimationEditing, Arrivals, BlocksTable, Camera, Change, CircuitTree, Compiling, CubeBrush,
-    CurveEditing, ExportDesk, FromText, Gesture, Held, History, Learning, PageTurn, PanelGroup,
-    Parade, Pen, PointsEditing, Reel, Reviewer, Selection, Show, ShowInk, SoundRoom, Stage, Studio,
-    TextDraft, VideoDesk,
+    CurveEditing, ExportDesk, FromText, Gesture, Held, History, Learning, LiveTable, PageTurn,
+    PanelGroup, Parade, Pen, PointsEditing, Reel, Reviewer, Selection, Show, ShowInk, SoundRoom,
+    Stage, Studio, TextDraft, VideoDesk,
 };
 use crate::core::theme::YuragiMotion;
 
@@ -96,6 +96,7 @@ pub struct EditorState {
     pub shows_layers: bool,
     pub shows_map: bool,
     pub reviewer: Option<Reviewer>,
+    pub live: LiveTable,
     /// What was seen of each page.
     pub(super) page_views: std::collections::HashMap<u32, Camera>,
     pub page_draft: Option<super::PageDraft>,

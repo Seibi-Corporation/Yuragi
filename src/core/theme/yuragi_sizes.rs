@@ -142,6 +142,8 @@ impl YuragiSizes {
     pub const SEVERAL_LINES: f32 = 96.0;
     /// How tall the list of what could be better can be.
     pub const REVIEW: f32 = 440.0;
+    /// The least canvas that is left beside a card.
+    pub const CARD_BESIDE: f32 = 280.0;
     pub const MINI_MAP: [f32; 2] = [200.0, 128.0];
     /// Room for the moment and how long it all is.
     pub const FILM_CLOCKS: f32 = 128.0;

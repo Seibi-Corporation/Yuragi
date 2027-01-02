@@ -13,7 +13,7 @@ fn the_window_of_a_text_shows_its_ring() {
 fn every_gate_shows_its_ring() {
     // 21 of the bars and the panel, 24 to add, 24 of the selection and the 24
     // gates of the diagram, that are told apart by their numbers.
-    walk(Scene::open_gates, 107);
+    walk(Scene::open_gates, 110);
 }
 
 #[test]
@@ -25,7 +25,7 @@ fn every_part_of_a_circuit_shows_its_ring() {
 #[test]
 fn every_memory_shows_its_ring() {
     // 21 of the bars and the panel, 14 to add, 23 of the RAM and the 14 parts.
-    walk(Scene::open_memory, 86);
+    walk(Scene::open_memory, 89);
 }
 
 #[test]
@@ -36,7 +36,7 @@ fn a_circuit_with_a_memory_shows_its_ring() {
 
 #[test]
 fn every_block_with_energy_shows_its_ring() {
-    walk(Scene::open_cube_panel, 66);
+    walk(Scene::open_cube_panel, 69);
 }
 
 #[test]
@@ -66,7 +66,7 @@ fn every_row_of_a_truth_table_shows_its_ring() {
 #[test]
 fn every_branch_of_the_circuits_shows_its_ring() {
     // The bars and the panel, the search, the six branches and what is open.
-    walk(Scene::open_circuits, 51);
+    walk(Scene::open_circuits, 52);
 }
 
 #[test]

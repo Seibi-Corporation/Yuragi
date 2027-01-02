@@ -69,7 +69,7 @@ const NAME: [&str; 4] = ["name", "title", "nombre", "titulo"];
 const ID: [&str; 2] = ["id", "key"];
 
 /// The cells of each row. A cell between quotes can have anything.
-fn rows(text: &str) -> Vec<Vec<String>> {
+pub fn rows(text: &str) -> Vec<Vec<String>> {
     let first = text.lines().find(|line| !line.trim().is_empty()).unwrap_or_default();
     let marks = [',', ';', '\t'];
     let mark = marks.into_iter().max_by_key(|mark| first.matches(*mark).count()).unwrap_or(',');
