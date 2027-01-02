@@ -40,6 +40,5 @@ fn write(file: &Path, name: &str, words: &str) -> std::io::Result<()> {
     let mut options = OpenOptions::new();
     options.create(true).write(true).append(!is_long).truncate(is_long);
     let mut file = options.open(file)?;
-    writeln!(file, "{name}")?;
-    writeln!(file, "{words}\n")
+    file.write_all([name, words, "\n"].join("\n").as_bytes())
 }
