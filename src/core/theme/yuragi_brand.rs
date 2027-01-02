@@ -21,6 +21,8 @@ impl YuragiBrand {
 
     pub const NAME: &'static str = "Yuragi";
     /// Identifies the app to the operating system.
+    /// Each part of the app has the number of all of it.
+    pub const VERSION: &'static str = env!("CARGO_PKG_VERSION");
     pub const APP_ID: &'static str = "yuragi";
     pub const WINDOW_ICON: &'static [u8] = include_bytes!("../../../assets/launcher/icon.png");
 

@@ -5,19 +5,33 @@ A desktop diagram editor whose objects move and answer. Written in Rust.
 You draw a switch and a lamp, connect them, and the lamp turns on. You keep the
 pair as a widget and use it again in the next diagram.
 
-It is being built in the open. [PROGRESS.md](PROGRESS.md)
+[PROGRESS.md](PROGRESS.md)
 says what works today, and [LANGUAGE.md](LANGUAGE.md) how to write animations.
 
-## Run it
+## Get it for Windows
+
+Every run of the CI workflow has two files for Windows 10 or 11, of 64 bits:
+
+- `Yuragi_1.0.0_Windows_Instalador.exe` installs it only for you, without asking for
+  permission. Your `.yuragi` diagrams open with a double click.
+- `Yuragi_1.0.0_Windows_Portable.zip` has the app alone. Open `yuragi.exe`.
+
+The app has no paid signature yet, so Windows asks before it opens the first time:
+choose *More info* and then *Run anyway*.
+
+If something fails, what happened is in `errors.txt`, in `%LOCALAPPDATA%\yuragi\data`.
+It stays in your computer until you send it.
+
+## Make it yourself
 
 You need Rust 1.95 or newer. On Linux, also the headers of ALSA, for the sound:
 `sudo apt install libasound2-dev`.
 
 ```sh
-cargo run
+cargo run --release
 ```
 
-A Windows build is attached to every run of the CI workflow.
+On Windows, `installer/pack.ps1` makes the two files of above.
 
 ## Work on it
 
@@ -45,4 +59,6 @@ apps in Rust.
 Apache 2.0, see [LICENSE](LICENSE). The Outfit typeface has its own license, in
 `assets/fonts/outfit/OFL.txt`, and so does Patrick Hand, in
 `assets/fonts/patrick_hand/OFL.txt`. The letters of the formulas are the ones of KaTeX,
-also with the SIL Open Font License, and come with the `ratex-katex-fonts` crate.
+also with the SIL Open Font License, and come with the `ratex-katex-fonts` crate. Everything else that the app carries is in
+[installer/third_party_licenses.txt](installer/third_party_licenses.txt), made with
+`cargo about generate installer/licenses.hbs -o installer/third_party_licenses.txt`.

@@ -9,5 +9,7 @@
   "errorNoSpeaker": "Sesi çalacak hoparlör yok. Zaman çizgisi onsuz sürer.",
   "errorNoMicrophone": "Yuragi mikrofonu duyamıyor. Takılı olduğuna ve sisteminin uygulamalara izin verdiğine bak.",
   "errorVideoFailed": "Video yapılamadı. Yeniden dene ya da başka bir kalite seç.",
-  "errorExportFailed": "Çizim dışa aktarılamadı. Yeniden dene ya da daha küçük bir boyut seç."
+  "errorExportFailed": "Çizim dışa aktarılamadı. Yeniden dene ya da daha küçük bir boyut seç.",
+  "errorWindow": "Yuragi penceresini açamadı. Ekran kartının sürücüsünü güncelle ve yeniden dene.",
+  "errorClosed": "Yuragi bir hata nedeniyle kapanmak zorunda kaldı. Çizimini kurtarmak için yeniden aç."
 }

@@ -61,8 +61,14 @@ jobs:
       - uses: actions/checkout@v7
       - run: rustup toolchain install stable --profile minimal && rustup default stable
       - run: cargo build --release --locked
+      - name: Make the ZIP and the installer
+        run: installer/pack.ps1
+        shell: pwsh
+      - name: Install it, open it and take it away
+        run: installer/check.ps1
+        shell: pwsh
       - uses: actions/upload-artifact@v7
         with:
           name: yuragi-windows
-          path: target/release/yuragi.exe
+          path: build/installer/*.*
           if-no-files-found: error

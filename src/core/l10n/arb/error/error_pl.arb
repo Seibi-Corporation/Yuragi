@@ -9,5 +9,7 @@
   "errorNoSpeaker": "Nie ma głośników, aby odtworzyć dźwięk. Oś czasu działa dalej bez niego.",
   "errorNoMicrophone": "Yuragi nie słyszy mikrofonu. Sprawdź, czy jest podłączony i czy system pozwala aplikacjom go używać.",
   "errorVideoFailed": "Nie udało się zrobić wideo. Spróbuj ponownie albo wybierz inną jakość.",
-  "errorExportFailed": "Nie udało się wyeksportować rysunku. Spróbuj ponownie albo wybierz mniejszy rozmiar."
+  "errorExportFailed": "Nie udało się wyeksportować rysunku. Spróbuj ponownie albo wybierz mniejszy rozmiar.",
+  "errorWindow": "Yuragi nie może otworzyć okna. Zaktualizuj sterownik karty graficznej i spróbuj ponownie.",
+  "errorClosed": "Yuragi musiał się zamknąć z powodu błędu. Otwórz go ponownie, aby odzyskać swój rysunek."
 }

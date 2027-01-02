@@ -9,5 +9,7 @@
   "errorNoSpeaker": "Es gibt keine Lautsprecher für den Ton. Die Zeitleiste läuft ohne ihn weiter.",
   "errorNoMicrophone": "Yuragi hört das Mikrofon nicht. Prüfe, ob es angeschlossen ist und dein System es den Apps erlaubt.",
   "errorVideoFailed": "Das Video konnte nicht gemacht werden. Versuch es noch einmal, oder mit einer anderen Qualität.",
-  "errorExportFailed": "Die Zeichnung konnte nicht exportiert werden. Versuch es noch einmal, oder kleiner."
+  "errorExportFailed": "Die Zeichnung konnte nicht exportiert werden. Versuch es noch einmal, oder kleiner.",
+  "errorWindow": "Yuragi konnte sein Fenster nicht öffnen. Aktualisiere den Treiber deiner Grafikkarte und versuche es erneut.",
+  "errorClosed": "Yuragi musste wegen eines Fehlers schließen. Öffne es erneut, um deine Zeichnung wiederherzustellen."
 }

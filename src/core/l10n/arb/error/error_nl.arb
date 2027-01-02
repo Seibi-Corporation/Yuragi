@@ -9,5 +9,7 @@
   "errorNoSpeaker": "Er zijn geen luidsprekers om het geluid af te spelen. De tijdlijn gaat zonder verder.",
   "errorNoMicrophone": "Yuragi hoort de microfoon niet. Kijk of hij is aangesloten en of je systeem apps toestaat hem te gebruiken.",
   "errorVideoFailed": "De video kon niet worden gemaakt. Probeer het opnieuw, of met een andere kwaliteit.",
-  "errorExportFailed": "De tekening kon niet worden geëxporteerd. Probeer het opnieuw, of met een kleiner formaat."
+  "errorExportFailed": "De tekening kon niet worden geëxporteerd. Probeer het opnieuw, of met een kleiner formaat.",
+  "errorWindow": "Yuragi kon zijn venster niet openen. Werk het stuurprogramma van je grafische kaart bij en probeer het opnieuw.",
+  "errorClosed": "Yuragi moest sluiten door een fout. Open het opnieuw om je tekening te herstellen."
 }

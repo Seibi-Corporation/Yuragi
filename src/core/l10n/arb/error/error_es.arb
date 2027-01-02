@@ -10,5 +10,7 @@
   "errorNoSpeaker": "No hay bocinas para tocar el sonido. La línea de tiempo sigue sin él.",
   "errorNoMicrophone": "Yuragi no puede oír el micrófono. Revisa que esté conectado y que tu sistema deje usarlo a las aplicaciones.",
   "errorVideoFailed": "No se pudo hacer el video. Inténtalo otra vez o con otra calidad.",
-  "errorExportFailed": "No se pudo exportar el dibujo. Inténtalo otra vez o con un tamaño menor."
+  "errorExportFailed": "No se pudo exportar el dibujo. Inténtalo otra vez o con un tamaño menor.",
+  "errorWindow": "Yuragi no pudo abrir su ventana. Actualiza el controlador de tu tarjeta gráfica y vuelve a intentarlo.",
+  "errorClosed": "Yuragi tuvo que cerrarse por un error. Ábrelo otra vez para recuperar lo que dibujabas."
 }

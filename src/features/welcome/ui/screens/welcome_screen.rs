@@ -1,7 +1,9 @@
 use egui::{Align, Align2, Layout, Rect, Ui, UiBuilder, Vec2, pos2};
 
 use crate::core::l10n::YuragiTexts;
-use crate::core::theme::{YuragiColors, YuragiIcons, YuragiSizes, YuragiSpacing, YuragiTypography};
+use crate::core::theme::{
+    YuragiBrand, YuragiColors, YuragiIcons, YuragiSizes, YuragiSpacing, YuragiTypography,
+};
 use crate::core::widgets::{
     YuragiButton, YuragiButtonVariant, YuragiLivingDrops, YuragiLogo, YuragiPage, YuragiText,
 };
@@ -82,6 +84,10 @@ impl WelcomeScreen {
             ui.scope(buttons);
             ui.add_space(YuragiSpacing::GAP_48);
             below(ui);
+            ui.add_space(YuragiSpacing::GAP_32);
+            let name = [YuragiBrand::NAME, YuragiBrand::VERSION].join(" ");
+            let muted = YuragiColors::of(ui.ctx()).muted;
+            YuragiText::new(&name, YuragiTypography::CAPTION).color(muted).show(ui);
             action
         })
     }

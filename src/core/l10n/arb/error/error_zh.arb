@@ -9,5 +9,7 @@
   "errorNoSpeaker": "没有扬声器播放声音。时间轴会静音继续。",
   "errorNoMicrophone": "Yuragi 听不到麦克风。请检查它是否接好，以及系统是否允许应用使用它。",
   "errorVideoFailed": "无法制作视频。请再试一次，或换一种画质。",
-  "errorExportFailed": "无法导出画面。请再试一次，或选小一点的尺寸。"
+  "errorExportFailed": "无法导出画面。请再试一次，或选小一点的尺寸。",
+  "errorWindow": "Yuragi 无法打开窗口。请更新显卡驱动程序，然后重试。",
+  "errorClosed": "Yuragi 因错误而关闭。请重新打开，以恢复你正在画的内容。"
 }

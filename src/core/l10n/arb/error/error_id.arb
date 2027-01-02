@@ -9,5 +9,7 @@
   "errorNoSpeaker": "Tidak ada pengeras suara untuk memutar suara. Lini masa berjalan tanpanya.",
   "errorNoMicrophone": "Yuragi tidak bisa mendengar mikrofon. Pastikan sudah terpasang dan sistemmu mengizinkan aplikasi memakainya.",
   "errorVideoFailed": "Video tidak bisa dibuat. Coba lagi, atau dengan kualitas lain.",
-  "errorExportFailed": "Gambar tidak bisa diekspor. Coba lagi, atau dengan ukuran lebih kecil."
+  "errorExportFailed": "Gambar tidak bisa diekspor. Coba lagi, atau dengan ukuran lebih kecil.",
+  "errorWindow": "Yuragi tidak bisa membuka jendelanya. Perbarui driver kartu grafismu lalu coba lagi.",
+  "errorClosed": "Yuragi harus ditutup karena kesalahan. Buka lagi untuk memulihkan gambarmu."
 }

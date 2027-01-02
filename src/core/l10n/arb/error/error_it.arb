@@ -9,5 +9,7 @@
   "errorNoSpeaker": "Non ci sono altoparlanti per il suono. La linea del tempo va avanti senza.",
   "errorNoMicrophone": "Yuragi non sente il microfono. Controlla che sia collegato e che il sistema lo lasci usare alle app.",
   "errorVideoFailed": "Non si è potuto fare il video. Riprova, o con un’altra qualità.",
-  "errorExportFailed": "Non si è potuto esportare il disegno. Riprova, o con una dimensione più piccola."
+  "errorExportFailed": "Non si è potuto esportare il disegno. Riprova, o con una dimensione più piccola.",
+  "errorWindow": "Yuragi non è riuscito ad aprire la finestra. Aggiorna il driver della scheda grafica e riprova.",
+  "errorClosed": "Yuragi si è dovuto chiudere per un errore. Riaprilo per recuperare quello che disegnavi."
 }

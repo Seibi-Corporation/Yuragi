@@ -39,5 +39,13 @@
   "errorExportFailed": "The drawing could not be exported. Try again, or with a smaller size.",
   "@errorExportFailed": {
     "description": "When a picture, a PDF or a GIF could not be made"
+  },
+  "errorWindow": "Yuragi could not open its window. Update the driver of your graphics card and try again.",
+  "@errorWindow": {
+    "description": "A message when the app cannot start, in a window of the system."
+  },
+  "errorClosed": "Yuragi had to close because of an error. Open it again to recover what you were drawing.",
+  "@errorClosed": {
+    "description": "A message when the app closed by surprise, in a window of the system."
   }
 }

@@ -432,10 +432,6 @@
   "@editorStarted": {
     "description": "What starts an action"
   },
-  "editorShow": "appears",
-  "@editorShow": {
-    "description": "What an object does"
-  },
   "editorCheck": "it is",
   "@editorCheck": {
     "description": "What is asked of an object"

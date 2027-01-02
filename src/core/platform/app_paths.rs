@@ -46,6 +46,12 @@ impl AppPaths {
 
     /// `None` when the computer gives no folder for data.
     #[must_use]
+    pub fn crashes_file() -> Option<PathBuf> {
+        folders().map(|folders| folders.data_local_dir().join(FileNames::CRASHES))
+    }
+
+    /// `None` when the computer gives no folder for data.
+    #[must_use]
     pub fn recents_file() -> Option<PathBuf> {
         folders().map(|folders| folders.data_local_dir().join(FileNames::RECENTS))
     }

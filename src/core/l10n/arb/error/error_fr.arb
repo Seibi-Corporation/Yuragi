@@ -9,5 +9,7 @@
   "errorNoSpeaker": "Il n’y a pas de haut-parleurs pour jouer le son. La ligne de temps continue sans lui.",
   "errorNoMicrophone": "Yuragi n’entend pas le micro. Vérifiez qu’il est branché et que votre système laisse les apps l’utiliser.",
   "errorVideoFailed": "Impossible de faire la vidéo. Réessayez, ou avec une autre qualité.",
-  "errorExportFailed": "Impossible d’exporter le dessin. Réessayez, ou avec une taille plus petite."
+  "errorExportFailed": "Impossible d’exporter le dessin. Réessayez, ou avec une taille plus petite.",
+  "errorWindow": "Yuragi n'a pas pu ouvrir sa fenêtre. Mets à jour le pilote de ta carte graphique et réessaie.",
+  "errorClosed": "Yuragi a dû se fermer à cause d'une erreur. Rouvre-le pour récupérer ton dessin."
 }

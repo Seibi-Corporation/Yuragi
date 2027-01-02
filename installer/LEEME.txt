@@ -1,0 +1,13 @@
+﻿YURAGI
+
+ES  Abre yuragi.exe. No hay que instalar nada.
+    Si Windows dice "Windows protegió su PC", es porque el programa todavía no
+    tiene una firma de pago: elige "Más información" y luego "Ejecutar de todas
+    formas". Tus ajustes se guardan en tu carpeta de usuario.
+
+EN  Open yuragi.exe. There is nothing to install.
+    If Windows says "Windows protected your PC", it is because the program does
+    not have a paid signature yet: choose "More info" and then "Run anyway".
+    Your settings are kept in your user folder.
+
+https://github.com/Seibi-Corporation/Yuragi

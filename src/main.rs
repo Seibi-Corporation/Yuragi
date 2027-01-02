@@ -1,13 +1,17 @@
 //! Picks the implementations and opens the window.
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
+use std::panic::{AssertUnwindSafe, catch_unwind};
 use std::path::PathBuf;
+use std::process::ExitCode;
 
 use yuragi::app::{self, YuragiApp};
 use yuragi::core::config::AppEnvironment;
+use yuragi::core::l10n::{AppLanguage, YuragiTexts};
 use yuragi::core::platform::{
-    AppPaths, NativeFileChooser, NativeMicrophone, NativeSpeaker, NetDownloader,
+    AppPaths, CrashReport, NativeFileChooser, NativeMicrophone, NativeSpeaker, NetDownloader,
 };
+use yuragi::core::theme::YuragiBrand;
 use yuragi::features::editor::{
     DeskState, DocumentState, FileDeskRepository, FileDiagramRepository, FileLogoRepository,
     FileTextureRepository, FileWidgetRepository, LibraryState, LogoDesk, PackShelf, RecordDesk,
@@ -15,9 +19,24 @@ use yuragi::features::editor::{
 };
 use yuragi::features::settings::{FileSettingsRepository, SettingsState};
 
-fn main() -> eframe::Result {
+fn main() -> ExitCode {
+    CrashReport::watch(AppPaths::crashes_file(), YuragiBrand::VERSION);
     let settings = FileSettingsRepository::new(AppPaths::settings_file());
     let settings = SettingsState::load(Box::new(settings));
+    let language = settings.language();
+    match catch_unwind(AssertUnwindSafe(|| open(settings))) {
+        Ok(Ok(())) => ExitCode::SUCCESS,
+        Ok(Err(_)) => tell(language, |texts| texts.error_window),
+        Err(_) => tell(language, |texts| texts.error_closed),
+    }
+}
+
+fn tell(language: AppLanguage, words: fn(&YuragiTexts) -> &str) -> ExitCode {
+    CrashReport::tell(YuragiBrand::NAME, words(language.texts()));
+    ExitCode::FAILURE
+}
+
+fn open(settings: SettingsState) -> eframe::Result {
     let diagrams = FileDiagramRepository::new(AppPaths::draft_file());
     let diagrams =
         diagrams.with_recents(AppPaths::recents_file()).with_versions(AppPaths::versions_folder());

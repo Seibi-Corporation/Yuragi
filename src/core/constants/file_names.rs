@@ -36,6 +36,8 @@ impl FileNames {
     pub const WIDGETS: &'static str = "widgets.json";
     /// The work that was not saved when the app closed by surprise.
     pub const DRAFT: &'static str = "draft.json";
+    /// What went wrong, to send it to who makes the app.
+    pub const CRASHES: &'static str = "errors.txt";
     /// The folder with how each file was before.
     pub const VERSIONS: &'static str = "versions";
     /// Where the last diagrams are.

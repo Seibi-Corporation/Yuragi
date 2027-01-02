@@ -9,5 +9,7 @@
   "errorNoSpeaker": "소리를 낼 스피커가 없습니다. 타임라인은 소리 없이 이어집니다.",
   "errorNoMicrophone": "Yuragi에 마이크 소리가 들리지 않습니다. 꽂혀 있는지, 시스템이 앱에 사용을 허락하는지 확인하세요.",
   "errorVideoFailed": "동영상을 만들지 못했습니다. 다시 해 보거나 다른 화질을 고르세요.",
-  "errorExportFailed": "그림을 내보내지 못했습니다. 다시 해 보거나 더 작은 크기를 고르세요."
+  "errorExportFailed": "그림을 내보내지 못했습니다. 다시 해 보거나 더 작은 크기를 고르세요.",
+  "errorWindow": "Yuragi 창을 열 수 없습니다. 그래픽 카드 드라이버를 업데이트한 뒤 다시 시도하세요.",
+  "errorClosed": "오류 때문에 Yuragi를 닫았습니다. 다시 열면 그리던 그림을 복구할 수 있습니다."
 }
