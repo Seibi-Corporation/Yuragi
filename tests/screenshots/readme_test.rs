@@ -11,11 +11,10 @@ use crate::helpers::{AppHarness, Scene};
 
 type Opens = (&'static str, Appearance, fn(Scene) -> AppHarness);
 
-const PICTURES: [Opens; 7] = [
+const PICTURES: [Opens; 6] = [
     ("welcome", Appearance::Light, Scene::open),
     ("library", Appearance::Light, Scene::open_library),
     ("computer", Appearance::Light, Scene::open_computer),
-    ("film", Appearance::Light, Scene::open_film),
     ("math", Appearance::Light, Scene::open_math),
     ("plan", Appearance::Light, Scene::open_plan),
     ("logic", Appearance::Dark, Scene::open_logic),

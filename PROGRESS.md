@@ -661,7 +661,8 @@ A system apart, in its own group of the library, in blocks and pixels.
 
 - The installer is now `yuragi_installer.exe`, and the ZIP carries its notes in English. A
   copy keeps the old name, so that the version 1.1.0 can update itself.
-- The README shows the app with seven pictures, which a test makes again when it changes.
+- The README shows the app with pictures, GIFs and a video, all made by tests, and says
+  how fast it is with numbers that anybody can measure again.
 - The story of two tables that join has its words in English.
 
 ## Not in the first version

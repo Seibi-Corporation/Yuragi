@@ -22,6 +22,8 @@ mod math_screens_test;
 mod movement_film_test;
 mod order_film_test;
 mod page_focus_ring_test;
+mod readme_film_test;
+mod readme_speed_test;
 mod readme_test;
 mod record_film_test;
 mod reel_film_test;

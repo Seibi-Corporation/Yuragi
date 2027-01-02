@@ -67,6 +67,11 @@ jobs:
       - name: Install it, open it and take it away
         run: installer/check.ps1
         shell: pwsh
+      # It only measures: a slow computer of the CI does not stop anybody.
+      - name: How long it takes to open
+        run: installer/measure.ps1 target/release/yuragi.exe
+        shell: pwsh
+        continue-on-error: true
       - name: What a release would say
         run: |
           $setup = Get-Item build/installer/*_Installer.exe
