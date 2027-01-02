@@ -145,6 +145,13 @@ pub(super) fn demo(action: YuragiAction, time: f32) -> Option<Vec<Prop>> {
             all.push(amber(MIDDLE));
             all
         }
+        YuragiAction::Map => {
+            // What is in view goes over a diagram that is very small.
+            let all = [pos2(50.0, 30.0), pos2(100.0, 52.0), pos2(150.0, 74.0)];
+            let small = [blue(all[0]), amber(all[1]), green(all[2])].map(|one| one.scaled(0.5));
+            let seen = blue(all[0].lerp(all[2], during(0.2, 0.8))).chosen();
+            [small.to_vec(), vec![seen]].concat()
+        }
         YuragiAction::ZoomIn | YuragiAction::ZoomOut | YuragiAction::Fit => {
             let [from, to] = match action {
                 YuragiAction::ZoomIn => [0.6, 1.4],

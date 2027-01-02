@@ -16,5 +16,10 @@
   "pagesGo": "ir para a página",
   "pagesLink": "Ao ser pressionado, ir para",
   "pagesNoLink": "Lugar nenhum",
-  "pagesLost": "Uma página que não existe mais"
+  "pagesLost": "Uma página que não existe mais",
+  "pagesWeb": "Página da internet",
+  "pagesWebWrong": "Tem que começar com https:// ou ser como yuragi.com",
+  "pagesPrivate": "Só para mim",
+  "pagesPrivateHint": "Aparece enquanto você desenha. Não sai ao apresentar nem nos arquivos que você exporta.",
+  "pagesNote": "Nota adesiva"
 }

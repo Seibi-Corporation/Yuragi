@@ -65,6 +65,10 @@ pub struct ShapeEntry {
     is_locked: bool,
     #[serde(default, skip_serializing_if = "std::ops::Not::not")]
     is_idea: bool,
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    is_private: bool,
+    #[serde(default, skip_serializing_if = "String::is_empty")]
+    web: String,
 }
 
 #[expect(clippy::trivially_copy_pass_by_ref, reason = "serde")]
@@ -111,6 +115,8 @@ impl ShapeEntry {
             layer: shape.layer,
             is_locked: shape.is_locked,
             is_idea: shape.is_idea,
+            is_private: shape.is_private,
+            web: shape.web.clone(),
         }
     }
 
@@ -139,6 +145,7 @@ impl ShapeEntry {
         let is_right = numbers.iter().all(|number| number.is_finite())
             && self.width > 0.0
             && self.height > 0.0
+            && self.web.len() <= Shape::LONGEST_WEB
             && (0.0..=Shape::FULL).contains(&self.level)
             && self.entrance.is_none_or(|entrance| entrance.is_right())
             && self.texture.is_none_or(|texture| texture.is_right())
@@ -179,6 +186,8 @@ impl ShapeEntry {
             layer: self.layer,
             is_locked: self.is_locked,
             is_idea: self.is_idea,
+            is_private: self.is_private,
+            web: self.web,
             cells: self.cells,
             code: self.code,
         })

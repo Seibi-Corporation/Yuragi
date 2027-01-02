@@ -33,7 +33,7 @@ impl FilmOrder {
     pub fn of(ctx: &Context, state: &EditorState, texts: &'static YuragiTexts) -> Self {
         let size = VideoSize::FULL;
         Self {
-            diagram: state.diagram().clone(),
+            diagram: state.diagram().shared(),
             looks: ExportLooks::of(ctx, texts),
             size,
             scale: f32::from(size.height) / YuragiSizes::VIDEO_HEIGHT,

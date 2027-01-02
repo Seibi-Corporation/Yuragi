@@ -13,6 +13,7 @@ pub mod document_keys;
 pub mod drop_hint;
 pub mod idea_keys;
 pub mod in_view;
+pub mod mini_map;
 pub mod page_turner;
 pub mod part_hands;
 pub mod pen_canvas;

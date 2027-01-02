@@ -1,7 +1,8 @@
 use std::time::Duration;
 
 use egui::{
-    CursorIcon, EventFilter, Key, Modifiers, Rect, Response, Role, Sense, Ui, UiBuilder, WidgetInfo,
+    CursorIcon, EventFilter, Key, Modifiers, OpenUrl, Rect, Response, Role, Sense, Ui, UiBuilder,
+    WidgetInfo,
 };
 
 use super::super::super::super::data::models::{ChipKind, Diagram, Shape, ShapeKind};
@@ -27,7 +28,7 @@ use super::story_keys;
 use super::used::Used;
 use crate::core::l10n::YuragiTexts;
 use crate::core::theme::{YuragiCanvas, YuragiColors, YuragiRadius, YuragiTheme};
-use crate::core::widgets::YuragiFocusRing;
+use crate::core::widgets::{YuragiFocusRing, YuragiTooltip};
 
 /// The diagram while it is used: its parts answer to who presses them.
 pub struct PlayCanvas;
@@ -55,6 +56,11 @@ impl PlayCanvas {
         });
         if let Some(Used::Reached(frame)) = used {
             state.camera.glide(|camera| camera.reveal(frame));
+        }
+        if let (Some(Used::Pressed(id)), Some(player)) = (&used, state.player())
+            && let Some(address) = player.diagram().shape(*id).and_then(|shape| shape.address())
+        {
+            ctx.open_url(OpenUrl::new_tab(address));
         }
         if let (Some(used), Some(player)) = (used, state.player_mut()) {
             used.go(player);
@@ -117,6 +123,11 @@ fn draw(
             let is_movable = player.is_movable(shape.id);
             let frame = camera.rect_to_screen(stage.frame(shape));
             let response = part(ui, texts, shape, frame, is_movable);
+            // Where it goes is said before it is pressed.
+            let response = match shape.address() {
+                Some(address) => YuragiTooltip::show(response, &address),
+                None => response,
+            };
             if is_movable {
                 used = used.or(drag(ui, &response, shape, camera));
             }

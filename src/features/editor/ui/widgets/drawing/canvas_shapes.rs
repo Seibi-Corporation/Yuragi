@@ -6,10 +6,11 @@ use super::super::super::state::{EditorState, Held};
 use super::super::names::editor_names::shape_name;
 use super::super::painters::moving_shape::{paint_leaving, paint_moving};
 use super::canvas::{follow, object_id, open_menu, press};
+use super::canvas_handles::sign;
 use super::idea_keys;
 use super::in_view::InView;
 use crate::core::l10n::YuragiTexts;
-use crate::core::theme::YuragiSpacing;
+use crate::core::theme::{YuragiIcons, YuragiSpacing};
 
 /// Draws the shapes and lets them be chosen, moved and written on. Returns the
 /// one with the keyboard.
@@ -51,6 +52,9 @@ pub fn show(
             answer(ui, &response, shape, state);
         }
         paint(ui, shape, state);
+        if shape.is_private {
+            sign(ui, frame, YuragiIcons::EYE_CLOSED);
+        }
         if response.has_focus() {
             focused = Some(response);
         }

@@ -1,18 +1,18 @@
-use egui::{PointerButton, Response, ScrollArea, Ui};
+use egui::{Response, ScrollArea, Ui};
 
-use super::super::super::super::data::models::{Chip, ChipKind, Cube, CubeKind, ShapeKind};
-use super::super::super::state::{CubeBrush, EditorState, LibraryState, NewObject, PanelGroup};
+use super::super::super::super::data::models::{Chip, ChipKind, ShapeKind};
+use super::super::super::state::{EditorState, LibraryState, NewObject, PanelGroup};
 use super::super::drawing::idea_keys;
 use super::super::names::chip_names::chip_name;
-use super::super::names::cube_names::cube_name;
 use super::super::names::editor_names::kind_name;
 use super::circuits_panel;
+use super::cubes_panel;
 use super::panel_tile::PanelTile;
 use super::stories_panel;
 use super::techs_panel;
 use crate::core::l10n::YuragiTexts;
 use crate::core::theme::{
-    YuragiColors, YuragiIcons, YuragiSizes, YuragiSpacing, YuragiTheme, YuragiTypography,
+    YuragiIcons, YuragiSizes, YuragiSpacing, YuragiTheme, YuragiTypography,
 };
 use crate::core::widgets::{YuragiChoice, YuragiSelect, YuragiText};
 
@@ -71,7 +71,7 @@ impl ShapesPanel {
                 return opens;
             }
             if state.panel == PanelGroup::Cubes {
-                cubes(ui, texts, state, library);
+                cubes_panel::show(ui, texts, state, library);
                 return opens;
             }
             if state.panel == PanelGroup::Techs {
@@ -101,6 +101,9 @@ impl ShapesPanel {
                 }
                 if PanelTile::icon(ui, YuragiIcons::MAP, texts.ideas_title).clicked() {
                     idea_keys::start(ui, texts, state);
+                }
+                if PanelTile::icon(ui, YuragiIcons::NOTES, texts.pages_note).clicked() {
+                    state.add_note();
                 }
                 if PanelTile::icon(ui, YuragiIcons::SVG, texts.svg_new).clicked() {
                     state.select([]);
@@ -167,53 +170,6 @@ fn uml(ui: &mut Ui, texts: &YuragiTexts, state: &mut EditorState) {
             answer(ui, &response, state, || NewObject::Filled(kind, words));
         }
     });
-    ui.add_space(YuragiSpacing::GAP_4);
-}
-
-/// The blocks with energy. A click takes the brush, and the keyboard puts one
-/// beside the others.
-fn cubes(ui: &mut Ui, texts: &YuragiTexts, state: &mut EditorState, library: &mut LibraryState) {
-    let muted = YuragiColors::of(ui.ctx()).muted;
-    YuragiText::new(texts.cubes_brush, YuragiTypography::CAPTION).color(muted).show(ui);
-    ui.add_space(YuragiSpacing::GAP_8);
-    if PanelTile::icon(ui, YuragiIcons::ERASER, texts.cubes_erase).clicked() {
-        state.take_brush(CubeBrush::Erase);
-    }
-    let groups: [(&str, &[CubeKind]); 4] = [
-        (texts.cubes_sources, &CubeKind::SOURCES),
-        (texts.cubes_lines, &CubeKind::LINES),
-        (texts.cubes_machines, &CubeKind::MACHINES),
-        (texts.cubes_plain, &CubeKind::PLAIN),
-    ];
-    for (title, kinds) in groups {
-        YuragiText::new(title, YuragiTypography::LABEL).show(ui);
-        PanelTile::grid(ui, |ui| {
-            for kind in kinds {
-                let taken = match state.cube_brush() {
-                    Some(CubeBrush::Put(cube)) if cube.kind == *kind => Some(cube),
-                    _ => None,
-                };
-                let cube = taken.unwrap_or_else(|| Cube::new(*kind));
-                let response = PanelTile::cube(ui, cube, cube_name(*kind, texts), taken.is_some());
-                if response.clicked_by(PointerButton::Primary) {
-                    state.take_brush(CubeBrush::Put(cube));
-                } else {
-                    answer(ui, &response, state, || NewObject::Cube(cube));
-                }
-            }
-        });
-        ui.add_space(YuragiSpacing::GAP_12);
-    }
-    YuragiText::new(texts.cubes_textures, YuragiTypography::LABEL).show(ui);
-    if PanelTile::icon(ui, YuragiIcons::PICTURE, texts.cubes_textures_choose).clicked() {
-        library.textures.want();
-    }
-    if library.textures.pack().is_some()
-        && PanelTile::icon(ui, YuragiIcons::UNDO, texts.cubes_textures_back).clicked()
-    {
-        library.textures.forget();
-    }
-    YuragiText::new(texts.cubes_textures_hint, YuragiTypography::CAPTION).color(muted).show(ui);
     ui.add_space(YuragiSpacing::GAP_4);
 }
 

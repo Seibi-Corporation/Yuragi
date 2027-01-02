@@ -40,6 +40,9 @@ impl Shortcuts {
         if YuragiKeys::pressed(ui, YuragiAction::Layers) {
             state.shows_layers = !state.shows_layers;
         }
+        if YuragiKeys::pressed(ui, YuragiAction::Map) {
+            state.shows_map = !state.shows_map;
+        }
         if YuragiKeys::pressed(ui, YuragiAction::CopyLook) {
             state.copy_look();
         }

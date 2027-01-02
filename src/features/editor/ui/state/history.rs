@@ -20,6 +20,7 @@ pub enum Change {
     Pin(ObjectId, u32),
     StateName(u32),
     Words(ObjectId),
+    Web(ObjectId),
     Look(ObjectId),
     Film,
     Texture,

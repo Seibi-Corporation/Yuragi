@@ -148,6 +148,7 @@ impl Player {
         is_control
             || is_pressed
             || is_cube
+            || shape.address().is_some()
             || self.is_movable(shape.id)
             || self.diagram.scripts_of(shape.id).any(|script| script.when == Event::Pressed)
     }

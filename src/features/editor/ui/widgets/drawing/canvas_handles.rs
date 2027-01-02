@@ -3,7 +3,9 @@ use egui::{CursorIcon, PointerButton, Pos2, Rect, Sense, Stroke, StrokeKind, Ui,
 use super::super::super::super::data::models::{End, Shape, Side};
 use super::super::super::state::{EditorState, Gesture, Grip};
 use super::canvas::{follow, object_id, press};
-use crate::core::theme::{YuragiBorders, YuragiCanvas, YuragiColors, YuragiIcons, YuragiSizes};
+use crate::core::theme::{
+    YuragiBorders, YuragiCanvas, YuragiColors, YuragiIcon, YuragiIcons, YuragiSizes,
+};
 use crate::core::widgets::YuragiIconView;
 
 /// The outline of the selection, its corners and the dots that connect. Each
@@ -26,7 +28,7 @@ pub fn show(ui: &Ui, state: &mut EditorState, panning: bool) {
     }
     let locked: Vec<_> = state.selected_shapes().filter(|shape| shape.is_locked).collect();
     for shape in locked {
-        lock(ui, state.camera.rect_to_screen(shape.frame));
+        sign(ui, state.camera.rect_to_screen(shape.frame), YuragiIcons::LOCK);
     }
     if is_playing || panning || state.draft().is_some() || state.stage.is_acting() {
         return;
@@ -42,13 +44,13 @@ pub fn show(ui: &Ui, state: &mut EditorState, panning: bool) {
     }
 }
 
-/// A sign at the corner of what does not move.
-fn lock(ui: &Ui, frame: Rect) {
+/// A sign at the corner: it does not move, or it is only for who draws.
+pub fn sign(ui: &Ui, frame: Rect, icon: YuragiIcon) {
     let colors = YuragiColors::of(ui.ctx());
     let place = Rect::from_center_size(frame.right_top(), Vec2::splat(YuragiSizes::ICON_LARGE));
     ui.painter().circle_filled(place.center(), place.width() / 2.0, colors.selection);
-    let icon = Rect::from_center_size(place.center(), place.size() * 0.5);
-    YuragiIconView::paint(ui.painter(), YuragiIcons::LOCK, icon, colors.surface);
+    let inside = Rect::from_center_size(place.center(), place.size() * 0.5);
+    YuragiIconView::paint(ui.painter(), icon, inside, colors.surface);
 }
 
 /// The timeline does not have it somewhere else now.

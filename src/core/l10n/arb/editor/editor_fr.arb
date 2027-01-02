@@ -228,5 +228,7 @@
   "editorDressPastel": "Pastel",
   "editorDressBlueprint": "Plan",
   "editorDressChalkboard": "Tableau noir",
-  "editorDressNeon": "Néon"
+  "editorDressNeon": "Néon",
+  "editorMap": "Mini-plan",
+  "editorMapAbout": "Montre tout le diagramme en petit, pour aller n’importe où."
 }

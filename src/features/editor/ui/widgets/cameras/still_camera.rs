@@ -5,14 +5,18 @@ use image::ExtendedColorType::Rgba8;
 use image::ImageEncoder as _;
 use image::codecs::png::PngEncoder;
 
-use super::super::super::super::data::models::Diagram;
-use super::super::super::state::{ExportKind, ExportOrder, VideoWork};
+use super::super::super::super::data::models::{Diagram, PageWay, Shape};
+use super::super::super::state::{Camera, ExportKind, ExportOrder, VideoWork};
 use super::super::drawing::canvas_overlay::picture_with_words;
+use super::super::names::editor_names::shape_name;
 use super::darkroom::{Darkroom, ExportLooks};
 use super::film_camera::{FilmCamera, FilmOrder};
 use super::web_camera::WebCamera;
 use crate::core::errors::Failure;
-use crate::core::sheet::{PdfSheet, Sheet, SheetReader, SvgSheet, Way, bounds_of};
+use crate::core::l10n::YuragiTexts;
+use crate::core::sheet::{
+    LinkGoal, PdfSheet, Sheet, SheetLink, SheetReader, SvgSheet, Way, bounds_of,
+};
 use crate::core::storage::SafeFile;
 use crate::core::theme::{YuragiColors, YuragiMotion, YuragiSizes, YuragiTheme};
 use crate::core::video::Raster;
@@ -23,6 +27,10 @@ pub struct StillCamera {
     room: Darkroom,
     raster: Raster,
     is_clear: bool,
+    texts: &'static YuragiTexts,
+    /// The pages that will be sheets of the same file, and the one that is next.
+    pages: Vec<u32>,
+    here: Option<u32>,
 }
 
 /// A drawing in its page, and where it goes in it.
@@ -38,7 +46,16 @@ impl StillCamera {
         let room = Darkroom::new(looks, order.pages.iter().map(|(_, page)| page));
         // Nothing is on its way in a still picture.
         YuragiMotion::set_reduced(&room.ctx, true);
-        Self { room, raster: Raster::clear([0, 0]), is_clear: order.is_clear }
+        let pages = order.ids.iter().zip(&order.pages);
+        let pages = pages.filter(|(_, (_, page))| !page.shapes().is_empty());
+        Self {
+            room,
+            raster: Raster::clear([0, 0]),
+            is_clear: order.is_clear,
+            texts: looks.texts,
+            pages: pages.map(|(id, _)| *id).collect(),
+            here: None,
+        }
     }
 
     /// Writes it in another thread, so the person goes on.
@@ -87,9 +104,10 @@ impl StillCamera {
             }
             ExportKind::Pdf => {
                 let mut sheets = Vec::new();
-                for (done, (name, page)) in (1..).zip(&order.pages) {
+                for ((done, index), (name, page)) in (1..).zip(0..).zip(&order.pages) {
                     // A page with nothing has nothing to show.
                     if !page.shapes().is_empty() {
+                        camera.here = order.ids.get(index).copied();
                         sheets.push(camera.sheet(name, page)?);
                     }
                     tell(done);
@@ -121,7 +139,9 @@ impl StillCamera {
         self.raster.paint(&mut made.textures_delta, &[], 1.0);
         let view = Rect::from_min_size(Pos2::ZERO, placed.size);
         let reader = SheetReader { ctx: &self.room.ctx, raster: &self.raster, view };
-        Ok(reader.read(name, made.shapes))
+        let mut sheet = reader.read(name, made.shapes);
+        sheet.links = self.links(&placed);
+        Ok(sheet)
     }
 
     /// The connectors and the words can go out of the figures: first it is
@@ -145,6 +165,30 @@ impl StillCamera {
         placed.place = placed.place.translate(-view.min.to_vec2());
         placed.size = view.size();
         Ok(placed)
+    }
+
+    /// The figures that take somewhere else, and where.
+    fn links(&self, placed: &Placed<'_>) -> Vec<SheetLink> {
+        let Some(bounds) = placed.drawing.bounds() else { return Vec::new() };
+        let camera = Camera::picture(placed.place, bounds);
+        let link = |shape: &Shape| {
+            let page = || self.page(placed.drawing.link_of(shape.id)?.1).map(LinkGoal::Sheet);
+            let goal = shape.address().map(LinkGoal::Web).or_else(page)?;
+            let place = camera.rect_to_screen(shape.frame);
+            Some(SheetLink { place, name: shape_name(shape, self.texts), goal })
+        };
+        let shapes = placed.drawing.shapes().iter().filter(|shape| !shape.is_away());
+        shapes.filter_map(|shape| link(shape)).collect()
+    }
+
+    fn page(&self, way: PageWay) -> Option<usize> {
+        let place = |id: u32| self.pages.iter().position(|page| *page == id);
+        let here = place(self.here?)?;
+        match way {
+            PageWay::To(id) => place(id),
+            PageWay::Next => Some(here + 1).filter(|next| *next < self.pages.len()),
+            PageWay::Before => here.checked_sub(1),
+        }
     }
 
     fn shoot(&self, placed: &Placed<'_>, scale: f32, has_background: bool) -> FullOutput {

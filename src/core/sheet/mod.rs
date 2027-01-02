@@ -10,7 +10,7 @@ mod svg_sheet;
 mod ways;
 mod web_sheet;
 
-pub use mark::{Ink, Letter, Mark, Patch, Sheet, Way, Words};
+pub use mark::{Ink, Letter, LinkGoal, Mark, Patch, Sheet, SheetLink, Way, Words};
 pub use pdf_sheet::PdfSheet;
 pub use reader::{SheetReader, bounds_of};
 pub use svg_code::{attribute, color, escaped, number};

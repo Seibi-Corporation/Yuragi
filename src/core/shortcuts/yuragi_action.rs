@@ -50,6 +50,7 @@ pub enum YuragiAction {
     NextPage,
     PageBefore,
     Layers,
+    Map,
     Lock,
     Seek,
     CopyLook,
@@ -57,7 +58,7 @@ pub enum YuragiAction {
 }
 
 impl YuragiAction {
-    pub const ALL: [Self; 47] = [
+    pub const ALL: [Self; 48] = [
         Self::Find,
         Self::Menu,
         Self::New,
@@ -101,6 +102,7 @@ impl YuragiAction {
         Self::NextPage,
         Self::PageBefore,
         Self::Layers,
+        Self::Map,
         Self::Lock,
         Self::Seek,
         Self::CopyLook,
@@ -155,6 +157,7 @@ impl YuragiAction {
             Self::NextPage => command(Key::PageDown),
             Self::PageBefore => command(Key::PageUp),
             Self::Layers => command(Key::K),
+            Self::Map => command_shift(Key::N),
             Self::Lock => command_shift(Key::K),
             Self::Seek => command(Key::F),
             Self::CopyLook => alt(Key::C),
@@ -220,6 +223,7 @@ impl YuragiAction {
             Self::NextPage => texts.pages_next,
             Self::PageBefore => texts.pages_before,
             Self::Layers => texts.layers_title,
+            Self::Map => texts.editor_map,
             Self::Lock => texts.layers_turn_lock,
             Self::Seek => texts.seek_title,
             Self::CopyLook => texts.order_look_copy,

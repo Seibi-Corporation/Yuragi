@@ -4,15 +4,14 @@ use super::super::super::data::models::{Diagram, Noise, ObjectId, Reach, Shape};
 use super::super::super::data::services::{
     Arrange, Guide, Ideas, Player, Pools, TruthTable, to_cells,
 };
+use super::from_text::LastText;
+use super::reel_acting::Actor;
 use super::{
     AnimationEditing, Arrivals, BlocksTable, Camera, Change, CircuitTree, Compiling, CubeBrush,
     CurveEditing, ExportDesk, FromText, Gesture, Held, History, Learning, PageTurn, PanelGroup,
     Parade, Pen, PointsEditing, Reel, Selection, Show, ShowInk, SoundRoom, Stage, Studio,
     TextDraft, VideoDesk,
 };
-
-use super::from_text::LastText;
-use super::reel_acting::Actor;
 use crate::core::theme::YuragiMotion;
 
 /// One diagram while a person works on it. `commands` has what they can do to
@@ -95,6 +94,7 @@ pub struct EditorState {
     pub layer_draft: Option<super::LayerDraft>,
     /// The panel of the layers is open.
     pub shows_layers: bool,
+    pub shows_map: bool,
     /// What was seen of each page.
     pub(super) page_views: std::collections::HashMap<u32, Camera>,
     pub page_draft: Option<super::PageDraft>,

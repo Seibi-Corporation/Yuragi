@@ -18,6 +18,7 @@ pub mod focus_ring_audit;
 pub mod hostile;
 pub mod idea_scenes;
 pub mod lane_scenes;
+pub mod link_scenes;
 pub mod logic_scenes;
 pub mod math_scenes;
 mod page_scenes;

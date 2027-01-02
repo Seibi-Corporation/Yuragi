@@ -2,6 +2,7 @@
 
 pub mod background_panel;
 pub mod circuits_panel;
+pub mod cubes_panel;
 pub mod desk_menu;
 pub mod editor_command;
 pub mod editor_toolbar;

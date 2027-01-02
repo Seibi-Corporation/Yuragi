@@ -61,6 +61,7 @@ mod tale_kind;
 mod tech;
 mod texture;
 mod trick;
+mod web_address;
 mod widget;
 mod work_draft;
 

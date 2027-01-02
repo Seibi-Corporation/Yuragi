@@ -58,6 +58,10 @@ pub struct Shape {
     pub is_locked: bool,
     /// It is part of a mind map, which keeps itself in order.
     pub is_idea: bool,
+    /// Only for who draws: it is not presented nor exported.
+    pub is_private: bool,
+    /// The page of the internet that it opens, as the person wrote it.
+    pub web: String,
 }
 
 impl Shape {
@@ -90,6 +94,8 @@ impl Shape {
             layer: 0,
             is_locked: false,
             is_idea: false,
+            is_private: false,
+            web: String::new(),
         }
     }
 

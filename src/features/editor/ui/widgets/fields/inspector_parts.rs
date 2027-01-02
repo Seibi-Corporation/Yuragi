@@ -112,6 +112,8 @@ impl InspectorParts<'_> {
         }
         AlignFields::look(ui, texts, state);
         FigureFields::combine(ui, texts, state);
+        ui.add_space(YuragiSpacing::GAP_8);
+        LinkFields::private(ui, texts, state);
     }
 
     fn life(&mut self, ui: &mut Ui) {
@@ -133,6 +135,7 @@ impl InspectorParts<'_> {
             ui.add_space(YuragiSpacing::GAP_16);
         }
         LinkFields::show(ui, texts, state, shape);
+        LinkFields::web(ui, texts, state, shape);
         actions(ui, texts, state, shape);
     }
 

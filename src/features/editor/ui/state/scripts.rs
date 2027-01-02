@@ -24,7 +24,7 @@ impl EditorState {
         self.cancel_text();
         self.select([]);
         self.stage.clear();
-        self.player = Some(Player::start(&self.diagram));
+        self.player = Some(Player::start(&self.diagram.shared()));
         // The diagram of times takes some of the room.
         self.fits_soon |= self.shows_times;
         self.follow_cues();

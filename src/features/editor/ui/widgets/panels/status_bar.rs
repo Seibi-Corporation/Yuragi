@@ -56,6 +56,11 @@ fn bar(
         // From the right first, so a long name is cut before it pushes.
         ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
             command_button(ui, texts, state, EditorCommand::Fit);
+            let map = ToolButton::new(YuragiIcons::MINI_MAP, texts.editor_map, YuragiAction::Map);
+            if map.selected(state.shows_map).show(ui, texts).clicked() {
+                state.shows_map = !state.shows_map;
+            }
+            ui.add_space(YuragiSpacing::GAP_4);
             command_button(ui, texts, state, EditorCommand::ZoomIn);
             zoom(ui, texts, state);
             command_button(ui, texts, state, EditorCommand::ZoomOut);

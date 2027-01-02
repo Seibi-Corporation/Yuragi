@@ -57,6 +57,8 @@ struct WebShape {
     /// Somebody can press it, and take it to another place.
     does: bool,
     moves: bool,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    web: Option<String>,
     /// How long it takes, when it is a story.
     ms: f32,
     entrance: Option<usize>,
@@ -225,7 +227,8 @@ impl WebTeller {
             level: shape.level,
             has_level: shape.kind.has_level(),
             levels,
-            does: is_control || moves || has_script(&[Event::Pressed]),
+            web: shape.address(),
+            does: is_control || moves || shape.address().is_some() || has_script(&[Event::Pressed]),
             moves,
             ms: steps.unwrap_or_default() * YuragiMotion::SECOND,
             entrance: shape.entrance.map(|entrance| self.movement(page, entrance)),

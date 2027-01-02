@@ -1,6 +1,9 @@
 use egui::{Color32, Pos2, Rect, Stroke as Line};
 use krilla::Document;
+use krilla::action::LinkAction;
+use krilla::annotation::{Annotation, LinkAnnotation, Target};
 use krilla::color::rgb;
+use krilla::destination::XyzDestination;
 use krilla::geom::{Path, PathBuilder, Point, Size, Transform};
 use krilla::image::Image;
 use krilla::metadata::Metadata;
@@ -13,7 +16,7 @@ use krilla::surface::Surface;
 use krilla::tagging::{ContentTag, Node, Tag, TagGroup, TagTree};
 use kurbo::{BezPath, PathEl};
 
-use super::mark::{Ink, Mark, Patch, Sheet, Way, Words};
+use super::mark::{Ink, LinkGoal, Mark, Patch, Sheet, SheetLink, Way, Words};
 use super::pdf_fonts::PdfFonts;
 use crate::core::errors::Failure;
 use crate::core::theme::{YuragiBrand, YuragiSizes};
@@ -52,15 +55,44 @@ impl PdfSheet {
             surface.pop();
             surface.end_tagged();
             surface.finish();
+            let links: Vec<_> = sheet
+                .links
+                .iter()
+                .filter_map(|one| {
+                    let link = LinkAnnotation::new(scaled(one.place)?, target(one, sheets.len())?);
+                    let link = Annotation::new_link(link, Some(one.name.clone()));
+                    Some(Node::from(page.add_tagged_annotation(link)))
+                })
+                .collect();
             page.finish();
             let name = Some(sheet.name.clone());
             tree.push(TagGroup::with_children(Tag::Figure(name), vec![Node::from(drawn)]));
+            for link in links {
+                tree.push(TagGroup::with_children(Tag::Link, vec![link]));
+            }
         }
         file.set_tag_tree(tree);
         let about = Metadata::new().title(title.to_owned()).language(language.to_owned());
         file.set_metadata(about.creator(YuragiBrand::NAME.to_owned()));
         file.finish().map_err(|_| Failure::ExportFailed)
     }
+}
+
+fn scaled(rect: Rect) -> Option<krilla::geom::Rect> {
+    let rect = rect * YuragiSizes::PAPER_POINT;
+    krilla::geom::Rect::from_ltrb(rect.left(), rect.top(), rect.right(), rect.bottom())
+}
+
+/// Nothing when it goes to a sheet that is not in the file.
+fn target(one: &SheetLink, sheets: usize) -> Option<Target> {
+    Some(match &one.goal {
+        LinkGoal::Web(address) => Target::Action(LinkAction::new(address.clone()).into()),
+        LinkGoal::Sheet(index) if *index < sheets => {
+            let top = Point::from_xy(0.0, 0.0);
+            Target::Destination(XyzDestination::new(*index, top).into())
+        }
+        LinkGoal::Sheet(_) => return None,
+    })
 }
 
 fn whole(rect: Rect) -> Option<Path> {

@@ -93,6 +93,7 @@ mod uml_test;
 mod unfolding_test;
 mod versions_test;
 mod video_test;
+mod web_links_test;
 mod web_test;
 mod widgets_test;
 mod workshop_test;

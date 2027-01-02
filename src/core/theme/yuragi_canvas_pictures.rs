@@ -2,6 +2,8 @@ use super::YuragiCanvas;
 
 /// The photos of the canvas, and the pictures that paint a color.
 impl YuragiCanvas {
+    /// How far the keys take the view from the map, in points of the screen.
+    pub const MAP_STEP: f32 = 96.0;
     /// A lane of each kind, and the room of its name.
     pub const LANE_ROW: [f32; 2] = [720.0, 144.0];
     pub const LANE_COLUMN: [f32; 2] = [240.0, 480.0];

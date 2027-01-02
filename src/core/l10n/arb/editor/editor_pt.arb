@@ -228,5 +228,7 @@
   "editorDressPastel": "Pastel",
   "editorDressBlueprint": "Planta",
   "editorDressChalkboard": "Lousa",
-  "editorDressNeon": "Neon"
+  "editorDressNeon": "Neon",
+  "editorMap": "Minimapa",
+  "editorMapAbout": "Mostra o diagrama inteiro em miniatura, para ir a qualquer parte."
 }

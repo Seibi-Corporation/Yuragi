@@ -9,7 +9,7 @@ use image::ImageEncoder as _;
 use image::codecs::png::PngEncoder;
 use kurbo::{BezPath, PathEl, Point};
 
-use super::mark::{Ink, Mark, Patch, Sheet, Way, Words};
+use super::mark::{Ink, LinkGoal, Mark, Patch, Sheet, Way, Words};
 use super::svg_code::{attribute, color, escaped, number};
 use crate::core::errors::Failure;
 use crate::core::theme::{YuragiTypography, YuragiWeight};
@@ -45,6 +45,17 @@ impl SvgSheet {
             let _ = writeln!(page.code, "  <style>\n{}  </style>", Self::fonts(used));
         }
         page.marks(sheet)?;
+        for one in &sheet.links {
+            let LinkGoal::Web(address) = &one.goal else { continue };
+            let (corner, size) = (one.place.min, one.place.size());
+            let [x, y, wide, tall] = [corner.x, corner.y, size.x, size.y].map(number);
+            let _ = writeln!(
+                page.code,
+                r#"  <a href="{}" target="_blank" rel="noopener"><title>{}</title><rect x="{x}" y="{y}" width="{wide}" height="{tall}" fill-opacity="0"/></a>"#,
+                escaped(address),
+                escaped(&one.name),
+            );
+        }
         page.code.push_str("</svg>\n");
         Ok(page.code)
     }

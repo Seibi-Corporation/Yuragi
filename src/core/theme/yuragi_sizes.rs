@@ -140,6 +140,7 @@ impl YuragiSizes {
     pub const FILM_TIMES: f32 = 720.0;
     /// The least room of a panel where a field has several lines.
     pub const SEVERAL_LINES: f32 = 96.0;
+    pub const MINI_MAP: [f32; 2] = [200.0, 128.0];
     /// Room for the moment and how long it all is.
     pub const FILM_CLOCKS: f32 = 128.0;
     /// The points that a video is tall, whatever its pixels are.

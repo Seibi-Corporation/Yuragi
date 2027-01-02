@@ -85,5 +85,25 @@
   "pagesLost": "A page that is gone",
   "@pagesLost": {
     "description": "The page of a link was taken out"
+  },
+  "pagesWeb": "Page of the internet",
+  "@pagesWeb": {
+    "description": "Field with the address that a figure opens when it is pressed"
+  },
+  "pagesWebWrong": "It has to begin with https:// or be like yuragi.com",
+  "@pagesWebWrong": {
+    "description": "What is wrong with an address that cannot be opened"
+  },
+  "pagesPrivate": "Only for me",
+  "@pagesPrivate": {
+    "description": "Box: the figure is not presented nor exported"
+  },
+  "pagesPrivateHint": "It is seen while you draw. It does not come out when you present nor in the files that you export.",
+  "@pagesPrivateHint": {
+    "description": "What the box of private figures does"
+  },
+  "pagesNote": "Sticky note",
+  "@pagesNote": {
+    "description": "Button that adds a note that is not exported"
   }
 }

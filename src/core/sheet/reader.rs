@@ -31,7 +31,7 @@ impl SheetReader<'_> {
     #[must_use]
     pub fn read(&self, name: &str, shapes: Vec<ClippedShape>) -> Sheet {
         let size = self.view.size();
-        let mut sheet = Sheet { name: name.to_owned(), size, marks: Vec::new() };
+        let mut sheet = Sheet { name: name.to_owned(), size, marks: Vec::new(), links: Vec::new() };
         let mut pile = Pile::default();
         for one in shapes {
             self.add(&mut sheet, &mut pile, one.clip_rect, one.shape);

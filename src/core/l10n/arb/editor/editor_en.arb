@@ -1061,5 +1061,13 @@
   "editorDressNeon": "Neon",
   "@editorDressNeon": {
     "description": "A look with lines of light at night"
+  },
+  "editorMap": "Mini map",
+  "@editorMap": {
+    "description": "The small picture of all the diagram, and the button that shows it"
+  },
+  "editorMapAbout": "Shows all the diagram very small, to go to any part of it.",
+  "@editorMapAbout": {
+    "description": "What the mini map does"
   }
 }

@@ -16,5 +16,10 @@
   "pagesGo": "geh zur Seite",
   "pagesLink": "Beim Drücken gehe zu",
   "pagesNoLink": "Nirgendwohin",
-  "pagesLost": "Eine Seite, die es nicht mehr gibt"
+  "pagesLost": "Eine Seite, die es nicht mehr gibt",
+  "pagesWeb": "Internetseite",
+  "pagesWebWrong": "Sie muss mit https:// beginnen oder wie yuragi.com sein",
+  "pagesPrivate": "Nur für mich",
+  "pagesPrivateHint": "Sichtbar, während du zeichnest. Nicht beim Vorführen und nicht in exportierten Dateien.",
+  "pagesNote": "Haftnotiz"
 }

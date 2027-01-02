@@ -232,13 +232,13 @@ impl EditorState {
     /// The drawings that would go out now. `name` is the one of the document.
     #[must_use]
     pub fn exported(&self, name: &str) -> Vec<(String, Diagram)> {
-        if let Some(template) = self.exporting.template() {
-            return vec![template.clone()];
+        if let Some((name, content)) = self.exporting.template() {
+            return vec![(name.clone(), content.shared())];
         }
         if self.exporting.part == ExportPart::Selection && !self.selection.ids().is_empty() {
             let mut content = self.selection_content();
             content.background = self.diagram.background;
-            return vec![(name.to_owned(), content)];
+            return vec![(name.to_owned(), content.shared())];
         }
         let pages = self.diagram.contents();
         let is_book = self.exporting.part == ExportPart::Book;
@@ -251,7 +251,7 @@ impl EditorState {
                 "" => format!("{} {}", name, index + 1),
                 page => format!("{} - {}", name, page),
             };
-            (name, content.as_ref().clone())
+            (name, content.shared())
         });
         named.collect()
     }

@@ -234,5 +234,7 @@
   "editorDressPastel": "Pastel",
   "editorDressBlueprint": "Plano",
   "editorDressChalkboard": "Pizarrón",
-  "editorDressNeon": "Neón"
+  "editorDressNeon": "Neón",
+  "editorMap": "Minimapa",
+  "editorMapAbout": "Muestra todo el diagrama en chiquito, para ir a cualquier parte."
 }

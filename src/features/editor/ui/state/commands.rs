@@ -1,5 +1,7 @@
 //! What a person can do to the diagram in one step.
 
+use std::sync::Arc;
+
 use egui::{Pos2, Rect, Vec2};
 
 use super::super::super::data::models::{
@@ -246,7 +248,9 @@ impl EditorState {
         // Who looks at a presentation is farther than who draws.
         let most = if self.show.is_some() { YuragiCanvas::ZOOM_SHOWN } else { 1.0 };
         // Also where its parts go in their other states.
-        let places = self.diagram.shapes().iter().flat_map(|shape| shape.places());
+        let is_shown = |shape: &&Arc<Shape>| self.player.is_none() || !shape.is_private;
+        let shapes = self.diagram.shapes().iter().filter(is_shown);
+        let places = shapes.flat_map(|shape| shape.places());
         match places.chain(self.diagram.bounds()).reduce(Rect::union) {
             Some(bounds) => self.camera.glide(|camera| camera.fit_up_to(bounds, most)),
             None => self.camera.glide(Camera::reset_zoom),

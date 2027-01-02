@@ -46,6 +46,7 @@ pub const fn action_icon(action: YuragiAction) -> YuragiIcon {
         YuragiAction::ZoomReset | YuragiAction::Fit => YuragiIcons::FIT,
         YuragiAction::NextPage | YuragiAction::PageBefore => YuragiIcons::PAGES,
         YuragiAction::Layers => YuragiIcons::EYE,
+        YuragiAction::Map => YuragiIcons::MINI_MAP,
         YuragiAction::Lock => YuragiIcons::LOCK,
         YuragiAction::CopyLook | YuragiAction::PasteLook => YuragiIcons::BACKGROUND,
     }

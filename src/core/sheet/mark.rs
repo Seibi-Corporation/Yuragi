@@ -77,6 +77,23 @@ pub struct Sheet {
     pub size: Vec2,
     /// Each one with the part where it is seen, when it is not all the page.
     pub marks: Vec<(Option<Rect>, Mark)>,
+    /// The places that take somewhere else when they are pressed.
+    pub links: Vec<SheetLink>,
+}
+
+#[derive(Debug, Clone, PartialEq)]
+pub struct SheetLink {
+    pub place: Rect,
+    /// What it is, for who cannot see it.
+    pub name: String,
+    pub goal: LinkGoal,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum LinkGoal {
+    Web(String),
+    /// Another sheet of the same file.
+    Sheet(usize),
 }
 
 impl Words {

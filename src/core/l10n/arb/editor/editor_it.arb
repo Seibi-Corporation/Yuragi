@@ -228,5 +228,7 @@
   "editorDressPastel": "Pastello",
   "editorDressBlueprint": "Progetto",
   "editorDressChalkboard": "Lavagna",
-  "editorDressNeon": "Neon"
+  "editorDressNeon": "Neon",
+  "editorMap": "Minimappa",
+  "editorMapAbout": "Mostra tutto il diagramma in piccolo, per andare in ogni parte."
 }

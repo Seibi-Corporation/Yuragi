@@ -403,6 +403,8 @@
     press(id) {
       const one = this.shapes.get(id);
       const happened = [[id, "pressed"]];
+      // Apart, without giving it this page.
+      if (one.web) window.open(one.web, "_blank", "noopener,noreferrer");
       if (one.kind === "story") this.tell(one);
       if (one.kind === "switch") happened.push(...this.toggle(id));
       if (one.kind === "button") {

@@ -18,6 +18,7 @@ pub use drawing::context_menu::ContextMenuView;
 pub use drawing::document_keys::DocumentKeys;
 pub use drawing::drop_hint::DropHint;
 pub use drawing::idea_keys::start as start_map;
+pub use drawing::mini_map::MiniMap;
 pub use drawing::play_canvas::PlayCanvas;
 pub use drawing::shortcuts::Shortcuts;
 pub use drawing::show_canvas::ShowCanvas;

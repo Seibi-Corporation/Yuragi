@@ -98,3 +98,9 @@ fn editor_dresses() {
     every_scene("editor_dress_chalkboard", Scene::open_chalkboard);
     every_scene("editor_dress_neon", Scene::open_neon);
 }
+
+#[test]
+fn editor_links() {
+    every_scene("editor_links", Scene::open_links);
+    every_scene("editor_note", Scene::open_note);
+}

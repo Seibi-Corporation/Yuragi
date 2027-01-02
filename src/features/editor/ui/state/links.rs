@@ -1,10 +1,12 @@
 //! What goes from one page to another while the diagram is used.
 
-use super::super::super::data::models::{BlockKind, Diagram, Event, ObjectId, PageWay, Slot};
+use super::super::super::data::models::{
+    BlockKind, Diagram, Event, ObjectId, PageWay, ShapeKind, Slot,
+};
 use super::super::super::data::services::Player;
-use super::{Camera, EditorState};
+use super::{Camera, Change, EditorState};
 use crate::core::motion::YuragiCurve;
-use crate::core::theme::YuragiMotion;
+use crate::core::theme::{YuragiMotion, YuragiSwatch};
 
 /// A page that goes out at one side while another one comes in at the other.
 #[derive(Debug, Clone)]
@@ -40,7 +42,7 @@ impl EditorState {
         self.table = None;
         let was = std::mem::replace(&mut self.diagram, next);
         self.page_turn = Some(PageTurn { was, camera: self.camera, side, done: 0.0 });
-        self.player = Some(Player::start(&self.diagram));
+        self.player = Some(Player::start(&self.diagram.shared()));
         if self.show.is_some() {
             self.room.rest();
             self.reel.time = 0.0;
@@ -81,23 +83,12 @@ impl EditorState {
     /// Where an object goes when it is pressed, if that is all it does.
     #[must_use]
     pub fn link_of(&self, id: ObjectId) -> Option<PageWay> {
-        self.link_script(id).map(|(_, way)| way)
-    }
-
-    fn link_script(&self, id: ObjectId) -> Option<(ObjectId, PageWay)> {
-        let scripts = self.diagram.scripts_of(id).filter(|script| script.when == Event::Pressed);
-        scripts.into_iter().find_map(|script| match script.blocks.as_slice() {
-            [one] => match one.kind {
-                BlockKind::Turn { to } => Some((script.id, to)),
-                _ => None,
-            },
-            _ => None,
-        })
+        self.diagram.link_of(id).map(|(_, way)| way)
     }
 
     /// Makes a link of an object, or takes it out. What else it does stays.
     pub fn set_link(&mut self, id: ObjectId, way: Option<PageWay>) {
-        let old = self.link_script(id).map(|(script, _)| script);
+        let old = self.diagram.link_of(id).map(|(script, _)| script);
         self.change(None, |diagram| {
             if let Some(old) = old {
                 diagram.remove_script(old);
@@ -108,5 +99,37 @@ impl EditorState {
                 diagram.add_block(slot, BlockKind::Turn { to });
             }
         });
+    }
+
+    pub fn set_web(&mut self, id: ObjectId, web: &str) {
+        self.change(Some(Change::Web(id)), |diagram| {
+            if let Some(shape) = diagram.shape_mut(id) {
+                web.clone_into(&mut shape.web);
+            }
+        });
+    }
+
+    /// Only for who draws, or for everybody.
+    pub fn set_private(&mut self, is_private: bool) {
+        let ids = self.selection.ids().to_vec();
+        self.change(None, |diagram| {
+            for id in ids {
+                if let Some(shape) = diagram.shape_mut(id) {
+                    shape.is_private = is_private;
+                }
+            }
+        });
+    }
+
+    /// A note that is not presented nor exported. It opens to be written.
+    pub fn add_note(&mut self) -> ObjectId {
+        let id = self.add_shape(ShapeKind::Note, self.camera.center());
+        self.change(None, |diagram| {
+            if let Some(shape) = diagram.shape_mut(id) {
+                (shape.is_private, shape.swatch) = (true, YuragiSwatch::Amber);
+            }
+        });
+        self.start_text(id, None);
+        id
     }
 }

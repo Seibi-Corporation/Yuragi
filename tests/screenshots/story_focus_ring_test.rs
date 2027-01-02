@@ -74,3 +74,8 @@ fn a_mind_map_shows_its_ring() {
 fn the_lanes_show_their_ring() {
     walk(Scene::open_lane, 90);
 }
+
+#[test]
+fn a_figure_that_opens_a_page_shows_its_ring() {
+    walk(Scene::open_links, 90);
+}

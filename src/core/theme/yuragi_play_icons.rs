@@ -175,6 +175,15 @@ impl YuragiIcons {
         ],
         &[],
     );
+    /// A sheet, and the part of it that is seen.
+    pub const MINI_MAP: YuragiIcon = icon(
+        "mini_map",
+        &[
+            &[(3.0, 5.0), (21.0, 5.0), (21.0, 19.0), (3.0, 19.0), (3.0, 5.0)],
+            &[(11.0, 11.0), (18.0, 11.0), (18.0, 16.0), (11.0, 16.0), (11.0, 11.0)],
+        ],
+        &[],
+    );
     /// One place up, and one place down.
     pub const RISE: YuragiIcon = icon(
         "rise",

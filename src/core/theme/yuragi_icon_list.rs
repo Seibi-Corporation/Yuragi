@@ -47,6 +47,7 @@ impl YuragiIcons {
         Self::FROM_TEXT,
         Self::FORMULA,
         Self::MAP,
+        Self::MINI_MAP,
         Self::RISE,
         Self::SINK,
         Self::BEAT,
