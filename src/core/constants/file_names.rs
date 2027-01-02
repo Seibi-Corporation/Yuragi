@@ -38,6 +38,15 @@ impl FileNames {
     pub const DRAFT: &'static str = "draft.json";
     /// What went wrong, to send it to who makes the app.
     pub const CRASHES: &'static str = "errors.txt";
+    pub const UPDATES: &'static str = "updates";
+    /// When to speak of a new version again.
+    pub const REMINDER: &'static str = "reminder.json";
+    pub const INSTALLER: &'static str = "yuragi_instalador.exe";
+    /// What the installer leaves beside the app.
+    pub const UNINSTALLER: &'static str = "unins000.exe";
+    /// It asks nothing, and opens the app at the end. Each goes after a `/`.
+    pub const INSTALLER_WORDS: [&'static str; 4] =
+        ["silent", "norestart", "closeapplications", "opens"];
     /// The folder with how each file was before.
     pub const VERSIONS: &'static str = "versions";
     /// Where the last diagrams are.

@@ -1,0 +1,13 @@
+{
+  "@@locale": "id",
+  "updatesTitle": "Ada versi baru",
+  "updatesMandatory": "Perbarui untuk terus memakai Yuragi",
+  "updatesAbout": "Yuragi {version} sudah siap. Kamu memakai {now}.",
+  "updatesBring": "Perbarui",
+  "updatesLater": "Ingatkan besok",
+  "updatesPage": "Buka halaman unduhan",
+  "updatesBringing": "Sedang diunduh. Kamu bisa menunggu di sini.",
+  "updatesReady": "Sudah siap. Yuragi akan ditutup, diperbarui, lalu dibuka lagi.",
+  "updatesRestart": "Mulai ulang sekarang",
+  "updatesLeave": "Keluar dari Yuragi"
+}

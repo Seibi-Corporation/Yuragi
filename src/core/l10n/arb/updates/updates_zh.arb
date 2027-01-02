@@ -1,0 +1,13 @@
+{
+  "@@locale": "zh",
+  "updatesTitle": "有新版本",
+  "updatesMandatory": "请更新以继续使用 Yuragi",
+  "updatesAbout": "Yuragi {version} 已发布。你现在用的是 {now}。",
+  "updatesBring": "更新",
+  "updatesLater": "明天提醒我",
+  "updatesPage": "打开下载页面",
+  "updatesBringing": "正在下载，请稍候。",
+  "updatesReady": "已准备好。Yuragi 将关闭、更新并重新打开。",
+  "updatesRestart": "立即重启",
+  "updatesLeave": "退出 Yuragi"
+}

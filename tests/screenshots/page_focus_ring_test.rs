@@ -106,3 +106,13 @@ fn the_folded_sections_show_their_ring() {
 fn the_last_diagrams_show_their_ring() {
     walk(Scene::open_recents, 18);
 }
+
+#[test]
+fn a_new_version_shows_its_ring() {
+    walk(Scene::open_update, 2);
+}
+
+#[test]
+fn a_mandatory_version_shows_its_ring() {
+    walk(Scene::open_mandatory_update, 2);
+}

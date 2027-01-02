@@ -3,4 +3,5 @@
 pub mod editor;
 pub mod gallery;
 pub mod settings;
+pub mod updates;
 pub mod welcome;

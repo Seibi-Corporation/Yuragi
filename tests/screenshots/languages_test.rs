@@ -13,8 +13,10 @@ use crate::helpers::{AppHarness, Scene, open_menu};
 
 type Opens = (&'static str, fn(Scene) -> AppHarness);
 
-const SCREENS: [Opens; 12] = [
+const SCREENS: [Opens; 14] = [
     ("welcome", Scene::open),
+    ("update", Scene::open_update),
+    ("mandatory", Scene::open_mandatory_update),
     ("gallery", Scene::open_gallery),
     ("settings", Scene::open_settings),
     ("selected", Scene::open_selected),

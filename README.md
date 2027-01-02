@@ -10,11 +10,16 @@ says what works today, and [LANGUAGE.md](LANGUAGE.md) how to write animations.
 
 ## Get it for Windows
 
-Every run of the CI workflow has two files for Windows 10 or 11, of 64 bits:
+For Windows 10 or 11, of 64 bits:
 
-- `Yuragi_1.0.0_Windows_Instalador.exe` installs it only for you, without asking for
-  permission. Your `.yuragi` diagrams open with a double click.
-- `Yuragi_1.0.0_Windows_Portable.zip` has the app alone. Open `yuragi.exe`.
+- [The installer](https://github.com/Seibi-Corporation/Yuragi/releases/latest/download/yuragi_instalador.exe)
+  installs it only for you, without asking for permission. Your `.yuragi` diagrams open
+  with a double click.
+- [The ZIP](https://github.com/Seibi-Corporation/Yuragi/releases/latest/download/yuragi_portable.zip)
+  has the app alone. Open `yuragi.exe`.
+
+When it opens, the app asks GitHub if there is a new version, and sends nothing about you.
+If there is one, it offers to update, or to say it again the next day.
 
 The app has no paid signature yet, so Windows asks before it opens the first time:
 choose *More info* and then *Run anyway*.
@@ -32,6 +37,17 @@ cargo run --release
 ```
 
 On Windows, `installer/pack.ps1` makes the two files of above.
+
+## Publish a version
+
+1. Change `version` in `Cargo.toml`, as `1.2.0`, and join it to `main`.
+2. The release workflow makes the installer, tries it and publishes it. Who has the app
+   reads that there is a new version the next time that it opens.
+3. If nobody should go on with an old one, change `mandatory` to `true` in
+   [updates.json](updates.json), in `main`. There is no need of another version: the next
+   time that an old app opens, it has to be updated. With `false`, each one chooses.
+
+Without internet, or if GitHub does not answer, the app always opens.
 
 ## Work on it
 

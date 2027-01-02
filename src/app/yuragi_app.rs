@@ -13,6 +13,7 @@ use crate::features::editor::{
 };
 use crate::features::gallery::{GalleryAction, GalleryScreen};
 use crate::features::settings::{Motion, SettingsMenu, SettingsState, ShortcutsEditor};
+use crate::features::updates::UpdateDesk;
 use crate::features::welcome::{WelcomeAction, WelcomeScreen};
 
 /// The whole app: which screen shows, with the theme and language chosen.
@@ -22,9 +23,12 @@ pub struct YuragiApp {
     /// Where the library goes back to.
     before_library: AppScreen,
     before_learn: AppScreen,
-    settings: SettingsState,
+    pub(super) settings: SettingsState,
     gallery: GalleryScreen,
     pub(super) editor: EditorScreen,
+    pub(super) updates: UpdateDesk,
+    /// The window of the updates was there in the last picture.
+    pub(super) tells_update: bool,
     /// The one the window has now.
     title: String,
 }
@@ -47,6 +51,8 @@ impl YuragiApp {
             settings,
             gallery: GalleryScreen::default(),
             editor: EditorScreen::new(document, library),
+            updates: UpdateDesk::default(),
+            tells_update: false,
             title: YuragiBrand::NAME.to_owned(),
         };
         app.apply_theme(ctx);
@@ -234,6 +240,7 @@ impl YuragiApp {
         }
         ShortcutsEditor::show(ui.ctx(), &mut self.settings);
         self.editor.update(ui.ctx(), self.settings.language().texts());
+        self.update_app(ui.ctx());
     }
 
     /// Files dropped on the window, and the person who closes it.
@@ -270,6 +277,6 @@ impl eframe::App for YuragiApp {
     }
 
     fn on_exit(&mut self, _gl: Option<&eframe::glow::Context>) {
-        self.editor.finish_recording();
+        self.finish();
     }
 }

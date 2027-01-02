@@ -1,0 +1,13 @@
+{
+  "@@locale": "it",
+  "updatesTitle": "C'è una nuova versione",
+  "updatesMandatory": "Aggiorna per continuare a usare Yuragi",
+  "updatesAbout": "Yuragi {version} è pronto. Tu hai la {now}.",
+  "updatesBring": "Aggiorna",
+  "updatesLater": "Ricordamelo domani",
+  "updatesPage": "Apri la pagina di download",
+  "updatesBringing": "Download in corso. Puoi aspettare qui.",
+  "updatesReady": "È pronta. Yuragi si chiuderà, si aggiornerà e si riaprirà.",
+  "updatesRestart": "Riavvia ora",
+  "updatesLeave": "Esci da Yuragi"
+}

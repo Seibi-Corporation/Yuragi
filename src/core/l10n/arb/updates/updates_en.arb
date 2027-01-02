@@ -1,0 +1,51 @@
+{
+  "@@locale": "en",
+  "updatesTitle": "There is a new version",
+  "@updatesTitle": {
+    "description": "Title of the window about a new version"
+  },
+  "updatesMandatory": "Update to keep using Yuragi",
+  "@updatesMandatory": {
+    "description": "The same when the old version cannot be used"
+  },
+  "updatesAbout": "Yuragi {version} is ready. You have {now}.",
+  "@updatesAbout": {
+    "description": "The new version and the one in use",
+    "placeholders": {
+      "version": {
+        "type": "String"
+      },
+      "now": {
+        "type": "String"
+      }
+    }
+  },
+  "updatesBring": "Update",
+  "@updatesBring": {
+    "description": "Button that downloads the new version"
+  },
+  "updatesLater": "Remind me tomorrow",
+  "@updatesLater": {
+    "description": "Button that hides it until the next day"
+  },
+  "updatesPage": "Open the download page",
+  "@updatesPage": {
+    "description": "Button for who has the app without installing it"
+  },
+  "updatesBringing": "Downloading it. You can wait here.",
+  "@updatesBringing": {
+    "description": "While it is downloaded"
+  },
+  "updatesReady": "It is ready. Yuragi will close, update and open again.",
+  "@updatesReady": {
+    "description": "When it is downloaded"
+  },
+  "updatesRestart": "Restart now",
+  "@updatesRestart": {
+    "description": "Button that closes the app to update it"
+  },
+  "updatesLeave": "Quit Yuragi",
+  "@updatesLeave": {
+    "description": "Button to close the app when it has to be updated"
+  }
+}

@@ -92,3 +92,11 @@ Root: HKA; Subkey: "Software\Classes\Yuragi.Diagram\shell\open\command"; ValueTy
 
 [Run]
 Filename: "{app}\{#Program}"; Description: "{cm:LaunchProgram,{#Name}}"; Flags: nowait postinstall skipifsilent
+; When the app updates itself, nobody looks at the last page: it opens alone.
+Filename: "{app}\{#Program}"; Flags: nowait; Check: Opens
+
+[Code]
+function Opens: Boolean;
+begin
+  Result := Pos('/OPENS', Uppercase(GetCmdTail)) > 0;
+end;

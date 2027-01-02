@@ -646,6 +646,17 @@ A system apart, in its own group of the library, in blocks and pixels.
 - The app weighs a quarter less, and uses no processor while nothing moves. The licenses of
   everything that it carries go with it.
 
+**Batch 16, it updates itself: version 1.1.0**
+
+- When it opens, the app sees if there is a new version, and offers to update or to say it
+  again the next day. It brings the installer, looks at its fingerprint, asks to save what
+  is not saved, and opens again as the new one.
+- With `mandatory` in `updates.json`, in the main branch, an old version has to be updated to
+  go on. It only stops somebody when the app opens, never in the middle of their work, and
+  without internet the app always opens.
+- A new number of version in the main branch is published by itself, after the installer is
+  tried.
+
 ## Not in the first version
 
 Working together online, and a mobile app.

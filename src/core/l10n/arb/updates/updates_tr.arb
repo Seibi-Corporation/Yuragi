@@ -1,0 +1,13 @@
+{
+  "@@locale": "tr",
+  "updatesTitle": "Yeni bir sürüm var",
+  "updatesMandatory": "Yuragi'yi kullanmaya devam etmek için güncelle",
+  "updatesAbout": "Yuragi {version} hazır. Sende {now} var.",
+  "updatesBring": "Güncelle",
+  "updatesLater": "Yarın hatırlat",
+  "updatesPage": "İndirme sayfasını aç",
+  "updatesBringing": "İndiriliyor. Burada bekleyebilirsin.",
+  "updatesReady": "Hazır. Yuragi kapanacak, güncellenecek ve yeniden açılacak.",
+  "updatesRestart": "Şimdi yeniden başlat",
+  "updatesLeave": "Yuragi'den çık"
+}

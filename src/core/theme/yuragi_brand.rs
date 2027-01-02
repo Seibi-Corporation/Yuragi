@@ -20,6 +20,7 @@ impl YuragiBrand {
     }
 
     pub const NAME: &'static str = "Yuragi";
+    pub const VERSION: &'static str = env!("CARGO_PKG_VERSION");
     /// The name with its version: each part of the app has the same number.
     pub const FULL_NAME: &'static str = concat!("Yuragi ", env!("CARGO_PKG_VERSION"));
     /// Identifies the app to the operating system.

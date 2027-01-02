@@ -1,5 +1,6 @@
 use super::YuragiApp;
 use crate::features::editor::{DeskState, RecordDesk, SoundRoom};
+use crate::features::updates::UpdateDesk;
 
 /// What the computer gives to the app: where things are kept, and who is heard.
 impl YuragiApp {
@@ -39,5 +40,15 @@ impl YuragiApp {
     #[must_use]
     pub const fn recording(&self) -> &RecordDesk {
         self.editor.recording()
+    }
+
+    /// Who says if there is a new version. Without it, the app never looks.
+    pub fn set_updates(&mut self, updates: UpdateDesk) {
+        self.updates = updates;
+    }
+
+    #[must_use]
+    pub const fn updates(&self) -> &UpdateDesk {
+        &self.updates
     }
 }

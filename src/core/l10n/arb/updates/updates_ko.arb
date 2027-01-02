@@ -1,0 +1,13 @@
+{
+  "@@locale": "ko",
+  "updatesTitle": "새 버전이 있습니다",
+  "updatesMandatory": "계속 사용하려면 Yuragi를 업데이트하세요",
+  "updatesAbout": "Yuragi {version} 버전이 나왔습니다. 지금 버전은 {now}입니다.",
+  "updatesBring": "업데이트",
+  "updatesLater": "내일 다시 알림",
+  "updatesPage": "다운로드 페이지 열기",
+  "updatesBringing": "다운로드 중입니다. 잠시 기다려 주세요.",
+  "updatesReady": "준비되었습니다. Yuragi가 닫힌 뒤 업데이트되고 다시 열립니다.",
+  "updatesRestart": "지금 다시 시작",
+  "updatesLeave": "Yuragi 종료"
+}

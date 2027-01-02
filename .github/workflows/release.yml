@@ -1,0 +1,52 @@
+name: Release
+
+# A new version in the main branch becomes a release by itself, and everybody who
+# has the app reads that there is a new one. The same version again does nothing.
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+concurrency: release
+
+jobs:
+  release:
+    name: Publish the version
+    runs-on: windows-latest
+    timeout-minutes: 90
+    defaults:
+      run:
+        shell: pwsh
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+      - id: version
+        name: See if it is a new one
+        run: |
+          $version = (cargo metadata --no-deps --format-version 1 --locked | ConvertFrom-Json).packages |
+            Where-Object name -eq 'yuragi' | Select-Object -ExpandProperty version
+          $published = gh release list --limit 200 --exclude-drafts --json tagName --jq '.[].tagName'
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+          "version=$version" >> $env:GITHUB_OUTPUT
+          "is_new=$($published -notcontains "v$version")".ToLower() >> $env:GITHUB_OUTPUT
+      - if: steps.version.outputs.is_new == 'true'
+        run: rustup toolchain install stable --profile minimal && rustup default stable
+      - if: steps.version.outputs.is_new == 'true'
+        run: cargo build --release --locked
+      - if: steps.version.outputs.is_new == 'true'
+        run: installer/pack.ps1
+      - if: steps.version.outputs.is_new == 'true'
+        run: installer/check.ps1
+      - if: steps.version.outputs.is_new == 'true'
+        name: Publish it
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          installer/news.ps1 $env:VERSION
+          # Hidden until all its files are there: nobody finds half of it.
+          gh release create "v$env:VERSION" --draft --target $env:GITHUB_SHA --title "Yuragi $env:VERSION" --generate-notes build/release/yuragi_instalador.exe build/release/yuragi_portable.zip build/release/news.json
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+          gh release edit "v$env:VERSION" --draft=false --latest

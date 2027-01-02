@@ -6,8 +6,8 @@ use ureq::tls::{RootCerts, TlsConfig};
 
 use crate::core::errors::Failure;
 
-/// Brings a file of the internet, only when a person asks for it. The app never
-/// connects by itself.
+/// Brings a file of the internet. The app only connects by itself to see if there
+/// is a new version, and it sends nothing.
 pub trait Downloader {
     fn start(&mut self, ctx: &Context, address: &'static str);
     fn is_busy(&self) -> bool;

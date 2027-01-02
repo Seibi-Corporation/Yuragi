@@ -18,6 +18,7 @@ use yuragi::features::editor::{
     SoundRoom,
 };
 use yuragi::features::settings::{FileSettingsRepository, SettingsState};
+use yuragi::features::updates::{FileUpdateRepository, UpdateDesk};
 
 fn main() -> ExitCode {
     CrashReport::watch(AppPaths::crashes_file(), YuragiBrand::FULL_NAME);
@@ -57,6 +58,11 @@ fn open(settings: SettingsState) -> eframe::Result {
         app = app.with_desk(DeskState::load(Box::new(desk)));
         app = app.with_sound(SoundRoom::new(Box::new(NativeSpeaker::default()), microphone));
         app = app.with_recording(RecordDesk::new(Box::new(NativeMicrophone::default())));
+        if AppEnvironment::current().has_updates() {
+            let net = Box::new(NetDownloader::default());
+            let updates = FileUpdateRepository::new(net, AppPaths::updates_folder());
+            app.set_updates(UpdateDesk::new(Box::new(updates)));
+        }
         if let Some(file) = file {
             app.open_file(ctx, file);
         }

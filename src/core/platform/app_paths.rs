@@ -44,6 +44,12 @@ impl AppPaths {
         folders().map(|folders| folders.data_local_dir().join(FileNames::DRAFT))
     }
 
+    /// Where a new version waits. `None` when there is no folder for data.
+    #[must_use]
+    pub fn updates_folder() -> Option<PathBuf> {
+        folders().map(|folders| folders.data_local_dir().join(FileNames::UPDATES))
+    }
+
     /// `None` when the computer gives no folder for data.
     #[must_use]
     pub fn crashes_file() -> Option<PathBuf> {

@@ -2,7 +2,7 @@
 members = ["crates/yuragi_core", "crates/yuragi_diagrams", "tools/merge_arb"]
 
 [workspace.package]
-version = "1.0.0"
+version = "1.1.0"
 edition = "2024"
 rust-version = "1.95"
 license = "Apache-2.0"
@@ -32,6 +32,7 @@ rfd = "0.18"
 rusty_aac = { version = "2.3.1", default-features = false }
 serde = { version = "1", features = ["derive"] }
 serde_json = { version = "1", features = ["preserve_order"] }
+sha2 = { version = "0.11.3", default-features = false }
 skrifa = { version = "0.50", default-features = false, features = ["std"] }
 symphonia = { version = "0.6", default-features = false, features = ["aac", "adpcm", "flac", "isomp4", "mp3", "ogg", "pcm", "vorbis", "wav"] }
 sys-locale = "0.3"
@@ -69,6 +70,7 @@ image.workspace = true
 serde.workspace = true
 serde_json.workspace = true
 kurbo.workspace = true
+sha2.workspace = true
 yuragi_core.workspace = true
 yuragi_diagrams.workspace = true
 

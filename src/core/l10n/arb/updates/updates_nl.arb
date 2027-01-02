@@ -1,0 +1,13 @@
+{
+  "@@locale": "nl",
+  "updatesTitle": "Er is een nieuwe versie",
+  "updatesMandatory": "Werk bij om Yuragi te blijven gebruiken",
+  "updatesAbout": "Yuragi {version} is klaar. Jij hebt {now}.",
+  "updatesBring": "Bijwerken",
+  "updatesLater": "Herinner me morgen",
+  "updatesPage": "Downloadpagina openen",
+  "updatesBringing": "Wordt gedownload. Je kunt hier wachten.",
+  "updatesReady": "Hij is klaar. Yuragi sluit, werkt bij en opent weer.",
+  "updatesRestart": "Nu opnieuw starten",
+  "updatesLeave": "Yuragi afsluiten"
+}

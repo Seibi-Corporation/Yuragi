@@ -29,6 +29,15 @@ $errors = Get-ChildItem $env:LOCALAPPDATA/yuragi -Recurse -Filter errors.txt -Er
 if ($errors) { Get-Content $errors.FullName; throw 'wrong: it wrote an error' }
 Stop-Process $open
 
+# As the app does when it updates itself: it is put over the other one, and opens.
+$again = Start-Process $setup '/silent', '/norestart', '/closeapplications', '/opens' -Wait -PassThru
+Assert ($again.ExitCode -eq 0) 'it is updated over the other one'
+Start-Sleep 5
+$opened = Get-Process yuragi -ErrorAction SilentlyContinue
+Assert ($opened -and $opened.Path -eq $app) 'and it opens again, from the same place'
+Stop-Process $opened
+Start-Sleep 2
+
 $leave = Start-Process (Get-Item "$place/unins000.exe") $quiet[0..2] -Wait -PassThru
 Assert ($leave.ExitCode -eq 0) 'it can be taken away'
 Start-Sleep 3
