@@ -27,7 +27,9 @@ impl YuragiLivingDrops {
                 ui.painter().circle_filled(center, radius, drop.color);
             }
         }
-        if !is_still {
+        // Behind another window or out of view they rest, and so does the computer.
+        let is_seen = ui.is_rect_visible(area) && ui.input(|input| input.focused);
+        if !is_still && is_seen {
             ui.ctx().request_repaint();
         }
     }
