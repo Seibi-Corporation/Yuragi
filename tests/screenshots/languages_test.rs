@@ -44,8 +44,8 @@ fn look(languages: &[AppLanguage]) {
 
 #[test]
 fn the_ones_near_latin() {
-    use AppLanguage::{Catalan, French, German, Italian, Portuguese};
-    look(&[Portuguese, French, Italian, German, Catalan]);
+    use AppLanguage::{Catalan, French, German, Italian, Portuguese, Spanish};
+    look(&[Spanish, Portuguese, French, Italian, German, Catalan]);
 }
 
 #[test]
